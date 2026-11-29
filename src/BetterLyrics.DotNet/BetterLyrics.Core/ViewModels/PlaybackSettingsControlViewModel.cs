@@ -615,9 +615,13 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
         var provider = _fieldCorrectionProvider;
         if (provider == null || provider.FieldMappingRules.Count == 0) return;
 
+        // 把播放器 ID 一起写进文件名，导出多个播放器的规则时才能区分
+        var suggestedFileName =
+            $"BetterLyrics_FieldRules_{FileHelper.SanitizeFileName(provider.Provider)}.json";
+
         var (_, filePath) = await _filePickerProvider.PickSaveFileAsync(
             new Dictionary<string, IList<string>> { { "JSON", new List<string> { ".json" } } },
-            "BetterLyrics_FieldRules.json",
+            suggestedFileName,
             WindowType.SettingsWindow);
 
         if (string.IsNullOrEmpty(filePath)) return;
