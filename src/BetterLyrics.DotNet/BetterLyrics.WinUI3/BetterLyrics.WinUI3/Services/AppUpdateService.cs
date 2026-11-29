@@ -78,9 +78,9 @@ public partial class AppUpdateService : ObservableObject, IAppUpdateService, IDi
         {
             var notification = new AppNotificationBuilder()
                 .AddText(_localizationService.GetLocalizedString("AppUpdateServiceUpdateAvailable"))
-                .AddText($"{_localizationService.GetLocalizedString("AppUpdateServiceNewVersionAvailable")}")
+                .AddText($"{_localizationService.GetLocalizedString("AppUpdateAvailable/Title")}")
                 .AddButton(new AppNotificationButton(
-                        _localizationService.GetLocalizedString("AppUpdateServiceUpdateMS"))
+                        _localizationService.GetLocalizedString("AppUpdateStoreButton/Content"))
                     .SetInvokeUri(new Uri(Link.StorePage))
                 )
                 .BuildNotification();

@@ -316,7 +316,6 @@
                                             </controls:SettingsExpander>
                                             <controls:SettingsExpander x:Uid="MainPagePositionOffsetSlider">
                                                 <local:ExtendedSlider
-                                                    x:Uid="SettingsPagePositionOffsetReset"
                                                     Default="0"
                                                     Frequency="100"
                                                     Maximum="5000"
@@ -817,7 +816,7 @@
                                         <local:PropertyRow x:Uid="SettingsPageSongTitle" Value="{x:Bind ViewModel.GsmtcService.CurrentSongInfo.Title, TargetNullValue=N/A, Mode=OneWay}" />
                                         <local:PropertyRow x:Uid="SettingsPageArtist" Value="{x:Bind ViewModel.GsmtcService.CurrentSongInfo.Artist, TargetNullValue=N/A, Mode=OneWay}" />
                                         <local:PropertyRow x:Uid="SettingsPageAlbum" Value="{x:Bind ViewModel.GsmtcService.CurrentSongInfo.Album, TargetNullValue=N/A, Mode=OneWay}" />
-                                        <local:PropertyRow x:Uid="LyricsSearchControlDurauion" Value="{x:Bind ViewModel.GsmtcService.CurrentSongInfo.DurationMs, TargetNullValue=N/A, Converter={StaticResource MillisecondsToFormattedTimeConverter}, Mode=OneWay}" />
+                                        <local:PropertyRow x:Uid="LyricsSearchControlDuration" Value="{x:Bind ViewModel.GsmtcService.CurrentSongInfo.DurationMs, TargetNullValue=N/A, Converter={StaticResource MillisecondsToFormattedTimeConverter}, Mode=OneWay}" />
                                     </StackPanel>
                                 </Expander>
 
@@ -831,7 +830,7 @@
                                         <local:PropertyRow x:Uid="SettingsPageSongTitle" Value="{x:Bind ViewModel.GsmtcService.CurrentLyricsSearchResult.Title, TargetNullValue=N/A, FallbackValue=N/A, Mode=OneWay}" />
                                         <local:PropertyRow x:Uid="SettingsPageArtist" Value="{x:Bind ViewModel.GsmtcService.CurrentLyricsSearchResult.Artist, TargetNullValue=N/A, FallbackValue=N/A, Mode=OneWay}" />
                                         <local:PropertyRow x:Uid="SettingsPageAlbum" Value="{x:Bind ViewModel.GsmtcService.CurrentLyricsSearchResult.Album, TargetNullValue=N/A, FallbackValue=N/A, Mode=OneWay}" />
-                                        <local:PropertyRow x:Uid="LyricsSearchControlDurauion" Value="{x:Bind ViewModel.GsmtcService.CurrentLyricsSearchResult.Duration, Converter={StaticResource SecondsToFormattedTimeConverter}, TargetNullValue=N/A, FallbackValue=N/A, Mode=OneWay}" />
+                                        <local:PropertyRow x:Uid="LyricsSearchControlDuration" Value="{x:Bind ViewModel.GsmtcService.CurrentLyricsSearchResult.Duration, Converter={StaticResource SecondsToFormattedTimeConverter}, TargetNullValue=N/A, FallbackValue=N/A, Mode=OneWay}" />
                                         <local:PropertyRow x:Uid="LyricsPageLanguageCode" Value="{x:Bind ViewModel.GsmtcService.CurrentLyricsData.LanguageTag, TargetNullValue=N/A, FallbackValue=N/A, Mode=OneWay, Converter={StaticResource LanguageTagToDisplayedNameConverter}}" />
                                         <local:PropertyRow
                                             x:Uid="LyricsPageLyricsProviderPrefix"

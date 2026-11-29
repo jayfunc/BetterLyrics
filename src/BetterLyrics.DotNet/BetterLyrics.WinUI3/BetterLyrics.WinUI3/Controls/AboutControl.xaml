@@ -124,13 +124,13 @@
                                     Severity="Success"
                                     Visibility="{x:Bind ViewModel.AppUpdateService.AppUpdateStatus, Mode=OneWay, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=0}" />
                                 <InfoBar
-                                    x:Uid="AboutControlUpdateAvailable"
+                                    x:Uid="AppUpdateAvailable"
                                     IsClosable="False"
                                     IsOpen="True"
                                     Severity="Warning"
                                     Visibility="{x:Bind ViewModel.AppUpdateService.AppUpdateStatus, Mode=OneWay, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=1}">
                                     <uc:ExternalLinkButton
-                                        x:Uid="AboutControlOpenAppStorePage"
+                                        x:Uid="AppUpdateStoreButton"
                                         Margin="-12,0,0,12"
                                         Command="{x:Bind ViewModel.OpenAppStorePageCommand}" />
                                 </InfoBar>

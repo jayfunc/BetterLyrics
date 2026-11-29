@@ -501,27 +501,27 @@ public partial class StatsDashboardControlViewModel : ObservableRecipient, ITran
             var peakHour = maxHourCount > 0 ? Array.IndexOf(hourCounts, maxHourCount) : -1;
 
             string personaTitleKey = "PersonaDefaultTitle";
-            string personaDescKey = "PersonaDefaultDesc";
+            string personaDescKey = "PersonaDefaultDescription";
 
             if (peakHour >= 23 || (peakHour >= 0 && peakHour < 5))
             {
                 personaTitleKey = "PersonaNightOwlTitle";
-                personaDescKey = "PersonaNightOwlDesc";
+                personaDescKey = "PersonaNightOwlDescription";
             }
             else if (LongestStreakDays >= 7)
             {
                 personaTitleKey = "PersonaStreakTitle";
-                personaDescKey = "PersonaStreakDesc";
+                personaDescKey = "PersonaStreakDescription";
             }
             else if (topArtists.Any() && logs.Count > 0 && ((double)topArtists.First().PlayCount / logs.Count) > 0.4)
             {
                 personaTitleKey = "PersonaLoyalTitle";
-                personaDescKey = "PersonaLoyalDesc";
+                personaDescKey = "PersonaLoyalDescription";
             }
             else if (topArtists.Count > 15)
             {
                 personaTitleKey = "PersonaExplorerTitle";
-                personaDescKey = "PersonaExplorerDesc";
+                personaDescKey = "PersonaExplorerDescription";
             }
 
             _appUIThreadProvider.Execute(() =>

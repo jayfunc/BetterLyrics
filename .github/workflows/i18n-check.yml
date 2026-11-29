@@ -1,0 +1,29 @@
+name: i18n check
+
+on:
+  push:
+    branches: [ "dev" ]
+    paths:
+      - "src/**/Strings/**/Resources.resw"
+      - "src/**/*.xaml"
+      - "src/**/*.cs"
+      - "tools/i18n/**"
+      - ".github/workflows/i18n-check.yml"
+  pull_request:
+    paths:
+      - "src/**/Strings/**/Resources.resw"
+      - "src/**/*.xaml"
+      - "src/**/*.cs"
+      - "tools/i18n/**"
+      - ".github/workflows/i18n-check.yml"
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node tools/i18n/check.mjs

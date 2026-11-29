@@ -34,7 +34,7 @@ public static class LyricsOverlayLayerTypeExtensions
                 LyricsOverlayLayerType.SemanticEffect => _localizationService.GetLocalizedString(
                     "SettingsPageSemanticEffects/Header"),
                 LyricsOverlayLayerType.Lyrics => _localizationService.GetLocalizedString(
-                    "LyricsOverlayLayerLyricsName"),
+                    "SettingsPageLyricsLayer/Header"),
                 LyricsOverlayLayerType.AlbumArt => _localizationService.GetLocalizedString(
                     "SettingsPageAlbumArt/Text"),
                 LyricsOverlayLayerType.SongInfo => _localizationService.GetLocalizedString(

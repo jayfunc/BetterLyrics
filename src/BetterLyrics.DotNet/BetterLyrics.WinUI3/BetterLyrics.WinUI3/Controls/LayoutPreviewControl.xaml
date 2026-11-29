@@ -17,7 +17,6 @@
                 CornerRadius="4">
                 <TextBlock
                     x:Name="EmptyStateText"
-                    x:Uid="LayoutPreviewEmptyText"
                     HorizontalAlignment="Center"
                     VerticalAlignment="Center"
                     Foreground="{ThemeResource TextFillColorDisabledBrush}"
