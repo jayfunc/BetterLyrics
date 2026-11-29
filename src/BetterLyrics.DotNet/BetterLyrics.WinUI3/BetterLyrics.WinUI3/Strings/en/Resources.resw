@@ -2889,6 +2889,18 @@
   <data name="MediaFieldCorrectionRules.Description" xml:space="preserve">
     <value>Rewrite the title, artist, or album this player reports. Rules run in order and only affect this player.</value>
   </data>
+  <data name="MediaFieldCorrectionManageRules.Content" xml:space="preserve">
+    <value>Manage rules</value>
+  </data>
+  <data name="MediaFieldCorrectionDialogTitle" xml:space="preserve">
+    <value>Song info correction</value>
+  </data>
+  <data name="MediaFieldCorrectionRuleCount" xml:space="preserve">
+    <value>{0} rules</value>
+  </data>
+  <data name="MediaFieldCorrectionSearch.PlaceholderText" xml:space="preserve">
+    <value>Search rules</value>
+  </data>
   <data name="MediaFieldCorrectionInsertSnippet.Content" xml:space="preserve">
     <value>Insert example</value>
   </data>

@@ -1067,6 +1067,10 @@
   <data name="MediaFieldCorrection.Text" xml:space="preserve"><value>गाने की जानकारी का सुधार</value></data>
   <data name="MediaFieldCorrectionRules.Header" xml:space="preserve"><value>नियम</value></data>
   <data name="MediaFieldCorrectionRules.Description" xml:space="preserve"><value>इस प्लेयर द्वारा रिपोर्ट किए गए शीर्षक, कलाकार या एल्बम को पुनः लिखता है। नियम क्रम से चलते हैं और केवल इस प्लेयर पर लागू होते हैं।</value></data>
+  <data name="MediaFieldCorrectionManageRules.Content" xml:space="preserve"><value>नियम प्रबंधित करें</value></data>
+  <data name="MediaFieldCorrectionDialogTitle" xml:space="preserve"><value>गाने की जानकारी का सुधार</value></data>
+  <data name="MediaFieldCorrectionRuleCount" xml:space="preserve"><value>{0} नियम</value></data>
+  <data name="MediaFieldCorrectionSearch.PlaceholderText" xml:space="preserve"><value>नियम खोजें</value></data>
   <data name="MediaFieldCorrectionInsertSnippet.Content" xml:space="preserve"><value>उदाहरण डालें</value></data>
   <data name="MediaFieldCorrectionAddCustom.Content" xml:space="preserve"><value>नया नियम</value></data>
   <data name="MediaFieldCorrectionMore.Content" xml:space="preserve"><value>अधिक</value></data>

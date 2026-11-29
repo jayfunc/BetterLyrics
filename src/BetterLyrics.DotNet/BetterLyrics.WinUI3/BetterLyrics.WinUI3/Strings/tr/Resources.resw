@@ -1067,6 +1067,10 @@
   <data name="MediaFieldCorrection.Text" xml:space="preserve"><value>Şarkı bilgisi düzeltmesi</value></data>
   <data name="MediaFieldCorrectionRules.Header" xml:space="preserve"><value>Kurallar</value></data>
   <data name="MediaFieldCorrectionRules.Description" xml:space="preserve"><value>Bu oynatıcının bildirdiği başlığı, sanatçıyı veya albümü yeniden yazar. Kurallar sırayla çalışır ve yalnızca bu oynatıcıyı etkiler.</value></data>
+  <data name="MediaFieldCorrectionManageRules.Content" xml:space="preserve"><value>Kuralları yönet</value></data>
+  <data name="MediaFieldCorrectionDialogTitle" xml:space="preserve"><value>Şarkı bilgisi düzeltmesi</value></data>
+  <data name="MediaFieldCorrectionRuleCount" xml:space="preserve"><value>{0} kural</value></data>
+  <data name="MediaFieldCorrectionSearch.PlaceholderText" xml:space="preserve"><value>Kural ara</value></data>
   <data name="MediaFieldCorrectionInsertSnippet.Content" xml:space="preserve"><value>Örnek ekle</value></data>
   <data name="MediaFieldCorrectionAddCustom.Content" xml:space="preserve"><value>Yeni kural</value></data>
   <data name="MediaFieldCorrectionMore.Content" xml:space="preserve"><value>Diğer</value></data>

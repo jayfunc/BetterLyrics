@@ -1067,6 +1067,10 @@
   <data name="MediaFieldCorrection.Text" xml:space="preserve"><value>곡 정보 수정</value></data>
   <data name="MediaFieldCorrectionRules.Header" xml:space="preserve"><value>규칙</value></data>
   <data name="MediaFieldCorrectionRules.Description" xml:space="preserve"><value>이 플레이어가 보고하는 제목, 아티스트 또는 앨범을 다시 작성합니다. 규칙은 순서대로 실행되며 이 플레이어에만 적용됩니다.</value></data>
+  <data name="MediaFieldCorrectionManageRules.Content" xml:space="preserve"><value>규칙 관리</value></data>
+  <data name="MediaFieldCorrectionDialogTitle" xml:space="preserve"><value>곡 정보 수정</value></data>
+  <data name="MediaFieldCorrectionRuleCount" xml:space="preserve"><value>규칙 {0}개</value></data>
+  <data name="MediaFieldCorrectionSearch.PlaceholderText" xml:space="preserve"><value>규칙 검색</value></data>
   <data name="MediaFieldCorrectionInsertSnippet.Content" xml:space="preserve"><value>예제 삽입</value></data>
   <data name="MediaFieldCorrectionAddCustom.Content" xml:space="preserve"><value>새 규칙</value></data>
   <data name="MediaFieldCorrectionMore.Content" xml:space="preserve"><value>더 보기</value></data>

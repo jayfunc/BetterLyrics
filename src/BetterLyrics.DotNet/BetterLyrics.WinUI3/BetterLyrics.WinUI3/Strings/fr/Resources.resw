@@ -1067,6 +1067,10 @@
   <data name="MediaFieldCorrection.Text" xml:space="preserve"><value>Correction des informations du titre</value></data>
   <data name="MediaFieldCorrectionRules.Header" xml:space="preserve"><value>Règles</value></data>
   <data name="MediaFieldCorrectionRules.Description" xml:space="preserve"><value>Réécrit le titre, l’artiste ou l’album signalé par ce lecteur. Les règles s’exécutent dans l’ordre et ne s’appliquent qu’à ce lecteur.</value></data>
+  <data name="MediaFieldCorrectionManageRules.Content" xml:space="preserve"><value>Gérer les règles</value></data>
+  <data name="MediaFieldCorrectionDialogTitle" xml:space="preserve"><value>Correction des informations du titre</value></data>
+  <data name="MediaFieldCorrectionRuleCount" xml:space="preserve"><value>{0} règles</value></data>
+  <data name="MediaFieldCorrectionSearch.PlaceholderText" xml:space="preserve"><value>Rechercher des règles</value></data>
   <data name="MediaFieldCorrectionInsertSnippet.Content" xml:space="preserve"><value>Insérer un exemple</value></data>
   <data name="MediaFieldCorrectionAddCustom.Content" xml:space="preserve"><value>Nouvelle règle</value></data>
   <data name="MediaFieldCorrectionMore.Content" xml:space="preserve"><value>Plus</value></data>

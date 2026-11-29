@@ -21,10 +21,15 @@ public static class MediaFieldCorrectionEngine
 {
     private static readonly TimeSpan RegexTimeout = TimeSpan.FromMilliseconds(250);
 
+    // 规则包可能包含成千上万条图案，Compiled 的首次编译成本会拖死导入和切歌；
+    // 短文本匹配用解释执行 + 实例缓存更划算。
     private const RegexOptions _matchOptions =
-        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.Compiled;
+        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant;
 
     private static readonly ConcurrentDictionary<string, TemplateDefinition> _templateCache =
+        new(StringComparer.Ordinal);
+
+    private static readonly ConcurrentDictionary<string, ExtractDefinition> _extractCache =
         new(StringComparer.Ordinal);
 
     private static readonly ConcurrentDictionary<string, Regex> _regexCache =
@@ -48,12 +53,14 @@ public static class MediaFieldCorrectionEngine
         List<MediaFieldMappingRule> snapshot;
         try
         {
-            snapshot = rules.ToList();
+            snapshot = rules as List<MediaFieldMappingRule> ?? rules.ToList();
         }
         catch (InvalidOperationException)
         {
             return new MediaFieldCorrectionResult(title, artist, album);
         }
+
+        if (snapshot.Count == 0) return new MediaFieldCorrectionResult(title, artist, album);
 
         var state = new FieldState(title, artist, album);
 
@@ -100,6 +107,47 @@ public static class MediaFieldCorrectionEngine
 
     public static bool HasSlot(string? pattern) =>
         pattern != null && pattern.Contains('{') && pattern.Contains('}');
+
+    /// <summary>
+    /// 提前解析图案并写入缓存。导入大批量规则后在后台线程调用，
+    /// 避免第一次切歌时才集中承担正则解析开销。
+    /// </summary>
+    public static void WarmUp(IEnumerable<MediaFieldMappingRule>? rules)
+    {
+        if (rules == null) return;
+
+        try
+        {
+            foreach (var rule in rules)
+            {
+                if (rule == null || string.IsNullOrWhiteSpace(rule.Pattern)) continue;
+
+                try
+                {
+                    switch (rule.Kind)
+                    {
+                        case MediaFieldRuleKind.Template:
+                            _templateCache.GetOrAdd(rule.Pattern, static p => BuildTemplate(p));
+                            break;
+                        case MediaFieldRuleKind.RegexExtract:
+                            _extractCache.GetOrAdd(rule.Pattern, static p => BuildExtract(p));
+                            break;
+                        case MediaFieldRuleKind.RegexReplace:
+                            _regexCache.GetOrAdd(rule.Pattern, static p => new Regex(p, _matchOptions, RegexTimeout));
+                            break;
+                    }
+                }
+                catch (ArgumentException)
+                {
+                    // 非法图案留给执行阶段跳过
+                }
+            }
+        }
+        catch (InvalidOperationException)
+        {
+            // 预热期间规则被并发修改，忽略
+        }
+    }
 
     private static void ApplyRuleSafe(FieldState state, MediaFieldMappingRule? rule)
     {
@@ -161,19 +209,15 @@ public static class MediaFieldCorrectionEngine
         var value = state.Get(rule.Source);
         if (string.IsNullOrWhiteSpace(value)) return;
 
-        var regex = _regexCache.GetOrAdd(rule.Pattern,
-            static p => new Regex(p, _matchOptions, RegexTimeout));
+        var definition = _extractCache.GetOrAdd(rule.Pattern, static p => BuildExtract(p));
 
-        var match = regex.Match(value);
+        var match = definition.Regex.Match(value);
         if (!match.Success) return;
 
         var captured = false;
 
-        foreach (var groupName in regex.GetGroupNames())
+        foreach (var (groupName, field) in definition.Captures)
         {
-            if (int.TryParse(groupName, out _)) continue;
-            if (!TryGetField(groupName, out var field)) continue;
-
             var group = match.Groups[groupName];
             if (!group.Success) continue;
 
@@ -196,11 +240,32 @@ public static class MediaFieldCorrectionEngine
         var value = state.Get(rule.Source);
         if (string.IsNullOrWhiteSpace(value)) return;
 
-        var result = Regex.Replace(value, rule.Pattern, rule.Replacement ?? string.Empty,
-            _matchOptions, RegexTimeout).Trim();
+        var regex = _regexCache.GetOrAdd(rule.Pattern,
+            static p => new Regex(p, _matchOptions, RegexTimeout));
+
+        var result = regex.Replace(value, rule.Replacement ?? string.Empty).Trim();
 
         // 不允许把字段清空，避免一条错误规则让歌曲信息消失
         if (result.Length > 0) state.Set(rule.Source, result);
+    }
+
+    /// <summary>
+    /// 解析一次提取规则：正则实例 + 需要写回的命名分组。
+    /// </summary>
+    private static ExtractDefinition BuildExtract(string pattern)
+    {
+        var regex = new Regex(pattern, _matchOptions, RegexTimeout);
+        var captures = new List<(string GroupName, MediaField Field)>();
+
+        foreach (var groupName in regex.GetGroupNames())
+        {
+            if (int.TryParse(groupName, out _)) continue;
+            if (!TryGetField(groupName, out var field)) continue;
+
+            captures.Add((groupName, field));
+        }
+
+        return new ExtractDefinition(regex, [.. captures]);
     }
 
     /// <summary>
@@ -352,6 +417,8 @@ public static class MediaFieldCorrectionEngine
     }
 
     private sealed record TemplateDefinition(Regex Regex, MediaField?[] Slots);
+
+    private sealed record ExtractDefinition(Regex Regex, (string GroupName, MediaField Field)[] Captures);
 
     private sealed class FieldState(string? title, string? artist, string? album)
     {

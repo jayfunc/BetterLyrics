@@ -5,7 +5,7 @@ using System.ComponentModel;
 namespace BetterLyrics.Core.Collections;
 
 // https://stackoverflow.com/a/32013610/11048731
-public class FullyObservableCollection<T> : ObservableCollection<T>
+public class FullyObservableCollection<T> : BulkObservableCollection<T>
     where T : INotifyPropertyChanged
 {
     public FullyObservableCollection()

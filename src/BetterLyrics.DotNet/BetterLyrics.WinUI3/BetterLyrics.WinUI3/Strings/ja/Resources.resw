@@ -1067,6 +1067,10 @@
   <data name="MediaFieldCorrection.Text" xml:space="preserve"><value>曲情報の修正</value></data>
   <data name="MediaFieldCorrectionRules.Header" xml:space="preserve"><value>規則</value></data>
   <data name="MediaFieldCorrectionRules.Description" xml:space="preserve"><value>このプレーヤーが報告するタイトル、アーティスト、アルバムを書き換えます。規則は順番に実行され、このプレーヤーにのみ適用されます。</value></data>
+  <data name="MediaFieldCorrectionManageRules.Content" xml:space="preserve"><value>規則を管理</value></data>
+  <data name="MediaFieldCorrectionDialogTitle" xml:space="preserve"><value>曲情報の修正</value></data>
+  <data name="MediaFieldCorrectionRuleCount" xml:space="preserve"><value>{0} 件の規則</value></data>
+  <data name="MediaFieldCorrectionSearch.PlaceholderText" xml:space="preserve"><value>規則を検索</value></data>
   <data name="MediaFieldCorrectionInsertSnippet.Content" xml:space="preserve"><value>例を挿入</value></data>
   <data name="MediaFieldCorrectionAddCustom.Content" xml:space="preserve"><value>新しい規則</value></data>
   <data name="MediaFieldCorrectionMore.Content" xml:space="preserve"><value>その他</value></data>

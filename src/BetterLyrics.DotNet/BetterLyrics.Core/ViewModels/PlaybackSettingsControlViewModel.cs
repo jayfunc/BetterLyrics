@@ -54,9 +54,11 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
     /// <summary>
     /// 当前播放器的字段纠正规则列表（已翻译成自然语言）。
     /// </summary>
-    public ObservableCollection<MediaFieldRuleItemViewModel> FieldCorrectionRules { get; } = [];
+    public BulkObservableCollection<MediaFieldRuleItemViewModel> FieldCorrectionRules { get; } = [];
 
     [ObservableProperty] public partial bool HasFieldCorrectionRules { get; set; }
+
+    [ObservableProperty] public partial string FieldCorrectionRuleCountText { get; set; } = string.Empty;
 
     [ObservableProperty] public partial bool CanResetFieldCorrectionRules { get; set; }
 
@@ -68,6 +70,9 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
     [ObservableProperty] public partial string FieldCorrectionPreviewText { get; set; } = string.Empty;
 
     private MediaSourceProviderInfo? _fieldCorrectionProvider;
+
+    private readonly Debouncer _fieldCorrectionPreviewDebouncer = new();
+    private long _fieldCorrectionPreviewVersion;
 
     public ObservableCollection<PlaybackLibSettingsNavMenuItem> NavItems = [];
 
@@ -195,6 +200,9 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
             FieldCorrectionSnippets.Add(new MediaFieldCorrectionSnippetItemViewModel(
                 snippet, _localizationService.GetLocalizedString(snippet.DescriptionKey)));
         }
+
+        FieldCorrectionRules.CollectionChanged += FieldCorrectionRules_CollectionChanged;
+        UpdateFieldCorrectionRuleCount();
     }
 
     protected override void OnActivated()
@@ -290,7 +298,32 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
 
     private void FieldMappingRules_CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
     {
-        RefreshFieldCorrectionRules();
+        switch (e.Action)
+        {
+            case NotifyCollectionChangedAction.Add
+                when e.NewStartingIndex >= 0 && e.NewItems is { Count: 1 } && e.NewItems[0] is MediaFieldMappingRule added:
+                FieldCorrectionRules.Insert(e.NewStartingIndex,
+                    new MediaFieldRuleItemViewModel(added, _localizationService));
+                break;
+
+            case NotifyCollectionChangedAction.Remove
+                when e.OldStartingIndex >= 0 && e.OldStartingIndex < FieldCorrectionRules.Count:
+                FieldCorrectionRules[e.OldStartingIndex].Detach();
+                FieldCorrectionRules.RemoveAt(e.OldStartingIndex);
+                break;
+
+            case NotifyCollectionChangedAction.Move
+                when e.OldStartingIndex >= 0 && e.NewStartingIndex >= 0:
+                FieldCorrectionRules.Move(e.OldStartingIndex, e.NewStartingIndex);
+                break;
+
+            default:
+                // Reset（导入、清空、恢复默认）等操作直接整体重建
+                RefreshFieldCorrectionRules();
+                return;
+        }
+
+        RefreshFieldCorrectionPreview();
     }
 
     private void FieldMappingRules_ItemPropertyChanged(object? sender, ItemPropertyChangedEventArgs e)
@@ -300,6 +333,7 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
 
     /// <summary>
     /// 用当前播放器上报的原始字段演示规则效果；没有正在播放的歌曲时使用示例数据。
+    /// 规则可能有成千上万条，试算放到后台线程并做防抖，避免切歌时卡住界面。
     /// </summary>
     public void RefreshFieldCorrectionPreview()
     {
@@ -320,17 +354,36 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
             album = GetFallbackString("MediaFieldPreviewSampleAlbum", "Sample Album - EP");
         }
 
-        var corrected = MediaFieldCorrectionEngine.Apply(
-            _fieldCorrectionProvider?.FieldMappingRules, title, artist, album);
+        // 快照在界面线程取，后台线程只读快照
+        List<MediaFieldMappingRule>? rules = null;
+        try
+        {
+            rules = _fieldCorrectionProvider?.FieldMappingRules.ToList();
+        }
+        catch (InvalidOperationException)
+        {
+        }
 
-        var rows = new List<string>();
-        AppendPreviewRow(rows, MediaField.Title, title, corrected.Title);
-        AppendPreviewRow(rows, MediaField.Artist, artist, corrected.Artist);
-        AppendPreviewRow(rows, MediaField.Album, album, corrected.Album);
+        var version = Interlocked.Increment(ref _fieldCorrectionPreviewVersion);
 
-        FieldCorrectionPreviewText = rows.Count > 0
-            ? string.Join(Environment.NewLine, rows)
-            : GetFallbackString("MediaFieldPreviewNoChange", "No field changed");
+        _ = _fieldCorrectionPreviewDebouncer.RunAsync(() =>
+        {
+            var corrected = MediaFieldCorrectionEngine.Apply(rules, title, artist, album);
+
+            _appUiThreadProvider.Execute(() =>
+            {
+                if (Interlocked.Read(ref _fieldCorrectionPreviewVersion) != version) return;
+
+                var rows = new List<string>();
+                AppendPreviewRow(rows, MediaField.Title, title, corrected.Title);
+                AppendPreviewRow(rows, MediaField.Artist, artist, corrected.Artist);
+                AppendPreviewRow(rows, MediaField.Album, album, corrected.Album);
+
+                FieldCorrectionPreviewText = rows.Count > 0
+                    ? string.Join(Environment.NewLine, rows)
+                    : GetFallbackString("MediaFieldPreviewNoChange", "No field changed");
+            });
+        }, 150);
     }
 
     private void AppendPreviewRow(List<string> rows, MediaField field, string? raw, string? corrected)
@@ -350,23 +403,51 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
 
     public void RefreshFieldCorrectionRules()
     {
+        var providerRules = _fieldCorrectionProvider?.FieldMappingRules;
+
+        // 拖拽排序等场景下镜像列表已经与配置一致，不必重建（避免长列表回到顶部）
+        if (providerRules != null &&
+            providerRules.Count == FieldCorrectionRules.Count &&
+            providerRules.SequenceEqual(FieldCorrectionRules.Select(x => x.Rule)))
+        {
+            RefreshFieldCorrectionPreview();
+            return;
+        }
+
         foreach (var item in FieldCorrectionRules)
         {
             item.Detach();
         }
 
-        FieldCorrectionRules.Clear();
+        var items = new List<MediaFieldRuleItemViewModel>();
 
-        if (_fieldCorrectionProvider != null)
+        if (providerRules != null)
         {
-            foreach (var rule in _fieldCorrectionProvider.FieldMappingRules)
+            foreach (var rule in providerRules)
             {
-                FieldCorrectionRules.Add(new MediaFieldRuleItemViewModel(rule, _localizationService));
+                items.Add(new MediaFieldRuleItemViewModel(rule, _localizationService));
             }
         }
 
-        HasFieldCorrectionRules = FieldCorrectionRules.Count > 0;
+        // 一次 Reset，避免大批量规则时每个元素都通知界面
+        FieldCorrectionRules.ReplaceAll(items);
+
         RefreshFieldCorrectionPreview();
+    }
+
+    private void FieldCorrectionRules_CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
+    {
+        UpdateFieldCorrectionRuleCount();
+    }
+
+    private void UpdateFieldCorrectionRuleCount()
+    {
+        HasFieldCorrectionRules = FieldCorrectionRules.Count > 0;
+
+        var template = _localizationService.GetLocalizedString("MediaFieldCorrectionRuleCount");
+        FieldCorrectionRuleCountText = string.IsNullOrEmpty(template)
+            ? FieldCorrectionRules.Count.ToString()
+            : string.Format(template, FieldCorrectionRules.Count);
     }
 
     public MediaFieldMappingRule CreateFieldCorrectionRule()
@@ -416,7 +497,7 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
 
     public void ClearFieldCorrectionRules()
     {
-        _fieldCorrectionProvider?.FieldMappingRules.Clear();
+        _fieldCorrectionProvider?.FieldMappingRules.ReplaceAll([]);
     }
 
     /// <summary>
@@ -427,14 +508,13 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
         var provider = _fieldCorrectionProvider;
         if (provider == null) return;
 
-        provider.FieldMappingRules.Clear();
-
         if (PlayerIdHelper.IsAppleMusic(provider.Provider))
         {
-            foreach (var rule in MediaFieldCorrectionPresets.CreateAppleMusicRules())
-            {
-                provider.FieldMappingRules.Add(rule);
-            }
+            provider.FieldMappingRules.ReplaceAll(MediaFieldCorrectionPresets.CreateAppleMusicRules());
+        }
+        else
+        {
+            provider.FieldMappingRules.ReplaceAll([]);
         }
     }
 
@@ -450,11 +530,7 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
         if (ordered.Count != provider.FieldMappingRules.Count) return;
         if (ordered.SequenceEqual(provider.FieldMappingRules)) return;
 
-        provider.FieldMappingRules.Clear();
-        foreach (var rule in ordered)
-        {
-            provider.FieldMappingRules.Add(rule);
-        }
+        provider.FieldMappingRules.ReplaceAll(ordered);
     }
 
     private void MediaSourceProvidersInfo_CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
@@ -577,19 +653,27 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
         try
         {
             var json = await File.ReadAllTextAsync(filePath);
-            var package = JsonSerializer.Deserialize<MediaFieldRulePackage>(json, _fieldRulePackageJsonOptions);
 
-            if (package?.Rules is not { Count: > 0 })
+            // 反序列化和克隆都放到后台，几千条规则也不会卡住界面
+            var imported = await Task.Run(() =>
+            {
+                var package = JsonSerializer.Deserialize<MediaFieldRulePackage>(json, _fieldRulePackageJsonOptions);
+                if (package?.Rules is not { Count: > 0 }) return null;
+
+                return package.Rules.Select(rule => rule.Clone()).ToList();
+            });
+
+            if (imported == null)
             {
                 _globalToastProvider.Show("Error", null, MessageSeverity.Error);
                 return;
             }
 
-            provider.FieldMappingRules.Clear();
-            foreach (var rule in package.Rules)
-            {
-                provider.FieldMappingRules.Add(rule.Clone());
-            }
+            // 一次 Reset 替换全部规则，避免逐条通知触发全量重建
+            provider.FieldMappingRules.ReplaceAll(imported);
+
+            // 后台预热图案缓存，避免第一次切歌时才集中解析大量正则
+            _ = Task.Run(() => MediaFieldCorrectionEngine.WarmUp(imported));
 
             _globalToastProvider.Show("ActionCompleted", null, MessageSeverity.Success);
         }
