@@ -126,8 +126,12 @@ public partial class MediaFolder : ObservableObject
         get
         {
             if (IsLocal) return UriPath;
-            return
-                $"{UriScheme}://{UriHost}{(UriPort > 0 ? ":" + UriPort : "")}/{UriPath?.TrimStart('/', '\\')} {(string.IsNullOrEmpty(UserName) ? "" : $"({UserName})")}";
+
+            var path = UriPath?.Replace("\\", "/").TrimStart('/', '\\');
+            var summary =
+                $"{UriScheme}://{UriHost}{(UriPort > 0 ? ":" + UriPort : "")}/{path}";
+
+            return string.IsNullOrEmpty(UserName) ? summary : $"{summary} ({UserName})";
         }
     }
 

@@ -100,13 +100,16 @@ public static class LyricsDataExtensions
 
         public LyricsLine? GetLyricsLine(double sec)
         {
-            for (var i = 0; i < lyricsData.LyricsLines.Count; i++)
+            var timeMs = sec * 1000;
+            LyricsLine? result = null;
+
+            foreach (var line in lyricsData.LyricsLines)
             {
-                var line = lyricsData.LyricsLines[i];
-                if (line.StartMs > sec * 1000) return lyricsData.LyricsLines.ElementAtOrDefault(i - 1);
+                if (line.StartMs > timeMs) break;
+                result = line;
             }
 
-            return null;
+            return result;
         }
     }
 
