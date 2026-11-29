@@ -26,7 +26,8 @@ public class TranslationService(ISettingsService settingsService, IPluginService
             throw new Exception(text + " is empty or null.");
         }
 
-        var originalLangTag = LanguageHelper.DetectLanguageTag(text);
+        // 与歌词解析保持同一策略：逐行检测后投票，避免整段混语言文本被 CLD3 判为不可靠
+        var originalLangTag = LanguageHelper.DetectLanguageTag(text.Split('\n'));
         if (originalLangTag == null || originalLangTag == targetLangTag)
         {
             return text; // No translation needed
