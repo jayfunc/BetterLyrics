@@ -19,7 +19,7 @@ public sealed partial class LyricsWindowSwitchWindow : BaseWindow
 {
     public LyricsWindowSwitchWindowViewModel ViewModel { get; } = Ioc.Default.GetRequiredService<LyricsWindowSwitchWindowViewModel>();
 
-    protected override IEnumerable<object> GetAdditionalTrackedViewModels() => [ViewModel];
+    protected override IEnumerable<object> GetAdditionalTrackedViewModels() => (object[])[ViewModel];
 
     public LyricsWindowSwitchWindow()
     {

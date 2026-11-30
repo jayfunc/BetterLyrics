@@ -5,7 +5,7 @@ using Windows.Foundation;
 
 namespace BetterLyrics.WinUI3.Converters;
 
-public class RectToMarginConverter : IValueConverter
+public partial class RectToMarginConverter : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, string language)
     {

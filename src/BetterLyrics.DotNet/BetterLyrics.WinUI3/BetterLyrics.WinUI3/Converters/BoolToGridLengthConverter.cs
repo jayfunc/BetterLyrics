@@ -4,7 +4,7 @@ using System;
 
 namespace BetterLyrics.WinUI3.Converters;
 
-public class BoolToGridLengthConverter : IValueConverter
+public partial class BoolToGridLengthConverter : IValueConverter
 {
     public GridLength TrueValue { get; set; } = new GridLength(1, GridUnitType.Star);
     public GridLength FalseValue { get; set; } = new GridLength(0);

@@ -3,7 +3,7 @@ using System;
 
 namespace BetterLyrics.WinUI3.Converters;
 
-public sealed class DateTimeToStringConverter : IValueConverter
+public sealed partial class DateTimeToStringConverter : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, string language)
     {

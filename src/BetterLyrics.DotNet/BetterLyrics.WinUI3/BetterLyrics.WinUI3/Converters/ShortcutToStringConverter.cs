@@ -4,7 +4,7 @@ using System.Collections.Generic;
 
 namespace BetterLyrics.WinUI3.Converters;
 
-public class ShortcutToStringConverter : IValueConverter
+public partial class ShortcutToStringConverter : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, string language)
     {

@@ -3,7 +3,7 @@ using System;
 
 namespace BetterLyrics.WinUI3.Converters;
 
-public class IntToDoubleConverter : IValueConverter
+public partial class IntToDoubleConverter : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, string language)
     {

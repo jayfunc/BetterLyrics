@@ -3,7 +3,7 @@ using System;
 
 namespace BetterLyrics.WinUI3.Converters;
 
-public class BoolToPartialOpacityConverter : IValueConverter
+public partial class BoolToPartialOpacityConverter : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, string language)
     {
