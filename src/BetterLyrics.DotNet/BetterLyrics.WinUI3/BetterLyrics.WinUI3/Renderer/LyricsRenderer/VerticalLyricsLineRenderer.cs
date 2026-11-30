@@ -59,6 +59,29 @@ public class VerticalLyricsLineRenderer : LyricsLineRendererBase
         };
     }
 
+    protected override void DrawGradientSegments(CanvasDrawingSession ds, Rect rect, float progress,
+        float fadeWidth, CanvasSolidColorBrush playedBrush, CanvasSolidColorBrush unplayedBrush,
+        CanvasLinearGradientBrush fadeBrush)
+    {
+        var playedEnd = (float)(rect.Y + rect.Height * progress);
+        var fadeEnd = (float)(playedEnd + rect.Height * fadeWidth);
+        var visibleFadeEnd = (float)Math.Min(rect.Bottom, fadeEnd);
+
+        if (playedEnd > rect.Y)
+            ds.FillRectangle(new Rect(rect.X, rect.Y, rect.Width, playedEnd - rect.Y), playedBrush);
+
+        if (visibleFadeEnd > playedEnd)
+        {
+            fadeBrush.StartPoint = new Vector2((float)rect.X, playedEnd);
+            fadeBrush.EndPoint = new Vector2((float)rect.X, fadeEnd);
+            ds.FillRectangle(new Rect(rect.X, playedEnd, rect.Width, visibleFadeEnd - playedEnd), fadeBrush);
+        }
+
+        if (rect.Bottom > visibleFadeEnd)
+            ds.FillRectangle(new Rect(rect.X, visibleFadeEnd, rect.Width, rect.Bottom - visibleFadeEnd),
+                unplayedBrush);
+    }
+
     protected override Rect GetPlayedCharCropRect(Rect sourceCharRect, double progressPlayed)
     {
         // 竖排：裁剪高度的进度

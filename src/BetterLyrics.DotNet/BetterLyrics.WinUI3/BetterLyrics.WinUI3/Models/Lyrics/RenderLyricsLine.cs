@@ -3,13 +3,16 @@ using BetterLyrics.Core.Enums;
 using BetterLyrics.Core.Models.Lyrics;
 using BetterLyrics.WinUI3.Extensions;
 using Microsoft.Graphics.Canvas;
+using Microsoft.Graphics.Canvas.Brushes;
 using Microsoft.Graphics.Canvas.Effects;
 using Microsoft.Graphics.Canvas.Geometry;
 using Microsoft.Graphics.Canvas.Text;
 using Microsoft.Graphics.Canvas.UI.Xaml;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
+using Windows.UI;
 
 namespace BetterLyrics.WinUI3.Models.Lyrics;
 
@@ -41,6 +44,81 @@ public class RenderLyricsLine : BaseRenderLyricsLine
     public CanvasTextLayoutRegion[]? PrimaryTextRegions { get; private set; }
 
     public RenderLyricsRegion[]? RenderLyricsRegions { get; private set; }
+
+    private readonly CachedImageEffects?[] _textEffects = new CachedImageEffects?[3];
+
+    private CanvasDevice? _gradientBrushDevice;
+    private CanvasSolidColorBrush? _playedFillBrush;
+    private CanvasSolidColorBrush? _unplayedFillBrush;
+    private CanvasSolidColorBrush? _playedStrokeBrush;
+    private CanvasSolidColorBrush? _unplayedStrokeBrush;
+
+    internal CanvasSolidColorBrush PlayedFillBrush => _playedFillBrush!;
+    internal CanvasSolidColorBrush UnplayedFillBrush => _unplayedFillBrush!;
+    internal CanvasSolidColorBrush PlayedStrokeBrush => _playedStrokeBrush!;
+    internal CanvasSolidColorBrush UnplayedStrokeBrush => _unplayedStrokeBrush!;
+
+    internal void EnsureGradientBrushes(ICanvasResourceCreator resourceCreator, CanvasDevice device)
+    {
+        if (ReferenceEquals(_gradientBrushDevice, device) && _playedFillBrush != null) return;
+
+        DisposeGradientBrushes();
+        _gradientBrushDevice = device;
+
+        var transparent = Color.FromArgb(0, 0, 0, 0);
+        _playedFillBrush = new CanvasSolidColorBrush(resourceCreator, transparent);
+        _unplayedFillBrush = new CanvasSolidColorBrush(resourceCreator, transparent);
+        _playedStrokeBrush = new CanvasSolidColorBrush(resourceCreator, transparent);
+        _unplayedStrokeBrush = new CanvasSolidColorBrush(resourceCreator, transparent);
+    }
+
+    internal CachedImageEffects GetTextEffects(TextEffectSlot slot, CanvasDevice device)
+    {
+        var index = (int)slot;
+        var cache = _textEffects[index];
+
+        if (cache == null || !cache.MatchesDevice(device))
+        {
+            cache?.Dispose();
+            cache = new CachedImageEffects();
+            cache.SetDevice(device);
+            _textEffects[index] = cache;
+        }
+
+        return cache;
+    }
+
+    internal void ReleasePlayedGradientBrushes()
+    {
+        DisposeGradientBrushes();
+
+        if (RenderLyricsRegions == null) return;
+        foreach (var region in RenderLyricsRegions)
+            region?.ReleaseFadeBrushes();
+    }
+
+    private void DisposeGradientBrushes()
+    {
+        _playedFillBrush?.Dispose();
+        _unplayedFillBrush?.Dispose();
+        _playedStrokeBrush?.Dispose();
+        _unplayedStrokeBrush?.Dispose();
+
+        _playedFillBrush = null;
+        _unplayedFillBrush = null;
+        _playedStrokeBrush = null;
+        _unplayedStrokeBrush = null;
+        _gradientBrushDevice = null;
+    }
+
+    private void DisposeTextEffects()
+    {
+        for (var i = 0; i < _textEffects.Length; i++)
+        {
+            _textEffects[i]?.Dispose();
+            _textEffects[i] = null;
+        }
+    }
 
     /// <summary>
     /// 空行：用于占位一段没有歌词的间隙（播放时显示呼吸圆点）
@@ -302,5 +380,7 @@ public class RenderLyricsLine : BaseRenderLyricsLine
 
         DisposeRenderLyricsRegions();
         DisposePrimaryRenderCharsEffects();
+        DisposeGradientBrushes();
+        DisposeTextEffects();
     }
 }
