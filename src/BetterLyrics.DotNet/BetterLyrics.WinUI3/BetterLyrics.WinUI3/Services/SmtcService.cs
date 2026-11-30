@@ -6,6 +6,7 @@ using BetterLyrics.Core.Interfaces.Services;
 using BetterLyrics.Core.Models;
 using BetterLyrics.Core.Models.Entities;
 using CommunityToolkit.Mvvm.ComponentModel;
+using FFmpegInteropX;
 using Microsoft.Extensions.Logging;
 using MimeMapping;
 using System;
@@ -14,6 +15,7 @@ using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.IO;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Timers;
 using Windows.Media;
@@ -48,6 +50,11 @@ public partial class SmtcService : ObservableObject, ISmtcService
     private readonly List<int> _shuffleOrder = [];
     private int _shufflePointer = -1;
     private MediaPlaybackItem? _currentPlaybackItem;
+    private bool _currentItemUsesFFmpeg;
+    private FFmpegPlaybackSource? _ffmpegPlaybackSource;
+    private int _loadGeneration;
+    private int _pendingLoadIndex = -1;
+    private bool _nativeFallbackAttempted;
     private TimeSpan? _positionToRestoreOnMediaOpened;
 
     public bool IsVolumeRestored { get; set; }
@@ -149,6 +156,11 @@ public partial class SmtcService : ObservableObject, ISmtcService
         _positionTimer.Stop();
         _positionToRestoreOnMediaOpened = null;
 
+        // 取消尚未完成的 FFmpeg 异步加载
+        _loadGeneration++;
+        _pendingLoadIndex = -1;
+        _nativeFallbackAttempted = false;
+
         var mediaPlayer = _mediaPlayer;
 
         // 空闲的 MediaPlayer 不持有音轨，也就不会注册 SMTC 会话，此时无需重建实例
@@ -177,26 +189,179 @@ public partial class SmtcService : ObservableObject, ISmtcService
         var queueItem = TrackPlayingQueue[index];
         PlayingTrack = queueItem.Track;
 
+        _nativeFallbackAttempted = false;
+        _pendingLoadIndex = index;
+
+        var targetPosition = recoverPlaybackPosition ? PlaybackState.PlaybackPosition : (TimeSpan?)null;
+        var generation = ++_loadGeneration;
+
+        _ = LoadAndPlayTrackWithFFmpegAsync(index, generation, targetPosition);
+    }
+
+    /// <summary>
+    /// 内置引擎默认使用 FFmpegInteropX 解码（覆盖面比系统解码器广得多）；
+    /// 只有 FFmpeg 无法打开/解码时才回退到 Media Foundation。
+    /// </summary>
+    private async Task LoadAndPlayTrackWithFFmpegAsync(int index, int generation, TimeSpan? targetPosition)
+    {
+        FFmpegPlaybackSource? ffmpegSource = null;
+        var adopted = false;
+
+        try
+        {
+            var queueItem = TrackPlayingQueue[index];
+
+            ffmpegSource = await Task.Run(() => CreateFFmpegPlaybackSourceAsync(queueItem.Track));
+
+            if (IsStaleLoad(generation)) return;
+
+            var item = ffmpegSource.PlaybackItem;
+            var source = ffmpegSource;
+
+            await _appUIThreadProvider.RunAsync(() =>
+            {
+                if (IsStaleLoad(generation)) return;
+
+                _pendingLoadIndex = -1;
+                UpdateItemDisplayProperties(item, queueItem.Track);
+                SetMediaPlayerSource(item, source, targetPosition);
+
+                _mediaPlayer!.Play();
+                EnsureVolumeApplied();
+                adopted = true;
+            });
+
+            if (adopted) ffmpegSource = null;
+        }
+        catch (Exception ex)
+        {
+            if (!IsStaleLoad(generation))
+            {
+                _logger.LogWarning(ex, "FFmpeg playback failed for {Title}; falling back to the system decoder.",
+                    PlayingTrack?.Title);
+
+                await _appUIThreadProvider.RunAsync(() =>
+                {
+                    if (IsStaleLoad(generation)) return;
+                    _pendingLoadIndex = -1;
+                    PlayNativeFallback(index, targetPosition);
+                });
+            }
+        }
+        finally
+        {
+            ffmpegSource?.Dispose();
+        }
+    }
+
+    private async Task<FFmpegPlaybackSource> CreateFFmpegPlaybackSourceAsync(ExtendedTrack track)
+    {
+        Stream? stream = null;
+        IUnifiedFileSystem? provider = null;
+        IRandomAccessStream? randomAccessStream = null;
+        FFmpegMediaSource? mediaSource = null;
+
+        try
+        {
+            (stream, provider) = await OpenTrackStreamAsync(track);
+
+            randomAccessStream = stream.AsRandomAccessStream();
+            mediaSource = await FFmpegMediaSource.CreateFromStreamAsync(randomAccessStream);
+
+            var item = mediaSource.CreateMediaPlaybackItem();
+            LogFFmpegStreamInfo(mediaSource, track);
+
+            var result = new FFmpegPlaybackSource(mediaSource, item, stream, provider, randomAccessStream);
+
+            // 所有权移交给 FFmpegPlaybackSource
+            mediaSource = null;
+            randomAccessStream = null;
+            stream = null;
+            provider = null;
+
+            return result;
+        }
+        finally
+        {
+            if (mediaSource != null) { try { mediaSource.Dispose(); } catch { } }
+            if (randomAccessStream != null) { try { randomAccessStream.Dispose(); } catch { } }
+            if (stream != null) { try { stream.Dispose(); } catch { } }
+            if (provider != null) { try { provider.Dispose(); } catch { } }
+        }
+    }
+
+    private void PlayNativeFallback(int index, TimeSpan? targetPosition)
+    {
+        if (_nativeFallbackAttempted) return;
+        _nativeFallbackAttempted = true;
+
+        if (index < 0 || index >= TrackPlayingQueue.Count) return;
+
+        try
+        {
+            var queueItem = TrackPlayingQueue[index];
+            _logger.LogInformation("Using the system decoder for {Title}.", queueItem.Track.Title);
+
+            var item = CreatePlaybackItem(queueItem);
+            UpdateItemDisplayProperties(item, queueItem.Track);
+            SetMediaPlayerSource(item, null, targetPosition);
+
+            _mediaPlayer!.Play();
+            EnsureVolumeApplied();
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "System decoder fallback failed for {Title}.", PlayingTrack?.Title);
+        }
+    }
+
+    /// <summary>
+    /// 直接替换 Source 可以避免出现"Source 为空"的中间态，让 SMTC 会话一直挂着最新音轨。
+    /// 切换完成后再释放旧音源，避免正在播放的对象被提前销毁。
+    /// </summary>
+    private void SetMediaPlayerSource(MediaPlaybackItem item, FFmpegPlaybackSource? ffmpegSource,
+        TimeSpan? targetPosition)
+    {
         var mediaPlayer = GetOrCreateMediaPlayer();
 
         var previousItem = _currentPlaybackItem;
-        _currentPlaybackItem = CreatePlaybackItem(queueItem);
-        UpdateItemDisplayProperties(_currentPlaybackItem, queueItem.Track);
+        var previousUsesFFmpeg = _currentItemUsesFFmpeg;
+        var previousFFmpegSource = _ffmpegPlaybackSource;
 
-        _positionToRestoreOnMediaOpened = recoverPlaybackPosition ? PlaybackState.PlaybackPosition : null;
+        _currentPlaybackItem = item;
+        _currentItemUsesFFmpeg = ffmpegSource != null;
+        _ffmpegPlaybackSource = ffmpegSource;
+        _positionToRestoreOnMediaOpened = targetPosition;
 
         mediaPlayer.SystemMediaTransportControls.IsEnabled = true;
-        mediaPlayer.Source = _currentPlaybackItem;
+        mediaPlayer.Source = item;
 
-        if (previousItem != null)
+        if (previousItem == null) return;
+
+        if (previousUsesFFmpeg) previousFFmpegSource?.Dispose();
+        else DisposeNativePlaybackItem(previousItem);
+
+        GC.Collect(1, GCCollectionMode.Optimized);
+    }
+
+    private bool IsStaleLoad(int generation) => generation != Volatile.Read(ref _loadGeneration);
+
+    private void LogFFmpegStreamInfo(FFmpegMediaSource mediaSource, ExtendedTrack track)
+    {
+        try
         {
-            // 直接替换 Source 可以避免出现"Source 为空"的中间态，让 SMTC 会话一直挂着最新音轨
-            DisposePlaybackItem(previousItem);
-            GC.Collect(1, GCCollectionMode.Optimized);
-        }
+            var audioStream = mediaSource.CurrentAudioStream;
+            if (audioStream == null) return;
 
-        mediaPlayer.Play();
-        EnsureVolumeApplied();
+            _logger.LogInformation(
+                "Decoding {Title} with FFmpeg: {Codec}, {SampleRate} Hz, {Channels} ch, {Bitrate} bit/s.",
+                track.Title, audioStream.CodecName, audioStream.SampleRate, audioStream.Channels,
+                audioStream.Bitrate);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogDebug(ex, "Failed to read the FFmpeg stream information.");
+        }
     }
 
     private void MediaPlayer_MediaOpened(MediaPlayer sender, object args)
@@ -221,9 +386,52 @@ public partial class SmtcService : ObservableObject, ISmtcService
 
     private void MediaPlayer_MediaFailed(MediaPlayer sender, MediaPlayerFailedEventArgs args)
     {
+        var error = args.Error;
+        var errorMessage = args.ErrorMessage;
+        var extendedErrorCode = args.ExtendedErrorCode;
+        var failedItem = _currentPlaybackItem;
+
+        _appUIThreadProvider.Execute(() => HandleMediaFailed(sender, failedItem, error, errorMessage,
+            extendedErrorCode));
+    }
+
+    private void HandleMediaFailed(MediaPlayer sender, MediaPlaybackItem? failedItem, MediaPlayerError error,
+        string? errorMessage, Exception? extendedErrorCode)
+    {
         _logger.LogError("Media playback failed. Error: {Error}; message: {ErrorMessage}; extended code: {ExtendedErrorCode}.",
-            args.Error, args.ErrorMessage, args.ExtendedErrorCode);
+            error, errorMessage, extendedErrorCode);
+
+        if (!ReferenceEquals(sender, _mediaPlayer) || failedItem == null ||
+            !ReferenceEquals(failedItem, _currentPlaybackItem)) return;
+
         _positionToRestoreOnMediaOpened = null;
+
+        // 新的音源仍在加载时，忽略旧音源的失败回调
+        if (_pendingLoadIndex >= 0) return;
+
+        // 只有 FFmpeg 音源失败时才尝试系统解码器；系统解码器失败则沿用原有的错误处理
+        if (!_currentItemUsesFFmpeg) return;
+        if (_nativeFallbackAttempted || _currentIndex < 0 || _currentIndex >= TrackPlayingQueue.Count) return;
+
+        var position = TryGetPlaybackPosition(sender);
+        var index = _currentIndex;
+
+        _loadGeneration++;
+        _pendingLoadIndex = -1;
+
+        PlayNativeFallback(index, position);
+    }
+
+    private static TimeSpan? TryGetPlaybackPosition(MediaPlayer mediaPlayer)
+    {
+        try
+        {
+            return mediaPlayer.PlaybackSession.Position;
+        }
+        catch
+        {
+            return null;
+        }
     }
 
     private void CommandManager_NextReceived(MediaPlaybackCommandManager sender,
@@ -270,13 +478,20 @@ public partial class SmtcService : ObservableObject, ISmtcService
         if (_currentPlaybackItem == null) return;
 
         var item = _currentPlaybackItem;
-        _currentPlaybackItem = null;
+        var usesFFmpeg = _currentItemUsesFFmpeg;
+        var ffmpegSource = _ffmpegPlaybackSource;
 
-        DisposePlaybackItem(item);
+        _currentPlaybackItem = null;
+        _currentItemUsesFFmpeg = false;
+        _ffmpegPlaybackSource = null;
+
+        if (usesFFmpeg) ffmpegSource?.Dispose();
+        else DisposeNativePlaybackItem(item);
+
         GC.Collect(1, GCCollectionMode.Optimized);
     }
 
-    private static void DisposePlaybackItem(MediaPlaybackItem item)
+    private static void DisposeNativePlaybackItem(MediaPlaybackItem item)
     {
         try
         {
@@ -323,7 +538,7 @@ public partial class SmtcService : ObservableObject, ISmtcService
 
         ApplyPlaybackOrder(musicGallerySettings.PlaybackOrder);
 
-        if (_currentPlaybackItem != null && PlayingTrack != null)
+        if ((_currentPlaybackItem != null || _pendingLoadIndex >= 0) && PlayingTrack != null)
         {
             var existingItem = TrackPlayingQueue.FirstOrDefault(x => x.Track.Uri == PlayingTrack.Uri);
             if (existingItem != null)
@@ -336,7 +551,7 @@ public partial class SmtcService : ObservableObject, ISmtcService
                 // 这里同步给 PlayingTrack，否则界面会一直绑定在旧数据上（例如封面一直是占位图）。
                 PlayingTrack = existingItem.Track;
 
-                if (allowAutoPlay && musicGallerySettings.AutoPlay && !IsPlaying)
+                if (allowAutoPlay && musicGallerySettings.AutoPlay && !IsPlaying && _pendingLoadIndex < 0)
                 {
                     _mediaPlayer?.Play();
                     EnsureVolumeApplied();
@@ -426,6 +641,9 @@ public partial class SmtcService : ObservableObject, ISmtcService
 
     public void Play()
     {
+        // FFmpeg 异步加载期间无需重复挂载，加载完成后会自动开始播放
+        if (_pendingLoadIndex >= 0 && _pendingLoadIndex == _currentIndex) return;
+
         // 音轨是懒加载的（见 UpdatePlaybackListAsync），恢复队列后第一次播放时在这里挂上音轨
         if (_currentIndex >= 0 && _currentIndex < TrackPlayingQueue.Count &&
             (_mediaPlayer == null || _mediaPlayer.Source == null))
@@ -455,6 +673,9 @@ public partial class SmtcService : ObservableObject, ISmtcService
         {
             try
             {
+                // 新音源还在 FFmpeg 解码中，此时播放器仍挂着上一首（已暂停），不能读取它的位置
+                if (_pendingLoadIndex >= 0) return PlaybackState.PlaybackPosition;
+
                 var mediaPlayer = _mediaPlayer;
                 return mediaPlayer == null || mediaPlayer.Source == null
                     ? PlaybackState.PlaybackPosition
@@ -674,6 +895,9 @@ public partial class SmtcService : ObservableObject, ISmtcService
     {
         try
         {
+            // 加载新音源期间播放器仍停留在上一首，保存位置会把上一首的进度写到新曲目上
+            if (_pendingLoadIndex >= 0) return;
+
             var mediaPlayer = _mediaPlayer;
             if (_currentPlaybackItem == null || PlayingTrack == null || mediaPlayer == null ||
                 mediaPlayer.Source == null) return;
@@ -920,49 +1144,11 @@ public partial class SmtcService : ObservableObject, ISmtcService
         Stream? sourceStream = null;
         try
         {
-            if (source.CustomProperties.TryGetValue("IsDisposed", out var d) && d is true)
-            {
-                return;
-            }
+            if (IsSourceDisposed(source)) return;
 
-            var track = queueItem.Track;
-            var uri = track.Uri;
+            (sourceStream, provider) = await OpenTrackStreamAsync(queueItem.Track);
 
-            var targetFolder = _settingsService.AppSettings.LocalMediaFolders.FirstOrDefault(f =>
-                track.Uri.StartsWith(f.GetStandardUri().AbsoluteUri, StringComparison.OrdinalIgnoreCase));
-            if (targetFolder == null) throw new FileNotFoundException(null, track.Uri.ToDecodedAbsoluteUri());
-
-            provider = targetFolder.CreateFileSystem();
-            if (provider == null) throw new IOException($"Failed to create file system for '{targetFolder.Name ?? targetFolder.UriPath}'.");
-            await provider.ConnectAsync();
-
-            var fileCacheStub = new FilesIndexItem { Uri = uri };
-            sourceStream = await _fileSystemService.OpenFileAsync(provider, fileCacheStub);
-            if (sourceStream == null)
-            {
-                throw new FileNotFoundException(null, uri);
-            }
-
-            if (!sourceStream.CanSeek)
-            {
-                var tempFile = Path.Combine(Path.GetTempPath(), $"BetterLyrics_stream_{Guid.NewGuid():N}.tmp");
-                FileStream? tempStream = null;
-                try
-                {
-                    tempStream = new FileStream(tempFile, FileMode.Create, FileAccess.ReadWrite, FileShare.None, 4096, FileOptions.DeleteOnClose);
-                    await sourceStream.CopyToAsync(tempStream);
-                    tempStream.Position = 0;
-                    sourceStream.Dispose();
-                    sourceStream = tempStream;
-                }
-                catch
-                {
-                    tempStream?.Dispose();
-                    throw;
-                }
-            }
-
-            if (source.CustomProperties.TryGetValue("IsDisposed", out var d2) && d2 is true)
+            if (IsSourceDisposed(source))
             {
                 sourceStream.Dispose();
                 provider.Dispose();
@@ -974,8 +1160,7 @@ public partial class SmtcService : ObservableObject, ISmtcService
             source.CustomProperties["FileSystem"] = provider;
             source.CustomProperties["RandomAccessStream"] = ras;
 
-            args.SetStream(ras,
-                MimeUtility.GetMimeMapping(track.FileName));
+            args.SetStream(ras, MimeUtility.GetMimeMapping(queueItem.Track.FileName));
         }
         catch (Exception ex)
         {
@@ -998,6 +1183,96 @@ public partial class SmtcService : ObservableObject, ISmtcService
         finally
         {
             deferral.Complete();
+        }
+    }
+
+    private static bool IsSourceDisposed(MediaSource source) =>
+        source.CustomProperties.TryGetValue("IsDisposed", out var value) && value is true;
+
+    /// <summary>
+    /// 通过媒体库打开音轨流；不可定位的远端流会先落到临时文件，保证 FFmpeg 与系统解码器都能正常定位。
+    /// </summary>
+    private async Task<(Stream Stream, IUnifiedFileSystem FileSystem)> OpenTrackStreamAsync(ExtendedTrack track)
+    {
+        var targetFolder = _settingsService.AppSettings.LocalMediaFolders.FirstOrDefault(f =>
+            track.Uri.StartsWith(f.GetStandardUri().AbsoluteUri, StringComparison.OrdinalIgnoreCase));
+        if (targetFolder == null) throw new FileNotFoundException(null, track.Uri.ToDecodedAbsoluteUri());
+
+        var provider = targetFolder.CreateFileSystem();
+        if (provider == null)
+            throw new IOException($"Failed to create file system for '{targetFolder.Name ?? targetFolder.UriPath}'.");
+
+        Stream? stream = null;
+        var success = false;
+        try
+        {
+            await provider.ConnectAsync();
+
+            stream = await _fileSystemService.OpenFileAsync(provider, new FilesIndexItem { Uri = track.Uri });
+            if (stream == null) throw new FileNotFoundException(null, track.Uri);
+
+            if (!stream.CanSeek)
+            {
+                var tempFile = Path.Combine(Path.GetTempPath(), $"BetterLyrics_stream_{Guid.NewGuid():N}.tmp");
+                var tempStream = new FileStream(tempFile, FileMode.Create, FileAccess.ReadWrite, FileShare.None, 4096,
+                    FileOptions.DeleteOnClose);
+                try
+                {
+                    await stream.CopyToAsync(tempStream);
+                }
+                catch
+                {
+                    tempStream.Dispose();
+                    throw;
+                }
+
+                tempStream.Position = 0;
+                stream.Dispose();
+                stream = tempStream;
+            }
+
+            success = true;
+            return (stream, provider);
+        }
+        finally
+        {
+            if (!success)
+            {
+                stream?.Dispose();
+                provider.Dispose();
+            }
+        }
+    }
+
+    /// <summary>
+    /// 一次 FFmpeg 音源播放所需的全部资源，切歌/停止时统一释放。
+    /// </summary>
+    private sealed class FFmpegPlaybackSource(
+        FFmpegMediaSource mediaSource,
+        MediaPlaybackItem playbackItem,
+        Stream stream,
+        IUnifiedFileSystem fileSystem,
+        IRandomAccessStream randomAccessStream) : IDisposable
+    {
+        public MediaPlaybackItem PlaybackItem { get; } = playbackItem;
+
+        public void Dispose()
+        {
+            try
+            {
+                var source = PlaybackItem.Source;
+                if (source != null)
+                {
+                    source.CustomProperties["IsDisposed"] = true;
+                    source.Dispose();
+                }
+            }
+            catch { }
+
+            try { mediaSource.Dispose(); } catch { }
+            try { randomAccessStream.Dispose(); } catch { }
+            try { stream.Dispose(); } catch { }
+            try { fileSystem.Dispose(); } catch { }
         }
     }
 }
