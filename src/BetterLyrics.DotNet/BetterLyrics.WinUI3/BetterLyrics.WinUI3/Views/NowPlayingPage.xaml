@@ -9,7 +9,6 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:uc="using:BetterLyrics.WinUI3.Controls"
-    xmlns:ui="using:CommunityToolkit.WinUI"
     xmlns:views="using:BetterLyrics.WinUI3.Views"
     NavigationCacheMode="Disabled"
     mc:Ignorable="d">
@@ -57,42 +56,40 @@
                 SizeChanged="AlbumArtContainer_SizeChanged"
                 Visibility="Collapsed">
                 <Grid.ContextFlyout>
-                    <Flyout FlyoutPresenterStyle="{StaticResource FlyoutGhostStyle}">
-                        <StackPanel>
-                            <StackPanel Margin="16,8,16,4">
-                                <uc:PropertyRow
-                                    x:Uid="SettingsPageWidth"
-                                    Unit="px"
-                                    Value="{x:Bind ViewModel.MediaSessionsService.OriginalAlbumArtBytes, Mode=OneWay, Converter={StaticResource ByteArrayToImageSizeConverter}, ConverterParameter=Width}" />
-                                <uc:PropertyRow
-                                    x:Uid="SettingsPageHeight"
-                                    Unit="px"
-                                    Value="{x:Bind ViewModel.MediaSessionsService.OriginalAlbumArtBytes, Mode=OneWay, Converter={StaticResource ByteArrayToImageSizeConverter}, ConverterParameter=Height}" />
-                            </StackPanel>
-                            <Grid Margin="4,0,4,4" ColumnSpacing="4">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="*" />
-                                </Grid.ColumnDefinitions>
-                                <Button
-                                    Grid.Column="0"
-                                    HorizontalAlignment="Stretch"
-                                    HorizontalContentAlignment="Center"
-                                    Click="SaveAlbumArtButton_Click"
-                                    Content="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons},
-                                                          FontSize=16,
-                                                          Glyph=&#xE74E;}" />
-                                <Button
-                                    Grid.Column="1"
-                                    HorizontalAlignment="Stretch"
-                                    HorizontalContentAlignment="Center"
-                                    Click="CopyAlbumArtButton_Click"
-                                    Content="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons},
-                                                          FontSize=16,
-                                                          Glyph=&#xE8C8;}" />
-                            </Grid>
-                        </StackPanel>
-                    </Flyout>
+                    <CommandBarFlyout>
+                        <CommandBarFlyout.PrimaryCommands>
+                            <AppBarElementContainer Padding="12,0,2,0" VerticalContentAlignment="Center">
+                                <StackPanel Orientation="Horizontal" Spacing="16">
+                                    <uc:PropertyRow
+                                        x:Uid="SettingsPageWidth"
+                                        VerticalAlignment="Center"
+                                        Unit="px"
+                                        Value="{x:Bind ViewModel.MediaSessionsService.OriginalAlbumArtBytes, Mode=OneWay, Converter={StaticResource ByteArrayToImageSizeConverter}, ConverterParameter=Width}" />
+                                    <uc:PropertyRow
+                                        x:Uid="SettingsPageHeight"
+                                        VerticalAlignment="Center"
+                                        Unit="px"
+                                        Value="{x:Bind ViewModel.MediaSessionsService.OriginalAlbumArtBytes, Mode=OneWay, Converter={StaticResource ByteArrayToImageSizeConverter}, ConverterParameter=Height}" />
+                                </StackPanel>
+                            </AppBarElementContainer>
+                            <AppBarButton Click="SaveAlbumArtButton_Click">
+                                <ToolTipService.ToolTip>
+                                    <ToolTip x:Uid="LyricsSharePageSaveImage" />
+                                </ToolTipService.ToolTip>
+                                <AppBarButton.Icon>
+                                    <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" Glyph="&#xE74E;" />
+                                </AppBarButton.Icon>
+                            </AppBarButton>
+                            <AppBarButton Click="CopyAlbumArtButton_Click">
+                                <ToolTipService.ToolTip>
+                                    <ToolTip x:Uid="Copy" />
+                                </ToolTipService.ToolTip>
+                                <AppBarButton.Icon>
+                                    <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" Glyph="&#xE8C8;" />
+                                </AppBarButton.Icon>
+                            </AppBarButton>
+                        </CommandBarFlyout.PrimaryCommands>
+                    </CommandBarFlyout>
                 </Grid.ContextFlyout>
                 <!--  Auto 行 / 列需要内容尺寸，按封面原始尺寸报告等比缩放后的期望大小  -->
                 <uc:AlbumArtMeasurePlaceholder
