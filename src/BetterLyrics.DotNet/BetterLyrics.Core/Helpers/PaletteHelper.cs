@@ -5,6 +5,7 @@ using Impressionist.Helpers.Hct;
 using Impressionist.Quantizers;
 using Impressionist.Selectors;
 using SixLabors.ImageSharp;
+using SixLabors.ImageSharp.Formats;
 using SixLabors.ImageSharp.PixelFormats;
 using System.Numerics;
 
@@ -18,7 +19,10 @@ namespace BetterLyrics.Core.Helpers
             if (data == null || data.Length == 0) return pixels;
             return await Task.Run(() =>
             {
-                using (Image<Rgba32> image = Image.Load<Rgba32>(data))
+                const int paletteSampleSize = 256;
+
+                using (Image<Rgba32> image = Image.Load<Rgba32>(
+                           new DecoderOptions { TargetSize = new Size(paletteSampleSize, paletteSampleSize) }, data))
                 {
                     int width = image.Width;
                     int height = image.Height;

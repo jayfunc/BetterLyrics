@@ -37,6 +37,7 @@ using System.Collections.Specialized;
 using System.Diagnostics;
 using System.Linq;
 using System.Numerics;
+using System.Security.Cryptography;
 using System.Threading.Tasks;
 using Windows.Foundation;
 using Windows.Storage;
@@ -165,6 +166,10 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
     private readonly CoverBackgroundRenderer _coverRenderer = new();
 
     private int _coverReloadVersion;
+    private string? _lastAppliedCoverSignature;
+    private bool _coverReloadPending;
+    private bool _isInViewport = true;
+    private bool _coverOverlayWasEnabled;
 
     private readonly DesktopWallpaperBackgroundRenderer _desktopWallpaperRenderer = new();
     private readonly EdgeFadeMaskRenderer _edgeFadeMaskRenderer = new();
@@ -438,7 +443,7 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
 
                 // 息屏期间画布被暂停，期间收到的封面变更消息可能没有成功加载（或被跳过），
                 // 亮屏后主动重新加载一次封面，避免背景一直停留在旧封面。
-                if (isDisplayOn) _ = ReloadCoverResourcesAsync();
+                if (isDisplayOn) _ = ReloadCoverResourcesAsync(force: true);
             });
         }
     }
@@ -917,6 +922,13 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
         UpdateDesktopWallpaperSource(elapsedTime, lyricsBg.IsDesktopWallpaperOverlayEnabled);
 
         _coverRenderer.IsEnabled = lyricsBg.IsCoverOverlayEnabled;
+        if (_coverRenderer.IsEnabled && !_coverOverlayWasEnabled)
+        {
+            // 叠层从关闭切到开启时补回背景位图
+            _ = ReloadCoverResourcesAsync(force: true);
+        }
+
+        _coverOverlayWasEnabled = _coverRenderer.IsEnabled;
         _coverRenderer.Opacity = lyricsBg.CoverOverlayOpacity;
         _coverRenderer.BlurAmount = lyricsBg.CoverOverlayBlurAmount;
         _coverRenderer.Speed = lyricsBg.CoverOverlaySpeed;
@@ -989,7 +1001,7 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
 
         var tasks = new[]
         {
-            ReloadCoverResourcesAsync()
+            ReloadCoverResourcesAsync(force: true)
         };
         args.TrackAsyncAction(Task.WhenAll(tasks).AsAsyncAction());
 
@@ -1014,6 +1026,7 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
     protected override void OnLoaded()
     {
         _uiDispatcherQueue = DispatcherQueue;
+        EffectiveViewportChanged += OnEffectiveViewportChanged;
 
         _hdrPresenter = HdrLyricsPresenter.TryCreate(HdrPanel, XamlRoot.ContentIslandEnvironment.AppWindowId,
             (sender, ds, timing, gain) => DrawFrame(sender, ds, timing, gain));
@@ -1038,6 +1051,7 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
 
     protected override void OnUnloaded()
     {
+        EffectiveViewportChanged -= OnEffectiveViewportChanged;
         WeakReferenceMessenger.Default.UnregisterAll(this, GsmtcMessageToken.BuiltIn);
         _monitorProvider.DisplayStatusChanged -= PowerManager_DisplayStatusChanged;
 
@@ -1084,6 +1098,19 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
         _scrollChangedDebouncer.Dispose();
     }
 
+    private void OnEffectiveViewportChanged(FrameworkElement sender, EffectiveViewportChangedEventArgs args)
+    {
+        var isVisible = args.EffectiveViewport.Width > 0 && args.EffectiveViewport.Height > 0;
+        _isInViewport = isVisible;
+
+        // 被折叠 / 滚出视口期间跳过封面加载，重新可见时补一次
+        if (isVisible && _coverReloadPending)
+        {
+            _coverReloadPending = false;
+            _ = ReloadCoverResourcesAsync(force: true);
+        }
+    }
+
     // ====
 
     public void HandlePointerEntered(PointerRoutedEventArgs e)
@@ -1097,7 +1124,7 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
     public void RequestRedraw()
     {
         Canvas?.Invalidate();
-        _ = ReloadCoverResourcesAsync();
+        _ = ReloadCoverResourcesAsync(force: true);
     }
 
     public void HandlePointerExited(PointerRoutedEventArgs e)
@@ -2201,19 +2228,27 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
         else DispatcherQueue.TryEnqueue(() => AlbumArtNaturalSize = size);
     }
 
-    private async Task ReloadCoverResourcesAsync()
+    private async Task ReloadCoverResourcesAsync(bool force = false)
     {
         // 封面消息可能来自后台线程；CanvasBitmap 必须与画布控件在同一线程创建，
         // 否则跨线程使用画布设备会让显卡驱动在绘制时崩溃
         var uiDispatcher = _uiDispatcherQueue;
         if (uiDispatcher != null && !uiDispatcher.HasThreadAccess)
         {
-            uiDispatcher.TryEnqueue(() => _ = ReloadCoverResourcesAsync());
+            uiDispatcher.TryEnqueue(() => _ = ReloadCoverResourcesAsync(force));
             return;
         }
 
         var canvas = Canvas;
         if (canvas == null) return;
+
+        if (!force && !_isInViewport)
+        {
+            _coverReloadPending = true;
+            return;
+        }
+
+        _coverReloadPending = false;
 
         var reloadVersion = ++_coverReloadVersion;
 
@@ -2222,6 +2257,9 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
             if (canvas.Device == null) return;
 
             var imageBytes = _gsmtcService.AlbumArtBytes;
+            var signature = ComputeCoverSignature(imageBytes);
+            if (!force && signature == _lastAppliedCoverSignature) return;
+
             if (imageBytes == null || imageBytes.Length == 0)
             {
                 _coverRenderer.SetCoverBitmap(null);
@@ -2232,6 +2270,7 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
                 {
                     SetAlbumArtNaturalSize(placeholder.Size);
                     _albumArtRenderer.SetCoverBitmap(placeholder);
+                    _lastAppliedCoverSignature = signature;
                 }
                 else
                 {
@@ -2251,9 +2290,13 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
 
                 if (canvas.Device == null) return;
 
-                // 背景模糊与封面展示各持有一份位图，换图与释放节奏互不影响
+                // 背景模糊只在启用封面叠层时才需要第二份位图
+                var loadBackground = _lyricsWindowStatus?.LyricsBackgroundSettings.IsCoverOverlayEnabled == true;
+
                 localMemoryStream.Seek(0);
-                var backgroundBitmap = await CanvasBitmap.LoadAsync(canvas, localMemoryStream);
+                CanvasBitmap? backgroundBitmap = null;
+                if (loadBackground)
+                    backgroundBitmap = await CanvasBitmap.LoadAsync(canvas, localMemoryStream);
 
                 localMemoryStream.Seek(0);
                 var albumArtBitmap = await CanvasBitmap.LoadAsync(canvas, localMemoryStream);
@@ -2261,10 +2304,10 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
                 // 期间有更新的封面请求，或设备已被重建，丢弃这次结果，避免把旧设备的位图交给画布
                 if (reloadVersion != _coverReloadVersion ||
                     canvas.Device == null ||
-                    !ReferenceEquals(backgroundBitmap.Device, canvas.Device) ||
-                    !ReferenceEquals(albumArtBitmap.Device, canvas.Device))
+                    !ReferenceEquals(albumArtBitmap.Device, canvas.Device) ||
+                    (backgroundBitmap != null && !ReferenceEquals(backgroundBitmap.Device, canvas.Device)))
                 {
-                    backgroundBitmap.Dispose();
+                    backgroundBitmap?.Dispose();
                     albumArtBitmap.Dispose();
                     return;
                 }
@@ -2272,6 +2315,7 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
                 _coverRenderer.SetCoverBitmap(backgroundBitmap);
                 _albumArtRenderer.SetCoverBitmap(albumArtBitmap);
                 SetAlbumArtNaturalSize(albumArtBitmap.Size);
+                _lastAppliedCoverSignature = signature;
             }
         }
         catch (Exception ex)
@@ -2279,6 +2323,11 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
             Debug.WriteLine($"ReloadCoverResourcesAsync: {ex}");
         }
     }
+
+    private static string ComputeCoverSignature(byte[]? imageBytes) =>
+        imageBytes == null || imageBytes.Length == 0
+            ? ""
+            : Convert.ToHexString(SHA256.HashData(imageBytes));
 
     private async Task<CanvasBitmap?> LoadPlaceholderCoverAsync()
     {

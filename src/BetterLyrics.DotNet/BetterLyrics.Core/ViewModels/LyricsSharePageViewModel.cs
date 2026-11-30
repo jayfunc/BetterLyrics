@@ -281,7 +281,7 @@ public partial class LyricsSharePageViewModel : ObservableRecipient, ITransientV
         var (mappedTitle, mappedArtist, _) = await _songSearchMapService.GetMappingAsync(GSMTCService.CurrentSongInfo);
         CardData.Title = mappedTitle;
         CardData.Artist = mappedArtist;
-        CardData.CoverImageBytes = GSMTCService.AlbumArtBytes;
+        CardData.CoverImageBytes = GSMTCService.OriginalAlbumArtBytes ?? GSMTCService.AlbumArtBytes;
 
         var accentColors = await GSMTCService.GetAlbumArtAccentColorsAsync(PaletteGeneratorType.CelebiQuantizer, true);
         CardData.AccentCoverColor = accentColors.Count > 0 ? accentColors[0] : null;

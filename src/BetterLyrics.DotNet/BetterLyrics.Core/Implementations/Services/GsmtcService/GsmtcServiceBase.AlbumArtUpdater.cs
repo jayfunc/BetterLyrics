@@ -22,6 +22,12 @@ public abstract partial class GsmtcServiceBase : IGsmtcService
     [ObservableProperty]
     public partial byte[]? AlbumArtBytes { get; set; }
 
+    /// <summary>
+    /// 封面来源的原始字节（未降采样），用于显示原始尺寸与导出。
+    /// </summary>
+    [ObservableProperty]
+    public partial byte[]? OriginalAlbumArtBytes { get; set; }
+
     partial void OnAlbumArtBytesChanged(byte[]? value) =>
         SendMessage(new AlbumArtBytesChangedMessage(value));
 
@@ -183,11 +189,19 @@ public abstract partial class GsmtcServiceBase : IGsmtcService
     private async Task RefreshArtAlbumAsync(bool ignoreCache, CancellationToken token)
     {
         if (CurrentSongInfo != SongInfoExtensions.Placeholder)
-            AlbumArtBytes =
-                await Task.Run(
-                    async () => await _albumArtSearchService.SearchAsync(CurrentSongInfo, _smtcAlbumArtBuffer,
-                        ignoreCache, token), token);
+        {
+            var result = await Task.Run(
+                async () => await _albumArtSearchService.SearchAsync(CurrentSongInfo, _smtcAlbumArtBuffer,
+                    ignoreCache, token), token);
+
+            OriginalAlbumArtBytes = result?.OriginalBytes;
+            // 外部播放器/网络来源的封面尺寸不可控，统一降到屏幕级别后再交给 UI 与调色板
+            AlbumArtBytes = await AlbumArtImageHelper.DownscaleAsync(result?.DisplayBytes, token: token);
+        }
         else
+        {
+            OriginalAlbumArtBytes = null;
             AlbumArtBytes = null;
+        }
     }
 }

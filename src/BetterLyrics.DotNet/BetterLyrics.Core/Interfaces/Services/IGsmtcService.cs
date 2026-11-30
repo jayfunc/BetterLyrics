@@ -35,6 +35,11 @@ public interface IGsmtcService : INotifyPropertyChanged
 
     byte[]? AlbumArtBytes { get; }
 
+    /// <summary>
+    /// 封面来源的原始字节（未降采样），用于显示原始尺寸与导出。
+    /// </summary>
+    byte[]? OriginalAlbumArtBytes { get; }
+
     LyricsCacheItem? CurrentLyricsSearchResult { get; }
     Task PlayAsync();
     Task PauseAsync();

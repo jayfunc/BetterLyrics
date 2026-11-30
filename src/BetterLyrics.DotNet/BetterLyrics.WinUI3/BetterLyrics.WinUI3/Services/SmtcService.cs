@@ -52,6 +52,8 @@ public partial class SmtcService : ObservableObject, ISmtcService
     private MediaPlaybackItem? _currentPlaybackItem;
     private bool _currentItemUsesFFmpeg;
     private FFmpegPlaybackSource? _ffmpegPlaybackSource;
+    private readonly object _sourceGate = new();
+    private PendingPlaybackSource? _pendingPreviousSource;
     private int _loadGeneration;
     private int _pendingLoadIndex = -1;
     private bool _nativeFallbackAttempted;
@@ -155,6 +157,7 @@ public partial class SmtcService : ObservableObject, ISmtcService
     {
         _positionTimer.Stop();
         _positionToRestoreOnMediaOpened = null;
+        DisposePendingPreviousSource();
 
         // 取消尚未完成的 FFmpeg 异步加载
         _loadGeneration++;
@@ -324,6 +327,9 @@ public partial class SmtcService : ObservableObject, ISmtcService
     {
         var mediaPlayer = GetOrCreateMediaPlayer();
 
+        // 兜底释放上一次切换遗留的旧音源（例如新音源一直未触发 MediaOpened）
+        DisposePendingPreviousSource();
+
         var previousItem = _currentPlaybackItem;
         var previousUsesFFmpeg = _currentItemUsesFFmpeg;
         var previousFFmpegSource = _ffmpegPlaybackSource;
@@ -338,10 +344,42 @@ public partial class SmtcService : ObservableObject, ISmtcService
 
         if (previousItem == null) return;
 
-        if (previousUsesFFmpeg) previousFFmpegSource?.Dispose();
-        else DisposeNativePlaybackItem(previousItem);
+        // 媒体播放器是异步关闭旧管线的：如果在这里立即 Dispose，原生音源可能仍被管线引用，
+        // 造成 FFmpeg/Media Foundation 资源滞留到整个播放器被销毁。等到新音源 MediaOpened 再释放。
+        SetPendingPreviousSource(new PendingPlaybackSource(previousItem, previousUsesFFmpeg,
+            previousFFmpegSource));
+    }
 
-        GC.Collect(1, GCCollectionMode.Optimized);
+    private void SetPendingPreviousSource(PendingPlaybackSource pending)
+    {
+        PendingPlaybackSource? displaced;
+        lock (_sourceGate)
+        {
+            displaced = _pendingPreviousSource;
+            _pendingPreviousSource = pending;
+        }
+
+        DisposePlaybackSource(displaced);
+    }
+
+    private void DisposePendingPreviousSource()
+    {
+        PendingPlaybackSource? pending;
+        lock (_sourceGate)
+        {
+            pending = _pendingPreviousSource;
+            _pendingPreviousSource = null;
+        }
+
+        DisposePlaybackSource(pending);
+    }
+
+    private static void DisposePlaybackSource(PendingPlaybackSource? pending)
+    {
+        if (pending == null) return;
+
+        if (pending.UsesFFmpeg) pending.FFmpegSource?.Dispose();
+        else DisposeNativePlaybackItem(pending.Item);
     }
 
     private bool IsStaleLoad(int generation) => generation != Volatile.Read(ref _loadGeneration);
@@ -366,6 +404,9 @@ public partial class SmtcService : ObservableObject, ISmtcService
 
     private void MediaPlayer_MediaOpened(MediaPlayer sender, object args)
     {
+        // 新音源已经打开，旧音源此时才真正脱离媒体管线，可以安全释放
+        DisposePendingPreviousSource();
+
         if (_positionToRestoreOnMediaOpened.HasValue)
         {
             var targetPos = _positionToRestoreOnMediaOpened.Value;
@@ -487,8 +528,6 @@ public partial class SmtcService : ObservableObject, ISmtcService
 
         if (usesFFmpeg) ffmpegSource?.Dispose();
         else DisposeNativePlaybackItem(item);
-
-        GC.Collect(1, GCCollectionMode.Optimized);
     }
 
     private static void DisposeNativePlaybackItem(MediaPlaybackItem item)
@@ -969,6 +1008,7 @@ public partial class SmtcService : ObservableObject, ISmtcService
                     {
                         if (File.Exists(track.LocalAlbumArtPath))
                         {
+                            // SMTC 使用原始封面，系统侧展示的也是原图
                             var storageFile = await StorageFile.GetFileFromPathAsync(track.LocalAlbumArtPath);
                             var thumbProps = item.GetDisplayProperties();
                             thumbProps.Thumbnail = RandomAccessStreamReference.CreateFromFile(storageFile);
@@ -1243,6 +1283,12 @@ public partial class SmtcService : ObservableObject, ISmtcService
             }
         }
     }
+
+    /// <summary>
+    /// 等待新音源打开后再释放的旧音源，避免与媒体播放器仍在关闭的原生管线竞争。
+    /// </summary>
+    private sealed record PendingPlaybackSource(MediaPlaybackItem Item, bool UsesFFmpeg,
+        FFmpegPlaybackSource? FFmpegSource);
 
     /// <summary>
     /// 一次 FFmpeg 音源播放所需的全部资源，切歌/停止时统一释放。

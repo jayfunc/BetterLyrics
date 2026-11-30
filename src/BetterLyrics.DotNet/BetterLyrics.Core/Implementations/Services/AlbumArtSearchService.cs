@@ -40,7 +40,8 @@ public class AlbumArtSearchService : IAlbumArtSearchService
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36");
     }
 
-    public async Task<byte[]?> SearchAsync(SongInfo songInfo, byte[]? bufferFromSMTC, bool ignoreCache,
+    public async Task<AlbumArtSearchResult?> SearchAsync(SongInfo songInfo, byte[]? bufferFromSMTC,
+        bool ignoreCache,
         CancellationToken token)
     {
         var format = ".jpg";
@@ -77,7 +78,7 @@ public class AlbumArtSearchService : IAlbumArtSearchService
                             {
                                 _logger.LogDebug("Album art cache hit for provider {Provider}: {Title} - {Artist}.",
                                     providerInfo.Provider, songInfo.Title, songInfo.Artist);
-                                return cachedAlbumArt;
+                                return new AlbumArtSearchResult(cachedAlbumArt, cachedAlbumArt);
                             }
                         }
                         catch (Exception ex)
@@ -88,11 +89,13 @@ public class AlbumArtSearchService : IAlbumArtSearchService
                     switch (providerInfo.Provider)
                     {
                         case AlbumArtProvider.Local:
-                            result = await SearchFileAsync(songInfo, token);
+                            if (await SearchFileAsync(songInfo, token) is { } localArt)
+                                return localArt;
                             break;
 
                         case AlbumArtProvider.SMTC:
-                            if (bufferFromSMTC != null) return bufferFromSMTC;
+                            if (bufferFromSMTC != null)
+                                return new AlbumArtSearchResult(bufferFromSMTC, bufferFromSMTC);
                             break;
 
                         case AlbumArtProvider.iTunes:
@@ -142,7 +145,7 @@ public class AlbumArtSearchService : IAlbumArtSearchService
 
                         _logger.LogDebug("Album art found by provider {Provider} for {Title} - {Artist}.",
                             providerInfo.Provider, songInfo.Title, songInfo.Artist);
-                        return result;
+                        return new AlbumArtSearchResult(result, result);
                     }
                 }
                 catch (OperationCanceledException)
@@ -234,7 +237,7 @@ public class AlbumArtSearchService : IAlbumArtSearchService
         }
     }
 
-    private async Task<byte[]?> SearchFileAsync(SongInfo songInfo, CancellationToken token)
+    private async Task<AlbumArtSearchResult?> SearchFileAsync(SongInfo songInfo, CancellationToken token)
     {
         var enabledIds = _settingsService.AppSettings.LocalMediaFolders
             .Where(f => f.IsEnabled)
@@ -268,7 +271,13 @@ public class AlbumArtSearchService : IAlbumArtSearchService
         try
         {
             if (File.Exists(bestMatch.LocalAlbumArtPath))
-                return await File.ReadAllBytesAsync(bestMatch.LocalAlbumArtPath, token);
+            {
+                var original = await File.ReadAllBytesAsync(bestMatch.LocalAlbumArtPath, token);
+                var display = await AlbumArtImageHelper.GetDisplayBytesFromFileAsync(bestMatch.LocalAlbumArtPath,
+                    token: token) ?? original;
+
+                return new AlbumArtSearchResult(display, original);
+            }
         }
         catch (Exception ex)
         {

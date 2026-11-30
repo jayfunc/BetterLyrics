@@ -63,18 +63,34 @@
                                 <uc:PropertyRow
                                     x:Uid="SettingsPageWidth"
                                     Unit="px"
-                                    Value="{x:Bind ViewModel.MediaSessionsService.AlbumArtBytes, Mode=OneWay, Converter={StaticResource ByteArrayToImageSizeConverter}, ConverterParameter=Width}" />
+                                    Value="{x:Bind ViewModel.MediaSessionsService.OriginalAlbumArtBytes, Mode=OneWay, Converter={StaticResource ByteArrayToImageSizeConverter}, ConverterParameter=Width}" />
                                 <uc:PropertyRow
                                     x:Uid="SettingsPageHeight"
                                     Unit="px"
-                                    Value="{x:Bind ViewModel.MediaSessionsService.AlbumArtBytes, Mode=OneWay, Converter={StaticResource ByteArrayToImageSizeConverter}, ConverterParameter=Height}" />
+                                    Value="{x:Bind ViewModel.MediaSessionsService.OriginalAlbumArtBytes, Mode=OneWay, Converter={StaticResource ByteArrayToImageSizeConverter}, ConverterParameter=Height}" />
                             </StackPanel>
-                            <Button
-                                HorizontalAlignment="Stretch"
-                                Click="SaveAlbumArtButton_Click"
-                                Content="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons},
-                                                      FontSize=16,
-                                                      Glyph=&#xE74E;}" />
+                            <Grid Margin="4,0,4,4" ColumnSpacing="4">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Button
+                                    Grid.Column="0"
+                                    HorizontalAlignment="Stretch"
+                                    HorizontalContentAlignment="Center"
+                                    Click="SaveAlbumArtButton_Click"
+                                    Content="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons},
+                                                          FontSize=16,
+                                                          Glyph=&#xE74E;}" />
+                                <Button
+                                    Grid.Column="1"
+                                    HorizontalAlignment="Stretch"
+                                    HorizontalContentAlignment="Center"
+                                    Click="CopyAlbumArtButton_Click"
+                                    Content="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons},
+                                                          FontSize=16,
+                                                          Glyph=&#xE8C8;}" />
+                            </Grid>
                         </StackPanel>
                     </Flyout>
                 </Grid.ContextFlyout>

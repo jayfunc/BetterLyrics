@@ -1,4 +1,5 @@
 using BetterLyrics.Core.Extensions;
+using BetterLyrics.Core.Helpers;
 using BetterLyrics.Core.Interfaces.Providers;
 using BetterLyrics.Core.Interfaces.Services;
 using BetterLyrics.Core.Interfaces.ViewModels;
@@ -314,14 +315,15 @@ public partial class NowPlayingBarViewModel : ObservableRecipient, ITransientVie
         var track = _smtcService.PlayingTrack;
         var bytes = track?.AlbumArtByteArray;
 
-        if (bytes == null && !string.IsNullOrEmpty(track?.LocalAlbumArtPath))
+        if (bytes != null)
+        {
+            bytes = await AlbumArtImageHelper.DownscaleAsync(bytes);
+        }
+        else if (!string.IsNullOrEmpty(track?.LocalAlbumArtPath))
         {
             try
             {
-                if (File.Exists(track.LocalAlbumArtPath))
-                {
-                    bytes = await File.ReadAllBytesAsync(track.LocalAlbumArtPath);
-                }
+                bytes = await AlbumArtImageHelper.GetDisplayBytesFromFileAsync(track.LocalAlbumArtPath);
             }
             catch
             {

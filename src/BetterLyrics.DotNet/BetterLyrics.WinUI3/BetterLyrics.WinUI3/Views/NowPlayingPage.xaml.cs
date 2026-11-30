@@ -28,7 +28,9 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using Windows.ApplicationModel.DataTransfer;
 using Windows.Foundation;
+using Windows.Storage.Streams;
 using ColorExtensions = BetterLyrics.WinUI3.Extensions.ColorExtensions;
 using Win32Interop = Microsoft.UI.Win32Interop;
 
@@ -73,6 +75,7 @@ public sealed partial class NowPlayingPage : BasePage,
     private readonly IFilePickerProvider _filePickerProvider = Ioc.Default.GetRequiredService<IFilePickerProvider>();
 
     private IGsmtcService _gsmtcService = Ioc.Default.GetRequiredService<IGsmtcService>();
+    private readonly ISmtcService _smtcService = Ioc.Default.GetRequiredService<ISmtcService>();
 
     private readonly Debouncer _layoutChangedDebouncer = new();
 
@@ -708,7 +711,7 @@ public sealed partial class NowPlayingPage : BasePage,
 
     private async void SaveAlbumArtButton_Click(object sender, RoutedEventArgs e)
     {
-        var imageBytes = ViewModel.MediaSessionsService.AlbumArtBytes;
+        var imageBytes = await GetOriginalAlbumArtBytesAsync();
 
         if (imageBytes == null || imageBytes.Length == 0) return;
 
@@ -732,6 +735,60 @@ public sealed partial class NowPlayingPage : BasePage,
             {
                 _globalToastProvider.Show("Error", ex.Message, MessageSeverity.Error);
             }
+    }
+
+    private async void CopyAlbumArtButton_Click(object sender, RoutedEventArgs e)
+    {
+        var imageBytes = await GetOriginalAlbumArtBytesAsync();
+        if (imageBytes == null || imageBytes.Length == 0) return;
+
+        try
+        {
+            var stream = new InMemoryRandomAccessStream();
+            using (var writer = new DataWriter(stream.GetOutputStreamAt(0)))
+            {
+                writer.WriteBytes(imageBytes);
+                await writer.StoreAsync();
+            }
+
+            stream.Seek(0);
+
+            var dataPackage = new DataPackage();
+            dataPackage.SetBitmap(RandomAccessStreamReference.CreateFromStream(stream));
+            Clipboard.SetContent(dataPackage);
+            Clipboard.Flush();
+
+            _globalToastProvider.Show("ActionCompleted", null, MessageSeverity.Success);
+        }
+        catch (Exception ex)
+        {
+            _globalToastProvider.Show("Error", ex.Message, MessageSeverity.Error);
+        }
+    }
+
+    /// <summary>
+    /// 保存时优先用封面来源的原图：内置播放器直接读本地封面文件（不依赖封面来源配置），
+    /// 外部播放器使用其提供的最清晰副本。
+    /// </summary>
+    private async Task<byte[]?> GetOriginalAlbumArtBytesAsync()
+    {
+        if (_gsmtcService is IBuiltInGsmtcService)
+        {
+            var localPath = _smtcService.PlayingTrack?.LocalAlbumArtPath;
+            if (!string.IsNullOrEmpty(localPath))
+            {
+                try
+                {
+                    if (File.Exists(localPath)) return await File.ReadAllBytesAsync(localPath);
+                }
+                catch
+                {
+                }
+            }
+        }
+
+        return ViewModel.MediaSessionsService.OriginalAlbumArtBytes ??
+               ViewModel.MediaSessionsService.AlbumArtBytes;
     }
 
     protected override void BindGeneratedControls()

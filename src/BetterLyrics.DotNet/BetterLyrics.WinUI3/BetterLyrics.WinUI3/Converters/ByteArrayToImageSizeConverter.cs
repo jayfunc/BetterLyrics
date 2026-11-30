@@ -1,4 +1,4 @@
-using BetterLyrics.WinUI3.Extensions;
+using BetterLyrics.Core.Helpers;
 using Microsoft.UI.Xaml.Data;
 using System;
 
@@ -8,16 +8,16 @@ public partial class ByteArrayToImageSizeConverter : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, string language)
     {
-        if (value is byte[] byteArray)
+        if (value is byte[] byteArray &&
+            AlbumArtImageHelper.TryGetPixelSize(byteArray, out var width, out var height))
         {
-            var bitmapImage = BitmapImageExtensions.FromByteArray(byteArray);
             string param = parameter?.ToString() ?? "";
 
             if (param.Equals("Width", StringComparison.OrdinalIgnoreCase))
-                return bitmapImage.PixelWidth.ToString();
+                return width.ToString();
 
             if (param.Equals("Height", StringComparison.OrdinalIgnoreCase))
-                return bitmapImage.PixelHeight.ToString();
+                return height.ToString();
         }
 
         return "";
