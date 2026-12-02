@@ -798,7 +798,7 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
             _canvasScrollTransition.Value + _mouseYScrollTransition.Value,
             isVerticalLayoutStrategy ? _renderLyricsStartX : _renderLyricsStartY,
             isVerticalLayoutStrategy ? _renderLyricsWidth : _renderLyricsHeight,
-            lyricsStyle.PlayingLineTopOffset / 100.0
+            _lyricsWindowStatus.EffectivePlayingLineTopOffsetFactor
         );
 
         // 空行占位不参与交互，避免点击时跳转到错误的时间
@@ -810,7 +810,7 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
             _canvasScrollTransition.Value + _mouseYScrollTransition.Value, // 当前滚动偏移
             isVerticalLayoutStrategy ? _renderLyricsStartX : _renderLyricsStartY,
             isVerticalLayoutStrategy ? _renderLyricsWidth : _renderLyricsHeight,
-            lyricsStyle.PlayingLineTopOffset / 100.0
+            _lyricsWindowStatus.EffectivePlayingLineTopOffsetFactor
         );
 
         var maxRange = LyricsLayoutStrategyBase.CalculateMaxRange(_renderLyricsLines);
@@ -865,7 +865,7 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
             _renderLyricsWidth,
             _renderLyricsHeight,
             _canvasTargetScrollOffset,
-            lyricsStyle.PlayingLineTopOffset / 100.0,
+            _lyricsWindowStatus.EffectivePlayingLineTopOffsetFactor,
             _lyricsWindowStatus.LyricsStyleSettings,
             _lyricsWindowStatus.LyricsEffectSettings,
             _canvasScrollTransition,
@@ -984,7 +984,7 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
             _lyricsRenderer.LyricsWidth = _renderLyricsWidth;
             _lyricsRenderer.LyricsHeight = _renderLyricsHeight;
             _lyricsRenderer.LyricsOpacity = _renderLyricsOpacity;
-            _lyricsRenderer.PlayingLineTopOffsetFactor = lyricsStyle.PlayingLineTopOffset / 100.0;
+            _lyricsRenderer.PlayingLineTopOffsetFactor = _lyricsWindowStatus.EffectivePlayingLineTopOffsetFactor;
             _lyricsRenderer.CurrentProgressMs = _songPositionWithOffset.TotalMilliseconds;
             _lyricsRenderer.LyricsWindowStatus = _lyricsWindowStatus;
             _lyricsRenderer.RenderLyricsLines = _renderLyricsLines;
@@ -1527,6 +1527,36 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
         _spectrumAnalyzer.Dispose();
     }
 
+    private static (bool HasTranslation, bool HasPhonetic) ComputeAuxiliaryLyrics(
+        IList<RenderLyricsLine>? lines, TranslationSettings translationSettings)
+    {
+        if (lines == null || lines.Count == 0) return default;
+
+        var translationEnabled = translationSettings.IsTranslationEnabled;
+        var phoneticEnabled =
+            translationSettings.IsMandarinRomanizationEnabled ||
+            translationSettings.IsCantoneseRomanizationEnabled ||
+            translationSettings.IsJapaneseRomanizationEnabled ||
+            translationSettings.IsKoreanRomanizationEnabled;
+
+        if (!translationEnabled && !phoneticEnabled) return default;
+
+        var hasTranslation = false;
+        var hasPhonetic = false;
+
+        foreach (var line in lines)
+        {
+            if (translationEnabled && !hasTranslation && !string.IsNullOrWhiteSpace(line.SecondaryText))
+                hasTranslation = true;
+            if (phoneticEnabled && !hasPhonetic && !string.IsNullOrWhiteSpace(line.TertiaryText))
+                hasPhonetic = true;
+
+            if ((!translationEnabled || hasTranslation) && (!phoneticEnabled || hasPhonetic)) break;
+        }
+
+        return (hasTranslation, hasPhonetic);
+    }
+
     private void TriggerRelayout()
     {
         if (_lyricsWindowStatus == null) return;
@@ -1621,6 +1651,15 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
         {
             _lyricsGaps = BuildLyricsGaps();
             _isGapListChanged = false;
+        }
+
+        if (_isLayoutChanged || _isSoftLayoutChanged)
+        {
+            // 只在歌词真正变化（换歌 / 译文回填 / 样式重排）时扫描，避免逐帧遍历
+            var (hasTranslation, hasPhonetic) =
+                ComputeAuxiliaryLyrics(_renderLyricsLines, _settingsService.AppSettings.TranslationSettings);
+            _lyricsWindowStatus.HasTranslationLyrics = hasTranslation;
+            _lyricsWindowStatus.HasPhoneticLyrics = hasPhonetic;
         }
 
         if (_renderLyricsLines == null) return;

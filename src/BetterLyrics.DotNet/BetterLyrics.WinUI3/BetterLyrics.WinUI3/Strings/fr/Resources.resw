@@ -639,6 +639,18 @@
   <data name="SettingsPageLyricsBold.Content" xml:space="preserve"><value>Gras</value></data>
   <data name="SettingsPageLyricsCardStyle.Text" xml:space="preserve"><value>Style de la fiche de paroles</value></data>
   <data name="SettingsPageLyricsCenterTopOffset.Header" xml:space="preserve"><value>Position de la ligne active</value></data>
+  <data name="SettingsPageLyricsLayoutMode.Header" xml:space="preserve"><value>Mode de disposition</value></data>
+  <data name="SettingsPageLyricsLayoutMode.Description" xml:space="preserve"><value>Choisissez l’organisation des lignes de paroles. Le nombre fixe de lignes nécessite de désactiver le retour à la ligne automatique.</value></data>
+  <data name="SettingsPageLyricsLayoutModeContinuous.Content" xml:space="preserve"><value>Défilement continu</value></data>
+  <data name="SettingsPageLyricsLayoutModeFixedRows.Content" xml:space="preserve"><value>Nombre de lignes fixe</value></data>
+  <data name="SettingsPageFixedRowCount.Header" xml:space="preserve"><value>Lignes visibles</value></data>
+  <data name="SettingsPageFixedRowCount.Description" xml:space="preserve"><value>Utilisé lorsque les paroles ne contiennent que le texte original ; la taille de police s’adapte au nombre</value></data>
+  <data name="SettingsPageFixedRowCountWithAuxiliary.Header" xml:space="preserve"><value>Lignes avec traduction ou translittération</value></data>
+  <data name="SettingsPageFixedRowCountWithAuxiliary.Description" xml:space="preserve"><value>Utilisé lorsque les paroles actuelles contiennent une traduction ou une translittération activée</value></data>
+  <data name="SettingsPageFixedRowPlayingPosition.Header" xml:space="preserve"><value>Rang de la ligne actuelle</value></data>
+  <data name="SettingsPageFixedRowPlayingPosition.Description" xml:space="preserve"><value>Rang occupé par la ligne actuelle, à partir de 1</value></data>
+  <data name="SettingsPageFixedRowTranslationRatio.Header" xml:space="preserve"><value>Ratio de taille de la traduction</value></data>
+  <data name="SettingsPageFixedRowPhoneticRatio.Header" xml:space="preserve"><value>Ratio de taille de la translittération</value></data>
   <data name="SettingsPageLyricsContentOrientation.Header" xml:space="preserve"><value>Disposition du contenu des paroles</value></data>
   <data name="SettingsPageLyricsEffect.Text" xml:space="preserve"><value>Effet des paroles</value></data>
   <data name="SettingsPageLyricsExtraBlack.Content" xml:space="preserve"><value>Très gras</value></data>

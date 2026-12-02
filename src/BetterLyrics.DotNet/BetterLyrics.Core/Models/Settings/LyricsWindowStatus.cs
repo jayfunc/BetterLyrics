@@ -312,6 +312,34 @@ public partial class LyricsWindowStatus : ObservableObject, ICloneable
     public AppThickness DemoWindowMargin =>
         new(WindowBounds.Left - MonitorBounds.Left, WindowBounds.Top - MonitorBounds.Top, 0, 0);
 
+    /// <summary>
+    /// Runtime: the current lyrics actually contain an enabled translation.
+    /// Recomputed when the lyrics data changes; the fixed-row layout reserves a translation
+    /// zone and falls back to <see cref="LyricsStyleSettings.FixedRowCountWithAuxiliary"/> only
+    /// when this is true.
+    /// </summary>
+    [JsonIgnore]
+    public bool HasTranslationLyrics { get; set; }
+
+    /// <summary>
+    /// Runtime: the current lyrics actually contain an enabled transliteration.
+    /// </summary>
+    [JsonIgnore]
+    public bool HasPhoneticLyrics { get; set; }
+
+    [JsonIgnore] public bool HasAuxiliaryLyrics => HasTranslationLyrics || HasPhoneticLyrics;
+
+    [JsonIgnore]
+    public int EffectiveFixedRowCount => LyricsStyleSettings.GetEffectiveFixedRowCount(HasAuxiliaryLyrics);
+
+    [JsonIgnore]
+    public int EffectiveFixedRowPlayingPosition =>
+        LyricsStyleSettings.GetEffectiveFixedRowPlayingPosition(HasAuxiliaryLyrics);
+
+    [JsonIgnore]
+    public double EffectivePlayingLineTopOffsetFactor =>
+        LyricsStyleSettings.GetEffectivePlayingLineTopOffsetFactor(HasAuxiliaryLyrics);
+
     [JsonIgnore] public bool IsWindowThemeAdjustable => !IsAdaptToEnvironment && !IsAdaptToAlbumArt;
     [JsonIgnore] public bool IsAdaptToEnvironmentAdjustable => !IsAdaptToAlbumArt;
     [JsonIgnore] public bool IsAdaptToAlbumArtAdjustable => !IsAdaptToEnvironment;

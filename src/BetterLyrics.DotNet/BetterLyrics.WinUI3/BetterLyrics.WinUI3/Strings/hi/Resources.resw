@@ -639,6 +639,18 @@
   <data name="SettingsPageLyricsBold.Content" xml:space="preserve"><value>बोल्ड</value></data>
   <data name="SettingsPageLyricsCardStyle.Text" xml:space="preserve"><value>बोल कार्ड शैली</value></data>
   <data name="SettingsPageLyricsCenterTopOffset.Header" xml:space="preserve"><value>वर्तमान पंक्ति की स्थिति</value></data>
+  <data name="SettingsPageLyricsLayoutMode.Header" xml:space="preserve"><value>लेआउट मोड</value></data>
+  <data name="SettingsPageLyricsLayoutMode.Description" xml:space="preserve"><value>चुनें कि गीत की पंक्तियाँ कैसे व्यवस्थित हों। निश्चित पंक्ति संख्या के लिए स्वतः रैप बंद करना आवश्यक है।</value></data>
+  <data name="SettingsPageLyricsLayoutModeContinuous.Content" xml:space="preserve"><value>निरंतर स्क्रॉल</value></data>
+  <data name="SettingsPageLyricsLayoutModeFixedRows.Content" xml:space="preserve"><value>निश्चित पंक्ति संख्या</value></data>
+  <data name="SettingsPageFixedRowCount.Header" xml:space="preserve"><value>दृश्यमान पंक्तियाँ</value></data>
+  <data name="SettingsPageFixedRowCount.Description" xml:space="preserve"><value>जब गीत में केवल मूल पाठ हो तब उपयोग होता है; फ़ॉन्ट आकार संख्या के अनुसार समायोजित होता है</value></data>
+  <data name="SettingsPageFixedRowCountWithAuxiliary.Header" xml:space="preserve"><value>अनुवाद या लिप्यंतरण के साथ पंक्तियाँ</value></data>
+  <data name="SettingsPageFixedRowCountWithAuxiliary.Description" xml:space="preserve"><value>जब वर्तमान गीत में सक्षम अनुवाद या लिप्यंतरण हो तब उपयोग होता है</value></data>
+  <data name="SettingsPageFixedRowPlayingPosition.Header" xml:space="preserve"><value>वर्तमान पंक्ति क्रमांक</value></data>
+  <data name="SettingsPageFixedRowPlayingPosition.Description" xml:space="preserve"><value>वर्तमान पंक्ति जिस पंक्ति क्रमांक पर है, 1 से शुरू</value></data>
+  <data name="SettingsPageFixedRowTranslationRatio.Header" xml:space="preserve"><value>अनुवाद आकार अनुपात</value></data>
+  <data name="SettingsPageFixedRowPhoneticRatio.Header" xml:space="preserve"><value>लिप्यंतरण आकार अनुपात</value></data>
   <data name="SettingsPageLyricsContentOrientation.Header" xml:space="preserve"><value>बोल सामग्री लेआउट</value></data>
   <data name="SettingsPageLyricsEffect.Text" xml:space="preserve"><value>बोल प्रभाव</value></data>
   <data name="SettingsPageLyricsExtraBlack.Content" xml:space="preserve"><value>अत्यधिक बोल्ड</value></data>

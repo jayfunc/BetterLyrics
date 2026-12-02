@@ -639,6 +639,18 @@
   <data name="SettingsPageLyricsBold.Content" xml:space="preserve"><value>Kalın</value></data>
   <data name="SettingsPageLyricsCardStyle.Text" xml:space="preserve"><value>Şarkı sözü kartı stili</value></data>
   <data name="SettingsPageLyricsCenterTopOffset.Header" xml:space="preserve"><value>Geçerli satır konumu</value></data>
+  <data name="SettingsPageLyricsLayoutMode.Header" xml:space="preserve"><value>Düzen modu</value></data>
+  <data name="SettingsPageLyricsLayoutMode.Description" xml:space="preserve"><value>Şarkı sözü satırlarının nasıl düzenleneceğini seçin. Sabit satır sayısı için otomatik kaydırma kapalı olmalıdır.</value></data>
+  <data name="SettingsPageLyricsLayoutModeContinuous.Content" xml:space="preserve"><value>Sürekli kaydırma</value></data>
+  <data name="SettingsPageLyricsLayoutModeFixedRows.Content" xml:space="preserve"><value>Sabit satır sayısı</value></data>
+  <data name="SettingsPageFixedRowCount.Header" xml:space="preserve"><value>Görünür satırlar</value></data>
+  <data name="SettingsPageFixedRowCount.Description" xml:space="preserve"><value>Şarkı sözleri yalnızca orijinal metni içerdiğinde kullanılır; yazı tipi boyutu sayıya göre uyarlanır</value></data>
+  <data name="SettingsPageFixedRowCountWithAuxiliary.Header" xml:space="preserve"><value>Çeviri veya harf çevirisi varken satırlar</value></data>
+  <data name="SettingsPageFixedRowCountWithAuxiliary.Description" xml:space="preserve"><value>Geçerli şarkı sözleri etkin bir çeviri veya harf çevirisi içerdiğinde kullanılır</value></data>
+  <data name="SettingsPageFixedRowPlayingPosition.Header" xml:space="preserve"><value>Geçerli satır numarası</value></data>
+  <data name="SettingsPageFixedRowPlayingPosition.Description" xml:space="preserve"><value>Geçerli satırın bulunduğu satır numarası, 1'den başlar</value></data>
+  <data name="SettingsPageFixedRowTranslationRatio.Header" xml:space="preserve"><value>Çeviri boyut oranı</value></data>
+  <data name="SettingsPageFixedRowPhoneticRatio.Header" xml:space="preserve"><value>Harf çevirisi boyut oranı</value></data>
   <data name="SettingsPageLyricsContentOrientation.Header" xml:space="preserve"><value>Şarkı sözü içerik düzeni</value></data>
   <data name="SettingsPageLyricsEffect.Text" xml:space="preserve"><value>Şarkı sözü efekti</value></data>
   <data name="SettingsPageLyricsExtraBlack.Content" xml:space="preserve"><value>Çok kalın</value></data>

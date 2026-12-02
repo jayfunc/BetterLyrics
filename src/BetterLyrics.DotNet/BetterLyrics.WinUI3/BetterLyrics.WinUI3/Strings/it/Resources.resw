@@ -639,6 +639,18 @@
   <data name="SettingsPageLyricsBold.Content" xml:space="preserve"><value>Grassetto</value></data>
   <data name="SettingsPageLyricsCardStyle.Text" xml:space="preserve"><value>Stile della scheda testi</value></data>
   <data name="SettingsPageLyricsCenterTopOffset.Header" xml:space="preserve"><value>Posizione della riga corrente</value></data>
+  <data name="SettingsPageLyricsLayoutMode.Header" xml:space="preserve"><value>Modalità di layout</value></data>
+  <data name="SettingsPageLyricsLayoutMode.Description" xml:space="preserve"><value>Scegli come disporre le righe dei testi. Il numero fisso di righe richiede l’a capo automatico disattivato.</value></data>
+  <data name="SettingsPageLyricsLayoutModeContinuous.Content" xml:space="preserve"><value>Scorrimento continuo</value></data>
+  <data name="SettingsPageLyricsLayoutModeFixedRows.Content" xml:space="preserve"><value>Numero fisso di righe</value></data>
+  <data name="SettingsPageFixedRowCount.Header" xml:space="preserve"><value>Righe visibili</value></data>
+  <data name="SettingsPageFixedRowCount.Description" xml:space="preserve"><value>Usato quando i testi contengono solo il testo originale; la dimensione del carattere si adatta al numero</value></data>
+  <data name="SettingsPageFixedRowCountWithAuxiliary.Header" xml:space="preserve"><value>Righe con traduzione o traslitterazione</value></data>
+  <data name="SettingsPageFixedRowCountWithAuxiliary.Description" xml:space="preserve"><value>Usato quando i testi correnti contengono una traduzione o traslitterazione attiva</value></data>
+  <data name="SettingsPageFixedRowPlayingPosition.Header" xml:space="preserve"><value>Riga del testo corrente</value></data>
+  <data name="SettingsPageFixedRowPlayingPosition.Description" xml:space="preserve"><value>Riga occupata dal testo corrente, a partire da 1</value></data>
+  <data name="SettingsPageFixedRowTranslationRatio.Header" xml:space="preserve"><value>Rapporto dimensioni traduzione</value></data>
+  <data name="SettingsPageFixedRowPhoneticRatio.Header" xml:space="preserve"><value>Rapporto dimensioni traslitterazione</value></data>
   <data name="SettingsPageLyricsContentOrientation.Header" xml:space="preserve"><value>Disposizione del contenuto del testo</value></data>
   <data name="SettingsPageLyricsEffect.Text" xml:space="preserve"><value>Effetto del testo</value></data>
   <data name="SettingsPageLyricsExtraBlack.Content" xml:space="preserve"><value>Molto grassetto</value></data>

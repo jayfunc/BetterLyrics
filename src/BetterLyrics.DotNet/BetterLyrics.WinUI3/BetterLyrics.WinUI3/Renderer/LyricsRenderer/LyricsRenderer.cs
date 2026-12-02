@@ -329,7 +329,7 @@ public partial class LyricsRenderer : EffectRendererBase, IDisposable
             return;
         }
 
-        var playingLineTopOffsetFactor = lyricsStyle.PlayingLineTopOffset / 100.0;
+        var playingLineTopOffsetFactor = LyricsWindowStatus.EffectivePlayingLineTopOffsetFactor;
 
         // 获取旋转中心点
         Vector3 center = new(

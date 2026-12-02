@@ -639,6 +639,18 @@
   <data name="SettingsPageLyricsBold.Content" xml:space="preserve"><value>Đậm</value></data>
   <data name="SettingsPageLyricsCardStyle.Text" xml:space="preserve"><value>Kiểu thẻ lời bài hát</value></data>
   <data name="SettingsPageLyricsCenterTopOffset.Header" xml:space="preserve"><value>Vị trí dòng hiện tại</value></data>
+  <data name="SettingsPageLyricsLayoutMode.Header" xml:space="preserve"><value>Chế độ bố cục</value></data>
+  <data name="SettingsPageLyricsLayoutMode.Description" xml:space="preserve"><value>Chọn cách sắp xếp các dòng lời bài hát. Số dòng cố định yêu cầu tắt tự động xuống dòng.</value></data>
+  <data name="SettingsPageLyricsLayoutModeContinuous.Content" xml:space="preserve"><value>Cuộn liên tục</value></data>
+  <data name="SettingsPageLyricsLayoutModeFixedRows.Content" xml:space="preserve"><value>Số dòng cố định</value></data>
+  <data name="SettingsPageFixedRowCount.Header" xml:space="preserve"><value>Số dòng hiển thị</value></data>
+  <data name="SettingsPageFixedRowCount.Description" xml:space="preserve"><value>Dùng khi lời bài hát chỉ có văn bản gốc; cỡ chữ tự điều chỉnh theo số dòng</value></data>
+  <data name="SettingsPageFixedRowCountWithAuxiliary.Header" xml:space="preserve"><value>Số dòng khi có bản dịch hoặc phiên âm</value></data>
+  <data name="SettingsPageFixedRowCountWithAuxiliary.Description" xml:space="preserve"><value>Dùng khi lời bài hát hiện tại có bản dịch hoặc phiên âm đang bật</value></data>
+  <data name="SettingsPageFixedRowPlayingPosition.Header" xml:space="preserve"><value>Số thứ tự dòng hiện tại</value></data>
+  <data name="SettingsPageFixedRowPlayingPosition.Description" xml:space="preserve"><value>Dòng mà lời hiện tại chiếm giữ, bắt đầu từ 1</value></data>
+  <data name="SettingsPageFixedRowTranslationRatio.Header" xml:space="preserve"><value>Tỷ lệ cỡ bản dịch</value></data>
+  <data name="SettingsPageFixedRowPhoneticRatio.Header" xml:space="preserve"><value>Tỷ lệ cỡ phiên âm</value></data>
   <data name="SettingsPageLyricsContentOrientation.Header" xml:space="preserve"><value>Bố cục nội dung lời bài hát</value></data>
   <data name="SettingsPageLyricsEffect.Text" xml:space="preserve"><value>Hiệu ứng lời bài hát</value></data>
   <data name="SettingsPageLyricsExtraBlack.Content" xml:space="preserve"><value>Rất đậm</value></data>

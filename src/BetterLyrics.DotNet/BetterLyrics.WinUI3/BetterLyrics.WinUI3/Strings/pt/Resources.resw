@@ -639,6 +639,18 @@
   <data name="SettingsPageLyricsBold.Content" xml:space="preserve"><value>Negrito</value></data>
   <data name="SettingsPageLyricsCardStyle.Text" xml:space="preserve"><value>Estilo do cartão de letras</value></data>
   <data name="SettingsPageLyricsCenterTopOffset.Header" xml:space="preserve"><value>Posição da linha atual</value></data>
+  <data name="SettingsPageLyricsLayoutMode.Header" xml:space="preserve"><value>Modo de layout</value></data>
+  <data name="SettingsPageLyricsLayoutMode.Description" xml:space="preserve"><value>Escolha como as linhas da letra são organizadas. O número fixo de linhas exige a quebra automática de linha desativada.</value></data>
+  <data name="SettingsPageLyricsLayoutModeContinuous.Content" xml:space="preserve"><value>Rolagem contínua</value></data>
+  <data name="SettingsPageLyricsLayoutModeFixedRows.Content" xml:space="preserve"><value>Número fixo de linhas</value></data>
+  <data name="SettingsPageFixedRowCount.Header" xml:space="preserve"><value>Linhas visíveis</value></data>
+  <data name="SettingsPageFixedRowCount.Description" xml:space="preserve"><value>Usado quando a letra contém apenas o texto original; o tamanho da fonte se ajusta ao número</value></data>
+  <data name="SettingsPageFixedRowCountWithAuxiliary.Header" xml:space="preserve"><value>Linhas com tradução ou transliteração</value></data>
+  <data name="SettingsPageFixedRowCountWithAuxiliary.Description" xml:space="preserve"><value>Usado quando a letra atual contém uma tradução ou transliteração ativada</value></data>
+  <data name="SettingsPageFixedRowPlayingPosition.Header" xml:space="preserve"><value>Linha da letra atual</value></data>
+  <data name="SettingsPageFixedRowPlayingPosition.Description" xml:space="preserve"><value>Linha ocupada pela letra atual, começando em 1</value></data>
+  <data name="SettingsPageFixedRowTranslationRatio.Header" xml:space="preserve"><value>Proporção do tamanho da tradução</value></data>
+  <data name="SettingsPageFixedRowPhoneticRatio.Header" xml:space="preserve"><value>Proporção do tamanho da transliteração</value></data>
   <data name="SettingsPageLyricsContentOrientation.Header" xml:space="preserve"><value>Disposição do conteúdo da letra</value></data>
   <data name="SettingsPageLyricsEffect.Text" xml:space="preserve"><value>Efeito da letra</value></data>
   <data name="SettingsPageLyricsExtraBlack.Content" xml:space="preserve"><value>Muito negrito</value></data>

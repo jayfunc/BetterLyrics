@@ -38,9 +38,17 @@ public class HorizontalLyricsLayoutStrategy : LyricsLayoutStrategyBase
     {
         if (lines == null || resourceCreator == null) return;
 
+        var style = status.LyricsStyleSettings;
+
+        if (style.IsFixedRowLayout && style.LyricsLayoutOrientation == LyricsLayoutOrientation.Horizontal)
+        {
+            MeasureAndArrangeFixedRows(resourceCreator, lines, status, appSettings, canvasWidth, lyricsWidth,
+                lyricsHeight);
+            return;
+        }
+
         // 计算字体大小
         int originalFontSize, phoneticFontSize, translatedFontSize;
-        var style = status.LyricsStyleSettings;
 
         if (style.IsDynamicLyricsFontSize)
         {
@@ -293,6 +301,196 @@ public class HorizontalLyricsLayoutStrategy : LyricsLayoutStrategyBase
         }
 
         return result;
+    }
+
+    /// <summary>
+    /// 固定行数排版：歌词区均分为 N 个等高槽位，每句占一个槽。
+    /// 槽内按图层顺序为音译/原文/翻译保留固定区域，原文区位置与行内容无关，
+    /// 因此同一首歌里每句的主行位置一致；滚动、可见范围与动画继续复用现有机制。
+    /// </summary>
+    private static void MeasureAndArrangeFixedRows(
+        ICanvasAnimatedControl resourceCreator,
+        IList<RenderLyricsLine> lines,
+        LyricsWindowStatus status,
+        AppSettings appSettings,
+        double canvasWidth,
+        double lyricsWidth,
+        double lyricsHeight)
+    {
+        var style = status.LyricsStyleSettings;
+        var translationSettings = appSettings.TranslationSettings;
+
+        // 只为本曲中实际存在的附属图层预留槽内空间：
+        // 开了翻译但本曲没有译文时，普通歌仍然按干净的原文槽位排版。
+        var hasPhonetic = status.HasPhoneticLyrics &&
+                          (translationSettings.IsMandarinRomanizationEnabled ||
+                           translationSettings.IsCantoneseRomanizationEnabled ||
+                           translationSettings.IsJapaneseRomanizationEnabled ||
+                           translationSettings.IsKoreanRomanizationEnabled);
+        var hasTranslation = status.HasTranslationLyrics && translationSettings.IsTranslationEnabled;
+
+        var rowCount = status.EffectiveFixedRowCount;
+        var metrics = LyricsLayoutHelper.CalculateFixedRowLayout(
+            canvasWidth, lyricsHeight, rowCount, hasPhonetic, hasTranslation,
+            style.FixedRowPhoneticRatio, style.FixedRowTranslationRatio,
+            style.LyricsLineInnerSpacingFactor, style.LyricsLineOverallSpacingFactor);
+
+        var originalFontSize = Math.Max(1, (int)metrics.MainLyricsSize);
+        var phoneticFontSize = Math.Max(1, (int)metrics.TransliterationSize);
+        var translatedFontSize = Math.Max(1, (int)metrics.TranslationSize);
+
+        var slotHeight = lyricsHeight / rowCount;
+        var innerSpacing = Math.Clamp(style.LyricsLineInnerSpacingFactor, 0, 2);
+        var rowGap = originalFontSize * innerSpacing;
+
+        // 槽内分区顺序遵循图层顺序，但只保留全局启用的图层；原文永远保留
+        var zoneTypes = new List<LyricsLayerType>(3);
+        foreach (var layer in style.LyricsLayerOrder)
+        {
+            var type = layer.LyricsLayerType;
+            if (type == LyricsLayerType.Primary ||
+                (type == LyricsLayerType.Secondary && hasTranslation) ||
+                (type == LyricsLayerType.Tertiary && hasPhonetic))
+            {
+                if (!zoneTypes.Contains(type)) zoneTypes.Add(type);
+            }
+        }
+        if (!zoneTypes.Contains(LyricsLayerType.Primary)) zoneTypes.Insert(0, LyricsLayerType.Primary);
+
+        var fontWeight = style.LyricsFontWeight;
+
+        TextAlignmentType CreateLayout(RenderLyricsLine line, int index)
+        {
+            var alignment = style.UseInternalLyricsAlignment
+                ? line.HorizontalAlignmentType ?? style.LyricsAlignmentType
+                : style.LyricsAlignmentType;
+
+            if (alignment == TextAlignmentType.LeftRight)
+                alignment = index % 2 == 0 ? TextAlignmentType.Left : TextAlignmentType.Right;
+
+            line.RecreateTextLayout(
+                resourceCreator,
+                hasPhonetic,
+                hasTranslation,
+                phoneticFontSize, originalFontSize, translatedFontSize,
+                fontWeight,
+                style.LyricsCJKFontFamily, style.LyricsWesternFontFamily,
+                lyricsWidth, lyricsHeight,
+                alignment, style.AutoWrap,
+                style.LyricsLayoutOrientation);
+
+            line.RecreateTextGeometry();
+            line.DisposeCaches();
+
+            return alignment;
+        }
+
+        // 固定行高系数由 LyricsLayoutHelper 统一给出，字号和槽内分区都基于同一预测行高，
+        // 不再需要在排版时逐行测量。
+        var unit = LyricsLayoutHelper.FixedRowLineHeightFactor * originalFontSize;
+
+        // 分区高度只由字号比例决定，与具体行内容无关，因此所有槽共用同一套分区
+        var zoneHeights = new double[zoneTypes.Count];
+        var contentHeight = 0d;
+        for (var z = 0; z < zoneTypes.Count; z++)
+        {
+            zoneHeights[z] = zoneTypes[z] switch
+            {
+                LyricsLayerType.Secondary => unit * (translatedFontSize / (double)originalFontSize),
+                LyricsLayerType.Tertiary => unit * (phoneticFontSize / (double)originalFontSize),
+                _ => unit
+            };
+
+            contentHeight += zoneHeights[z];
+            if (z < zoneTypes.Count - 1) contentHeight += rowGap;
+        }
+        // 槽内留白上下均分：内容块居中，顶部和底部各占一半；
+        // 相邻两行之间的空隙 = 上一行的底部留白 + 下一行的顶部留白，正好等于一份完整行距。
+        var slotPadding = (slotHeight - contentHeight) / 2;
+
+        for (var index = 0; index < lines.Count; index++)
+        {
+            var line = lines[index];
+            if (line == null) continue;
+
+            var alignment = CreateLayout(line, index);
+
+            var slotTop = index * slotHeight;
+            var zoneTop = slotTop + slotPadding;
+
+            double actualWidth = 0;
+            for (var z = 0; z < zoneTypes.Count; z++)
+            {
+                var type = zoneTypes[z];
+                var layout = type switch
+                {
+                    LyricsLayerType.Primary => line.PrimaryTextLayout,
+                    LyricsLayerType.Secondary => line.SecondaryTextLayout,
+                    LyricsLayerType.Tertiary => line.TertiaryTextLayout,
+                    _ => null
+                };
+
+                var zoneHeight = zoneHeights[z];
+                if (layout != null)
+                {
+                    var bounds = layout.LayoutBounds;
+                    var position = new Vector2(
+                        (float)-bounds.X,
+                        (float)(zoneTop + (zoneHeight - bounds.Height) / 2 - bounds.Y));
+
+                    if (type == LyricsLayerType.Primary) line.PrimaryPosition = position;
+                    else if (type == LyricsLayerType.Secondary) line.SecondaryPosition = position;
+                    else if (type == LyricsLayerType.Tertiary) line.TertiaryPosition = position;
+
+                    actualWidth = Math.Max(actualWidth, bounds.Width);
+                }
+
+                zoneTop += zoneHeight;
+                if (z < zoneTypes.Count - 1) zoneTop += rowGap;
+            }
+
+            var offsetX = alignment switch
+            {
+                TextAlignmentType.Left => 0,
+                TextAlignmentType.Center => (lyricsWidth - actualWidth) / 2,
+                TextAlignmentType.Right => lyricsWidth - actualWidth,
+                _ => 0
+            };
+
+            ApplyHorizontalOffset(LyricsLayerType.Primary, line.PrimaryTextLayout);
+            ApplyHorizontalOffset(LyricsLayerType.Secondary, line.SecondaryTextLayout);
+            ApplyHorizontalOffset(LyricsLayerType.Tertiary, line.TertiaryTextLayout);
+
+            line.TopLeftPosition = new Vector2((float)offsetX, (float)slotTop);
+            line.BottomRightPosition = new Vector2((float)(offsetX + actualWidth), (float)(slotTop + slotHeight));
+
+            var centerX = alignment switch
+            {
+                TextAlignmentType.Center => lyricsWidth / 2,
+                TextAlignmentType.Right => lyricsWidth,
+                _ => 0
+            };
+            line.CenterPosition = new Vector2((float)centerX, (float)(slotTop + slotHeight / 2));
+
+            line.RecreateRenderChars(style.LyricsFontStrokeWidth);
+
+            void ApplyHorizontalOffset(LyricsLayerType type, CanvasTextLayout? layout)
+            {
+                if (layout == null) return;
+
+                var relativeX = alignment switch
+                {
+                    TextAlignmentType.Center => (actualWidth - layout.LayoutBounds.Width) / 2,
+                    TextAlignmentType.Right => actualWidth - layout.LayoutBounds.Width,
+                    _ => 0
+                };
+                var delta = new Vector2((float)(offsetX + relativeX), 0);
+
+                if (type == LyricsLayerType.Primary) line.PrimaryPosition += delta;
+                else if (type == LyricsLayerType.Secondary) line.SecondaryPosition += delta;
+                else if (type == LyricsLayerType.Tertiary) line.TertiaryPosition += delta;
+            }
+        }
     }
 
     private static int FindFirstVisibleLine(IList<RenderLyricsLine> lines, double offset, double lyricsY)

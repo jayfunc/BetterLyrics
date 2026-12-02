@@ -639,6 +639,18 @@
   <data name="SettingsPageLyricsBold.Content" xml:space="preserve"><value>Tebal</value></data>
   <data name="SettingsPageLyricsCardStyle.Text" xml:space="preserve"><value>Gaya kad lirik</value></data>
   <data name="SettingsPageLyricsCenterTopOffset.Header" xml:space="preserve"><value>Kedudukan baris semasa</value></data>
+  <data name="SettingsPageLyricsLayoutMode.Header" xml:space="preserve"><value>Mod susun atur</value></data>
+  <data name="SettingsPageLyricsLayoutMode.Description" xml:space="preserve"><value>Pilih cara baris lirik disusun. Kiraan baris tetap memerlukan balutan automatik dimatikan.</value></data>
+  <data name="SettingsPageLyricsLayoutModeContinuous.Content" xml:space="preserve"><value>Tatal berterusan</value></data>
+  <data name="SettingsPageLyricsLayoutModeFixedRows.Content" xml:space="preserve"><value>Kiraan baris tetap</value></data>
+  <data name="SettingsPageFixedRowCount.Header" xml:space="preserve"><value>Baris kelihatan</value></data>
+  <data name="SettingsPageFixedRowCount.Description" xml:space="preserve"><value>Digunakan apabila lirik hanya mengandungi teks asal; saiz fon menyesuaikan kiraan</value></data>
+  <data name="SettingsPageFixedRowCountWithAuxiliary.Header" xml:space="preserve"><value>Baris dengan terjemahan atau transliterasi</value></data>
+  <data name="SettingsPageFixedRowCountWithAuxiliary.Description" xml:space="preserve"><value>Digunakan apabila lirik semasa mengandungi terjemahan atau transliterasi yang didayakan</value></data>
+  <data name="SettingsPageFixedRowPlayingPosition.Header" xml:space="preserve"><value>Nombor baris semasa</value></data>
+  <data name="SettingsPageFixedRowPlayingPosition.Description" xml:space="preserve"><value>Nombor baris yang diduduki baris semasa, bermula dari 1</value></data>
+  <data name="SettingsPageFixedRowTranslationRatio.Header" xml:space="preserve"><value>Nisbah saiz terjemahan</value></data>
+  <data name="SettingsPageFixedRowPhoneticRatio.Header" xml:space="preserve"><value>Nisbah saiz transliterasi</value></data>
   <data name="SettingsPageLyricsContentOrientation.Header" xml:space="preserve"><value>Susun atur kandungan lirik</value></data>
   <data name="SettingsPageLyricsEffect.Text" xml:space="preserve"><value>Kesan lirik</value></data>
   <data name="SettingsPageLyricsExtraBlack.Content" xml:space="preserve"><value>Sangat tebal</value></data>

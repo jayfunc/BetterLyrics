@@ -1675,6 +1675,42 @@
   <data name="SettingsPageLyricsCenterTopOffset.Header" xml:space="preserve">
     <value>Current Line Position</value>
   </data>
+  <data name="SettingsPageLyricsLayoutMode.Header" xml:space="preserve">
+    <value>Layout mode</value>
+  </data>
+  <data name="SettingsPageLyricsLayoutMode.Description" xml:space="preserve">
+    <value>Choose how lyric lines are arranged. Fixed line count requires auto wrap off.</value>
+  </data>
+  <data name="SettingsPageLyricsLayoutModeContinuous.Content" xml:space="preserve">
+    <value>Continuous scrolling</value>
+  </data>
+  <data name="SettingsPageLyricsLayoutModeFixedRows.Content" xml:space="preserve">
+    <value>Fixed line count</value>
+  </data>
+  <data name="SettingsPageFixedRowCount.Header" xml:space="preserve">
+    <value>Visible lines</value>
+  </data>
+  <data name="SettingsPageFixedRowCount.Description" xml:space="preserve">
+    <value>Used when the lyrics only contain the original text; font size adapts to the count</value>
+  </data>
+  <data name="SettingsPageFixedRowCountWithAuxiliary.Header" xml:space="preserve">
+    <value>Rows with translation or transliteration</value>
+  </data>
+  <data name="SettingsPageFixedRowCountWithAuxiliary.Description" xml:space="preserve">
+    <value>Used when the current lyrics contain an enabled translation or transliteration</value>
+  </data>
+  <data name="SettingsPageFixedRowPlayingPosition.Header" xml:space="preserve">
+    <value>Current line row</value>
+  </data>
+  <data name="SettingsPageFixedRowPlayingPosition.Description" xml:space="preserve">
+    <value>One-based row the current line occupies</value>
+  </data>
+  <data name="SettingsPageFixedRowTranslationRatio.Header" xml:space="preserve">
+    <value>Translation size ratio</value>
+  </data>
+  <data name="SettingsPageFixedRowPhoneticRatio.Header" xml:space="preserve">
+    <value>Transliteration size ratio</value>
+  </data>
   <data name="SettingsPageLyricsContentOrientation.Header" xml:space="preserve">
     <value>Lyrics Content Layout</value>
   </data>

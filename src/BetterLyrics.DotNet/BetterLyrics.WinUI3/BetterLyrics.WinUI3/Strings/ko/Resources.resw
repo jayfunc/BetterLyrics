@@ -639,6 +639,18 @@
   <data name="SettingsPageLyricsBold.Content" xml:space="preserve"><value>굵게</value></data>
   <data name="SettingsPageLyricsCardStyle.Text" xml:space="preserve"><value>가사 카드 스타일</value></data>
   <data name="SettingsPageLyricsCenterTopOffset.Header" xml:space="preserve"><value>현재 줄 위치</value></data>
+  <data name="SettingsPageLyricsLayoutMode.Header" xml:space="preserve"><value>레이아웃 모드</value></data>
+  <data name="SettingsPageLyricsLayoutMode.Description" xml:space="preserve"><value>가사 줄의 배치 방식을 선택합니다. 고정 줄 수를 사용하려면 자동 줄 바꿈을 꺼야 합니다.</value></data>
+  <data name="SettingsPageLyricsLayoutModeContinuous.Content" xml:space="preserve"><value>연속 스크롤</value></data>
+  <data name="SettingsPageLyricsLayoutModeFixedRows.Content" xml:space="preserve"><value>고정 줄 수</value></data>
+  <data name="SettingsPageFixedRowCount.Header" xml:space="preserve"><value>표시 줄 수</value></data>
+  <data name="SettingsPageFixedRowCount.Description" xml:space="preserve"><value>가사에 원문만 있을 때 사용되며 글꼴 크기는 줄 수에 맞춰 자동으로 조정됩니다</value></data>
+  <data name="SettingsPageFixedRowCountWithAuxiliary.Header" xml:space="preserve"><value>번역 또는 음역이 있을 때의 줄 수</value></data>
+  <data name="SettingsPageFixedRowCountWithAuxiliary.Description" xml:space="preserve"><value>현재 가사에 활성화된 번역 또는 음역이 포함된 경우 사용됩니다</value></data>
+  <data name="SettingsPageFixedRowPlayingPosition.Header" xml:space="preserve"><value>현재 줄 번호</value></data>
+  <data name="SettingsPageFixedRowPlayingPosition.Description" xml:space="preserve"><value>현재 줄이 표시되는 줄 번호(1부터 시작)</value></data>
+  <data name="SettingsPageFixedRowTranslationRatio.Header" xml:space="preserve"><value>번역 크기 비율</value></data>
+  <data name="SettingsPageFixedRowPhoneticRatio.Header" xml:space="preserve"><value>음역 크기 비율</value></data>
   <data name="SettingsPageLyricsContentOrientation.Header" xml:space="preserve"><value>가사 콘텐츠 레이아웃</value></data>
   <data name="SettingsPageLyricsEffect.Text" xml:space="preserve"><value>가사 효과</value></data>
   <data name="SettingsPageLyricsExtraBlack.Content" xml:space="preserve"><value>매우 굵게</value></data>

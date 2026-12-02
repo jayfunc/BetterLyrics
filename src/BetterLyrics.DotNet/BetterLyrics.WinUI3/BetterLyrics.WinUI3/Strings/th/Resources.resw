@@ -639,6 +639,18 @@
   <data name="SettingsPageLyricsBold.Content" xml:space="preserve"><value>ตัวหนา</value></data>
   <data name="SettingsPageLyricsCardStyle.Text" xml:space="preserve"><value>สไตล์การ์ดเนื้อเพลง</value></data>
   <data name="SettingsPageLyricsCenterTopOffset.Header" xml:space="preserve"><value>ตำแหน่งบรรทัดปัจจุบัน</value></data>
+  <data name="SettingsPageLyricsLayoutMode.Header" xml:space="preserve"><value>โหมดเค้าโครง</value></data>
+  <data name="SettingsPageLyricsLayoutMode.Description" xml:space="preserve"><value>เลือกวิธีจัดเรียงบรรทัดเนื้อเพลง จำนวนบรรทัดคงที่ต้องปิดการตัดบรรทัดอัตโนมัติ</value></data>
+  <data name="SettingsPageLyricsLayoutModeContinuous.Content" xml:space="preserve"><value>เลื่อนต่อเนื่อง</value></data>
+  <data name="SettingsPageLyricsLayoutModeFixedRows.Content" xml:space="preserve"><value>จำนวนบรรทัดคงที่</value></data>
+  <data name="SettingsPageFixedRowCount.Header" xml:space="preserve"><value>บรรทัดที่มองเห็น</value></data>
+  <data name="SettingsPageFixedRowCount.Description" xml:space="preserve"><value>ใช้เมื่อเนื้อเพลงมีเฉพาะข้อความต้นฉบับ ขนาดตัวอักษรจะปรับตามจำนวน</value></data>
+  <data name="SettingsPageFixedRowCountWithAuxiliary.Header" xml:space="preserve"><value>จำนวนบรรทัดเมื่อมีคำแปลหรือการถอดเสียง</value></data>
+  <data name="SettingsPageFixedRowCountWithAuxiliary.Description" xml:space="preserve"><value>ใช้เมื่อเนื้อเพลงปัจจุบันมีคำแปลหรือการถอดเสียงที่เปิดใช้งาน</value></data>
+  <data name="SettingsPageFixedRowPlayingPosition.Header" xml:space="preserve"><value>หมายเลขบรรทัดปัจจุบัน</value></data>
+  <data name="SettingsPageFixedRowPlayingPosition.Description" xml:space="preserve"><value>บรรทัดที่เนื้อเพลงปัจจุบันแสดงอยู่ เริ่มจาก 1</value></data>
+  <data name="SettingsPageFixedRowTranslationRatio.Header" xml:space="preserve"><value>อัตราขนาดคำแปล</value></data>
+  <data name="SettingsPageFixedRowPhoneticRatio.Header" xml:space="preserve"><value>อัตราขนาดการถอดเสียง</value></data>
   <data name="SettingsPageLyricsContentOrientation.Header" xml:space="preserve"><value>เลย์เอาต์เนื้อหาของเนื้อเพลง</value></data>
   <data name="SettingsPageLyricsEffect.Text" xml:space="preserve"><value>เอฟเฟกต์เนื้อเพลง</value></data>
   <data name="SettingsPageLyricsExtraBlack.Content" xml:space="preserve"><value>หนามาก</value></data>

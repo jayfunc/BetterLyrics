@@ -639,6 +639,18 @@
   <data name="SettingsPageLyricsBold.Content" xml:space="preserve"><value>粗體</value></data>
   <data name="SettingsPageLyricsCardStyle.Text" xml:space="preserve"><value>歌詞卡片風格</value></data>
   <data name="SettingsPageLyricsCenterTopOffset.Header" xml:space="preserve"><value>目前行位置</value></data>
+  <data name="SettingsPageLyricsLayoutMode.Header" xml:space="preserve"><value>排版方式</value></data>
+  <data name="SettingsPageLyricsLayoutMode.Description" xml:space="preserve"><value>選擇歌詞行的排列方式。固定行數需要關閉自動換行。</value></data>
+  <data name="SettingsPageLyricsLayoutModeContinuous.Content" xml:space="preserve"><value>連續捲動</value></data>
+  <data name="SettingsPageLyricsLayoutModeFixedRows.Content" xml:space="preserve"><value>固定行數</value></data>
+  <data name="SettingsPageFixedRowCount.Header" xml:space="preserve"><value>顯示行數</value></data>
+  <data name="SettingsPageFixedRowCount.Description" xml:space="preserve"><value>歌詞僅有原文時使用；字型大小會自動配合行數</value></data>
+  <data name="SettingsPageFixedRowCountWithAuxiliary.Header" xml:space="preserve"><value>含譯文或音譯時的行數</value></data>
+  <data name="SettingsPageFixedRowCountWithAuxiliary.Description" xml:space="preserve"><value>目前歌詞包含已啟用的譯文或音譯時使用</value></data>
+  <data name="SettingsPageFixedRowPlayingPosition.Header" xml:space="preserve"><value>目前行行號</value></data>
+  <data name="SettingsPageFixedRowPlayingPosition.Description" xml:space="preserve"><value>目前行所在的行號，從 1 開始</value></data>
+  <data name="SettingsPageFixedRowTranslationRatio.Header" xml:space="preserve"><value>譯文字號比例</value></data>
+  <data name="SettingsPageFixedRowPhoneticRatio.Header" xml:space="preserve"><value>音譯字號比例</value></data>
   <data name="SettingsPageLyricsContentOrientation.Header" xml:space="preserve"><value>歌詞內容版面</value></data>
   <data name="SettingsPageLyricsEffect.Text" xml:space="preserve"><value>歌詞效果</value></data>
   <data name="SettingsPageLyricsExtraBlack.Content" xml:space="preserve"><value>特粗</value></data>

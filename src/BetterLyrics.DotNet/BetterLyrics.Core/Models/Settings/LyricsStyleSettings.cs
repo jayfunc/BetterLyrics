@@ -113,6 +113,146 @@ public partial class LyricsStyleSettings : ObservableObject, ICloneable
     [ObservableProperty]
     public partial int PlayingLineTopOffset { get; set; } = 50; // 50 %
 
+    public const int MinFixedRowCount = 1;
+    public const int MaxFixedRowCount = 10;
+
+    public const int MinFixedRowLayerRatioPercent = 20;
+    public const int MaxFixedRowLayerRatioPercent = 100;
+
+    /// <summary>
+    /// Chooses between the continuous layout (natural line flow, positioned by
+    /// <see cref="PlayingLineTopOffset"/>) and the fixed-row layout (N evenly spaced
+    /// line slots, positioned by <see cref="FixedRowPlayingPosition"/>).
+    /// </summary>
+    [ObservableProperty]
+    public partial LyricsLayoutMode LayoutMode { get; set; } = LyricsLayoutMode.Continuous;
+
+    /// <summary>
+    /// Number of lyric lines (slots) visible when the current lyrics only contain the original text.
+    /// </summary>
+    [ObservableProperty]
+    public partial int FixedRowCount { get; set; } = 5;
+
+    /// <summary>
+    /// Number of lyric lines (slots) used when the current lyrics actually contain an enabled
+    /// translation or transliteration, so one line can show its auxiliary content without
+    /// squeezing several rich lines into a compact window.
+    /// </summary>
+    [ObservableProperty]
+    public partial int FixedRowCountWithAuxiliary { get; set; } = 1;
+
+    /// <summary>
+    /// One-based slot the playing line occupies in the fixed-row layout.
+    /// </summary>
+    [ObservableProperty]
+    public partial int FixedRowPlayingPosition { get; set; } = 3;
+
+    /// <summary>
+    /// Transliteration size relative to the original text (percent, 20–100) in the fixed-row layout.
+    /// </summary>
+    [ObservableProperty]
+    public partial int FixedRowPhoneticRatioPercent { get; set; } = 55;
+
+    /// <summary>
+    /// Translation size relative to the original text (percent, 20–100) in the fixed-row layout.
+    /// </summary>
+    [ObservableProperty]
+    public partial int FixedRowTranslationRatioPercent { get; set; } = 70;
+
+    [JsonIgnore]
+    public double FixedRowPhoneticRatio =>
+        Math.Clamp(FixedRowPhoneticRatioPercent, MinFixedRowLayerRatioPercent, MaxFixedRowLayerRatioPercent) / 100.0;
+
+    [JsonIgnore]
+    public double FixedRowTranslationRatio =>
+        Math.Clamp(FixedRowTranslationRatioPercent, MinFixedRowLayerRatioPercent, MaxFixedRowLayerRatioPercent) /
+        100.0;
+
+    [JsonIgnore] public bool IsFixedRowLayout => LayoutMode == LyricsLayoutMode.FixedRows;
+
+    [JsonIgnore]
+    public bool CanUseFixedRowLayout => !AutoWrap && LyricsLayoutOrientation == LyricsLayoutOrientation.Horizontal;
+
+    [JsonIgnore] public int ClampedFixedRowCount => Math.Clamp(FixedRowCount, MinFixedRowCount, MaxFixedRowCount);
+
+    [JsonIgnore]
+    public int ClampedFixedRowCountWithAuxiliary =>
+        Math.Clamp(FixedRowCountWithAuxiliary, MinFixedRowCount, MaxFixedRowCount);
+
+    [JsonIgnore]
+    public int MaxFixedRowPlayingPosition => Math.Max(ClampedFixedRowCount, ClampedFixedRowCountWithAuxiliary);
+
+    public int GetEffectiveFixedRowCount(bool hasAuxiliaryLyrics) =>
+        IsFixedRowLayout && hasAuxiliaryLyrics ? ClampedFixedRowCountWithAuxiliary : ClampedFixedRowCount;
+
+    public int GetEffectiveFixedRowPlayingPosition(bool hasAuxiliaryLyrics) =>
+        Math.Clamp(FixedRowPlayingPosition, 1, GetEffectiveFixedRowCount(hasAuxiliaryLyrics));
+
+    /// <summary>
+    /// Anchor factor used by the renderer: the playing line's slot centre is placed at this
+    /// fraction of the lyrics area. Continuous mode keeps the legacy percentage; fixed-row
+    /// mode derives it from the playing slot so the N slots tile the area.
+    /// </summary>
+    public double GetEffectivePlayingLineTopOffsetFactor(bool hasAuxiliaryLyrics) =>
+        IsFixedRowLayout
+            ? (GetEffectiveFixedRowPlayingPosition(hasAuxiliaryLyrics) - 0.5) /
+              GetEffectiveFixedRowCount(hasAuxiliaryLyrics)
+            : Math.Clamp(PlayingLineTopOffset, 1, 99) / 100.0;
+
+    partial void OnLayoutModeChanged(LyricsLayoutMode value)
+    {
+        // Fixed rows cannot wrap, otherwise one line could occupy several text rows.
+        if (value == LyricsLayoutMode.FixedRows && AutoWrap) AutoWrap = false;
+
+        // Vertical lyrics are laid out right-to-left; the slot model only covers horizontal.
+        if (value == LyricsLayoutMode.FixedRows && LyricsLayoutOrientation == LyricsLayoutOrientation.Vertical)
+            LayoutMode = LyricsLayoutMode.Continuous;
+
+        OnPropertyChanged(nameof(IsFixedRowLayout));
+        OnPropertyChanged(nameof(CanUseFixedRowLayout));
+        WeakReferenceMessenger.Default.Send(new LyricsStyleRelayoutChangedMessage(this));
+    }
+
+    partial void OnFixedRowCountChanged(int value)
+    {
+        ClampFixedRowPlayingPosition();
+
+        OnPropertyChanged(nameof(ClampedFixedRowCount));
+        OnPropertyChanged(nameof(MaxFixedRowPlayingPosition));
+        WeakReferenceMessenger.Default.Send(new LyricsStyleRelayoutChangedMessage(this));
+    }
+
+    partial void OnFixedRowCountWithAuxiliaryChanged(int value)
+    {
+        ClampFixedRowPlayingPosition();
+
+        OnPropertyChanged(nameof(ClampedFixedRowCountWithAuxiliary));
+        OnPropertyChanged(nameof(MaxFixedRowPlayingPosition));
+        WeakReferenceMessenger.Default.Send(new LyricsStyleRelayoutChangedMessage(this));
+    }
+
+    partial void OnFixedRowPlayingPositionChanged(int value) =>
+        WeakReferenceMessenger.Default.Send(new LyricsStyleRelayoutChangedMessage(this));
+
+    partial void OnFixedRowPhoneticRatioPercentChanged(int value)
+    {
+        OnPropertyChanged(nameof(FixedRowPhoneticRatio));
+        WeakReferenceMessenger.Default.Send(new LyricsStyleRelayoutChangedMessage(this));
+    }
+
+    partial void OnFixedRowTranslationRatioPercentChanged(int value)
+    {
+        OnPropertyChanged(nameof(FixedRowTranslationRatio));
+        WeakReferenceMessenger.Default.Send(new LyricsStyleRelayoutChangedMessage(this));
+    }
+
+    private void ClampFixedRowPlayingPosition()
+    {
+        if (FixedRowPlayingPosition > MaxFixedRowPlayingPosition)
+            FixedRowPlayingPosition = MaxFixedRowPlayingPosition;
+        if (FixedRowPlayingPosition < 1) FixedRowPlayingPosition = 1;
+    }
+
     partial void OnLyricsCJKFontFamilyChanged(string value) =>
         WeakReferenceMessenger.Default.Send(new LyricsFontFamilyChangedMessage(this));
 
@@ -152,8 +292,15 @@ public partial class LyricsStyleSettings : ObservableObject, ICloneable
     partial void OnIsDynamicLyricsFontSizeChanged(bool value) =>
         WeakReferenceMessenger.Default.Send(new LyricsStyleRelayoutChangedMessage(this));
 
-    partial void OnAutoWrapChanged(bool value) =>
+    partial void OnAutoWrapChanged(bool value)
+    {
+        // Fixed rows require one text row per lyric line.
+        if (value && LayoutMode == LyricsLayoutMode.FixedRows)
+            LayoutMode = LyricsLayoutMode.Continuous;
+
+        OnPropertyChanged(nameof(CanUseFixedRowLayout));
         WeakReferenceMessenger.Default.Send(new LyricsStyleRelayoutChangedMessage(this));
+    }
 
     partial void OnUseInternalLyricsAlignmentChanged(bool value) =>
         WeakReferenceMessenger.Default.Send(new LyricsStyleRelayoutChangedMessage(this));
@@ -191,8 +338,14 @@ public partial class LyricsStyleSettings : ObservableObject, ICloneable
     partial void OnLyricsFontWeightChanged(LyricsFontWeight value) =>
         WeakReferenceMessenger.Default.Send(new LyricsStyleRelayoutChangedMessage(this));
 
-    partial void OnLyricsLayoutOrientationChanged(LyricsLayoutOrientation value) =>
+    partial void OnLyricsLayoutOrientationChanged(LyricsLayoutOrientation value)
+    {
+        if (value == LyricsLayoutOrientation.Vertical && LayoutMode == LyricsLayoutMode.FixedRows)
+            LayoutMode = LyricsLayoutMode.Continuous;
+
+        OnPropertyChanged(nameof(CanUseFixedRowLayout));
         WeakReferenceMessenger.Default.Send(new LyricsStyleRelayoutChangedMessage(this));
+    }
 
     partial void OnLyricsAlignmentTypeChanged(TextAlignmentType value) =>
         WeakReferenceMessenger.Default.Send(new LyricsStyleRelayoutChangedMessage(this));
@@ -236,7 +389,14 @@ public partial class LyricsStyleSettings : ObservableObject, ICloneable
             LyricsCJKFontFamily = LyricsCJKFontFamily,
             LyricsWesternFontFamily = LyricsWesternFontFamily,
 
-            PlayingLineTopOffset = PlayingLineTopOffset
+            PlayingLineTopOffset = PlayingLineTopOffset,
+
+            LayoutMode = LayoutMode,
+            FixedRowCount = FixedRowCount,
+            FixedRowCountWithAuxiliary = FixedRowCountWithAuxiliary,
+            FixedRowPlayingPosition = FixedRowPlayingPosition,
+            FixedRowPhoneticRatioPercent = FixedRowPhoneticRatioPercent,
+            FixedRowTranslationRatioPercent = FixedRowTranslationRatioPercent
         };
     }
 }

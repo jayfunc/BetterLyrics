@@ -101,14 +101,61 @@
                         <ToggleSwitch IsOn="{x:Bind LyricsWindowStatus.LyricsStyleSettings.AutoWrap, Mode=TwoWay}" />
                     </controls:SettingsCard>
 
-                    <controls:SettingsCard x:Uid="SettingsPageLyricsCenterTopOffset" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE78A;}">
-                        <local:ExtendedSlider
-                            Default="50"
-                            Maximum="99"
-                            Minimum="1"
-                            Unit="%"
-                            Value="{x:Bind LyricsWindowStatus.LyricsStyleSettings.PlayingLineTopOffset, Mode=TwoWay}" />
-                    </controls:SettingsCard>
+                    <controls:SettingsExpander
+                        x:Uid="SettingsPageLyricsLayoutMode"
+                        HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons},
+                                                 Glyph=&#xE8A1;}"
+                        IsExpanded="True">
+                        <ComboBox SelectedIndex="{x:Bind LyricsWindowStatus.LyricsStyleSettings.LayoutMode, Mode=TwoWay, Converter={StaticResource EnumToIntConverter}}">
+                            <ComboBoxItem x:Uid="SettingsPageLyricsLayoutModeContinuous" />
+                            <ComboBoxItem x:Uid="SettingsPageLyricsLayoutModeFixedRows" IsEnabled="{x:Bind LyricsWindowStatus.LyricsStyleSettings.CanUseFixedRowLayout, Mode=OneWay}" />
+                        </ComboBox>
+                        <controls:SettingsExpander.Items>
+                            <controls:SettingsCard
+                                x:Uid="SettingsPageLyricsCenterTopOffset"
+                                Visibility="{x:Bind LyricsWindowStatus.LyricsStyleSettings.LayoutMode, Mode=OneWay, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=0}">
+                                <local:ExtendedSlider
+                                    Default="50"
+                                    Maximum="99"
+                                    Minimum="1"
+                                    Unit="%"
+                                    Value="{x:Bind LyricsWindowStatus.LyricsStyleSettings.PlayingLineTopOffset, Mode=TwoWay}" />
+                            </controls:SettingsCard>
+
+                            <controls:SettingsCard
+                                x:Uid="SettingsPageFixedRowCount"
+                                Visibility="{x:Bind LyricsWindowStatus.LyricsStyleSettings.LayoutMode, Mode=OneWay, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=1}">
+                                <local:ExtendedSlider
+                                    Default="5"
+                                    Frequency="1"
+                                    Maximum="10"
+                                    Minimum="1"
+                                    Value="{x:Bind LyricsWindowStatus.LyricsStyleSettings.FixedRowCount, Mode=TwoWay}" />
+                            </controls:SettingsCard>
+
+                            <controls:SettingsCard
+                                x:Uid="SettingsPageFixedRowCountWithAuxiliary"
+                                Visibility="{x:Bind LyricsWindowStatus.LyricsStyleSettings.LayoutMode, Mode=OneWay, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=1}">
+                                <local:ExtendedSlider
+                                    Default="1"
+                                    Frequency="1"
+                                    Maximum="10"
+                                    Minimum="1"
+                                    Value="{x:Bind LyricsWindowStatus.LyricsStyleSettings.FixedRowCountWithAuxiliary, Mode=TwoWay}" />
+                            </controls:SettingsCard>
+
+                            <controls:SettingsCard
+                                x:Uid="SettingsPageFixedRowPlayingPosition"
+                                Visibility="{x:Bind LyricsWindowStatus.LyricsStyleSettings.LayoutMode, Mode=OneWay, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=1}">
+                                <local:ExtendedSlider
+                                    Default="3"
+                                    Frequency="1"
+                                    Maximum="{x:Bind LyricsWindowStatus.LyricsStyleSettings.MaxFixedRowPlayingPosition, Mode=OneWay}"
+                                    Minimum="1"
+                                    Value="{x:Bind LyricsWindowStatus.LyricsStyleSettings.FixedRowPlayingPosition, Mode=TwoWay}" />
+                            </controls:SettingsCard>
+                        </controls:SettingsExpander.Items>
+                    </controls:SettingsExpander>
 
                     <controls:SettingsExpander x:Uid="SettingsPageLyricsLineSpacingFactor" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xF579;}">
                         <controls:SettingsExpander.Items>
@@ -256,12 +303,20 @@
                     </controls:SettingsExpander>
 
                     <!--  Font size  -->
-                    <controls:SettingsExpander x:Uid="SettingsPageLyricsFontSize" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE8E9;}">
+                    <controls:SettingsExpander
+                        x:Uid="SettingsPageLyricsFontSize"
+                        HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons},
+                                                 Glyph=&#xE8E9;}">
                         <controls:SettingsExpander.Items>
-                            <controls:SettingsCard x:Uid="SettingsPageAutoAdjust">
+                            <controls:SettingsCard
+                                x:Uid="SettingsPageAutoAdjust"
+                                Visibility="{x:Bind LyricsWindowStatus.LyricsStyleSettings.LayoutMode, Mode=OneWay, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=0}">
                                 <ToggleSwitch IsOn="{x:Bind LyricsWindowStatus.LyricsStyleSettings.IsDynamicLyricsFontSize, Mode=TwoWay}" />
                             </controls:SettingsCard>
-                            <controls:SettingsCard x:Uid="SettingsPagePhoneticText" IsEnabled="{x:Bind LyricsWindowStatus.LyricsStyleSettings.IsDynamicLyricsFontSize, Converter={StaticResource BoolNegationConverter}, Mode=OneWay}">
+                            <controls:SettingsCard
+                                x:Uid="SettingsPagePhoneticText"
+                                IsEnabled="{x:Bind LyricsWindowStatus.LyricsStyleSettings.IsDynamicLyricsFontSize, Converter={StaticResource BoolNegationConverter}, Mode=OneWay}"
+                                Visibility="{x:Bind LyricsWindowStatus.LyricsStyleSettings.LayoutMode, Mode=OneWay, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=0}">
                                 <local:ExtendedSlider
                                     Frequency="2"
                                     Maximum="256"
@@ -269,7 +324,10 @@
                                     ResetButtonVisibility="Collapsed"
                                     Value="{x:Bind LyricsWindowStatus.LyricsStyleSettings.PhoneticLyricsFontSize, Mode=TwoWay}" />
                             </controls:SettingsCard>
-                            <controls:SettingsCard x:Uid="SettingsPageOriginalText" IsEnabled="{x:Bind LyricsWindowStatus.LyricsStyleSettings.IsDynamicLyricsFontSize, Converter={StaticResource BoolNegationConverter}, Mode=OneWay}">
+                            <controls:SettingsCard
+                                x:Uid="SettingsPageOriginalText"
+                                IsEnabled="{x:Bind LyricsWindowStatus.LyricsStyleSettings.IsDynamicLyricsFontSize, Converter={StaticResource BoolNegationConverter}, Mode=OneWay}"
+                                Visibility="{x:Bind LyricsWindowStatus.LyricsStyleSettings.LayoutMode, Mode=OneWay, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=0}">
                                 <local:ExtendedSlider
                                     Frequency="2"
                                     Maximum="256"
@@ -277,13 +335,39 @@
                                     ResetButtonVisibility="Collapsed"
                                     Value="{x:Bind LyricsWindowStatus.LyricsStyleSettings.OriginalLyricsFontSize, Mode=TwoWay}" />
                             </controls:SettingsCard>
-                            <controls:SettingsCard x:Uid="SettingsPageTranslatedText" IsEnabled="{x:Bind LyricsWindowStatus.LyricsStyleSettings.IsDynamicLyricsFontSize, Converter={StaticResource BoolNegationConverter}, Mode=OneWay}">
+                            <controls:SettingsCard
+                                x:Uid="SettingsPageTranslatedText"
+                                IsEnabled="{x:Bind LyricsWindowStatus.LyricsStyleSettings.IsDynamicLyricsFontSize, Converter={StaticResource BoolNegationConverter}, Mode=OneWay}"
+                                Visibility="{x:Bind LyricsWindowStatus.LyricsStyleSettings.LayoutMode, Mode=OneWay, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=0}">
                                 <local:ExtendedSlider
                                     Frequency="2"
                                     Maximum="256"
                                     Minimum="12"
                                     ResetButtonVisibility="Collapsed"
                                     Value="{x:Bind LyricsWindowStatus.LyricsStyleSettings.TranslatedLyricsFontSize, Mode=TwoWay}" />
+                            </controls:SettingsCard>
+
+                            <controls:SettingsCard
+                                x:Uid="SettingsPageFixedRowTranslationRatio"
+                                Visibility="{x:Bind LyricsWindowStatus.LyricsStyleSettings.LayoutMode, Mode=OneWay, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=1}">
+                                <local:ExtendedSlider
+                                    Default="70"
+                                    Frequency="5"
+                                    Maximum="100"
+                                    Minimum="20"
+                                    Unit="%"
+                                    Value="{x:Bind LyricsWindowStatus.LyricsStyleSettings.FixedRowTranslationRatioPercent, Mode=TwoWay}" />
+                            </controls:SettingsCard>
+                            <controls:SettingsCard
+                                x:Uid="SettingsPageFixedRowPhoneticRatio"
+                                Visibility="{x:Bind LyricsWindowStatus.LyricsStyleSettings.LayoutMode, Mode=OneWay, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=1}">
+                                <local:ExtendedSlider
+                                    Default="55"
+                                    Frequency="5"
+                                    Maximum="100"
+                                    Minimum="20"
+                                    Unit="%"
+                                    Value="{x:Bind LyricsWindowStatus.LyricsStyleSettings.FixedRowPhoneticRatioPercent, Mode=TwoWay}" />
                             </controls:SettingsCard>
                         </controls:SettingsExpander.Items>
                     </controls:SettingsExpander>
