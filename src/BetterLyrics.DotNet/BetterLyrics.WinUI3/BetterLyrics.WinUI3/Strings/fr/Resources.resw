@@ -1124,4 +1124,6 @@
   <data name="PlaylistOrderSaveFailed" xml:space="preserve"><value>Impossible d'enregistrer l'ordre de la liste de lecture</value></data>
   <data name="MusicGalleryPageSortByPlaylistOrder.Content" xml:space="preserve"><value>Ordre du fichier</value></data>
 <data name="MusicGalleryPageNoPlaylistsAvailable" xml:space="preserve"><value>Aucune liste de lecture disponible</value></data>
+  <data name="MonitorInactiveBadge" xml:space="preserve"><value>Inactif</value></data>
+  <data name="DemoWindowGridMonitorInactive.Text" xml:space="preserve"><value>L'écran cible est connecté mais actuellement inactif.</value></data>
 </root>

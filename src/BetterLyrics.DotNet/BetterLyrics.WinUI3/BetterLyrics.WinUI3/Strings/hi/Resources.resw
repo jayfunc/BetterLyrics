@@ -1124,4 +1124,6 @@
   <data name="PlaylistOrderSaveFailed" xml:space="preserve"><value>प्लेलिस्ट क्रम सहेजा नहीं जा सका</value></data>
   <data name="MusicGalleryPageSortByPlaylistOrder.Content" xml:space="preserve"><value>फ़ाइल क्रम</value></data>
 <data name="MusicGalleryPageNoPlaylistsAvailable" xml:space="preserve"><value>कोई प्लेलिस्ट उपलब्ध नहीं है</value></data>
+  <data name="MonitorInactiveBadge" xml:space="preserve"><value>निष्क्रिय</value></data>
+  <data name="DemoWindowGridMonitorInactive.Text" xml:space="preserve"><value>लक्ष्य डिस्प्ले कनेक्ट है लेकिन वर्तमान में निष्क्रिय है।</value></data>
 </root>

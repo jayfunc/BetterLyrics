@@ -1,3 +1,4 @@
+using BetterLyrics.Core.Enums;
 using BetterLyrics.Core.Models.Domain;
 
 namespace BetterLyrics.Core.Interfaces.Providers
@@ -15,9 +16,20 @@ namespace BetterLyrics.Core.Interfaces.Providers
         IReadOnlyList<MonitorInfo> GetMonitors();
 
         /// <summary>
+        /// Returns every physically connected monitor, including ones that are not part of the
+        /// active desktop. Each item's <c>IsActive</c> tells whether it is currently enabled.
+        /// </summary>
+        IReadOnlyList<MonitorInfo> GetAllConnectedMonitors();
+
+        /// <summary>
         /// Invalidates the cached topology and returns the monitors again.
         /// </summary>
         IReadOnlyList<MonitorInfo> RefreshMonitors();
+
+        /// <summary>
+        /// Invalidates the cached topology and returns all connected monitors again.
+        /// </summary>
+        IReadOnlyList<MonitorInfo> RefreshAllConnectedMonitors();
 
         /// <summary>
         /// Resolves a stored monitor binding (device path, EDID identity, legacy GDI name or bounds)
@@ -25,6 +37,14 @@ namespace BetterLyrics.Core.Interfaces.Providers
         /// </summary>
         MonitorInfo? ResolveMonitor(string? devicePath, string? edidId, string? legacyDeviceName,
             AppRect? savedBounds = null);
+
+        /// <summary>
+        /// Resolves a stored monitor binding to its current availability. Unlike
+        /// <see cref="IsMonitorConnected"/>, this distinguishes a disconnected monitor from one
+        /// that is connected but not part of the active desktop.
+        /// </summary>
+        MonitorAvailability GetMonitorAvailability(string? devicePath, string? edidId,
+            string? legacyDeviceName, AppRect? savedBounds = null);
 
         /// <summary>
         /// Returns whether a stored monitor binding is currently available. The primary monitor is

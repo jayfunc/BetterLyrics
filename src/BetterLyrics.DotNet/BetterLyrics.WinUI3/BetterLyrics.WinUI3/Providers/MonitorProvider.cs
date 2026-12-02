@@ -1,3 +1,4 @@
+using BetterLyrics.Core.Enums;
 using BetterLyrics.Core.Interfaces.Providers;
 using BetterLyrics.Core.Models.Domain;
 using BetterLyrics.WinUI3.Extensions;
@@ -26,6 +27,7 @@ public partial class MonitorProvider : IMonitorProvider, IDisposable
 
     private readonly object _monitorsLock = new();
     private IReadOnlyList<MonitorInfo>? _monitors;
+    private IReadOnlyList<MonitorInfo>? _connectedMonitors;
 
     public bool IsDisplayOn { get; private set; } = true;
 
@@ -55,10 +57,32 @@ public partial class MonitorProvider : IMonitorProvider, IDisposable
         }
     }
 
+    public IReadOnlyList<MonitorInfo> GetAllConnectedMonitors()
+    {
+        lock (_monitorsLock)
+        {
+            return _connectedMonitors ??= BuildConnectedMonitors();
+        }
+    }
+
     public IReadOnlyList<MonitorInfo> RefreshMonitors()
     {
         InvalidateMonitors();
         return GetMonitors();
+    }
+
+    public IReadOnlyList<MonitorInfo> RefreshAllConnectedMonitors()
+    {
+        InvalidateMonitors();
+        return GetAllConnectedMonitors();
+    }
+
+    private IReadOnlyList<MonitorInfo> BuildConnectedMonitors()
+    {
+        var monitors = DisplayConfigMonitorHook.GetMonitors(activeOnly: false);
+        // DisplayConfig may be unavailable (for example in a remote session); fall back to the
+        // active-only enumeration, which then cannot report inactive displays.
+        return monitors.Count > 0 ? monitors : GetMonitors();
     }
 
     private IReadOnlyList<MonitorInfo> BuildMonitors()
@@ -81,6 +105,7 @@ public partial class MonitorProvider : IMonitorProvider, IDisposable
         lock (_monitorsLock)
         {
             _monitors = null;
+            _connectedMonitors = null;
         }
     }
 
@@ -113,9 +138,35 @@ public partial class MonitorProvider : IMonitorProvider, IDisposable
     }
 
     public MonitorInfo? ResolveMonitor(string? devicePath, string? edidId, string? legacyDeviceName,
-        AppRect? savedBounds = null)
+        AppRect? savedBounds = null) =>
+        ResolveFrom(GetMonitors(), devicePath, edidId, legacyDeviceName, savedBounds);
+
+    public MonitorAvailability GetMonitorAvailability(string? devicePath, string? edidId,
+        string? legacyDeviceName, AppRect? savedBounds = null)
     {
-        var monitors = GetMonitors();
+        // An unbound window has no monitor to wait for.
+        if (string.IsNullOrWhiteSpace(devicePath) &&
+            string.IsNullOrWhiteSpace(edidId) &&
+            string.IsNullOrWhiteSpace(legacyDeviceName))
+        {
+            return MonitorAvailability.Active;
+        }
+
+        // The primary display is always part of the active desktop.
+        if (!string.IsNullOrWhiteSpace(legacyDeviceName) &&
+            string.Equals(legacyDeviceName, GetPrimaryMonitorDeviceName(), StringComparison.OrdinalIgnoreCase))
+        {
+            return MonitorAvailability.Active;
+        }
+
+        var monitor = ResolveFrom(GetAllConnectedMonitors(), devicePath, edidId, legacyDeviceName, savedBounds);
+        if (monitor is null) return MonitorAvailability.Disconnected;
+        return monitor.IsActive ? MonitorAvailability.Active : MonitorAvailability.ConnectedInactive;
+    }
+
+    private MonitorInfo? ResolveFrom(IReadOnlyList<MonitorInfo> monitors, string? devicePath, string? edidId,
+        string? legacyDeviceName, AppRect? savedBounds)
+    {
         if (monitors.Count == 0) return null;
 
         if (!string.IsNullOrWhiteSpace(devicePath))

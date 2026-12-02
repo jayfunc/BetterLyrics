@@ -1124,4 +1124,6 @@
   <data name="PlaylistOrderSaveFailed" xml:space="preserve"><value>ไม่สามารถบันทึกลำดับเพลย์ลิสต์ได้</value></data>
   <data name="MusicGalleryPageSortByPlaylistOrder.Content" xml:space="preserve"><value>ลำดับไฟล์</value></data>
 <data name="MusicGalleryPageNoPlaylistsAvailable" xml:space="preserve"><value>ไม่มีเพลย์ลิสต์ที่ใช้ได้</value></data>
+  <data name="MonitorInactiveBadge" xml:space="preserve"><value>ไม่ใช้งาน</value></data>
+  <data name="DemoWindowGridMonitorInactive.Text" xml:space="preserve"><value>จอภาพเป้าหมายเชื่อมต่ออยู่แต่ไม่ได้เปิดใช้งานในขณะนี้</value></data>
 </root>

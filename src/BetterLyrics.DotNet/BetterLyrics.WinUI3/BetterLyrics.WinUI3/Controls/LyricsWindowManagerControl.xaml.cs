@@ -6,10 +6,9 @@ using BetterLyrics.Core.Models.Domain;
 using BetterLyrics.Core.Models.Settings;
 using BetterLyrics.Core.Serialization;
 using BetterLyrics.Core.ViewModels;
-using BetterLyrics.WinUI3.Extensions;
+using BetterLyrics.WinUI3.Helpers;
 using BetterLyrics.WinUI3.Views;
 using CommunityToolkit.Mvvm.DependencyInjection;
-using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using System.Collections.Generic;
@@ -17,8 +16,6 @@ using System.IO;
 using System.Linq;
 using System.Text.Json;
 using System.Threading.Tasks;
-using Windows.Foundation;
-using WinUIEx;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -32,6 +29,7 @@ public sealed partial class LyricsWindowManagerControl : BaseUserControl
     private readonly IFilePickerProvider _filePickerProvider = Ioc.Default.GetRequiredService<IFilePickerProvider>();
     private readonly IWindowManagerProvider _windowManagerProvider = Ioc.Default.GetRequiredService<IWindowManagerProvider>();
     private readonly IMonitorProvider _monitorProvider = Ioc.Default.GetRequiredService<IMonitorProvider>();
+    private readonly ILyricsWindowVisibilityService _lyricsWindowVisibilityService = Ioc.Default.GetRequiredService<ILyricsWindowVisibilityService>();
 
     public LyricsWindowManagerControlViewModel ViewModel => (LyricsWindowManagerControlViewModel)DataContext;
 
@@ -187,89 +185,33 @@ public sealed partial class LyricsWindowManagerControl : BaseUserControl
         ViewModel.AppSettings.WindowBoundsRecords?.Refresh();
     }
 
-    private static Rect MapToMonitor(AppRect monitorRectBefore, AppRect monitorRectAfter, AppRect windowRectBefore)
-    {
-        var xRatio = monitorRectAfter.Width / monitorRectBefore.Width;
-        var yRatio = monitorRectAfter.Height / monitorRectBefore.Height;
-        var newX = monitorRectAfter.X + (windowRectBefore.X - monitorRectBefore.X) * xRatio;
-        var newY = monitorRectAfter.Y + (windowRectBefore.Y - monitorRectBefore.Y) * yRatio;
-        var newWidth = windowRectBefore.Width * xRatio;
-        var newHeight = windowRectBefore.Height * yRatio;
-        return new Rect(newX, newY, newWidth, newHeight);
-    }
-
     private void MenuBarItemFlyout_Opened(object sender, object e)
     {
         var menuFlyout = (MenuFlyout)sender;
         var menuFlyoutSubItem = (MenuFlyoutSubItem)menuFlyout.Items.Last();
         var status = (LyricsWindowStatus)menuFlyoutSubItem.DataContext;
 
-        var window = (NowPlayingWindow?)_windowManagerProvider.GetNowPlayingWindow(status);
-
-        var monitorRectBefore = status.MonitorBounds;
-        var windowRectBefore = status.WindowBounds;
-
         menuFlyoutSubItem.Items.Clear();
-        var monitors = _monitorProvider.GetMonitors();
-        foreach (var monitor in monitors)
+        foreach (var monitor in _monitorProvider.GetAllConnectedMonitors())
         {
-            var menuFlyoutItem = new MenuFlyoutItem { Text = monitor.DisplayName };
-            menuFlyoutItem.Click += async (s, args) =>
+            var text = monitor.DisplayName;
+            if (monitor.IsInactive)
+                text = $"{text} ({_localizationService.GetLocalizedString("MonitorInactiveBadge")})";
+
+            var menuFlyoutItem = new MenuFlyoutItem
             {
-                var monitorRectAfter = _monitorProvider.GetMonitorRectFromDeviceName(monitor.GdiDeviceName);
-                var windowRectAfter = MapToMonitor(monitorRectBefore, monitorRectAfter, windowRectBefore);
+                Text = text,
+                // A connected-but-disabled display has no desktop area to move a window onto.
+                IsEnabled = monitor.IsActive
+            };
+            menuFlyoutItem.Click += async (_, _) =>
+            {
+                await LyricsWindowMonitorMover.MoveToMonitorAsync(
+                    _monitorProvider, _windowManagerProvider, status, monitor);
 
-                if (!string.IsNullOrEmpty(monitor.DevicePath))
-                    status.MonitorDevicePath = monitor.DevicePath;
-                if (!string.IsNullOrEmpty(monitor.EdidId))
-                    status.MonitorEdid = monitor.EdidId;
-                status.MonitorDeviceName = monitor.GdiDeviceName;
-                status.MonitorBounds = monitorRectAfter;
-                status.WindowBounds = windowRectAfter.ToAppRect();
-
-                if (window != null)
-                {
-                    if (status.IsWallpaper)
-                    {
-                        window.LyricsWindowStatus.IsLocked = false;
-                        await Task.Delay(500);
-
-                        _windowManagerProvider.MoveAndResize(window, windowRectAfter.ToAppRect());
-                        await Task.Delay(500);
-
-                        window.LyricsWindowStatus.IsLocked = true;
-                    }
-                    else if (status.IsPinToTaskbar)
-                    {
-                        window.LyricsWindowStatus.IsLocked = false;
-                        await Task.Delay(500);
-
-                        _windowManagerProvider.MoveAndResize(window, windowRectAfter.ToAppRect());
-                        await Task.Delay(500);
-
-                        window.LyricsWindowStatus.IsLocked = true;
-                    }
-                    else if (status.IsWorkArea)
-                    {
-                        _windowManagerProvider.MoveAndResize(window, status.GetAppBarBounds());
-                    }
-                    else if (status.IsFullscreen)
-                    {
-                        window.SetWindowPresenter(AppWindowPresenterKind.Overlapped);
-                        _windowManagerProvider.MoveAndResize(window, windowRectAfter.ToAppRect());
-                        window.SetWindowPresenter(AppWindowPresenterKind.FullScreen);
-                    }
-                    else if (status.IsMaximized)
-                    {
-                        window.Restore();
-                        _windowManagerProvider.MoveAndResize(window, windowRectAfter.ToAppRect());
-                        window.Maximize();
-                    }
-                    else
-                    {
-                        _windowManagerProvider.MoveAndResize(window, windowRectAfter.ToAppRect());
-                    }
-                }
+                // Moving alone does not reveal a window that was hidden while its bound monitor
+                // was missing; re-evaluate so it shows up on the newly chosen monitor.
+                _lyricsWindowVisibilityService.NotifyBindingChanged(status);
             };
             menuFlyoutSubItem.Items.Add(menuFlyoutItem);
         }

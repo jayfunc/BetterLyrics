@@ -28,6 +28,27 @@
                         Visibility="{x:Bind LyricsWindowStatus.IsWorkArea, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
                         <TextBox Text="{x:Bind LyricsWindowStatus.Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TextWrapping="Wrap" />
                     </controls:SettingsCard>
+                    <!--  目标显示器（所有模式均可改绑）  -->
+                    <controls:SettingsCard
+                        x:Uid="SettingsPageDockMonitor"
+                        HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons},
+                                                 Glyph=&#xE7F4;}"
+                        Visibility="{x:Bind ViewModel.IsManaged, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <ComboBox
+                                DisplayMemberPath="DisplayName"
+                                ItemsSource="{x:Bind ViewModel.Monitors, Mode=OneWay}"
+                                SelectedValue="{x:Bind LyricsWindowStatus.MonitorDeviceName, Mode=OneWay}"
+                                SelectedValuePath="GdiDeviceName"
+                                SelectionChanged="MonitorComboBox_SelectionChanged" />
+                            <Button
+                                Click="RefreshMonitorButton_Click"
+                                Content="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons},
+                                                      FontSize=12,
+                                                      Glyph=&#xE72C;}"
+                                Style="{ThemeResource GhostButtonStyle}" />
+                        </StackPanel>
+                    </controls:SettingsCard>
                     <!--  工作区  -->
                     <controls:SettingsExpander
                         x:Uid="SettingsPageWorkArea"
@@ -50,22 +71,6 @@
                                     <ComboBoxItem x:Uid="SettingsPageDockPlacementTop" />
                                     <ComboBoxItem x:Uid="SettingsPageDockPlacementBottom" />
                                 </ComboBox>
-                            </controls:SettingsCard>
-
-                            <controls:SettingsCard x:Uid="SettingsPageDockMonitor" IsEnabled="{x:Bind LyricsWindowStatus.IsWorkArea, Mode=OneWay}">
-                                <StackPanel Orientation="Horizontal" Spacing="6">
-                                    <ComboBox
-                                        DisplayMemberPath="DisplayName"
-                                        ItemsSource="{x:Bind ViewModel.Monitors, Mode=OneWay}"
-                                        SelectedValue="{x:Bind LyricsWindowStatus.MonitorDeviceName, Mode=TwoWay}"
-                                        SelectedValuePath="GdiDeviceName" />
-                                    <Button
-                                        Click="RefreshMonitorButton_Click"
-                                        Content="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons},
-                                                              FontSize=12,
-                                                              Glyph=&#xE72C;}"
-                                        Style="{ThemeResource GhostButtonStyle}" />
-                                </StackPanel>
                             </controls:SettingsCard>
 
                         </controls:SettingsExpander.Items>

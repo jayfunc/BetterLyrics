@@ -87,6 +87,7 @@
 
         <!--  命令区域  -->
         <Grid
+            x:Name="CommandGrid"
             Padding="6"
             Background="{ThemeResource AcrylicInAppFillColorDefaultBrush}"
             Opacity="0"
@@ -192,11 +193,16 @@
         <!--  警告消息: 如果显示器未找到  -->
         <Grid
             x:Name="DisconnectedWarningGrid"
+            Margin="2"
+            VerticalAlignment="Top"
             Background="{ThemeResource LayerFillColorDefaultBrush}"
             CornerRadius="4"
             Opacity="0.8"
             Visibility="Collapsed">
-            <Grid VerticalAlignment="Center" Background="{ThemeResource SystemFillColorCriticalBackgroundBrush}">
+            <Grid
+                x:Name="MonitorWarningBackground"
+                VerticalAlignment="Center"
+                Background="{ThemeResource SystemFillColorCriticalBackgroundBrush}">
                 <Grid
                     Padding="4,8"
                     HorizontalAlignment="Center"
@@ -207,18 +213,29 @@
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
                     <FontIcon
+                        x:Name="MonitorWarningIcon"
                         Grid.Column="0"
                         FontFamily="{StaticResource SegoeFluentIcons}"
                         FontSize="16"
                         Foreground="{ThemeResource SystemFillColorCriticalBrush}"
                         Glyph="&#xE7BA;" />
                     <TextBlock
+                        x:Name="MonitorWarningDisconnectedText"
                         x:Uid="DemoWindowGridMonitorDisconnected"
                         Grid.Column="1"
                         HorizontalAlignment="Center"
                         FontSize="12"
                         Foreground="{ThemeResource SystemFillColorCriticalBrush}"
                         TextWrapping="Wrap" />
+                    <TextBlock
+                        x:Name="MonitorWarningInactiveText"
+                        x:Uid="DemoWindowGridMonitorInactive"
+                        Grid.Column="1"
+                        HorizontalAlignment="Center"
+                        FontSize="12"
+                        Foreground="{ThemeResource SystemFillColorCautionBrush}"
+                        TextWrapping="Wrap"
+                        Visibility="Collapsed" />
                 </Grid>
             </Grid>
         </Grid>

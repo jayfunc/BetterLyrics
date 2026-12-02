@@ -1124,4 +1124,6 @@
   <data name="PlaylistOrderSaveFailed" xml:space="preserve"><value>Gagal menyimpan susunan senarai main</value></data>
   <data name="MusicGalleryPageSortByPlaylistOrder.Content" xml:space="preserve"><value>Susunan fail</value></data>
 <data name="MusicGalleryPageNoPlaylistsAvailable" xml:space="preserve"><value>Tiada senarai main tersedia</value></data>
+  <data name="MonitorInactiveBadge" xml:space="preserve"><value>Tidak aktif</value></data>
+  <data name="DemoWindowGridMonitorInactive.Text" xml:space="preserve"><value>Paparan sasaran disambungkan tetapi tidak aktif buat masa ini.</value></data>
 </root>

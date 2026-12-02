@@ -1124,4 +1124,6 @@
   <data name="PlaylistOrderSaveFailed" xml:space="preserve"><value>無法儲存播放清單順序</value></data>
   <data name="MusicGalleryPageSortByPlaylistOrder.Content" xml:space="preserve"><value>檔案順序</value></data>
 <data name="MusicGalleryPageNoPlaylistsAvailable" xml:space="preserve"><value>暫無可用的播放清單</value></data>
+  <data name="MonitorInactiveBadge" xml:space="preserve"><value>未啟用</value></data>
+  <data name="DemoWindowGridMonitorInactive.Text" xml:space="preserve"><value>目標顯示器已連接，但目前未啟用。</value></data>
 </root>

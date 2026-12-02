@@ -3060,4 +3060,6 @@
 <data name="MusicGalleryPageNoPlaylistsAvailable" xml:space="preserve">
     <value>No playlists available</value>
   </data>
+  <data name="MonitorInactiveBadge" xml:space="preserve"><value>Inactive</value></data>
+  <data name="DemoWindowGridMonitorInactive.Text" xml:space="preserve"><value>The target display is connected but currently inactive.</value></data>
 </root>

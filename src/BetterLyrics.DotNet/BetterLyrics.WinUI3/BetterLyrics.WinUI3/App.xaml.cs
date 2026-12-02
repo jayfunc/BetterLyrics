@@ -134,6 +134,7 @@ public partial class App : Application
             var settingsService = Ioc.Default.GetRequiredService<ISettingsService>();
             var windowManagerProvider = Ioc.Default.GetRequiredService<IWindowManagerProvider>();
             var wallpaperEngineService = Ioc.Default.GetRequiredService<IWallpaperEngineService>();
+            var monitorProvider = Ioc.Default.GetRequiredService<IMonitorProvider>();
             var activeWallpaperProjectPaths = wallpaperEngineService.GetActiveWallpaperProjectPaths();
 
             // 初始化歌词切换窗口
@@ -149,6 +150,19 @@ public partial class App : Application
                     {
                         // 已绑定其他壁纸的窗口由 Wallpaper Engine 联动服务决定是否显示
                         if (IsBoundToInactiveWallpaper(item, activeWallpaperProjectPaths)) continue;
+
+                        // 绑定显示器当前不可用时不要自动打开，否则窗口只会落到错误的屏幕上。
+                        // 用户可在歌词窗口切换器中看到提示并先改绑显示器。
+                        if ((!string.IsNullOrEmpty(item.MonitorDeviceName) ||
+                             !string.IsNullOrEmpty(item.MonitorDevicePath)) &&
+                            !monitorProvider.IsMonitorConnected(item.MonitorDevicePath, item.MonitorEdid,
+                                item.MonitorDeviceName))
+                        {
+                            _logger.LogInformation(
+                                "Skipped auto-opening lyrics window \"{Name}\": bound monitor is unavailable.",
+                                item.Name);
+                            continue;
+                        }
 
                         windowManagerProvider.OpenOrShowWindow<NowPlayingWindow>(item);
                         if (!settingsService.AppSettings.GeneralSettings.MultiNowPlayingWindowMode)

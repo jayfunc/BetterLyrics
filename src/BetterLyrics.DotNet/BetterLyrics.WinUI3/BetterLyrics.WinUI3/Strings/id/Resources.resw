@@ -1124,4 +1124,6 @@
   <data name="PlaylistOrderSaveFailed" xml:space="preserve"><value>Gagal menyimpan urutan daftar putar</value></data>
   <data name="MusicGalleryPageSortByPlaylistOrder.Content" xml:space="preserve"><value>Urutan berkas</value></data>
 <data name="MusicGalleryPageNoPlaylistsAvailable" xml:space="preserve"><value>Tidak ada daftar putar tersedia</value></data>
+  <data name="MonitorInactiveBadge" xml:space="preserve"><value>Nonaktif</value></data>
+  <data name="DemoWindowGridMonitorInactive.Text" xml:space="preserve"><value>Layar target terhubung tetapi saat ini nonaktif.</value></data>
 </root>

@@ -1,9 +1,14 @@
 using BetterLyrics.Core.Enums;
 using BetterLyrics.Core.Interfaces.Providers;
+using BetterLyrics.Core.Interfaces.Services;
 using BetterLyrics.Core.Models.Settings;
 using BetterLyrics.Core.ViewModels;
+using BetterLyrics.WinUI3.Helpers;
 using CommunityToolkit.Mvvm.DependencyInjection;
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
+using System;
+using System.Linq;
 using Windows.ApplicationModel.DataTransfer;
 
 // To learn more about WinUI, the WinUI project structure,
@@ -14,6 +19,9 @@ namespace BetterLyrics.WinUI3.Controls;
 public sealed partial class WindowSettingsControl : BaseUserControl
 {
     private readonly IGlobalToastProvider _globalToastProvider = Ioc.Default.GetRequiredService<IGlobalToastProvider>();
+    private readonly ILyricsWindowVisibilityService _lyricsWindowVisibilityService = Ioc.Default.GetRequiredService<ILyricsWindowVisibilityService>();
+    private readonly IMonitorProvider _monitorProvider = Ioc.Default.GetRequiredService<IMonitorProvider>();
+    private readonly IWindowManagerProvider _windowManagerProvider = Ioc.Default.GetRequiredService<IWindowManagerProvider>();
 
     public WindowSettingsControlViewModel ViewModel => (WindowSettingsControlViewModel)DataContext;
 
@@ -62,6 +70,29 @@ public sealed partial class WindowSettingsControl : BaseUserControl
     private void RefreshMonitorButton_Click(object sender, RoutedEventArgs e)
     {
         ViewModel.RefreshMonitors();
+    }
+
+    private async void MonitorComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        // Only persist an explicit pick. The current binding may be a monitor that is no
+        // longer present, in which case SelectedValue clears to null and must not erase it.
+        var status = LyricsWindowStatus;
+        if (status is null) return;
+        if (sender is not ComboBox { SelectedValue: string gdiDeviceName }) return;
+        if (string.IsNullOrEmpty(gdiDeviceName)) return;
+        if (string.Equals(gdiDeviceName, status.MonitorDeviceName, StringComparison.OrdinalIgnoreCase)) return;
+
+        var option = ViewModel.Monitors.FirstOrDefault(m =>
+            string.Equals(m.GdiDeviceName, gdiDeviceName, StringComparison.OrdinalIgnoreCase));
+        if (option is null) return;
+
+        // Reuse the same move logic as the "move to monitor" menu so every mode lands on the
+        // chosen monitor with the correct geometry and the binding is persisted.
+        await LyricsWindowMonitorMover.MoveToMonitorAsync(
+            _monitorProvider, _windowManagerProvider, status, option.Monitor);
+
+        // Show an already open window on the newly selected monitor.
+        _lyricsWindowVisibilityService.NotifyBindingChanged(status);
     }
 
     private async void RefreshWallpaperButton_Click(object sender, RoutedEventArgs e)

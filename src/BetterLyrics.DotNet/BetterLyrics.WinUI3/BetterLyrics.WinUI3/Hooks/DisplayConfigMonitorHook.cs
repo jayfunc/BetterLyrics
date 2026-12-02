@@ -9,6 +9,17 @@ using System.Text;
 namespace BetterLyrics.WinUI3.Hooks;
 
 /// <summary>
+/// A connected display as shown in the current-layout diagram, including its configured position
+/// and whether it is part of the active desktop.
+/// </summary>
+public sealed record DisplayLayoutMonitor(
+    string GdiDeviceName,
+    string FriendlyName,
+    string DevicePath,
+    AppRect Bounds,
+    bool IsActive);
+
+/// <summary>
 /// Bridges the GDI display names (<c>\\.\DISPLAY1</c>) used by the rest of the app to the stable
 /// monitor device paths exposed by the Windows Display Configuration (CCD) API.
 /// </summary>
@@ -21,6 +32,8 @@ public static class DisplayConfigMonitorHook
 
     private const uint GetSourceNameType = 1;
     private const uint GetTargetNameType = 2;
+
+    private const uint DisplayConfigSourceMode = 1;
 
     [StructLayout(LayoutKind.Sequential)]
     private struct Luid
@@ -71,13 +84,18 @@ public static class DisplayConfigMonitorHook
         public uint Flags;
     }
 
-    // The contents of the union are not needed; only the size matters to QueryDisplayConfig.
+    // Size matters to QueryDisplayConfig; the source-mode fields are read for the layout diagram.
     [StructLayout(LayoutKind.Sequential, Size = 64)]
     private struct DisplayConfigModeInfo
     {
         public uint InfoType;
         public uint Id;
         public Luid AdapterId;
+        public uint SourceWidth;
+        public uint SourceHeight;
+        public uint SourcePixelFormat;
+        public int SourceX;
+        public int SourceY;
     }
 
     [StructLayout(LayoutKind.Sequential)]
@@ -148,6 +166,115 @@ public static class DisplayConfigMonitorHook
         {
             return [];
         }
+    }
+
+    /// <summary>
+    /// Returns every connected display (active or not) with its configured position, so the
+    /// layout diagram can show inactive displays greyed out instead of hiding them.
+    /// </summary>
+    public static IReadOnlyList<DisplayLayoutMonitor> GetLayoutMonitors()
+    {
+        try
+        {
+            return GetLayoutMonitorsCore();
+        }
+        catch
+        {
+            return [];
+        }
+    }
+
+    private static IReadOnlyList<DisplayLayoutMonitor> GetLayoutMonitorsCore()
+    {
+        if (!TryQueryPaths(QdcAllPaths, out var paths, out var pathCount, out var modes, out var modeCount))
+            return [];
+
+        var entries = new Dictionary<string, DisplayLayoutMonitor>(StringComparer.OrdinalIgnoreCase);
+
+        for (var i = 0; i < pathCount; i++)
+        {
+            var path = paths[i];
+            var target = QueryTargetName(path.TargetInfo);
+            if (target is null || string.IsNullOrEmpty(target.Value.DevicePath)) continue;
+
+            var devicePath = target.Value.DevicePath;
+            var isActive = (path.Flags & DisplayConfigPathActive) != 0;
+            var gdiName = QuerySourceName(path.SourceInfo) ?? string.Empty;
+            var bounds = ReadSourceBounds(path.SourceInfo, modes, modeCount);
+
+            if (!entries.TryGetValue(devicePath, out var existing))
+            {
+                entries[devicePath] = new DisplayLayoutMonitor(gdiName, target.Value.FriendlyName, devicePath,
+                    bounds, isActive);
+                continue;
+            }
+
+            // A target appears once per supported mode; an active path wins and supplies the
+            // bounds, otherwise keep the first non-empty source mode.
+            var mergedBounds = isActive && !bounds.IsEmpty
+                ? bounds
+                : existing.Bounds.IsEmpty && !bounds.IsEmpty
+                    ? bounds
+                    : existing.Bounds;
+
+            entries[devicePath] = existing with
+            {
+                GdiDeviceName = string.IsNullOrEmpty(existing.GdiDeviceName) ? gdiName : existing.GdiDeviceName,
+                FriendlyName = string.IsNullOrEmpty(existing.FriendlyName) ? target.Value.FriendlyName : existing.FriendlyName,
+                Bounds = mergedBounds,
+                IsActive = existing.IsActive || isActive
+            };
+        }
+
+        return entries.Values
+            .OrderBy(m => m.GdiDeviceName, StringComparer.OrdinalIgnoreCase)
+            .ToList();
+    }
+
+    private static AppRect ReadSourceBounds(DisplayConfigPathSourceInfo source, DisplayConfigModeInfo[] modes,
+        uint modeCount)
+    {
+        if (source.ModeInfoIdx == uint.MaxValue || source.ModeInfoIdx >= modeCount)
+            return AppRect.Empty;
+
+        var mode = modes[source.ModeInfoIdx];
+        if (mode.InfoType != DisplayConfigSourceMode || mode.SourceWidth == 0 || mode.SourceHeight == 0)
+            return AppRect.Empty;
+
+        return new AppRect(mode.SourceX, mode.SourceY, mode.SourceWidth, mode.SourceHeight);
+    }
+
+    private static bool TryQueryPaths(uint flags, out DisplayConfigPathInfo[] paths, out uint pathCount,
+        out DisplayConfigModeInfo[] modes, out uint modeCount)
+    {
+        paths = [];
+        modes = [];
+        pathCount = 0;
+        modeCount = 0;
+
+        if (GetDisplayConfigBufferSizes(flags, out pathCount, out modeCount) != 0)
+            return false;
+
+        for (var attempt = 0; attempt < 3; attempt++)
+        {
+            var pathBuffer = new DisplayConfigPathInfo[pathCount];
+            var modeBuffer = new DisplayConfigModeInfo[modeCount];
+
+            var error = QueryDisplayConfig(flags, ref pathCount, pathBuffer, ref modeCount, modeBuffer, IntPtr.Zero);
+            if (error == ErrorInsufficientBuffer)
+            {
+                if (GetDisplayConfigBufferSizes(flags, out pathCount, out modeCount) != 0)
+                    return false;
+                continue;
+            }
+            if (error != 0) return false;
+
+            paths = pathBuffer;
+            modes = modeBuffer;
+            return true;
+        }
+
+        return false;
     }
 
     private static IReadOnlyList<MonitorInfo> GetMonitorsCore(bool activeOnly)

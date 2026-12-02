@@ -1,4 +1,7 @@
 using BetterLyrics.Core.Interfaces.Providers;
+using BetterLyrics.Core.Interfaces.Services;
+using BetterLyrics.Core.Models.Domain;
+using BetterLyrics.WinUI3.Hooks;
 using CommunityToolkit.Mvvm.DependencyInjection;
 using Microsoft.UI;
 using Microsoft.UI.Xaml;
@@ -6,6 +9,7 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Shapes;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -14,6 +18,7 @@ namespace BetterLyrics.WinUI3.Controls;
 public sealed partial class MonitorLayoutControl : UserControl
 {
     private readonly IMonitorProvider _monitorProvider = Ioc.Default.GetRequiredService<IMonitorProvider>();
+    private readonly ILocalizationService _localizationService = Ioc.Default.GetRequiredService<ILocalizationService>();
 
     public MonitorLayoutControl()
     {
@@ -52,6 +57,21 @@ public sealed partial class MonitorLayoutControl : UserControl
         RenderMonitors();
     }
 
+    private sealed record LayoutBox(string Name, double X, double Y, double Width, double Height,
+        bool IsPrimary, bool IsActive);
+
+    private sealed class LayoutGroup(string name, double x, double y, double width, double height,
+        bool isPrimary, bool isActive)
+    {
+        public string Name { get; } = name;
+        public double X { get; set; } = x;
+        public double Y { get; } = y;
+        public double Width { get; } = width;
+        public double Height { get; } = height;
+        public bool IsPrimary { get; } = isPrimary;
+        public bool IsActive { get; } = isActive;
+    }
+
     private void RenderMonitors()
     {
         MonitorCanvas.Children.Clear();
@@ -60,32 +80,33 @@ public sealed partial class MonitorLayoutControl : UserControl
         if (availableWidth <= 0)
             return;
 
-        var monitorProvider = Ioc.Default.GetRequiredService<IMonitorProvider>();
-        var deviceNames = monitorProvider.GetAllMonitorDeviceNames().ToList();
-
-        if (deviceNames.Count == 0)
+        var boxes = BuildLayoutBoxes();
+        if (boxes.Count == 0)
             return;
 
-        var primaryDeviceName = monitorProvider.GetPrimaryMonitorDeviceName();
+        // Displays that share a source (mirrored/cloned) collapse into one logical box; distinct
+        // displays keep their own box even when the API reports identical bounds for them.
+        var groups = boxes
+            .GroupBy(b => b.Name, StringComparer.OrdinalIgnoreCase)
+            .Select(g => new LayoutGroup(
+                g.Key,
+                g.Min(b => b.X),
+                g.Min(b => b.Y),
+                g.Max(b => b.X + b.Width) - g.Min(b => b.X),
+                g.Max(b => b.Y + b.Height) - g.Min(b => b.Y),
+                g.Any(b => b.IsPrimary),
+                g.Any(b => b.IsActive)))
+            .ToList();
 
-        var monitors = deviceNames.Select(name =>
-        {
-            var rect = monitorProvider.GetMonitorRectFromDeviceName(name);
-            return new
-            {
-                Name = name,
-                X = rect.X,
-                Y = rect.Y,
-                Width = rect.Width,
-                Height = rect.Height,
-                IsPrimary = name == primaryDeviceName
-            };
-        }).ToList();
+        // A connected-but-disabled display has no reliable on-screen position and can be reported
+        // on top of the active one. Nudge overlapping boxes aside so every monitor stays visible
+        // instead of being hidden behind another.
+        ResolveOverlaps(groups);
 
-        var minX = monitors.Min(m => m.X);
-        var minY = monitors.Min(m => m.Y);
-        var maxX = monitors.Max(m => m.X + m.Width);
-        var maxY = monitors.Max(m => m.Y + m.Height);
+        var minX = groups.Min(m => m.X);
+        var minY = groups.Min(m => m.Y);
+        var maxX = groups.Max(m => m.X + m.Width);
+        var maxY = groups.Max(m => m.Y + m.Height);
 
         var totalWidth = maxX - minX;
         var totalHeight = maxY - minY;
@@ -98,25 +119,24 @@ public sealed partial class MonitorLayoutControl : UserControl
         var scaleX = (availableWidth - 48) / totalWidth; // 左右留 24 边距
         var scaleY = maxHeight / totalHeight;
         var scale = Math.Min(scaleX, scaleY);
+        if (scale <= 0) scale = scaleX;
 
-        var canvasWidth = totalWidth * scale;
-        var canvasHeight = totalHeight * scale;
+        MonitorCanvas.Width = totalWidth * scale;
+        MonitorCanvas.Height = totalHeight * scale;
 
-        MonitorCanvas.Width = canvasWidth;
-        MonitorCanvas.Height = canvasHeight;
-
-        var groupedMonitors = monitors.GroupBy(m => new { m.X, m.Y, m.Width, m.Height }).ToList();
-
-        foreach (var group in groupedMonitors)
+        foreach (var group in groups)
         {
-            var rectWidth = group.Key.Width * scale - 2;
-            var rectHeight = group.Key.Height * scale - 2;
+            var rectWidth = group.Width * scale - 2;
+            var rectHeight = group.Height * scale - 2;
 
             if (rectWidth <= 0 || rectHeight <= 0)
                 continue;
 
-            var isPrimary = group.Any(m => m.IsPrimary);
-            var displayName = string.Join("\n", group.Select(m => m.Name));
+            var isPrimary = group.IsPrimary;
+            var isActive = group.IsActive;
+            var displayName = group.Name;
+            if (!isActive)
+                displayName = $"{displayName}\n{_localizationService.GetLocalizedString("MonitorInactiveBadge")}";
 
             var rect = new Rectangle
             {
@@ -132,8 +152,16 @@ public sealed partial class MonitorLayoutControl : UserControl
             };
             ToolTipService.SetToolTip(rect, displayName);
 
-            var x = (group.Key.X - minX) * scale + 1;
-            var y = (group.Key.Y - minY) * scale + 1;
+            // A connected display that is not part of the active desktop stays visible but is
+            // dimmed (like the system display settings), instead of being hidden.
+            if (!isActive)
+            {
+                rect.Opacity = 0.35;
+                rect.StrokeDashArray = new DoubleCollection { 4, 3 };
+            }
+
+            var x = (group.X - minX) * scale + 1;
+            var y = (group.Y - minY) * scale + 1;
 
             Canvas.SetLeft(rect, x);
             Canvas.SetTop(rect, y);
@@ -153,6 +181,7 @@ public sealed partial class MonitorLayoutControl : UserControl
                 TextTrimming = TextTrimming.CharacterEllipsis,
                 TextWrapping = TextWrapping.Wrap
             };
+            if (!isActive) textBlock.Opacity = 0.5;
             ToolTipService.SetToolTip(textBlock, displayName);
 
             var textContainer = new Grid
@@ -170,5 +199,74 @@ public sealed partial class MonitorLayoutControl : UserControl
 
             MonitorCanvas.Children.Add(textContainer);
         }
+    }
+
+    private static void ResolveOverlaps(List<LayoutGroup> groups)
+    {
+        const double gap = 8;
+        var placed = new List<LayoutGroup>();
+
+        // Keep active (and primary) displays at their real positions and move the rest aside.
+        foreach (var group in groups
+                     .OrderByDescending(g => g.IsActive)
+                     .ThenByDescending(g => g.IsPrimary))
+        {
+            if (placed.Count > 0 && placed.Any(p => Overlaps(group, p)))
+                group.X = placed.Max(p => p.X + p.Width) + gap;
+
+            placed.Add(group);
+        }
+    }
+
+    private static bool Overlaps(LayoutGroup a, LayoutGroup b)
+    {
+        return a.X < b.X + b.Width &&
+               b.X < a.X + a.Width &&
+               a.Y < b.Y + b.Height &&
+               b.Y < a.Y + a.Height;
+    }
+
+    private List<LayoutBox> BuildLayoutBoxes()
+    {
+        var primaryDeviceName = _monitorProvider.GetPrimaryMonitorDeviceName();
+        var boxes = new List<LayoutBox>();
+
+        foreach (var monitor in DisplayConfigMonitorHook.GetLayoutMonitors())
+        {
+            // Only active displays have a meaningful on-screen source position in CCD. For a
+            // connected-but-disabled display the last-known arrangement from the registry is
+            // far more accurate, so prefer it there instead of the source mode position.
+            var bounds = monitor.IsActive ? monitor.Bounds : AppRect.Empty;
+            if (bounds.IsEmpty)
+                bounds = _monitorProvider.GetMonitorRectFromDeviceName(monitor.GdiDeviceName);
+
+            if (bounds.IsEmpty || bounds.Width <= 0 || bounds.Height <= 0)
+                continue;
+
+            var name = string.IsNullOrEmpty(monitor.GdiDeviceName) ? monitor.FriendlyName : monitor.GdiDeviceName;
+            var isPrimary = monitor.IsActive &&
+                            string.Equals(monitor.GdiDeviceName, primaryDeviceName,
+                                StringComparison.OrdinalIgnoreCase);
+
+            boxes.Add(new LayoutBox(name, bounds.X, bounds.Y, bounds.Width, bounds.Height, isPrimary,
+                monitor.IsActive));
+        }
+
+        if (boxes.Count > 0) return boxes;
+
+        // Fallback when the CCD layout is unavailable: draw the active monitors only.
+        foreach (var name in _monitorProvider.GetMonitors()
+                     .Select(m => m.GdiDeviceName)
+                     .Where(name => !string.IsNullOrEmpty(name))
+                     .Distinct(StringComparer.OrdinalIgnoreCase))
+        {
+            var rect = _monitorProvider.GetMonitorRectFromDeviceName(name);
+            if (rect.Width <= 0 || rect.Height <= 0) continue;
+
+            boxes.Add(new LayoutBox(name, rect.X, rect.Y, rect.Width, rect.Height,
+                string.Equals(name, primaryDeviceName, StringComparison.OrdinalIgnoreCase), true));
+        }
+
+        return boxes;
     }
 }

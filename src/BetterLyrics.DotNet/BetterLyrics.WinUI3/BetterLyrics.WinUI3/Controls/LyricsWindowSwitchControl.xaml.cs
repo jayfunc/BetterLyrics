@@ -15,6 +15,7 @@ namespace BetterLyrics.WinUI3.Controls;
 public sealed partial class LyricsWindowSwitchControl : BaseUserControl
 {
     private readonly IWindowManagerProvider _windowManagerProvider = Ioc.Default.GetRequiredService<IWindowManagerProvider>();
+    private readonly IMonitorProvider _monitorProvider = Ioc.Default.GetRequiredService<IMonitorProvider>();
 
     public LyricsWindowSwitchControlViewModel ViewModel => (LyricsWindowSwitchControlViewModel)DataContext;
 
@@ -94,6 +95,17 @@ public sealed partial class LyricsWindowSwitchControl : BaseUserControl
         {
             e.Handled = true;
             var status = ViewModel.AppSettings.WindowBoundsRecords[index];
+
+            // Do not open a window whose bound monitor is missing: it would only appear on the
+            // wrong display. The card keeps the user informed and lets them rebind first.
+            if ((!string.IsNullOrEmpty(status.MonitorDeviceName) ||
+                 !string.IsNullOrEmpty(status.MonitorDevicePath)) &&
+                !_monitorProvider.IsMonitorConnected(status.MonitorDevicePath, status.MonitorEdid,
+                    status.MonitorDeviceName))
+            {
+                return;
+            }
+
             await HideAsync();
 
             var settingsService = Ioc.Default.GetRequiredService<BetterLyrics.Core.Interfaces.Services.ISettingsService>();

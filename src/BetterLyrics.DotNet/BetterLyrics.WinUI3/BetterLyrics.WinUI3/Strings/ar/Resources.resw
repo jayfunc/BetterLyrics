@@ -1124,4 +1124,6 @@
   <data name="PlaylistOrderSaveFailed" xml:space="preserve"><value>تعذّر حفظ ترتيب قائمة التشغيل</value></data>
   <data name="MusicGalleryPageSortByPlaylistOrder.Content" xml:space="preserve"><value>ترتيب الملف</value></data>
 <data name="MusicGalleryPageNoPlaylistsAvailable" xml:space="preserve"><value>لا توجد قوائم تشغيل متاحة</value></data>
+  <data name="MonitorInactiveBadge" xml:space="preserve"><value>غير نشط</value></data>
+  <data name="DemoWindowGridMonitorInactive.Text" xml:space="preserve"><value>الشاشة الهدف متصلة ولكنها غير نشطة حاليًا.</value></data>
 </root>

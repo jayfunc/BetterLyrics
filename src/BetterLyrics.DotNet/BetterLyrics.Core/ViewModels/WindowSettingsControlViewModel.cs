@@ -46,7 +46,7 @@ public partial class WindowSettingsControlViewModel : ObservableObject, ITransie
 
     [ObservableProperty] public partial bool IsManaged { get; set; }
 
-    public ObservableCollection<MonitorInfo> Monitors { get; } = [];
+    public ObservableCollection<MonitorOption> Monitors { get; } = [];
 
     public ObservableCollection<WallpaperEngineBindingOption> WallpaperOptions { get; } = [];
 
@@ -244,7 +244,12 @@ public partial class WindowSettingsControlViewModel : ObservableObject, ITransie
 
     private void ReloadMonitors(bool force)
     {
-        var monitors = force ? _monitorProvider.RefreshMonitors() : _monitorProvider.GetMonitors();
+        // List every connected display, including ones that are currently disabled, so a window
+        // can be bound to a display that is temporarily not part of the active desktop (for
+        // example "PC screen only"); the binding takes effect when the display is enabled again.
+        var monitors = force
+            ? _monitorProvider.RefreshAllConnectedMonitors()
+            : _monitorProvider.GetAllConnectedMonitors();
 
         // Avoid clearing the collection when nothing changed: clearing it makes the ComboBox
         // drop its selection even though the underlying binding is still valid.
@@ -254,7 +259,8 @@ public partial class WindowSettingsControlViewModel : ObservableObject, ITransie
             for (var i = 0; i < monitors.Count; i++)
             {
                 if (!string.Equals(Monitors[i].DevicePath, monitors[i].DevicePath,
-                        StringComparison.OrdinalIgnoreCase))
+                        StringComparison.OrdinalIgnoreCase) ||
+                    Monitors[i].IsActive != monitors[i].IsActive)
                 {
                     isSame = false;
                     break;
@@ -264,10 +270,16 @@ public partial class WindowSettingsControlViewModel : ObservableObject, ITransie
             if (isSame) return;
         }
 
+        var inactiveBadge = _localizationService.GetLocalizedString("MonitorInactiveBadge");
+
         Monitors.Clear();
         foreach (var monitor in monitors)
         {
-            Monitors.Add(monitor);
+            var displayName = monitor.DisplayName;
+            if (monitor.IsInactive && !string.IsNullOrWhiteSpace(inactiveBadge))
+                displayName = $"{displayName} ({inactiveBadge})";
+
+            Monitors.Add(new MonitorOption(monitor, displayName));
         }
 
         // Do not rewrite the binding here. A monitor can be temporarily unavailable (for

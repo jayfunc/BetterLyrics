@@ -490,20 +490,28 @@ public sealed partial class NowPlayingWindow : BaseWindow,
 
         var targetMonitor = target.GdiDeviceName;
 
-        if (string.Equals(targetMonitor, _monitorProvider.GetPrimaryMonitorDeviceName(), StringComparison.OrdinalIgnoreCase))
-        {
-            return;
-        }
-
-        var currentMonitorInfo = _monitorProvider.GetMonitorInfoFromWindow(this);
-        if (string.Equals(currentMonitorInfo.Item1, targetMonitor, StringComparison.OrdinalIgnoreCase)) return;
-
         var targetRect = _monitorProvider.GetMonitorRectFromDeviceName(targetMonitor);
         if (targetRect == AppRect.Empty) return;
 
-        var newBounds = CalculatePlacement(status.WindowBounds, currentMonitorInfo.Item2, targetRect, true);
+        // MonitorFromWindow reports the nearest monitor even for a fully off-screen window, so
+        // the monitor identity alone cannot prove the window is actually visible on the target.
+        // Check the real window rect and reposition when it does not intersect the target.
+        var windowRect = GetWindowBounds();
+        if (windowRect.IntersectsWith(targetRect)) return;
+
+        var currentMonitorInfo = _monitorProvider.GetMonitorInfoFromWindow(this);
+        var newBounds = CalculatePlacement(windowRect, currentMonitorInfo.Item2, targetRect, true);
         status.WindowBounds = newBounds;
         _windowManagerProvider.MoveAndResize(this, newBounds);
+    }
+
+    private AppRect GetWindowBounds()
+    {
+        if (AppWindow is not { } appWindow) return LyricsWindowStatus.WindowBounds;
+
+        var position = appWindow.Position;
+        var size = appWindow.Size;
+        return new AppRect(position.X, position.Y, size.Width, size.Height);
     }
 
     private void OnIsAdaptToEnvironmentChanged()

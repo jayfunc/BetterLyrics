@@ -1124,4 +1124,6 @@
   <data name="PlaylistOrderSaveFailed" xml:space="preserve"><value>Çalma listesi sırası kaydedilemedi</value></data>
   <data name="MusicGalleryPageSortByPlaylistOrder.Content" xml:space="preserve"><value>Dosya sırası</value></data>
 <data name="MusicGalleryPageNoPlaylistsAvailable" xml:space="preserve"><value>Kullanılabilir çalma listesi yok</value></data>
+  <data name="MonitorInactiveBadge" xml:space="preserve"><value>Etkin değil</value></data>
+  <data name="DemoWindowGridMonitorInactive.Text" xml:space="preserve"><value>Hedef ekran bağlı ancak şu anda etkin değil.</value></data>
 </root>

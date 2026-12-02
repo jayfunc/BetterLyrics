@@ -1,3 +1,4 @@
+using BetterLyrics.Core.Enums;
 using BetterLyrics.Core.Interfaces.Providers;
 using BetterLyrics.Core.Interfaces.Services;
 using BetterLyrics.Core.Models.Settings;
@@ -5,6 +6,7 @@ using BetterLyrics.WinUI3.Views;
 using CommunityToolkit.Mvvm.DependencyInjection;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Media;
 using System;
 using System.ComponentModel;
 using System.Linq;
@@ -113,6 +115,7 @@ public sealed partial class DemoWindowGrid : UserControl
     private void OpenButton_Click(object sender, RoutedEventArgs e)
     {
         var status = (LyricsWindowStatus)((FrameworkElement)sender).DataContext;
+        if (ResolveAvailability(status) != MonitorAvailability.Active) return;
         // 多窗口模式
         if (_settingsService.AppSettings.GeneralSettings.MultiNowPlayingWindowMode)
         {
@@ -143,19 +146,89 @@ public sealed partial class DemoWindowGrid : UserControl
         }
 
         var status = LyricsWindowStatus;
-        if (status == null ||
-            (string.IsNullOrEmpty(status.MonitorDeviceName) &&
-             string.IsNullOrEmpty(status.MonitorDevicePath)))
+        if (status == null)
         {
             DisconnectedWarningGrid.Visibility = Visibility.Collapsed;
+            SetCommandAreaEnabled(true);
             return;
         }
 
-        var isConnected = _monitorProvider.IsMonitorConnected(
+        var availability = ResolveAvailability(status);
+        if (availability == MonitorAvailability.Active)
+        {
+            DisconnectedWarningGrid.Visibility = Visibility.Collapsed;
+            SetCommandAreaEnabled(true);
+            return;
+        }
+
+        // A window whose bound display cannot host it cannot be shown on the right display, so its
+        // commands (open/close/...) would only act on the wrong screen. Keep them disabled and
+        // let the user rebind the monitor first.
+        DisconnectedWarningGrid.Visibility = Visibility.Visible;
+        SetCommandAreaEnabled(false);
+
+        // Distinguish a monitor that is merely disabled from one that is not connected at all: the
+        // former comes back on its own, the latter needs the display to be reconnected.
+        var isCaution = availability == MonitorAvailability.ConnectedInactive;
+        MonitorWarningDisconnectedText.Visibility = isCaution ? Visibility.Collapsed : Visibility.Visible;
+        MonitorWarningInactiveText.Visibility = isCaution ? Visibility.Visible : Visibility.Collapsed;
+        ApplyWarningStyle(isCaution);
+    }
+
+    private void ApplyWarningStyle(bool caution)
+    {
+        var criticalForeground = GetBrush("SystemFillColorCriticalBrush");
+        var criticalBackground = GetBrush("SystemFillColorCriticalBackgroundBrush");
+
+        var foreground = caution
+            ? GetBrush("SystemFillColorCautionBrush") ?? criticalForeground
+            : criticalForeground;
+        var background = caution
+            ? GetBrush("SystemFillColorCautionBackgroundBrush") ?? criticalBackground
+            : criticalBackground;
+
+        if (foreground is not null)
+        {
+            MonitorWarningIcon.Foreground = foreground;
+            MonitorWarningDisconnectedText.Foreground = foreground;
+            MonitorWarningInactiveText.Foreground = foreground;
+        }
+
+        if (background is not null) MonitorWarningBackground.Background = background;
+
+        MonitorWarningIcon.Glyph = caution ? "\uE7E8" : "\uE7BA";
+    }
+
+    private static Brush? GetBrush(string key) =>
+        Application.Current.Resources.TryGetValue(key, out var value) ? value as Brush : null;
+
+    private MonitorAvailability ResolveAvailability(LyricsWindowStatus status)
+    {
+        if (string.IsNullOrEmpty(status.MonitorDeviceName) &&
+            string.IsNullOrEmpty(status.MonitorDevicePath))
+        {
+            return MonitorAvailability.Active;
+        }
+
+        return _monitorProvider.GetMonitorAvailability(
             status.MonitorDevicePath,
             status.MonitorEdid,
             status.MonitorDeviceName);
+    }
 
-        DisconnectedWarningGrid.Visibility = isConnected ? Visibility.Collapsed : Visibility.Visible;
+    private void SetCommandAreaEnabled(bool isEnabled)
+    {
+        if (CommandGrid != null) SetControlTreeEnabled(CommandGrid, isEnabled);
+    }
+
+    private static void SetControlTreeEnabled(DependencyObject root, bool isEnabled)
+    {
+        if (root is Control control) control.IsEnabled = isEnabled;
+
+        var childCount = VisualTreeHelper.GetChildrenCount(root);
+        for (var i = 0; i < childCount; i++)
+        {
+            SetControlTreeEnabled(VisualTreeHelper.GetChild(root, i), isEnabled);
+        }
     }
 }

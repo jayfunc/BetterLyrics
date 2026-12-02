@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace BetterLyrics.Core.Models.Domain;
 
 /// <summary>
@@ -25,6 +27,8 @@ public sealed record MonitorInfo(
     string EdidId,
     bool IsActive)
 {
+    [JsonIgnore] public bool IsInactive => !IsActive;
+
     public string DisplayName =>
         string.IsNullOrWhiteSpace(FriendlyName)
             ? (string.IsNullOrWhiteSpace(GdiDeviceName) ? DevicePath : GdiDeviceName)

@@ -1124,4 +1124,6 @@
   <data name="PlaylistOrderSaveFailed" xml:space="preserve"><value>Не удалось сохранить порядок плейлиста</value></data>
   <data name="MusicGalleryPageSortByPlaylistOrder.Content" xml:space="preserve"><value>Порядок файла</value></data>
 <data name="MusicGalleryPageNoPlaylistsAvailable" xml:space="preserve"><value>Нет доступных плейлистов</value></data>
+  <data name="MonitorInactiveBadge" xml:space="preserve"><value>Неактивен</value></data>
+  <data name="DemoWindowGridMonitorInactive.Text" xml:space="preserve"><value>Целевой монитор подключён, но сейчас неактивен.</value></data>
 </root>

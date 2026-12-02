@@ -167,10 +167,17 @@ public sealed class TestBootstrap
 
         public IReadOnlyList<MonitorInfo> GetMonitors() => [PrimaryMonitor];
 
+        public IReadOnlyList<MonitorInfo> GetAllConnectedMonitors() => [PrimaryMonitor];
+
         public IReadOnlyList<MonitorInfo> RefreshMonitors() => GetMonitors();
+
+        public IReadOnlyList<MonitorInfo> RefreshAllConnectedMonitors() => GetAllConnectedMonitors();
 
         public MonitorInfo? ResolveMonitor(string? devicePath, string? edidId, string? legacyDeviceName,
             AppRect? savedBounds = null) => PrimaryMonitor;
+
+        public MonitorAvailability GetMonitorAvailability(string? devicePath, string? edidId,
+            string? legacyDeviceName, AppRect? savedBounds = null) => MonitorAvailability.Active;
 
         public bool IsMonitorConnected(string? devicePath, string? edidId, string? legacyDeviceName,
             AppRect? savedBounds = null) => true;
