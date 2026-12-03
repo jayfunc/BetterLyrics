@@ -48,6 +48,11 @@ public static class SettingSearchItemExtensions
         new SettingSearchItem { Uid = "AppSettingsControlSystemTrayDoubleClickCallback/Header", Section = SettingsSection.App, Subsection = AppSettingsSection.SystemTray },
         new SettingSearchItem { Uid = "AppSettingsControlSystemTrayMiddleClickCallback/Header", Section = SettingsSection.App, Subsection = AppSettingsSection.SystemTray },
 
+        // App apperance and behavior settings - Windows widgets settings
+
+        new SettingSearchItem { Uid = "WidgetSettingsControlShowLyrics/Header", Section = SettingsSection.App, Subsection = AppSettingsSection.Widgets },
+        new SettingSearchItem { Uid = "WidgetSettingsControlShowPlaybackControls/Header", Section = SettingsSection.App, Subsection = AppSettingsSection.Widgets },
+
         // App apperance and behavior settings - Advanced settings
 
         new SettingSearchItem { Uid = "SettingsPageWriteDebugLogs/Header", Section = SettingsSection.App, Subsection = AppSettingsSection.Advanced },

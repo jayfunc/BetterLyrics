@@ -1126,4 +1126,12 @@
 <data name="MusicGalleryPageNoPlaylistsAvailable" xml:space="preserve"><value>Нет доступных плейлистов</value></data>
   <data name="MonitorInactiveBadge" xml:space="preserve"><value>Неактивен</value></data>
   <data name="DemoWindowGridMonitorInactive.Text" xml:space="preserve"><value>Целевой монитор подключён, но сейчас неактивен.</value></data>
+  <data name="SettingsPageWidget.Text" xml:space="preserve"><value>Мини-приложения</value></data>
+  <data name="WidgetSettingsControlShowLyrics.Header" xml:space="preserve"><value>Показывать текст в мини-приложении</value></data>
+  <data name="WidgetSettingsControlShowLyrics.Description" xml:space="preserve"><value>Показывает текущую синхронизированную строку текста в мини-приложении Windows.</value></data>
+  <data name="WidgetSettingsControlShowPlaybackControls.Header" xml:space="preserve"><value>Показывать элементы управления воспроизведением</value></data>
+  <data name="WidgetSettingsControlShowPlaybackControls.Description" xml:space="preserve"><value>Показывает кнопки «Предыдущий», «Воспроизведение или пауза» и «Следующий» в мини-приложении.</value></data>
+  <data name="WidgetSettingsControlAddToBoard.Header" xml:space="preserve"><value>Добавить мини-приложение</value></data>
+  <data name="WidgetSettingsControlAddToBoard.Description" xml:space="preserve"><value>Нажмите Win+W, чтобы открыть панель мини-приложений, и выберите BetterLyrics в коллекции.</value></data>
+  <data name="WidgetNothingPlaying" xml:space="preserve"><value>Ничего не воспроизводится</value></data>
 </root>

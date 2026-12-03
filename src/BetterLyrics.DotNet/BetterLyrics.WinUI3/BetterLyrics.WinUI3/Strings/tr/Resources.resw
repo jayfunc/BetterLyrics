@@ -1126,4 +1126,12 @@
 <data name="MusicGalleryPageNoPlaylistsAvailable" xml:space="preserve"><value>Kullanılabilir çalma listesi yok</value></data>
   <data name="MonitorInactiveBadge" xml:space="preserve"><value>Etkin değil</value></data>
   <data name="DemoWindowGridMonitorInactive.Text" xml:space="preserve"><value>Hedef ekran bağlı ancak şu anda etkin değil.</value></data>
+  <data name="SettingsPageWidget.Text" xml:space="preserve"><value>Widget'lar</value></data>
+  <data name="WidgetSettingsControlShowLyrics.Header" xml:space="preserve"><value>Widget'ta şarkı sözlerini göster</value></data>
+  <data name="WidgetSettingsControlShowLyrics.Description" xml:space="preserve"><value>Geçerli eşitlenmiş şarkı sözü satırını Windows widget'ında gösterir.</value></data>
+  <data name="WidgetSettingsControlShowPlaybackControls.Header" xml:space="preserve"><value>Oynatma denetimlerini göster</value></data>
+  <data name="WidgetSettingsControlShowPlaybackControls.Description" xml:space="preserve"><value>Widget'ta önceki, oynat veya duraklat ve sonraki düğmelerini gösterir.</value></data>
+  <data name="WidgetSettingsControlAddToBoard.Header" xml:space="preserve"><value>Widget'ı ekle</value></data>
+  <data name="WidgetSettingsControlAddToBoard.Description" xml:space="preserve"><value>Widget panosunu açmak için Win+W tuşlarına basın, ardından widget galerisinden BetterLyrics'i seçin.</value></data>
+  <data name="WidgetNothingPlaying" xml:space="preserve"><value>Şu anda çalan bir şey yok</value></data>
 </root>

@@ -1126,4 +1126,12 @@
 <data name="MusicGalleryPageNoPlaylistsAvailable" xml:space="preserve"><value>ไม่มีเพลย์ลิสต์ที่ใช้ได้</value></data>
   <data name="MonitorInactiveBadge" xml:space="preserve"><value>ไม่ใช้งาน</value></data>
   <data name="DemoWindowGridMonitorInactive.Text" xml:space="preserve"><value>จอภาพเป้าหมายเชื่อมต่ออยู่แต่ไม่ได้เปิดใช้งานในขณะนี้</value></data>
+  <data name="SettingsPageWidget.Text" xml:space="preserve"><value>วิดเจ็ต</value></data>
+  <data name="WidgetSettingsControlShowLyrics.Header" xml:space="preserve"><value>แสดงเนื้อเพลงในวิดเจ็ต</value></data>
+  <data name="WidgetSettingsControlShowLyrics.Description" xml:space="preserve"><value>แสดงบรรทัดเนื้อเพลงที่ซิงค์อยู่ปัจจุบันในวิดเจ็ต Windows</value></data>
+  <data name="WidgetSettingsControlShowPlaybackControls.Header" xml:space="preserve"><value>แสดงตัวควบคุมการเล่น</value></data>
+  <data name="WidgetSettingsControlShowPlaybackControls.Description" xml:space="preserve"><value>แสดงปุ่มก่อนหน้า เล่นหรือหยุดชั่วคราว และถัดไปบนวิดเจ็ต</value></data>
+  <data name="WidgetSettingsControlAddToBoard.Header" xml:space="preserve"><value>เพิ่มวิดเจ็ต</value></data>
+  <data name="WidgetSettingsControlAddToBoard.Description" xml:space="preserve"><value>กด Win+W เพื่อเปิดบอร์ดวิดเจ็ต แล้วเลือก BetterLyrics จากแกลเลอรีวิดเจ็ต</value></data>
+  <data name="WidgetNothingPlaying" xml:space="preserve"><value>ไม่มีเพลงที่กำลังเล่น</value></data>
 </root>

@@ -1126,4 +1126,12 @@
 <data name="MusicGalleryPageNoPlaylistsAvailable" xml:space="preserve"><value>사용 가능한 재생목록이 없습니다</value></data>
   <data name="MonitorInactiveBadge" xml:space="preserve"><value>비활성</value></data>
   <data name="DemoWindowGridMonitorInactive.Text" xml:space="preserve"><value>대상 디스플레이가 연결되어 있지만 현재 비활성 상태입니다.</value></data>
+  <data name="SettingsPageWidget.Text" xml:space="preserve"><value>위젯</value></data>
+  <data name="WidgetSettingsControlShowLyrics.Header" xml:space="preserve"><value>위젯에 가사 표시</value></data>
+  <data name="WidgetSettingsControlShowLyrics.Description" xml:space="preserve"><value>Windows 위젯에 현재 동기화된 가사를 표시합니다.</value></data>
+  <data name="WidgetSettingsControlShowPlaybackControls.Header" xml:space="preserve"><value>재생 컨트롤 표시</value></data>
+  <data name="WidgetSettingsControlShowPlaybackControls.Description" xml:space="preserve"><value>위젯에 이전, 재생 또는 일시 정지, 다음 버튼을 표시합니다.</value></data>
+  <data name="WidgetSettingsControlAddToBoard.Header" xml:space="preserve"><value>위젯 추가</value></data>
+  <data name="WidgetSettingsControlAddToBoard.Description" xml:space="preserve"><value>Win+W를 눌러 위젯 보드를 연 다음 위젯 갤러리에서 BetterLyrics를 선택하세요.</value></data>
+  <data name="WidgetNothingPlaying" xml:space="preserve"><value>재생 중인 항목이 없습니다</value></data>
 </root>

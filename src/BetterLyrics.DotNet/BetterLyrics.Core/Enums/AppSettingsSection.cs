@@ -6,5 +6,6 @@ public enum AppSettingsSection
     Window,
     Shortcut,
     SystemTray,
+    Widgets,
     Advanced,
 }

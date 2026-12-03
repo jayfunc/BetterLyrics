@@ -3,6 +3,7 @@
 using BetterLyrics.Core.Enums;
 using BetterLyrics.Core.Extensions;
 using BetterLyrics.Core.Helpers;
+using BetterLyrics.Core.Helpers.Widget;
 using BetterLyrics.Core.Interfaces.Providers;
 using BetterLyrics.Core.Interfaces.Services;
 using BetterLyrics.Core.Interfaces.ViewModels;
@@ -182,6 +183,7 @@ public partial class SettingsPageViewModel : ObservableRecipient, ISingletonView
             AppSettingsSection.Window => "SettingsPageWindow/Text",
             AppSettingsSection.Shortcut => "SettingsPageShortcut/Text",
             AppSettingsSection.SystemTray => "AppSettingsControlSystemTray/Text",
+            AppSettingsSection.Widgets => "SettingsPageWidget/Text",
             AppSettingsSection.Advanced => "SettingsPageAdvanced/Text",
 
             LyricsWindowManagerSettingsSection.Window => "SettingsPageWindow/Text",
@@ -224,6 +226,8 @@ public partial class SettingsPageViewModel : ObservableRecipient, ISingletonView
                     foreach (var staticItem in SettingSearchItemExtensions.AllItems)
                     {
                         if (token.IsCancellationRequested) return null;
+
+                        if (!WidgetSupport.IsSupported && staticItem.Subsection is AppSettingsSection.Widgets) continue;
 
                         staticItem.Title = _localizationService.GetLocalizedString(staticItem.Uid);
 

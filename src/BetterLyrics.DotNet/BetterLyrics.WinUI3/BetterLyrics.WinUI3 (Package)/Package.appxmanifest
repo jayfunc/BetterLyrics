@@ -5,9 +5,11 @@
         xmlns:mp="http://schemas.microsoft.com/appx/2014/phone/manifest"
         xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
         xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+        xmlns:uap3="http://schemas.microsoft.com/appx/manifest/uap/windows10/3"
         xmlns:uap5="http://schemas.microsoft.com/appx/manifest/uap/windows10/5"
         xmlns:uap18="http://schemas.microsoft.com/appx/manifest/uap/windows10/18"
-        IgnorableNamespaces="uap rescap uap18">
+        xmlns:com="http://schemas.microsoft.com/appx/manifest/com/windows10"
+        IgnorableNamespaces="uap uap3 rescap uap18 com">
 
     <Identity
             Name="37412.BetterLyrics"
@@ -87,6 +89,53 @@
                         <uap:Logo>Assets\Logo.png</uap:Logo>
                     </uap:Protocol>
                 </uap:Extension>
+                <com:Extension Category="windows.comServer">
+                    <com:ComServer>
+                        <com:ExeServer Executable="BetterLyrics.WinUI3\BetterLyrics.WinUI3.exe" DisplayName="BetterLyrics Widget Provider">
+                            <com:Class Id="9C1F2E7A-6B4D-4E8A-9F52-3D7C1A8B5E64" DisplayName="BetterLyrics Widget Provider" />
+                        </com:ExeServer>
+                    </com:ComServer>
+                </com:Extension>
+                <uap3:Extension Category="windows.appExtension">
+                    <uap3:AppExtension Name="com.microsoft.windows.widgets" DisplayName="BetterLyrics" Id="BetterLyricsWidgetApp">
+                        <uap3:Properties>
+                            <WidgetProvider>
+                                <ProviderIcons>
+                                    <Icon Path="ProviderAssets\WidgetIcon.png" />
+                                </ProviderIcons>
+                                <Activation>
+                                    <CreateInstance ClassId="9C1F2E7A-6B4D-4E8A-9F52-3D7C1A8B5E64" />
+                                </Activation>
+                                <Definitions>
+                                    <Definition Id="BetterLyrics_NowPlaying"
+                                                DisplayName="BetterLyrics"
+                                                Description="Synced lyrics and now playing from your music apps"
+                                                AllowMultiple="true">
+                                        <Capabilities>
+                                            <Capability>
+                                                <Size Name="small" />
+                                            </Capability>
+                                            <Capability>
+                                                <Size Name="medium" />
+                                            </Capability>
+                                            <Capability>
+                                                <Size Name="large" />
+                                            </Capability>
+                                        </Capabilities>
+                                        <ThemeResources>
+                                            <Icons>
+                                                <Icon Path="ProviderAssets\WidgetIcon.png" />
+                                            </Icons>
+                                            <Screenshots>
+                                                <Screenshot Path="ProviderAssets\WidgetScreenshot.png" DisplayAltText="BetterLyrics widget showing synced lyrics and playback controls" />
+                                            </Screenshots>
+                                        </ThemeResources>
+                                    </Definition>
+                                </Definitions>
+                            </WidgetProvider>
+                        </uap3:Properties>
+                    </uap3:AppExtension>
+                </uap3:Extension>
             </Extensions>
         </Application>
     </Applications>

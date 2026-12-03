@@ -3062,4 +3062,12 @@
   </data>
   <data name="MonitorInactiveBadge" xml:space="preserve"><value>Inactive</value></data>
   <data name="DemoWindowGridMonitorInactive.Text" xml:space="preserve"><value>The target display is connected but currently inactive.</value></data>
+  <data name="SettingsPageWidget.Text" xml:space="preserve"><value>Widgets</value></data>
+  <data name="WidgetSettingsControlShowLyrics.Header" xml:space="preserve"><value>Show lyrics in widget</value></data>
+  <data name="WidgetSettingsControlShowLyrics.Description" xml:space="preserve"><value>Display the current synced lyric line in the Windows widget.</value></data>
+  <data name="WidgetSettingsControlShowPlaybackControls.Header" xml:space="preserve"><value>Show playback controls</value></data>
+  <data name="WidgetSettingsControlShowPlaybackControls.Description" xml:space="preserve"><value>Show previous, play or pause, and next buttons on the widget.</value></data>
+  <data name="WidgetSettingsControlAddToBoard.Header" xml:space="preserve"><value>Add the widget</value></data>
+  <data name="WidgetSettingsControlAddToBoard.Description" xml:space="preserve"><value>Press Win+W to open the widgets board, then pick BetterLyrics from the widget gallery.</value></data>
+  <data name="WidgetNothingPlaying" xml:space="preserve"><value>Nothing is playing</value></data>
 </root>

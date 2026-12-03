@@ -31,6 +31,7 @@ public static class AppLogging
                 PathHelper.LogFilePattern,
                 rollingInterval: RollingInterval.Day,
                 flushToDiskInterval: TimeSpan.FromSeconds(1),
+                shared: true,
                 outputTemplate: OutputTemplate)
             .CreateLogger();
     }

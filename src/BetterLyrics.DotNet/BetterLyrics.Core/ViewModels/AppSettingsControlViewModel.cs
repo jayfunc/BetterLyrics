@@ -3,6 +3,7 @@ using BetterLyrics.Core.Interfaces.Providers;
 using BetterLyrics.Core.Interfaces.Services;
 using BetterLyrics.Core.Interfaces.ViewModels;
 using BetterLyrics.Core.Helpers;
+using BetterLyrics.Core.Helpers.Widget;
 using BetterLyrics.Core.Messages.AppSettings;
 using BetterLyrics.Core.Messages.SettingsNavigation;
 using BetterLyrics.Core.Models;
@@ -96,6 +97,17 @@ public partial class AppSettingsControlViewModel : ObservableRecipient, ITransie
             Label = _localizationService.GetLocalizedString("AppSettingsControlSystemTray/Text"),
             Section = AppSettingsSection.SystemTray
         });
+
+        // Third-party widgets require the Windows 11 22H2 widgets board (build 22621+).
+        if (WidgetSupport.IsSupported)
+        {
+            NavItems.Add(new AppSettingsNavMenuItem
+            {
+                Label = _localizationService.GetLocalizedString("SettingsPageWidget/Text"),
+                Section = AppSettingsSection.Widgets
+            });
+        }
+
         NavItems.Add(new AppSettingsNavMenuItem
         {
             Label = _localizationService.GetLocalizedString("SettingsPageAdvanced/Text"),

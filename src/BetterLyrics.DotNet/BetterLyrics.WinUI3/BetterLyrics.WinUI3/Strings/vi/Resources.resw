@@ -1126,4 +1126,12 @@
 <data name="MusicGalleryPageNoPlaylistsAvailable" xml:space="preserve"><value>Không có danh sách phát nào</value></data>
   <data name="MonitorInactiveBadge" xml:space="preserve"><value>Không hoạt động</value></data>
   <data name="DemoWindowGridMonitorInactive.Text" xml:space="preserve"><value>Màn hình đích đã được kết nối nhưng hiện không hoạt động.</value></data>
+  <data name="SettingsPageWidget.Text" xml:space="preserve"><value>Tiện ích</value></data>
+  <data name="WidgetSettingsControlShowLyrics.Header" xml:space="preserve"><value>Hiển thị lời bài hát trong tiện ích</value></data>
+  <data name="WidgetSettingsControlShowLyrics.Description" xml:space="preserve"><value>Hiển thị dòng lời bài hát được đồng bộ hiện tại trong tiện ích Windows.</value></data>
+  <data name="WidgetSettingsControlShowPlaybackControls.Header" xml:space="preserve"><value>Hiển thị điều khiển phát nhạc</value></data>
+  <data name="WidgetSettingsControlShowPlaybackControls.Description" xml:space="preserve"><value>Hiển thị các nút trước, phát hoặc tạm dừng và tiếp theo trên tiện ích.</value></data>
+  <data name="WidgetSettingsControlAddToBoard.Header" xml:space="preserve"><value>Thêm tiện ích</value></data>
+  <data name="WidgetSettingsControlAddToBoard.Description" xml:space="preserve"><value>Nhấn Win+W để mở bảng tiện ích, sau đó chọn BetterLyrics trong thư viện tiện ích.</value></data>
+  <data name="WidgetNothingPlaying" xml:space="preserve"><value>Không có nội dung nào đang phát</value></data>
 </root>

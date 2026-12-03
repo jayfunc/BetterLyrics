@@ -249,6 +249,9 @@ public partial class App : Application
         var nowPlayingNotificationService = Ioc.Default.GetRequiredService<INowPlayingNotificationService>();
         nowPlayingNotificationService.Initialize();
 
+        // 向 Windows 小组件提供程序进程发布当前播放状态
+        Ioc.Default.GetRequiredService<IWidgetLiveStateService>().Initialize();
+
         // 启动全局快捷键服务
         _ = Ioc.Default.GetRequiredService<IGlobalShortcutService>();
 

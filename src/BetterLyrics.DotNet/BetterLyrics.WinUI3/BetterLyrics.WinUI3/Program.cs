@@ -17,6 +17,7 @@ using BetterLyrics.WinUI3.Providers;
 using BetterLyrics.WinUI3.Services;
 using BetterLyrics.WinUI3.UITest;
 using BetterLyrics.WinUI3.Views;
+using BetterLyrics.WinUI3.Widget;
 using CommunityToolkit.Mvvm.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
@@ -51,6 +52,14 @@ public class Program
     private static int Main(string[] args)
     {
         ComWrappersSupport.InitializeComWrappers();
+
+        // The Windows widgets host activates the app as an out-of-process COM server with -Embedding.
+        // That instance must only expose the widget provider and never start the UI or singleton redirection.
+        if (IsWidgetProviderActivation(args))
+        {
+            return WidgetProviderHost.Run();
+        }
+
         UiTestSession.Initialize(args);
         var isRedirect = DecideRedirection();
 
@@ -85,6 +94,20 @@ public class Program
         }
 
         return 0;
+    }
+
+    private static bool IsWidgetProviderActivation(string[] args)
+    {
+        foreach (var arg in args)
+        {
+            if (arg.Equals("-Embedding", StringComparison.OrdinalIgnoreCase) ||
+                arg.Equals("/Embedding", StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private static bool DecideRedirection()
@@ -323,6 +346,7 @@ public class Program
             .AddSingleton<IWallpaperEngineService, WallpaperEngineService>()
             .AddSingleton<ILyricsWindowVisibilityService, LyricsWindowVisibilityService>()
             .AddSingleton<IWallpaperEngineLyricsWindowService, WallpaperEngineLyricsWindowService>()
+            .AddSingleton<IWidgetLiveStateService, WidgetLiveStateService>()
 
             // Providers
             .AddSingleton<IPasswordVaultProvider, PasswordVaultProvider>()

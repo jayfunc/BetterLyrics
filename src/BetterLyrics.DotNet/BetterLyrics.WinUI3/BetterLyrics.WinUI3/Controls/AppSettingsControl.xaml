@@ -278,6 +278,26 @@
                             </StackPanel>
                         </controls:Case>
 
+                        <controls:Case Value="{x:Bind enums:AppSettingsSection.Widgets}">
+                            <StackPanel Spacing="{StaticResource SettingsCardSpacing}">
+
+                                <!--  Windows widgets  -->
+
+                                <TextBlock x:Uid="SettingsPageWidget" Style="{StaticResource SettingsSectionHeaderTextBlockStyle}" />
+
+                                <controls:SettingsCard x:Uid="WidgetSettingsControlShowLyrics" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE8A8;}">
+                                    <ToggleSwitch IsOn="{x:Bind ViewModel.AppSettings.WidgetSettings.ShowLyrics, Mode=TwoWay}" />
+                                </controls:SettingsCard>
+
+                                <controls:SettingsCard x:Uid="WidgetSettingsControlShowPlaybackControls" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE768;}">
+                                    <ToggleSwitch IsOn="{x:Bind ViewModel.AppSettings.WidgetSettings.ShowPlaybackControls, Mode=TwoWay}" />
+                                </controls:SettingsCard>
+
+                                <controls:SettingsCard x:Uid="WidgetSettingsControlAddToBoard" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE8FD;}" />
+
+                            </StackPanel>
+                        </controls:Case>
+
                         <controls:Case Value="{x:Bind enums:AppSettingsSection.Advanced}">
                             <StackPanel Spacing="{StaticResource SettingsCardSpacing}">
 

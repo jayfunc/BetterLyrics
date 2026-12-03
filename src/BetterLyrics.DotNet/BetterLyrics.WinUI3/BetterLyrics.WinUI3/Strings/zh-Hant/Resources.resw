@@ -1126,4 +1126,12 @@
 <data name="MusicGalleryPageNoPlaylistsAvailable" xml:space="preserve"><value>暫無可用的播放清單</value></data>
   <data name="MonitorInactiveBadge" xml:space="preserve"><value>未啟用</value></data>
   <data name="DemoWindowGridMonitorInactive.Text" xml:space="preserve"><value>目標顯示器已連接，但目前未啟用。</value></data>
+  <data name="SettingsPageWidget.Text" xml:space="preserve"><value>小工具</value></data>
+  <data name="WidgetSettingsControlShowLyrics.Header" xml:space="preserve"><value>在小工具中顯示歌詞</value></data>
+  <data name="WidgetSettingsControlShowLyrics.Description" xml:space="preserve"><value>在 Windows 小工具中顯示目前同步歌詞。</value></data>
+  <data name="WidgetSettingsControlShowPlaybackControls.Header" xml:space="preserve"><value>顯示播放控制</value></data>
+  <data name="WidgetSettingsControlShowPlaybackControls.Description" xml:space="preserve"><value>在小工具上顯示上一首、播放或暫停和下一首按鈕。</value></data>
+  <data name="WidgetSettingsControlAddToBoard.Header" xml:space="preserve"><value>新增小工具</value></data>
+  <data name="WidgetSettingsControlAddToBoard.Description" xml:space="preserve"><value>按 Win+W 開啟小工具面板，然後在小工具庫中選擇 BetterLyrics。</value></data>
+  <data name="WidgetNothingPlaying" xml:space="preserve"><value>目前沒有播放內容</value></data>
 </root>

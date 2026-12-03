@@ -1126,4 +1126,12 @@
 <data name="MusicGalleryPageNoPlaylistsAvailable" xml:space="preserve"><value>Tiada senarai main tersedia</value></data>
   <data name="MonitorInactiveBadge" xml:space="preserve"><value>Tidak aktif</value></data>
   <data name="DemoWindowGridMonitorInactive.Text" xml:space="preserve"><value>Paparan sasaran disambungkan tetapi tidak aktif buat masa ini.</value></data>
+  <data name="SettingsPageWidget.Text" xml:space="preserve"><value>Widget</value></data>
+  <data name="WidgetSettingsControlShowLyrics.Header" xml:space="preserve"><value>Tunjukkan lirik dalam widget</value></data>
+  <data name="WidgetSettingsControlShowLyrics.Description" xml:space="preserve"><value>Memaparkan baris lirik segerak semasa dalam widget Windows.</value></data>
+  <data name="WidgetSettingsControlShowPlaybackControls.Header" xml:space="preserve"><value>Tunjukkan kawalan main balik</value></data>
+  <data name="WidgetSettingsControlShowPlaybackControls.Description" xml:space="preserve"><value>Menunjukkan butang sebelum, main atau jeda dan selepas pada widget.</value></data>
+  <data name="WidgetSettingsControlAddToBoard.Header" xml:space="preserve"><value>Tambah widget</value></data>
+  <data name="WidgetSettingsControlAddToBoard.Description" xml:space="preserve"><value>Tekan Win+W untuk membuka papan widget, kemudian pilih BetterLyrics daripada galeri widget.</value></data>
+  <data name="WidgetNothingPlaying" xml:space="preserve"><value>Tiada apa-apa yang dimainkan</value></data>
 </root>

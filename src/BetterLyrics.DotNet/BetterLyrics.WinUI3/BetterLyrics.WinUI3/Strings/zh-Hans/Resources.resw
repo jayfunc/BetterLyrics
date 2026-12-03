@@ -1126,4 +1126,12 @@
 <data name="MusicGalleryPageNoPlaylistsAvailable" xml:space="preserve"><value>暂无可用的播放列表</value></data>
   <data name="MonitorInactiveBadge" xml:space="preserve"><value>未激活</value></data>
   <data name="DemoWindowGridMonitorInactive.Text" xml:space="preserve"><value>目标显示器已连接，但当前未激活。</value></data>
+  <data name="SettingsPageWidget.Text" xml:space="preserve"><value>小组件</value></data>
+  <data name="WidgetSettingsControlShowLyrics.Header" xml:space="preserve"><value>在小组件中显示歌词</value></data>
+  <data name="WidgetSettingsControlShowLyrics.Description" xml:space="preserve"><value>在 Windows 小组件中显示当前同步歌词。</value></data>
+  <data name="WidgetSettingsControlShowPlaybackControls.Header" xml:space="preserve"><value>显示播放控制</value></data>
+  <data name="WidgetSettingsControlShowPlaybackControls.Description" xml:space="preserve"><value>在小组件上显示上一首、播放或暂停和下一首按钮。</value></data>
+  <data name="WidgetSettingsControlAddToBoard.Header" xml:space="preserve"><value>添加小组件</value></data>
+  <data name="WidgetSettingsControlAddToBoard.Description" xml:space="preserve"><value>按 Win+W 打开小组件面板，然后在小组件库中选择 BetterLyrics。</value></data>
+  <data name="WidgetNothingPlaying" xml:space="preserve"><value>当前没有播放内容</value></data>
 </root>

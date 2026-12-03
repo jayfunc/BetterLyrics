@@ -1126,4 +1126,12 @@
 <data name="MusicGalleryPageNoPlaylistsAvailable" xml:space="preserve"><value>لا توجد قوائم تشغيل متاحة</value></data>
   <data name="MonitorInactiveBadge" xml:space="preserve"><value>غير نشط</value></data>
   <data name="DemoWindowGridMonitorInactive.Text" xml:space="preserve"><value>الشاشة الهدف متصلة ولكنها غير نشطة حاليًا.</value></data>
+  <data name="SettingsPageWidget.Text" xml:space="preserve"><value>الويدجت</value></data>
+  <data name="WidgetSettingsControlShowLyrics.Header" xml:space="preserve"><value>إظهار الكلمات في الويدجت</value></data>
+  <data name="WidgetSettingsControlShowLyrics.Description" xml:space="preserve"><value>يعرض سطر الكلمات المتزامن الحالي في ويدجت Windows.</value></data>
+  <data name="WidgetSettingsControlShowPlaybackControls.Header" xml:space="preserve"><value>إظهار عناصر التحكم في التشغيل</value></data>
+  <data name="WidgetSettingsControlShowPlaybackControls.Description" xml:space="preserve"><value>يعرض أزرار السابق والتشغيل أو الإيقاف المؤقت والتالي على الويدجت.</value></data>
+  <data name="WidgetSettingsControlAddToBoard.Header" xml:space="preserve"><value>إضافة الويدجت</value></data>
+  <data name="WidgetSettingsControlAddToBoard.Description" xml:space="preserve"><value>اضغط على Win+W لفتح لوحة الويدجت، ثم اختر BetterLyrics من معرض الويدجت.</value></data>
+  <data name="WidgetNothingPlaying" xml:space="preserve"><value>لا يوجد شيء قيد التشغيل</value></data>
 </root>

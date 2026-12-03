@@ -138,6 +138,10 @@
     <None Include="Package.StoreAssociation.xml" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="ProviderAssets\WidgetIcon.png" />
+    <Content Include="ProviderAssets\WidgetScreenshot.png" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="..\BetterLyrics.WinUI3\BetterLyrics.WinUI3.csproj">
       <EnableMsixTooling>true</EnableMsixTooling>
       <SkipGetTargetFrameworkProperties>True</SkipGetTargetFrameworkProperties>

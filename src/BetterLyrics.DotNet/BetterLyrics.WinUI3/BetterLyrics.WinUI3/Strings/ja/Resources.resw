@@ -1126,4 +1126,12 @@
 <data name="MusicGalleryPageNoPlaylistsAvailable" xml:space="preserve"><value>利用可能なプレイリストがありません</value></data>
   <data name="MonitorInactiveBadge" xml:space="preserve"><value>非アクティブ</value></data>
   <data name="DemoWindowGridMonitorInactive.Text" xml:space="preserve"><value>対象のディスプレイは接続されていますが、現在非アクティブです。</value></data>
+  <data name="SettingsPageWidget.Text" xml:space="preserve"><value>ウィジェット</value></data>
+  <data name="WidgetSettingsControlShowLyrics.Header" xml:space="preserve"><value>ウィジェットに歌詞を表示</value></data>
+  <data name="WidgetSettingsControlShowLyrics.Description" xml:space="preserve"><value>Windows ウィジェットに現在の同期歌詞を表示します。</value></data>
+  <data name="WidgetSettingsControlShowPlaybackControls.Header" xml:space="preserve"><value>再生コントロールを表示</value></data>
+  <data name="WidgetSettingsControlShowPlaybackControls.Description" xml:space="preserve"><value>ウィジェットに前へ、再生または一時停止、次へボタンを表示します。</value></data>
+  <data name="WidgetSettingsControlAddToBoard.Header" xml:space="preserve"><value>ウィジェットを追加</value></data>
+  <data name="WidgetSettingsControlAddToBoard.Description" xml:space="preserve"><value>Win+W を押してウィジェット ボードを開き、ウィジェット ギャラリーから BetterLyrics を選択します。</value></data>
+  <data name="WidgetNothingPlaying" xml:space="preserve"><value>再生中の曲はありません</value></data>
 </root>

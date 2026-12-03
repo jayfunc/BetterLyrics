@@ -1126,4 +1126,12 @@
 <data name="MusicGalleryPageNoPlaylistsAvailable" xml:space="preserve"><value>Nessuna playlist disponibile</value></data>
   <data name="MonitorInactiveBadge" xml:space="preserve"><value>Inattivo</value></data>
   <data name="DemoWindowGridMonitorInactive.Text" xml:space="preserve"><value>Il monitor di destinazione è collegato ma attualmente inattivo.</value></data>
+  <data name="SettingsPageWidget.Text" xml:space="preserve"><value>Widget</value></data>
+  <data name="WidgetSettingsControlShowLyrics.Header" xml:space="preserve"><value>Mostra il testo nel widget</value></data>
+  <data name="WidgetSettingsControlShowLyrics.Description" xml:space="preserve"><value>Mostra la riga di testo sincronizzata corrente nel widget di Windows.</value></data>
+  <data name="WidgetSettingsControlShowPlaybackControls.Header" xml:space="preserve"><value>Mostra i controlli di riproduzione</value></data>
+  <data name="WidgetSettingsControlShowPlaybackControls.Description" xml:space="preserve"><value>Mostra i pulsanti precedente, riproduci o pausa e successivo nel widget.</value></data>
+  <data name="WidgetSettingsControlAddToBoard.Header" xml:space="preserve"><value>Aggiungi il widget</value></data>
+  <data name="WidgetSettingsControlAddToBoard.Description" xml:space="preserve"><value>Premi Win+W per aprire la scheda Widget, quindi scegli BetterLyrics dalla raccolta widget.</value></data>
+  <data name="WidgetNothingPlaying" xml:space="preserve"><value>Nessuna riproduzione in corso</value></data>
 </root>

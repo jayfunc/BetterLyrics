@@ -1126,4 +1126,12 @@
 <data name="MusicGalleryPageNoPlaylistsAvailable" xml:space="preserve"><value>कोई प्लेलिस्ट उपलब्ध नहीं है</value></data>
   <data name="MonitorInactiveBadge" xml:space="preserve"><value>निष्क्रिय</value></data>
   <data name="DemoWindowGridMonitorInactive.Text" xml:space="preserve"><value>लक्ष्य डिस्प्ले कनेक्ट है लेकिन वर्तमान में निष्क्रिय है।</value></data>
+  <data name="SettingsPageWidget.Text" xml:space="preserve"><value>विजेट</value></data>
+  <data name="WidgetSettingsControlShowLyrics.Header" xml:space="preserve"><value>विजेट में बोल दिखाएँ</value></data>
+  <data name="WidgetSettingsControlShowLyrics.Description" xml:space="preserve"><value>Windows विजेट में वर्तमान सिंक किए गए बोल की पंक्ति दिखाएँ।</value></data>
+  <data name="WidgetSettingsControlShowPlaybackControls.Header" xml:space="preserve"><value>प्लेबैक नियंत्रण दिखाएँ</value></data>
+  <data name="WidgetSettingsControlShowPlaybackControls.Description" xml:space="preserve"><value>विजेट पर पिछला, चलाएँ या रोकें और अगला बटन दिखाएँ।</value></data>
+  <data name="WidgetSettingsControlAddToBoard.Header" xml:space="preserve"><value>विजेट जोड़ें</value></data>
+  <data name="WidgetSettingsControlAddToBoard.Description" xml:space="preserve"><value>विजेट बोर्ड खोलने के लिए Win+W दबाएँ, फिर विजेट गैलरी से BetterLyrics चुनें।</value></data>
+  <data name="WidgetNothingPlaying" xml:space="preserve"><value>अभी कुछ नहीं चल रहा है</value></data>
 </root>

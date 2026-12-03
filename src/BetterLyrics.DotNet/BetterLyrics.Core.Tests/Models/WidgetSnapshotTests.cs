@@ -1,0 +1,26 @@
+using BetterLyrics.Core.Models.Widget;
+
+namespace BetterLyrics.Core.Tests.Models;
+
+[TestClass]
+public sealed class WidgetSnapshotTests
+{
+    [TestMethod]
+    public void ContentEquals_IgnoresTimingFields()
+    {
+        var a = new WidgetSnapshot { Title = "Song", LyricLine = "line", PositionMs = 1000, UpdatedAtUnixMs = 1 };
+        var b = new WidgetSnapshot { Title = "Song", LyricLine = "line", PositionMs = 5000, UpdatedAtUnixMs = 2 };
+
+        Assert.IsTrue(a.ContentEquals(b));
+    }
+
+    [TestMethod]
+    public void ContentEquals_DetectsContentChange()
+    {
+        var a = new WidgetSnapshot { Title = "Song", LyricLine = "line" };
+        var b = new WidgetSnapshot { Title = "Song", LyricLine = "next line" };
+
+        Assert.IsFalse(a.ContentEquals(b));
+        Assert.IsFalse(a.ContentEquals(null));
+    }
+}
