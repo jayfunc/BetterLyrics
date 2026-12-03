@@ -197,7 +197,7 @@
 
 </div>
 
-了解媒体与社区对 BetterLyrics 的评价，请参见 [社区提及与媒体推荐列表](docs/MEDIA.CN.md)。
+了解媒体与社区对 BetterLyrics 的评价，请参见[社区提及与媒体推荐列表](docs/MEDIA.CN.md)。
 
 ---
 
@@ -245,7 +245,7 @@
 | [NAudio](https://github.com/naudio/NAudio) | 用于音频播放以及音频频谱可视化的 WASAPI 环回采集 |
 | [Win2D](https://github.com/microsoft/Win2D) | WinUI 的硬件加速 2D 图形渲染库 |
 
-*查看 [完整依赖列表](https://github.com/jayfunc/BetterLyrics/network/dependencies)。*
+*查看[完整依赖列表](https://github.com/jayfunc/BetterLyrics/network/dependencies)。*
 
 #### 引用 (References)
 
