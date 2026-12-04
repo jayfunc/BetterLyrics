@@ -1147,6 +1147,35 @@
   <data name="SettingsPageScanlines.Description" xml:space="preserve"><value>再生キャンバスに CRT 風の走査線を重ねます</value></data>
   <data name="SettingsPageStyleStrength.Header" xml:space="preserve"><value>強度</value></data>
   <data name="SettingsPageStyleStrength.Description" xml:space="preserve"><value>このスタイルの適用強度</value></data>
-  <data name="SettingsPageFilmLook.Header" xml:space="preserve"><value>フィルム風</value></data>
-  <data name="SettingsPageFilmLook.Description" xml:space="preserve"><value>フィルムグレインとビネットを追加します</value></data>
+  <data name="SettingsPageFilmLook.Header" xml:space="preserve"><value>フィルム粒子</value></data>
+  <data name="SettingsPageFilmLook.Description" xml:space="preserve"><value>画面に動く粒子ノイズを追加します</value></data>
+  <data name="SettingsPageVisualStylePreset.Header" xml:space="preserve"><value>プリセット</value></data>
+  <data name="SettingsPageVisualStylePreset.Description" xml:space="preserve"><value>一致する視覚効果をまとめて適用します</value></data>
+  <data name="SettingsPageVisualStylePresetOff.Content" xml:space="preserve"><value>オフ</value></data>
+  <data name="SettingsPageVisualStylePresetRetroCrt.Content" xml:space="preserve"><value>レトロ CRT</value></data>
+  <data name="SettingsPageVisualStylePresetVhs.Content" xml:space="preserve"><value>VHS</value></data>
+  <data name="SettingsPageVisualStylePresetFilm.Content" xml:space="preserve"><value>フィルム</value></data>
+  <data name="SettingsPageVisualStylePresetPoster.Content" xml:space="preserve"><value>ポスタライズ</value></data>
+  <data name="SettingsPageVisualStylePresetCustom.Content" xml:space="preserve"><value>カスタム</value></data>
+  <data name="SettingsPageQuantizationDither.Header" xml:space="preserve"><value>カラーディザリング</value></data>
+  <data name="SettingsPageQuantizationDither.Description" xml:space="preserve"><value>細かいドットパターンで色の段差を滑らかにします</value></data>
+  <data name="SettingsPageScanlineDrift.Header" xml:space="preserve"><value>ドリフト速度</value></data>
+  <data name="SettingsPageScanlineDrift.Description" xml:space="preserve"><value>走査線が下へ流れる速度</value></data>
+  <data name="SettingsPageCrtCurvature.Header" xml:space="preserve"><value>画面の湾曲</value></data>
+  <data name="SettingsPageCrtCurvature.Description" xml:space="preserve"><value>ブラウン管のように画面の縁を外側へ湾曲させます</value></data>
+  <data name="SettingsPageFilmGrainSize.Header" xml:space="preserve"><value>粒子サイズ</value></data>
+  <data name="SettingsPageFilmGrainSize.Description" xml:space="preserve"><value>粒子ノイズの大きさ</value></data>
+  <data name="SettingsPageVignette.Header" xml:space="preserve"><value>ビネット</value></data>
+  <data name="SettingsPageVignette.Description" xml:space="preserve"><value>画面の四隅を暗くします</value></data>
+  <data name="SettingsPageChromaticAberration.Header" xml:space="preserve"><value>色収差</value></data>
+  <data name="SettingsPageChromaticAberration.Description" xml:space="preserve"><value>赤と青のチャンネルをずらして CRT 風の色ずれを作ります</value></data>
+  <data name="SettingsPageColorGrade.Header" xml:space="preserve"><value>カラーグレーディング</value></data>
+  <data name="SettingsPageColorGrade.Description" xml:space="preserve"><value>暖色・寒色・セピア・モノクロのフィルターを適用します</value></data>
+  <data name="SettingsPageColorGradeStrength.Header" xml:space="preserve"><value>フィルター強度</value></data>
+  <data name="SettingsPageColorGradeStrength.Description" xml:space="preserve"><value>フィルターの適用強度</value></data>
+  <data name="SettingsPageColorGradeNone.Content" xml:space="preserve"><value>なし</value></data>
+  <data name="SettingsPageColorGradeWarm.Content" xml:space="preserve"><value>暖色</value></data>
+  <data name="SettingsPageColorGradeCool.Content" xml:space="preserve"><value>寒色</value></data>
+  <data name="SettingsPageColorGradeSepia.Content" xml:space="preserve"><value>セピア</value></data>
+  <data name="SettingsPageColorGradeMono.Content" xml:space="preserve"><value>モノクロ</value></data>
 </root>

@@ -1147,6 +1147,35 @@
   <data name="SettingsPageScanlines.Description" xml:space="preserve"><value>재생 캔버스에 CRT 스타일 주사선을 겹칩니다</value></data>
   <data name="SettingsPageStyleStrength.Header" xml:space="preserve"><value>강도</value></data>
   <data name="SettingsPageStyleStrength.Description" xml:space="preserve"><value>이 스타일이 적용되는 강도</value></data>
-  <data name="SettingsPageFilmLook.Header" xml:space="preserve"><value>필름 룩</value></data>
-  <data name="SettingsPageFilmLook.Description" xml:space="preserve"><value>필름 그레인과 비네트를 추가합니다</value></data>
+  <data name="SettingsPageFilmLook.Header" xml:space="preserve"><value>필름 입자</value></data>
+  <data name="SettingsPageFilmLook.Description" xml:space="preserve"><value>화면에 움직이는 입자 노이즈를 추가합니다</value></data>
+  <data name="SettingsPageVisualStylePreset.Header" xml:space="preserve"><value>프리셋</value></data>
+  <data name="SettingsPageVisualStylePreset.Description" xml:space="preserve"><value>어울리는 시각 효과 세트를 한 번에 적용합니다</value></data>
+  <data name="SettingsPageVisualStylePresetOff.Content" xml:space="preserve"><value>끔</value></data>
+  <data name="SettingsPageVisualStylePresetRetroCrt.Content" xml:space="preserve"><value>레트로 CRT</value></data>
+  <data name="SettingsPageVisualStylePresetVhs.Content" xml:space="preserve"><value>VHS</value></data>
+  <data name="SettingsPageVisualStylePresetFilm.Content" xml:space="preserve"><value>필름</value></data>
+  <data name="SettingsPageVisualStylePresetPoster.Content" xml:space="preserve"><value>포스터화</value></data>
+  <data name="SettingsPageVisualStylePresetCustom.Content" xml:space="preserve"><value>사용자 지정</value></data>
+  <data name="SettingsPageQuantizationDither.Header" xml:space="preserve"><value>컬러 디더링</value></data>
+  <data name="SettingsPageQuantizationDither.Description" xml:space="preserve"><value>촘촘한 점 패턴으로 색 단계를 부드럽게 만듭니다</value></data>
+  <data name="SettingsPageScanlineDrift.Header" xml:space="preserve"><value>드리프트 속도</value></data>
+  <data name="SettingsPageScanlineDrift.Description" xml:space="preserve"><value>주사선이 아래로 흐르는 속도</value></data>
+  <data name="SettingsPageCrtCurvature.Header" xml:space="preserve"><value>화면 곡률</value></data>
+  <data name="SettingsPageCrtCurvature.Description" xml:space="preserve"><value>브라운관처럼 화면 가장자리를 바깥으로 휘게 합니다</value></data>
+  <data name="SettingsPageFilmGrainSize.Header" xml:space="preserve"><value>입자 크기</value></data>
+  <data name="SettingsPageFilmGrainSize.Description" xml:space="preserve"><value>입자 노이즈의 크기</value></data>
+  <data name="SettingsPageVignette.Header" xml:space="preserve"><value>비네트</value></data>
+  <data name="SettingsPageVignette.Description" xml:space="preserve"><value>화면 가장자리를 어둡게 합니다</value></data>
+  <data name="SettingsPageChromaticAberration.Header" xml:space="preserve"><value>색수차</value></data>
+  <data name="SettingsPageChromaticAberration.Description" xml:space="preserve"><value>빨강·파랑 채널을 어긋나게 해 CRT 같은 색 번짐을 만듭니다</value></data>
+  <data name="SettingsPageColorGrade.Header" xml:space="preserve"><value>컬러 그레이딩</value></data>
+  <data name="SettingsPageColorGrade.Description" xml:space="preserve"><value>따뜻한 색, 차가운 색, 세피아, 흑백 필터를 적용합니다</value></data>
+  <data name="SettingsPageColorGradeStrength.Header" xml:space="preserve"><value>필터 강도</value></data>
+  <data name="SettingsPageColorGradeStrength.Description" xml:space="preserve"><value>필터가 적용되는 강도</value></data>
+  <data name="SettingsPageColorGradeNone.Content" xml:space="preserve"><value>없음</value></data>
+  <data name="SettingsPageColorGradeWarm.Content" xml:space="preserve"><value>따뜻하게</value></data>
+  <data name="SettingsPageColorGradeCool.Content" xml:space="preserve"><value>차갑게</value></data>
+  <data name="SettingsPageColorGradeSepia.Content" xml:space="preserve"><value>세피아</value></data>
+  <data name="SettingsPageColorGradeMono.Content" xml:space="preserve"><value>흑백</value></data>
 </root>

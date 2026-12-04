@@ -1147,6 +1147,35 @@
   <data name="SettingsPageScanlines.Description" xml:space="preserve"><value>在播放画布上叠加 CRT 风格扫描线</value></data>
   <data name="SettingsPageStyleStrength.Header" xml:space="preserve"><value>强度</value></data>
   <data name="SettingsPageStyleStrength.Description" xml:space="preserve"><value>该风格效果的强度</value></data>
-  <data name="SettingsPageFilmLook.Header" xml:space="preserve"><value>胶片风</value></data>
-  <data name="SettingsPageFilmLook.Description" xml:space="preserve"><value>叠加胶片颗粒与暗角</value></data>
+  <data name="SettingsPageFilmLook.Header" xml:space="preserve"><value>胶片颗粒</value></data>
+  <data name="SettingsPageFilmLook.Description" xml:space="preserve"><value>在画面上叠加动态颗粒噪点</value></data>
+  <data name="SettingsPageVisualStylePreset.Header" xml:space="preserve"><value>预设</value></data>
+  <data name="SettingsPageVisualStylePreset.Description" xml:space="preserve"><value>一键套用一组匹配的视觉特效</value></data>
+  <data name="SettingsPageVisualStylePresetOff.Content" xml:space="preserve"><value>关闭</value></data>
+  <data name="SettingsPageVisualStylePresetRetroCrt.Content" xml:space="preserve"><value>复古 CRT</value></data>
+  <data name="SettingsPageVisualStylePresetVhs.Content" xml:space="preserve"><value>VHS</value></data>
+  <data name="SettingsPageVisualStylePresetFilm.Content" xml:space="preserve"><value>胶片</value></data>
+  <data name="SettingsPageVisualStylePresetPoster.Content" xml:space="preserve"><value>海报化</value></data>
+  <data name="SettingsPageVisualStylePresetCustom.Content" xml:space="preserve"><value>自定义</value></data>
+  <data name="SettingsPageQuantizationDither.Header" xml:space="preserve"><value>色彩抖动</value></data>
+  <data name="SettingsPageQuantizationDither.Description" xml:space="preserve"><value>用细密网点平滑色阶过渡，减少色带</value></data>
+  <data name="SettingsPageScanlineDrift.Header" xml:space="preserve"><value>漂移速度</value></data>
+  <data name="SettingsPageScanlineDrift.Description" xml:space="preserve"><value>扫描线向下滚动的速度</value></data>
+  <data name="SettingsPageCrtCurvature.Header" xml:space="preserve"><value>屏幕曲面</value></data>
+  <data name="SettingsPageCrtCurvature.Description" xml:space="preserve"><value>让画面边缘像显像管一样向外鼓起</value></data>
+  <data name="SettingsPageFilmGrainSize.Header" xml:space="preserve"><value>颗粒大小</value></data>
+  <data name="SettingsPageFilmGrainSize.Description" xml:space="preserve"><value>颗粒噪点的大小</value></data>
+  <data name="SettingsPageVignette.Header" xml:space="preserve"><value>暗角</value></data>
+  <data name="SettingsPageVignette.Description" xml:space="preserve"><value>压暗画面边缘</value></data>
+  <data name="SettingsPageChromaticAberration.Header" xml:space="preserve"><value>色差</value></data>
+  <data name="SettingsPageChromaticAberration.Description" xml:space="preserve"><value>错开红蓝通道，产生类 CRT 的彩色边缘</value></data>
+  <data name="SettingsPageColorGrade.Header" xml:space="preserve"><value>色彩滤镜</value></data>
+  <data name="SettingsPageColorGrade.Description" xml:space="preserve"><value>叠加暖色、冷色、怀旧或黑白滤镜</value></data>
+  <data name="SettingsPageColorGradeStrength.Header" xml:space="preserve"><value>滤镜强度</value></data>
+  <data name="SettingsPageColorGradeStrength.Description" xml:space="preserve"><value>滤镜作用的强弱</value></data>
+  <data name="SettingsPageColorGradeNone.Content" xml:space="preserve"><value>无</value></data>
+  <data name="SettingsPageColorGradeWarm.Content" xml:space="preserve"><value>暖色</value></data>
+  <data name="SettingsPageColorGradeCool.Content" xml:space="preserve"><value>冷色</value></data>
+  <data name="SettingsPageColorGradeSepia.Content" xml:space="preserve"><value>怀旧</value></data>
+  <data name="SettingsPageColorGradeMono.Content" xml:space="preserve"><value>黑白</value></data>
 </root>

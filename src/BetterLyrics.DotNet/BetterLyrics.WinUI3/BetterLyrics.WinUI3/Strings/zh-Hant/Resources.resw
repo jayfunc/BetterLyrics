@@ -1147,6 +1147,35 @@
   <data name="SettingsPageScanlines.Description" xml:space="preserve"><value>在播放畫布上疊加 CRT 風格掃描線</value></data>
   <data name="SettingsPageStyleStrength.Header" xml:space="preserve"><value>強度</value></data>
   <data name="SettingsPageStyleStrength.Description" xml:space="preserve"><value>該風格效果的強度</value></data>
-  <data name="SettingsPageFilmLook.Header" xml:space="preserve"><value>膠片風</value></data>
-  <data name="SettingsPageFilmLook.Description" xml:space="preserve"><value>疊加膠片顆粒與暗角</value></data>
+  <data name="SettingsPageFilmLook.Header" xml:space="preserve"><value>膠片顆粒</value></data>
+  <data name="SettingsPageFilmLook.Description" xml:space="preserve"><value>在畫面上疊加動態顆粒噪點</value></data>
+  <data name="SettingsPageVisualStylePreset.Header" xml:space="preserve"><value>預設</value></data>
+  <data name="SettingsPageVisualStylePreset.Description" xml:space="preserve"><value>一鍵套用一組相符的視覺特效</value></data>
+  <data name="SettingsPageVisualStylePresetOff.Content" xml:space="preserve"><value>關閉</value></data>
+  <data name="SettingsPageVisualStylePresetRetroCrt.Content" xml:space="preserve"><value>復古 CRT</value></data>
+  <data name="SettingsPageVisualStylePresetVhs.Content" xml:space="preserve"><value>VHS</value></data>
+  <data name="SettingsPageVisualStylePresetFilm.Content" xml:space="preserve"><value>膠片</value></data>
+  <data name="SettingsPageVisualStylePresetPoster.Content" xml:space="preserve"><value>海報化</value></data>
+  <data name="SettingsPageVisualStylePresetCustom.Content" xml:space="preserve"><value>自訂</value></data>
+  <data name="SettingsPageQuantizationDither.Header" xml:space="preserve"><value>色彩抖動</value></data>
+  <data name="SettingsPageQuantizationDither.Description" xml:space="preserve"><value>以細密網點平滑色階過渡，減少色帶</value></data>
+  <data name="SettingsPageScanlineDrift.Header" xml:space="preserve"><value>漂移速度</value></data>
+  <data name="SettingsPageScanlineDrift.Description" xml:space="preserve"><value>掃描線向下捲動的速度</value></data>
+  <data name="SettingsPageCrtCurvature.Header" xml:space="preserve"><value>螢幕曲面</value></data>
+  <data name="SettingsPageCrtCurvature.Description" xml:space="preserve"><value>讓畫面邊緣像映像管一樣向外鼓起</value></data>
+  <data name="SettingsPageFilmGrainSize.Header" xml:space="preserve"><value>顆粒大小</value></data>
+  <data name="SettingsPageFilmGrainSize.Description" xml:space="preserve"><value>顆粒噪點的大小</value></data>
+  <data name="SettingsPageVignette.Header" xml:space="preserve"><value>暗角</value></data>
+  <data name="SettingsPageVignette.Description" xml:space="preserve"><value>壓暗畫面邊緣</value></data>
+  <data name="SettingsPageChromaticAberration.Header" xml:space="preserve"><value>色差</value></data>
+  <data name="SettingsPageChromaticAberration.Description" xml:space="preserve"><value>錯開紅藍通道，產生類似 CRT 的彩色邊緣</value></data>
+  <data name="SettingsPageColorGrade.Header" xml:space="preserve"><value>色彩濾鏡</value></data>
+  <data name="SettingsPageColorGrade.Description" xml:space="preserve"><value>疊加暖色、冷色、懷舊或黑白濾鏡</value></data>
+  <data name="SettingsPageColorGradeStrength.Header" xml:space="preserve"><value>濾鏡強度</value></data>
+  <data name="SettingsPageColorGradeStrength.Description" xml:space="preserve"><value>濾鏡作用的強弱</value></data>
+  <data name="SettingsPageColorGradeNone.Content" xml:space="preserve"><value>無</value></data>
+  <data name="SettingsPageColorGradeWarm.Content" xml:space="preserve"><value>暖色</value></data>
+  <data name="SettingsPageColorGradeCool.Content" xml:space="preserve"><value>冷色</value></data>
+  <data name="SettingsPageColorGradeSepia.Content" xml:space="preserve"><value>懷舊</value></data>
+  <data name="SettingsPageColorGradeMono.Content" xml:space="preserve"><value>黑白</value></data>
 </root>

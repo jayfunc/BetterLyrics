@@ -1147,6 +1147,35 @@
   <data name="SettingsPageScanlines.Description" xml:space="preserve"><value>Oynatma tuvaline CRT tarzı tarama çizgileri ekler</value></data>
   <data name="SettingsPageStyleStrength.Header" xml:space="preserve"><value>Yoğunluk</value></data>
   <data name="SettingsPageStyleStrength.Description" xml:space="preserve"><value>Bu stilin uygulanma yoğunluğu</value></data>
-  <data name="SettingsPageFilmLook.Header" xml:space="preserve"><value>Film görünümü</value></data>
-  <data name="SettingsPageFilmLook.Description" xml:space="preserve"><value>Film greni ve vinyet ekler</value></data>
+  <data name="SettingsPageFilmLook.Header" xml:space="preserve"><value>Film greni</value></data>
+  <data name="SettingsPageFilmLook.Description" xml:space="preserve"><value>Tuvale hareketli gren gürültüsü ekler</value></data>
+  <data name="SettingsPageVisualStylePreset.Header" xml:space="preserve"><value>Ön ayar</value></data>
+  <data name="SettingsPageVisualStylePreset.Description" xml:space="preserve"><value>Uygun görsel efekt grubunu tek tıkla uygular</value></data>
+  <data name="SettingsPageVisualStylePresetOff.Content" xml:space="preserve"><value>Kapalı</value></data>
+  <data name="SettingsPageVisualStylePresetRetroCrt.Content" xml:space="preserve"><value>Retro CRT</value></data>
+  <data name="SettingsPageVisualStylePresetVhs.Content" xml:space="preserve"><value>VHS</value></data>
+  <data name="SettingsPageVisualStylePresetFilm.Content" xml:space="preserve"><value>Film</value></data>
+  <data name="SettingsPageVisualStylePresetPoster.Content" xml:space="preserve"><value>Poster</value></data>
+  <data name="SettingsPageVisualStylePresetCustom.Content" xml:space="preserve"><value>Özel</value></data>
+  <data name="SettingsPageQuantizationDither.Header" xml:space="preserve"><value>Renk titreşimi</value></data>
+  <data name="SettingsPageQuantizationDither.Description" xml:space="preserve"><value>Renk basamaklarını ince nokta deseniyle yumuşatır</value></data>
+  <data name="SettingsPageScanlineDrift.Header" xml:space="preserve"><value>Kayma hızı</value></data>
+  <data name="SettingsPageScanlineDrift.Description" xml:space="preserve"><value>Tarama satırlarının aşağı kayma hızı</value></data>
+  <data name="SettingsPageCrtCurvature.Header" xml:space="preserve"><value>Ekran eğriliği</value></data>
+  <data name="SettingsPageCrtCurvature.Description" xml:space="preserve"><value>Tuvalin kenarlarını CRT tüpü gibi dışa doğru büker</value></data>
+  <data name="SettingsPageFilmGrainSize.Header" xml:space="preserve"><value>Gren boyutu</value></data>
+  <data name="SettingsPageFilmGrainSize.Description" xml:space="preserve"><value>Gren noktalarının boyutu</value></data>
+  <data name="SettingsPageVignette.Header" xml:space="preserve"><value>Vinyet</value></data>
+  <data name="SettingsPageVignette.Description" xml:space="preserve"><value>Tuvalin kenarlarını karartır</value></data>
+  <data name="SettingsPageChromaticAberration.Header" xml:space="preserve"><value>Renk sapması</value></data>
+  <data name="SettingsPageChromaticAberration.Description" xml:space="preserve"><value>CRT benzeri renk saçaklanması için kırmızı ve mavi kanalları ayırır</value></data>
+  <data name="SettingsPageColorGrade.Header" xml:space="preserve"><value>Renk derecelendirme</value></data>
+  <data name="SettingsPageColorGrade.Description" xml:space="preserve"><value>Sıcak, soğuk, sepya veya tek renk filtresi uygular</value></data>
+  <data name="SettingsPageColorGradeStrength.Header" xml:space="preserve"><value>Filtre yoğunluğu</value></data>
+  <data name="SettingsPageColorGradeStrength.Description" xml:space="preserve"><value>Filtrenin ne kadar güçlü uygulandığı</value></data>
+  <data name="SettingsPageColorGradeNone.Content" xml:space="preserve"><value>Yok</value></data>
+  <data name="SettingsPageColorGradeWarm.Content" xml:space="preserve"><value>Sıcak</value></data>
+  <data name="SettingsPageColorGradeCool.Content" xml:space="preserve"><value>Soğuk</value></data>
+  <data name="SettingsPageColorGradeSepia.Content" xml:space="preserve"><value>Sepya</value></data>
+  <data name="SettingsPageColorGradeMono.Content" xml:space="preserve"><value>Tek renk</value></data>
 </root>

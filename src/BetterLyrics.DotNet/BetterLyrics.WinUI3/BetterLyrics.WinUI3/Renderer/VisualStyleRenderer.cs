@@ -1,8 +1,10 @@
+using BetterLyrics.Core.Enums;
 using BetterLyrics.Core.Models.Settings;
 using BetterLyrics.WinUI3.Shaders;
 using ComputeSharp.D2D1.WinUI;
 using Microsoft.Graphics.Canvas;
 using Microsoft.Graphics.Canvas.Brushes;
+using Microsoft.Graphics.Canvas.Effects;
 using Microsoft.Graphics.Canvas.UI.Xaml;
 using Microsoft.UI;
 using System;
@@ -14,29 +16,57 @@ namespace BetterLyrics.WinUI3.Renderer;
 
 public sealed partial class VisualStyleRenderer : IDisposable
 {
-    private const int GrainTextureSize = 256;
+    private const int ScanlinePeriodPixels = 3;
+    private const float MaxAberrationOffsetDip = 4f;
+    private const float MaxCurvatureCoefficient = 0.08f;
+    private const int CurvatureMapLongSide = 192;
 
     private CanvasRenderTarget? _sceneTarget;
-    private CanvasRenderTarget? _quantizeTarget;
-    private PixelShaderEffect<PaletteQuantizationEffect>? _quantizeEffect;
-    private CanvasBitmap? _grainTexture;
-    private CanvasImageBrush? _grainBrush;
+    private CanvasRenderTarget? _aberrationTarget;
+    private CanvasRenderTarget? _styleTarget;
+    private CanvasRenderTarget? _curvatureTarget;
+
+    private PixelShaderEffect<SceneStyleEffect>? _styleEffect;
+    private ColorMatrixEffect? _redChannelEffect;
+    private ColorMatrixEffect? _greenChannelEffect;
+    private ColorMatrixEffect? _blueChannelEffect;
+
+    private DisplacementMapEffect? _curvatureEffect;
+    private CanvasBitmap? _curvatureMap;
+    private float _curvatureMapWidth;
+    private float _curvatureMapHeight;
+
     private CanvasImageBrush? _sceneMaskBrush;
     private CanvasBitmap? _sceneMaskSource;
+
+    private CanvasBitmap? _scanlineTexture;
+    private CanvasImageBrush? _scanlineBrush;
+    private float _scanlineScale;
+
     private CanvasRadialGradientBrush? _vignetteBrush;
     private float _vignetteWidth;
     private float _vignetteHeight;
     private float _vignetteAmount;
-    private readonly Random _random = new();
 
     public void ResetDeviceResources()
     {
-        _quantizeEffect?.Dispose();
-        _quantizeEffect = null;
-        _grainTexture?.Dispose();
-        _grainTexture = null;
-        _grainBrush?.Dispose();
-        _grainBrush = null;
+        _styleEffect?.Dispose();
+        _styleEffect = null;
+        _redChannelEffect?.Dispose();
+        _redChannelEffect = null;
+        _greenChannelEffect?.Dispose();
+        _greenChannelEffect = null;
+        _blueChannelEffect?.Dispose();
+        _blueChannelEffect = null;
+        _curvatureEffect?.Dispose();
+        _curvatureEffect = null;
+        _curvatureMap?.Dispose();
+        _curvatureMap = null;
+        _scanlineTexture?.Dispose();
+        _scanlineTexture = null;
+        _scanlineBrush?.Dispose();
+        _scanlineBrush = null;
+        _scanlineScale = 0f;
         _sceneMaskBrush?.Dispose();
         _sceneMaskBrush = null;
         _sceneMaskSource = null;
@@ -44,16 +74,21 @@ public sealed partial class VisualStyleRenderer : IDisposable
         _vignetteBrush = null;
         _sceneTarget?.Dispose();
         _sceneTarget = null;
-        _quantizeTarget?.Dispose();
-        _quantizeTarget = null;
+        _aberrationTarget?.Dispose();
+        _aberrationTarget = null;
+        _styleTarget?.Dispose();
+        _styleTarget = null;
+        _curvatureTarget?.Dispose();
+        _curvatureTarget = null;
     }
 
     public void Dispose() => ResetDeviceResources();
 
     /// <summary>
-    /// Renders the scene offscreen, applies pixelation/quantization, then draws it back with
-    /// optional scanline, film grain and vignette overlays. Overlays are masked by the scene
-    /// alpha so transparent window areas keep showing the desktop untouched.
+    /// Renders the scene offscreen, applies pixelation, chromatic aberration and the combined
+    /// color/quantization/grain pass, then draws it back with optional scanline and vignette
+    /// overlays. Overlays are masked by the scene alpha so transparent window areas keep
+    /// showing the desktop untouched.
     /// </summary>
     public void Draw(ICanvasAnimatedControl sender, CanvasDrawingSession ds, Rect bounds, VisualStyleSettings style,
         Action<CanvasDrawingSession> drawScene)
@@ -69,39 +104,74 @@ public sealed partial class VisualStyleRenderer : IDisposable
         }
 
         CanvasBitmap source = scene;
-        if (style.IsPaletteQuantizationEnabled)
-        {
-            var quantized = EnsureTarget(sender, ref _quantizeTarget, bounds, sceneDpi);
-            _quantizeEffect ??= new PixelShaderEffect<PaletteQuantizationEffect>();
-            _quantizeEffect.ConstantBuffer = new PaletteQuantizationEffect(
-                Math.Clamp(style.QuantizationLevels, 2, 16) - 1);
-            _quantizeEffect.Sources[0] = scene;
 
-            using (var quantizeDs = quantized.CreateDrawingSession())
+        if (style.IsChromaticAberrationEnabled && style.ChromaticAberrationStrength > 0)
+        {
+            var aberration = EnsureTarget(sender, ref _aberrationTarget, bounds, sceneDpi);
+            DrawChromaticAberration(source, aberration,
+                Math.Clamp(style.ChromaticAberrationStrength, 0, 100) / 100f * MaxAberrationOffsetDip);
+            source = aberration;
+        }
+        else
+        {
+            DisposeTarget(ref _aberrationTarget);
+        }
+
+        var hasStylePass = style.IsPaletteQuantizationEnabled ||
+                           style.IsFilmGrainEnabled ||
+                           style.ColorGrade != ColorGradeType.None;
+        if (hasStylePass)
+        {
+            var styled = EnsureTarget(sender, ref _styleTarget, bounds, sceneDpi);
+            _styleEffect ??= new PixelShaderEffect<SceneStyleEffect>();
+            _styleEffect.ConstantBuffer = new SceneStyleEffect(
+                style.IsPaletteQuantizationEnabled ? Math.Clamp(style.QuantizationLevels, 2, 16) - 1 : 0f,
+                style.IsQuantizationDitherEnabled,
+                (int)style.ColorGrade,
+                Math.Clamp(style.ColorGradeStrength, 0, 100) / 100f,
+                style.IsFilmGrainEnabled ? Math.Clamp(style.FilmGrainStrength, 0, 100) / 100f : 0f,
+                Math.Clamp(style.FilmGrainSize, 1, 8),
+                GetGrainSeed());
+            _styleEffect.Sources[0] = source;
+
+            using (var styleDs = styled.CreateDrawingSession())
             {
-                quantizeDs.Clear(Colors.Transparent);
-                quantizeDs.DrawImage(_quantizeEffect);
+                styleDs.Clear(Colors.Transparent);
+                styleDs.DrawImage(_styleEffect);
             }
 
-            source = quantized;
+            source = styled;
+        }
+        else
+        {
+            DisposeTarget(ref _styleTarget);
+        }
+
+        if (style.IsCrtCurvatureEnabled && style.CrtCurvatureStrength > 0)
+        {
+            var curved = EnsureTarget(sender, ref _curvatureTarget, bounds, sceneDpi);
+            DrawCrtCurvature(sender, source, curved, (float)bounds.Width, (float)bounds.Height,
+                style.CrtCurvatureStrength);
+            source = curved;
+        }
+        else
+        {
+            DisposeTarget(ref _curvatureTarget);
         }
 
         ds.DrawImage(source, bounds, source.Bounds, 1f, CanvasImageInterpolation.NearestNeighbor);
 
-        if (!style.IsScanlineEnabled && !style.IsFilmLookEnabled)
+        if (!style.IsScanlineEnabled && !style.IsVignetteEnabled)
             return;
 
         var maskBrush = EnsureSceneMask(sender, source);
         using (ds.CreateLayer(maskBrush))
         {
             if (style.IsScanlineEnabled)
-                DrawScanlines(sender, ds, bounds, style.ScanlineStrength);
+                DrawScanlines(sender, ds, bounds, style.ScanlineStrength, style.ScanlineDriftSpeed);
 
-            if (style.IsFilmLookEnabled)
-            {
-                DrawFilmGrain(sender, ds, bounds, style.FilmStrength);
-                DrawVignette(sender, ds, bounds, style.FilmStrength);
-            }
+            if (style.IsVignetteEnabled)
+                DrawVignette(sender, ds, bounds, style.VignetteStrength);
         }
     }
 
@@ -122,6 +192,138 @@ public sealed partial class VisualStyleRenderer : IDisposable
         return target;
     }
 
+    private static void DisposeTarget(ref CanvasRenderTarget? target)
+    {
+        target?.Dispose();
+        target = null;
+    }
+
+    // Grain should move at a film-like cadence instead of changing every frame at the canvas refresh rate.
+    private static float GetGrainSeed() => Environment.TickCount64 / 41;
+
+    private void DrawChromaticAberration(CanvasBitmap source, CanvasRenderTarget target, float offsetDip)
+    {
+        _redChannelEffect ??= CreateChannelEffect(0);
+        _greenChannelEffect ??= CreateChannelEffect(1);
+        _blueChannelEffect ??= CreateChannelEffect(2);
+
+        if (!ReferenceEquals(_redChannelEffect.Source, source))
+        {
+            _redChannelEffect.Source = source;
+            _greenChannelEffect!.Source = source;
+            _blueChannelEffect!.Source = source;
+        }
+
+        using var tds = target.CreateDrawingSession();
+        tds.Clear(Colors.Transparent);
+
+        // Each channel contributes a third of the alpha so the additive blend keeps the
+        // scene transparency intact while the red/blue copies drift apart.
+        tds.Blend = CanvasBlend.Add;
+        tds.Transform = Matrix3x2.CreateTranslation(-offsetDip, 0f);
+        tds.DrawImage(_redChannelEffect);
+        tds.Transform = Matrix3x2.Identity;
+        tds.DrawImage(_greenChannelEffect);
+        tds.Transform = Matrix3x2.CreateTranslation(offsetDip, 0f);
+        tds.DrawImage(_blueChannelEffect);
+    }
+
+    private static ColorMatrixEffect CreateChannelEffect(int channel)
+    {
+        // The color matrix works on straight alpha, so the retained channel must be scaled by 3
+        // and each copy keeps a third of the alpha: the additive sum then restores the original
+        // premultiplied color and alpha instead of darkening the frame.
+        var matrix = new Matrix5x4 { M44 = 1f / 3f };
+        switch (channel)
+        {
+            case 0:
+                matrix.M11 = 3f;
+                break;
+            case 1:
+                matrix.M22 = 3f;
+                break;
+            default:
+                matrix.M33 = 3f;
+                break;
+        }
+
+        return new ColorMatrixEffect
+        {
+            ColorMatrix = matrix,
+            AlphaMode = CanvasAlphaMode.Premultiplied
+        };
+    }
+
+    private void DrawCrtCurvature(ICanvasResourceCreator sender, CanvasBitmap source, CanvasRenderTarget target,
+        float width, float height, int strength)
+    {
+        if (_curvatureMap == null ||
+            Math.Abs(_curvatureMapWidth - width) > 0.5 ||
+            Math.Abs(_curvatureMapHeight - height) > 0.5)
+        {
+            _curvatureMap?.Dispose();
+            _curvatureMap = CreateCurvatureMap(sender, width, height);
+            _curvatureMapWidth = width;
+            _curvatureMapHeight = height;
+        }
+
+        _curvatureEffect ??= new DisplacementMapEffect
+        {
+            XChannelSelect = EffectChannelSelect.Red,
+            YChannelSelect = EffectChannelSelect.Green
+        };
+        _curvatureEffect.Source = source;
+        _curvatureEffect.Displacement = _curvatureMap;
+
+        // The map stores normalized offsets for the maximum coefficient, so Amount alone
+        // scales the distortion: displaced dot(p, p) * k with k up to MaxCurvatureCoefficient.
+        _curvatureEffect.Amount = 2f * (Math.Clamp(strength, 0, 100) / 100f) * MaxCurvatureCoefficient *
+                                  Math.Max(width, height);
+
+        using var tds = target.CreateDrawingSession();
+        tds.Clear(Colors.Transparent);
+
+        // Map the effect output 1:1 onto the canvas. The effect's soft border expands its own
+        // bounds, so relying on the natural size placement could shift the whole frame.
+        var rect = new Rect(0, 0, width, height);
+        tds.DrawImage(_curvatureEffect, rect, rect, 1f, CanvasImageInterpolation.Linear);
+    }
+
+    private static CanvasBitmap CreateCurvatureMap(ICanvasResourceCreator sender, float width, float height)
+    {
+        var pixelWidth = width >= height
+            ? CurvatureMapLongSide
+            : Math.Max(2, (int)Math.Round(CurvatureMapLongSide * width / height));
+        var pixelHeight = height >= width
+            ? CurvatureMapLongSide
+            : Math.Max(2, (int)Math.Round(CurvatureMapLongSide * height / width));
+        var dpi = 96f * pixelWidth / width;
+        var maxDim = Math.Max(width, height);
+        var bytes = new byte[pixelWidth * pixelHeight * 4];
+
+        for (var y = 0; y < pixelHeight; y++)
+        {
+            var py = 2f * (y + 0.5f) / pixelHeight - 1f;
+            for (var x = 0; x < pixelWidth; x++)
+            {
+                var px = 2f * (x + 0.5f) / pixelWidth - 1f;
+                var squaredRadius = px * px + py * py;
+
+                var mapX = 0.5f + 0.25f * px * squaredRadius * width / maxDim;
+                var mapY = 0.5f + 0.25f * py * squaredRadius * height / maxDim;
+
+                var offset = (y * pixelWidth + x) * 4;
+                bytes[offset] = 128;
+                bytes[offset + 1] = (byte)Math.Round(Math.Clamp(mapY, 0f, 1f) * 255f);
+                bytes[offset + 2] = (byte)Math.Round(Math.Clamp(mapX, 0f, 1f) * 255f);
+                bytes[offset + 3] = 255;
+            }
+        }
+
+        return CanvasBitmap.CreateFromBytes(sender, bytes, pixelWidth, pixelHeight,
+            DirectXPixelFormat.B8G8R8A8UIntNormalized, dpi);
+    }
+
     private CanvasImageBrush EnsureSceneMask(ICanvasResourceCreator sender, CanvasBitmap source)
     {
         if (!ReferenceEquals(_sceneMaskSource, source))
@@ -138,41 +340,57 @@ public sealed partial class VisualStyleRenderer : IDisposable
         return _sceneMaskBrush!;
     }
 
-    private static void DrawScanlines(ICanvasAnimatedControl sender, CanvasDrawingSession ds, Rect bounds,
-        int strength)
+    private void DrawScanlines(ICanvasAnimatedControl sender, CanvasDrawingSession ds, Rect bounds,
+        int strength, int driftSpeed)
     {
         var alpha = Math.Clamp(strength, 0, 100) / 100f * 0.45f;
         if (alpha <= 0) return;
 
         var scale = Math.Max(1f, sender.Dpi / 96f);
-        var heightInPixels = (int)Math.Ceiling(bounds.Height * scale);
-        var lineHeight = 1f / scale;
-        var color = ColorHelper.FromArgb((byte)(alpha * 255), 0, 0, 0);
+        if (_scanlineBrush == null || Math.Abs(_scanlineScale - scale) > 0.001f)
+        {
+            _scanlineBrush?.Dispose();
+            _scanlineTexture?.Dispose();
+            _scanlineTexture = CreateScanlineTexture(sender);
+            _scanlineBrush = new CanvasImageBrush(sender, _scanlineTexture)
+            {
+                ExtendX = CanvasEdgeBehavior.Wrap,
+                ExtendY = CanvasEdgeBehavior.Wrap,
+                Interpolation = CanvasImageInterpolation.NearestNeighbor
+            };
+            _scanlineScale = scale;
+        }
 
-        var previousAntialiasing = ds.Antialiasing;
-        ds.Antialiasing = CanvasAntialiasing.Aliased;
-        for (var y = 0; y < heightInPixels; y += 3)
-            ds.FillRectangle((float)bounds.X, (float)(bounds.Y + y / scale), (float)bounds.Width, lineHeight, color);
-        ds.Antialiasing = previousAntialiasing;
+        _scanlineBrush.Opacity = alpha;
+
+        // Phase is measured in device pixels so the 1px line stays crisp and the wrapped
+        // pattern does not jump when it rolls over the 3px period.
+        var phase = 0f;
+        if (driftSpeed > 0)
+        {
+            var seconds = Environment.TickCount64 / 1000.0;
+            phase = (float)(seconds * driftSpeed % ScanlinePeriodPixels);
+        }
+
+        _scanlineBrush.Transform =
+            Matrix3x2.CreateScale(1f / scale) *
+            Matrix3x2.CreateTranslation(0f, phase / scale);
+
+        ds.FillRectangle(bounds, _scanlineBrush);
     }
 
-    private void DrawFilmGrain(ICanvasAnimatedControl sender, CanvasDrawingSession ds, Rect bounds, int strength)
+    private static CanvasBitmap CreateScanlineTexture(ICanvasResourceCreator sender)
     {
-        var amount = Math.Clamp(strength, 0, 100) / 100f;
-        if (amount <= 0) return;
+        const int width = 4;
+        const int height = ScanlinePeriodPixels;
+        var bytes = new byte[width * height * 4];
 
-        _grainTexture ??= CreateGrainTexture(sender);
-        _grainBrush ??= new CanvasImageBrush(sender, _grainTexture)
-        {
-            ExtendX = CanvasEdgeBehavior.Wrap,
-            ExtendY = CanvasEdgeBehavior.Wrap
-        };
+        // One opaque black row followed by transparent rows; brush opacity controls strength.
+        for (var x = 0; x < width; x++)
+            bytes[x * 4 + 3] = 255;
 
-        _grainBrush.Opacity = amount * 0.15f;
-        _grainBrush.Transform = Matrix3x2.CreateTranslation(
-            (float)_random.NextDouble() * GrainTextureSize,
-            (float)_random.NextDouble() * GrainTextureSize);
-        ds.FillRectangle(bounds, _grainBrush);
+        return CanvasBitmap.CreateFromBytes(sender, bytes, width, height,
+            DirectXPixelFormat.B8G8R8A8UIntNormalized);
     }
 
     private void DrawVignette(ICanvasAnimatedControl sender, CanvasDrawingSession ds, Rect bounds, int strength)
@@ -191,7 +409,7 @@ public sealed partial class VisualStyleRenderer : IDisposable
                     new CanvasGradientStop { Position = 0f, Color = ColorHelper.FromArgb(0, 0, 0, 0) },
                     new CanvasGradientStop
                     {
-                        Position = 1f, Color = ColorHelper.FromArgb((byte)(amount * 0.85f * 255), 0, 0, 0)
+                        Position = 1f, Color = ColorHelper.FromArgb((byte)(amount * 0.55f * 255), 0, 0, 0)
                     }
                 })
             {
@@ -205,24 +423,5 @@ public sealed partial class VisualStyleRenderer : IDisposable
         }
 
         ds.FillRectangle(bounds, _vignetteBrush);
-    }
-
-    private static CanvasBitmap CreateGrainTexture(ICanvasResourceCreator sender)
-    {
-        const int size = GrainTextureSize;
-        var bytes = new byte[size * size * 4];
-        var random = new Random(1234);
-        for (var i = 0; i < size * size; i++)
-        {
-            var value = (byte)random.Next(0, 256);
-            var offset = i * 4;
-            bytes[offset] = value;
-            bytes[offset + 1] = value;
-            bytes[offset + 2] = value;
-            bytes[offset + 3] = 255;
-        }
-
-        return CanvasBitmap.CreateFromBytes(sender, bytes, size, size,
-            DirectXPixelFormat.B8G8R8A8UIntNormalized);
     }
 }

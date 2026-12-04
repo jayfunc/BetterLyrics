@@ -1147,6 +1147,35 @@
   <data name="SettingsPageScanlines.Description" xml:space="preserve"><value>Melapisi scanline gaya CRT pada kanvas pemutaran</value></data>
   <data name="SettingsPageStyleStrength.Header" xml:space="preserve"><value>Intensitas</value></data>
   <data name="SettingsPageStyleStrength.Description" xml:space="preserve"><value>Seberapa kuat gaya ini diterapkan</value></data>
-  <data name="SettingsPageFilmLook.Header" xml:space="preserve"><value>Tampilan film</value></data>
-  <data name="SettingsPageFilmLook.Description" xml:space="preserve"><value>Menambahkan butiran film dan vignette</value></data>
+  <data name="SettingsPageFilmLook.Header" xml:space="preserve"><value>Butiran film</value></data>
+  <data name="SettingsPageFilmLook.Description" xml:space="preserve"><value>Menambahkan noise butiran bergerak</value></data>
+  <data name="SettingsPageVisualStylePreset.Header" xml:space="preserve"><value>Preset</value></data>
+  <data name="SettingsPageVisualStylePreset.Description" xml:space="preserve"><value>Menerapkan sekumpulan efek visual yang serasi dengan sekali klik</value></data>
+  <data name="SettingsPageVisualStylePresetOff.Content" xml:space="preserve"><value>Nonaktif</value></data>
+  <data name="SettingsPageVisualStylePresetRetroCrt.Content" xml:space="preserve"><value>CRT retro</value></data>
+  <data name="SettingsPageVisualStylePresetVhs.Content" xml:space="preserve"><value>VHS</value></data>
+  <data name="SettingsPageVisualStylePresetFilm.Content" xml:space="preserve"><value>Film</value></data>
+  <data name="SettingsPageVisualStylePresetPoster.Content" xml:space="preserve"><value>Poster</value></data>
+  <data name="SettingsPageVisualStylePresetCustom.Content" xml:space="preserve"><value>Kustom</value></data>
+  <data name="SettingsPageQuantizationDither.Header" xml:space="preserve"><value>Dither warna</value></data>
+  <data name="SettingsPageQuantizationDither.Description" xml:space="preserve"><value>Memakai pola titik halus untuk menghaluskan pita warna</value></data>
+  <data name="SettingsPageScanlineDrift.Header" xml:space="preserve"><value>Kecepatan geser</value></data>
+  <data name="SettingsPageScanlineDrift.Description" xml:space="preserve"><value>Seberapa cepat garis pindai bergerak ke bawah</value></data>
+  <data name="SettingsPageCrtCurvature.Header" xml:space="preserve"><value>Lengkungan layar</value></data>
+  <data name="SettingsPageCrtCurvature.Description" xml:space="preserve"><value>Melengkungkan tepi kanvas ke luar seperti tabung CRT</value></data>
+  <data name="SettingsPageFilmGrainSize.Header" xml:space="preserve"><value>Ukuran butiran</value></data>
+  <data name="SettingsPageFilmGrainSize.Description" xml:space="preserve"><value>Ukuran bintik butiran</value></data>
+  <data name="SettingsPageVignette.Header" xml:space="preserve"><value>Vignette</value></data>
+  <data name="SettingsPageVignette.Description" xml:space="preserve"><value>Menggelapkan tepi kanvas</value></data>
+  <data name="SettingsPageChromaticAberration.Header" xml:space="preserve"><value>Aberasi kromatik</value></data>
+  <data name="SettingsPageChromaticAberration.Description" xml:space="preserve"><value>Memisahkan kanal merah dan biru untuk pinggiran warna ala CRT</value></data>
+  <data name="SettingsPageColorGrade.Header" xml:space="preserve"><value>Koreksi warna</value></data>
+  <data name="SettingsPageColorGrade.Description" xml:space="preserve"><value>Menerapkan filter hangat, dingin, sepia, atau monokrom</value></data>
+  <data name="SettingsPageColorGradeStrength.Header" xml:space="preserve"><value>Kekuatan filter</value></data>
+  <data name="SettingsPageColorGradeStrength.Description" xml:space="preserve"><value>Seberapa kuat filter diterapkan</value></data>
+  <data name="SettingsPageColorGradeNone.Content" xml:space="preserve"><value>Tidak ada</value></data>
+  <data name="SettingsPageColorGradeWarm.Content" xml:space="preserve"><value>Hangat</value></data>
+  <data name="SettingsPageColorGradeCool.Content" xml:space="preserve"><value>Dingin</value></data>
+  <data name="SettingsPageColorGradeSepia.Content" xml:space="preserve"><value>Sepia</value></data>
+  <data name="SettingsPageColorGradeMono.Content" xml:space="preserve"><value>Monokrom</value></data>
 </root>

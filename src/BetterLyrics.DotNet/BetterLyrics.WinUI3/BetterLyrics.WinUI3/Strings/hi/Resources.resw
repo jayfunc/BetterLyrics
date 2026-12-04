@@ -1147,6 +1147,35 @@
   <data name="SettingsPageScanlines.Description" xml:space="preserve"><value>प्लेबैक कैनवास पर CRT शैली की स्कैनलाइन परत जोड़ता है</value></data>
   <data name="SettingsPageStyleStrength.Header" xml:space="preserve"><value>तीव्रता</value></data>
   <data name="SettingsPageStyleStrength.Description" xml:space="preserve"><value>यह शैली कितनी तीव्रता से लागू होती है</value></data>
-  <data name="SettingsPageFilmLook.Header" xml:space="preserve"><value>फ़िल्म लुक</value></data>
-  <data name="SettingsPageFilmLook.Description" xml:space="preserve"><value>फ़िल्म ग्रेन और विनेट जोड़ता है</value></data>
+  <data name="SettingsPageFilmLook.Header" xml:space="preserve"><value>फ़िल्म ग्रेन</value></data>
+  <data name="SettingsPageFilmLook.Description" xml:space="preserve"><value>कैनवास पर गतिशील ग्रेन शोर जोड़ता है</value></data>
+  <data name="SettingsPageVisualStylePreset.Header" xml:space="preserve"><value>प्रीसेट</value></data>
+  <data name="SettingsPageVisualStylePreset.Description" xml:space="preserve"><value>एक क्लिक में मेल खाते विज़ुअल इफ़ेक्ट लागू करें</value></data>
+  <data name="SettingsPageVisualStylePresetOff.Content" xml:space="preserve"><value>बंद</value></data>
+  <data name="SettingsPageVisualStylePresetRetroCrt.Content" xml:space="preserve"><value>रेट्रो CRT</value></data>
+  <data name="SettingsPageVisualStylePresetVhs.Content" xml:space="preserve"><value>VHS</value></data>
+  <data name="SettingsPageVisualStylePresetFilm.Content" xml:space="preserve"><value>फ़िल्म</value></data>
+  <data name="SettingsPageVisualStylePresetPoster.Content" xml:space="preserve"><value>पोस्टराइज़्ड</value></data>
+  <data name="SettingsPageVisualStylePresetCustom.Content" xml:space="preserve"><value>कस्टम</value></data>
+  <data name="SettingsPageQuantizationDither.Header" xml:space="preserve"><value>कलर डिदरिंग</value></data>
+  <data name="SettingsPageQuantizationDither.Description" xml:space="preserve"><value>रंग की पट्टियों को महीन बिंदु पैटर्न से चिकना करता है</value></data>
+  <data name="SettingsPageScanlineDrift.Header" xml:space="preserve"><value>ड्रिफ़्ट गति</value></data>
+  <data name="SettingsPageScanlineDrift.Description" xml:space="preserve"><value>स्कैनलाइन कितनी तेज़ी से नीचे खिसकती हैं</value></data>
+  <data name="SettingsPageCrtCurvature.Header" xml:space="preserve"><value>स्क्रीन वक्रता</value></data>
+  <data name="SettingsPageCrtCurvature.Description" xml:space="preserve"><value>CRT ट्यूब की तरह कैनवास के किनारों को बाहर की ओर मोड़ता है</value></data>
+  <data name="SettingsPageFilmGrainSize.Header" xml:space="preserve"><value>ग्रेन आकार</value></data>
+  <data name="SettingsPageFilmGrainSize.Description" xml:space="preserve"><value>ग्रेन बिंदुओं का आकार</value></data>
+  <data name="SettingsPageVignette.Header" xml:space="preserve"><value>विनेट</value></data>
+  <data name="SettingsPageVignette.Description" xml:space="preserve"><value>कैनवास के किनारों को गहरा करता है</value></data>
+  <data name="SettingsPageChromaticAberration.Header" xml:space="preserve"><value>क्रोमैटिक ऐबरेशन</value></data>
+  <data name="SettingsPageChromaticAberration.Description" xml:space="preserve"><value>CRT जैसी रंगीन धार के लिए लाल और नीले चैनल अलग करता है</value></data>
+  <data name="SettingsPageColorGrade.Header" xml:space="preserve"><value>कलर ग्रेड</value></data>
+  <data name="SettingsPageColorGrade.Description" xml:space="preserve"><value>गर्म, ठंडा, सेपिया या मोनोक्रोम फ़िल्टर लगाता है</value></data>
+  <data name="SettingsPageColorGradeStrength.Header" xml:space="preserve"><value>फ़िल्टर तीव्रता</value></data>
+  <data name="SettingsPageColorGradeStrength.Description" xml:space="preserve"><value>फ़िल्टर कितनी मजबूती से लागू होता है</value></data>
+  <data name="SettingsPageColorGradeNone.Content" xml:space="preserve"><value>कोई नहीं</value></data>
+  <data name="SettingsPageColorGradeWarm.Content" xml:space="preserve"><value>गर्म</value></data>
+  <data name="SettingsPageColorGradeCool.Content" xml:space="preserve"><value>ठंडा</value></data>
+  <data name="SettingsPageColorGradeSepia.Content" xml:space="preserve"><value>सेपिया</value></data>
+  <data name="SettingsPageColorGradeMono.Content" xml:space="preserve"><value>मोनोक्रोम</value></data>
 </root>

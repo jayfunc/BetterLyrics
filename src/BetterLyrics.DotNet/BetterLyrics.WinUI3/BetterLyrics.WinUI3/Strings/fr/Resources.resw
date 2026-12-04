@@ -1147,6 +1147,35 @@
   <data name="SettingsPageScanlines.Description" xml:space="preserve"><value>Superpose des lignes de balayage de type CRT sur la zone de lecture</value></data>
   <data name="SettingsPageStyleStrength.Header" xml:space="preserve"><value>Intensité</value></data>
   <data name="SettingsPageStyleStrength.Description" xml:space="preserve"><value>Intensité d'application de ce style</value></data>
-  <data name="SettingsPageFilmLook.Header" xml:space="preserve"><value>Rendu pellicule</value></data>
-  <data name="SettingsPageFilmLook.Description" xml:space="preserve"><value>Ajoute du grain et un vignettage</value></data>
+  <data name="SettingsPageFilmLook.Header" xml:space="preserve"><value>Grain de film</value></data>
+  <data name="SettingsPageFilmLook.Description" xml:space="preserve"><value>Ajoute un bruit de grain animé</value></data>
+  <data name="SettingsPageVisualStylePreset.Header" xml:space="preserve"><value>Préréglage</value></data>
+  <data name="SettingsPageVisualStylePreset.Description" xml:space="preserve"><value>Applique un ensemble d'effets visuels cohérent en un clic</value></data>
+  <data name="SettingsPageVisualStylePresetOff.Content" xml:space="preserve"><value>Désactivé</value></data>
+  <data name="SettingsPageVisualStylePresetRetroCrt.Content" xml:space="preserve"><value>CRT rétro</value></data>
+  <data name="SettingsPageVisualStylePresetVhs.Content" xml:space="preserve"><value>VHS</value></data>
+  <data name="SettingsPageVisualStylePresetFilm.Content" xml:space="preserve"><value>Film</value></data>
+  <data name="SettingsPageVisualStylePresetPoster.Content" xml:space="preserve"><value>Postérisé</value></data>
+  <data name="SettingsPageVisualStylePresetCustom.Content" xml:space="preserve"><value>Personnalisé</value></data>
+  <data name="SettingsPageQuantizationDither.Header" xml:space="preserve"><value>Tramage des couleurs</value></data>
+  <data name="SettingsPageQuantizationDither.Description" xml:space="preserve"><value>Utilise un fin motif de points pour lisser les paliers de couleur</value></data>
+  <data name="SettingsPageScanlineDrift.Header" xml:space="preserve"><value>Vitesse de défilement</value></data>
+  <data name="SettingsPageScanlineDrift.Description" xml:space="preserve"><value>Vitesse à laquelle les lignes de balayage descendent</value></data>
+  <data name="SettingsPageCrtCurvature.Header" xml:space="preserve"><value>Courbure de l'écran</value></data>
+  <data name="SettingsPageCrtCurvature.Description" xml:space="preserve"><value>Courbe les bords du canevas vers l'extérieur comme un tube CRT</value></data>
+  <data name="SettingsPageFilmGrainSize.Header" xml:space="preserve"><value>Taille du grain</value></data>
+  <data name="SettingsPageFilmGrainSize.Description" xml:space="preserve"><value>Taille des grains</value></data>
+  <data name="SettingsPageVignette.Header" xml:space="preserve"><value>Vignettage</value></data>
+  <data name="SettingsPageVignette.Description" xml:space="preserve"><value>Assombrit les bords du canevas</value></data>
+  <data name="SettingsPageChromaticAberration.Header" xml:space="preserve"><value>Aberration chromatique</value></data>
+  <data name="SettingsPageChromaticAberration.Description" xml:space="preserve"><value>Décale les canaux rouge et bleu pour un liseré façon CRT</value></data>
+  <data name="SettingsPageColorGrade.Header" xml:space="preserve"><value>Étalonnage des couleurs</value></data>
+  <data name="SettingsPageColorGrade.Description" xml:space="preserve"><value>Applique un filtre chaud, froid, sépia ou monochrome</value></data>
+  <data name="SettingsPageColorGradeStrength.Header" xml:space="preserve"><value>Intensité du filtre</value></data>
+  <data name="SettingsPageColorGradeStrength.Description" xml:space="preserve"><value>Force d'application du filtre</value></data>
+  <data name="SettingsPageColorGradeNone.Content" xml:space="preserve"><value>Aucun</value></data>
+  <data name="SettingsPageColorGradeWarm.Content" xml:space="preserve"><value>Chaud</value></data>
+  <data name="SettingsPageColorGradeCool.Content" xml:space="preserve"><value>Froid</value></data>
+  <data name="SettingsPageColorGradeSepia.Content" xml:space="preserve"><value>Sépia</value></data>
+  <data name="SettingsPageColorGradeMono.Content" xml:space="preserve"><value>Monochrome</value></data>
 </root>

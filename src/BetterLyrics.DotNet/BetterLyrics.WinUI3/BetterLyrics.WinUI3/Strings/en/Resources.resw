@@ -3083,6 +3083,35 @@
   <data name="SettingsPageScanlines.Description" xml:space="preserve"><value>Overlays CRT-style scanlines on the playback canvas</value></data>
   <data name="SettingsPageStyleStrength.Header" xml:space="preserve"><value>Strength</value></data>
   <data name="SettingsPageStyleStrength.Description" xml:space="preserve"><value>How strongly this style is applied</value></data>
-  <data name="SettingsPageFilmLook.Header" xml:space="preserve"><value>Film look</value></data>
-  <data name="SettingsPageFilmLook.Description" xml:space="preserve"><value>Adds film grain and a vignette</value></data>
+  <data name="SettingsPageFilmLook.Header" xml:space="preserve"><value>Film grain</value></data>
+  <data name="SettingsPageFilmLook.Description" xml:space="preserve"><value>Adds animated grain noise to the canvas</value></data>
+  <data name="SettingsPageVisualStylePreset.Header" xml:space="preserve"><value>Preset</value></data>
+  <data name="SettingsPageVisualStylePreset.Description" xml:space="preserve"><value>Apply a matching set of visual effects in one click</value></data>
+  <data name="SettingsPageVisualStylePresetOff.Content" xml:space="preserve"><value>Off</value></data>
+  <data name="SettingsPageVisualStylePresetRetroCrt.Content" xml:space="preserve"><value>Retro CRT</value></data>
+  <data name="SettingsPageVisualStylePresetVhs.Content" xml:space="preserve"><value>VHS</value></data>
+  <data name="SettingsPageVisualStylePresetFilm.Content" xml:space="preserve"><value>Film</value></data>
+  <data name="SettingsPageVisualStylePresetPoster.Content" xml:space="preserve"><value>Posterized</value></data>
+  <data name="SettingsPageVisualStylePresetCustom.Content" xml:space="preserve"><value>Custom</value></data>
+  <data name="SettingsPageQuantizationDither.Header" xml:space="preserve"><value>Color dithering</value></data>
+  <data name="SettingsPageQuantizationDither.Description" xml:space="preserve"><value>Uses fine dot patterns to smooth the color bands</value></data>
+  <data name="SettingsPageScanlineDrift.Header" xml:space="preserve"><value>Drift speed</value></data>
+  <data name="SettingsPageScanlineDrift.Description" xml:space="preserve"><value>How fast the scanlines crawl downward</value></data>
+  <data name="SettingsPageCrtCurvature.Header" xml:space="preserve"><value>Screen curvature</value></data>
+  <data name="SettingsPageCrtCurvature.Description" xml:space="preserve"><value>Bends the edges of the canvas outward like a CRT tube</value></data>
+  <data name="SettingsPageFilmGrainSize.Header" xml:space="preserve"><value>Grain size</value></data>
+  <data name="SettingsPageFilmGrainSize.Description" xml:space="preserve"><value>Size of the grain specks</value></data>
+  <data name="SettingsPageVignette.Header" xml:space="preserve"><value>Vignette</value></data>
+  <data name="SettingsPageVignette.Description" xml:space="preserve"><value>Darkens the edges of the canvas</value></data>
+  <data name="SettingsPageChromaticAberration.Header" xml:space="preserve"><value>Chromatic aberration</value></data>
+  <data name="SettingsPageChromaticAberration.Description" xml:space="preserve"><value>Separates the red and blue channels for a CRT-like color fringe</value></data>
+  <data name="SettingsPageColorGrade.Header" xml:space="preserve"><value>Color grade</value></data>
+  <data name="SettingsPageColorGrade.Description" xml:space="preserve"><value>Applies a warm, cool, sepia or monochrome color filter</value></data>
+  <data name="SettingsPageColorGradeStrength.Header" xml:space="preserve"><value>Filter strength</value></data>
+  <data name="SettingsPageColorGradeStrength.Description" xml:space="preserve"><value>How strongly the filter is applied</value></data>
+  <data name="SettingsPageColorGradeNone.Content" xml:space="preserve"><value>None</value></data>
+  <data name="SettingsPageColorGradeWarm.Content" xml:space="preserve"><value>Warm</value></data>
+  <data name="SettingsPageColorGradeCool.Content" xml:space="preserve"><value>Cool</value></data>
+  <data name="SettingsPageColorGradeSepia.Content" xml:space="preserve"><value>Sepia</value></data>
+  <data name="SettingsPageColorGradeMono.Content" xml:space="preserve"><value>Monochrome</value></data>
 </root>

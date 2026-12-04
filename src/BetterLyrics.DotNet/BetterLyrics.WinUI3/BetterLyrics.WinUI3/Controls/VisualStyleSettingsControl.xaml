@@ -16,6 +16,17 @@
             <Grid Style="{StaticResource SettingsGridStyle}">
                 <StackPanel Spacing="{StaticResource SettingsCardSpacing}">
 
+                    <controls:SettingsCard x:Uid="SettingsPageVisualStylePreset" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE71D;}">
+                        <ComboBox x:Name="PresetComboBox" MinWidth="180" SelectionChanged="PresetComboBox_SelectionChanged">
+                            <ComboBoxItem x:Uid="SettingsPageVisualStylePresetOff" />
+                            <ComboBoxItem x:Uid="SettingsPageVisualStylePresetRetroCrt" />
+                            <ComboBoxItem x:Uid="SettingsPageVisualStylePresetVhs" />
+                            <ComboBoxItem x:Uid="SettingsPageVisualStylePresetFilm" />
+                            <ComboBoxItem x:Uid="SettingsPageVisualStylePresetPoster" />
+                            <ComboBoxItem x:Uid="SettingsPageVisualStylePresetCustom" />
+                        </ComboBox>
+                    </controls:SettingsCard>
+
                     <controls:SettingsExpander x:Uid="SettingsPagePixelation" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE621;}">
                         <ToggleSwitch IsOn="{x:Bind VisualStyleSettings.IsPixelationEnabled, Mode=TwoWay}" />
                         <controls:SettingsExpander.Items>
@@ -42,6 +53,9 @@
                                     Minimum="2"
                                     Value="{x:Bind VisualStyleSettings.QuantizationLevels, Mode=TwoWay}" />
                             </controls:SettingsCard>
+                            <controls:SettingsCard x:Uid="SettingsPageQuantizationDither" IsEnabled="{x:Bind VisualStyleSettings.IsPaletteQuantizationEnabled, Mode=OneWay}">
+                                <ToggleSwitch IsOn="{x:Bind VisualStyleSettings.IsQuantizationDitherEnabled, Mode=TwoWay}" />
+                            </controls:SettingsCard>
                         </controls:SettingsExpander.Items>
                     </controls:SettingsExpander>
 
@@ -57,20 +71,104 @@
                                     Unit="%"
                                     Value="{x:Bind VisualStyleSettings.ScanlineStrength, Mode=TwoWay}" />
                             </controls:SettingsCard>
+                            <controls:SettingsCard x:Uid="SettingsPageScanlineDrift" IsEnabled="{x:Bind VisualStyleSettings.IsScanlineEnabled, Mode=OneWay}">
+                                <uc:ExtendedSlider
+                                    Default="0"
+                                    Frequency="1"
+                                    Maximum="8"
+                                    Minimum="0"
+                                    Unit="px/s"
+                                    Value="{x:Bind VisualStyleSettings.ScanlineDriftSpeed, Mode=TwoWay}" />
+                            </controls:SettingsCard>
                         </controls:SettingsExpander.Items>
                     </controls:SettingsExpander>
 
-                    <controls:SettingsExpander x:Uid="SettingsPageFilmLook" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE714;}">
-                        <ToggleSwitch IsOn="{x:Bind VisualStyleSettings.IsFilmLookEnabled, Mode=TwoWay}" />
+                    <controls:SettingsExpander x:Uid="SettingsPageCrtCurvature" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE7F4;}">
+                        <ToggleSwitch IsOn="{x:Bind VisualStyleSettings.IsCrtCurvatureEnabled, Mode=TwoWay}" />
                         <controls:SettingsExpander.Items>
-                            <controls:SettingsCard x:Uid="SettingsPageStyleStrength" IsEnabled="{x:Bind VisualStyleSettings.IsFilmLookEnabled, Mode=OneWay}">
+                            <controls:SettingsCard x:Uid="SettingsPageStyleStrength" IsEnabled="{x:Bind VisualStyleSettings.IsCrtCurvatureEnabled, Mode=OneWay}">
                                 <uc:ExtendedSlider
                                     Default="30"
                                     Frequency="1"
                                     Maximum="100"
                                     Minimum="0"
                                     Unit="%"
-                                    Value="{x:Bind VisualStyleSettings.FilmStrength, Mode=TwoWay}" />
+                                    Value="{x:Bind VisualStyleSettings.CrtCurvatureStrength, Mode=TwoWay}" />
+                            </controls:SettingsCard>
+                        </controls:SettingsExpander.Items>
+                    </controls:SettingsExpander>
+
+                    <controls:SettingsExpander x:Uid="SettingsPageChromaticAberration" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE7F4;}">
+                        <ToggleSwitch IsOn="{x:Bind VisualStyleSettings.IsChromaticAberrationEnabled, Mode=TwoWay}" />
+                        <controls:SettingsExpander.Items>
+                            <controls:SettingsCard x:Uid="SettingsPageStyleStrength" IsEnabled="{x:Bind VisualStyleSettings.IsChromaticAberrationEnabled, Mode=OneWay}">
+                                <uc:ExtendedSlider
+                                    Default="50"
+                                    Frequency="1"
+                                    Maximum="100"
+                                    Minimum="0"
+                                    Unit="%"
+                                    Value="{x:Bind VisualStyleSettings.ChromaticAberrationStrength, Mode=TwoWay}" />
+                            </controls:SettingsCard>
+                        </controls:SettingsExpander.Items>
+                    </controls:SettingsExpander>
+
+                    <controls:SettingsExpander x:Uid="SettingsPageFilmLook" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE714;}">
+                        <ToggleSwitch IsOn="{x:Bind VisualStyleSettings.IsFilmGrainEnabled, Mode=TwoWay}" />
+                        <controls:SettingsExpander.Items>
+                            <controls:SettingsCard x:Uid="SettingsPageStyleStrength" IsEnabled="{x:Bind VisualStyleSettings.IsFilmGrainEnabled, Mode=OneWay}">
+                                <uc:ExtendedSlider
+                                    Default="30"
+                                    Frequency="1"
+                                    Maximum="100"
+                                    Minimum="0"
+                                    Unit="%"
+                                    Value="{x:Bind VisualStyleSettings.FilmGrainStrength, Mode=TwoWay}" />
+                            </controls:SettingsCard>
+                            <controls:SettingsCard x:Uid="SettingsPageFilmGrainSize" IsEnabled="{x:Bind VisualStyleSettings.IsFilmGrainEnabled, Mode=OneWay}">
+                                <uc:ExtendedSlider
+                                    Default="1"
+                                    Frequency="1"
+                                    Maximum="8"
+                                    Minimum="1"
+                                    Unit="px"
+                                    Value="{x:Bind VisualStyleSettings.FilmGrainSize, Mode=TwoWay}" />
+                            </controls:SettingsCard>
+                        </controls:SettingsExpander.Items>
+                    </controls:SettingsExpander>
+
+                    <controls:SettingsExpander x:Uid="SettingsPageVignette" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE706;}">
+                        <ToggleSwitch IsOn="{x:Bind VisualStyleSettings.IsVignetteEnabled, Mode=TwoWay}" />
+                        <controls:SettingsExpander.Items>
+                            <controls:SettingsCard x:Uid="SettingsPageStyleStrength" IsEnabled="{x:Bind VisualStyleSettings.IsVignetteEnabled, Mode=OneWay}">
+                                <uc:ExtendedSlider
+                                    Default="30"
+                                    Frequency="1"
+                                    Maximum="100"
+                                    Minimum="0"
+                                    Unit="%"
+                                    Value="{x:Bind VisualStyleSettings.VignetteStrength, Mode=TwoWay}" />
+                            </controls:SettingsCard>
+                        </controls:SettingsExpander.Items>
+                    </controls:SettingsExpander>
+
+                    <controls:SettingsExpander x:Uid="SettingsPageColorGrade" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE771;}">
+                        <ComboBox SelectedIndex="{x:Bind VisualStyleSettings.ColorGrade, Mode=TwoWay, Converter={StaticResource EnumToIntConverter}}">
+                            <ComboBoxItem x:Uid="SettingsPageColorGradeNone" />
+                            <ComboBoxItem x:Uid="SettingsPageColorGradeWarm" />
+                            <ComboBoxItem x:Uid="SettingsPageColorGradeCool" />
+                            <ComboBoxItem x:Uid="SettingsPageColorGradeSepia" />
+                            <ComboBoxItem x:Uid="SettingsPageColorGradeMono" />
+                        </ComboBox>
+                        <controls:SettingsExpander.Items>
+                            <controls:SettingsCard x:Uid="SettingsPageColorGradeStrength">
+                                <uc:ExtendedSlider
+                                    Default="40"
+                                    Frequency="1"
+                                    Maximum="100"
+                                    Minimum="0"
+                                    Unit="%"
+                                    Value="{x:Bind VisualStyleSettings.ColorGradeStrength, Mode=TwoWay}" />
                             </controls:SettingsCard>
                         </controls:SettingsExpander.Items>
                     </controls:SettingsExpander>

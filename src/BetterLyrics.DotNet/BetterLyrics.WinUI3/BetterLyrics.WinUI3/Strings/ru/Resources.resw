@@ -1147,6 +1147,35 @@
   <data name="SettingsPageScanlines.Description" xml:space="preserve"><value>Накладывает линии развёртки в стиле CRT на область воспроизведения</value></data>
   <data name="SettingsPageStyleStrength.Header" xml:space="preserve"><value>Интенсивность</value></data>
   <data name="SettingsPageStyleStrength.Description" xml:space="preserve"><value>Насколько сильно применяется этот стиль</value></data>
-  <data name="SettingsPageFilmLook.Header" xml:space="preserve"><value>Киноплёночный вид</value></data>
-  <data name="SettingsPageFilmLook.Description" xml:space="preserve"><value>Добавляет зернистость и виньетку</value></data>
+  <data name="SettingsPageFilmLook.Header" xml:space="preserve"><value>Зернистость плёнки</value></data>
+  <data name="SettingsPageFilmLook.Description" xml:space="preserve"><value>Добавляет анимированный шум зернистости</value></data>
+  <data name="SettingsPageVisualStylePreset.Header" xml:space="preserve"><value>Пресет</value></data>
+  <data name="SettingsPageVisualStylePreset.Description" xml:space="preserve"><value>Применяет подходящий набор визуальных эффектов одним щелчком</value></data>
+  <data name="SettingsPageVisualStylePresetOff.Content" xml:space="preserve"><value>Выкл.</value></data>
+  <data name="SettingsPageVisualStylePresetRetroCrt.Content" xml:space="preserve"><value>Ретро CRT</value></data>
+  <data name="SettingsPageVisualStylePresetVhs.Content" xml:space="preserve"><value>VHS</value></data>
+  <data name="SettingsPageVisualStylePresetFilm.Content" xml:space="preserve"><value>Плёнка</value></data>
+  <data name="SettingsPageVisualStylePresetPoster.Content" xml:space="preserve"><value>Постеризация</value></data>
+  <data name="SettingsPageVisualStylePresetCustom.Content" xml:space="preserve"><value>Другой</value></data>
+  <data name="SettingsPageQuantizationDither.Header" xml:space="preserve"><value>Дизеринг цвета</value></data>
+  <data name="SettingsPageQuantizationDither.Description" xml:space="preserve"><value>Сглаживает цветовые ступени мелким точечным узором</value></data>
+  <data name="SettingsPageScanlineDrift.Header" xml:space="preserve"><value>Скорость дрейфа</value></data>
+  <data name="SettingsPageScanlineDrift.Description" xml:space="preserve"><value>Как быстро строки развёртки сдвигаются вниз</value></data>
+  <data name="SettingsPageCrtCurvature.Header" xml:space="preserve"><value>Кривизна экрана</value></data>
+  <data name="SettingsPageCrtCurvature.Description" xml:space="preserve"><value>Выгибает края холста наружу, как у кинескопа</value></data>
+  <data name="SettingsPageFilmGrainSize.Header" xml:space="preserve"><value>Размер зерна</value></data>
+  <data name="SettingsPageFilmGrainSize.Description" xml:space="preserve"><value>Размер зернистых точек</value></data>
+  <data name="SettingsPageVignette.Header" xml:space="preserve"><value>Виньетка</value></data>
+  <data name="SettingsPageVignette.Description" xml:space="preserve"><value>Затемняет края холста</value></data>
+  <data name="SettingsPageChromaticAberration.Header" xml:space="preserve"><value>Хроматическая аберрация</value></data>
+  <data name="SettingsPageChromaticAberration.Description" xml:space="preserve"><value>Разделяет красный и синий каналы, создавая ореол в стиле CRT</value></data>
+  <data name="SettingsPageColorGrade.Header" xml:space="preserve"><value>Цветокоррекция</value></data>
+  <data name="SettingsPageColorGrade.Description" xml:space="preserve"><value>Накладывает тёплый, холодный, сепия или чёрно-белый фильтр</value></data>
+  <data name="SettingsPageColorGradeStrength.Header" xml:space="preserve"><value>Сила фильтра</value></data>
+  <data name="SettingsPageColorGradeStrength.Description" xml:space="preserve"><value>Насколько сильно применяется фильтр</value></data>
+  <data name="SettingsPageColorGradeNone.Content" xml:space="preserve"><value>Нет</value></data>
+  <data name="SettingsPageColorGradeWarm.Content" xml:space="preserve"><value>Тёплый</value></data>
+  <data name="SettingsPageColorGradeCool.Content" xml:space="preserve"><value>Холодный</value></data>
+  <data name="SettingsPageColorGradeSepia.Content" xml:space="preserve"><value>Сепия</value></data>
+  <data name="SettingsPageColorGradeMono.Content" xml:space="preserve"><value>Чёрно-белый</value></data>
 </root>

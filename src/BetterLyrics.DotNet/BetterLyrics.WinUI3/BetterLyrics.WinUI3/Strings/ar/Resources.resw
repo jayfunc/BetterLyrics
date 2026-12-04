@@ -1147,6 +1147,35 @@
   <data name="SettingsPageScanlines.Description" xml:space="preserve"><value>يرسم خطوط مسح بأسلوب CRT فوق لوحة التشغيل</value></data>
   <data name="SettingsPageStyleStrength.Header" xml:space="preserve"><value>الشدة</value></data>
   <data name="SettingsPageStyleStrength.Description" xml:space="preserve"><value>مدى قوة تطبيق هذا النمط</value></data>
-  <data name="SettingsPageFilmLook.Header" xml:space="preserve"><value>مظهر الفيلم</value></data>
-  <data name="SettingsPageFilmLook.Description" xml:space="preserve"><value>يضيف حبيبات الفيلم وتظليل الأطراف</value></data>
+  <data name="SettingsPageFilmLook.Header" xml:space="preserve"><value>حبيبات الفيلم</value></data>
+  <data name="SettingsPageFilmLook.Description" xml:space="preserve"><value>يضيف ضجيج حبيبات متحركًا</value></data>
+  <data name="SettingsPageVisualStylePreset.Header" xml:space="preserve"><value>إعداد مسبق</value></data>
+  <data name="SettingsPageVisualStylePreset.Description" xml:space="preserve"><value>يطبّق مجموعة متناسقة من المؤثرات البصرية بنقرة واحدة</value></data>
+  <data name="SettingsPageVisualStylePresetOff.Content" xml:space="preserve"><value>إيقاف</value></data>
+  <data name="SettingsPageVisualStylePresetRetroCrt.Content" xml:space="preserve"><value>CRT ريترو</value></data>
+  <data name="SettingsPageVisualStylePresetVhs.Content" xml:space="preserve"><value>VHS</value></data>
+  <data name="SettingsPageVisualStylePresetFilm.Content" xml:space="preserve"><value>فيلم</value></data>
+  <data name="SettingsPageVisualStylePresetPoster.Content" xml:space="preserve"><value>ملصقي</value></data>
+  <data name="SettingsPageVisualStylePresetCustom.Content" xml:space="preserve"><value>مخصص</value></data>
+  <data name="SettingsPageQuantizationDither.Header" xml:space="preserve"><value>تنقيط الألوان</value></data>
+  <data name="SettingsPageQuantizationDither.Description" xml:space="preserve"><value>يستخدم نمط نقاط دقيقًا لتنعيم تدرجات اللون</value></data>
+  <data name="SettingsPageScanlineDrift.Header" xml:space="preserve"><value>سرعة الانسياب</value></data>
+  <data name="SettingsPageScanlineDrift.Description" xml:space="preserve"><value>سرعة انسياب خطوط المسح نحو الأسفل</value></data>
+  <data name="SettingsPageCrtCurvature.Header" xml:space="preserve"><value>انحناء الشاشة</value></data>
+  <data name="SettingsPageCrtCurvature.Description" xml:space="preserve"><value>يثني حواف اللوحة إلى الخارج مثل أنبوب CRT</value></data>
+  <data name="SettingsPageFilmGrainSize.Header" xml:space="preserve"><value>حجم الحبيبات</value></data>
+  <data name="SettingsPageFilmGrainSize.Description" xml:space="preserve"><value>حجم نقاط الحبيبات</value></data>
+  <data name="SettingsPageVignette.Header" xml:space="preserve"><value>تظليل الأطراف</value></data>
+  <data name="SettingsPageVignette.Description" xml:space="preserve"><value>يعتّم حواف اللوحة</value></data>
+  <data name="SettingsPageChromaticAberration.Header" xml:space="preserve"><value>الانحراف اللوني</value></data>
+  <data name="SettingsPageChromaticAberration.Description" xml:space="preserve"><value>يفصل القناتين الحمراء والزرقاء لإحداث هالة لونية بأسلوب CRT</value></data>
+  <data name="SettingsPageColorGrade.Header" xml:space="preserve"><value>تدريج الألوان</value></data>
+  <data name="SettingsPageColorGrade.Description" xml:space="preserve"><value>يطبّق مرشحًا دافئًا أو باردًا أو سيبيا أو أحادي اللون</value></data>
+  <data name="SettingsPageColorGradeStrength.Header" xml:space="preserve"><value>شدة المرشح</value></data>
+  <data name="SettingsPageColorGradeStrength.Description" xml:space="preserve"><value>مدى قوة تطبيق المرشح</value></data>
+  <data name="SettingsPageColorGradeNone.Content" xml:space="preserve"><value>بلا</value></data>
+  <data name="SettingsPageColorGradeWarm.Content" xml:space="preserve"><value>دافئ</value></data>
+  <data name="SettingsPageColorGradeCool.Content" xml:space="preserve"><value>بارد</value></data>
+  <data name="SettingsPageColorGradeSepia.Content" xml:space="preserve"><value>سيبيا</value></data>
+  <data name="SettingsPageColorGradeMono.Content" xml:space="preserve"><value>أحادي اللون</value></data>
 </root>
