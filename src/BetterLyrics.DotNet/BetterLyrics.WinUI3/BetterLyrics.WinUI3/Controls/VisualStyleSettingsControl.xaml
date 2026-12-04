@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<UserControl
+    x:Class="BetterLyrics.WinUI3.Controls.VisualStyleSettingsControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:CommunityToolkit.WinUI.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:uc="using:BetterLyrics.WinUI3.Controls"
+    xmlns:ui="using:CommunityToolkit.WinUI"
+    mc:Ignorable="d">
+
+    <Grid>
+        <ScrollViewer Style="{StaticResource SettingsScrollViewerStyle}">
+            <Grid Style="{StaticResource SettingsGridStyle}">
+                <StackPanel Spacing="{StaticResource SettingsCardSpacing}">
+
+                    <controls:SettingsExpander x:Uid="SettingsPagePixelation">
+                        <controls:SettingsExpander.HeaderIcon>
+                            <FontIcon
+                                FontFamily="Segoe UI Symbol"
+                                FontSize="16"
+                                Glyph="&#x25A6;" />
+                        </controls:SettingsExpander.HeaderIcon>
+                        <ToggleSwitch IsOn="{x:Bind VisualStyleSettings.IsPixelationEnabled, Mode=TwoWay}" />
+                        <controls:SettingsExpander.Items>
+                            <controls:SettingsCard x:Uid="SettingsPagePixelationBlockSize" IsEnabled="{x:Bind VisualStyleSettings.IsPixelationEnabled, Mode=OneWay}">
+                                <uc:ExtendedSlider
+                                    Default="6"
+                                    Frequency="1"
+                                    Maximum="16"
+                                    Minimum="2"
+                                    Unit="px"
+                                    Value="{x:Bind VisualStyleSettings.PixelationBlockSize, Mode=TwoWay}" />
+                            </controls:SettingsCard>
+                        </controls:SettingsExpander.Items>
+                    </controls:SettingsExpander>
+
+                    <controls:SettingsExpander x:Uid="SettingsPagePaletteQuantization" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE790;}">
+                        <ToggleSwitch IsOn="{x:Bind VisualStyleSettings.IsPaletteQuantizationEnabled, Mode=TwoWay}" />
+                        <controls:SettingsExpander.Items>
+                            <controls:SettingsCard x:Uid="SettingsPageQuantizationLevels" IsEnabled="{x:Bind VisualStyleSettings.IsPaletteQuantizationEnabled, Mode=OneWay}">
+                                <uc:ExtendedSlider
+                                    Default="6"
+                                    Frequency="1"
+                                    Maximum="16"
+                                    Minimum="2"
+                                    Value="{x:Bind VisualStyleSettings.QuantizationLevels, Mode=TwoWay}" />
+                            </controls:SettingsCard>
+                        </controls:SettingsExpander.Items>
+                    </controls:SettingsExpander>
+
+                    <controls:SettingsExpander x:Uid="SettingsPageScanlines" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE7F4;}">
+                        <ToggleSwitch IsOn="{x:Bind VisualStyleSettings.IsScanlineEnabled, Mode=TwoWay}" />
+                        <controls:SettingsExpander.Items>
+                            <controls:SettingsCard x:Uid="SettingsPageStyleStrength" IsEnabled="{x:Bind VisualStyleSettings.IsScanlineEnabled, Mode=OneWay}">
+                                <uc:ExtendedSlider
+                                    Default="35"
+                                    Frequency="1"
+                                    Maximum="100"
+                                    Minimum="0"
+                                    Unit="%"
+                                    Value="{x:Bind VisualStyleSettings.ScanlineStrength, Mode=TwoWay}" />
+                            </controls:SettingsCard>
+                        </controls:SettingsExpander.Items>
+                    </controls:SettingsExpander>
+
+                    <controls:SettingsExpander x:Uid="SettingsPageFilmLook" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE714;}">
+                        <ToggleSwitch IsOn="{x:Bind VisualStyleSettings.IsFilmLookEnabled, Mode=TwoWay}" />
+                        <controls:SettingsExpander.Items>
+                            <controls:SettingsCard x:Uid="SettingsPageStyleStrength" IsEnabled="{x:Bind VisualStyleSettings.IsFilmLookEnabled, Mode=OneWay}">
+                                <uc:ExtendedSlider
+                                    Default="30"
+                                    Frequency="1"
+                                    Maximum="100"
+                                    Minimum="0"
+                                    Unit="%"
+                                    Value="{x:Bind VisualStyleSettings.FilmStrength, Mode=TwoWay}" />
+                            </controls:SettingsCard>
+                        </controls:SettingsExpander.Items>
+                    </controls:SettingsExpander>
+
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

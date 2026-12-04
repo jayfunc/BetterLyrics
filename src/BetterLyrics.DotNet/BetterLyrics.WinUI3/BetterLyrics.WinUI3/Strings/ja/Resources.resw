@@ -1134,4 +1134,19 @@
   <data name="WidgetSettingsControlAddToBoard.Header" xml:space="preserve"><value>ウィジェットを追加</value></data>
   <data name="WidgetSettingsControlAddToBoard.Description" xml:space="preserve"><value>Win+W を押してウィジェット ボードを開き、ウィジェット ギャラリーから BetterLyrics を選択します。</value></data>
   <data name="WidgetNothingPlaying" xml:space="preserve"><value>再生中の曲はありません</value></data>
+  <data name="SettingsPageVisualStyle.Text" xml:space="preserve"><value>ビジュアルスタイル</value></data>
+  <data name="SettingsPagePixelation.Header" xml:space="preserve"><value>ピクセル化</value></data>
+  <data name="SettingsPagePixelation.Description" xml:space="preserve"><value>再生キャンバスを低解像度で描画し、レトロなピクセル調にします</value></data>
+  <data name="SettingsPagePixelationBlockSize.Header" xml:space="preserve"><value>ピクセルサイズ</value></data>
+  <data name="SettingsPagePixelationBlockSize.Description" xml:space="preserve"><value>値を大きくするほどピクセルが粗くなります</value></data>
+  <data name="SettingsPagePaletteQuantization.Header" xml:space="preserve"><value>パレット量子化</value></data>
+  <data name="SettingsPagePaletteQuantization.Description" xml:space="preserve"><value>再生エリアの色数を減らしてレトロなポスタリゼーション効果を出します</value></data>
+  <data name="SettingsPageQuantizationLevels.Header" xml:space="preserve"><value>色数</value></data>
+  <data name="SettingsPageQuantizationLevels.Description" xml:space="preserve"><value>色数が少ないほどポスタリゼーションが強くなります</value></data>
+  <data name="SettingsPageScanlines.Header" xml:space="preserve"><value>CRT 走査線</value></data>
+  <data name="SettingsPageScanlines.Description" xml:space="preserve"><value>再生キャンバスに CRT 風の走査線を重ねます</value></data>
+  <data name="SettingsPageStyleStrength.Header" xml:space="preserve"><value>強度</value></data>
+  <data name="SettingsPageStyleStrength.Description" xml:space="preserve"><value>このスタイルの適用強度</value></data>
+  <data name="SettingsPageFilmLook.Header" xml:space="preserve"><value>フィルム風</value></data>
+  <data name="SettingsPageFilmLook.Description" xml:space="preserve"><value>フィルムグレインとビネットを追加します</value></data>
 </root>

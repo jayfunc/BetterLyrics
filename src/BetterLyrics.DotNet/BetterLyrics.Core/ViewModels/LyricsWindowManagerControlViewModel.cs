@@ -82,6 +82,11 @@ public partial class LyricsWindowManagerControlViewModel : ObservableRecipient, 
             Label = _localizationService.GetLocalizedString("SettingsPageBackgroundOverlay/Text"),
             Section = LyricsWindowManagerSettingsSection.LyricsBackground
         });
+        NavItems.Add(new LyricsWindowManagerSettingsNavMenuItem
+        {
+            Label = _localizationService.GetLocalizedString("SettingsPageVisualStyle/Text"),
+            Section = LyricsWindowManagerSettingsSection.VisualStyle
+        });
         SelectedNavItem = NavItems[0];
     }
 

@@ -1134,4 +1134,19 @@
   <data name="WidgetSettingsControlAddToBoard.Header" xml:space="preserve"><value>Adicionar o widget</value></data>
   <data name="WidgetSettingsControlAddToBoard.Description" xml:space="preserve"><value>Pressione Win+W para abrir o painel de widgets e escolha BetterLyrics na galeria de widgets.</value></data>
   <data name="WidgetNothingPlaying" xml:space="preserve"><value>Nada está sendo reproduzido</value></data>
+  <data name="SettingsPageVisualStyle.Text" xml:space="preserve"><value>Estilo visual</value></data>
+  <data name="SettingsPagePixelation.Header" xml:space="preserve"><value>Pixelização</value></data>
+  <data name="SettingsPagePixelation.Description" xml:space="preserve"><value>Renderiza a tela de reprodução em baixa resolução para um visual pixelado retrô</value></data>
+  <data name="SettingsPagePixelationBlockSize.Header" xml:space="preserve"><value>Tamanho do pixel</value></data>
+  <data name="SettingsPagePixelationBlockSize.Description" xml:space="preserve"><value>Valores maiores deixam os pixels mais grossos</value></data>
+  <data name="SettingsPagePaletteQuantization.Header" xml:space="preserve"><value>Quantização de paleta</value></data>
+  <data name="SettingsPagePaletteQuantization.Description" xml:space="preserve"><value>Reduz a tela a poucos níveis de cor para um visual retrô</value></data>
+  <data name="SettingsPageQuantizationLevels.Header" xml:space="preserve"><value>Níveis de cor</value></data>
+  <data name="SettingsPageQuantizationLevels.Description" xml:space="preserve"><value>Menos níveis produzem um efeito posterizado mais forte</value></data>
+  <data name="SettingsPageScanlines.Header" xml:space="preserve"><value>Linhas de varredura CRT</value></data>
+  <data name="SettingsPageScanlines.Description" xml:space="preserve"><value>Sobreõe linhas de varredura estilo CRT à tela de reprodução</value></data>
+  <data name="SettingsPageStyleStrength.Header" xml:space="preserve"><value>Intensidade</value></data>
+  <data name="SettingsPageStyleStrength.Description" xml:space="preserve"><value>Intensidade com que este estilo é aplicado</value></data>
+  <data name="SettingsPageFilmLook.Header" xml:space="preserve"><value>Aparência de filme</value></data>
+  <data name="SettingsPageFilmLook.Description" xml:space="preserve"><value>Adiciona granulação e vinheta</value></data>
 </root>

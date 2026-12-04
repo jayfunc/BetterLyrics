@@ -1134,4 +1134,19 @@
   <data name="WidgetSettingsControlAddToBoard.Header" xml:space="preserve"><value>Thêm tiện ích</value></data>
   <data name="WidgetSettingsControlAddToBoard.Description" xml:space="preserve"><value>Nhấn Win+W để mở bảng tiện ích, sau đó chọn BetterLyrics trong thư viện tiện ích.</value></data>
   <data name="WidgetNothingPlaying" xml:space="preserve"><value>Không có nội dung nào đang phát</value></data>
+  <data name="SettingsPageVisualStyle.Text" xml:space="preserve"><value>Phong cách hình ảnh</value></data>
+  <data name="SettingsPagePixelation.Header" xml:space="preserve"><value>Điểm ảnh hóa</value></data>
+  <data name="SettingsPagePixelation.Description" xml:space="preserve"><value>Kết xuất khung phát ở độ phân giải thấp để có vẻ ngoài pixel hoài cổ</value></data>
+  <data name="SettingsPagePixelationBlockSize.Header" xml:space="preserve"><value>Kích thước điểm ảnh</value></data>
+  <data name="SettingsPagePixelationBlockSize.Description" xml:space="preserve"><value>Giá trị càng lớn thì điểm ảnh càng thô</value></data>
+  <data name="SettingsPagePaletteQuantization.Header" xml:space="preserve"><value>Lượng tử hóa bảng màu</value></data>
+  <data name="SettingsPagePaletteQuantization.Description" xml:space="preserve"><value>Giảm khung vẽ về một số mức màu nhất định để có vẻ ngoài hoài cổ</value></data>
+  <data name="SettingsPageQuantizationLevels.Header" xml:space="preserve"><value>Mức màu</value></data>
+  <data name="SettingsPageQuantizationLevels.Description" xml:space="preserve"><value>Càng ít mức, hiệu ứng poster càng mạnh</value></data>
+  <data name="SettingsPageScanlines.Header" xml:space="preserve"><value>Dòng quét CRT</value></data>
+  <data name="SettingsPageScanlines.Description" xml:space="preserve"><value>Phủ các dòng quét kiểu CRT lên khung phát</value></data>
+  <data name="SettingsPageStyleStrength.Header" xml:space="preserve"><value>Độ mạnh</value></data>
+  <data name="SettingsPageStyleStrength.Description" xml:space="preserve"><value>Mức độ áp dụng phong cách này</value></data>
+  <data name="SettingsPageFilmLook.Header" xml:space="preserve"><value>Diện mạo phim</value></data>
+  <data name="SettingsPageFilmLook.Description" xml:space="preserve"><value>Thêm hạt phim và hiệu ứng tối góc</value></data>
 </root>

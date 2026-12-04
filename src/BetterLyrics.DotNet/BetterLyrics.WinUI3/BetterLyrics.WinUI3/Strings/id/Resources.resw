@@ -1134,4 +1134,19 @@
   <data name="WidgetSettingsControlAddToBoard.Header" xml:space="preserve"><value>Tambahkan widget</value></data>
   <data name="WidgetSettingsControlAddToBoard.Description" xml:space="preserve"><value>Tekan Win+W untuk membuka papan widget, lalu pilih BetterLyrics dari galeri widget.</value></data>
   <data name="WidgetNothingPlaying" xml:space="preserve"><value>Tidak ada yang diputar</value></data>
+  <data name="SettingsPageVisualStyle.Text" xml:space="preserve"><value>Gaya visual</value></data>
+  <data name="SettingsPagePixelation.Header" xml:space="preserve"><value>Pikselasi</value></data>
+  <data name="SettingsPagePixelation.Description" xml:space="preserve"><value>Merender kanvas pemutaran dalam resolusi rendah untuk tampilan piksel retro</value></data>
+  <data name="SettingsPagePixelationBlockSize.Header" xml:space="preserve"><value>Ukuran piksel</value></data>
+  <data name="SettingsPagePixelationBlockSize.Description" xml:space="preserve"><value>Nilai lebih besar menghasilkan piksel yang lebih kasar</value></data>
+  <data name="SettingsPagePaletteQuantization.Header" xml:space="preserve"><value>Kuantisasi palet</value></data>
+  <data name="SettingsPagePaletteQuantization.Description" xml:space="preserve"><value>Mengurangi kanvas menjadi beberapa tingkat warna untuk tampilan retro</value></data>
+  <data name="SettingsPageQuantizationLevels.Header" xml:space="preserve"><value>Tingkat warna</value></data>
+  <data name="SettingsPageQuantizationLevels.Description" xml:space="preserve"><value>Semakin sedikit tingkat, semakin kuat efek poster</value></data>
+  <data name="SettingsPageScanlines.Header" xml:space="preserve"><value>Scanline CRT</value></data>
+  <data name="SettingsPageScanlines.Description" xml:space="preserve"><value>Melapisi scanline gaya CRT pada kanvas pemutaran</value></data>
+  <data name="SettingsPageStyleStrength.Header" xml:space="preserve"><value>Intensitas</value></data>
+  <data name="SettingsPageStyleStrength.Description" xml:space="preserve"><value>Seberapa kuat gaya ini diterapkan</value></data>
+  <data name="SettingsPageFilmLook.Header" xml:space="preserve"><value>Tampilan film</value></data>
+  <data name="SettingsPageFilmLook.Description" xml:space="preserve"><value>Menambahkan butiran film dan vignette</value></data>
 </root>

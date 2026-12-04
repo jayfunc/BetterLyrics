@@ -192,6 +192,7 @@ public partial class SettingsPageViewModel : ObservableRecipient, ISingletonView
             LyricsWindowManagerSettingsSection.LyricsStyle => "SettingsPageLyricsStyle/Text",
             LyricsWindowManagerSettingsSection.LyricsEffect => "SettingsPageLyricsEffect/Text",
             LyricsWindowManagerSettingsSection.LyricsBackground => "SettingsPageBackgroundOverlay/Text",
+            LyricsWindowManagerSettingsSection.VisualStyle => "SettingsPageVisualStyle/Text",
 
             PlaybackLibSettingsSection.General => "SettingsPageConfigPlaybackSource/Text",
             PlaybackLibSettingsSection.LyricsProcessing => "SettingsPageLyricsProcessing/Text",

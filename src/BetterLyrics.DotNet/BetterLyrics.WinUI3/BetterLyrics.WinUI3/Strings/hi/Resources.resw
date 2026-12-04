@@ -1134,4 +1134,19 @@
   <data name="WidgetSettingsControlAddToBoard.Header" xml:space="preserve"><value>विजेट जोड़ें</value></data>
   <data name="WidgetSettingsControlAddToBoard.Description" xml:space="preserve"><value>विजेट बोर्ड खोलने के लिए Win+W दबाएँ, फिर विजेट गैलरी से BetterLyrics चुनें।</value></data>
   <data name="WidgetNothingPlaying" xml:space="preserve"><value>अभी कुछ नहीं चल रहा है</value></data>
+  <data name="SettingsPageVisualStyle.Text" xml:space="preserve"><value>दृश्य शैली</value></data>
+  <data name="SettingsPagePixelation.Header" xml:space="preserve"><value>पिक्सेलाइज़ेशन</value></data>
+  <data name="SettingsPagePixelation.Description" xml:space="preserve"><value>रेट्रो पिक्सेल लुक के लिए प्लेबैक कैनवास को कम रिज़ॉल्यूशन में रेंडर करता है</value></data>
+  <data name="SettingsPagePixelationBlockSize.Header" xml:space="preserve"><value>पिक्सेल आकार</value></data>
+  <data name="SettingsPagePixelationBlockSize.Description" xml:space="preserve"><value>बड़े मान अधिक मोटे पिक्सेल बनाते हैं</value></data>
+  <data name="SettingsPagePaletteQuantization.Header" xml:space="preserve"><value>पैलेट क्वांटाइज़ेशन</value></data>
+  <data name="SettingsPagePaletteQuantization.Description" xml:space="preserve"><value>रेट्रो लुक के लिए कैनवास को सीमित रंग स्तरों में बदलता है</value></data>
+  <data name="SettingsPageQuantizationLevels.Header" xml:space="preserve"><value>रंग स्तर</value></data>
+  <data name="SettingsPageQuantizationLevels.Description" xml:space="preserve"><value>कम स्तर अधिक पोस्टराइज़्ड प्रभाव देते हैं</value></data>
+  <data name="SettingsPageScanlines.Header" xml:space="preserve"><value>CRT स्कैनलाइन</value></data>
+  <data name="SettingsPageScanlines.Description" xml:space="preserve"><value>प्लेबैक कैनवास पर CRT शैली की स्कैनलाइन परत जोड़ता है</value></data>
+  <data name="SettingsPageStyleStrength.Header" xml:space="preserve"><value>तीव्रता</value></data>
+  <data name="SettingsPageStyleStrength.Description" xml:space="preserve"><value>यह शैली कितनी तीव्रता से लागू होती है</value></data>
+  <data name="SettingsPageFilmLook.Header" xml:space="preserve"><value>फ़िल्म लुक</value></data>
+  <data name="SettingsPageFilmLook.Description" xml:space="preserve"><value>फ़िल्म ग्रेन और विनेट जोड़ता है</value></data>
 </root>

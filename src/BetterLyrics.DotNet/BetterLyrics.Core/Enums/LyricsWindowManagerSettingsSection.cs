@@ -7,5 +7,6 @@ public enum LyricsWindowManagerSettingsSection
     LyricsStyle,
     LyricsBackground,
     LyricsEffect,
-    AlbumArt
+    AlbumArt,
+    VisualStyle
 }

@@ -1134,4 +1134,19 @@
   <data name="WidgetSettingsControlAddToBoard.Header" xml:space="preserve"><value>위젯 추가</value></data>
   <data name="WidgetSettingsControlAddToBoard.Description" xml:space="preserve"><value>Win+W를 눌러 위젯 보드를 연 다음 위젯 갤러리에서 BetterLyrics를 선택하세요.</value></data>
   <data name="WidgetNothingPlaying" xml:space="preserve"><value>재생 중인 항목이 없습니다</value></data>
+  <data name="SettingsPageVisualStyle.Text" xml:space="preserve"><value>시각 스타일</value></data>
+  <data name="SettingsPagePixelation.Header" xml:space="preserve"><value>픽셀화</value></data>
+  <data name="SettingsPagePixelation.Description" xml:space="preserve"><value>재생 캔버스를 저해상도로 렌더링하여 레트로 픽셀 스타일로 표시합니다</value></data>
+  <data name="SettingsPagePixelationBlockSize.Header" xml:space="preserve"><value>픽셀 크기</value></data>
+  <data name="SettingsPagePixelationBlockSize.Description" xml:space="preserve"><value>값이 클수록 픽셀이 더 거칠어집니다</value></data>
+  <data name="SettingsPagePaletteQuantization.Header" xml:space="preserve"><value>팔레트 양자화</value></data>
+  <data name="SettingsPagePaletteQuantization.Description" xml:space="preserve"><value>재생 영역의 색상 단계를 줄여 레트로 포스터화 효과를 냅니다</value></data>
+  <data name="SettingsPageQuantizationLevels.Header" xml:space="preserve"><value>색상 단계</value></data>
+  <data name="SettingsPageQuantizationLevels.Description" xml:space="preserve"><value>단계가 적을수록 포스터화 효과가 강해집니다</value></data>
+  <data name="SettingsPageScanlines.Header" xml:space="preserve"><value>CRT 주사선</value></data>
+  <data name="SettingsPageScanlines.Description" xml:space="preserve"><value>재생 캔버스에 CRT 스타일 주사선을 겹칩니다</value></data>
+  <data name="SettingsPageStyleStrength.Header" xml:space="preserve"><value>강도</value></data>
+  <data name="SettingsPageStyleStrength.Description" xml:space="preserve"><value>이 스타일이 적용되는 강도</value></data>
+  <data name="SettingsPageFilmLook.Header" xml:space="preserve"><value>필름 룩</value></data>
+  <data name="SettingsPageFilmLook.Description" xml:space="preserve"><value>필름 그레인과 비네트를 추가합니다</value></data>
 </root>

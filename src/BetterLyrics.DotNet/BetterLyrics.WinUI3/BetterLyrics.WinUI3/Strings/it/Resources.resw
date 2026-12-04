@@ -1134,4 +1134,19 @@
   <data name="WidgetSettingsControlAddToBoard.Header" xml:space="preserve"><value>Aggiungi il widget</value></data>
   <data name="WidgetSettingsControlAddToBoard.Description" xml:space="preserve"><value>Premi Win+W per aprire la scheda Widget, quindi scegli BetterLyrics dalla raccolta widget.</value></data>
   <data name="WidgetNothingPlaying" xml:space="preserve"><value>Nessuna riproduzione in corso</value></data>
+  <data name="SettingsPageVisualStyle.Text" xml:space="preserve"><value>Stile visivo</value></data>
+  <data name="SettingsPagePixelation.Header" xml:space="preserve"><value>Pixelizzazione</value></data>
+  <data name="SettingsPagePixelation.Description" xml:space="preserve"><value>Esegue il rendering dell'area di riproduzione a bassa risoluzione per un aspetto pixel retro</value></data>
+  <data name="SettingsPagePixelationBlockSize.Header" xml:space="preserve"><value>Dimensione pixel</value></data>
+  <data name="SettingsPagePixelationBlockSize.Description" xml:space="preserve"><value>Valori più alti producono pixel più grossolani</value></data>
+  <data name="SettingsPagePaletteQuantization.Header" xml:space="preserve"><value>Quantizzazione della palette</value></data>
+  <data name="SettingsPagePaletteQuantization.Description" xml:space="preserve"><value>Riduce l'area a pochi livelli di colore per un aspetto retrò</value></data>
+  <data name="SettingsPageQuantizationLevels.Header" xml:space="preserve"><value>Livelli di colore</value></data>
+  <data name="SettingsPageQuantizationLevels.Description" xml:space="preserve"><value>Meno livelli producono un effetto poster più marcato</value></data>
+  <data name="SettingsPageScanlines.Header" xml:space="preserve"><value>Scanline CRT</value></data>
+  <data name="SettingsPageScanlines.Description" xml:space="preserve"><value>Sovrappone scanline in stile CRT all'area di riproduzione</value></data>
+  <data name="SettingsPageStyleStrength.Header" xml:space="preserve"><value>Intensità</value></data>
+  <data name="SettingsPageStyleStrength.Description" xml:space="preserve"><value>Intensità con cui viene applicato questo stile</value></data>
+  <data name="SettingsPageFilmLook.Header" xml:space="preserve"><value>Effetto pellicola</value></data>
+  <data name="SettingsPageFilmLook.Description" xml:space="preserve"><value>Aggiunge grana e vignettatura</value></data>
 </root>

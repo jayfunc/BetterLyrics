@@ -1134,4 +1134,19 @@
   <data name="WidgetSettingsControlAddToBoard.Header" xml:space="preserve"><value>إضافة الويدجت</value></data>
   <data name="WidgetSettingsControlAddToBoard.Description" xml:space="preserve"><value>اضغط على Win+W لفتح لوحة الويدجت، ثم اختر BetterLyrics من معرض الويدجت.</value></data>
   <data name="WidgetNothingPlaying" xml:space="preserve"><value>لا يوجد شيء قيد التشغيل</value></data>
+  <data name="SettingsPageVisualStyle.Text" xml:space="preserve"><value>النمط المرئي</value></data>
+  <data name="SettingsPagePixelation.Header" xml:space="preserve"><value>البكسلة</value></data>
+  <data name="SettingsPagePixelation.Description" xml:space="preserve"><value>يعرض لوحة التشغيل بدقة منخفضة لإضفاء مظهر بكسل ريترو</value></data>
+  <data name="SettingsPagePixelationBlockSize.Header" xml:space="preserve"><value>حجم البكسل</value></data>
+  <data name="SettingsPagePixelationBlockSize.Description" xml:space="preserve"><value>القيم الأكبر تعطي بكسلات أكثر خشونة</value></data>
+  <data name="SettingsPagePaletteQuantization.Header" xml:space="preserve"><value>تكميم لوحة الألوان</value></data>
+  <data name="SettingsPagePaletteQuantization.Description" xml:space="preserve"><value>يقلل اللوحة إلى عدد محدود من مستويات الألوان لإضفاء مظهر ريترو</value></data>
+  <data name="SettingsPageQuantizationLevels.Header" xml:space="preserve"><value>مستويات الألوان</value></data>
+  <data name="SettingsPageQuantizationLevels.Description" xml:space="preserve"><value>كلما قلّت المستويات زاد تأثير الملصق</value></data>
+  <data name="SettingsPageScanlines.Header" xml:space="preserve"><value>خطوط مسح CRT</value></data>
+  <data name="SettingsPageScanlines.Description" xml:space="preserve"><value>يرسم خطوط مسح بأسلوب CRT فوق لوحة التشغيل</value></data>
+  <data name="SettingsPageStyleStrength.Header" xml:space="preserve"><value>الشدة</value></data>
+  <data name="SettingsPageStyleStrength.Description" xml:space="preserve"><value>مدى قوة تطبيق هذا النمط</value></data>
+  <data name="SettingsPageFilmLook.Header" xml:space="preserve"><value>مظهر الفيلم</value></data>
+  <data name="SettingsPageFilmLook.Description" xml:space="preserve"><value>يضيف حبيبات الفيلم وتظليل الأطراف</value></data>
 </root>

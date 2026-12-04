@@ -1134,4 +1134,19 @@
   <data name="WidgetSettingsControlAddToBoard.Header" xml:space="preserve"><value>Agregar el widget</value></data>
   <data name="WidgetSettingsControlAddToBoard.Description" xml:space="preserve"><value>Pulsa Win+W para abrir el panel de widgets y elige BetterLyrics en la galería de widgets.</value></data>
   <data name="WidgetNothingPlaying" xml:space="preserve"><value>No se está reproduciendo nada</value></data>
+  <data name="SettingsPageVisualStyle.Text" xml:space="preserve"><value>Estilo visual</value></data>
+  <data name="SettingsPagePixelation.Header" xml:space="preserve"><value>Pixelación</value></data>
+  <data name="SettingsPagePixelation.Description" xml:space="preserve"><value>Renderiza el lienzo de reproducción a baja resolución para un aspecto pixelado retro</value></data>
+  <data name="SettingsPagePixelationBlockSize.Header" xml:space="preserve"><value>Tamaño de píxel</value></data>
+  <data name="SettingsPagePixelationBlockSize.Description" xml:space="preserve"><value>Los valores mayores producen píxeles más gruesos</value></data>
+  <data name="SettingsPagePaletteQuantization.Header" xml:space="preserve"><value>Cuantización de paleta</value></data>
+  <data name="SettingsPagePaletteQuantization.Description" xml:space="preserve"><value>Reduce el lienzo a pocos niveles de color para un aspecto retro</value></data>
+  <data name="SettingsPageQuantizationLevels.Header" xml:space="preserve"><value>Niveles de color</value></data>
+  <data name="SettingsPageQuantizationLevels.Description" xml:space="preserve"><value>Menos niveles producen un efecto posterizado más fuerte</value></data>
+  <data name="SettingsPageScanlines.Header" xml:space="preserve"><value>Líneas de barrido CRT</value></data>
+  <data name="SettingsPageScanlines.Description" xml:space="preserve"><value>Superpone líneas de barrido estilo CRT sobre el lienzo de reproducción</value></data>
+  <data name="SettingsPageStyleStrength.Header" xml:space="preserve"><value>Intensidad</value></data>
+  <data name="SettingsPageStyleStrength.Description" xml:space="preserve"><value>Intensidad con la que se aplica este estilo</value></data>
+  <data name="SettingsPageFilmLook.Header" xml:space="preserve"><value>Aspecto de película</value></data>
+  <data name="SettingsPageFilmLook.Description" xml:space="preserve"><value>Añade grano de película y viñeteado</value></data>
 </root>

@@ -1134,4 +1134,19 @@
   <data name="WidgetSettingsControlAddToBoard.Header" xml:space="preserve"><value>新增小工具</value></data>
   <data name="WidgetSettingsControlAddToBoard.Description" xml:space="preserve"><value>按 Win+W 開啟小工具面板，然後在小工具庫中選擇 BetterLyrics。</value></data>
   <data name="WidgetNothingPlaying" xml:space="preserve"><value>目前沒有播放內容</value></data>
+  <data name="SettingsPageVisualStyle.Text" xml:space="preserve"><value>視覺風格</value></data>
+  <data name="SettingsPagePixelation.Header" xml:space="preserve"><value>像素化</value></data>
+  <data name="SettingsPagePixelation.Description" xml:space="preserve"><value>以低解析度渲染播放畫布，呈現復古像素風格</value></data>
+  <data name="SettingsPagePixelationBlockSize.Header" xml:space="preserve"><value>像素大小</value></data>
+  <data name="SettingsPagePixelationBlockSize.Description" xml:space="preserve"><value>數值越大，像素塊越粗</value></data>
+  <data name="SettingsPagePaletteQuantization.Header" xml:space="preserve"><value>調色板量化</value></data>
+  <data name="SettingsPagePaletteQuantization.Description" xml:space="preserve"><value>將畫布壓縮為少量色階，呈現復古海報化效果</value></data>
+  <data name="SettingsPageQuantizationLevels.Header" xml:space="preserve"><value>色階數</value></data>
+  <data name="SettingsPageQuantizationLevels.Description" xml:space="preserve"><value>色階越少，海報化效果越強</value></data>
+  <data name="SettingsPageScanlines.Header" xml:space="preserve"><value>CRT 掃描線</value></data>
+  <data name="SettingsPageScanlines.Description" xml:space="preserve"><value>在播放畫布上疊加 CRT 風格掃描線</value></data>
+  <data name="SettingsPageStyleStrength.Header" xml:space="preserve"><value>強度</value></data>
+  <data name="SettingsPageStyleStrength.Description" xml:space="preserve"><value>該風格效果的強度</value></data>
+  <data name="SettingsPageFilmLook.Header" xml:space="preserve"><value>膠片風</value></data>
+  <data name="SettingsPageFilmLook.Description" xml:space="preserve"><value>疊加膠片顆粒與暗角</value></data>
 </root>

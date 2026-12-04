@@ -23,6 +23,7 @@ public partial class LyricsWindowStatus : ObservableObject, ICloneable
         LyricsBackgroundSettings.PropertyChanged += LyricsBackgroundSettings_PropertyChanged;
         AlbumArtLayoutSettings.PropertyChanged += AlbumArtLayoutSettings_PropertyChanged;
         AlbumArtAreaEffectSettings.PropertyChanged += AlbumArtAreaEffectSettings_PropertyChanged;
+        VisualStyleSettings.PropertyChanged += VisualStyleSettings_PropertyChanged;
 
         (MonitorDeviceName, MonitorBounds) = _monitorProvider.GetPrimaryMonitorInfo();
     }
@@ -188,6 +189,8 @@ public partial class LyricsWindowStatus : ObservableObject, ICloneable
     public partial AlbumArtAreaStyleSettings AlbumArtLayoutSettings { get; set; } = new();
 
     [ObservableProperty] public partial AlbumArtAreaEffectSettings AlbumArtAreaEffectSettings { get; set; } = new();
+
+    [ObservableProperty] public partial VisualStyleSettings VisualStyleSettings { get; set; } = new();
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsAdaptToAlbumArtAdjustable))]
@@ -491,6 +494,7 @@ public partial class LyricsWindowStatus : ObservableObject, ICloneable
             LyricsBackgroundSettings = (LyricsBackgroundSettings)LyricsBackgroundSettings.Clone(),
             AlbumArtLayoutSettings = (AlbumArtAreaStyleSettings)AlbumArtLayoutSettings.Clone(),
             AlbumArtAreaEffectSettings = (AlbumArtAreaEffectSettings)AlbumArtAreaEffectSettings.Clone(),
+            VisualStyleSettings = (VisualStyleSettings)VisualStyleSettings.Clone(),
 
             IsAdaptToAlbumArt = IsAdaptToAlbumArt,
             IsAdaptToEnvironment = IsAdaptToEnvironment,
@@ -706,5 +710,16 @@ public partial class LyricsWindowStatus : ObservableObject, ICloneable
     private void AlbumArtAreaEffectSettings_PropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
         OnPropertyChanged(nameof(AlbumArtAreaEffectSettings));
+    }
+
+    partial void OnVisualStyleSettingsChanged(VisualStyleSettings oldValue, VisualStyleSettings newValue)
+    {
+        oldValue.PropertyChanged -= VisualStyleSettings_PropertyChanged;
+        newValue.PropertyChanged += VisualStyleSettings_PropertyChanged;
+    }
+
+    private void VisualStyleSettings_PropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        OnPropertyChanged(nameof(VisualStyleSettings));
     }
 }

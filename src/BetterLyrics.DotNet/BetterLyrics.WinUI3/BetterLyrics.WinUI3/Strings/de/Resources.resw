@@ -1134,4 +1134,19 @@
   <data name="WidgetSettingsControlAddToBoard.Header" xml:space="preserve"><value>Widget hinzufügen</value></data>
   <data name="WidgetSettingsControlAddToBoard.Description" xml:space="preserve"><value>Drücke Win+W, um das Widget-Board zu öffnen, und wähle BetterLyrics in der Widget-Galerie.</value></data>
   <data name="WidgetNothingPlaying" xml:space="preserve"><value>Es wird nichts wiedergegeben</value></data>
+  <data name="SettingsPageVisualStyle.Text" xml:space="preserve"><value>Visueller Stil</value></data>
+  <data name="SettingsPagePixelation.Header" xml:space="preserve"><value>Pixelierung</value></data>
+  <data name="SettingsPagePixelation.Description" xml:space="preserve"><value>Rendert die Wiedergabefläche in niedriger Auflösung für einen Retro-Pixellook</value></data>
+  <data name="SettingsPagePixelationBlockSize.Header" xml:space="preserve"><value>Pixelgröße</value></data>
+  <data name="SettingsPagePixelationBlockSize.Description" xml:space="preserve"><value>Größere Werte erzeugen gröbere Pixel</value></data>
+  <data name="SettingsPagePaletteQuantization.Header" xml:space="preserve"><value>Farbpaletten-Quantisierung</value></data>
+  <data name="SettingsPagePaletteQuantization.Description" xml:space="preserve"><value>Reduziert die Fläche auf wenige Farbstufen für einen Retro-Look</value></data>
+  <data name="SettingsPageQuantizationLevels.Header" xml:space="preserve"><value>Farbstufen</value></data>
+  <data name="SettingsPageQuantizationLevels.Description" xml:space="preserve"><value>Weniger Stufen ergeben einen stärkeren Plakat-Look</value></data>
+  <data name="SettingsPageScanlines.Header" xml:space="preserve"><value>CRT-Scanlines</value></data>
+  <data name="SettingsPageScanlines.Description" xml:space="preserve"><value>Legt CRT-artige Scanlines über die Wiedergabefläche</value></data>
+  <data name="SettingsPageStyleStrength.Header" xml:space="preserve"><value>Stärke</value></data>
+  <data name="SettingsPageStyleStrength.Description" xml:space="preserve"><value>Wie stark dieser Stil angewendet wird</value></data>
+  <data name="SettingsPageFilmLook.Header" xml:space="preserve"><value>Film-Look</value></data>
+  <data name="SettingsPageFilmLook.Description" xml:space="preserve"><value>Fügt Filmkorn und eine Vignette hinzu</value></data>
 </root>

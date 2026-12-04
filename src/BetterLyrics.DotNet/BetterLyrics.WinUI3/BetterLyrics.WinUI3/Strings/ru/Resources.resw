@@ -1134,4 +1134,19 @@
   <data name="WidgetSettingsControlAddToBoard.Header" xml:space="preserve"><value>Добавить мини-приложение</value></data>
   <data name="WidgetSettingsControlAddToBoard.Description" xml:space="preserve"><value>Нажмите Win+W, чтобы открыть панель мини-приложений, и выберите BetterLyrics в коллекции.</value></data>
   <data name="WidgetNothingPlaying" xml:space="preserve"><value>Ничего не воспроизводится</value></data>
+  <data name="SettingsPageVisualStyle.Text" xml:space="preserve"><value>Визуальный стиль</value></data>
+  <data name="SettingsPagePixelation.Header" xml:space="preserve"><value>Пикселизация</value></data>
+  <data name="SettingsPagePixelation.Description" xml:space="preserve"><value>Отображает область воспроизведения в низком разрешении для ретро-пиксельного вида</value></data>
+  <data name="SettingsPagePixelationBlockSize.Header" xml:space="preserve"><value>Размер пикселя</value></data>
+  <data name="SettingsPagePixelationBlockSize.Description" xml:space="preserve"><value>Чем больше значение, тем крупнее пиксели</value></data>
+  <data name="SettingsPagePaletteQuantization.Header" xml:space="preserve"><value>Квантование палитры</value></data>
+  <data name="SettingsPagePaletteQuantization.Description" xml:space="preserve"><value>Сводит изображение к нескольким уровням цвета для ретро-эффекта</value></data>
+  <data name="SettingsPageQuantizationLevels.Header" xml:space="preserve"><value>Уровни цвета</value></data>
+  <data name="SettingsPageQuantizationLevels.Description" xml:space="preserve"><value>Меньше уровней — сильнее эффект постеризации</value></data>
+  <data name="SettingsPageScanlines.Header" xml:space="preserve"><value>Сканирующие линии CRT</value></data>
+  <data name="SettingsPageScanlines.Description" xml:space="preserve"><value>Накладывает линии развёртки в стиле CRT на область воспроизведения</value></data>
+  <data name="SettingsPageStyleStrength.Header" xml:space="preserve"><value>Интенсивность</value></data>
+  <data name="SettingsPageStyleStrength.Description" xml:space="preserve"><value>Насколько сильно применяется этот стиль</value></data>
+  <data name="SettingsPageFilmLook.Header" xml:space="preserve"><value>Киноплёночный вид</value></data>
+  <data name="SettingsPageFilmLook.Description" xml:space="preserve"><value>Добавляет зернистость и виньетку</value></data>
 </root>

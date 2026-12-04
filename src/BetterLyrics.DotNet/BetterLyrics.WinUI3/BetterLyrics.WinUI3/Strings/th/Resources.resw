@@ -1134,4 +1134,19 @@
   <data name="WidgetSettingsControlAddToBoard.Header" xml:space="preserve"><value>เพิ่มวิดเจ็ต</value></data>
   <data name="WidgetSettingsControlAddToBoard.Description" xml:space="preserve"><value>กด Win+W เพื่อเปิดบอร์ดวิดเจ็ต แล้วเลือก BetterLyrics จากแกลเลอรีวิดเจ็ต</value></data>
   <data name="WidgetNothingPlaying" xml:space="preserve"><value>ไม่มีเพลงที่กำลังเล่น</value></data>
+  <data name="SettingsPageVisualStyle.Text" xml:space="preserve"><value>รูปแบบภาพ</value></data>
+  <data name="SettingsPagePixelation.Header" xml:space="preserve"><value>การทำให้เป็นพิกเซล</value></data>
+  <data name="SettingsPagePixelation.Description" xml:space="preserve"><value>เรนเดอร์ผืนผ้าใบการเล่นที่ความละเอียดต่ำเพื่อลุคพิกเซลย้อนยุค</value></data>
+  <data name="SettingsPagePixelationBlockSize.Header" xml:space="preserve"><value>ขนาดพิกเซล</value></data>
+  <data name="SettingsPagePixelationBlockSize.Description" xml:space="preserve"><value>ค่ายิ่งมาก พิกเซลยิ่งหยาบ</value></data>
+  <data name="SettingsPagePaletteQuantization.Header" xml:space="preserve"><value>การควอนไทซ์จานสี</value></data>
+  <data name="SettingsPagePaletteQuantization.Description" xml:space="preserve"><value>ลดผืนผ้าใบให้เหลือระดับสีจำนวนจำกัดเพื่อลุคย้อนยุค</value></data>
+  <data name="SettingsPageQuantizationLevels.Header" xml:space="preserve"><value>ระดับสี</value></data>
+  <data name="SettingsPageQuantizationLevels.Description" xml:space="preserve"><value>ยิ่งมีระดับน้อย ยิ่งได้เอฟเฟกต์โปสเตอร์ชัดขึ้น</value></data>
+  <data name="SettingsPageScanlines.Header" xml:space="preserve"><value>เส้นสแกน CRT</value></data>
+  <data name="SettingsPageScanlines.Description" xml:space="preserve"><value>ซ้อนเส้นสแกนสไตล์ CRT บนผืนผ้าใบการเล่น</value></data>
+  <data name="SettingsPageStyleStrength.Header" xml:space="preserve"><value>ความเข้ม</value></data>
+  <data name="SettingsPageStyleStrength.Description" xml:space="preserve"><value>ระดับความเข้มของสไตล์นี้</value></data>
+  <data name="SettingsPageFilmLook.Header" xml:space="preserve"><value>ลุคฟิล์ม</value></data>
+  <data name="SettingsPageFilmLook.Description" xml:space="preserve"><value>เพิ่มเกรนฟิล์มและขอบมืด</value></data>
 </root>

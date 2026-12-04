@@ -163,6 +163,7 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
 
     private readonly AlbumArtRenderer _albumArtRenderer = new();
     private readonly CompositionRenderer _compositionRenderer = new();
+    private readonly VisualStyleRenderer _visualStyleRenderer = new();
     private readonly CoverBackgroundRenderer _coverRenderer = new();
 
     private int _coverReloadVersion;
@@ -601,8 +602,15 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
         void DrawScene(CanvasDrawingSession sceneDs)
         {
             // 叠层顺序由用户配置，歌词、封面与歌曲信息作为内容锚点参与排序
-            DrawOrderedLayers(sender, sceneDs, bounds,
-                ColorExtensions.FromAppColor(overlayColor), finalOpacity, albumStyle, lyricsBg, hdrHighlightGain);
+            void DrawLayers(CanvasDrawingSession layersDs) =>
+                DrawOrderedLayers(sender, layersDs, bounds,
+                    ColorExtensions.FromAppColor(overlayColor), finalOpacity, albumStyle, lyricsBg, hdrHighlightGain);
+
+            var visualStyle = _lyricsWindowStatus.VisualStyleSettings;
+            if (visualStyle.HasAnyEffect)
+                _visualStyleRenderer.Draw(sender, sceneDs, bounds, visualStyle, DrawLayers);
+            else
+                DrawLayers(sceneDs);
         }
 
         if (hdrHighlightGain == 1 && _lyricsWindowStatus.IsSpoutOutputEnabled)
@@ -998,6 +1006,7 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
     {
         _hdrPresenter?.Reset();
         _compositionRenderer?.Dispose();
+        _visualStyleRenderer.ResetDeviceResources();
         _albumArtRenderer.ResetDeviceResources();
         _songInfoRenderer.ResetDeviceResources();
 
@@ -1090,6 +1099,7 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
         _edgeFadeMaskRenderer.Dispose();
 
         _compositionRenderer?.Dispose();
+        _visualStyleRenderer.Dispose();
         _spoutHook.Close();
 
         _lyricsWindowStatus?.LyricsStyleSettings.LyricsLayerOrder.CollectionChanged -=

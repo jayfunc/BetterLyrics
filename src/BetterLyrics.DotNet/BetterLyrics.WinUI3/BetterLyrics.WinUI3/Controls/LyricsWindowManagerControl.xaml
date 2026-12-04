@@ -380,6 +380,11 @@
                         <local:LyricsBackgroundSettingsControl LyricsBackgroundSettings="{x:Bind ViewModel.SelectedWindowStatus.LyricsBackgroundSettings, Mode=OneWay}" />
                     </controls:Case>
 
+                    <!--  Visual style  -->
+                    <controls:Case Value="{x:Bind enums:LyricsWindowManagerSettingsSection.VisualStyle}">
+                        <local:VisualStyleSettingsControl VisualStyleSettings="{x:Bind ViewModel.SelectedWindowStatus.VisualStyleSettings, Mode=OneWay}" />
+                    </controls:Case>
+
                 </controls:SwitchPresenter>
 
             </Grid>

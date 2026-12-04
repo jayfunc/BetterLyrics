@@ -3070,4 +3070,19 @@
   <data name="WidgetSettingsControlAddToBoard.Header" xml:space="preserve"><value>Add the widget</value></data>
   <data name="WidgetSettingsControlAddToBoard.Description" xml:space="preserve"><value>Press Win+W to open the widgets board, then pick BetterLyrics from the widget gallery.</value></data>
   <data name="WidgetNothingPlaying" xml:space="preserve"><value>Nothing is playing</value></data>
+  <data name="SettingsPageVisualStyle.Text" xml:space="preserve"><value>Visual style</value></data>
+  <data name="SettingsPagePixelation.Header" xml:space="preserve"><value>Pixelation</value></data>
+  <data name="SettingsPagePixelation.Description" xml:space="preserve"><value>Renders the playback canvas at a low resolution for a retro pixel look</value></data>
+  <data name="SettingsPagePixelationBlockSize.Header" xml:space="preserve"><value>Pixel size</value></data>
+  <data name="SettingsPagePixelationBlockSize.Description" xml:space="preserve"><value>Larger values produce chunkier pixels</value></data>
+  <data name="SettingsPagePaletteQuantization.Header" xml:space="preserve"><value>Palette quantization</value></data>
+  <data name="SettingsPagePaletteQuantization.Description" xml:space="preserve"><value>Reduces the canvas to a limited number of color levels for a retro look</value></data>
+  <data name="SettingsPageQuantizationLevels.Header" xml:space="preserve"><value>Color levels</value></data>
+  <data name="SettingsPageQuantizationLevels.Description" xml:space="preserve"><value>Fewer levels give a stronger posterized look</value></data>
+  <data name="SettingsPageScanlines.Header" xml:space="preserve"><value>CRT scanlines</value></data>
+  <data name="SettingsPageScanlines.Description" xml:space="preserve"><value>Overlays CRT-style scanlines on the playback canvas</value></data>
+  <data name="SettingsPageStyleStrength.Header" xml:space="preserve"><value>Strength</value></data>
+  <data name="SettingsPageStyleStrength.Description" xml:space="preserve"><value>How strongly this style is applied</value></data>
+  <data name="SettingsPageFilmLook.Header" xml:space="preserve"><value>Film look</value></data>
+  <data name="SettingsPageFilmLook.Description" xml:space="preserve"><value>Adds film grain and a vignette</value></data>
 </root>
