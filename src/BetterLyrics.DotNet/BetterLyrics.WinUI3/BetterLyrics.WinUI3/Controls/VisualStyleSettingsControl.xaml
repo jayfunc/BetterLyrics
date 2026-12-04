@@ -16,13 +16,7 @@
             <Grid Style="{StaticResource SettingsGridStyle}">
                 <StackPanel Spacing="{StaticResource SettingsCardSpacing}">
 
-                    <controls:SettingsExpander x:Uid="SettingsPagePixelation">
-                        <controls:SettingsExpander.HeaderIcon>
-                            <FontIcon
-                                FontFamily="Segoe UI Symbol"
-                                FontSize="16"
-                                Glyph="&#x25A6;" />
-                        </controls:SettingsExpander.HeaderIcon>
+                    <controls:SettingsExpander x:Uid="SettingsPagePixelation" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE621;}">
                         <ToggleSwitch IsOn="{x:Bind VisualStyleSettings.IsPixelationEnabled, Mode=TwoWay}" />
                         <controls:SettingsExpander.Items>
                             <controls:SettingsCard x:Uid="SettingsPagePixelationBlockSize" IsEnabled="{x:Bind VisualStyleSettings.IsPixelationEnabled, Mode=OneWay}">

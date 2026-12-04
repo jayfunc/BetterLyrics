@@ -33,7 +33,6 @@
 
             <Button
                 Grid.Column="0"
-                VerticalAlignment="Center"
                 Click="ResetButton_Click"
                 Style="{ThemeResource GhostButtonStyle}"
                 Visibility="{x:Bind ResetButtonVisibility, Mode=OneWay}">
@@ -45,7 +44,6 @@
 
             <Border
                 Grid.Column="2"
-                Padding="2"
                 Background="{ThemeResource ControlFillColorDefaultBrush}"
                 BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}"
                 BorderThickness="1"
