@@ -98,7 +98,7 @@
                     NaturalSize="{x:Bind NowPlayingCanvas.AlbumArtNaturalSize, Mode=OneWay}" />
             </Grid>
 
-            <Grid x:Name="SongTitleContainer" Visibility="Collapsed">
+            <Grid x:Name="SongTitleContainer" SizeChanged="SongInfoContainer_SizeChanged" Visibility="Collapsed">
                 <!--  由 NowPlayingCanvas 以 Win2D 绘制；此 TextBlock 仅用于占位测量与无障碍  -->
                 <TextBlock
                     x:Name="TitleTextBlock"
@@ -109,7 +109,7 @@
                     TextTrimming="None" />
             </Grid>
 
-            <Grid x:Name="SongArtistContainer" Visibility="Collapsed">
+            <Grid x:Name="SongArtistContainer" SizeChanged="SongInfoContainer_SizeChanged" Visibility="Collapsed">
                 <TextBlock
                     x:Name="ArtistsTextBlock"
                     Padding="2,0"
@@ -119,7 +119,7 @@
                     TextTrimming="None" />
             </Grid>
 
-            <Grid x:Name="SongAlbumContainer" Visibility="Collapsed">
+            <Grid x:Name="SongAlbumContainer" SizeChanged="SongInfoContainer_SizeChanged" Visibility="Collapsed">
                 <TextBlock
                     x:Name="AlbumTextBlock"
                     Padding="2,0"

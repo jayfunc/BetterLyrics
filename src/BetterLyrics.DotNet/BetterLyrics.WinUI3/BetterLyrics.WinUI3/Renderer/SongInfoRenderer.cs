@@ -65,6 +65,16 @@ public sealed class SongInfoRenderer : IDisposable
         }
     }
 
+    public void SetFontSizes(double title, double artist, double album)
+    {
+        lock (_gate)
+        {
+            _input.TitleFontSize = title;
+            _input.ArtistFontSize = artist;
+            _input.AlbumFontSize = album;
+        }
+    }
+
     public void SetLayout(Rect title, Rect artist, Rect album)
     {
         lock (_gate)
@@ -240,6 +250,9 @@ public sealed class SongInfoRenderer : IDisposable
     private static void RebuildLayout(ICanvasAnimatedControl control, RenderLine line, string text,
         double fontSize, LyricsStyleSettings style)
     {
+        // 仅字体参数变化（如窗口缩放时的实时字号）时保留滚动位置，避免长标题被拉回开头
+        var textChanged = line.BuiltText != text;
+
         line.Layout?.Dispose();
         line.Layout = null;
         line.TextWidth = 0;
@@ -249,7 +262,7 @@ public sealed class SongInfoRenderer : IDisposable
         line.BuiltCjk = style.LyricsCJKFontFamily;
         line.BuiltLatin = style.LyricsWesternFontFamily;
         line.BuiltWeight = style.LyricsFontWeight;
-        line.Offset = 0;
+        if (textChanged) line.Offset = 0;
 
         if (string.IsNullOrEmpty(text) || !double.IsFinite(fontSize) || fontSize <= 0) return;
 

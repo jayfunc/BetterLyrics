@@ -343,6 +343,9 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
     public void SetSongInfoLayout(Rect title, Rect artist, Rect album) =>
         _songInfoRenderer.SetLayout(title, artist, album);
 
+    public void SetSongInfoFontSizes(double title, double artist, double album) =>
+        _songInfoRenderer.SetFontSizes(title, artist, album);
+
     public void SetSongInfoHover(SongInfoKind kind, bool hovered) => _songInfoRenderer.SetHover(kind, hovered);
 
     public void SetSongInfoAlignment(SongInfoKind kind, SongInfoAlignment alignment) =>

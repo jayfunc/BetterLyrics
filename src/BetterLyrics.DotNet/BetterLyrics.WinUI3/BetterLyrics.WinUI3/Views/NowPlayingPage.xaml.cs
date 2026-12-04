@@ -237,6 +237,39 @@ public sealed partial class NowPlayingPage : BasePage,
         NowPlayingCanvas.SetSongInfoAlignment(SongInfoKind.Album, _songAlbumAlignment);
     }
 
+    // 尺寸变化时的轻量同步：只更新画布使用的字号与视口，不重建占位文本，
+    // 避免整页重排抢在停手之后才把歌曲信息一次性跳到最终位置
+    private void UpdateSongInfoGeometry()
+    {
+        if (NowPlayingCanvas == null || _lyricsWindowStatus == null) return;
+
+        // 布局中没有歌曲信息时跳过，避免为不可见的文本反复重建画布排版
+        if (SongTitleContainer?.Visibility != Visibility.Visible &&
+            SongArtistContainer?.Visibility != Visibility.Visible &&
+            SongAlbumContainer?.Visibility != Visibility.Visible)
+            return;
+
+        var titleFontSize = GetSongInfoFontSize(SongTitleContainer);
+        var artistFontSize = GetSongInfoFontSize(SongArtistContainer);
+        var albumFontSize = GetSongInfoFontSize(SongAlbumContainer);
+
+        SetPlaceholderFontSize(TitleTextBlock, titleFontSize);
+        SetPlaceholderFontSize(ArtistsTextBlock, artistFontSize);
+        SetPlaceholderFontSize(AlbumTextBlock, albumFontSize);
+
+        UpdateSongInfoLayout();
+
+        NowPlayingCanvas.SetSongInfoFontSizes(titleFontSize, artistFontSize, albumFontSize);
+    }
+
+    private static void SetPlaceholderFontSize(TextBlock? block, double fontSize)
+    {
+        if (block == null || !(fontSize > 0)) return;
+        if (Math.Abs(block.FontSize - fontSize) < 0.01) return;
+
+        block.FontSize = fontSize;
+    }
+
     // 字号按组件占据的网格单元高度计算。垂直对齐不是 Stretch 时，容器高度由占位文本撑开，
     // 若再用容器 ActualHeight 推导字号，每次重新布局都会按自身字号再缩放一次，窗口反复缩放后文本越来越小。
     private double GetSongInfoFontSize(Grid? container)
@@ -469,13 +502,6 @@ public sealed partial class NowPlayingPage : BasePage,
         SongArtistContainer.Visibility = Visibility.Collapsed;
         SongAlbumContainer.Visibility = Visibility.Collapsed;
         PlaybackControlContainer.Visibility = Visibility.Collapsed;
-
-        // 容器折叠后 ActualWidth 会保留旧值，立即清空画布里的视口，避免隐藏后仍绘制
-        NowPlayingCanvas.AlbumArtRect = new Rect();
-        _songTitleBounds = new Rect();
-        _songArtistBounds = new Rect();
-        _songAlbumBounds = new Rect();
-        NowPlayingCanvas?.SetSongInfoLayout(_songTitleBounds, _songArtistBounds, _songAlbumBounds);
     }
 
     private void UpdateLyricsLayout()
@@ -549,8 +575,9 @@ public sealed partial class NowPlayingPage : BasePage,
 
             ApplyLayoutProfile();
 
-            // Ensure the layout is updated before calculating positions
-            await Task.Delay(100);
+            // 折叠 / 重新显示发生在同一个 UI 回合内，画布矩形不清空，等新布局完成后再统一刷新，
+            // 避免封面和歌曲信息出现「先消失再出现」的闪烁
+            DynamicLayoutGrid.UpdateLayout();
 
             UpdateLyricsLayout();
             UpdateAlbumArtLayout();
@@ -562,14 +589,24 @@ public sealed partial class NowPlayingPage : BasePage,
         });
     }
 
+    // 拖动窗口时逐帧同步画布几何，让歌曲信息与封面和歌词一样跟随尺寸变化，
+    // 而不是等防抖后的整页重排才跳变
     private void RootGrid_SizeChanged(object sender, SizeChangedEventArgs e)
     {
-        OnLayoutChanged();
+        UpdateLyricsLayout();
+        UpdateAlbumArtLayout();
+        UpdateNowPlayingBarLayout();
+        UpdateSongInfoGeometry();
     }
 
     private void LyricsContainer_SizeChanged(object sender, SizeChangedEventArgs e)
     {
         UpdateLyricsLayout();
+    }
+
+    private void SongInfoContainer_SizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        UpdateSongInfoGeometry();
     }
 
     private void AlbumArtContainer_SizeChanged(object sender, SizeChangedEventArgs e)
