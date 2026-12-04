@@ -1,47 +1,122 @@
 using BetterLyrics.Core.Models.Lyrics;
+using Lyricify.Lyrics.Helpers.Optimization;
 
 namespace BetterLyrics.Core.Helpers.Widget;
 
 public static class WidgetLyricsResolver
 {
     /// <summary>
-    /// Returns the index of the line currently displayed and the next non-empty line.
-    /// Both indexes are -1 when there is nothing to show.
+    /// Returns the indexes of the previous, current and next displayable lines.
+    /// Indexes refer to the original collection and are -1 when there is nothing to show.
     /// </summary>
-    public static (int CurrentIndex, int NextIndex) Resolve(IReadOnlyList<LyricsLine>? lines, double positionMs)
+    public static (int PreviousIndex, int CurrentIndex, int NextIndex) Resolve(
+        IReadOnlyList<LyricsLine>? lines,
+        double positionMs,
+        string title = "",
+        string artist = "")
     {
-        if (lines == null || lines.Count == 0) return (-1, -1);
+        if (lines == null || lines.Count == 0) return (-1, -1, -1);
 
-        var current = -1;
-        var low = 0;
-        var high = lines.Count - 1;
+        var displayable = BuildDisplayableIndexes(lines, title, artist);
+        if (displayable.Count == 0) return (-1, -1, -1);
 
-        while (low <= high)
+        var isSynced = false;
+        foreach (var index in displayable)
         {
-            var mid = low + (high - low) / 2;
-            if (lines[mid].StartMs <= positionMs)
+            if (lines[index].StartMs > 0)
             {
-                current = mid;
-                low = mid + 1;
-            }
-            else
-            {
-                high = mid - 1;
-            }
-        }
-
-        if (current < 0) current = 0;
-
-        var next = -1;
-        for (var i = current + 1; i < lines.Count; i++)
-        {
-            if (!string.IsNullOrWhiteSpace(lines[i].PrimaryText))
-            {
-                next = i;
+                isSynced = true;
                 break;
             }
         }
 
-        return (current, next);
+        var currentPosition = 0;
+
+        if (isSynced)
+        {
+            var low = 0;
+            var high = displayable.Count - 1;
+            var found = false;
+
+            while (low <= high)
+            {
+                var mid = low + (high - low) / 2;
+                if (lines[displayable[mid]].StartMs <= positionMs)
+                {
+                    currentPosition = mid;
+                    found = true;
+                    low = mid + 1;
+                }
+                else
+                {
+                    high = mid - 1;
+                }
+            }
+
+            // Before the first timestamp keep showing the opening line instead of the last one.
+            if (!found) currentPosition = 0;
+        }
+
+        var previousIndex = currentPosition > 0 ? displayable[currentPosition - 1] : -1;
+        var currentIndex = displayable[currentPosition];
+        var nextIndex = currentPosition + 1 < displayable.Count ? displayable[currentPosition + 1] : -1;
+
+        return (previousIndex, currentIndex, nextIndex);
+    }
+
+    private static List<int> BuildDisplayableIndexes(IReadOnlyList<LyricsLine> lines, string title, string artist)
+    {
+        var result = new List<int>(lines.Count);
+        var hasContent = false;
+
+        for (var i = 0; i < lines.Count; i++)
+        {
+            var text = lines[i].PrimaryText;
+
+            if (string.IsNullOrWhiteSpace(text)) continue;
+            if (InfoLines.IsInfoLine(text)) continue;
+
+            // Only leading lines can be the song title/artist header; title repetitions later are real lyrics.
+            if (!hasContent && IsTitleHeader(text, title, artist)) continue;
+
+            hasContent = true;
+            result.Add(i);
+        }
+
+        return result;
+    }
+
+    private static bool IsTitleHeader(string text, string title, string artist)
+    {
+        var normalizedTitle = Normalize(title);
+        if (normalizedTitle.Length == 0) return false;
+
+        var normalizedText = Normalize(text);
+        if (normalizedText == normalizedTitle) return true;
+        if (!normalizedText.Contains(normalizedTitle, StringComparison.Ordinal)) return false;
+
+        var normalizedArtist = Normalize(artist);
+        if (normalizedArtist.Length > 0 && normalizedText.Contains(normalizedArtist, StringComparison.Ordinal))
+            return true;
+
+        // Decorated title lines such as "Song (Drama Theme) - Artist" only reach this point
+        // when the artist is missing from the media metadata.
+        return text.Contains('《') || text.Contains('（') || text.Contains('(') || text.Contains('-');
+    }
+
+    private static string Normalize(string? value)
+    {
+        if (string.IsNullOrWhiteSpace(value)) return string.Empty;
+
+        var buffer = new char[value.Length];
+        var length = 0;
+
+        foreach (var c in value)
+        {
+            if (!char.IsLetterOrDigit(c)) continue;
+            buffer[length++] = char.ToLowerInvariant(c);
+        }
+
+        return new string(buffer, 0, length);
     }
 }

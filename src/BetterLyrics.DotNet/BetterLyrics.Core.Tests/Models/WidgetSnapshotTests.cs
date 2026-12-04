@@ -23,4 +23,22 @@ public sealed class WidgetSnapshotTests
         Assert.IsFalse(a.ContentEquals(b));
         Assert.IsFalse(a.ContentEquals(null));
     }
+
+    [TestMethod]
+    public void ContentEquals_DetectsPreviousLineChange()
+    {
+        var a = new WidgetSnapshot { PreviousLyricLine = "previous" };
+        var b = new WidgetSnapshot { PreviousLyricLine = "other" };
+
+        Assert.IsFalse(a.ContentEquals(b));
+    }
+
+    [TestMethod]
+    public void ContentEquals_DetectsAlbumArtChange()
+    {
+        var a = new WidgetSnapshot { AlbumArtVersion = "abc" };
+        var b = new WidgetSnapshot { AlbumArtVersion = "def" };
+
+        Assert.IsFalse(a.ContentEquals(b));
+    }
 }

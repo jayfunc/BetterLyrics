@@ -8,6 +8,7 @@ using BetterLyrics.Core.Models.Widget;
 using Microsoft.Extensions.Logging;
 using System.ComponentModel;
 using System.IO.Pipes;
+using System.Security.Cryptography;
 
 namespace BetterLyrics.Core.Implementations.Services;
 
@@ -21,10 +22,13 @@ public class WidgetLiveStateService : IWidgetLiveStateService, IDisposable
     private readonly ILocalizationService _localizationService;
     private readonly ILogger<WidgetLiveStateService> _logger;
     private readonly Debouncer _debouncer = new();
+    private readonly SemaphoreSlim _albumArtGate = new(1, 1);
 
     private readonly CancellationTokenSource _commandCts = new();
     private Task? _commandTask;
     private WidgetSnapshot? _lastWrittenSnapshot;
+    private string _albumArtVersion = "";
+    private string _albumArtSongKey = "";
     private bool _initialized;
 
     public WidgetLiveStateService(
@@ -51,6 +55,7 @@ public class WidgetLiveStateService : IWidgetLiveStateService, IDisposable
         _settingsService.AppSettings.WidgetSettings.PropertyChanged += OnWidgetSettingsPropertyChanged;
 
         PublishSnapshot(force: true);
+        _ = UpdateAlbumArtAsync();
 
         _commandTask = Task.Run(() => RunCommandServerAsync(_commandCts.Token));
 
@@ -65,6 +70,11 @@ public class WidgetLiveStateService : IWidgetLiveStateService, IDisposable
             or nameof(IGsmtcService.CurrentIsPlaying))
         {
             _ = _debouncer.RunAsync(() => PublishSnapshot(force: false), 200);
+        }
+
+        if (e.PropertyName == nameof(IGsmtcService.AlbumArtBytes))
+        {
+            _ = UpdateAlbumArtAsync();
         }
     }
 
@@ -97,22 +107,30 @@ public class WidgetLiveStateService : IWidgetLiveStateService, IDisposable
         var hasSong = !ReferenceEquals(song, SongInfoExtensions.Placeholder)
                       && !string.IsNullOrWhiteSpace(song.Title);
 
-        var lines = _gsmtcService.CurrentLyricsData?.LyricsLines;
-        var hasLyrics = lines is { Count: > 0 };
+        var lyricsData = _gsmtcService.CurrentLyricsData;
+        var lines = lyricsData?.LyricsLines;
+        var hasLyrics = lines is { Count: > 0 } && !ReferenceEquals(lyricsData, LyricsDataExtensions.NotFoundPlaceholder);
         var positionMs = _gsmtcService.CurrentPosition.TotalMilliseconds;
 
+        var previousLyricLine = string.Empty;
         var lyricLine = string.Empty;
         var nextLyricLine = string.Empty;
         var translationLine = string.Empty;
 
         if (hasSong && settings.ShowLyrics && hasLyrics)
         {
-            var (currentIndex, nextIndex) = WidgetLyricsResolver.Resolve(lines, positionMs);
+            var (previousIndex, currentIndex, nextIndex) =
+                WidgetLyricsResolver.Resolve(lines, positionMs, song.Title, song.Artist);
+
+            if (previousIndex >= 0)
+            {
+                previousLyricLine = lines![previousIndex].PrimaryText;
+            }
 
             if (currentIndex >= 0)
             {
                 var current = lines![currentIndex];
-                lyricLine = string.IsNullOrWhiteSpace(current.PrimaryText) ? "♪" : current.PrimaryText;
+                lyricLine = current.PrimaryText;
                 translationLine = current.SecondaryText ?? string.Empty;
             }
 
@@ -137,10 +155,14 @@ public class WidgetLiveStateService : IWidgetLiveStateService, IDisposable
             Title = hasSong ? song.Title : string.Empty,
             Artist = hasSong ? song.Artist : string.Empty,
             Album = hasSong ? song.Album : string.Empty,
+            PreviousLyricLine = previousLyricLine,
             LyricLine = lyricLine,
             NextLyricLine = nextLyricLine,
             TranslationLine = translationLine,
             StatusText = statusText,
+            AlbumArtVersion = hasSong && _albumArtSongKey.Length > 0 && _albumArtSongKey == GetSongKey(song)
+                ? _albumArtVersion
+                : "",
             HasSong = hasSong,
             HasLyrics = hasLyrics,
             IsPlaying = hasSong && _gsmtcService.CurrentIsPlaying,
@@ -150,6 +172,90 @@ public class WidgetLiveStateService : IWidgetLiveStateService, IDisposable
             DurationMs = (long)song.DurationMs,
             UpdatedAtUnixMs = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),
         };
+    }
+
+    private static string GetSongKey(SongInfo song) => $"{song.Title}\u001F{song.Artist}";
+
+    private string GetCurrentSongKey()
+    {
+        var song = _gsmtcService.CurrentSongInfo;
+        return ReferenceEquals(song, SongInfoExtensions.Placeholder) || string.IsNullOrWhiteSpace(song.Title)
+            ? ""
+            : GetSongKey(song);
+    }
+
+    private async Task UpdateAlbumArtAsync()
+    {
+        try
+        {
+            var bytes = _gsmtcService.AlbumArtBytes;
+            var songKey = GetCurrentSongKey();
+            var changed = false;
+
+            await _albumArtGate.WaitAsync();
+            try
+            {
+                byte[]? small = null;
+
+                if (songKey.Length > 0 && bytes is { Length: > 0 })
+                {
+                    small = await AlbumArtImageHelper.DownscaleAsync(bytes, WidgetConstants.AlbumArtMaxEdge);
+                }
+
+                if (small is { Length: > 0 })
+                {
+                    var version = Convert.ToHexString(SHA256.HashData(small))[..16];
+
+                    if (version != _albumArtVersion || songKey != _albumArtSongKey)
+                    {
+                        WriteAlbumArtFile(small);
+                        _albumArtVersion = version;
+                        _albumArtSongKey = songKey;
+                        changed = true;
+                    }
+                }
+                else if (_albumArtVersion.Length > 0 || _albumArtSongKey.Length > 0)
+                {
+                    TryDeleteAlbumArtFile();
+                    _albumArtVersion = "";
+                    _albumArtSongKey = "";
+                    changed = true;
+                }
+            }
+            finally
+            {
+                _albumArtGate.Release();
+            }
+
+            if (changed) PublishSnapshot(force: false);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "Failed to publish the widget album art.");
+        }
+    }
+
+    private static void WriteAlbumArtFile(byte[] bytes)
+    {
+        var path = PathHelper.WidgetAlbumArtPath;
+        var directory = Path.GetDirectoryName(path);
+        if (!string.IsNullOrEmpty(directory)) Directory.CreateDirectory(directory);
+
+        var tempPath = path + ".tmp";
+        File.WriteAllBytes(tempPath, bytes);
+        File.Move(tempPath, path, true);
+    }
+
+    private static void TryDeleteAlbumArtFile()
+    {
+        try
+        {
+            if (File.Exists(PathHelper.WidgetAlbumArtPath)) File.Delete(PathHelper.WidgetAlbumArtPath);
+        }
+        catch
+        {
+            // Best effort: a stale cover must never break the widget.
+        }
     }
 
     private async Task RunCommandServerAsync(CancellationToken token)
@@ -235,6 +341,7 @@ public class WidgetLiveStateService : IWidgetLiveStateService, IDisposable
         _commandCts.Cancel();
         _commandCts.Dispose();
         _debouncer.Dispose();
+        _albumArtGate.Dispose();
 
         GC.SuppressFinalize(this);
     }

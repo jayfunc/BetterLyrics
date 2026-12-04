@@ -67,6 +67,7 @@ public static class PathHelper
     public static string PlayQueuePath => Path.Combine(LocalFolderPath, "play-queue.m3u");
 
     public static string WidgetStatePath => Path.Combine(LocalFolderPath, WidgetConstants.StateFileName);
+    public static string WidgetAlbumArtPath => Path.Combine(LocalFolderPath, WidgetConstants.AlbumArtFileName);
 
     public static string PlayHistoryPath => Path.Combine(LocalFolderPath, "play-history.db");
     public static string FilesIndexPath => Path.Combine(LocalFolderPath, "files-index.db");

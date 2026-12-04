@@ -10,10 +10,12 @@ public sealed class WidgetSnapshot
     public string Artist { get; set; } = "";
     public string Album { get; set; } = "";
 
+    public string PreviousLyricLine { get; set; } = "";
     public string LyricLine { get; set; } = "";
     public string NextLyricLine { get; set; } = "";
     public string TranslationLine { get; set; } = "";
     public string StatusText { get; set; } = "";
+    public string AlbumArtVersion { get; set; } = "";
 
     public bool HasSong { get; set; }
     public bool HasLyrics { get; set; }
@@ -34,10 +36,12 @@ public sealed class WidgetSnapshot
                Title == other.Title &&
                Artist == other.Artist &&
                Album == other.Album &&
+               PreviousLyricLine == other.PreviousLyricLine &&
                LyricLine == other.LyricLine &&
                NextLyricLine == other.NextLyricLine &&
                TranslationLine == other.TranslationLine &&
                StatusText == other.StatusText &&
+               AlbumArtVersion == other.AlbumArtVersion &&
                HasSong == other.HasSong &&
                HasLyrics == other.HasLyrics &&
                IsPlaying == other.IsPlaying &&
