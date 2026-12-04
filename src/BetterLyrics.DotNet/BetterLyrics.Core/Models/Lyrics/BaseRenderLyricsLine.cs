@@ -1,5 +1,6 @@
 ﻿using BetterLyrics.Core.Constants;
 using BetterLyrics.Core.Enums;
+using BetterLyrics.Core.Extensions;
 using BetterLyrics.Core.Helpers;
 using BetterLyrics.Core.Models.Domain;
 using System.Numerics;
@@ -181,6 +182,17 @@ public class BaseRenderLyricsLine : BaseRenderLyrics
     public TextAlignmentType? HorizontalAlignmentType { get; set; }
 
     public double? PrimaryLineHeight => PrimaryRenderChars.FirstOrDefault()?.LayoutRect.Height;
+
+    public void InitializeColorTransitions(NowPlayingPalette palette)
+    {
+        PlayedFillColorTransition.JumpTo(Opaque(palette.PlayedCurrentLineFillColor));
+        UnplayedFillColorTransition.JumpTo(Opaque(palette.UnplayedCurrentLineFillColor));
+        PlayedStrokeColorTransition.JumpTo(Opaque(palette.PlayedTextStrokeColor));
+        UnplayedStrokeColorTransition.JumpTo(Opaque(palette.UnplayedTextStrokeColor));
+
+        // 未计算的调色板是 (0,0,0,0)，保持透明而不是被抬成黑色
+        static AppColor Opaque(AppColor color) => color.A == 0 ? color : color.WithAlpha(255);
+    }
 
     public void Update(TimeSpan elapsedTime)
     {

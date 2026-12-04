@@ -1628,6 +1628,9 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
 
                 EnsureRenderLyricsLinesPreservedAnimation(renderLines);
 
+                var palette = _lyricsWindowStatus.WindowPalette;
+                foreach (var line in renderLines) line.InitializeColorTransitions(palette);
+
                 // 间隙始终按完整歌词（含空行标记）计算，且不预先过滤时长
                 _gapInputs = sourceLines
                     .Select(x => new LyricsGapLine(x.StartMs, x.EndMs, x.IsGapLine))
@@ -2411,6 +2414,14 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
         if (_lyricsWindowStatus == null) return;
 
         var palette = _lyricsWindowStatus.WindowPalette;
+
+        // 歌词在调色板算出之前创建时颜色仍是透明占位，补一次初始化，
+        // 否则颜色过渡会从透明黑插值，淡入帧发暗
+        if (_renderLyricsLines != null)
+            foreach (var line in _renderLyricsLines)
+                if (line.PlayedFillColorTransition.Value.A == 0)
+                    line.InitializeColorTransitions(palette);
+
         _immersiveBgColorTransition.Start(palette.UnderlayColor);
         _accentColor1Transition.Start(palette.AccentColor1);
         _accentColor2Transition.Start(palette.AccentColor2);
