@@ -13,6 +13,7 @@ using BetterLyrics.Core.Messages.LyricsWindow;
 using BetterLyrics.Core.Messages.MediaLibrary;
 using BetterLyrics.Core.Messages.Playback;
 using BetterLyrics.Core.Models;
+using BetterLyrics.Core.Models.Lyrics;
 using BetterLyrics.Core.Models.Memory;
 using BetterLyrics.Core.Models.Settings;
 using BetterLyrics.Core.Serialization;
@@ -524,6 +525,14 @@ public abstract partial class GsmtcServiceBase : ObservableObject, IGsmtcService
     {
         // 避免其他播放源的媒体信息变化应影响当前播放源
         if (!IsCurrentDesiredSession(mediaSession)) return;
+
+        // 歌词刷新有 1s 去抖，期间播放位置归零会让旧歌词先滚回第一行再被替换。
+        // 这里立即切到加载占位，避免切歌时继续展示上一首的歌词。
+        _appUIThreadProvider.Execute(() =>
+        {
+            if (!IsCurrentDesiredSession(mediaSession)) return;
+            CurrentLyricsData = LyricsData.GetLoadingPlaceholder(showStatus: false);
+        });
 
         _ = _onMediaPropsChangedDebouncer.RunAsync(
             () =>

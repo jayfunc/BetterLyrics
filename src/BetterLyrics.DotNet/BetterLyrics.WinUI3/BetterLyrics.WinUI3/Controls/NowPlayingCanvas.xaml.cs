@@ -200,7 +200,6 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
     );
 
     private readonly Debouncer _layoutDebouncer = new();
-    private readonly Debouncer _lyricsDebouncer = new();
 
     private readonly LyricsRenderer _lyricsRenderer = new();
 
@@ -1097,7 +1096,6 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
             LyricsLayerOrder_CollectionChanged;
 
         _layoutDebouncer.Dispose();
-        _lyricsDebouncer.Dispose();
         _scrollChangedDebouncer.Dispose();
     }
 
@@ -1984,7 +1982,9 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
 
     private void RequestReloadLyrics()
     {
-        _ = _lyricsDebouncer.RunAsync(() => { _isLyricsChanged = true; });
+        // 不再延迟：切歌时新数据（加载占位）要赶在播放位置归零前替换旧歌词，
+        // 否则旧歌词会先滚回第一行再被替换
+        _isLyricsChanged = true;
     }
 
     /// <summary>
