@@ -271,6 +271,8 @@ public class LyricsAnimator
                 }
             }
 
+            line.UpdatePlayedColorFadeState(isSecondaryLinePlaying, isSecondaryLinePlayingChanged);
+
             if (isWordAnimationEnabled)
             {
                 if (isSecondaryLinePlayingChanged)

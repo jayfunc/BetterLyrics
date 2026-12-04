@@ -113,7 +113,12 @@ public abstract class LyricsLineRendererBase
             var opacity = MathF.Max((float)Line.PlayedPrimaryOpacityTransition.Value,
                 (float)Line.UnplayedPrimaryOpacityTransition.Value);
             if (double.IsNaN(opacity)) return;
-            DrawImageWithEffects(ds, Line.GetTextEffects(TextEffectSlot.Primary, ds.Device), Line.UnplayedComposite,
+
+            // 刚结束播放的行改用播放色蒙版，让整行从播放色平滑淡向背景色，而不是瞬间跳到未播放色
+            var composite = Line.IsFadingOutPlayedColor ? Line.PlayedComposite : Line.UnplayedComposite;
+            if (composite == null) return;
+
+            DrawImageWithEffects(ds, Line.GetTextEffects(TextEffectSlot.Primary, ds.Device), composite,
                 srcRect, destRect, Line.BlurAmountTransition.Value, opacity);
         }
     }

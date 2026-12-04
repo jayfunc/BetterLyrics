@@ -205,10 +205,13 @@ public partial class LyricsRenderer : EffectRendererBase, IDisposable
             line.EnsureCaches(control, styleSettings.LyricsFontStrokeWidth);
             if (line.CachedStroke == null || line.CachedFill == null) continue;
             if (line.UnplayedFillTint == null || line.UnplayedStrokeTint == null ||
-                line.UnplayedComposite == null) continue;
+                line.UnplayedComposite == null || line.PlayedFillTint == null ||
+                line.PlayedStrokeTint == null || line.PlayedComposite == null) continue;
 
             line.UnplayedFillTint.Color = ColorExtensions.FromAppColor(line.UnplayedFillColorTransition.Value);
             line.UnplayedStrokeTint.Color = ColorExtensions.FromAppColor(line.UnplayedStrokeColorTransition.Value);
+            line.PlayedFillTint.Color = ColorExtensions.FromAppColor(line.PlayedFillColorTransition.Value);
+            line.PlayedStrokeTint.Color = ColorExtensions.FromAppColor(line.PlayedStrokeColorTransition.Value);
 
             // 真正的绘制调用
             lineRenderer.Draw(control, ds);

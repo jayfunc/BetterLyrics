@@ -120,6 +120,29 @@ public class BaseRenderLyricsLine : BaseRenderLyrics
     public bool IsSecondaryVisible { get; set; } = true;
     public bool IsTertiaryVisible { get; set; } = true;
 
+    // 行刚结束播放、播放色仍在淡向背景色：渲染器继续用播放色绘制，避免瞬间跳到未播放色
+    public bool IsFadingOutPlayedColor { get; set; }
+
+    public void UpdatePlayedColorFadeState(bool isPlaying, bool isPlayingChanged)
+    {
+        if (isPlaying)
+        {
+            IsFadingOutPlayedColor = false;
+            return;
+        }
+
+        // 播放色与未播放色一致时两种渲染结果相同，无需继续用播放色绘制。
+        // 离开播放状态后两者会朝同一目标色过渡（过渡带错峰延迟，不能看 TargetValue），收敛后即可切回未播放色。
+        var isPlayedColorDistinct =
+            !PlayedFillColorTransition.Value.Equals(UnplayedFillColorTransition.Value) ||
+            !PlayedStrokeColorTransition.Value.Equals(UnplayedStrokeColorTransition.Value);
+
+        if (isPlayingChanged)
+            IsFadingOutPlayedColor = isPlayedColorDistinct;
+        else if (IsFadingOutPlayedColor && !isPlayedColorDistinct)
+            IsFadingOutPlayedColor = false;
+    }
+
     public ValueTransition<double> PrimaryXOffsetTransition { get; set; }
     public ValueTransition<double> SecondaryXOffsetTransition { get; set; }
     public ValueTransition<double> TertiaryXOffsetTransition { get; set; }

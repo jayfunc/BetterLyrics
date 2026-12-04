@@ -41,6 +41,11 @@ public class RenderLyricsLine : BaseRenderLyricsLine
     public TintEffect? UnplayedStrokeTint { get; private set; }
     public CompositeEffect? UnplayedComposite { get; private set; }
 
+    // 用播放色上色的字形蒙版：行刚结束播放、播放色还在淡向背景色时用它绘制整行
+    public TintEffect? PlayedFillTint { get; private set; }
+    public TintEffect? PlayedStrokeTint { get; private set; }
+    public CompositeEffect? PlayedComposite { get; private set; }
+
     public CanvasTextLayoutRegion[]? PrimaryTextRegions { get; private set; }
 
     public RenderLyricsRegion[]? RenderLyricsRegions { get; private set; }
@@ -339,6 +344,13 @@ public class RenderLyricsLine : BaseRenderLyricsLine
         UnplayedComposite = new CompositeEffect
         { Sources = { UnplayedStrokeTint, UnplayedFillTint }, Mode = CanvasComposite.SourceOver };
 
+        PlayedFillTint = new TintEffect
+        { Source = CachedFill, Color = ColorExtensions.FromAppColor(Colors.White) };
+        PlayedStrokeTint = new TintEffect
+        { Source = CachedStroke, Color = ColorExtensions.FromAppColor(Colors.White) };
+        PlayedComposite = new CompositeEffect
+        { Sources = { PlayedStrokeTint, PlayedFillTint }, Mode = CanvasComposite.SourceOver };
+
         if (PrimaryTextRegions != null &&
             (RenderLyricsRegions == null || RenderLyricsRegions.Length != PrimaryTextRegions.Length))
         {
@@ -366,12 +378,18 @@ public class RenderLyricsLine : BaseRenderLyricsLine
 
     public void DisposeCaches()
     {
+        PlayedComposite?.Dispose();
+        PlayedStrokeTint?.Dispose();
+        PlayedFillTint?.Dispose();
         UnplayedComposite?.Dispose();
         UnplayedStrokeTint?.Dispose();
         UnplayedFillTint?.Dispose();
         CachedStroke?.Dispose();
         CachedFill?.Dispose();
 
+        PlayedComposite = null;
+        PlayedStrokeTint = null;
+        PlayedFillTint = null;
         UnplayedComposite = null;
         UnplayedStrokeTint = null;
         UnplayedFillTint = null;
