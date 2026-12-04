@@ -90,4 +90,42 @@ public sealed class WidgetLyricsResolverTests
 
         Assert.AreEqual((-1, 0, 1), WidgetLyricsResolver.Resolve(lines, 5000));
     }
+
+    [TestMethod]
+    public void ResolveWindow_ReturnsTwoContextLinesEachSide()
+    {
+        var lines = new[] { Line(1000, "a"), Line(2000, "b"), Line(3000, "c"), Line(4000, "d"), Line(5000, "e") };
+
+        var context = WidgetLyricsResolver.ResolveWindow(lines, 3200, 2, 2);
+
+        Assert.AreEqual(2, context.CurrentIndex);
+        CollectionAssert.AreEqual(new[] { 1, 0 }, context.PreviousIndexes.ToArray());
+        CollectionAssert.AreEqual(new[] { 3, 4 }, context.NextIndexes.ToArray());
+    }
+
+    [TestMethod]
+    public void ResolveWindow_ClampsAtEdges()
+    {
+        var lines = new[] { Line(1000, "a"), Line(2000, "b"), Line(3000, "c") };
+
+        var start = WidgetLyricsResolver.ResolveWindow(lines, 0, 2, 2);
+        Assert.AreEqual(0, start.CurrentIndex);
+        Assert.AreEqual(0, start.PreviousIndexes.Count);
+        CollectionAssert.AreEqual(new[] { 1, 2 }, start.NextIndexes.ToArray());
+
+        var end = WidgetLyricsResolver.ResolveWindow(lines, 9999, 2, 2);
+        Assert.AreEqual(2, end.CurrentIndex);
+        CollectionAssert.AreEqual(new[] { 1, 0 }, end.PreviousIndexes.ToArray());
+        Assert.AreEqual(0, end.NextIndexes.Count);
+    }
+
+    [TestMethod]
+    public void ResolveWindow_EmptyInput_ReturnsNoIndexes()
+    {
+        var context = WidgetLyricsResolver.ResolveWindow(null, 0, 2, 2);
+
+        Assert.AreEqual(-1, context.CurrentIndex);
+        Assert.AreEqual(0, context.PreviousIndexes.Count);
+        Assert.AreEqual(0, context.NextIndexes.Count);
+    }
 }

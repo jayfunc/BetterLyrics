@@ -17,6 +17,15 @@ internal static class WidgetCardBuilder
     private const string PlayGlyph = "\u25B6\uFE0F";
     private const string PauseGlyph = "\u23F8";
 
+    // Tapping anywhere on the card (outside the playback controls) opens the app player window.
+    private const string CardAction = """
+        "selectAction": {
+          "type": "Action.Execute",
+          "verb": "open",
+          "title": "BetterLyrics"
+        },
+    """;
+
     public static (string Template, string Data) Build(WidgetSnapshot snapshot, WidgetSize size)
     {
         var template = size switch
@@ -31,11 +40,12 @@ internal static class WidgetCardBuilder
 
     private static string BuildSmall()
     {
-        return """
+        return $$"""
 {
   "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
   "type": "AdaptiveCard",
   "version": "1.6",
+{{CardAction}}
   "body": [
     {
       "type": "Container",
@@ -110,10 +120,12 @@ internal static class WidgetCardBuilder
   "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
   "type": "AdaptiveCard",
   "version": "1.6",
+{{CardAction}}
   "body": [
     {
       "type": "ColumnSet",
       "spacing": "None",
+      "$when": "${hasSong}",
       "columns": [
         {
           "type": "Column",
@@ -174,6 +186,15 @@ internal static class WidgetCardBuilder
         },
         {
           "type": "TextBlock",
+          "text": "${translation}",
+          "isSubtle": true,
+          "spacing": "Small",
+          "wrap": true,
+          "maxLines": 1,
+          "$when": "${showTranslation}"
+        },
+        {
+          "type": "TextBlock",
           "text": "${nextLine}",
           "isSubtle": true,
           "spacing": "Small",
@@ -204,37 +225,55 @@ internal static class WidgetCardBuilder
   "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
   "type": "AdaptiveCard",
   "version": "1.6",
+{{CardAction}}
   "body": [
     {
-      "type": "Image",
-      "url": "${albumArt}",
-      "altText": "${title}",
-      "width": "168px",
-      "height": "168px",
-      "horizontalAlignment": "Center",
+      "type": "ColumnSet",
       "spacing": "None",
-      "$when": "${showAlbumArt}"
-    },
-    {
-      "type": "TextBlock",
-      "text": "${title}",
-      "weight": "Bolder",
-      "size": "medium",
-      "horizontalAlignment": "Center",
-      "wrap": true,
-      "maxLines": 1,
-      "spacing": "Small",
-      "$when": "${hasSong}"
-    },
-    {
-      "type": "TextBlock",
-      "text": "${artist}",
-      "isSubtle": true,
-      "horizontalAlignment": "Center",
-      "spacing": "None",
-      "wrap": true,
-      "maxLines": 1,
-      "$when": "${hasSong}"
+      "$when": "${hasSong}",
+      "columns": [
+        {
+          "type": "Column",
+          "width": "auto",
+          "spacing": "None",
+          "verticalContentAlignment": "Center",
+          "$when": "${showAlbumArt}",
+          "items": [
+            {
+              "type": "Image",
+              "url": "${albumArt}",
+              "altText": "${title}",
+              "width": "96px",
+              "height": "96px"
+            }
+          ]
+        },
+        {
+          "type": "Column",
+          "width": "stretch",
+          "spacing": "Medium",
+          "verticalContentAlignment": "Center",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "${title}",
+              "weight": "Bolder",
+              "size": "medium",
+              "wrap": true,
+              "maxLines": 1,
+              "spacing": "None"
+            },
+            {
+              "type": "TextBlock",
+              "text": "${artist}",
+              "isSubtle": true,
+              "spacing": "None",
+              "wrap": true,
+              "maxLines": 1
+            }
+          ]
+        }
+      ]
     },
     {
       "type": "Container",
@@ -243,12 +282,23 @@ internal static class WidgetCardBuilder
       "items": [
         {
           "type": "TextBlock",
+          "text": "${secondPreviousLine}",
+          "isSubtle": true,
+          "size": "small",
+          "spacing": "None",
+          "wrap": true,
+          "maxLines": 1,
+          "$when": "${hasSecondPreviousLine}"
+        },
+        {
+          "type": "TextBlock",
           "text": "${previousLine}",
           "isSubtle": true,
           "size": "small",
+          "spacing": "None",
           "wrap": true,
           "maxLines": 1,
-          "$when": "${showPreviousLine}"
+          "$when": "${hasPreviousLine}"
         },
         {
           "type": "TextBlock",
@@ -273,10 +323,21 @@ internal static class WidgetCardBuilder
           "type": "TextBlock",
           "text": "${nextLine}",
           "isSubtle": true,
+          "size": "small",
           "spacing": "Medium",
           "wrap": true,
           "maxLines": 1,
-          "$when": "${showNextLine}"
+          "$when": "${hasNextLine}"
+        },
+        {
+          "type": "TextBlock",
+          "text": "${secondNextLine}",
+          "isSubtle": true,
+          "size": "small",
+          "spacing": "None",
+          "wrap": true,
+          "maxLines": 1,
+          "$when": "${hasSecondNextLine}"
         },
         {
           "type": "TextBlock",
@@ -341,9 +402,15 @@ internal static class WidgetCardBuilder
     private static string BuildData(WidgetSnapshot snapshot)
     {
         var showLine = snapshot.HasSong && snapshot.ShowLyrics && !string.IsNullOrWhiteSpace(snapshot.LyricLine);
-        var showPreviousLine = showLine && !string.IsNullOrWhiteSpace(snapshot.PreviousLyricLine);
-        var showNextLine = snapshot.HasSong && snapshot.ShowLyrics && !string.IsNullOrWhiteSpace(snapshot.NextLyricLine);
+        var hasPreviousLine = showLine && !string.IsNullOrWhiteSpace(snapshot.PreviousLyricLine);
+        var hasSecondPreviousLine = hasPreviousLine && !string.IsNullOrWhiteSpace(snapshot.SecondPreviousLyricLine);
+        var hasNextLine = snapshot.HasSong && snapshot.ShowLyrics && !string.IsNullOrWhiteSpace(snapshot.NextLyricLine);
+        var hasSecondNextLine = hasNextLine && !string.IsNullOrWhiteSpace(snapshot.SecondNextLyricLine);
         var showTranslation = snapshot.HasSong && snapshot.ShowLyrics && !string.IsNullOrWhiteSpace(snapshot.TranslationLine);
+
+        // The medium card has room for one extra line: prefer the translation over the next lyric.
+        var showNextLine = hasNextLine && !showTranslation;
+
         var showStatus = !string.IsNullOrWhiteSpace(snapshot.StatusText);
         var albumArt = WidgetAlbumArt.GetDataUri(snapshot);
 
@@ -354,12 +421,17 @@ internal static class WidgetCardBuilder
             ["hasSong"] = snapshot.HasSong,
             ["albumArt"] = albumArt,
             ["showAlbumArt"] = albumArt.Length > 0,
+            ["secondPreviousLine"] = snapshot.SecondPreviousLyricLine,
+            ["hasSecondPreviousLine"] = hasSecondPreviousLine,
             ["previousLine"] = snapshot.PreviousLyricLine,
-            ["showPreviousLine"] = showPreviousLine,
+            ["hasPreviousLine"] = hasPreviousLine,
             ["line"] = snapshot.LyricLine,
             ["showLine"] = showLine,
             ["nextLine"] = snapshot.NextLyricLine,
+            ["hasNextLine"] = hasNextLine,
             ["showNextLine"] = showNextLine,
+            ["secondNextLine"] = snapshot.SecondNextLyricLine,
+            ["hasSecondNextLine"] = hasSecondNextLine,
             ["translation"] = snapshot.TranslationLine,
             ["showTranslation"] = showTranslation,
             ["status"] = snapshot.StatusText,

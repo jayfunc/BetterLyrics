@@ -5,6 +5,7 @@ using Microsoft.Windows.Widgets;
 using Microsoft.Windows.Widgets.Providers;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Threading;
 
@@ -94,6 +95,12 @@ public sealed class WidgetProvider : IWidgetProvider
     {
         var verb = actionInvokedArgs.Verb;
 
+        if (verb == WidgetConstants.OpenVerb)
+        {
+            OpenApp();
+            return;
+        }
+
         if (verb is not (WidgetConstants.PlayPauseVerb or WidgetConstants.NextVerb or WidgetConstants.PreviousVerb))
         {
             return;
@@ -104,6 +111,23 @@ public sealed class WidgetProvider : IWidgetProvider
 
         _ = System.Threading.Tasks.Task.Delay(400)
             .ContinueWith(_ => Poll(null), System.Threading.Tasks.TaskScheduler.Default);
+    }
+
+    private static void OpenApp()
+    {
+        try
+        {
+            Serilog.Log.Debug("Opening BetterLyrics from the widget.");
+
+            using var process = Process.Start(new ProcessStartInfo(WidgetConstants.OpenUri)
+            {
+                UseShellExecute = true,
+            });
+        }
+        catch (Exception ex)
+        {
+            Serilog.Log.Debug(ex, "Failed to open BetterLyrics from the widget.");
+        }
     }
 
     public void OnWidgetContextChanged(WidgetContextChangedArgs contextChangedArgs)
@@ -207,8 +231,8 @@ public sealed class WidgetProvider : IWidgetProvider
 
             if (activeWidgets.Count == 0) return;
 
-            var snapshot = WidgetSnapshotStore.TryRead();
-            if (snapshot == null || snapshot.ContentEquals(_lastPushedSnapshot)) return;
+            var snapshot = ReadLiveSnapshot() ?? BuildFallbackSnapshot();
+            if (snapshot.ContentEquals(_lastPushedSnapshot)) return;
 
             _lastPushedSnapshot = snapshot;
 
@@ -237,16 +261,22 @@ public sealed class WidgetProvider : IWidgetProvider
 
         if (widget == null) return;
 
-        var snapshot = WidgetSnapshotStore.TryRead();
-        if (snapshot != null) _lastPushedSnapshot = snapshot;
+        var snapshot = ReadLiveSnapshot() ?? BuildFallbackSnapshot();
+        _lastPushedSnapshot = snapshot;
 
         Push(widget, snapshot);
     }
 
-    private static void Push(RunningWidget widget, WidgetSnapshot? snapshot)
+    private static WidgetSnapshot? ReadLiveSnapshot()
     {
-        snapshot ??= BuildFallbackSnapshot();
+        var snapshot = WidgetSnapshotStore.TryRead();
+        if (snapshot == null) return null;
 
+        return snapshot.IsStale(DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()) ? null : snapshot;
+    }
+
+    private static void Push(RunningWidget widget, WidgetSnapshot snapshot)
+    {
         try
         {
             var (template, data) = WidgetCardBuilder.Build(snapshot, widget.Size);

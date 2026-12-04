@@ -4,6 +4,7 @@ using BetterLyrics.Core.Helpers;
 using BetterLyrics.Core.Helpers.Widget;
 using BetterLyrics.Core.Interfaces.Services;
 using BetterLyrics.Core.Models;
+using BetterLyrics.Core.Models.Lyrics;
 using BetterLyrics.Core.Models.Widget;
 using Microsoft.Extensions.Logging;
 using System.ComponentModel;
@@ -23,13 +24,16 @@ public class WidgetLiveStateService : IWidgetLiveStateService, IDisposable
     private readonly ILogger<WidgetLiveStateService> _logger;
     private readonly Debouncer _debouncer = new();
     private readonly SemaphoreSlim _albumArtGate = new(1, 1);
+    private readonly object _publishGate = new();
 
     private readonly CancellationTokenSource _commandCts = new();
     private Task? _commandTask;
+    private Timer? _heartbeatTimer;
     private WidgetSnapshot? _lastWrittenSnapshot;
     private string _albumArtVersion = "";
     private string _albumArtSongKey = "";
     private bool _initialized;
+    private bool _stopped;
 
     public WidgetLiveStateService(
         IGsmtcService gsmtcService,
@@ -46,16 +50,24 @@ public class WidgetLiveStateService : IWidgetLiveStateService, IDisposable
     public void Initialize()
     {
         if (_initialized) return;
-        _initialized = true;
 
         // Third-party widgets require the Windows 11 22H2 widgets board (build 22621+).
         if (!WidgetSupport.IsSupported) return;
+
+        _initialized = true;
 
         _gsmtcService.PropertyChanged += OnGsmtcServicePropertyChanged;
         _settingsService.AppSettings.WidgetSettings.PropertyChanged += OnWidgetSettingsPropertyChanged;
 
         PublishSnapshot(force: true);
         _ = UpdateAlbumArtAsync();
+
+        // The provider treats old snapshots as a closed app, so keep the timestamp fresh while running.
+        _heartbeatTimer = new Timer(
+            _ => PublishSnapshot(force: true),
+            null,
+            WidgetConstants.SnapshotHeartbeatMilliseconds,
+            WidgetConstants.SnapshotHeartbeatMilliseconds);
 
         _commandTask = Task.Run(() => RunCommandServerAsync(_commandCts.Token));
 
@@ -87,12 +99,17 @@ public class WidgetLiveStateService : IWidgetLiveStateService, IDisposable
     {
         try
         {
-            var snapshot = BuildSnapshot();
+            lock (_publishGate)
+            {
+                if (_stopped) return;
 
-            if (!force && snapshot.ContentEquals(_lastWrittenSnapshot)) return;
+                var snapshot = BuildSnapshot();
 
-            _lastWrittenSnapshot = snapshot;
-            WidgetSnapshotStore.Write(snapshot);
+                if (!force && snapshot.ContentEquals(_lastWrittenSnapshot)) return;
+
+                _lastWrittenSnapshot = snapshot;
+                WidgetSnapshotStore.Write(snapshot);
+            }
         }
         catch (Exception ex)
         {
@@ -112,31 +129,27 @@ public class WidgetLiveStateService : IWidgetLiveStateService, IDisposable
         var hasLyrics = lines is { Count: > 0 } && !ReferenceEquals(lyricsData, LyricsDataExtensions.NotFoundPlaceholder);
         var positionMs = _gsmtcService.CurrentPosition.TotalMilliseconds;
 
+        var secondPreviousLyricLine = string.Empty;
         var previousLyricLine = string.Empty;
         var lyricLine = string.Empty;
         var nextLyricLine = string.Empty;
+        var secondNextLyricLine = string.Empty;
         var translationLine = string.Empty;
 
         if (hasSong && settings.ShowLyrics && hasLyrics)
         {
-            var (previousIndex, currentIndex, nextIndex) =
-                WidgetLyricsResolver.Resolve(lines, positionMs, song.Title, song.Artist);
+            var context = WidgetLyricsResolver.ResolveWindow(lines, positionMs, 2, 2, song.Title, song.Artist);
 
-            if (previousIndex >= 0)
-            {
-                previousLyricLine = lines![previousIndex].PrimaryText;
-            }
+            secondPreviousLyricLine = GetContextLine(lines!, context.PreviousIndexes, 1);
+            previousLyricLine = GetContextLine(lines!, context.PreviousIndexes, 0);
+            secondNextLyricLine = GetContextLine(lines!, context.NextIndexes, 1);
+            nextLyricLine = GetContextLine(lines!, context.NextIndexes, 0);
 
-            if (currentIndex >= 0)
+            if (context.CurrentIndex >= 0)
             {
-                var current = lines![currentIndex];
+                var current = lines![context.CurrentIndex];
                 lyricLine = current.PrimaryText;
                 translationLine = current.SecondaryText ?? string.Empty;
-            }
-
-            if (nextIndex >= 0)
-            {
-                nextLyricLine = lines![nextIndex].PrimaryText;
             }
         }
 
@@ -155,9 +168,11 @@ public class WidgetLiveStateService : IWidgetLiveStateService, IDisposable
             Title = hasSong ? song.Title : string.Empty,
             Artist = hasSong ? song.Artist : string.Empty,
             Album = hasSong ? song.Album : string.Empty,
+            SecondPreviousLyricLine = secondPreviousLyricLine,
             PreviousLyricLine = previousLyricLine,
             LyricLine = lyricLine,
             NextLyricLine = nextLyricLine,
+            SecondNextLyricLine = secondNextLyricLine,
             TranslationLine = translationLine,
             StatusText = statusText,
             AlbumArtVersion = hasSong && _albumArtSongKey.Length > 0 && _albumArtSongKey == GetSongKey(song)
@@ -172,6 +187,11 @@ public class WidgetLiveStateService : IWidgetLiveStateService, IDisposable
             DurationMs = (long)song.DurationMs,
             UpdatedAtUnixMs = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),
         };
+    }
+
+    private static string GetContextLine(IReadOnlyList<LyricsLine> lines, IReadOnlyList<int> indexes, int position)
+    {
+        return position < indexes.Count ? lines[indexes[position]].PrimaryText : string.Empty;
     }
 
     private static string GetSongKey(SongInfo song) => $"{song.Title}\u001F{song.Artist}";
@@ -338,11 +358,46 @@ public class WidgetLiveStateService : IWidgetLiveStateService, IDisposable
         _gsmtcService.PropertyChanged -= OnGsmtcServicePropertyChanged;
         _settingsService.AppSettings.WidgetSettings.PropertyChanged -= OnWidgetSettingsPropertyChanged;
 
+        lock (_publishGate)
+        {
+            _stopped = true;
+        }
+
+        _heartbeatTimer?.Dispose();
+        _heartbeatTimer = null;
+
         _commandCts.Cancel();
         _commandCts.Dispose();
         _debouncer.Dispose();
         _albumArtGate.Dispose();
 
+        // The provider runs in its own process; tell it the playback session ended so the
+        // widget doesn't keep showing a paused/playing card for an app that was closed.
+        if (_initialized) PublishIdleSnapshot();
+
         GC.SuppressFinalize(this);
+    }
+
+    private void PublishIdleSnapshot()
+    {
+        try
+        {
+            var snapshot = new WidgetSnapshot
+            {
+                ShowLyrics = true,
+                StatusText = _localizationService.GetLocalizedString("WidgetNothingPlaying"),
+                UpdatedAtUnixMs = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),
+            };
+
+            lock (_publishGate)
+            {
+                _lastWrittenSnapshot = snapshot;
+                WidgetSnapshotStore.Write(snapshot);
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogDebug(ex, "Failed to publish the idle widget snapshot.");
+        }
     }
 }

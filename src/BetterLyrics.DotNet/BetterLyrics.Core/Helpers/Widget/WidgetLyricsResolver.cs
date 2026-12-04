@@ -3,6 +3,15 @@ using Lyricify.Lyrics.Helpers.Optimization;
 
 namespace BetterLyrics.Core.Helpers.Widget;
 
+/// <summary>
+/// Indexes of the lyric lines surrounding the current playback position.
+/// Previous and next indexes are ordered from the current line outwards (nearest first).
+/// </summary>
+public readonly record struct WidgetLyricContext(
+    IReadOnlyList<int> PreviousIndexes,
+    int CurrentIndex,
+    IReadOnlyList<int> NextIndexes);
+
 public static class WidgetLyricsResolver
 {
     /// <summary>
@@ -15,11 +24,50 @@ public static class WidgetLyricsResolver
         string title = "",
         string artist = "")
     {
-        if (lines == null || lines.Count == 0) return (-1, -1, -1);
+        var context = ResolveWindow(lines, positionMs, 1, 1, title, artist);
+
+        return (
+            context.PreviousIndexes.Count > 0 ? context.PreviousIndexes[0] : -1,
+            context.CurrentIndex,
+            context.NextIndexes.Count > 0 ? context.NextIndexes[0] : -1);
+    }
+
+    /// <summary>
+    /// Returns the current displayable line plus up to <paramref name="previousCount"/> lines before it
+    /// and <paramref name="nextCount"/> lines after it. Context indexes are ordered nearest first.
+    /// </summary>
+    public static WidgetLyricContext ResolveWindow(
+        IReadOnlyList<LyricsLine>? lines,
+        double positionMs,
+        int previousCount,
+        int nextCount,
+        string title = "",
+        string artist = "")
+    {
+        if (lines == null || lines.Count == 0) return new([], -1, []);
 
         var displayable = BuildDisplayableIndexes(lines, title, artist);
-        if (displayable.Count == 0) return (-1, -1, -1);
+        if (displayable.Count == 0) return new([], -1, []);
 
+        var currentPosition = FindCurrentPosition(lines, displayable, positionMs);
+
+        var previous = new List<int>(previousCount);
+        for (var index = currentPosition - 1; index >= 0 && previous.Count < previousCount; index--)
+        {
+            previous.Add(displayable[index]);
+        }
+
+        var next = new List<int>(nextCount);
+        for (var index = currentPosition + 1; index < displayable.Count && next.Count < nextCount; index++)
+        {
+            next.Add(displayable[index]);
+        }
+
+        return new WidgetLyricContext(previous, displayable[currentPosition], next);
+    }
+
+    private static int FindCurrentPosition(IReadOnlyList<LyricsLine> lines, List<int> displayable, double positionMs)
+    {
         var isSynced = false;
         foreach (var index in displayable)
         {
@@ -30,38 +78,30 @@ public static class WidgetLyricsResolver
             }
         }
 
+        if (!isSynced) return 0;
+
         var currentPosition = 0;
+        var low = 0;
+        var high = displayable.Count - 1;
+        var found = false;
 
-        if (isSynced)
+        while (low <= high)
         {
-            var low = 0;
-            var high = displayable.Count - 1;
-            var found = false;
-
-            while (low <= high)
+            var mid = low + (high - low) / 2;
+            if (lines[displayable[mid]].StartMs <= positionMs)
             {
-                var mid = low + (high - low) / 2;
-                if (lines[displayable[mid]].StartMs <= positionMs)
-                {
-                    currentPosition = mid;
-                    found = true;
-                    low = mid + 1;
-                }
-                else
-                {
-                    high = mid - 1;
-                }
+                currentPosition = mid;
+                found = true;
+                low = mid + 1;
             }
-
-            // Before the first timestamp keep showing the opening line instead of the last one.
-            if (!found) currentPosition = 0;
+            else
+            {
+                high = mid - 1;
+            }
         }
 
-        var previousIndex = currentPosition > 0 ? displayable[currentPosition - 1] : -1;
-        var currentIndex = displayable[currentPosition];
-        var nextIndex = currentPosition + 1 < displayable.Count ? displayable[currentPosition + 1] : -1;
-
-        return (previousIndex, currentIndex, nextIndex);
+        // Before the first timestamp keep showing the opening line instead of the last one.
+        return found ? currentPosition : 0;
     }
 
     private static List<int> BuildDisplayableIndexes(IReadOnlyList<LyricsLine> lines, string title, string artist)

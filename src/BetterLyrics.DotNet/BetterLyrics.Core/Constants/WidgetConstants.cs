@@ -17,4 +17,17 @@ public static class WidgetConstants
     public const string PlayPauseVerb = "toggle";
     public const string NextVerb = "next";
     public const string PreviousVerb = "prev";
+    public const string OpenVerb = "open";
+    public const string OpenUri = "betterlyrics://player";
+
+    /// <summary>
+    /// The main app rewrites the snapshot on this interval so the provider can distinguish
+    /// a running app from a crashed or closed one.
+    /// </summary>
+    public const int SnapshotHeartbeatMilliseconds = 15_000;
+
+    /// <summary>
+    /// Snapshots older than this are treated as stale and replaced with the idle card.
+    /// </summary>
+    public const int SnapshotStaleMilliseconds = 60_000;
 }

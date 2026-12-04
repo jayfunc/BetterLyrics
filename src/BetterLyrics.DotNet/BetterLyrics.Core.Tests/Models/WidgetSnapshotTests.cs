@@ -41,4 +41,28 @@ public sealed class WidgetSnapshotTests
 
         Assert.IsFalse(a.ContentEquals(b));
     }
+
+    [TestMethod]
+    public void ContentEquals_DetectsSecondContextLineChange()
+    {
+        var a = new WidgetSnapshot { SecondPreviousLyricLine = "older", SecondNextLyricLine = "later" };
+        var b = new WidgetSnapshot { SecondPreviousLyricLine = "other", SecondNextLyricLine = "later" };
+
+        Assert.IsFalse(a.ContentEquals(b));
+
+        b.SecondPreviousLyricLine = "older";
+        b.SecondNextLyricLine = "different";
+
+        Assert.IsFalse(a.ContentEquals(b));
+    }
+
+    [TestMethod]
+    public void IsStale_ComparesAgeAgainstMaxAge()
+    {
+        var snapshot = new WidgetSnapshot { UpdatedAtUnixMs = 10_000 };
+
+        Assert.IsFalse(snapshot.IsStale(40_000, 60_000));
+        Assert.IsTrue(snapshot.IsStale(80_000, 60_000));
+        Assert.IsTrue(new WidgetSnapshot().IsStale(1_000, 60_000));
+    }
 }

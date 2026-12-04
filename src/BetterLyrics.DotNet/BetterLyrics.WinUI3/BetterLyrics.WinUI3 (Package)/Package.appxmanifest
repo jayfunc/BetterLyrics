@@ -110,6 +110,7 @@
                                     <Definition Id="BetterLyrics_NowPlaying"
                                                 DisplayName="BetterLyrics"
                                                 Description="Synced lyrics and now playing from your music apps"
+                                                AdditionalInfoUri="betterlyrics://settings/LyricsWindowMgr"
                                                 AllowMultiple="true">
                                         <Capabilities>
                                             <Capability>
