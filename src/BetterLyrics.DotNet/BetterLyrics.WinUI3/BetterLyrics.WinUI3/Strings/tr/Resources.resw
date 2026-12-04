@@ -1134,6 +1134,11 @@
   <data name="WidgetSettingsControlAddToBoard.Header" xml:space="preserve"><value>Widget'ı ekle</value></data>
   <data name="WidgetSettingsControlAddToBoard.Description" xml:space="preserve"><value>Widget panosunu açmak için Win+W tuşlarına basın, ardından widget galerisinden BetterLyrics'i seçin.</value></data>
   <data name="WidgetNothingPlaying" xml:space="preserve"><value>Şu anda çalan bir şey yok</value></data>
+  <data name="SettingsPageVisualStyle.Text" xml:space="preserve"><value>Görsel stil</value></data>
+  <data name="SettingsPagePixelation.Header" xml:space="preserve"><value>Pikselleştirme</value></data>
+  <data name="SettingsPagePixelation.Description" xml:space="preserve"><value>Retro piksel görünümü için oynatma tuvalini düşük çözünürlükte işler</value></data>
+  <data name="SettingsPagePixelationBlockSize.Header" xml:space="preserve"><value>Piksel boyutu</value></data>
+  <data name="SettingsPagePixelationBlockSize.Description" xml:space="preserve"><value>Daha büyük değerler daha iri pikseller üretir</value></data>
   <data name="SettingsPagePaletteQuantization.Header" xml:space="preserve"><value>Palet nicelemesi</value></data>
   <data name="SettingsPagePaletteQuantization.Description" xml:space="preserve"><value>Retro görünüm için tuvali sınırlı sayıda renk seviyesine indirir</value></data>
   <data name="SettingsPageQuantizationLevels.Header" xml:space="preserve"><value>Renk seviyeleri</value></data>

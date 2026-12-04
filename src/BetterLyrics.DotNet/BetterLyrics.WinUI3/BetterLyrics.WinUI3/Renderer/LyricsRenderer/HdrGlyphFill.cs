@@ -9,7 +9,7 @@ using Windows.Foundation;
 
 namespace BetterLyrics.WinUI3.Renderer.LyricsRenderer;
 
-internal sealed class HdrGlyphFill : IDisposable
+internal sealed partial class HdrGlyphFill : IDisposable
 {
     private readonly ColorSourceEffect _white = new() { Color = Colors.White };
     private readonly CropEffect _playedMask;

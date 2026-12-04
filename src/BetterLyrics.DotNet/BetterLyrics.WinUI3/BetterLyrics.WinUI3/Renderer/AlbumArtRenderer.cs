@@ -429,7 +429,7 @@ public sealed partial class AlbumArtRenderer : EffectRendererBase, IDisposable
         layer = null;
     }
 
-    private sealed class CoverLayer : IDisposable
+    private sealed partial class CoverLayer : IDisposable
     {
         private readonly float _dpi;
         private readonly CanvasDevice _device;

@@ -29,7 +29,7 @@ public enum SongInfoAlignment
 /// 歌曲信息三行（标题 / 艺术家 / 专辑）的 Win2D 渲染。
 /// 与歌词共用 CanvasAnimatedControl 的帧率，偏移不吸附像素，保证与歌词一致的高帧率滚动。
 /// </summary>
-public sealed class SongInfoRenderer : IDisposable
+public sealed partial class SongInfoRenderer : IDisposable
 {
     // 与原 AutoScrollView 的默认 Spacing 保持一致
     private const float ItemSpacing = 20f;
@@ -353,7 +353,7 @@ public sealed class SongInfoRenderer : IDisposable
         public double OpacityTarget = 1;
     }
 
-    private sealed class RenderLine : IDisposable
+    private sealed partial class RenderLine : IDisposable
     {
         public CanvasTextLayout? Layout;
         public float TextWidth;

@@ -1293,7 +1293,7 @@ public partial class SmtcService : ObservableObject, ISmtcService
     /// <summary>
     /// 一次 FFmpeg 音源播放所需的全部资源，切歌/停止时统一释放。
     /// </summary>
-    private sealed class FFmpegPlaybackSource(
+    private sealed partial class FFmpegPlaybackSource(
         FFmpegMediaSource mediaSource,
         MediaPlaybackItem playbackItem,
         Stream stream,

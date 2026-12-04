@@ -16,7 +16,7 @@ internal enum TextEffectSlot
 /// <summary>
 /// 逐帧复用的裁剪/模糊/透明效果链，避免每帧为每行文字新建 Win2D 效果对象。
 /// </summary>
-internal sealed class CachedImageEffects : IDisposable
+internal sealed partial class CachedImageEffects : IDisposable
 {
     private readonly CropEffect _crop = new() { BorderMode = EffectBorderMode.Hard };
     private readonly GaussianBlurEffect _blur;

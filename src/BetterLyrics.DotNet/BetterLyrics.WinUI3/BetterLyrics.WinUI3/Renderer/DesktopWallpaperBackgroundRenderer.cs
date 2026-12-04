@@ -12,7 +12,7 @@ using Windows.UI;
 
 namespace BetterLyrics.WinUI3.Renderer;
 
-public class DesktopWallpaperBackgroundRenderer : IDisposable
+public partial class DesktopWallpaperBackgroundRenderer : IDisposable
 {
     private int _blurAmount;
     private int _loadVersion;

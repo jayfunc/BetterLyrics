@@ -12,7 +12,7 @@ using Windows.Graphics.DirectX;
 
 namespace BetterLyrics.WinUI3.Renderer;
 
-public sealed class VisualStyleRenderer : IDisposable
+public sealed partial class VisualStyleRenderer : IDisposable
 {
     private const int GrainTextureSize = 256;
 

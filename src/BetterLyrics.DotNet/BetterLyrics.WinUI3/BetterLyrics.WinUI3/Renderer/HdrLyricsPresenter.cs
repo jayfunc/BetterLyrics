@@ -14,7 +14,7 @@ using Windows.Graphics.DirectX;
 
 namespace BetterLyrics.WinUI3.Renderer;
 
-internal sealed class HdrLyricsPresenter : IDisposable
+internal sealed partial class HdrLyricsPresenter : IDisposable
 {
     // FP16 scRGB defines 1.0 as 80 nits on an HDR display.
     private const float ScRgbWhiteNits = 80;

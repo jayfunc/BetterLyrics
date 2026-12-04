@@ -15,7 +15,7 @@ namespace BetterLyrics.WinUI3.Widget;
 /// Widget provider activated by the Windows widgets host in a separate app process (see -Embedding).
 /// The process reads the playback snapshot published by the main app and pushes it to the widget board.
 /// </summary>
-public sealed class WidgetProvider : IWidgetProvider
+public sealed partial class WidgetProvider : IWidgetProvider
 {
     private sealed class RunningWidget
     {
