@@ -1169,6 +1169,8 @@
   <data name="SettingsPageVignette.Description" xml:space="preserve"><value>Затемняет края холста</value></data>
   <data name="SettingsPageChromaticAberration.Header" xml:space="preserve"><value>Хроматическая аберрация</value></data>
   <data name="SettingsPageChromaticAberration.Description" xml:space="preserve"><value>Разделяет красный и синий каналы, создавая ореол в стиле CRT</value></data>
+  <data name="SettingsPageVhsJitter.Header" xml:space="preserve"><value>Дрожание VHS</value></data>
+  <data name="SettingsPageVhsJitter.Description" xml:space="preserve"><value>Добавляет горизонтальное дрожание и бегущую полосу слежения в духе кассеты</value></data>
   <data name="SettingsPageColorGrade.Header" xml:space="preserve"><value>Цветокоррекция</value></data>
   <data name="SettingsPageColorGrade.Description" xml:space="preserve"><value>Накладывает тёплый, холодный, сепия или чёрно-белый фильтр</value></data>
   <data name="SettingsPageColorGradeStrength.Header" xml:space="preserve"><value>Сила фильтра</value></data>

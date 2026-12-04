@@ -393,6 +393,9 @@ public static class SettingSearchItemExtensions
         new SettingSearchItem { Uid = "SettingsPageChromaticAberration/Header", Section = SettingsSection.LyricsWindowMgr, Subsection = LyricsWindowManagerSettingsSection.VisualStyle },
         new SettingSearchItem { Uid = "SettingsPageStyleStrength/Header", Section = SettingsSection.LyricsWindowMgr, Subsection = LyricsWindowManagerSettingsSection.VisualStyle, ParentUid = "SettingsPageChromaticAberration/Header" },
 
+        new SettingSearchItem { Uid = "SettingsPageVhsJitter/Header", Section = SettingsSection.LyricsWindowMgr, Subsection = LyricsWindowManagerSettingsSection.VisualStyle },
+        new SettingSearchItem { Uid = "SettingsPageStyleStrength/Header", Section = SettingsSection.LyricsWindowMgr, Subsection = LyricsWindowManagerSettingsSection.VisualStyle, ParentUid = "SettingsPageVhsJitter/Header" },
+
         new SettingSearchItem { Uid = "SettingsPageFilmLook/Header", Section = SettingsSection.LyricsWindowMgr, Subsection = LyricsWindowManagerSettingsSection.VisualStyle },
         new SettingSearchItem { Uid = "SettingsPageStyleStrength/Header", Section = SettingsSection.LyricsWindowMgr, Subsection = LyricsWindowManagerSettingsSection.VisualStyle, ParentUid = "SettingsPageFilmLook/Header" },
         new SettingSearchItem { Uid = "SettingsPageFilmGrainSize/Header", Section = SettingsSection.LyricsWindowMgr, Subsection = LyricsWindowManagerSettingsSection.VisualStyle, ParentUid = "SettingsPageFilmLook/Header" },

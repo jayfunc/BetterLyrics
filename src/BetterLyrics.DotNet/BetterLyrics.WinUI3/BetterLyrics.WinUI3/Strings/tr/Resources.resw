@@ -1169,6 +1169,8 @@
   <data name="SettingsPageVignette.Description" xml:space="preserve"><value>Tuvalin kenarlarını karartır</value></data>
   <data name="SettingsPageChromaticAberration.Header" xml:space="preserve"><value>Renk sapması</value></data>
   <data name="SettingsPageChromaticAberration.Description" xml:space="preserve"><value>CRT benzeri renk saçaklanması için kırmızı ve mavi kanalları ayırır</value></data>
+  <data name="SettingsPageVhsJitter.Header" xml:space="preserve"><value>VHS titremesi</value></data>
+  <data name="SettingsPageVhsJitter.Description" xml:space="preserve"><value>Kaset tarzı yatay titreme ve kayan izleme bandı ekler</value></data>
   <data name="SettingsPageColorGrade.Header" xml:space="preserve"><value>Renk derecelendirme</value></data>
   <data name="SettingsPageColorGrade.Description" xml:space="preserve"><value>Sıcak, soğuk, sepya veya tek renk filtresi uygular</value></data>
   <data name="SettingsPageColorGradeStrength.Header" xml:space="preserve"><value>Filtre yoğunluğu</value></data>

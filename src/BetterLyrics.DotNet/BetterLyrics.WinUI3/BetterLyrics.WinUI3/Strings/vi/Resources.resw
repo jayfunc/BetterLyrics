@@ -1169,6 +1169,8 @@
   <data name="SettingsPageVignette.Description" xml:space="preserve"><value>Làm tối các cạnh khung hình</value></data>
   <data name="SettingsPageChromaticAberration.Header" xml:space="preserve"><value>Quang sai màu</value></data>
   <data name="SettingsPageChromaticAberration.Description" xml:space="preserve"><value>Tách kênh đỏ và xanh lam để tạo viền màu kiểu CRT</value></data>
+  <data name="SettingsPageVhsJitter.Header" xml:space="preserve"><value>Rung VHS</value></data>
+  <data name="SettingsPageVhsJitter.Description" xml:space="preserve"><value>Thêm rung ngang và dải theo dõi cuộn kiểu băng từ</value></data>
   <data name="SettingsPageColorGrade.Header" xml:space="preserve"><value>Chỉnh màu</value></data>
   <data name="SettingsPageColorGrade.Description" xml:space="preserve"><value>Áp dụng bộ lọc ấm, lạnh, nâu đỏ hoặc đơn sắc</value></data>
   <data name="SettingsPageColorGradeStrength.Header" xml:space="preserve"><value>Độ mạnh bộ lọc</value></data>

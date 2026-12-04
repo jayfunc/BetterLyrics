@@ -1169,6 +1169,8 @@
   <data name="SettingsPageVignette.Description" xml:space="preserve"><value>压暗画面边缘</value></data>
   <data name="SettingsPageChromaticAberration.Header" xml:space="preserve"><value>色差</value></data>
   <data name="SettingsPageChromaticAberration.Description" xml:space="preserve"><value>错开红蓝通道，产生类 CRT 的彩色边缘</value></data>
+  <data name="SettingsPageVhsJitter.Header" xml:space="preserve"><value>VHS 抖动</value></data>
+  <data name="SettingsPageVhsJitter.Description" xml:space="preserve"><value>模拟磁带的横向抖动与滚动跟踪色带</value></data>
   <data name="SettingsPageColorGrade.Header" xml:space="preserve"><value>色彩滤镜</value></data>
   <data name="SettingsPageColorGrade.Description" xml:space="preserve"><value>叠加暖色、冷色、怀旧或黑白滤镜</value></data>
   <data name="SettingsPageColorGradeStrength.Header" xml:space="preserve"><value>滤镜强度</value></data>

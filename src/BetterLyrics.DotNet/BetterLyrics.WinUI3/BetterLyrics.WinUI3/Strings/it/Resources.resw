@@ -1169,6 +1169,8 @@
   <data name="SettingsPageVignette.Description" xml:space="preserve"><value>Scurisce i bordi della tela</value></data>
   <data name="SettingsPageChromaticAberration.Header" xml:space="preserve"><value>Aberrazione cromatica</value></data>
   <data name="SettingsPageChromaticAberration.Description" xml:space="preserve"><value>Separa i canali rosso e blu per un alone cromatico in stile CRT</value></data>
+  <data name="SettingsPageVhsJitter.Header" xml:space="preserve"><value>Tremolio VHS</value></data>
+  <data name="SettingsPageVhsJitter.Description" xml:space="preserve"><value>Aggiunge un tremolio orizzontale e una banda di tracking scorrevole in stile nastro</value></data>
   <data name="SettingsPageColorGrade.Header" xml:space="preserve"><value>Color grading</value></data>
   <data name="SettingsPageColorGrade.Description" xml:space="preserve"><value>Applica un filtro caldo, freddo, seppia o monocromatico</value></data>
   <data name="SettingsPageColorGradeStrength.Header" xml:space="preserve"><value>Intensità del filtro</value></data>

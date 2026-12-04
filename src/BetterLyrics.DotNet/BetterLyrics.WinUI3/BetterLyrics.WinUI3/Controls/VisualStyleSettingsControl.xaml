@@ -113,6 +113,21 @@
                         </controls:SettingsExpander.Items>
                     </controls:SettingsExpander>
 
+                    <controls:SettingsExpander x:Uid="SettingsPageVhsJitter" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE714;}">
+                        <ToggleSwitch IsOn="{x:Bind VisualStyleSettings.IsVhsJitterEnabled, Mode=TwoWay}" />
+                        <controls:SettingsExpander.Items>
+                            <controls:SettingsCard x:Uid="SettingsPageStyleStrength" IsEnabled="{x:Bind VisualStyleSettings.IsVhsJitterEnabled, Mode=OneWay}">
+                                <uc:ExtendedSlider
+                                    Default="45"
+                                    Frequency="1"
+                                    Maximum="100"
+                                    Minimum="0"
+                                    Unit="%"
+                                    Value="{x:Bind VisualStyleSettings.VhsJitterStrength, Mode=TwoWay}" />
+                            </controls:SettingsCard>
+                        </controls:SettingsExpander.Items>
+                    </controls:SettingsExpander>
+
                     <controls:SettingsExpander x:Uid="SettingsPageFilmLook" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE714;}">
                         <ToggleSwitch IsOn="{x:Bind VisualStyleSettings.IsFilmGrainEnabled, Mode=TwoWay}" />
                         <controls:SettingsExpander.Items>

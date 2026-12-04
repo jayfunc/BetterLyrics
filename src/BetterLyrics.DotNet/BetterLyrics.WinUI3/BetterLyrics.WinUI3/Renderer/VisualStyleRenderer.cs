@@ -16,32 +16,33 @@ namespace BetterLyrics.WinUI3.Renderer;
 
 public sealed partial class VisualStyleRenderer : IDisposable
 {
-    private const int ScanlinePeriodPixels = 3;
     private const float MaxAberrationOffsetDip = 4f;
-    private const float MaxCurvatureCoefficient = 0.08f;
-    private const int CurvatureMapLongSide = 192;
+
+    // Curvature is applied in a circular radius normalized by the short side so wide
+    // canvases bend like a round tube instead of an ellipse stretched with the aspect ratio.
+    private const float MaxCurvatureCoefficient = 0.04f;
+    private const float MaxCurvatureRadiusSq = 4.2f;
+    private const float MaxVhsJitterDip = 3f;
+    private const int WarpMapLongSide = 192;
 
     private CanvasRenderTarget? _sceneTarget;
     private CanvasRenderTarget? _aberrationTarget;
     private CanvasRenderTarget? _styleTarget;
-    private CanvasRenderTarget? _curvatureTarget;
+    private CanvasRenderTarget? _warpTarget;
 
     private PixelShaderEffect<SceneStyleEffect>? _styleEffect;
     private ColorMatrixEffect? _redChannelEffect;
     private ColorMatrixEffect? _greenChannelEffect;
     private ColorMatrixEffect? _blueChannelEffect;
 
-    private DisplacementMapEffect? _curvatureEffect;
-    private CanvasBitmap? _curvatureMap;
-    private float _curvatureMapWidth;
-    private float _curvatureMapHeight;
+    private DisplacementMapEffect? _warpDisplacement;
+    private CanvasBitmap? _warpMap;
+    private float _warpMapWidth;
+    private float _warpMapHeight;
+    private bool _warpMapHasJitter;
 
     private CanvasImageBrush? _sceneMaskBrush;
     private CanvasBitmap? _sceneMaskSource;
-
-    private CanvasBitmap? _scanlineTexture;
-    private CanvasImageBrush? _scanlineBrush;
-    private float _scanlineScale;
 
     private CanvasRadialGradientBrush? _vignetteBrush;
     private float _vignetteWidth;
@@ -58,15 +59,11 @@ public sealed partial class VisualStyleRenderer : IDisposable
         _greenChannelEffect = null;
         _blueChannelEffect?.Dispose();
         _blueChannelEffect = null;
-        _curvatureEffect?.Dispose();
-        _curvatureEffect = null;
-        _curvatureMap?.Dispose();
-        _curvatureMap = null;
-        _scanlineTexture?.Dispose();
-        _scanlineTexture = null;
-        _scanlineBrush?.Dispose();
-        _scanlineBrush = null;
-        _scanlineScale = 0f;
+        _warpDisplacement?.Dispose();
+        _warpDisplacement = null;
+        _warpMap?.Dispose();
+        _warpMap = null;
+        _warpMapHasJitter = false;
         _sceneMaskBrush?.Dispose();
         _sceneMaskBrush = null;
         _sceneMaskSource = null;
@@ -78,23 +75,26 @@ public sealed partial class VisualStyleRenderer : IDisposable
         _aberrationTarget = null;
         _styleTarget?.Dispose();
         _styleTarget = null;
-        _curvatureTarget?.Dispose();
-        _curvatureTarget = null;
+        _warpTarget?.Dispose();
+        _warpTarget = null;
     }
 
     public void Dispose() => ResetDeviceResources();
 
     /// <summary>
-    /// Renders the scene offscreen, applies pixelation, chromatic aberration and the combined
-    /// color/quantization/grain pass, then draws it back with optional scanline and vignette
-    /// overlays. Overlays are masked by the scene alpha so transparent window areas keep
-    /// showing the desktop untouched.
+    /// Renders the scene offscreen, applies pixelation, chromatic aberration, the combined
+    /// color/quantization/grain/scanline pass and CRT/VHS warping, then draws it back with an
+    /// optional vignette. Overlays are masked by the scene alpha so transparent window areas
+    /// keep showing the desktop untouched.
     /// </summary>
     public void Draw(ICanvasAnimatedControl sender, CanvasDrawingSession ds, Rect bounds, VisualStyleSettings style,
         Action<CanvasDrawingSession> drawScene)
     {
         var block = style.IsPixelationEnabled ? Math.Clamp(style.PixelationBlockSize, 2, 16) : 1;
-        var sceneDpi = 96f / block;
+
+        // Without pixelation the scene target must match the canvas DPI, otherwise the whole
+        // frame is rendered at 96 DPI and upscaled on high-DPI displays.
+        var sceneDpi = block > 1 ? 96f / block : (float)sender.Dpi;
 
         var scene = EnsureTarget(sender, ref _sceneTarget, bounds, sceneDpi);
         using (var sceneDs = scene.CreateDrawingSession())
@@ -117,9 +117,18 @@ public sealed partial class VisualStyleRenderer : IDisposable
             DisposeTarget(ref _aberrationTarget);
         }
 
+        var scanlineAlpha = style.IsScanlineEnabled
+            ? Math.Clamp(style.ScanlineStrength, 0, 100) / 100f * 0.45f
+            : 0f;
+        var vhsAmount = style.IsVhsJitterEnabled
+            ? Math.Clamp(style.VhsJitterStrength, 0, 100) / 100f
+            : 0f;
+
         var hasStylePass = style.IsPaletteQuantizationEnabled ||
                            style.IsFilmGrainEnabled ||
-                           style.ColorGrade != ColorGradeType.None;
+                           style.ColorGrade != ColorGradeType.None ||
+                           scanlineAlpha > 0f ||
+                           vhsAmount > 0f;
         if (hasStylePass)
         {
             var styled = EnsureTarget(sender, ref _styleTarget, bounds, sceneDpi);
@@ -131,7 +140,13 @@ public sealed partial class VisualStyleRenderer : IDisposable
                 Math.Clamp(style.ColorGradeStrength, 0, 100) / 100f,
                 style.IsFilmGrainEnabled ? Math.Clamp(style.FilmGrainStrength, 0, 100) / 100f : 0f,
                 Math.Clamp(style.FilmGrainSize, 1, 8),
-                GetGrainSeed());
+                GetGrainSeed(),
+                scanlineAlpha,
+                GetScanlinePhase(style.ScanlineDriftSpeed),
+                96f / sceneDpi,
+                vhsAmount,
+                (float)(Environment.TickCount64 % 8000L) / 8000f,
+                (float)bounds.Height);
             _styleEffect.Sources[0] = source;
 
             using (var styleDs = styled.CreateDrawingSession())
@@ -147,31 +162,27 @@ public sealed partial class VisualStyleRenderer : IDisposable
             DisposeTarget(ref _styleTarget);
         }
 
-        if (style.IsCrtCurvatureEnabled && style.CrtCurvatureStrength > 0)
+        var hasWarp = (style.IsCrtCurvatureEnabled && style.CrtCurvatureStrength > 0) || vhsAmount > 0f;
+        if (hasWarp)
         {
-            var curved = EnsureTarget(sender, ref _curvatureTarget, bounds, sceneDpi);
-            DrawCrtCurvature(sender, source, curved, (float)bounds.Width, (float)bounds.Height,
-                style.CrtCurvatureStrength);
-            source = curved;
+            var warped = EnsureTarget(sender, ref _warpTarget, bounds, sceneDpi);
+            DrawSceneWarp(sender, source, warped, bounds, style, vhsAmount);
+            source = warped;
         }
         else
         {
-            DisposeTarget(ref _curvatureTarget);
+            DisposeTarget(ref _warpTarget);
         }
 
         ds.DrawImage(source, bounds, source.Bounds, 1f, CanvasImageInterpolation.NearestNeighbor);
 
-        if (!style.IsScanlineEnabled && !style.IsVignetteEnabled)
+        if (!style.IsVignetteEnabled)
             return;
 
         var maskBrush = EnsureSceneMask(sender, source);
         using (ds.CreateLayer(maskBrush))
         {
-            if (style.IsScanlineEnabled)
-                DrawScanlines(sender, ds, bounds, style.ScanlineStrength, style.ScanlineDriftSpeed);
-
-            if (style.IsVignetteEnabled)
-                DrawVignette(sender, ds, bounds, style.VignetteStrength);
+            DrawVignette(sender, ds, bounds, style.VignetteStrength);
         }
     }
 
@@ -200,6 +211,12 @@ public sealed partial class VisualStyleRenderer : IDisposable
 
     // Grain should move at a film-like cadence instead of changing every frame at the canvas refresh rate.
     private static float GetGrainSeed() => Environment.TickCount64 / 41;
+
+    private static float GetScanlinePhase(int driftSpeed)
+    {
+        if (driftSpeed <= 0) return 0f;
+        return (float)(Environment.TickCount64 / 1000.0 * driftSpeed % 3.0);
+    }
 
     private void DrawChromaticAberration(CanvasBitmap source, CanvasRenderTarget target, float offsetDip)
     {
@@ -254,76 +271,6 @@ public sealed partial class VisualStyleRenderer : IDisposable
         };
     }
 
-    private void DrawCrtCurvature(ICanvasResourceCreator sender, CanvasBitmap source, CanvasRenderTarget target,
-        float width, float height, int strength)
-    {
-        if (_curvatureMap == null ||
-            Math.Abs(_curvatureMapWidth - width) > 0.5 ||
-            Math.Abs(_curvatureMapHeight - height) > 0.5)
-        {
-            _curvatureMap?.Dispose();
-            _curvatureMap = CreateCurvatureMap(sender, width, height);
-            _curvatureMapWidth = width;
-            _curvatureMapHeight = height;
-        }
-
-        _curvatureEffect ??= new DisplacementMapEffect
-        {
-            XChannelSelect = EffectChannelSelect.Red,
-            YChannelSelect = EffectChannelSelect.Green
-        };
-        _curvatureEffect.Source = source;
-        _curvatureEffect.Displacement = _curvatureMap;
-
-        // The map stores normalized offsets for the maximum coefficient, so Amount alone
-        // scales the distortion: displaced dot(p, p) * k with k up to MaxCurvatureCoefficient.
-        _curvatureEffect.Amount = 2f * (Math.Clamp(strength, 0, 100) / 100f) * MaxCurvatureCoefficient *
-                                  Math.Max(width, height);
-
-        using var tds = target.CreateDrawingSession();
-        tds.Clear(Colors.Transparent);
-
-        // Map the effect output 1:1 onto the canvas. The effect's soft border expands its own
-        // bounds, so relying on the natural size placement could shift the whole frame.
-        var rect = new Rect(0, 0, width, height);
-        tds.DrawImage(_curvatureEffect, rect, rect, 1f, CanvasImageInterpolation.Linear);
-    }
-
-    private static CanvasBitmap CreateCurvatureMap(ICanvasResourceCreator sender, float width, float height)
-    {
-        var pixelWidth = width >= height
-            ? CurvatureMapLongSide
-            : Math.Max(2, (int)Math.Round(CurvatureMapLongSide * width / height));
-        var pixelHeight = height >= width
-            ? CurvatureMapLongSide
-            : Math.Max(2, (int)Math.Round(CurvatureMapLongSide * height / width));
-        var dpi = 96f * pixelWidth / width;
-        var maxDim = Math.Max(width, height);
-        var bytes = new byte[pixelWidth * pixelHeight * 4];
-
-        for (var y = 0; y < pixelHeight; y++)
-        {
-            var py = 2f * (y + 0.5f) / pixelHeight - 1f;
-            for (var x = 0; x < pixelWidth; x++)
-            {
-                var px = 2f * (x + 0.5f) / pixelWidth - 1f;
-                var squaredRadius = px * px + py * py;
-
-                var mapX = 0.5f + 0.25f * px * squaredRadius * width / maxDim;
-                var mapY = 0.5f + 0.25f * py * squaredRadius * height / maxDim;
-
-                var offset = (y * pixelWidth + x) * 4;
-                bytes[offset] = 128;
-                bytes[offset + 1] = (byte)Math.Round(Math.Clamp(mapY, 0f, 1f) * 255f);
-                bytes[offset + 2] = (byte)Math.Round(Math.Clamp(mapX, 0f, 1f) * 255f);
-                bytes[offset + 3] = 255;
-            }
-        }
-
-        return CanvasBitmap.CreateFromBytes(sender, bytes, pixelWidth, pixelHeight,
-            DirectXPixelFormat.B8G8R8A8UIntNormalized, dpi);
-    }
-
     private CanvasImageBrush EnsureSceneMask(ICanvasResourceCreator sender, CanvasBitmap source)
     {
         if (!ReferenceEquals(_sceneMaskSource, source))
@@ -340,57 +287,123 @@ public sealed partial class VisualStyleRenderer : IDisposable
         return _sceneMaskBrush!;
     }
 
-    private void DrawScanlines(ICanvasAnimatedControl sender, CanvasDrawingSession ds, Rect bounds,
-        int strength, int driftSpeed)
+    private void DrawSceneWarp(ICanvasResourceCreator sender, CanvasBitmap source, CanvasRenderTarget target,
+        Rect bounds, VisualStyleSettings style, float vhsAmount)
     {
-        var alpha = Math.Clamp(strength, 0, 100) / 100f * 0.45f;
-        if (alpha <= 0) return;
+        var width = (float)bounds.Width;
+        var height = (float)bounds.Height;
+        if (width <= 0.5f || height <= 0.5f) return;
 
-        var scale = Math.Max(1f, sender.Dpi / 96f);
-        if (_scanlineBrush == null || Math.Abs(_scanlineScale - scale) > 0.001f)
+        var minDim = Math.Min(width, height);
+        var halfShort = minDim * 0.5f;
+        var cornerRadiusSq = Math.Min((width * width + height * height) / (minDim * minDim),
+            MaxCurvatureRadiusSq);
+        var curvature = style.IsCrtCurvatureEnabled
+            ? Math.Clamp(style.CrtCurvatureStrength, 0, 100) / 100f * MaxCurvatureCoefficient
+            : 0f;
+        var jitterMax = vhsAmount * MaxVhsJitterDip;
+
+        var maxDisp = UpdateWarpMap(sender, width, height, halfShort, cornerRadiusSq, curvature, jitterMax);
+        if (maxDisp <= 0.0001f) return;
+
+        _warpDisplacement ??= new DisplacementMapEffect
         {
-            _scanlineBrush?.Dispose();
-            _scanlineTexture?.Dispose();
-            _scanlineTexture = CreateScanlineTexture(sender);
-            _scanlineBrush = new CanvasImageBrush(sender, _scanlineTexture)
-            {
-                ExtendX = CanvasEdgeBehavior.Wrap,
-                ExtendY = CanvasEdgeBehavior.Wrap,
-                Interpolation = CanvasImageInterpolation.NearestNeighbor
-            };
-            _scanlineScale = scale;
-        }
+            XChannelSelect = EffectChannelSelect.Red,
+            YChannelSelect = EffectChannelSelect.Green
+        };
+        _warpDisplacement.Source = source;
+        _warpDisplacement.Displacement = _warpMap;
+        _warpDisplacement.Amount = 2f * maxDisp;
 
-        _scanlineBrush.Opacity = alpha;
+        using var tds = target.CreateDrawingSession();
+        tds.Clear(Colors.Transparent);
 
-        // Phase is measured in device pixels so the 1px line stays crisp and the wrapped
-        // pattern does not jump when it rolls over the 3px period.
-        var phase = 0f;
-        if (driftSpeed > 0)
-        {
-            var seconds = Environment.TickCount64 / 1000.0;
-            phase = (float)(seconds * driftSpeed % ScanlinePeriodPixels);
-        }
-
-        _scanlineBrush.Transform =
-            Matrix3x2.CreateScale(1f / scale) *
-            Matrix3x2.CreateTranslation(0f, phase / scale);
-
-        ds.FillRectangle(bounds, _scanlineBrush);
+        // Map the effect output 1:1 onto the canvas. The effect's soft border expands its own
+        // bounds, so relying on the natural size placement could shift the whole frame.
+        var rect = new Rect(0, 0, width, height);
+        tds.DrawImage(_warpDisplacement, rect, rect, 1f, CanvasImageInterpolation.Linear);
     }
 
-    private static CanvasBitmap CreateScanlineTexture(ICanvasResourceCreator sender)
+    /// <summary>
+    /// Rebuilds the low-resolution displacement map. The static curvature field only depends on
+    /// the canvas size, so it is reused until the size changes; VHS jitter makes the map animate
+    /// and therefore refreshes every frame while it is enabled.
+    /// </summary>
+    private float UpdateWarpMap(ICanvasResourceCreator sender, float width, float height, float halfShort,
+        float cornerRadiusSq, float curvature, float jitterMax)
     {
-        const int width = 4;
-        const int height = ScanlinePeriodPixels;
-        var bytes = new byte[width * height * 4];
+        var maxDim = Math.Max(width, height);
+        var maxDisp = curvature * maxDim * 0.5f * cornerRadiusSq + jitterMax;
 
-        // One opaque black row followed by transparent rows; brush opacity controls strength.
-        for (var x = 0; x < width; x++)
-            bytes[x * 4 + 3] = 255;
+        var pixelWidth = width >= height
+            ? WarpMapLongSide
+            : Math.Max(2, (int)Math.Round(WarpMapLongSide * width / height));
+        var pixelHeight = height >= width
+            ? WarpMapLongSide
+            : Math.Max(2, (int)Math.Round(WarpMapLongSide * height / width));
 
-        return CanvasBitmap.CreateFromBytes(sender, bytes, width, height,
-            DirectXPixelFormat.B8G8R8A8UIntNormalized);
+        var needRebuild = _warpMap == null ||
+                          Math.Abs(_warpMapWidth - width) > 0.5f ||
+                          Math.Abs(_warpMapHeight - height) > 0.5f;
+        if (!needRebuild && jitterMax <= 0f && !_warpMapHasJitter) return maxDisp;
+
+        var bytes = new byte[pixelWidth * pixelHeight * 4];
+        var seed = GetGrainSeed();
+        var seconds = (float)(Environment.TickCount64 % 3600000L) / 1000f;
+        var denominator = 2f * maxDisp;
+
+        for (var y = 0; y < pixelHeight; y++)
+        {
+            var dy0 = ((y + 0.5f) / pixelHeight - 0.5f) * height;
+
+            var jitter = 0f;
+            if (jitterMax > 0f)
+            {
+                var rowNoise = Hash(y * 0.618f + seed * 3.17f) * 2f - 1f;
+                var wave = MathF.Sin(dy0 * 0.045f + seconds * 1.7f);
+                jitter = (wave * 0.6f + rowNoise * 0.4f) * jitterMax;
+            }
+
+            for (var x = 0; x < pixelWidth; x++)
+            {
+                var dx0 = ((x + 0.5f) / pixelWidth - 0.5f) * width;
+                var radiusSq = Math.Min((dx0 * dx0 + dy0 * dy0) / (halfShort * halfShort),
+                    MaxCurvatureRadiusSq);
+                var curveX = curvature * dx0 * radiusSq;
+                var curveY = curvature * dy0 * radiusSq;
+
+                var offset = (y * pixelWidth + x) * 4;
+                bytes[offset] = 128;
+                bytes[offset + 1] = (byte)Math.Round(
+                    Math.Clamp(0.5f + curveY / denominator, 0f, 1f) * 255f);
+                bytes[offset + 2] = (byte)Math.Round(
+                    Math.Clamp(0.5f + (curveX + jitter) / denominator, 0f, 1f) * 255f);
+                bytes[offset + 3] = 255;
+            }
+        }
+
+        if (needRebuild)
+        {
+            _warpMap?.Dispose();
+            var dpi = 96f * pixelWidth / width;
+            _warpMap = CanvasBitmap.CreateFromBytes(sender, bytes, pixelWidth, pixelHeight,
+                DirectXPixelFormat.B8G8R8A8UIntNormalized, dpi);
+            _warpMapWidth = width;
+            _warpMapHeight = height;
+        }
+        else
+        {
+            _warpMap!.SetPixelBytes(bytes);
+        }
+
+        _warpMapHasJitter = jitterMax > 0f;
+        return maxDisp;
+    }
+
+    private static float Hash(float value)
+    {
+        var f = MathF.Sin(value * 12.9898f) * 43758.5453f;
+        return f - MathF.Floor(f);
     }
 
     private void DrawVignette(ICanvasAnimatedControl sender, CanvasDrawingSession ds, Rect bounds, int strength)

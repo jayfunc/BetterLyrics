@@ -3105,6 +3105,8 @@
   <data name="SettingsPageVignette.Description" xml:space="preserve"><value>Darkens the edges of the canvas</value></data>
   <data name="SettingsPageChromaticAberration.Header" xml:space="preserve"><value>Chromatic aberration</value></data>
   <data name="SettingsPageChromaticAberration.Description" xml:space="preserve"><value>Separates the red and blue channels for a CRT-like color fringe</value></data>
+  <data name="SettingsPageVhsJitter.Header" xml:space="preserve"><value>VHS jitter</value></data>
+  <data name="SettingsPageVhsJitter.Description" xml:space="preserve"><value>Adds tape-style horizontal wobble and a rolling tracking band</value></data>
   <data name="SettingsPageColorGrade.Header" xml:space="preserve"><value>Color grade</value></data>
   <data name="SettingsPageColorGrade.Description" xml:space="preserve"><value>Applies a warm, cool, sepia or monochrome color filter</value></data>
   <data name="SettingsPageColorGradeStrength.Header" xml:space="preserve"><value>Filter strength</value></data>

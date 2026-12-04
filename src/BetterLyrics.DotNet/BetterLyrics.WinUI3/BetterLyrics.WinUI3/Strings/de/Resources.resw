@@ -1169,6 +1169,8 @@
   <data name="SettingsPageVignette.Description" xml:space="preserve"><value>Dunkelt die Ränder der Leinwand ab</value></data>
   <data name="SettingsPageChromaticAberration.Header" xml:space="preserve"><value>Chromatische Aberration</value></data>
   <data name="SettingsPageChromaticAberration.Description" xml:space="preserve"><value>Trennt Rot- und Blaukanal für einen CRT-artigen Farbsaum</value></data>
+  <data name="SettingsPageVhsJitter.Header" xml:space="preserve"><value>VHS-Zittern</value></data>
+  <data name="SettingsPageVhsJitter.Description" xml:space="preserve"><value>Fügt bandartiges horizontales Zittern und ein wanderndes Tracking-Band hinzu</value></data>
   <data name="SettingsPageColorGrade.Header" xml:space="preserve"><value>Farbfilter</value></data>
   <data name="SettingsPageColorGrade.Description" xml:space="preserve"><value>Wendet einen warmen, kühlen, Sepia- oder Monochromfilter an</value></data>
   <data name="SettingsPageColorGradeStrength.Header" xml:space="preserve"><value>Filterstärke</value></data>

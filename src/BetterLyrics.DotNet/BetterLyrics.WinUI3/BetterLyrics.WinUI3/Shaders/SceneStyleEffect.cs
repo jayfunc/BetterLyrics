@@ -5,9 +5,9 @@ namespace BetterLyrics.WinUI3.Shaders;
 
 /// <summary>
 /// Combined per-pixel scene styling: color grade, palette quantization with optional ordered
-/// dithering, and luminance-weighted film grain. Colors are unpremultiplied before processing
-/// so transparent pixels stay untouched and HDR highlights (values above 1) survive the pass.
-/// A zero amount disables each individual stage.
+/// dithering, luminance-weighted film grain, CRT scanlines and a rolling VHS tracking band.
+/// Colors are unpremultiplied before processing so transparent pixels stay untouched and HDR
+/// highlights (values above 1) survive the pass. A zero amount disables each individual stage.
 /// </summary>
 [D2DInputCount(1)]
 [D2DRequiresScenePosition]
@@ -20,7 +20,13 @@ public readonly partial struct SceneStyleEffect(
     float gradeAmount,
     float grainAmount,
     float grainSize,
-    float grainSeed) : ID2D1PixelShader
+    float grainSeed,
+    float scanlineAlpha,
+    float scanlinePhase,
+    float scanlinePixelSize,
+    float vhsAmount,
+    float vhsBandCenter,
+    float sceneHeight) : ID2D1PixelShader
 {
     // Recursive 4x4 Bayer matrix: M2 = [[0,2],[3,1]], M4 = 4 * M2(lo) + M2(hi).
     private float Bayer2(int x, int y)
@@ -85,6 +91,27 @@ public readonly partial struct SceneStyleEffect(
             var cell = Hlsl.Floor(scene / grainSize);
             var noise = Hash(cell + new float2(grainSeed, grainSeed * 0.618f)) * 2f - 1f;
             rgb += noise * (grainAmount * 0.22f) * weight;
+        }
+
+        if (scanlineAlpha > 0f)
+        {
+            // Lines are authored in target pixels so they stay 1px at any DPI and become
+            // block-sized when pixelation is enabled, matching the rest of the frame.
+            var yPixels = scene.Y / scanlinePixelSize - scanlinePhase;
+            var lineT = yPixels - Hlsl.Floor(yPixels / 3f) * 3f;
+            var lineMask = 1f - Hlsl.Step(1f, lineT);
+            rgb *= 1f - scanlineAlpha * lineMask;
+        }
+
+        if (vhsAmount > 0f && sceneHeight > 0f)
+        {
+            var t = Hlsl.Saturate(scene.Y / sceneHeight);
+            var distance = Hlsl.Abs(t - vhsBandCenter);
+            distance = Hlsl.Min(distance, 1f - distance);
+            var band = 1f - Hlsl.SmoothStep(0.015f, 0.09f, distance);
+
+            // Slight overall dimming with a brighter rolling band, like a tape tracking error.
+            rgb *= 1f - 0.04f * vhsAmount + band * 0.1f * vhsAmount;
         }
 
         return new float4(Hlsl.Max(rgb, 0f) * alpha, alpha);

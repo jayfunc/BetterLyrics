@@ -1169,6 +1169,8 @@
   <data name="SettingsPageVignette.Description" xml:space="preserve"><value>화면 가장자리를 어둡게 합니다</value></data>
   <data name="SettingsPageChromaticAberration.Header" xml:space="preserve"><value>색수차</value></data>
   <data name="SettingsPageChromaticAberration.Description" xml:space="preserve"><value>빨강·파랑 채널을 어긋나게 해 CRT 같은 색 번짐을 만듭니다</value></data>
+  <data name="SettingsPageVhsJitter.Header" xml:space="preserve"><value>VHS 지터</value></data>
+  <data name="SettingsPageVhsJitter.Description" xml:space="preserve"><value>테이프 같은 가로 흔들림과 흐르는 트래킹 띠를 추가합니다</value></data>
   <data name="SettingsPageColorGrade.Header" xml:space="preserve"><value>컬러 그레이딩</value></data>
   <data name="SettingsPageColorGrade.Description" xml:space="preserve"><value>따뜻한 색, 차가운 색, 세피아, 흑백 필터를 적용합니다</value></data>
   <data name="SettingsPageColorGradeStrength.Header" xml:space="preserve"><value>필터 강도</value></data>

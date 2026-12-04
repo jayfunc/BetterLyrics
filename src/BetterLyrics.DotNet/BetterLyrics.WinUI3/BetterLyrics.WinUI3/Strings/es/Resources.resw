@@ -1169,6 +1169,8 @@
   <data name="SettingsPageVignette.Description" xml:space="preserve"><value>Oscurece los bordes del lienzo</value></data>
   <data name="SettingsPageChromaticAberration.Header" xml:space="preserve"><value>Aberración cromática</value></data>
   <data name="SettingsPageChromaticAberration.Description" xml:space="preserve"><value>Separa los canales rojo y azul para un borde de color tipo CRT</value></data>
+  <data name="SettingsPageVhsJitter.Header" xml:space="preserve"><value>Vibración VHS</value></data>
+  <data name="SettingsPageVhsJitter.Description" xml:space="preserve"><value>Añade un temblor horizontal y una banda de seguimiento desplazante estilo cinta</value></data>
   <data name="SettingsPageColorGrade.Header" xml:space="preserve"><value>Corrección de color</value></data>
   <data name="SettingsPageColorGrade.Description" xml:space="preserve"><value>Aplica un filtro cálido, frío, sepia o monocromo</value></data>
   <data name="SettingsPageColorGradeStrength.Header" xml:space="preserve"><value>Intensidad del filtro</value></data>

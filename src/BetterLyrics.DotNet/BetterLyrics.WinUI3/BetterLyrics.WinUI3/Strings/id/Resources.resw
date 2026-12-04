@@ -1169,6 +1169,8 @@
   <data name="SettingsPageVignette.Description" xml:space="preserve"><value>Menggelapkan tepi kanvas</value></data>
   <data name="SettingsPageChromaticAberration.Header" xml:space="preserve"><value>Aberasi kromatik</value></data>
   <data name="SettingsPageChromaticAberration.Description" xml:space="preserve"><value>Memisahkan kanal merah dan biru untuk pinggiran warna ala CRT</value></data>
+  <data name="SettingsPageVhsJitter.Header" xml:space="preserve"><value>Getaran VHS</value></data>
+  <data name="SettingsPageVhsJitter.Description" xml:space="preserve"><value>Menambahkan goyangan horizontal dan pita pelacakan bergulir ala kaset</value></data>
   <data name="SettingsPageColorGrade.Header" xml:space="preserve"><value>Koreksi warna</value></data>
   <data name="SettingsPageColorGrade.Description" xml:space="preserve"><value>Menerapkan filter hangat, dingin, sepia, atau monokrom</value></data>
   <data name="SettingsPageColorGradeStrength.Header" xml:space="preserve"><value>Kekuatan filter</value></data>

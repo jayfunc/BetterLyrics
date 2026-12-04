@@ -1169,6 +1169,8 @@
   <data name="SettingsPageVignette.Description" xml:space="preserve"><value>يعتّم حواف اللوحة</value></data>
   <data name="SettingsPageChromaticAberration.Header" xml:space="preserve"><value>الانحراف اللوني</value></data>
   <data name="SettingsPageChromaticAberration.Description" xml:space="preserve"><value>يفصل القناتين الحمراء والزرقاء لإحداث هالة لونية بأسلوب CRT</value></data>
+  <data name="SettingsPageVhsJitter.Header" xml:space="preserve"><value>اهتزاز VHS</value></data>
+  <data name="SettingsPageVhsJitter.Description" xml:space="preserve"><value>يضيف اهتزازًا أفقيًا وشريط تتبع متدحرجًا بأسلوب الأشرطة</value></data>
   <data name="SettingsPageColorGrade.Header" xml:space="preserve"><value>تدريج الألوان</value></data>
   <data name="SettingsPageColorGrade.Description" xml:space="preserve"><value>يطبّق مرشحًا دافئًا أو باردًا أو سيبيا أو أحادي اللون</value></data>
   <data name="SettingsPageColorGradeStrength.Header" xml:space="preserve"><value>شدة المرشح</value></data>

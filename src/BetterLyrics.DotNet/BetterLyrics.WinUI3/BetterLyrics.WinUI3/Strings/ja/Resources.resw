@@ -1169,6 +1169,8 @@
   <data name="SettingsPageVignette.Description" xml:space="preserve"><value>画面の四隅を暗くします</value></data>
   <data name="SettingsPageChromaticAberration.Header" xml:space="preserve"><value>色収差</value></data>
   <data name="SettingsPageChromaticAberration.Description" xml:space="preserve"><value>赤と青のチャンネルをずらして CRT 風の色ずれを作ります</value></data>
+  <data name="SettingsPageVhsJitter.Header" xml:space="preserve"><value>VHS ジッター</value></data>
+  <data name="SettingsPageVhsJitter.Description" xml:space="preserve"><value>テープ風の横揺れと流れるトラッキング帯を追加します</value></data>
   <data name="SettingsPageColorGrade.Header" xml:space="preserve"><value>カラーグレーディング</value></data>
   <data name="SettingsPageColorGrade.Description" xml:space="preserve"><value>暖色・寒色・セピア・モノクロのフィルターを適用します</value></data>
   <data name="SettingsPageColorGradeStrength.Header" xml:space="preserve"><value>フィルター強度</value></data>

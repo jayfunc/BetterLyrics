@@ -1169,6 +1169,8 @@
   <data name="SettingsPageVignette.Description" xml:space="preserve"><value>कैनवास के किनारों को गहरा करता है</value></data>
   <data name="SettingsPageChromaticAberration.Header" xml:space="preserve"><value>क्रोमैटिक ऐबरेशन</value></data>
   <data name="SettingsPageChromaticAberration.Description" xml:space="preserve"><value>CRT जैसी रंगीन धार के लिए लाल और नीले चैनल अलग करता है</value></data>
+  <data name="SettingsPageVhsJitter.Header" xml:space="preserve"><value>VHS थरथराहट</value></data>
+  <data name="SettingsPageVhsJitter.Description" xml:space="preserve"><value>टेप जैसी क्षैतिज थरथराहट और लुढ़कती ट्रैकिंग पट्टी जोड़ता है</value></data>
   <data name="SettingsPageColorGrade.Header" xml:space="preserve"><value>कलर ग्रेड</value></data>
   <data name="SettingsPageColorGrade.Description" xml:space="preserve"><value>गर्म, ठंडा, सेपिया या मोनोक्रोम फ़िल्टर लगाता है</value></data>
   <data name="SettingsPageColorGradeStrength.Header" xml:space="preserve"><value>फ़िल्टर तीव्रता</value></data>

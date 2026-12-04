@@ -46,6 +46,12 @@ public partial class VisualStyleSettings : ObservableObject, ICloneable
     public partial int FilmGrainSize { get; set; } = 1;
 
     [ObservableProperty]
+    public partial bool IsVhsJitterEnabled { get; set; } = false;
+
+    [ObservableProperty]
+    public partial int VhsJitterStrength { get; set; } = 45;
+
+    [ObservableProperty]
     public partial bool IsCrtCurvatureEnabled { get; set; } = false;
 
     [ObservableProperty]
@@ -66,8 +72,8 @@ public partial class VisualStyleSettings : ObservableObject, ICloneable
     [JsonIgnore]
     public bool HasAnyEffect =>
         IsPixelationEnabled || IsPaletteQuantizationEnabled || IsScanlineEnabled ||
-        IsChromaticAberrationEnabled || IsCrtCurvatureEnabled || IsFilmGrainEnabled ||
-        IsVignetteEnabled || ColorGrade != ColorGradeType.None;
+        IsChromaticAberrationEnabled || IsVhsJitterEnabled || IsCrtCurvatureEnabled ||
+        IsFilmGrainEnabled || IsVignetteEnabled || ColorGrade != ColorGradeType.None;
 
     public object Clone()
     {
@@ -83,6 +89,8 @@ public partial class VisualStyleSettings : ObservableObject, ICloneable
             ScanlineDriftSpeed = ScanlineDriftSpeed,
             IsChromaticAberrationEnabled = IsChromaticAberrationEnabled,
             ChromaticAberrationStrength = ChromaticAberrationStrength,
+            IsVhsJitterEnabled = IsVhsJitterEnabled,
+            VhsJitterStrength = VhsJitterStrength,
             IsCrtCurvatureEnabled = IsCrtCurvatureEnabled,
             CrtCurvatureStrength = CrtCurvatureStrength,
             IsFilmGrainEnabled = IsFilmGrainEnabled,
