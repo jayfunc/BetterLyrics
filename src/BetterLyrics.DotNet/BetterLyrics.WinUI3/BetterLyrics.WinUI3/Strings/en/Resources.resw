@@ -2077,6 +2077,9 @@
   <data name="SettingsPageSongInfoEffect.Text" xml:space="preserve">
     <value>Song Info Effect</value>
   </data>
+  <data name="SettingsPageSongInfoShadowAmount.Header" xml:space="preserve">
+    <value>Song Info Shadow</value>
+  </data>
   <data name="SettingsPageSongStatus.Header" xml:space="preserve">
     <value>Current Song</value>
   </data>

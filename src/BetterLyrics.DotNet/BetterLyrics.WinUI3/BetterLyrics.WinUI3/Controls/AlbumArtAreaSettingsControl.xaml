@@ -90,6 +90,14 @@
 
                     <TextBlock x:Uid="SettingsPageSongInfoEffect" Style="{StaticResource SettingsSectionHeaderTextBlockStyle}" />
 
+                    <controls:SettingsCard x:Uid="SettingsPageSongInfoShadowAmount" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xF5EF;}">
+                        <local:ExtendedSlider
+                            Default="0"
+                            Maximum="64"
+                            Minimum="0"
+                            Value="{x:Bind LyricsWindowStatus.AlbumArtLayoutSettings.SongInfoShadowAmount, Mode=TwoWay}" />
+                    </controls:SettingsCard>
+
                     <controls:SettingsCard x:Uid="AlbumArtAreaEffectSettingsControlSongInfoAutoScroll" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xEC52;}">
                         <ToggleSwitch IsOn="{x:Bind LyricsWindowStatus.AlbumArtAreaEffectSettings.SongInfoAutoScroll, Mode=TwoWay}" />
                     </controls:SettingsCard>

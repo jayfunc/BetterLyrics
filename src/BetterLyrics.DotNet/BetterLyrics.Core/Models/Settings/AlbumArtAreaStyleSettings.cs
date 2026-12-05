@@ -10,12 +10,16 @@ public partial class AlbumArtAreaStyleSettings : ObservableObject, ICloneable
     [ObservableProperty]
     public partial int CoverImageShadowAmount { get; set; } = 12;
 
+    [ObservableProperty]
+    public partial int SongInfoShadowAmount { get; set; } = 0;
+
     public object Clone()
     {
         return new AlbumArtAreaStyleSettings
         {
             CoverImageRadius = CoverImageRadius,
-            CoverImageShadowAmount = CoverImageShadowAmount
+            CoverImageShadowAmount = CoverImageShadowAmount,
+            SongInfoShadowAmount = SongInfoShadowAmount
         };
     }
 }

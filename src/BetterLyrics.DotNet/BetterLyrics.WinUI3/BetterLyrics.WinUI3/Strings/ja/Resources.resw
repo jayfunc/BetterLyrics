@@ -773,6 +773,7 @@
   <data name="SettingsPageSnowFlakeLayer.Header" xml:space="preserve"><value>雪の結晶レイヤー</value></data>
   <data name="SettingsPageSongInfo.Text" xml:space="preserve"><value>曲情報</value></data>
   <data name="SettingsPageSongInfoEffect.Text" xml:space="preserve"><value>曲情報の効果</value></data>
+  <data name="SettingsPageSongInfoShadowAmount.Header" xml:space="preserve"><value>曲情報の影</value></data>
   <data name="SettingsPageSongStatus.Header" xml:space="preserve"><value>現在の曲</value></data>
   <data name="SettingsPageSongTitle.Header" xml:space="preserve"><value>タイトル</value></data>
   <data name="SettingsPageSpectrumBreathingIntensity.Header" xml:space="preserve"><value>呼吸の強さ</value></data>

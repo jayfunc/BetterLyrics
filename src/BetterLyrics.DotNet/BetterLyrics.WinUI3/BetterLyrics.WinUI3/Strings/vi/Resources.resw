@@ -773,6 +773,7 @@
   <data name="SettingsPageSnowFlakeLayer.Header" xml:space="preserve"><value>Lớp bông tuyết</value></data>
   <data name="SettingsPageSongInfo.Text" xml:space="preserve"><value>Thông tin bài hát</value></data>
   <data name="SettingsPageSongInfoEffect.Text" xml:space="preserve"><value>Hiệu ứng thông tin bài hát</value></data>
+  <data name="SettingsPageSongInfoShadowAmount.Header" xml:space="preserve"><value>Bóng đổ thông tin bài hát</value></data>
   <data name="SettingsPageSongStatus.Header" xml:space="preserve"><value>Bài hát hiện tại</value></data>
   <data name="SettingsPageSongTitle.Header" xml:space="preserve"><value>Tiêu đề</value></data>
   <data name="SettingsPageSpectrumBreathingIntensity.Header" xml:space="preserve"><value>Cường độ nhịp thở</value></data>

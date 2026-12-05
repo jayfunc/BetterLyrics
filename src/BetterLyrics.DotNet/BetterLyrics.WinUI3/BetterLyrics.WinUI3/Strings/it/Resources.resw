@@ -773,6 +773,7 @@
   <data name="SettingsPageSnowFlakeLayer.Header" xml:space="preserve"><value>Livello di fiocchi di neve</value></data>
   <data name="SettingsPageSongInfo.Text" xml:space="preserve"><value>Informazioni del brano</value></data>
   <data name="SettingsPageSongInfoEffect.Text" xml:space="preserve"><value>Effetto informazioni del brano</value></data>
+  <data name="SettingsPageSongInfoShadowAmount.Header" xml:space="preserve"><value>Ombra delle informazioni del brano</value></data>
   <data name="SettingsPageSongStatus.Header" xml:space="preserve"><value>Brano corrente</value></data>
   <data name="SettingsPageSongTitle.Header" xml:space="preserve"><value>Titolo</value></data>
   <data name="SettingsPageSpectrumBreathingIntensity.Header" xml:space="preserve"><value>Intensità della respirazione</value></data>

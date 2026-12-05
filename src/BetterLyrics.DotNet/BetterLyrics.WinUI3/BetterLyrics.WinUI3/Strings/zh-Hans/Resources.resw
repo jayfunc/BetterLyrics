@@ -773,6 +773,7 @@
   <data name="SettingsPageSnowFlakeLayer.Header" xml:space="preserve"><value>雪花图层</value></data>
   <data name="SettingsPageSongInfo.Text" xml:space="preserve"><value>歌曲信息</value></data>
   <data name="SettingsPageSongInfoEffect.Text" xml:space="preserve"><value>歌曲信息效果</value></data>
+  <data name="SettingsPageSongInfoShadowAmount.Header" xml:space="preserve"><value>歌曲信息阴影</value></data>
   <data name="SettingsPageSongStatus.Header" xml:space="preserve"><value>当前歌曲</value></data>
   <data name="SettingsPageSongTitle.Header" xml:space="preserve"><value>标题</value></data>
   <data name="SettingsPageSpectrumBreathingIntensity.Header" xml:space="preserve"><value>呼吸强度</value></data>

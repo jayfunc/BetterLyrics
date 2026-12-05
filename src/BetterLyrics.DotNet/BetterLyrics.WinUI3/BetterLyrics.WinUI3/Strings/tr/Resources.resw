@@ -773,6 +773,7 @@
   <data name="SettingsPageSnowFlakeLayer.Header" xml:space="preserve"><value>Kar tanesi katmanı</value></data>
   <data name="SettingsPageSongInfo.Text" xml:space="preserve"><value>Şarkı bilgileri</value></data>
   <data name="SettingsPageSongInfoEffect.Text" xml:space="preserve"><value>Şarkı bilgisi efekti</value></data>
+  <data name="SettingsPageSongInfoShadowAmount.Header" xml:space="preserve"><value>Şarkı bilgisi gölgesi</value></data>
   <data name="SettingsPageSongStatus.Header" xml:space="preserve"><value>Geçerli şarkı</value></data>
   <data name="SettingsPageSongTitle.Header" xml:space="preserve"><value>Başlık</value></data>
   <data name="SettingsPageSpectrumBreathingIntensity.Header" xml:space="preserve"><value>Nefes alma yoğunluğu</value></data>

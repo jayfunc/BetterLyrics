@@ -370,6 +370,7 @@ public static class SettingSearchItemExtensions
 
         new SettingSearchItem { Uid = "SettingsPageParallaxTilt/Header", Section = SettingsSection.LyricsWindowMgr, Subsection = LyricsWindowManagerSettingsSection.AlbumArt },
 
+        new SettingSearchItem { Uid = "SettingsPageSongInfoShadowAmount/Header", Section = SettingsSection.LyricsWindowMgr, Subsection = LyricsWindowManagerSettingsSection.AlbumArt },
         new SettingSearchItem { Uid = "AlbumArtAreaEffectSettingsControlSongInfoAutoScroll/Header", Section = SettingsSection.LyricsWindowMgr, Subsection = LyricsWindowManagerSettingsSection.AlbumArt },
 
         // Lyrics window manager settings - Visual style settings

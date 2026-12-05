@@ -773,6 +773,7 @@
   <data name="SettingsPageSnowFlakeLayer.Header" xml:space="preserve"><value>हिमपात लेयर</value></data>
   <data name="SettingsPageSongInfo.Text" xml:space="preserve"><value>गाने की जानकारी</value></data>
   <data name="SettingsPageSongInfoEffect.Text" xml:space="preserve"><value>गाने की जानकारी का प्रभाव</value></data>
+  <data name="SettingsPageSongInfoShadowAmount.Header" xml:space="preserve"><value>गाने की जानकारी की छाया</value></data>
   <data name="SettingsPageSongStatus.Header" xml:space="preserve"><value>वर्तमान गाना</value></data>
   <data name="SettingsPageSongTitle.Header" xml:space="preserve"><value>शीर्षक</value></data>
   <data name="SettingsPageSpectrumBreathingIntensity.Header" xml:space="preserve"><value>साँस लेने की तीव्रता</value></data>

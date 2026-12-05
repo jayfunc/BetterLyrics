@@ -773,6 +773,7 @@
   <data name="SettingsPageSnowFlakeLayer.Header" xml:space="preserve"><value>เลเยอร์เกล็ดหิมะ</value></data>
   <data name="SettingsPageSongInfo.Text" xml:space="preserve"><value>ข้อมูลเพลง</value></data>
   <data name="SettingsPageSongInfoEffect.Text" xml:space="preserve"><value>เอฟเฟกต์ข้อมูลเพลง</value></data>
+  <data name="SettingsPageSongInfoShadowAmount.Header" xml:space="preserve"><value>เงาของข้อมูลเพลง</value></data>
   <data name="SettingsPageSongStatus.Header" xml:space="preserve"><value>เพลงปัจจุบัน</value></data>
   <data name="SettingsPageSongTitle.Header" xml:space="preserve"><value>ชื่อเพลง</value></data>
   <data name="SettingsPageSpectrumBreathingIntensity.Header" xml:space="preserve"><value>ความเข้มของการหายใจ</value></data>

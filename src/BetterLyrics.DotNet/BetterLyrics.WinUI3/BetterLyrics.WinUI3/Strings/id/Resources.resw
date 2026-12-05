@@ -773,6 +773,7 @@
   <data name="SettingsPageSnowFlakeLayer.Header" xml:space="preserve"><value>Lapisan kepingan salju</value></data>
   <data name="SettingsPageSongInfo.Text" xml:space="preserve"><value>Informasi lagu</value></data>
   <data name="SettingsPageSongInfoEffect.Text" xml:space="preserve"><value>Efek informasi lagu</value></data>
+  <data name="SettingsPageSongInfoShadowAmount.Header" xml:space="preserve"><value>Bayangan info lagu</value></data>
   <data name="SettingsPageSongStatus.Header" xml:space="preserve"><value>Lagu saat ini</value></data>
   <data name="SettingsPageSongTitle.Header" xml:space="preserve"><value>Judul</value></data>
   <data name="SettingsPageSpectrumBreathingIntensity.Header" xml:space="preserve"><value>Intensitas bernapas</value></data>

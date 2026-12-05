@@ -2,6 +2,7 @@ using BetterLyrics.Core.Enums;
 using BetterLyrics.Core.Models.Settings;
 using BetterLyrics.WinUI3.Extensions;
 using Microsoft.Graphics.Canvas;
+using Microsoft.Graphics.Canvas.Effects;
 using Microsoft.Graphics.Canvas.Text;
 using Microsoft.Graphics.Canvas.UI.Xaml;
 using System;
@@ -40,6 +41,11 @@ public sealed partial class SongInfoRenderer : IDisposable
     private const double OpacityFadeSeconds = 0.35;
 
     private const float MaxLayoutExtent = 100000f;
+
+    // 与封面阴影保持同一换算：强度值映射为模糊半径与下移距离
+    private const float ShadowBlurFactor = 0.8f;
+    private const float ShadowOffsetFactor = 0.45f;
+    private const byte ShadowAlpha = 96;
 
     private readonly object _gate = new();
 
@@ -183,10 +189,11 @@ public sealed partial class SongInfoRenderer : IDisposable
         if (status == null || _alpha <= 0.001) return;
 
         var color = ColorExtensions.FromAppColor(status.WindowPalette.NonCurrentLineFillColor);
+        var shadowAmount = Math.Max(0, status.AlbumArtLayoutSettings.SongInfoShadowAmount);
 
-        DrawLine(ds, _titleLine, color, 1f);
-        DrawLine(ds, _artistLine, color, 0.6f);
-        DrawLine(ds, _albumLine, color, 0.3f);
+        DrawLine(ds, _titleLine, color, 1f, shadowAmount);
+        DrawLine(ds, _artistLine, color, 0.6f, shadowAmount);
+        DrawLine(ds, _albumLine, color, 0.3f, shadowAmount);
     }
 
     /// <summary>
@@ -284,7 +291,8 @@ public sealed partial class SongInfoRenderer : IDisposable
         line.TextWidth = (float)line.Layout.LayoutBounds.Width;
     }
 
-    private static void DrawLine(CanvasDrawingSession ds, RenderLine line, Color color, float opacityScale)
+    private static void DrawLine(CanvasDrawingSession ds, RenderLine line, Color color, float opacityScale,
+        float shadowAmount)
     {
         var layout = line.Layout;
         if (layout == null) return;
@@ -296,6 +304,7 @@ public sealed partial class SongInfoRenderer : IDisposable
         if (alpha == 0) return;
 
         var textColor = color.WithAlpha(alpha);
+        var shadowAlpha = (byte)Math.Clamp((int)Math.Round(ShadowAlpha * line.Alpha * opacityScale), 0, 255);
 
         var y = (float)bounds.Y;
         var overflows = line.TextWidth > bounds.Width + 0.5;
@@ -314,7 +323,7 @@ public sealed partial class SongInfoRenderer : IDisposable
         // 文本未溢出时不做羽化，避免裁到首尾字符
         if (!overflows)
         {
-            ds.DrawTextLayout(layout, new Vector2((float)x, y), textColor);
+            DrawTextWithShadow(ds, layout, new Vector2((float)x, y), null, textColor, shadowAlpha, shadowAmount);
             return;
         }
 
@@ -328,9 +337,39 @@ public sealed partial class SongInfoRenderer : IDisposable
 
         using (ds.CreateLayer(line.Mask.Brush, bounds))
         {
-            ds.DrawTextLayout(layout, new Vector2((float)x, y), textColor);
-            ds.DrawTextLayout(layout, new Vector2((float)(x + line.TextWidth + ItemSpacing), y), textColor);
+            var position = new Vector2((float)x, y);
+            var wrapPosition = new Vector2((float)(x + line.TextWidth + ItemSpacing), y);
+            DrawTextWithShadow(ds, layout, position, wrapPosition, textColor, shadowAlpha, shadowAmount);
         }
+    }
+
+    private static void DrawTextWithShadow(CanvasDrawingSession ds, CanvasTextLayout layout, Vector2 position,
+        Vector2? wrapPosition, Color textColor, byte shadowAlpha, float shadowAmount)
+    {
+        if (shadowAmount > 0.01f && shadowAlpha > 0)
+        {
+            using var silhouette = new CanvasCommandList(ds);
+            using (var silhouetteDs = silhouette.CreateDrawingSession())
+            {
+                silhouetteDs.DrawTextLayout(layout, position, Microsoft.UI.Colors.White);
+                if (wrapPosition.HasValue)
+                    silhouetteDs.DrawTextLayout(layout, wrapPosition.Value, Microsoft.UI.Colors.White);
+            }
+
+            using var shadow = new ShadowEffect
+            {
+                Source = silhouette,
+                BlurAmount = shadowAmount * ShadowBlurFactor,
+                ShadowColor = Color.FromArgb(shadowAlpha, 0, 0, 0),
+                Optimization = EffectOptimization.Speed
+            };
+
+            ds.DrawImage(shadow, 0, shadowAmount * ShadowOffsetFactor);
+        }
+
+        ds.DrawTextLayout(layout, position, textColor);
+        if (wrapPosition.HasValue)
+            ds.DrawTextLayout(layout, wrapPosition.Value, textColor);
     }
 
     private sealed class Input
