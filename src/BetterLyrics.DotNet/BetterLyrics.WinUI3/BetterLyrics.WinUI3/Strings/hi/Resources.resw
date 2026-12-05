@@ -1184,4 +1184,18 @@
   <data name="SettingsPageColorGradeCool.Content" xml:space="preserve"><value>ठंडा</value></data>
   <data name="SettingsPageColorGradeSepia.Content" xml:space="preserve"><value>सेपिया</value></data>
   <data name="SettingsPageColorGradeMono.Content" xml:space="preserve"><value>मोनोक्रोम</value></data>
+  <data name="SettingsPageChromaticAberrationRadial.Header" xml:space="preserve"><value>रेडियल</value></data>
+  <data name="SettingsPageScreenCornerRadius.Header" xml:space="preserve"><value>कोने की त्रिज्या</value></data>
+  <data name="SettingsPagePhosphorMask.Header" xml:space="preserve"><value>फ़ॉस्फ़र मास्क</value></data>
+  <data name="SettingsPagePhosphorMask.Description" xml:space="preserve"><value>CRT की एपर्चर ग्रिल जैसा रूप देने के लिए हर पिक्सेल स्तंभ को लाल, हरे या नीले रंग में रंगता है</value></data>
+  <data name="SettingsPageScreenFlicker.Header" xml:space="preserve"><value>स्क्रीन फ़्लिकर</value></data>
+  <data name="SettingsPageScreenFlicker.Description" xml:space="preserve"><value>पुराने CRT की तरह हल्की चमक की झिलमिलाहट जोड़ता है</value></data>
+  <data name="SettingsPageBloom.Header" xml:space="preserve"><value>ब्लूम</value></data>
+  <data name="SettingsPageBloom.Description" xml:space="preserve"><value>चमकीले हिस्सों को चमकने और आसपास फैलने देता है</value></data>
+  <data name="SettingsPageColorGradeBrightness.Header" xml:space="preserve"><value>चमक</value></data>
+  <data name="SettingsPageColorGradeContrast.Header" xml:space="preserve"><value>कंट्रास्ट</value></data>
+  <data name="SettingsPageColorGradeSaturation.Header" xml:space="preserve"><value>संतृप्ति</value></data>
+  <data name="SettingsPageColorGradeTemperature.Header" xml:space="preserve"><value>तापमान</value></data>
+  <data name="SettingsPageFilmDust.Header" xml:space="preserve"><value>धूल और खरोंचें</value></data>
+  <data name="SettingsPageFilmGateWeave.Header" xml:space="preserve"><value>गेट वीव</value></data>
 </root>

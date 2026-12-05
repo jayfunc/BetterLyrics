@@ -37,6 +37,9 @@ public partial class VisualStyleSettings : ObservableObject, ICloneable
     public partial int ChromaticAberrationStrength { get; set; } = 50;
 
     [ObservableProperty]
+    public partial bool IsChromaticAberrationRadial { get; set; } = false;
+
+    [ObservableProperty]
     public partial bool IsFilmGrainEnabled { get; set; } = false;
 
     [ObservableProperty]
@@ -44,6 +47,18 @@ public partial class VisualStyleSettings : ObservableObject, ICloneable
 
     [ObservableProperty]
     public partial int FilmGrainSize { get; set; } = 1;
+
+    [ObservableProperty]
+    public partial bool IsFilmDustEnabled { get; set; } = false;
+
+    [ObservableProperty]
+    public partial int FilmDustStrength { get; set; } = 30;
+
+    [ObservableProperty]
+    public partial bool IsFilmGateWeaveEnabled { get; set; } = false;
+
+    [ObservableProperty]
+    public partial int FilmGateWeaveStrength { get; set; } = 20;
 
     [ObservableProperty]
     public partial bool IsVhsJitterEnabled { get; set; } = false;
@@ -58,6 +73,21 @@ public partial class VisualStyleSettings : ObservableObject, ICloneable
     public partial int CrtCurvatureStrength { get; set; } = 30;
 
     [ObservableProperty]
+    public partial bool IsPhosphorMaskEnabled { get; set; } = false;
+
+    [ObservableProperty]
+    public partial int PhosphorMaskStrength { get; set; } = 25;
+
+    [ObservableProperty]
+    public partial bool IsScreenFlickerEnabled { get; set; } = false;
+
+    [ObservableProperty]
+    public partial int ScreenFlickerStrength { get; set; } = 8;
+
+    [ObservableProperty]
+    public partial int ScreenCornerRadius { get; set; } = 0;
+
+    [ObservableProperty]
     public partial bool IsVignetteEnabled { get; set; } = false;
 
     [ObservableProperty]
@@ -69,11 +99,33 @@ public partial class VisualStyleSettings : ObservableObject, ICloneable
     [ObservableProperty]
     public partial int ColorGradeStrength { get; set; } = 40;
 
+    [ObservableProperty]
+    public partial int ColorGradeBrightness { get; set; } = 0;
+
+    [ObservableProperty]
+    public partial int ColorGradeContrast { get; set; } = 0;
+
+    [ObservableProperty]
+    public partial int ColorGradeSaturation { get; set; } = 100;
+
+    [ObservableProperty]
+    public partial int ColorGradeTemperature { get; set; } = 0;
+
+    [ObservableProperty]
+    public partial bool IsBloomEnabled { get; set; } = false;
+
+    [ObservableProperty]
+    public partial int BloomStrength { get; set; } = 35;
+
     [JsonIgnore]
     public bool HasAnyEffect =>
         IsPixelationEnabled || IsPaletteQuantizationEnabled || IsScanlineEnabled ||
         IsChromaticAberrationEnabled || IsVhsJitterEnabled || IsCrtCurvatureEnabled ||
-        IsFilmGrainEnabled || IsVignetteEnabled || ColorGrade != ColorGradeType.None;
+        IsFilmGrainEnabled || IsVignetteEnabled || ColorGrade != ColorGradeType.None ||
+        IsPhosphorMaskEnabled || IsScreenFlickerEnabled || IsBloomEnabled ||
+        IsFilmDustEnabled || IsFilmGateWeaveEnabled || ScreenCornerRadius > 0 ||
+        ColorGradeBrightness != 0 || ColorGradeContrast != 0 ||
+        ColorGradeSaturation != 100 || ColorGradeTemperature != 0;
 
     public object Clone()
     {
@@ -89,17 +141,33 @@ public partial class VisualStyleSettings : ObservableObject, ICloneable
             ScanlineDriftSpeed = ScanlineDriftSpeed,
             IsChromaticAberrationEnabled = IsChromaticAberrationEnabled,
             ChromaticAberrationStrength = ChromaticAberrationStrength,
+            IsChromaticAberrationRadial = IsChromaticAberrationRadial,
             IsVhsJitterEnabled = IsVhsJitterEnabled,
             VhsJitterStrength = VhsJitterStrength,
             IsCrtCurvatureEnabled = IsCrtCurvatureEnabled,
             CrtCurvatureStrength = CrtCurvatureStrength,
+            IsPhosphorMaskEnabled = IsPhosphorMaskEnabled,
+            PhosphorMaskStrength = PhosphorMaskStrength,
+            IsScreenFlickerEnabled = IsScreenFlickerEnabled,
+            ScreenFlickerStrength = ScreenFlickerStrength,
+            ScreenCornerRadius = ScreenCornerRadius,
             IsFilmGrainEnabled = IsFilmGrainEnabled,
             FilmGrainStrength = FilmGrainStrength,
             FilmGrainSize = FilmGrainSize,
+            IsFilmDustEnabled = IsFilmDustEnabled,
+            FilmDustStrength = FilmDustStrength,
+            IsFilmGateWeaveEnabled = IsFilmGateWeaveEnabled,
+            FilmGateWeaveStrength = FilmGateWeaveStrength,
             IsVignetteEnabled = IsVignetteEnabled,
             VignetteStrength = VignetteStrength,
             ColorGrade = ColorGrade,
-            ColorGradeStrength = ColorGradeStrength
+            ColorGradeStrength = ColorGradeStrength,
+            ColorGradeBrightness = ColorGradeBrightness,
+            ColorGradeContrast = ColorGradeContrast,
+            ColorGradeSaturation = ColorGradeSaturation,
+            ColorGradeTemperature = ColorGradeTemperature,
+            IsBloomEnabled = IsBloomEnabled,
+            BloomStrength = BloomStrength
         };
     }
 }

@@ -1184,4 +1184,18 @@
   <data name="SettingsPageColorGradeCool.Content" xml:space="preserve"><value>โทนเย็น</value></data>
   <data name="SettingsPageColorGradeSepia.Content" xml:space="preserve"><value>ซีเปีย</value></data>
   <data name="SettingsPageColorGradeMono.Content" xml:space="preserve"><value>ขาวดำ</value></data>
+  <data name="SettingsPageChromaticAberrationRadial.Header" xml:space="preserve"><value>แบบรัศมี</value></data>
+  <data name="SettingsPageScreenCornerRadius.Header" xml:space="preserve"><value>รัศมีมุม</value></data>
+  <data name="SettingsPagePhosphorMask.Header" xml:space="preserve"><value>หน้ากากฟอสฟอร์</value></data>
+  <data name="SettingsPagePhosphorMask.Description" xml:space="preserve"><value>แต้มสีแต่ละคอลัมน์พิกเซลเป็นแดง เขียว หรือน้ำเงิน เพื่อเลียนแบบกริดช่องรับแสงของ CRT</value></data>
+  <data name="SettingsPageScreenFlicker.Header" xml:space="preserve"><value>การกะพริบของหน้าจอ</value></data>
+  <data name="SettingsPageScreenFlicker.Description" xml:space="preserve"><value>เพิ่มการกะพริบความสว่างเล็กน้อยเหมือน CRT ที่เสื่อมสภาพ</value></data>
+  <data name="SettingsPageBloom.Header" xml:space="preserve"><value>บลูม</value></data>
+  <data name="SettingsPageBloom.Description" xml:space="preserve"><value>ทำให้บริเวณสว่างเปล่งแสงและฟุ้งออกไปรอบ ๆ</value></data>
+  <data name="SettingsPageColorGradeBrightness.Header" xml:space="preserve"><value>ความสว่าง</value></data>
+  <data name="SettingsPageColorGradeContrast.Header" xml:space="preserve"><value>คอนทราสต์</value></data>
+  <data name="SettingsPageColorGradeSaturation.Header" xml:space="preserve"><value>ความอิ่มตัวของสี</value></data>
+  <data name="SettingsPageColorGradeTemperature.Header" xml:space="preserve"><value>อุณหภูมิสี</value></data>
+  <data name="SettingsPageFilmDust.Header" xml:space="preserve"><value>ฝุ่นและรอยขีดข่วน</value></data>
+  <data name="SettingsPageFilmGateWeave.Header" xml:space="preserve"><value>การสั่นของเฟรม</value></data>
 </root>

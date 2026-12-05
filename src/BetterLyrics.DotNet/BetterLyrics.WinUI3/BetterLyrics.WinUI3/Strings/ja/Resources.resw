@@ -1184,4 +1184,18 @@
   <data name="SettingsPageColorGradeCool.Content" xml:space="preserve"><value>寒色</value></data>
   <data name="SettingsPageColorGradeSepia.Content" xml:space="preserve"><value>セピア</value></data>
   <data name="SettingsPageColorGradeMono.Content" xml:space="preserve"><value>モノクロ</value></data>
+  <data name="SettingsPageChromaticAberrationRadial.Header" xml:space="preserve"><value>ラジアル</value></data>
+  <data name="SettingsPageScreenCornerRadius.Header" xml:space="preserve"><value>画面の角丸</value></data>
+  <data name="SettingsPagePhosphorMask.Header" xml:space="preserve"><value>蛍光体マスク</value></data>
+  <data name="SettingsPagePhosphorMask.Description" xml:space="preserve"><value>ピクセル列を赤・緑・青に色付けし、ブラウン管のアパーチャグリルを再現します</value></data>
+  <data name="SettingsPageScreenFlicker.Header" xml:space="preserve"><value>画面のちらつき</value></data>
+  <data name="SettingsPageScreenFlicker.Description" xml:space="preserve"><value>古いブラウン管のような微妙な明るさのちらつきを加えます</value></data>
+  <data name="SettingsPageBloom.Header" xml:space="preserve"><value>ブルーム</value></data>
+  <data name="SettingsPageBloom.Description" xml:space="preserve"><value>明るい部分を光らせ、周囲ににじませます</value></data>
+  <data name="SettingsPageColorGradeBrightness.Header" xml:space="preserve"><value>明るさ</value></data>
+  <data name="SettingsPageColorGradeContrast.Header" xml:space="preserve"><value>コントラスト</value></data>
+  <data name="SettingsPageColorGradeSaturation.Header" xml:space="preserve"><value>彩度</value></data>
+  <data name="SettingsPageColorGradeTemperature.Header" xml:space="preserve"><value>色温度</value></data>
+  <data name="SettingsPageFilmDust.Header" xml:space="preserve"><value>ほこりと傷</value></data>
+  <data name="SettingsPageFilmGateWeave.Header" xml:space="preserve"><value>ゲートウィーブ</value></data>
 </root>

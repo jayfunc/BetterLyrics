@@ -1184,4 +1184,18 @@
   <data name="SettingsPageColorGradeCool.Content" xml:space="preserve"><value>Soğuk</value></data>
   <data name="SettingsPageColorGradeSepia.Content" xml:space="preserve"><value>Sepya</value></data>
   <data name="SettingsPageColorGradeMono.Content" xml:space="preserve"><value>Tek renk</value></data>
+  <data name="SettingsPageChromaticAberrationRadial.Header" xml:space="preserve"><value>Radyal</value></data>
+  <data name="SettingsPageScreenCornerRadius.Header" xml:space="preserve"><value>Köşe yarıçapı</value></data>
+  <data name="SettingsPagePhosphorMask.Header" xml:space="preserve"><value>Fosfor maskesi</value></data>
+  <data name="SettingsPagePhosphorMask.Description" xml:space="preserve"><value>CRT açıklık ızgarası görünümü için her piksel sütununu kırmızı, yeşil veya maviye boyar</value></data>
+  <data name="SettingsPageScreenFlicker.Header" xml:space="preserve"><value>Ekran titremesi</value></data>
+  <data name="SettingsPageScreenFlicker.Description" xml:space="preserve"><value>Eski bir CRT gibi hafif parlaklık titremesi ekler</value></data>
+  <data name="SettingsPageBloom.Header" xml:space="preserve"><value>Parlama</value></data>
+  <data name="SettingsPageBloom.Description" xml:space="preserve"><value>Parlak alanların ışımasını ve çevreye taşmasını sağlar</value></data>
+  <data name="SettingsPageColorGradeBrightness.Header" xml:space="preserve"><value>Parlaklık</value></data>
+  <data name="SettingsPageColorGradeContrast.Header" xml:space="preserve"><value>Kontrast</value></data>
+  <data name="SettingsPageColorGradeSaturation.Header" xml:space="preserve"><value>Doygunluk</value></data>
+  <data name="SettingsPageColorGradeTemperature.Header" xml:space="preserve"><value>Sıcaklık</value></data>
+  <data name="SettingsPageFilmDust.Header" xml:space="preserve"><value>Toz ve çizikler</value></data>
+  <data name="SettingsPageFilmGateWeave.Header" xml:space="preserve"><value>Kare titremesi</value></data>
 </root>

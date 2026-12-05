@@ -3128,4 +3128,18 @@
   <data name="SettingsPageColorGradeCool.Content" xml:space="preserve"><value>Cool</value></data>
   <data name="SettingsPageColorGradeSepia.Content" xml:space="preserve"><value>Sepia</value></data>
   <data name="SettingsPageColorGradeMono.Content" xml:space="preserve"><value>Monochrome</value></data>
+  <data name="SettingsPageChromaticAberrationRadial.Header" xml:space="preserve"><value>Radial</value></data>
+  <data name="SettingsPageScreenCornerRadius.Header" xml:space="preserve"><value>Corner radius</value></data>
+  <data name="SettingsPagePhosphorMask.Header" xml:space="preserve"><value>Phosphor mask</value></data>
+  <data name="SettingsPagePhosphorMask.Description" xml:space="preserve"><value>Tints each pixel column red, green or blue for a CRT aperture-grille look</value></data>
+  <data name="SettingsPageScreenFlicker.Header" xml:space="preserve"><value>Screen flicker</value></data>
+  <data name="SettingsPageScreenFlicker.Description" xml:space="preserve"><value>Adds a subtle brightness flicker like an aging CRT</value></data>
+  <data name="SettingsPageBloom.Header" xml:space="preserve"><value>Bloom</value></data>
+  <data name="SettingsPageBloom.Description" xml:space="preserve"><value>Makes bright areas glow and bleed into the surroundings</value></data>
+  <data name="SettingsPageColorGradeBrightness.Header" xml:space="preserve"><value>Brightness</value></data>
+  <data name="SettingsPageColorGradeContrast.Header" xml:space="preserve"><value>Contrast</value></data>
+  <data name="SettingsPageColorGradeSaturation.Header" xml:space="preserve"><value>Saturation</value></data>
+  <data name="SettingsPageColorGradeTemperature.Header" xml:space="preserve"><value>Temperature</value></data>
+  <data name="SettingsPageFilmDust.Header" xml:space="preserve"><value>Dust and scratches</value></data>
+  <data name="SettingsPageFilmGateWeave.Header" xml:space="preserve"><value>Gate weave</value></data>
 </root>

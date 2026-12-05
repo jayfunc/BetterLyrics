@@ -1184,4 +1184,18 @@
   <data name="SettingsPageColorGradeCool.Content" xml:space="preserve"><value>Lạnh</value></data>
   <data name="SettingsPageColorGradeSepia.Content" xml:space="preserve"><value>Nâu đỏ</value></data>
   <data name="SettingsPageColorGradeMono.Content" xml:space="preserve"><value>Đơn sắc</value></data>
+  <data name="SettingsPageChromaticAberrationRadial.Header" xml:space="preserve"><value>Hướng tâm</value></data>
+  <data name="SettingsPageScreenCornerRadius.Header" xml:space="preserve"><value>Bán kính góc</value></data>
+  <data name="SettingsPagePhosphorMask.Header" xml:space="preserve"><value>Mặt nạ phốt pho</value></data>
+  <data name="SettingsPagePhosphorMask.Description" xml:space="preserve"><value>Nhuộm từng cột điểm ảnh thành đỏ, lục hoặc lam để tạo cảm giác lưới khẩu độ CRT</value></data>
+  <data name="SettingsPageScreenFlicker.Header" xml:space="preserve"><value>Nhấp nháy màn hình</value></data>
+  <data name="SettingsPageScreenFlicker.Description" xml:space="preserve"><value>Thêm nhấp nháy độ sáng nhẹ như CRT cũ</value></data>
+  <data name="SettingsPageBloom.Header" xml:space="preserve"><value>Tỏa sáng</value></data>
+  <data name="SettingsPageBloom.Description" xml:space="preserve"><value>Làm các vùng sáng phát sáng và tràn ra xung quanh</value></data>
+  <data name="SettingsPageColorGradeBrightness.Header" xml:space="preserve"><value>Độ sáng</value></data>
+  <data name="SettingsPageColorGradeContrast.Header" xml:space="preserve"><value>Độ tương phản</value></data>
+  <data name="SettingsPageColorGradeSaturation.Header" xml:space="preserve"><value>Độ bão hòa</value></data>
+  <data name="SettingsPageColorGradeTemperature.Header" xml:space="preserve"><value>Nhiệt độ màu</value></data>
+  <data name="SettingsPageFilmDust.Header" xml:space="preserve"><value>Bụi và vết xước</value></data>
+  <data name="SettingsPageFilmGateWeave.Header" xml:space="preserve"><value>Rung khung hình</value></data>
 </root>

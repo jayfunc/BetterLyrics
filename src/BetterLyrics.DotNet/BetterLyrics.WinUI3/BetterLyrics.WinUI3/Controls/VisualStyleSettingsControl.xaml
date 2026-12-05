@@ -95,6 +95,45 @@
                                     Unit="%"
                                     Value="{x:Bind VisualStyleSettings.CrtCurvatureStrength, Mode=TwoWay}" />
                             </controls:SettingsCard>
+                            <controls:SettingsCard x:Uid="SettingsPageScreenCornerRadius">
+                                <uc:ExtendedSlider
+                                    Default="0"
+                                    Frequency="1"
+                                    Maximum="100"
+                                    Minimum="0"
+                                    Unit="%"
+                                    Value="{x:Bind VisualStyleSettings.ScreenCornerRadius, Mode=TwoWay}" />
+                            </controls:SettingsCard>
+                        </controls:SettingsExpander.Items>
+                    </controls:SettingsExpander>
+
+                    <controls:SettingsExpander x:Uid="SettingsPagePhosphorMask" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE7F4;}">
+                        <ToggleSwitch IsOn="{x:Bind VisualStyleSettings.IsPhosphorMaskEnabled, Mode=TwoWay}" />
+                        <controls:SettingsExpander.Items>
+                            <controls:SettingsCard x:Uid="SettingsPageStyleStrength" IsEnabled="{x:Bind VisualStyleSettings.IsPhosphorMaskEnabled, Mode=OneWay}">
+                                <uc:ExtendedSlider
+                                    Default="25"
+                                    Frequency="1"
+                                    Maximum="100"
+                                    Minimum="0"
+                                    Unit="%"
+                                    Value="{x:Bind VisualStyleSettings.PhosphorMaskStrength, Mode=TwoWay}" />
+                            </controls:SettingsCard>
+                        </controls:SettingsExpander.Items>
+                    </controls:SettingsExpander>
+
+                    <controls:SettingsExpander x:Uid="SettingsPageScreenFlicker" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE7F4;}">
+                        <ToggleSwitch IsOn="{x:Bind VisualStyleSettings.IsScreenFlickerEnabled, Mode=TwoWay}" />
+                        <controls:SettingsExpander.Items>
+                            <controls:SettingsCard x:Uid="SettingsPageStyleStrength" IsEnabled="{x:Bind VisualStyleSettings.IsScreenFlickerEnabled, Mode=OneWay}">
+                                <uc:ExtendedSlider
+                                    Default="8"
+                                    Frequency="1"
+                                    Maximum="100"
+                                    Minimum="0"
+                                    Unit="%"
+                                    Value="{x:Bind VisualStyleSettings.ScreenFlickerStrength, Mode=TwoWay}" />
+                            </controls:SettingsCard>
                         </controls:SettingsExpander.Items>
                     </controls:SettingsExpander>
 
@@ -109,6 +148,9 @@
                                     Minimum="0"
                                     Unit="%"
                                     Value="{x:Bind VisualStyleSettings.ChromaticAberrationStrength, Mode=TwoWay}" />
+                            </controls:SettingsCard>
+                            <controls:SettingsCard x:Uid="SettingsPageChromaticAberrationRadial" IsEnabled="{x:Bind VisualStyleSettings.IsChromaticAberrationEnabled, Mode=OneWay}">
+                                <ToggleSwitch IsOn="{x:Bind VisualStyleSettings.IsChromaticAberrationRadial, Mode=TwoWay}" />
                             </controls:SettingsCard>
                         </controls:SettingsExpander.Items>
                     </controls:SettingsExpander>
@@ -149,6 +191,30 @@
                                     Unit="px"
                                     Value="{x:Bind VisualStyleSettings.FilmGrainSize, Mode=TwoWay}" />
                             </controls:SettingsCard>
+                            <controls:SettingsCard x:Uid="SettingsPageFilmDust">
+                                <ToggleSwitch IsOn="{x:Bind VisualStyleSettings.IsFilmDustEnabled, Mode=TwoWay}" />
+                            </controls:SettingsCard>
+                            <controls:SettingsCard x:Uid="SettingsPageStyleStrength" IsEnabled="{x:Bind VisualStyleSettings.IsFilmDustEnabled, Mode=OneWay}">
+                                <uc:ExtendedSlider
+                                    Default="30"
+                                    Frequency="1"
+                                    Maximum="100"
+                                    Minimum="0"
+                                    Unit="%"
+                                    Value="{x:Bind VisualStyleSettings.FilmDustStrength, Mode=TwoWay}" />
+                            </controls:SettingsCard>
+                            <controls:SettingsCard x:Uid="SettingsPageFilmGateWeave">
+                                <ToggleSwitch IsOn="{x:Bind VisualStyleSettings.IsFilmGateWeaveEnabled, Mode=TwoWay}" />
+                            </controls:SettingsCard>
+                            <controls:SettingsCard x:Uid="SettingsPageStyleStrength" IsEnabled="{x:Bind VisualStyleSettings.IsFilmGateWeaveEnabled, Mode=OneWay}">
+                                <uc:ExtendedSlider
+                                    Default="20"
+                                    Frequency="1"
+                                    Maximum="100"
+                                    Minimum="0"
+                                    Unit="%"
+                                    Value="{x:Bind VisualStyleSettings.FilmGateWeaveStrength, Mode=TwoWay}" />
+                            </controls:SettingsCard>
                         </controls:SettingsExpander.Items>
                     </controls:SettingsExpander>
 
@@ -163,6 +229,21 @@
                                     Minimum="0"
                                     Unit="%"
                                     Value="{x:Bind VisualStyleSettings.VignetteStrength, Mode=TwoWay}" />
+                            </controls:SettingsCard>
+                        </controls:SettingsExpander.Items>
+                    </controls:SettingsExpander>
+
+                    <controls:SettingsExpander x:Uid="SettingsPageBloom" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE706;}">
+                        <ToggleSwitch IsOn="{x:Bind VisualStyleSettings.IsBloomEnabled, Mode=TwoWay}" />
+                        <controls:SettingsExpander.Items>
+                            <controls:SettingsCard x:Uid="SettingsPageStyleStrength" IsEnabled="{x:Bind VisualStyleSettings.IsBloomEnabled, Mode=OneWay}">
+                                <uc:ExtendedSlider
+                                    Default="35"
+                                    Frequency="1"
+                                    Maximum="100"
+                                    Minimum="0"
+                                    Unit="%"
+                                    Value="{x:Bind VisualStyleSettings.BloomStrength, Mode=TwoWay}" />
                             </controls:SettingsCard>
                         </controls:SettingsExpander.Items>
                     </controls:SettingsExpander>
@@ -184,6 +265,42 @@
                                     Minimum="0"
                                     Unit="%"
                                     Value="{x:Bind VisualStyleSettings.ColorGradeStrength, Mode=TwoWay}" />
+                            </controls:SettingsCard>
+                            <controls:SettingsCard x:Uid="SettingsPageColorGradeBrightness">
+                                <uc:ExtendedSlider
+                                    Default="0"
+                                    Frequency="1"
+                                    Maximum="100"
+                                    Minimum="-100"
+                                    Unit="%"
+                                    Value="{x:Bind VisualStyleSettings.ColorGradeBrightness, Mode=TwoWay}" />
+                            </controls:SettingsCard>
+                            <controls:SettingsCard x:Uid="SettingsPageColorGradeContrast">
+                                <uc:ExtendedSlider
+                                    Default="0"
+                                    Frequency="1"
+                                    Maximum="100"
+                                    Minimum="-100"
+                                    Unit="%"
+                                    Value="{x:Bind VisualStyleSettings.ColorGradeContrast, Mode=TwoWay}" />
+                            </controls:SettingsCard>
+                            <controls:SettingsCard x:Uid="SettingsPageColorGradeSaturation">
+                                <uc:ExtendedSlider
+                                    Default="100"
+                                    Frequency="1"
+                                    Maximum="200"
+                                    Minimum="0"
+                                    Unit="%"
+                                    Value="{x:Bind VisualStyleSettings.ColorGradeSaturation, Mode=TwoWay}" />
+                            </controls:SettingsCard>
+                            <controls:SettingsCard x:Uid="SettingsPageColorGradeTemperature">
+                                <uc:ExtendedSlider
+                                    Default="0"
+                                    Frequency="1"
+                                    Maximum="100"
+                                    Minimum="-100"
+                                    Unit="%"
+                                    Value="{x:Bind VisualStyleSettings.ColorGradeTemperature, Mode=TwoWay}" />
                             </controls:SettingsCard>
                         </controls:SettingsExpander.Items>
                     </controls:SettingsExpander>

@@ -4,8 +4,9 @@ using ComputeSharp.D2D1;
 namespace BetterLyrics.WinUI3.Shaders;
 
 /// <summary>
-/// Combined per-pixel scene styling: color grade, palette quantization with optional ordered
-/// dithering, luminance-weighted film grain, CRT scanlines and a rolling VHS tracking band.
+/// Combined per-pixel scene styling: color grade and fine tuning, palette quantization with
+/// optional ordered dithering, luminance-weighted film grain, dust and scratches, CRT scanlines,
+/// phosphor mask, screen flicker and a rolling VHS tracking band.
 /// Colors are unpremultiplied before processing so transparent pixels stay untouched and HDR
 /// highlights (values above 1) survive the pass. A zero amount disables each individual stage.
 /// </summary>
@@ -26,7 +27,17 @@ public readonly partial struct SceneStyleEffect(
     float scanlinePixelSize,
     float vhsAmount,
     float vhsBandCenter,
-    float sceneHeight) : ID2D1PixelShader
+    float sceneHeight,
+    float brightness,
+    float contrast,
+    float saturation,
+    float temperature,
+    float flickerAmount,
+    float flickerSeed,
+    float phosphorAmount,
+    float dustAmount,
+    float dustSeed,
+    float sceneWidth) : ID2D1PixelShader
 {
     // Recursive 4x4 Bayer matrix: M2 = [[0,2],[3,1]], M4 = 4 * M2(lo) + M2(hi).
     private float Bayer2(int x, int y)
@@ -69,6 +80,18 @@ public readonly partial struct SceneStyleEffect(
         if (gradeMode != 0 && gradeAmount > 0f)
             rgb = Hlsl.Lerp(rgb, Grade(rgb), Hlsl.Saturate(gradeAmount));
 
+        if (brightness != 0f)
+            rgb += brightness * 0.25f;
+        if (contrast != 0f)
+            rgb = (rgb - 0.5f) * (1f + contrast) + 0.5f;
+        if (saturation != 1f)
+        {
+            var luma = Hlsl.Dot(rgb, new float3(0.2126f, 0.7152f, 0.0722f));
+            rgb = Hlsl.Lerp(new float3(luma, luma, luma), rgb, saturation);
+        }
+        if (temperature != 0f)
+            rgb += temperature * new float3(0.06f, 0f, -0.06f);
+
         if (levelsMinusOne >= 1f)
         {
             var dither = 0f;
@@ -93,6 +116,27 @@ public readonly partial struct SceneStyleEffect(
             rgb += noise * (grainAmount * 0.22f) * weight;
         }
 
+        if (dustAmount > 0f && scanlinePixelSize > 0f && sceneWidth > 0f)
+        {
+            // Sparse specks on a coarse grid plus an occasional vertical scratch, both authored
+            // in target pixels so they follow pixelation and refresh at a film-like cadence.
+            var pixel = scene / scanlinePixelSize;
+            var cell = Hlsl.Floor(pixel / 9f);
+            var local = Hlsl.Frac(pixel / 9f);
+            var n = Hash(cell + new float2(dustSeed, dustSeed * 0.37f));
+            var center = new float2(Hlsl.Frac(n * 91.7f), Hlsl.Frac(n * 47.3f));
+            var spot = 1f - Hlsl.SmoothStep(0.1f, 0.22f, Hlsl.Length(local - center));
+            var speck = Hlsl.Step(0.985f, n) * spot;
+            rgb -= speck * (dustAmount * 0.45f);
+
+            var scratchBucket = Hlsl.Floor(dustSeed * 0.25f);
+            var scratchN = Hash(new float2(scratchBucket, 7.3f));
+            var scratchX = Hlsl.Frac(scratchN * 31.7f) * sceneWidth / scanlinePixelSize;
+            var scratch = Hlsl.Step(0.93f, scratchN) *
+                          (1f - Hlsl.SmoothStep(0.5f, 1.5f, Hlsl.Abs(pixel.X - scratchX)));
+            rgb += scratch * (dustAmount * 0.12f);
+        }
+
         if (scanlineAlpha > 0f)
         {
             // Lines are authored in target pixels so they stay 1px at any DPI and become
@@ -103,12 +147,39 @@ public readonly partial struct SceneStyleEffect(
             rgb *= 1f - scanlineAlpha * lineMask;
         }
 
+        if (phosphorAmount > 0f && scanlinePixelSize > 0f)
+        {
+            // One pixel column out of three keeps its full channel, like an aperture grille.
+            var column = (uint)Hlsl.Max(Hlsl.Floor(scene.X / scanlinePixelSize), 0f);
+            var phase = column % 3u;
+            var keep = 1f - phosphorAmount * 0.7f;
+            rgb *= new float3(
+                phase == 0u ? 1f : keep,
+                phase == 1u ? 1f : keep,
+                phase == 2u ? 1f : keep);
+        }
+
+        if (flickerAmount > 0f)
+        {
+            var frame = Hlsl.Floor(flickerSeed * 24f);
+            var flickerNoise = Hash(new float2(frame, 13.7f)) * 2f - 1f;
+            var slowPulse = Hlsl.Sin(flickerSeed * 2.1f) * 0.35f;
+            rgb *= 1f + (flickerNoise + slowPulse) * (flickerAmount * 0.12f);
+        }
+
         if (vhsAmount > 0f && sceneHeight > 0f)
         {
             var t = Hlsl.Saturate(scene.Y / sceneHeight);
             var distance = Hlsl.Abs(t - vhsBandCenter);
             distance = Hlsl.Min(distance, 1f - distance);
             var band = 1f - Hlsl.SmoothStep(0.015f, 0.09f, distance);
+
+            // The tracking band desaturates and carries noise, not just brightness.
+            var luma = Hlsl.Dot(rgb, new float3(0.2126f, 0.7152f, 0.0722f));
+            rgb = Hlsl.Lerp(rgb, new float3(luma * 1.02f, luma * 0.98f, luma), band * 0.3f * vhsAmount);
+            var bandNoise = Hash(Hlsl.Floor(scene / scanlinePixelSize) +
+                                 new float2(0f, flickerSeed * 37f)) - 0.5f;
+            rgb += bandNoise * (0.12f * band * vhsAmount);
 
             // Slight overall dimming with a brighter rolling band, like a tape tracking error.
             rgb *= 1f - 0.04f * vhsAmount + band * 0.1f * vhsAmount;

@@ -1184,4 +1184,18 @@
   <data name="SettingsPageColorGradeCool.Content" xml:space="preserve"><value>Холодный</value></data>
   <data name="SettingsPageColorGradeSepia.Content" xml:space="preserve"><value>Сепия</value></data>
   <data name="SettingsPageColorGradeMono.Content" xml:space="preserve"><value>Чёрно-белый</value></data>
+  <data name="SettingsPageChromaticAberrationRadial.Header" xml:space="preserve"><value>Радиальное</value></data>
+  <data name="SettingsPageScreenCornerRadius.Header" xml:space="preserve"><value>Радиус углов</value></data>
+  <data name="SettingsPagePhosphorMask.Header" xml:space="preserve"><value>Фосфорная маска</value></data>
+  <data name="SettingsPagePhosphorMask.Description" xml:space="preserve"><value>Окрашивает каждый столбец пикселей в красный, зелёный или синий, имитируя апертурную решётку кинескопа</value></data>
+  <data name="SettingsPageScreenFlicker.Header" xml:space="preserve"><value>Мерцание экрана</value></data>
+  <data name="SettingsPageScreenFlicker.Description" xml:space="preserve"><value>Добавляет лёгкое мерцание яркости, как у старого кинескопа</value></data>
+  <data name="SettingsPageBloom.Header" xml:space="preserve"><value>Свечение</value></data>
+  <data name="SettingsPageBloom.Description" xml:space="preserve"><value>Заставляет яркие области светиться и расплываться вокруг</value></data>
+  <data name="SettingsPageColorGradeBrightness.Header" xml:space="preserve"><value>Яркость</value></data>
+  <data name="SettingsPageColorGradeContrast.Header" xml:space="preserve"><value>Контраст</value></data>
+  <data name="SettingsPageColorGradeSaturation.Header" xml:space="preserve"><value>Насыщенность</value></data>
+  <data name="SettingsPageColorGradeTemperature.Header" xml:space="preserve"><value>Температура</value></data>
+  <data name="SettingsPageFilmDust.Header" xml:space="preserve"><value>Пыль и царапины</value></data>
+  <data name="SettingsPageFilmGateWeave.Header" xml:space="preserve"><value>Дрожание кадра</value></data>
 </root>

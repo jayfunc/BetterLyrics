@@ -1184,4 +1184,18 @@
   <data name="SettingsPageColorGradeCool.Content" xml:space="preserve"><value>Froid</value></data>
   <data name="SettingsPageColorGradeSepia.Content" xml:space="preserve"><value>Sépia</value></data>
   <data name="SettingsPageColorGradeMono.Content" xml:space="preserve"><value>Monochrome</value></data>
+  <data name="SettingsPageChromaticAberrationRadial.Header" xml:space="preserve"><value>Radial</value></data>
+  <data name="SettingsPageScreenCornerRadius.Header" xml:space="preserve"><value>Rayon des coins</value></data>
+  <data name="SettingsPagePhosphorMask.Header" xml:space="preserve"><value>Masque de phosphore</value></data>
+  <data name="SettingsPagePhosphorMask.Description" xml:space="preserve"><value>Teinte chaque colonne de pixels en rouge, vert ou bleu pour imiter une grille d'ouverture CRT</value></data>
+  <data name="SettingsPageScreenFlicker.Header" xml:space="preserve"><value>Scintillement de l'écran</value></data>
+  <data name="SettingsPageScreenFlicker.Description" xml:space="preserve"><value>Ajoute un léger scintillement de luminosité comme un CRT vieillissant</value></data>
+  <data name="SettingsPageBloom.Header" xml:space="preserve"><value>Bloom</value></data>
+  <data name="SettingsPageBloom.Description" xml:space="preserve"><value>Fait briller les zones claires en débordant sur les alentours</value></data>
+  <data name="SettingsPageColorGradeBrightness.Header" xml:space="preserve"><value>Luminosité</value></data>
+  <data name="SettingsPageColorGradeContrast.Header" xml:space="preserve"><value>Contraste</value></data>
+  <data name="SettingsPageColorGradeSaturation.Header" xml:space="preserve"><value>Saturation</value></data>
+  <data name="SettingsPageColorGradeTemperature.Header" xml:space="preserve"><value>Température</value></data>
+  <data name="SettingsPageFilmDust.Header" xml:space="preserve"><value>Poussière et rayures</value></data>
+  <data name="SettingsPageFilmGateWeave.Header" xml:space="preserve"><value>Ondulation de l'image</value></data>
 </root>

@@ -111,11 +111,27 @@ public sealed partial class VisualStyleSettingsControl : UserControl
         s.IsPaletteQuantizationEnabled = false;
         s.IsScanlineEnabled = false;
         s.IsChromaticAberrationEnabled = false;
+        s.IsChromaticAberrationRadial = false;
         s.IsVhsJitterEnabled = false;
         s.IsCrtCurvatureEnabled = false;
+        s.IsPhosphorMaskEnabled = false;
+        s.PhosphorMaskStrength = 25;
+        s.IsScreenFlickerEnabled = false;
+        s.ScreenFlickerStrength = 8;
+        s.ScreenCornerRadius = 0;
         s.IsFilmGrainEnabled = false;
+        s.IsFilmDustEnabled = false;
+        s.FilmDustStrength = 30;
+        s.IsFilmGateWeaveEnabled = false;
+        s.FilmGateWeaveStrength = 20;
         s.IsVignetteEnabled = false;
+        s.IsBloomEnabled = false;
+        s.BloomStrength = 35;
         s.ColorGrade = ColorGradeType.None;
+        s.ColorGradeBrightness = 0;
+        s.ColorGradeContrast = 0;
+        s.ColorGradeSaturation = 100;
+        s.ColorGradeTemperature = 0;
 
         switch (preset)
         {
@@ -125,10 +141,18 @@ public sealed partial class VisualStyleSettingsControl : UserControl
                 s.ScanlineDriftSpeed = 3;
                 s.IsCrtCurvatureEnabled = true;
                 s.CrtCurvatureStrength = 30;
+                s.ScreenCornerRadius = 25;
                 s.IsChromaticAberrationEnabled = true;
-                s.ChromaticAberrationStrength = 60;
+                s.ChromaticAberrationStrength = 35;
+                s.IsChromaticAberrationRadial = true;
+                s.IsPhosphorMaskEnabled = true;
+                s.PhosphorMaskStrength = 10;
+                s.IsScreenFlickerEnabled = true;
+                s.ScreenFlickerStrength = 7;
+                s.IsBloomEnabled = true;
+                s.BloomStrength = 12;
                 s.IsVignetteEnabled = true;
-                s.VignetteStrength = 35;
+                s.VignetteStrength = 22;
                 break;
 
             case PresetVhs:
@@ -141,6 +165,8 @@ public sealed partial class VisualStyleSettingsControl : UserControl
                 s.CrtCurvatureStrength = 20;
                 s.IsChromaticAberrationEnabled = true;
                 s.ChromaticAberrationStrength = 85;
+                s.IsScreenFlickerEnabled = true;
+                s.ScreenFlickerStrength = 6;
                 s.IsFilmGrainEnabled = true;
                 s.FilmGrainStrength = 35;
                 s.FilmGrainSize = 2;
@@ -152,6 +178,10 @@ public sealed partial class VisualStyleSettingsControl : UserControl
                 s.IsFilmGrainEnabled = true;
                 s.FilmGrainStrength = 40;
                 s.FilmGrainSize = 1;
+                s.IsFilmDustEnabled = true;
+                s.FilmDustStrength = 30;
+                s.IsFilmGateWeaveEnabled = true;
+                s.FilmGateWeaveStrength = 20;
                 s.IsVignetteEnabled = true;
                 s.VignetteStrength = 35;
                 s.ColorGrade = ColorGradeType.Warm;
@@ -168,17 +198,34 @@ public sealed partial class VisualStyleSettingsControl : UserControl
         }
     }
 
+    private static bool AreColorAdjustNeutral(VisualStyleSettings s) =>
+        s.ColorGradeBrightness == 0 &&
+        s.ColorGradeContrast == 0 &&
+        s.ColorGradeSaturation == 100 &&
+        s.ColorGradeTemperature == 0;
+
+    private static bool AreExtraEffectsOff(VisualStyleSettings s) =>
+        !s.IsPhosphorMaskEnabled &&
+        !s.IsScreenFlickerEnabled &&
+        !s.IsBloomEnabled &&
+        !s.IsFilmDustEnabled &&
+        !s.IsFilmGateWeaveEnabled &&
+        s.ScreenCornerRadius == 0 &&
+        AreColorAdjustNeutral(s);
+
     private static int GetMatchingPresetIndex(VisualStyleSettings s)
     {
         if (!s.IsPixelationEnabled &&
             !s.IsPaletteQuantizationEnabled &&
             !s.IsScanlineEnabled &&
             !s.IsChromaticAberrationEnabled &&
+            !s.IsChromaticAberrationRadial &&
             !s.IsVhsJitterEnabled &&
             !s.IsCrtCurvatureEnabled &&
             !s.IsFilmGrainEnabled &&
             !s.IsVignetteEnabled &&
-            s.ColorGrade == ColorGradeType.None)
+            s.ColorGrade == ColorGradeType.None &&
+            AreExtraEffectsOff(s))
             return PresetOff;
 
         if (!s.IsPixelationEnabled &&
@@ -186,10 +233,18 @@ public sealed partial class VisualStyleSettingsControl : UserControl
             s.IsScanlineEnabled && s.ScanlineStrength == 45 && s.ScanlineDriftSpeed == 3 &&
             !s.IsVhsJitterEnabled &&
             s.IsCrtCurvatureEnabled && s.CrtCurvatureStrength == 30 &&
-            s.IsChromaticAberrationEnabled && s.ChromaticAberrationStrength == 60 &&
+            s.ScreenCornerRadius == 25 &&
+            s.IsChromaticAberrationEnabled && s.ChromaticAberrationStrength == 35 &&
+            s.IsChromaticAberrationRadial &&
+            s.IsPhosphorMaskEnabled && s.PhosphorMaskStrength == 10 &&
+            s.IsScreenFlickerEnabled && s.ScreenFlickerStrength == 7 &&
             !s.IsFilmGrainEnabled &&
-            s.IsVignetteEnabled && s.VignetteStrength == 35 &&
-            s.ColorGrade == ColorGradeType.None)
+            s.IsBloomEnabled && s.BloomStrength == 12 &&
+            !s.IsFilmDustEnabled &&
+            !s.IsFilmGateWeaveEnabled &&
+            s.IsVignetteEnabled && s.VignetteStrength == 22 &&
+            s.ColorGrade == ColorGradeType.None &&
+            AreColorAdjustNeutral(s))
             return PresetRetroCrt;
 
         if (!s.IsPixelationEnabled &&
@@ -197,32 +252,50 @@ public sealed partial class VisualStyleSettingsControl : UserControl
             s.IsScanlineEnabled && s.ScanlineStrength == 30 && s.ScanlineDriftSpeed == 6 &&
             s.IsVhsJitterEnabled && s.VhsJitterStrength == 45 &&
             s.IsCrtCurvatureEnabled && s.CrtCurvatureStrength == 20 &&
+            s.ScreenCornerRadius == 0 &&
             s.IsChromaticAberrationEnabled && s.ChromaticAberrationStrength == 85 &&
+            !s.IsChromaticAberrationRadial &&
+            !s.IsPhosphorMaskEnabled &&
+            s.IsScreenFlickerEnabled && s.ScreenFlickerStrength == 6 &&
             s.IsFilmGrainEnabled && s.FilmGrainStrength == 35 && s.FilmGrainSize == 2 &&
+            !s.IsBloomEnabled &&
+            !s.IsFilmDustEnabled &&
+            !s.IsFilmGateWeaveEnabled &&
             s.IsVignetteEnabled && s.VignetteStrength == 40 &&
-            s.ColorGrade == ColorGradeType.None)
+            s.ColorGrade == ColorGradeType.None &&
+            AreColorAdjustNeutral(s))
             return PresetVhs;
 
         if (!s.IsPixelationEnabled &&
             !s.IsPaletteQuantizationEnabled &&
             !s.IsScanlineEnabled &&
             !s.IsChromaticAberrationEnabled &&
+            !s.IsChromaticAberrationRadial &&
             !s.IsVhsJitterEnabled &&
             !s.IsCrtCurvatureEnabled &&
+            !s.IsPhosphorMaskEnabled &&
+            !s.IsScreenFlickerEnabled &&
+            s.ScreenCornerRadius == 0 &&
             s.IsFilmGrainEnabled && s.FilmGrainStrength == 40 && s.FilmGrainSize == 1 &&
+            s.IsFilmDustEnabled && s.FilmDustStrength == 30 &&
+            s.IsFilmGateWeaveEnabled && s.FilmGateWeaveStrength == 20 &&
+            !s.IsBloomEnabled &&
             s.IsVignetteEnabled && s.VignetteStrength == 35 &&
-            s.ColorGrade == ColorGradeType.Warm && s.ColorGradeStrength == 35)
+            s.ColorGrade == ColorGradeType.Warm && s.ColorGradeStrength == 35 &&
+            AreColorAdjustNeutral(s))
             return PresetFilm;
 
         if (!s.IsPixelationEnabled &&
             s.IsPaletteQuantizationEnabled && s.QuantizationLevels == 4 && s.IsQuantizationDitherEnabled &&
             !s.IsScanlineEnabled &&
             !s.IsChromaticAberrationEnabled &&
+            !s.IsChromaticAberrationRadial &&
             !s.IsVhsJitterEnabled &&
             !s.IsCrtCurvatureEnabled &&
             !s.IsFilmGrainEnabled &&
             s.IsVignetteEnabled && s.VignetteStrength == 20 &&
-            s.ColorGrade == ColorGradeType.None)
+            s.ColorGrade == ColorGradeType.None &&
+            AreExtraEffectsOff(s))
             return PresetPoster;
 
         return PresetCustom;

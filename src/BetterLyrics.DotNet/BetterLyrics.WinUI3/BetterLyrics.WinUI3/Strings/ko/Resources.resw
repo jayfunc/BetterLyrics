@@ -1184,4 +1184,18 @@
   <data name="SettingsPageColorGradeCool.Content" xml:space="preserve"><value>차갑게</value></data>
   <data name="SettingsPageColorGradeSepia.Content" xml:space="preserve"><value>세피아</value></data>
   <data name="SettingsPageColorGradeMono.Content" xml:space="preserve"><value>흑백</value></data>
+  <data name="SettingsPageChromaticAberrationRadial.Header" xml:space="preserve"><value>방사형</value></data>
+  <data name="SettingsPageScreenCornerRadius.Header" xml:space="preserve"><value>화면 모서리 반경</value></data>
+  <data name="SettingsPagePhosphorMask.Header" xml:space="preserve"><value>형광체 마스크</value></data>
+  <data name="SettingsPagePhosphorMask.Description" xml:space="preserve"><value>픽셀 열을 빨강, 초록, 파랑으로 물들여 CRT 어퍼처 그릴 느낌을 냅니다</value></data>
+  <data name="SettingsPageScreenFlicker.Header" xml:space="preserve"><value>화면 깜박임</value></data>
+  <data name="SettingsPageScreenFlicker.Description" xml:space="preserve"><value>오래된 CRT처럼 미세한 밝기 깜박임을 더합니다</value></data>
+  <data name="SettingsPageBloom.Header" xml:space="preserve"><value>블룸</value></data>
+  <data name="SettingsPageBloom.Description" xml:space="preserve"><value>밝은 영역이 빛나고 주변으로 번지게 합니다</value></data>
+  <data name="SettingsPageColorGradeBrightness.Header" xml:space="preserve"><value>밝기</value></data>
+  <data name="SettingsPageColorGradeContrast.Header" xml:space="preserve"><value>대비</value></data>
+  <data name="SettingsPageColorGradeSaturation.Header" xml:space="preserve"><value>채도</value></data>
+  <data name="SettingsPageColorGradeTemperature.Header" xml:space="preserve"><value>색온도</value></data>
+  <data name="SettingsPageFilmDust.Header" xml:space="preserve"><value>먼지와 흠집</value></data>
+  <data name="SettingsPageFilmGateWeave.Header" xml:space="preserve"><value>게이트 위브</value></data>
 </root>

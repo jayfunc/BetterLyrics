@@ -1184,4 +1184,18 @@
   <data name="SettingsPageColorGradeCool.Content" xml:space="preserve"><value>Freddo</value></data>
   <data name="SettingsPageColorGradeSepia.Content" xml:space="preserve"><value>Seppia</value></data>
   <data name="SettingsPageColorGradeMono.Content" xml:space="preserve"><value>Monocromatico</value></data>
+  <data name="SettingsPageChromaticAberrationRadial.Header" xml:space="preserve"><value>Radiale</value></data>
+  <data name="SettingsPageScreenCornerRadius.Header" xml:space="preserve"><value>Raggio degli angoli</value></data>
+  <data name="SettingsPagePhosphorMask.Header" xml:space="preserve"><value>Maschera al fosforo</value></data>
+  <data name="SettingsPagePhosphorMask.Description" xml:space="preserve"><value>Colora ogni colonna di pixel di rosso, verde o blu per un effetto griglia CRT</value></data>
+  <data name="SettingsPageScreenFlicker.Header" xml:space="preserve"><value>Sfarfallio dello schermo</value></data>
+  <data name="SettingsPageScreenFlicker.Description" xml:space="preserve"><value>Aggiunge un leggero sfarfallio di luminosità come un CRT invecchiato</value></data>
+  <data name="SettingsPageBloom.Header" xml:space="preserve"><value>Bloom</value></data>
+  <data name="SettingsPageBloom.Description" xml:space="preserve"><value>Fa brillare le aree chiare e le fa debordare intorno</value></data>
+  <data name="SettingsPageColorGradeBrightness.Header" xml:space="preserve"><value>Luminosità</value></data>
+  <data name="SettingsPageColorGradeContrast.Header" xml:space="preserve"><value>Contrasto</value></data>
+  <data name="SettingsPageColorGradeSaturation.Header" xml:space="preserve"><value>Saturazione</value></data>
+  <data name="SettingsPageColorGradeTemperature.Header" xml:space="preserve"><value>Temperatura</value></data>
+  <data name="SettingsPageFilmDust.Header" xml:space="preserve"><value>Polvere e graffi</value></data>
+  <data name="SettingsPageFilmGateWeave.Header" xml:space="preserve"><value>Ondulazione dell'immagine</value></data>
 </root>

@@ -1184,4 +1184,18 @@
   <data name="SettingsPageColorGradeCool.Content" xml:space="preserve"><value>بارد</value></data>
   <data name="SettingsPageColorGradeSepia.Content" xml:space="preserve"><value>سيبيا</value></data>
   <data name="SettingsPageColorGradeMono.Content" xml:space="preserve"><value>أحادي اللون</value></data>
+  <data name="SettingsPageChromaticAberrationRadial.Header" xml:space="preserve"><value>شعاعي</value></data>
+  <data name="SettingsPageScreenCornerRadius.Header" xml:space="preserve"><value>نصف قطر الزوايا</value></data>
+  <data name="SettingsPagePhosphorMask.Header" xml:space="preserve"><value>قناع الفوسفور</value></data>
+  <data name="SettingsPagePhosphorMask.Description" xml:space="preserve"><value>يلوّن كل عمود بكسل بالأحمر أو الأخضر أو الأزرق لمحاكاة شبكة فتحة شاشة CRT</value></data>
+  <data name="SettingsPageScreenFlicker.Header" xml:space="preserve"><value>وميض الشاشة</value></data>
+  <data name="SettingsPageScreenFlicker.Description" xml:space="preserve"><value>يضيف وميضًا خفيفًا في السطوع كشاشة CRT قديمة</value></data>
+  <data name="SettingsPageBloom.Header" xml:space="preserve"><value>توهج</value></data>
+  <data name="SettingsPageBloom.Description" xml:space="preserve"><value>يجعل المناطق الساطعة تتوهج وتنسكب حولها</value></data>
+  <data name="SettingsPageColorGradeBrightness.Header" xml:space="preserve"><value>السطوع</value></data>
+  <data name="SettingsPageColorGradeContrast.Header" xml:space="preserve"><value>التباين</value></data>
+  <data name="SettingsPageColorGradeSaturation.Header" xml:space="preserve"><value>التشبع</value></data>
+  <data name="SettingsPageColorGradeTemperature.Header" xml:space="preserve"><value>حرارة اللون</value></data>
+  <data name="SettingsPageFilmDust.Header" xml:space="preserve"><value>الغبار والخدوش</value></data>
+  <data name="SettingsPageFilmGateWeave.Header" xml:space="preserve"><value>اهتزاز الإطار</value></data>
 </root>

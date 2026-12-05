@@ -1184,4 +1184,18 @@
   <data name="SettingsPageColorGradeCool.Content" xml:space="preserve"><value>Kühl</value></data>
   <data name="SettingsPageColorGradeSepia.Content" xml:space="preserve"><value>Sepia</value></data>
   <data name="SettingsPageColorGradeMono.Content" xml:space="preserve"><value>Monochrom</value></data>
+  <data name="SettingsPageChromaticAberrationRadial.Header" xml:space="preserve"><value>Radial</value></data>
+  <data name="SettingsPageScreenCornerRadius.Header" xml:space="preserve"><value>Eckenradius</value></data>
+  <data name="SettingsPagePhosphorMask.Header" xml:space="preserve"><value>Leuchtstoffmaske</value></data>
+  <data name="SettingsPagePhosphorMask.Description" xml:space="preserve"><value>Tönt jede Pixelsäule rot, grün oder blau für den Lochmasken-Look einer Röhre</value></data>
+  <data name="SettingsPageScreenFlicker.Header" xml:space="preserve"><value>Bildschirmflimmern</value></data>
+  <data name="SettingsPageScreenFlicker.Description" xml:space="preserve"><value>Fügt ein leichtes Helligkeitsflimmern wie bei einer alternden Röhre hinzu</value></data>
+  <data name="SettingsPageBloom.Header" xml:space="preserve"><value>Bloom</value></data>
+  <data name="SettingsPageBloom.Description" xml:space="preserve"><value>Lässt helle Bereiche leuchten und in die Umgebung ausbluten</value></data>
+  <data name="SettingsPageColorGradeBrightness.Header" xml:space="preserve"><value>Helligkeit</value></data>
+  <data name="SettingsPageColorGradeContrast.Header" xml:space="preserve"><value>Kontrast</value></data>
+  <data name="SettingsPageColorGradeSaturation.Header" xml:space="preserve"><value>Sättigung</value></data>
+  <data name="SettingsPageColorGradeTemperature.Header" xml:space="preserve"><value>Farbtemperatur</value></data>
+  <data name="SettingsPageFilmDust.Header" xml:space="preserve"><value>Staub und Kratzer</value></data>
+  <data name="SettingsPageFilmGateWeave.Header" xml:space="preserve"><value>Gate-Weave</value></data>
 </root>

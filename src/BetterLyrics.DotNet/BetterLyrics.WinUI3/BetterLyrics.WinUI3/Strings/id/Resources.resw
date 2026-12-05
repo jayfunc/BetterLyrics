@@ -1184,4 +1184,18 @@
   <data name="SettingsPageColorGradeCool.Content" xml:space="preserve"><value>Dingin</value></data>
   <data name="SettingsPageColorGradeSepia.Content" xml:space="preserve"><value>Sepia</value></data>
   <data name="SettingsPageColorGradeMono.Content" xml:space="preserve"><value>Monokrom</value></data>
+  <data name="SettingsPageChromaticAberrationRadial.Header" xml:space="preserve"><value>Radial</value></data>
+  <data name="SettingsPageScreenCornerRadius.Header" xml:space="preserve"><value>Radius sudut</value></data>
+  <data name="SettingsPagePhosphorMask.Header" xml:space="preserve"><value>Masker fosfor</value></data>
+  <data name="SettingsPagePhosphorMask.Description" xml:space="preserve"><value>Mewarnai setiap kolom piksel merah, hijau, atau biru untuk tampilan kisi apertur CRT</value></data>
+  <data name="SettingsPageScreenFlicker.Header" xml:space="preserve"><value>Kedip layar</value></data>
+  <data name="SettingsPageScreenFlicker.Description" xml:space="preserve"><value>Menambahkan kedip kecerahan halus seperti CRT tua</value></data>
+  <data name="SettingsPageBloom.Header" xml:space="preserve"><value>Bloom</value></data>
+  <data name="SettingsPageBloom.Description" xml:space="preserve"><value>Membuat area terang bersinar dan menyebar ke sekitarnya</value></data>
+  <data name="SettingsPageColorGradeBrightness.Header" xml:space="preserve"><value>Kecerahan</value></data>
+  <data name="SettingsPageColorGradeContrast.Header" xml:space="preserve"><value>Kontras</value></data>
+  <data name="SettingsPageColorGradeSaturation.Header" xml:space="preserve"><value>Saturasi</value></data>
+  <data name="SettingsPageColorGradeTemperature.Header" xml:space="preserve"><value>Suhu</value></data>
+  <data name="SettingsPageFilmDust.Header" xml:space="preserve"><value>Debu dan goresan</value></data>
+  <data name="SettingsPageFilmGateWeave.Header" xml:space="preserve"><value>Goyangan bingkai</value></data>
 </root>

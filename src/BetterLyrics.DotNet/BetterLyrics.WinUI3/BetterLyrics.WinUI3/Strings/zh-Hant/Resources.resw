@@ -1184,4 +1184,18 @@
   <data name="SettingsPageColorGradeCool.Content" xml:space="preserve"><value>冷色</value></data>
   <data name="SettingsPageColorGradeSepia.Content" xml:space="preserve"><value>懷舊</value></data>
   <data name="SettingsPageColorGradeMono.Content" xml:space="preserve"><value>黑白</value></data>
+  <data name="SettingsPageChromaticAberrationRadial.Header" xml:space="preserve"><value>徑向</value></data>
+  <data name="SettingsPageScreenCornerRadius.Header" xml:space="preserve"><value>螢幕圓角</value></data>
+  <data name="SettingsPagePhosphorMask.Header" xml:space="preserve"><value>螢光粉柵格</value></data>
+  <data name="SettingsPagePhosphorMask.Description" xml:space="preserve"><value>讓像素列分別偏紅、偏綠或偏藍，模擬映像管的螢光柵格</value></data>
+  <data name="SettingsPageScreenFlicker.Header" xml:space="preserve"><value>螢幕閃爍</value></data>
+  <data name="SettingsPageScreenFlicker.Description" xml:space="preserve"><value>加入輕微的亮度閃爍，像老化的映像管</value></data>
+  <data name="SettingsPageBloom.Header" xml:space="preserve"><value>泛光</value></data>
+  <data name="SettingsPageBloom.Description" xml:space="preserve"><value>讓高亮區域發出光暈並向四周溢出</value></data>
+  <data name="SettingsPageColorGradeBrightness.Header" xml:space="preserve"><value>亮度</value></data>
+  <data name="SettingsPageColorGradeContrast.Header" xml:space="preserve"><value>對比度</value></data>
+  <data name="SettingsPageColorGradeSaturation.Header" xml:space="preserve"><value>飽和度</value></data>
+  <data name="SettingsPageColorGradeTemperature.Header" xml:space="preserve"><value>色溫</value></data>
+  <data name="SettingsPageFilmDust.Header" xml:space="preserve"><value>灰塵與刮痕</value></data>
+  <data name="SettingsPageFilmGateWeave.Header" xml:space="preserve"><value>片門晃動</value></data>
 </root>
