@@ -694,6 +694,9 @@
   <data name="SettingsPageLyricsSearchType.Header" xml:space="preserve"><value>歌词搜索策略</value></data>
   <data name="SettingsPageLyricsSemiBold.Content" xml:space="preserve"><value>次粗</value></data>
   <data name="SettingsPageLyricsSemiLight.Content" xml:space="preserve"><value>次细</value></data>
+  <data name="SettingsPageLyricsShadowAmount.Header" xml:space="preserve"><value>阴影强度</value></data>
+  <data name="SettingsPageLyricsShadowEffect.Description" xml:space="preserve"><value>在歌词后方绘制投影</value></data>
+  <data name="SettingsPageLyricsShadowEffect.Header" xml:space="preserve"><value>阴影效果</value></data>
   <data name="SettingsPageLyricsStyle.Text" xml:space="preserve"><value>歌词样式</value></data>
   <data name="SettingsPageLyricsThin.Content" xml:space="preserve"><value>极细</value></data>
   <data name="SettingsPageLyricsTimeline.Header" xml:space="preserve"><value>歌词时间轴同步</value></data>

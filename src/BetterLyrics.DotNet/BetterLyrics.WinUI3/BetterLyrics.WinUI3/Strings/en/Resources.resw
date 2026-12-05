@@ -1840,6 +1840,15 @@
   <data name="SettingsPageLyricsSemiLight.Content" xml:space="preserve">
     <value>Semi Light</value>
   </data>
+  <data name="SettingsPageLyricsShadowAmount.Header" xml:space="preserve">
+    <value>Shadow Strength</value>
+  </data>
+  <data name="SettingsPageLyricsShadowEffect.Description" xml:space="preserve">
+    <value>Draw a drop shadow behind the lyrics</value>
+  </data>
+  <data name="SettingsPageLyricsShadowEffect.Header" xml:space="preserve">
+    <value>Shadow Effect</value>
+  </data>
   <data name="SettingsPageLyricsStyle.Text" xml:space="preserve">
     <value>Lyrics Style</value>
   </data>

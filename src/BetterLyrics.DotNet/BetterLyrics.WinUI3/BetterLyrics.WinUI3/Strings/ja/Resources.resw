@@ -694,6 +694,9 @@
   <data name="SettingsPageLyricsSearchType.Header" xml:space="preserve"><value>歌詞検索の戦略</value></data>
   <data name="SettingsPageLyricsSemiBold.Content" xml:space="preserve"><value>セミ太字</value></data>
   <data name="SettingsPageLyricsSemiLight.Content" xml:space="preserve"><value>セミ細字</value></data>
+  <data name="SettingsPageLyricsShadowAmount.Header" xml:space="preserve"><value>影の強さ</value></data>
+  <data name="SettingsPageLyricsShadowEffect.Description" xml:space="preserve"><value>歌詞の背後にドロップシャドウを描画します</value></data>
+  <data name="SettingsPageLyricsShadowEffect.Header" xml:space="preserve"><value>影効果</value></data>
   <data name="SettingsPageLyricsStyle.Text" xml:space="preserve"><value>歌詞のスタイル</value></data>
   <data name="SettingsPageLyricsThin.Content" xml:space="preserve"><value>極細</value></data>
   <data name="SettingsPageLyricsTimeline.Header" xml:space="preserve"><value>歌詞タイムラインの同期</value></data>

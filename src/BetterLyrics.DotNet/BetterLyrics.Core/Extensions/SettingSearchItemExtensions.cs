@@ -320,6 +320,8 @@ public static class SettingSearchItemExtensions
         new SettingSearchItem { Uid = "SettingsPageLyricsFadeOutEffect/Header", Section = SettingsSection.LyricsWindowMgr, Subsection = LyricsWindowManagerSettingsSection.LyricsEffect },
         new SettingSearchItem { Uid = "WindowSettingsControlEdgeFeathering/Header", Section = SettingsSection.LyricsWindowMgr, Subsection = LyricsWindowManagerSettingsSection.LyricsEffect },
         new SettingSearchItem { Uid = "SettingsPageLyricsOutOfSightEffect/Header", Section = SettingsSection.LyricsWindowMgr, Subsection = LyricsWindowManagerSettingsSection.LyricsEffect },
+        new SettingSearchItem { Uid = "SettingsPageLyricsShadowEffect/Header", Section = SettingsSection.LyricsWindowMgr, Subsection = LyricsWindowManagerSettingsSection.LyricsEffect },
+        new SettingSearchItem { Uid = "SettingsPageLyricsShadowAmount/Header", Section = SettingsSection.LyricsWindowMgr, Subsection = LyricsWindowManagerSettingsSection.LyricsEffect, ParentUid = "SettingsPageLyricsShadowEffect/Header" },
 
         new SettingSearchItem { Uid = "SettingsPageLyricsGapDots/Header", Section = SettingsSection.LyricsWindowMgr, Subsection = LyricsWindowManagerSettingsSection.LyricsEffect },
         new SettingSearchItem { Uid = "SettingsPageLyricsGapDotsMinimumDuration/Header", Section = SettingsSection.LyricsWindowMgr, Subsection = LyricsWindowManagerSettingsSection.LyricsEffect, ParentUid = "SettingsPageLyricsGapDots/Header" },

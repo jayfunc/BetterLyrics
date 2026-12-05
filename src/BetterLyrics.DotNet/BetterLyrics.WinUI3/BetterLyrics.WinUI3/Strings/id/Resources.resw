@@ -694,6 +694,9 @@
   <data name="SettingsPageLyricsSearchType.Header" xml:space="preserve"><value>Strategi pencarian lirik</value></data>
   <data name="SettingsPageLyricsSemiBold.Content" xml:space="preserve"><value>Semi tebal</value></data>
   <data name="SettingsPageLyricsSemiLight.Content" xml:space="preserve"><value>Semi tipis</value></data>
+  <data name="SettingsPageLyricsShadowAmount.Header" xml:space="preserve"><value>Kekuatan bayangan</value></data>
+  <data name="SettingsPageLyricsShadowEffect.Description" xml:space="preserve"><value>Menggambar bayangan di belakang lirik</value></data>
+  <data name="SettingsPageLyricsShadowEffect.Header" xml:space="preserve"><value>Efek bayangan</value></data>
   <data name="SettingsPageLyricsStyle.Text" xml:space="preserve"><value>Gaya lirik</value></data>
   <data name="SettingsPageLyricsThin.Content" xml:space="preserve"><value>Sangat tipis</value></data>
   <data name="SettingsPageLyricsTimeline.Header" xml:space="preserve"><value>Sinkronisasi linimasa lirik</value></data>

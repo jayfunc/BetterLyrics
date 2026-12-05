@@ -21,10 +21,12 @@ public class RenderLyricsChar : BaseRenderLyricsChar
     {
         Crop = new CropEffect { BorderMode = EffectBorderMode.Hard };
         Glow = new GaussianBlurEffect { Source = Crop, BorderMode = EffectBorderMode.Soft };
+        Shadow = new ShadowEffect { Source = Crop, Optimization = EffectOptimization.Speed };
     }
 
     public CropEffect Crop { get; }
     public GaussianBlurEffect Glow { get; }
+    public ShadowEffect Shadow { get; }
 
     public void DrawHdrHalo(CanvasDrawingSession ds, Rect sourceRect, Rect destinationRect, float gain, Color tint,
         float strength)
@@ -92,6 +94,7 @@ public class RenderLyricsChar : BaseRenderLyricsChar
 
     public void DisposeEffetcts()
     {
+        Shadow?.Dispose();
         Glow?.Dispose();
         _hdrGlow?.Dispose();
         _hdrGlowSpread?.Dispose();

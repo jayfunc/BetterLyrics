@@ -694,6 +694,9 @@
   <data name="SettingsPageLyricsSearchType.Header" xml:space="preserve"><value>가사 검색 전략</value></data>
   <data name="SettingsPageLyricsSemiBold.Content" xml:space="preserve"><value>세미 굵게</value></data>
   <data name="SettingsPageLyricsSemiLight.Content" xml:space="preserve"><value>세미 가늘게</value></data>
+  <data name="SettingsPageLyricsShadowAmount.Header" xml:space="preserve"><value>그림자 강도</value></data>
+  <data name="SettingsPageLyricsShadowEffect.Description" xml:space="preserve"><value>가사 뒤에 그림자를 그립니다</value></data>
+  <data name="SettingsPageLyricsShadowEffect.Header" xml:space="preserve"><value>그림자 효과</value></data>
   <data name="SettingsPageLyricsStyle.Text" xml:space="preserve"><value>가사 스타일</value></data>
   <data name="SettingsPageLyricsThin.Content" xml:space="preserve"><value>매우 가늘게</value></data>
   <data name="SettingsPageLyricsTimeline.Header" xml:space="preserve"><value>가사 타임라인 동기화</value></data>

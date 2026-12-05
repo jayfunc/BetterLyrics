@@ -694,6 +694,9 @@
   <data name="SettingsPageLyricsSearchType.Header" xml:space="preserve"><value>Strategie der Songtextsuche</value></data>
   <data name="SettingsPageLyricsSemiBold.Content" xml:space="preserve"><value>Halbfett</value></data>
   <data name="SettingsPageLyricsSemiLight.Content" xml:space="preserve"><value>Halbleicht</value></data>
+  <data name="SettingsPageLyricsShadowAmount.Header" xml:space="preserve"><value>Schattenstärke</value></data>
+  <data name="SettingsPageLyricsShadowEffect.Description" xml:space="preserve"><value>Zeichnet einen Schlagschatten hinter den Songtext</value></data>
+  <data name="SettingsPageLyricsShadowEffect.Header" xml:space="preserve"><value>Schatteneffekt</value></data>
   <data name="SettingsPageLyricsStyle.Text" xml:space="preserve"><value>Songtextstil</value></data>
   <data name="SettingsPageLyricsThin.Content" xml:space="preserve"><value>Dünn</value></data>
   <data name="SettingsPageLyricsTimeline.Header" xml:space="preserve"><value>Synchronisierung der Songtext-Zeitachse</value></data>

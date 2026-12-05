@@ -694,6 +694,9 @@
   <data name="SettingsPageLyricsSearchType.Header" xml:space="preserve"><value>Стратегия поиска текстов</value></data>
   <data name="SettingsPageLyricsSemiBold.Content" xml:space="preserve"><value>Полужирный</value></data>
   <data name="SettingsPageLyricsSemiLight.Content" xml:space="preserve"><value>Полутонкий</value></data>
+  <data name="SettingsPageLyricsShadowAmount.Header" xml:space="preserve"><value>Интенсивность тени</value></data>
+  <data name="SettingsPageLyricsShadowEffect.Description" xml:space="preserve"><value>Рисует тень позади текста песни</value></data>
+  <data name="SettingsPageLyricsShadowEffect.Header" xml:space="preserve"><value>Эффект тени</value></data>
   <data name="SettingsPageLyricsStyle.Text" xml:space="preserve"><value>Стиль текста</value></data>
   <data name="SettingsPageLyricsThin.Content" xml:space="preserve"><value>Очень тонкий</value></data>
   <data name="SettingsPageLyricsTimeline.Header" xml:space="preserve"><value>Синхронизация временной шкалы текста</value></data>

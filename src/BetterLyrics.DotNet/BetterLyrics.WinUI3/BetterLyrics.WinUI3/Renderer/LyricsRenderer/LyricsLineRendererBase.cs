@@ -52,6 +52,17 @@ public abstract class LyricsLineRendererBase
 
     protected abstract Rect ApplyFloatOffset(Rect rect, double floatOffset);
 
+    private int ShadowAmount
+    {
+        get
+        {
+            var effectSettings = LyricsWindowStatus?.LyricsEffectSettings;
+            return effectSettings is { IsLyricsShadowEffectEnabled: true }
+                ? Math.Max(0, effectSettings.LyricsShadowEffectAmount)
+                : 0;
+        }
+    }
+
     private void DrawTertiaryText(CanvasDrawingSession ds)
     {
         if (LyricsWindowStatus == null || Line == null || Line.TertiaryTextLayout == null) return;
@@ -68,7 +79,7 @@ public abstract class LyricsLineRendererBase
             destRect = ApplyNonAutoWrapOffset(destRect, Line.TertiaryXOffsetTransition.Value);
 
         DrawImageWithEffects(ds, Line.GetTextEffects(TextEffectSlot.Tertiary, ds.Device), Line.UnplayedComposite,
-            srcRect, destRect, blur, opacity);
+            srcRect, destRect, blur, opacity, ShadowAmount);
     }
 
     private void DrawSecondaryText(CanvasDrawingSession ds)
@@ -87,7 +98,7 @@ public abstract class LyricsLineRendererBase
             destRect = ApplyNonAutoWrapOffset(destRect, Line.SecondaryXOffsetTransition.Value);
 
         DrawImageWithEffects(ds, Line.GetTextEffects(TextEffectSlot.Secondary, ds.Device), Line.UnplayedComposite,
-            srcRect, destRect, blur, opacity);
+            srcRect, destRect, blur, opacity, ShadowAmount);
     }
 
     private void DrawPrimaryText(ICanvasResourceCreator resourceCreator, CanvasDrawingSession ds)
@@ -119,7 +130,7 @@ public abstract class LyricsLineRendererBase
             if (composite == null) return;
 
             DrawImageWithEffects(ds, Line.GetTextEffects(TextEffectSlot.Primary, ds.Device), composite,
-                srcRect, destRect, Line.BlurAmountTransition.Value, opacity);
+                srcRect, destRect, Line.BlurAmountTransition.Value, opacity, ShadowAmount);
         }
     }
 
@@ -218,7 +229,8 @@ public abstract class LyricsLineRendererBase
 
         if (hdrFill == null && !LyricsWindowStatus.LyricsEffectSettings.IsLyricsFloatAnimationEnabled &&
             !LyricsWindowStatus.LyricsEffectSettings.IsLyricsGlowEffectEnabled &&
-            !LyricsWindowStatus.LyricsEffectSettings.IsLyricsScaleEffectEnabled)
+            !LyricsWindowStatus.LyricsEffectSettings.IsLyricsScaleEffectEnabled &&
+            ShadowAmount <= 0)
         {
             ds.DrawImage(finalOutputImage);
         }
@@ -239,6 +251,22 @@ public abstract class LyricsLineRendererBase
         var renderChar = Line.PrimaryRenderChars[charIndex];
         var (sourceCharRect, destCharRect) = GetCharacterRects(renderChar, Line,
             LyricsWindowStatus.LyricsStyleSettings.AutoWrap);
+
+        var shadowAmount = ShadowAmount;
+        if (shadowAmount > 0)
+        {
+            var shadowBlur = shadowAmount * CachedImageEffects.ShadowBlurFactor;
+            var shadowPadding = shadowBlur * 3;
+            renderChar.Crop.Source = source;
+            renderChar.Crop.SourceRectangle = sourceCharRect;
+            renderChar.Shadow.BlurAmount = shadowBlur;
+            renderChar.Shadow.ShadowColor = Color.FromArgb(CachedImageEffects.ShadowAlpha, 0, 0, 0);
+
+            var shadowSource = sourceCharRect.Extend(shadowPadding);
+            var shadowDestination = destCharRect.Extend(shadowPadding)
+                .AddY(shadowAmount * CachedImageEffects.ShadowOffsetFactor);
+            ds.DrawImage(renderChar.Shadow, shadowDestination, shadowSource);
+        }
 
         var hdrGlowStrength = 0f;
         var playedRect = sourceCharRect;
@@ -308,16 +336,16 @@ public abstract class LyricsLineRendererBase
     }
 
     private static void DrawImageWithEffects(CanvasDrawingSession ds, CachedImageEffects cache, ICanvasImage? source,
-        Rect srcRect, Rect destRect, double blur, double opacity)
+        Rect srcRect, Rect destRect, double blur, double opacity, int shadowAmount)
     {
         if (source == null) return;
 
-        if (blur <= 0.01 && opacity >= 0.999)
+        if (blur <= 0.01 && opacity >= 0.999 && shadowAmount <= 0)
         {
             ds.DrawImage(source, destRect, srcRect);
             return;
         }
 
-        cache.Draw(ds, source, srcRect, destRect, blur, opacity);
+        cache.Draw(ds, source, srcRect, destRect, blur, opacity, shadowAmount);
     }
 }

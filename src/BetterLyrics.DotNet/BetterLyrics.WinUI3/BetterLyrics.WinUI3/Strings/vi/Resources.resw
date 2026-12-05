@@ -694,6 +694,9 @@
   <data name="SettingsPageLyricsSearchType.Header" xml:space="preserve"><value>Chiến lược tìm kiếm lời bài hát</value></data>
   <data name="SettingsPageLyricsSemiBold.Content" xml:space="preserve"><value>Bán đậm</value></data>
   <data name="SettingsPageLyricsSemiLight.Content" xml:space="preserve"><value>Bán mảnh</value></data>
+  <data name="SettingsPageLyricsShadowAmount.Header" xml:space="preserve"><value>Độ mạnh bóng đổ</value></data>
+  <data name="SettingsPageLyricsShadowEffect.Description" xml:space="preserve"><value>Vẽ bóng đổ phía sau lời bài hát</value></data>
+  <data name="SettingsPageLyricsShadowEffect.Header" xml:space="preserve"><value>Hiệu ứng bóng</value></data>
   <data name="SettingsPageLyricsStyle.Text" xml:space="preserve"><value>Kiểu lời bài hát</value></data>
   <data name="SettingsPageLyricsThin.Content" xml:space="preserve"><value>Rất mảnh</value></data>
   <data name="SettingsPageLyricsTimeline.Header" xml:space="preserve"><value>Đồng bộ dòng thời gian lời bài hát</value></data>

@@ -1,6 +1,8 @@
 using BetterLyrics.Core.Models.Settings;
 using BetterLyrics.WinUI3.Extensions;
+using BetterLyrics.WinUI3.Models.Lyrics;
 using Microsoft.Graphics.Canvas;
+using Microsoft.Graphics.Canvas.Effects;
 using System;
 using System.Numerics;
 using Windows.UI;
@@ -72,26 +74,56 @@ public sealed class GapIndicatorRenderer
 
         var baseColor = ColorExtensions.FromAppColor(status.WindowPalette.PlayedCurrentLineFillColor);
 
-        for (var i = 0; i < DotCount; i++)
+        var shadowAmount = status.LyricsEffectSettings is { IsLyricsShadowEffectEnabled: true }
+            ? Math.Max(0, status.LyricsEffectSettings.LyricsShadowEffectAmount)
+            : 0;
+
+        void DrawDots(CanvasDrawingSession target)
         {
-            var wave = 0.5 - 0.5 * Math.Cos(2 * Math.PI * (phase - i * DotPhaseOffset));
-            var alpha = (MinDensity + (1 - MinDensity) * wave) * opacity;
+            for (var i = 0; i < DotCount; i++)
+            {
+                var wave = 0.5 - 0.5 * Math.Cos(2 * Math.PI * (phase - i * DotPhaseOffset));
+                var alpha = (MinDensity + (1 - MinDensity) * wave) * opacity;
 
-            var color = Color.FromArgb(
-                (byte)Math.Clamp(alpha * 255, 0, 255),
-                baseColor.R,
-                baseColor.G,
-                baseColor.B);
+                var color = Color.FromArgb(
+                    (byte)Math.Clamp(alpha * 255, 0, 255),
+                    baseColor.R,
+                    baseColor.G,
+                    baseColor.B);
 
-            var dotRadius = (float)(radius * (MinDotScale + (1 - MinDotScale) * wave));
-            var offset = (i - (DotCount - 1) / 2.0) * spacing;
+                var dotRadius = (float)(radius * (MinDotScale + (1 - MinDotScale) * wave));
+                var offset = (i - (DotCount - 1) / 2.0) * spacing;
 
-            var position = isVertical
-                ? new Vector2(center.X, center.Y + (float)offset)
-                : new Vector2(center.X + (float)offset, center.Y);
+                var position = isVertical
+                    ? new Vector2(center.X, center.Y + (float)offset)
+                    : new Vector2(center.X + (float)offset, center.Y);
 
-            ds.FillCircle(position, dotRadius, color);
+                target.FillCircle(position, dotRadius, color);
+            }
         }
+
+        if (shadowAmount <= 0)
+        {
+            DrawDots(ds);
+            return;
+        }
+
+        using var dots = new CanvasCommandList(ds.Device);
+        using (var dotsDs = dots.CreateDrawingSession())
+        {
+            DrawDots(dotsDs);
+        }
+
+        using var shadow = new ShadowEffect
+        {
+            Source = dots,
+            BlurAmount = shadowAmount * CachedImageEffects.ShadowBlurFactor,
+            ShadowColor = Color.FromArgb(CachedImageEffects.ShadowAlpha, 0, 0, 0),
+            Optimization = EffectOptimization.Speed
+        };
+
+        ds.DrawImage(shadow, 0, shadowAmount * CachedImageEffects.ShadowOffsetFactor);
+        ds.DrawImage(dots);
     }
 
     private static double GetRadius(double lineHeight)

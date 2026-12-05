@@ -694,6 +694,9 @@
   <data name="SettingsPageLyricsSearchType.Header" xml:space="preserve"><value>กลยุทธ์การค้นหาเนื้อเพลง</value></data>
   <data name="SettingsPageLyricsSemiBold.Content" xml:space="preserve"><value>กึ่งหนา</value></data>
   <data name="SettingsPageLyricsSemiLight.Content" xml:space="preserve"><value>กึ่งบาง</value></data>
+  <data name="SettingsPageLyricsShadowAmount.Header" xml:space="preserve"><value>ความเข้มของเงา</value></data>
+  <data name="SettingsPageLyricsShadowEffect.Description" xml:space="preserve"><value>วาดเงาไว้ด้านหลังเนื้อเพลง</value></data>
+  <data name="SettingsPageLyricsShadowEffect.Header" xml:space="preserve"><value>เอฟเฟกต์เงา</value></data>
   <data name="SettingsPageLyricsStyle.Text" xml:space="preserve"><value>สไตล์เนื้อเพลง</value></data>
   <data name="SettingsPageLyricsThin.Content" xml:space="preserve"><value>บางมาก</value></data>
   <data name="SettingsPageLyricsTimeline.Header" xml:space="preserve"><value>การซิงค์ไทม์ไลน์เนื้อเพลง</value></data>

@@ -694,6 +694,9 @@
   <data name="SettingsPageLyricsSearchType.Header" xml:space="preserve"><value>Strategia di ricerca dei testi</value></data>
   <data name="SettingsPageLyricsSemiBold.Content" xml:space="preserve"><value>Semi grassetto</value></data>
   <data name="SettingsPageLyricsSemiLight.Content" xml:space="preserve"><value>Semi sottile</value></data>
+  <data name="SettingsPageLyricsShadowAmount.Header" xml:space="preserve"><value>Intensità ombra</value></data>
+  <data name="SettingsPageLyricsShadowEffect.Description" xml:space="preserve"><value>Disegna un'ombra dietro il testo</value></data>
+  <data name="SettingsPageLyricsShadowEffect.Header" xml:space="preserve"><value>Effetto ombra</value></data>
   <data name="SettingsPageLyricsStyle.Text" xml:space="preserve"><value>Stile del testo</value></data>
   <data name="SettingsPageLyricsThin.Content" xml:space="preserve"><value>Molto sottile</value></data>
   <data name="SettingsPageLyricsTimeline.Header" xml:space="preserve"><value>Sincronizzazione della sequenza temporale del testo</value></data>

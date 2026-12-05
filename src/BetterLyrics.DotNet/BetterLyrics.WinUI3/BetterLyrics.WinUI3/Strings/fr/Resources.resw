@@ -694,6 +694,9 @@
   <data name="SettingsPageLyricsSearchType.Header" xml:space="preserve"><value>Stratégie de recherche des paroles</value></data>
   <data name="SettingsPageLyricsSemiBold.Content" xml:space="preserve"><value>Demi-gras</value></data>
   <data name="SettingsPageLyricsSemiLight.Content" xml:space="preserve"><value>Demi-fin</value></data>
+  <data name="SettingsPageLyricsShadowAmount.Header" xml:space="preserve"><value>Intensité de l’ombre</value></data>
+  <data name="SettingsPageLyricsShadowEffect.Description" xml:space="preserve"><value>Dessine une ombre portée derrière les paroles</value></data>
+  <data name="SettingsPageLyricsShadowEffect.Header" xml:space="preserve"><value>Effet d’ombre</value></data>
   <data name="SettingsPageLyricsStyle.Text" xml:space="preserve"><value>Style des paroles</value></data>
   <data name="SettingsPageLyricsThin.Content" xml:space="preserve"><value>Très fin</value></data>
   <data name="SettingsPageLyricsTimeline.Header" xml:space="preserve"><value>Synchronisation de la chronologie des paroles</value></data>

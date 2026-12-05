@@ -694,6 +694,9 @@
   <data name="SettingsPageLyricsSearchType.Header" xml:space="preserve"><value>استراتيجية البحث عن الكلمات</value></data>
   <data name="SettingsPageLyricsSemiBold.Content" xml:space="preserve"><value>شبه عريض</value></data>
   <data name="SettingsPageLyricsSemiLight.Content" xml:space="preserve"><value>شبه رفيع</value></data>
+  <data name="SettingsPageLyricsShadowAmount.Header" xml:space="preserve"><value>شدة الظل</value></data>
+  <data name="SettingsPageLyricsShadowEffect.Description" xml:space="preserve"><value>إضافة ظل خلف الكلمات</value></data>
+  <data name="SettingsPageLyricsShadowEffect.Header" xml:space="preserve"><value>تأثير الظل</value></data>
   <data name="SettingsPageLyricsStyle.Text" xml:space="preserve"><value>نمط الكلمات</value></data>
   <data name="SettingsPageLyricsThin.Content" xml:space="preserve"><value>رفيع جدًا</value></data>
   <data name="SettingsPageLyricsTimeline.Header" xml:space="preserve"><value>مزامنة المخطط الزمني للكلمات</value></data>

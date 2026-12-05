@@ -694,6 +694,9 @@
   <data name="SettingsPageLyricsSearchType.Header" xml:space="preserve"><value>बोल खोज रणनीति</value></data>
   <data name="SettingsPageLyricsSemiBold.Content" xml:space="preserve"><value>सेमी बोल्ड</value></data>
   <data name="SettingsPageLyricsSemiLight.Content" xml:space="preserve"><value>सेमी पतला</value></data>
+  <data name="SettingsPageLyricsShadowAmount.Header" xml:space="preserve"><value>छाया की तीव्रता</value></data>
+  <data name="SettingsPageLyricsShadowEffect.Description" xml:space="preserve"><value>बोल के पीछे छाया बनाएं</value></data>
+  <data name="SettingsPageLyricsShadowEffect.Header" xml:space="preserve"><value>छाया प्रभाव</value></data>
   <data name="SettingsPageLyricsStyle.Text" xml:space="preserve"><value>बोल शैली</value></data>
   <data name="SettingsPageLyricsThin.Content" xml:space="preserve"><value>अति पतला</value></data>
   <data name="SettingsPageLyricsTimeline.Header" xml:space="preserve"><value>बोल टाइमलाइन सिंक</value></data>

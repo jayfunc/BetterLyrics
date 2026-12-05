@@ -694,6 +694,9 @@
   <data name="SettingsPageLyricsSearchType.Header" xml:space="preserve"><value>Şarkı sözü arama stratejisi</value></data>
   <data name="SettingsPageLyricsSemiBold.Content" xml:space="preserve"><value>Yarı kalın</value></data>
   <data name="SettingsPageLyricsSemiLight.Content" xml:space="preserve"><value>Yarı ince</value></data>
+  <data name="SettingsPageLyricsShadowAmount.Header" xml:space="preserve"><value>Gölge gücü</value></data>
+  <data name="SettingsPageLyricsShadowEffect.Description" xml:space="preserve"><value>Şarkı sözlerinin arkasına gölge çizer</value></data>
+  <data name="SettingsPageLyricsShadowEffect.Header" xml:space="preserve"><value>Gölge efekti</value></data>
   <data name="SettingsPageLyricsStyle.Text" xml:space="preserve"><value>Şarkı sözü stili</value></data>
   <data name="SettingsPageLyricsThin.Content" xml:space="preserve"><value>Çok ince</value></data>
   <data name="SettingsPageLyricsTimeline.Header" xml:space="preserve"><value>Şarkı sözü zaman çizelgesi eşitlemesi</value></data>

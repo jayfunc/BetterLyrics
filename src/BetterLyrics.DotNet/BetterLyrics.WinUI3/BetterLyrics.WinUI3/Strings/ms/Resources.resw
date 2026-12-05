@@ -694,6 +694,9 @@
   <data name="SettingsPageLyricsSearchType.Header" xml:space="preserve"><value>Strategi carian lirik</value></data>
   <data name="SettingsPageLyricsSemiBold.Content" xml:space="preserve"><value>Separa tebal</value></data>
   <data name="SettingsPageLyricsSemiLight.Content" xml:space="preserve"><value>Separa nipis</value></data>
+  <data name="SettingsPageLyricsShadowAmount.Header" xml:space="preserve"><value>Kekuatan bayang</value></data>
+  <data name="SettingsPageLyricsShadowEffect.Description" xml:space="preserve"><value>Lukis bayang di belakang lirik</value></data>
+  <data name="SettingsPageLyricsShadowEffect.Header" xml:space="preserve"><value>Kesan bayang</value></data>
   <data name="SettingsPageLyricsStyle.Text" xml:space="preserve"><value>Gaya lirik</value></data>
   <data name="SettingsPageLyricsThin.Content" xml:space="preserve"><value>Sangat nipis</value></data>
   <data name="SettingsPageLyricsTimeline.Header" xml:space="preserve"><value>Segerak garis masa lirik</value></data>
