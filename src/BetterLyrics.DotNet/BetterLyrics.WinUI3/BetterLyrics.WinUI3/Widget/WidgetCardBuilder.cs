@@ -17,35 +17,27 @@ internal static class WidgetCardBuilder
     private const string PlayGlyph = "\u25B6\uFE0F";
     private const string PauseGlyph = "\u23F8";
 
-    // Tapping anywhere on the card (outside the playback controls) opens the app player window.
-    private const string CardAction = """
-        "selectAction": {
-          "type": "Action.Execute",
-          "verb": "open",
-          "title": "BetterLyrics"
-        },
-    """;
-
     public static (string Template, string Data) Build(WidgetSnapshot snapshot, WidgetSize size)
     {
+        var albumArt = WidgetAlbumArt.GetDataUri(snapshot);
+
         var template = size switch
         {
-            WidgetSize.Small => BuildSmall(),
-            WidgetSize.Large => BuildLarge(snapshot),
-            _ => BuildMedium(snapshot),
+            WidgetSize.Small => BuildSmall(albumArt),
+            WidgetSize.Large => BuildLarge(snapshot, albumArt),
+            _ => BuildMedium(snapshot, albumArt),
         };
 
-        return (template, BuildData(snapshot));
+        return (template, BuildData(snapshot, albumArt.Length > 0));
     }
 
-    private static string BuildSmall()
+    private static string BuildSmall(string albumArt)
     {
         return $$"""
 {
   "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
   "type": "AdaptiveCard",
   "version": "1.6",
-{{CardAction}}
   "body": [
     {
       "type": "Container",
@@ -63,7 +55,7 @@ internal static class WidgetCardBuilder
               "items": [
                 {
                   "type": "Image",
-                  "url": "${albumArt}",
+                  "url": "{{albumArt}}",
                   "altText": "${title}",
                   "width": "72px",
                   "height": "72px"
@@ -113,14 +105,13 @@ internal static class WidgetCardBuilder
 """;
     }
 
-    private static string BuildMedium(WidgetSnapshot snapshot)
+    private static string BuildMedium(WidgetSnapshot snapshot, string albumArt)
     {
         return $$"""
 {
   "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
   "type": "AdaptiveCard",
   "version": "1.6",
-{{CardAction}}
   "body": [
     {
       "type": "ColumnSet",
@@ -135,7 +126,7 @@ internal static class WidgetCardBuilder
           "items": [
             {
               "type": "Image",
-              "url": "${albumArt}",
+              "url": "{{albumArt}}",
               "altText": "${title}",
               "width": "112px",
               "height": "112px"
@@ -218,14 +209,13 @@ internal static class WidgetCardBuilder
 """;
     }
 
-    private static string BuildLarge(WidgetSnapshot snapshot)
+    private static string BuildLarge(WidgetSnapshot snapshot, string albumArt)
     {
         return $$"""
 {
   "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
   "type": "AdaptiveCard",
   "version": "1.6",
-{{CardAction}}
   "body": [
     {
       "type": "ColumnSet",
@@ -241,7 +231,7 @@ internal static class WidgetCardBuilder
           "items": [
             {
               "type": "Image",
-              "url": "${albumArt}",
+              "url": "{{albumArt}}",
               "altText": "${title}",
               "width": "96px",
               "height": "96px"
@@ -399,7 +389,7 @@ internal static class WidgetCardBuilder
 """;
     }
 
-    private static string BuildData(WidgetSnapshot snapshot)
+    private static string BuildData(WidgetSnapshot snapshot, bool showAlbumArt)
     {
         var showLine = snapshot.HasSong && snapshot.ShowLyrics && !string.IsNullOrWhiteSpace(snapshot.LyricLine);
         var hasPreviousLine = showLine && !string.IsNullOrWhiteSpace(snapshot.PreviousLyricLine);
@@ -412,15 +402,13 @@ internal static class WidgetCardBuilder
         var showNextLine = hasNextLine && !showTranslation;
 
         var showStatus = !string.IsNullOrWhiteSpace(snapshot.StatusText);
-        var albumArt = WidgetAlbumArt.GetDataUri(snapshot);
 
         var data = new Dictionary<string, object?>
         {
             ["title"] = snapshot.Title,
             ["artist"] = snapshot.Artist,
             ["hasSong"] = snapshot.HasSong,
-            ["albumArt"] = albumArt,
-            ["showAlbumArt"] = albumArt.Length > 0,
+            ["showAlbumArt"] = showAlbumArt,
             ["secondPreviousLine"] = snapshot.SecondPreviousLyricLine,
             ["hasSecondPreviousLine"] = hasSecondPreviousLine,
             ["previousLine"] = snapshot.PreviousLyricLine,

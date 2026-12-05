@@ -5,7 +5,6 @@ using Microsoft.Windows.Widgets;
 using Microsoft.Windows.Widgets.Providers;
 using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Linq;
 using System.Threading;
 
@@ -23,6 +22,7 @@ public sealed partial class WidgetProvider : IWidgetProvider
         public string DefinitionId { get; init; } = "";
         public WidgetSize Size { get; set; }
         public bool IsActive { get; set; }
+        public string Template { get; set; } = "";
     }
 
     private static readonly object Gate = new();
@@ -95,12 +95,6 @@ public sealed partial class WidgetProvider : IWidgetProvider
     {
         var verb = actionInvokedArgs.Verb;
 
-        if (verb == WidgetConstants.OpenVerb)
-        {
-            OpenApp();
-            return;
-        }
-
         if (verb is not (WidgetConstants.PlayPauseVerb or WidgetConstants.NextVerb or WidgetConstants.PreviousVerb))
         {
             return;
@@ -111,23 +105,6 @@ public sealed partial class WidgetProvider : IWidgetProvider
 
         _ = System.Threading.Tasks.Task.Delay(400)
             .ContinueWith(_ => Poll(null), System.Threading.Tasks.TaskScheduler.Default);
-    }
-
-    private static void OpenApp()
-    {
-        try
-        {
-            Serilog.Log.Debug("Opening BetterLyrics from the widget.");
-
-            using var process = Process.Start(new ProcessStartInfo(WidgetConstants.OpenUri)
-            {
-                UseShellExecute = true,
-            });
-        }
-        catch (Exception ex)
-        {
-            Serilog.Log.Debug(ex, "Failed to open BetterLyrics from the widget.");
-        }
     }
 
     public void OnWidgetContextChanged(WidgetContextChangedArgs contextChangedArgs)
@@ -280,14 +257,24 @@ public sealed partial class WidgetProvider : IWidgetProvider
         try
         {
             var (template, data) = WidgetCardBuilder.Build(snapshot, widget.Size);
+            var templateChanged = template != widget.Template;
 
             var updateOptions = new WidgetUpdateRequestOptions(widget.Id)
             {
-                Template = template,
                 Data = data,
             };
 
+            // The host re-renders the whole card on every update and still flashes the embedded
+            // album art (WindowsAppSDK#5574); skipping unchanged templates at least keeps the
+            // per-line update payload down to the data only.
+            if (templateChanged)
+            {
+                updateOptions.Template = template;
+            }
+
             WidgetManager.GetDefault().UpdateWidget(updateOptions);
+
+            if (templateChanged) widget.Template = template;
         }
         catch (Exception ex)
         {
