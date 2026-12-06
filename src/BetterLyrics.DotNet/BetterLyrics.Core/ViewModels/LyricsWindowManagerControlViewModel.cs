@@ -40,6 +40,9 @@ public partial class LyricsWindowManagerControlViewModel : ObservableRecipient, 
     [ObservableProperty]
     public partial bool IsConfigPanelOpen { get; set; }
 
+    [ObservableProperty]
+    public partial bool IsConfigNameVisible { get; set; }
+
     public LyricsWindowManagerControlViewModel(ISettingsService settingsService,
         IWindowManagerProvider windowManagerProvider, ILocalizationService localizationService,
         ILauncherProvider launcherProvider, IMonitorBindingService monitorBindingService)
@@ -129,6 +132,8 @@ public partial class LyricsWindowManagerControlViewModel : ObservableRecipient, 
     [RelayCommand]
     private void ShowConfigPanel(LyricsWindowStatus? status)
     {
+        // The embedded music gallery window auto-manages its name, so it cannot be renamed.
+        IsConfigNameVisible = status != null && AppSettings.WindowBoundsRecords.Contains(status);
         SelectedWindowStatus = status;
         SelectedNavItem = NavItems[0];
         IsConfigPanelOpen = status != null;

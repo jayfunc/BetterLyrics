@@ -354,7 +354,10 @@
 
                     <!--  Window  -->
                     <controls:Case Value="{x:Bind enums:LyricsWindowManagerSettingsSection.Window}">
-                        <local:WindowSettingsControl x:Name="WindowSettingsView" LyricsWindowStatus="{x:Bind ViewModel.SelectedWindowStatus, Mode=OneWay}" />
+                        <local:WindowSettingsControl
+                            x:Name="WindowSettingsView"
+                            IsConfigNameVisible="{x:Bind ViewModel.IsConfigNameVisible, Mode=OneWay}"
+                            LyricsWindowStatus="{x:Bind ViewModel.SelectedWindowStatus, Mode=OneWay}" />
                     </controls:Case>
 
                     <!--  Layout  -->

@@ -25,7 +25,7 @@
                         x:Uid="SettingsPageConfigName"
                         HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons},
                                                  Glyph=&#xE8AC;}"
-                        Visibility="{x:Bind LyricsWindowStatus.IsWorkArea, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
+                        Visibility="{x:Bind IsConfigNameVisible, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
                         <TextBox Text="{x:Bind LyricsWindowStatus.Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TextWrapping="Wrap" />
                     </controls:SettingsCard>
                     <!--  目标显示器（所有模式均可改绑）  -->

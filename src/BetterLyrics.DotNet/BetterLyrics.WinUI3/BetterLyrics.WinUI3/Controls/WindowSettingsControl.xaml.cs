@@ -35,6 +35,16 @@ public sealed partial class WindowSettingsControl : BaseUserControl
         set => SetValue(LyricsWindowStatusProperty, value);
     }
 
+    public static readonly DependencyProperty IsConfigNameVisibleProperty =
+        DependencyProperty.Register(nameof(IsConfigNameVisible), typeof(bool),
+            typeof(WindowSettingsControl), new PropertyMetadata(true));
+
+    public bool IsConfigNameVisible
+    {
+        get => (bool)GetValue(IsConfigNameVisibleProperty);
+        set => SetValue(IsConfigNameVisibleProperty, value);
+    }
+
     public WindowSettingsControl()
     {
         InitializeComponent();
