@@ -40,6 +40,7 @@ using System.Numerics;
 using System.Security.Cryptography;
 using System.Threading.Tasks;
 using Windows.Foundation;
+using Windows.Graphics.DirectX;
 using Windows.Storage;
 using Windows.Storage.Streams;
 using Windows.UI;
@@ -163,6 +164,8 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
 
     private readonly AlbumArtRenderer _albumArtRenderer = new();
     private readonly CompositionRenderer _compositionRenderer = new();
+
+    private TaskCompletionSource<InMemoryRandomAccessStream>? _pendingScreenshot;
     private readonly VisualStyleRenderer _visualStyleRenderer = new();
     private readonly CoverBackgroundRenderer _coverRenderer = new();
 
@@ -561,57 +564,14 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
         var hdrVisible = _hdrPresenter?.TryDraw(sender, args.Timing, enableHdr) == true;
         if (!hdrVisible || _lyricsWindowStatus.IsSpoutOutputEnabled)
             DrawFrame(sender, args.DrawingSession, args.Timing, 1, showOnCanvas: !hdrVisible);
+
+        ProcessPendingScreenshot(sender);
     }
 
     private void DrawFrame(ICanvasAnimatedControl sender, CanvasDrawingSession ds, CanvasTimingInformation timing,
         float hdrHighlightGain, bool showOnCanvas = true)
     {
         if (_lyricsWindowStatus == null) return;
-
-        var albumArtLayout = _lyricsWindowStatus.AlbumArtLayoutSettings;
-        var lyricsBg = _lyricsWindowStatus.LyricsBackgroundSettings;
-        var lyricsEffect = _lyricsWindowStatus.LyricsEffectSettings;
-        var albumStyle = _lyricsWindowStatus.AlbumArtLayoutSettings;
-
-        var songDuration = _gsmtcService.CurrentSongInfo.DurationMs;
-
-        AppColor overlayColor;
-        double finalOpacity;
-
-        var bounds = new Rect(0, 0, sender.Size.Width, sender.Size.Height);
-
-        if (lyricsBg.PureColorOverlayColorType == BetterLyrics.Core.Enums.PureColorOverlayColorType.Custom)
-        {
-            overlayColor = lyricsBg.PureColorOverlayCustomColor;
-            finalOpacity = lyricsBg.PureColorOverlayOpacity / 100.0;
-        }
-        else if (_lyricsWindowStatus.IsAdaptToEnvironment)
-        {
-            // Adapt to env color
-            overlayColor = _immersiveBgColorTransition.Value;
-            finalOpacity = _immersiveBgOpacityTransition.Value * lyricsBg.PureColorOverlayOpacity / 100.0;
-        }
-        else
-        {
-            // Use accent color
-            overlayColor = _accentColor1Transition.Value;
-            finalOpacity = lyricsBg.PureColorOverlayOpacity / 100.0;
-        }
-
-        // 封面与歌曲信息同样写入 Spout 纹理，共享输出与窗口内容保持一致
-        void DrawScene(CanvasDrawingSession sceneDs)
-        {
-            // 叠层顺序由用户配置，歌词、封面与歌曲信息作为内容锚点参与排序
-            void DrawLayers(CanvasDrawingSession layersDs) =>
-                DrawOrderedLayers(sender, layersDs, bounds,
-                    ColorExtensions.FromAppColor(overlayColor), finalOpacity, albumStyle, lyricsBg, hdrHighlightGain);
-
-            var visualStyle = _lyricsWindowStatus.VisualStyleSettings;
-            if (visualStyle.HasAnyEffect)
-                _visualStyleRenderer.Draw(sender, sceneDs, bounds, visualStyle, DrawLayers);
-            else
-                DrawLayers(sceneDs);
-        }
 
         if (hdrHighlightGain == 1 && _lyricsWindowStatus.IsSpoutOutputEnabled)
         {
@@ -620,7 +580,7 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
                 sender.Size,
                 sender.Dpi,
                 ColorExtensions.FromAppColor(Colors.Transparent),
-                DrawScene);
+                sceneDs => DrawScene(sender, sceneDs, hdrHighlightGain));
 
             _spoutHook.SendTexture(finalTexture);
             if (!showOnCanvas) return;
@@ -628,7 +588,7 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
         }
         else
         {
-            DrawScene(ds);
+            DrawScene(sender, ds, hdrHighlightGain);
         }
 
         if (_lyricsWindowStatus.ShowDebugOverlay)
@@ -689,6 +649,104 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
             }
 
             ds.DrawCircle(_mousePosition.ToVector2(), 1f, ColorExtensions.FromAppColor(Colors.Cyan));
+        }
+    }
+
+    private void DrawScene(ICanvasAnimatedControl sender, CanvasDrawingSession ds, float hdrHighlightGain)
+    {
+        if (_lyricsWindowStatus == null) return;
+
+        var lyricsBg = _lyricsWindowStatus.LyricsBackgroundSettings;
+        var albumStyle = _lyricsWindowStatus.AlbumArtLayoutSettings;
+
+        AppColor overlayColor;
+        double finalOpacity;
+
+        var bounds = new Rect(0, 0, sender.Size.Width, sender.Size.Height);
+
+        if (lyricsBg.PureColorOverlayColorType == BetterLyrics.Core.Enums.PureColorOverlayColorType.Custom)
+        {
+            overlayColor = lyricsBg.PureColorOverlayCustomColor;
+            finalOpacity = lyricsBg.PureColorOverlayOpacity / 100.0;
+        }
+        else if (_lyricsWindowStatus.IsAdaptToEnvironment)
+        {
+            // Adapt to env color
+            overlayColor = _immersiveBgColorTransition.Value;
+            finalOpacity = _immersiveBgOpacityTransition.Value * lyricsBg.PureColorOverlayOpacity / 100.0;
+        }
+        else
+        {
+            // Use accent color
+            overlayColor = _accentColor1Transition.Value;
+            finalOpacity = lyricsBg.PureColorOverlayOpacity / 100.0;
+        }
+
+        void DrawLayers(CanvasDrawingSession layersDs) =>
+            DrawOrderedLayers(sender, layersDs, bounds,
+                ColorExtensions.FromAppColor(overlayColor), finalOpacity, albumStyle, lyricsBg, hdrHighlightGain);
+
+        var visualStyle = _lyricsWindowStatus.VisualStyleSettings;
+        if (visualStyle.HasAnyEffect)
+            _visualStyleRenderer.Draw(sender, ds, bounds, visualStyle, DrawLayers);
+        else
+            DrawLayers(ds);
+    }
+
+    public Task<InMemoryRandomAccessStream> CaptureScreenshotAsync()
+    {
+        _pendingScreenshot?.TrySetCanceled();
+
+        var completion = new TaskCompletionSource<InMemoryRandomAccessStream>(
+            TaskCreationOptions.RunContinuationsAsynchronously);
+        _pendingScreenshot = completion;
+        return completion.Task;
+    }
+
+    public void CancelScreenshot() => _pendingScreenshot = null;
+
+    private void ProcessPendingScreenshot(ICanvasAnimatedControl sender)
+    {
+        if (_pendingScreenshot is not { } completion) return;
+        _pendingScreenshot = null;
+        _ = CaptureScreenshotCoreAsync(sender, completion);
+    }
+
+    private async Task CaptureScreenshotCoreAsync(ICanvasAnimatedControl sender,
+        TaskCompletionSource<InMemoryRandomAccessStream> completion)
+    {
+        CanvasRenderTarget? target = null;
+        InMemoryRandomAccessStream? stream = null;
+        try
+        {
+            var size = sender.Size;
+            if (size.Width <= 0 || size.Height <= 0)
+                throw new InvalidOperationException("The lyrics canvas has no drawable area.");
+
+            // 与 Spout 输出同源：整帧场景重绘到离屏目标，因此截图包含全部 Win2D 视觉效果
+            target = new CanvasRenderTarget(sender, (float)size.Width, (float)size.Height, sender.Dpi,
+                DirectXPixelFormat.B8G8R8A8UIntNormalized, CanvasAlphaMode.Premultiplied);
+
+            using (var ds = target.CreateDrawingSession())
+            {
+                ds.Clear(ColorExtensions.FromAppColor(Colors.Transparent));
+                DrawScene(sender, ds, 1);
+            }
+
+            stream = new InMemoryRandomAccessStream();
+            await target.SaveAsync(stream, CanvasBitmapFileFormat.Png);
+            stream.Seek(0);
+
+            if (completion.TrySetResult(stream)) stream = null;
+        }
+        catch (Exception ex)
+        {
+            completion.TrySetException(ex);
+        }
+        finally
+        {
+            stream?.Dispose();
+            target?.Dispose();
         }
     }
 

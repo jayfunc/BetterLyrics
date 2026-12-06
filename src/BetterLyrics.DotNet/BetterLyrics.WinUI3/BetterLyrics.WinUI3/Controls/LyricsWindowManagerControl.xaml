@@ -199,6 +199,10 @@
                                                                 Tag="WallpaperMode" />
                                                         </MenuFlyoutSubItem>
                                                         <MenuFlyoutItem x:Uid="LyricsWindowSettingsControlShare" Click="ShareMenuFlyoutItem_Click" />
+                                                        <MenuFlyoutSubItem x:Uid="LyricsWindowSettingsControlScreenshot" Tag="Screenshot">
+                                                            <MenuFlyoutItem x:Uid="LyricsWindowSettingsControlSaveScreenshot" Click="SaveScreenshotMenuFlyoutItem_Click" />
+                                                            <MenuFlyoutItem x:Uid="LyricsWindowSettingsControlCopyScreenshot" Click="CopyScreenshotMenuFlyoutItem_Click" />
+                                                        </MenuFlyoutSubItem>
                                                         <MenuFlyoutItem
                                                             x:Uid="SettingsPageDelete"
                                                             Click="DeleteMenuFlyoutItem_Click"
@@ -370,9 +374,7 @@
 
                     <!--  Lyrics effect  -->
                     <controls:Case Value="{x:Bind enums:LyricsWindowManagerSettingsSection.LyricsEffect}">
-                        <local:LyricsEffectSettingsControl
-                            LyricsEffectSettings="{x:Bind ViewModel.SelectedWindowStatus.LyricsEffectSettings, Mode=OneWay}"
-                            LyricsWindowStatus="{x:Bind ViewModel.SelectedWindowStatus, Mode=OneWay}" />
+                        <local:LyricsEffectSettingsControl LyricsEffectSettings="{x:Bind ViewModel.SelectedWindowStatus.LyricsEffectSettings, Mode=OneWay}" LyricsWindowStatus="{x:Bind ViewModel.SelectedWindowStatus, Mode=OneWay}" />
                     </controls:Case>
 
                     <!--  Layers  -->

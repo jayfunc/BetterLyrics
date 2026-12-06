@@ -375,6 +375,9 @@
   <data name="LyricsWindowSettingsControlLyricsWindowConfig.Text" xml:space="preserve"><value>設定</value></data>
   <data name="LyricsWindowSettingsControlSetDefault.Text" xml:space="preserve"><value>設為預設</value></data>
   <data name="LyricsWindowSettingsControlShare.Text" xml:space="preserve"><value>匯出</value></data>
+  <data name="LyricsWindowSettingsControlScreenshot.Text" xml:space="preserve"><value>截圖</value></data>
+  <data name="LyricsWindowSettingsControlSaveScreenshot.Text" xml:space="preserve"><value>儲存截圖</value></data>
+  <data name="LyricsWindowSettingsControlCopyScreenshot.Text" xml:space="preserve"><value>複製截圖</value></data>
   <data name="LyricsWindowSwitchButtonToolTip.Content" xml:space="preserve"><value>歌詞視窗切換器</value></data>
   <data name="LyricsWindowSwitchWindowHelp.Text" xml:space="preserve"><value>前往「設定」新增更多模式</value></data>
   <data name="LyricsWindowSwitchWindowTitle" xml:space="preserve"><value>歌詞視窗切換器</value></data>

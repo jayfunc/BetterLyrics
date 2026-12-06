@@ -375,6 +375,9 @@
   <data name="LyricsWindowSettingsControlLyricsWindowConfig.Text" xml:space="preserve"><value>การกำหนดค่า</value></data>
   <data name="LyricsWindowSettingsControlSetDefault.Text" xml:space="preserve"><value>ตั้งเป็นค่าเริ่มต้น</value></data>
   <data name="LyricsWindowSettingsControlShare.Text" xml:space="preserve"><value>ส่งออก</value></data>
+  <data name="LyricsWindowSettingsControlScreenshot.Text" xml:space="preserve"><value>ภาพหน้าจอ</value></data>
+  <data name="LyricsWindowSettingsControlSaveScreenshot.Text" xml:space="preserve"><value>บันทึกภาพหน้าจอ</value></data>
+  <data name="LyricsWindowSettingsControlCopyScreenshot.Text" xml:space="preserve"><value>คัดลอกภาพหน้าจอ</value></data>
   <data name="LyricsWindowSwitchButtonToolTip.Content" xml:space="preserve"><value>ตัวสลับหน้าต่างเนื้อเพลง</value></data>
   <data name="LyricsWindowSwitchWindowHelp.Text" xml:space="preserve"><value>ไปที่ "การตั้งค่า" เพื่อเพิ่มโหมดอื่น ๆ</value></data>
   <data name="LyricsWindowSwitchWindowTitle" xml:space="preserve"><value>ตัวสลับหน้าต่างเนื้อเพลง</value></data>

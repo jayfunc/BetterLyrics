@@ -375,6 +375,9 @@
   <data name="LyricsWindowSettingsControlLyricsWindowConfig.Text" xml:space="preserve"><value>Konfiguration</value></data>
   <data name="LyricsWindowSettingsControlSetDefault.Text" xml:space="preserve"><value>Als Standard festlegen</value></data>
   <data name="LyricsWindowSettingsControlShare.Text" xml:space="preserve"><value>Exportieren</value></data>
+  <data name="LyricsWindowSettingsControlScreenshot.Text" xml:space="preserve"><value>Screenshot</value></data>
+  <data name="LyricsWindowSettingsControlSaveScreenshot.Text" xml:space="preserve"><value>Screenshot speichern</value></data>
+  <data name="LyricsWindowSettingsControlCopyScreenshot.Text" xml:space="preserve"><value>Screenshot kopieren</value></data>
   <data name="LyricsWindowSwitchButtonToolTip.Content" xml:space="preserve"><value>Songtextfenster-Wechsler</value></data>
   <data name="LyricsWindowSwitchWindowHelp.Text" xml:space="preserve"><value>Rufen Sie „Einstellungen“ auf, um weitere Modi hinzuzufügen.</value></data>
   <data name="LyricsWindowSwitchWindowTitle" xml:space="preserve"><value>Songtextfenster-Wechsler</value></data>

@@ -891,6 +891,15 @@
   <data name="LyricsWindowSettingsControlShare.Text" xml:space="preserve">
     <value>Export</value>
   </data>
+  <data name="LyricsWindowSettingsControlScreenshot.Text" xml:space="preserve">
+    <value>Screenshot</value>
+  </data>
+  <data name="LyricsWindowSettingsControlSaveScreenshot.Text" xml:space="preserve">
+    <value>Save screenshot</value>
+  </data>
+  <data name="LyricsWindowSettingsControlCopyScreenshot.Text" xml:space="preserve">
+    <value>Copy screenshot</value>
+  </data>
   <data name="LyricsWindowSwitchButtonToolTip.Content" xml:space="preserve">
     <value>Lyrics Window Switcher</value>
   </data>

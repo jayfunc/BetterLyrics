@@ -375,6 +375,9 @@
   <data name="LyricsWindowSettingsControlLyricsWindowConfig.Text" xml:space="preserve"><value>Configuración</value></data>
   <data name="LyricsWindowSettingsControlSetDefault.Text" xml:space="preserve"><value>Establecer como predeterminado</value></data>
   <data name="LyricsWindowSettingsControlShare.Text" xml:space="preserve"><value>Exportar</value></data>
+  <data name="LyricsWindowSettingsControlScreenshot.Text" xml:space="preserve"><value>Captura de pantalla</value></data>
+  <data name="LyricsWindowSettingsControlSaveScreenshot.Text" xml:space="preserve"><value>Guardar captura de pantalla</value></data>
+  <data name="LyricsWindowSettingsControlCopyScreenshot.Text" xml:space="preserve"><value>Copiar captura de pantalla</value></data>
   <data name="LyricsWindowSwitchButtonToolTip.Content" xml:space="preserve"><value>Selector de ventanas de letras</value></data>
   <data name="LyricsWindowSwitchWindowHelp.Text" xml:space="preserve"><value>Vaya a «Configuración» para agregar más modos</value></data>
   <data name="LyricsWindowSwitchWindowTitle" xml:space="preserve"><value>Selector de ventanas de letras</value></data>

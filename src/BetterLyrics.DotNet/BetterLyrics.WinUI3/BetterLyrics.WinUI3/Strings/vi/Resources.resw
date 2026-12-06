@@ -375,6 +375,9 @@
   <data name="LyricsWindowSettingsControlLyricsWindowConfig.Text" xml:space="preserve"><value>Cấu hình</value></data>
   <data name="LyricsWindowSettingsControlSetDefault.Text" xml:space="preserve"><value>Đặt làm mặc định</value></data>
   <data name="LyricsWindowSettingsControlShare.Text" xml:space="preserve"><value>Xuất</value></data>
+  <data name="LyricsWindowSettingsControlScreenshot.Text" xml:space="preserve"><value>Ảnh chụp màn hình</value></data>
+  <data name="LyricsWindowSettingsControlSaveScreenshot.Text" xml:space="preserve"><value>Lưu ảnh chụp màn hình</value></data>
+  <data name="LyricsWindowSettingsControlCopyScreenshot.Text" xml:space="preserve"><value>Sao chép ảnh chụp màn hình</value></data>
   <data name="LyricsWindowSwitchButtonToolTip.Content" xml:space="preserve"><value>Bộ chuyển cửa sổ lời bài hát</value></data>
   <data name="LyricsWindowSwitchWindowHelp.Text" xml:space="preserve"><value>Vào "Cài đặt" để thêm chế độ khác</value></data>
   <data name="LyricsWindowSwitchWindowTitle" xml:space="preserve"><value>Bộ chuyển cửa sổ lời bài hát</value></data>

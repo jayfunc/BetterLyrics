@@ -43,7 +43,8 @@ public sealed partial class NowPlayingPage : BasePage,
     IRecipient<LyricsWindowPaletteChangedMessage>,
     IRecipient<LyricsFontFamilyChangedMessage>,
     IRecipient<LyricsWindowLockConfigChangedMessage>,
-    IRecipient<LayoutChangedMessage>
+    IRecipient<LayoutChangedMessage>,
+    IRecipient<LyricsWindowScreenshotRequestedMessage>
 {
     public static readonly DependencyProperty LyricsWindowStatusProperty =
         DependencyProperty.Register(nameof(LyricsWindowStatus), typeof(LyricsWindowStatus), typeof(NowPlayingPage),
@@ -149,6 +150,68 @@ public sealed partial class NowPlayingPage : BasePage,
     {
         if (message.Sender == _lyricsWindowStatus)
             UpdateLockedHoverTracking();
+    }
+
+    public void Receive(LyricsWindowScreenshotRequestedMessage message)
+    {
+        if (message.Target != _lyricsWindowStatus) return;
+        // 消息由设置窗口的 UI 线程发出，切回本页线程再访问剪贴板
+        DispatcherQueue.TryEnqueue(() => _ = HandleScreenshotAsync(message.FilePath));
+    }
+
+    private async Task HandleScreenshotAsync(string? filePath)
+    {
+        try
+        {
+            // 隐藏或最小化的窗口不会触发画布 Draw，超时后取消挂起请求避免稍后意外出图
+            using var stream = await NowPlayingCanvas.CaptureScreenshotAsync()
+                .WaitAsync(TimeSpan.FromSeconds(10));
+
+            if (filePath != null)
+            {
+                using var fileStream = File.Create(filePath);
+                await stream.AsStreamForRead().CopyToAsync(fileStream);
+            }
+            else
+            {
+                await CopyScreenshotToClipboardAsync(stream);
+            }
+
+            _globalToastProvider.Show("ActionCompleted", null, MessageSeverity.Success);
+        }
+        catch (TimeoutException)
+        {
+            NowPlayingCanvas.CancelScreenshot();
+            _globalToastProvider.Show("Error", null, MessageSeverity.Error);
+        }
+        catch (Exception ex)
+        {
+            _globalToastProvider.Show("Error", ex.Message, MessageSeverity.Error);
+        }
+    }
+
+    private static async Task CopyScreenshotToClipboardAsync(InMemoryRandomAccessStream stream)
+    {
+        const int clipboardOpenFailed = unchecked((int)0x800401D0);
+        const int maxAttempts = 5;
+
+        for (var attempt = 1; ; attempt++)
+        {
+            try
+            {
+                stream.Seek(0);
+                var dataPackage = new DataPackage();
+                dataPackage.SetBitmap(RandomAccessStreamReference.CreateFromStream(stream));
+                Clipboard.SetContent(dataPackage);
+                Clipboard.Flush();
+                return;
+            }
+            catch (Exception ex) when (attempt < maxAttempts && ex.HResult == clipboardOpenFailed)
+            {
+                // 其他进程可能短暂占用剪贴板，稍候重试
+                await Task.Delay(50 * attempt);
+            }
+        }
     }
 
     private static void OnDependencyPropertyChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)

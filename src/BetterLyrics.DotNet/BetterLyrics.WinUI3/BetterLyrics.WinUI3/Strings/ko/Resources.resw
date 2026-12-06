@@ -375,6 +375,9 @@
   <data name="LyricsWindowSettingsControlLyricsWindowConfig.Text" xml:space="preserve"><value>구성</value></data>
   <data name="LyricsWindowSettingsControlSetDefault.Text" xml:space="preserve"><value>기본값으로 설정</value></data>
   <data name="LyricsWindowSettingsControlShare.Text" xml:space="preserve"><value>내보내기</value></data>
+  <data name="LyricsWindowSettingsControlScreenshot.Text" xml:space="preserve"><value>스크린샷</value></data>
+  <data name="LyricsWindowSettingsControlSaveScreenshot.Text" xml:space="preserve"><value>스크린샷 저장</value></data>
+  <data name="LyricsWindowSettingsControlCopyScreenshot.Text" xml:space="preserve"><value>스크린샷 복사</value></data>
   <data name="LyricsWindowSwitchButtonToolTip.Content" xml:space="preserve"><value>가사 창 전환기</value></data>
   <data name="LyricsWindowSwitchWindowHelp.Text" xml:space="preserve"><value>'설정'으로 이동하여 모드를 추가하세요</value></data>
   <data name="LyricsWindowSwitchWindowTitle" xml:space="preserve"><value>가사 창 전환기</value></data>

@@ -375,6 +375,9 @@
   <data name="LyricsWindowSettingsControlLyricsWindowConfig.Text" xml:space="preserve"><value>Yapılandırma</value></data>
   <data name="LyricsWindowSettingsControlSetDefault.Text" xml:space="preserve"><value>Varsayılan olarak ayarla</value></data>
   <data name="LyricsWindowSettingsControlShare.Text" xml:space="preserve"><value>Dışarı aktar</value></data>
+  <data name="LyricsWindowSettingsControlScreenshot.Text" xml:space="preserve"><value>Ekran görüntüsü</value></data>
+  <data name="LyricsWindowSettingsControlSaveScreenshot.Text" xml:space="preserve"><value>Ekran görüntüsünü kaydet</value></data>
+  <data name="LyricsWindowSettingsControlCopyScreenshot.Text" xml:space="preserve"><value>Ekran görüntüsünü kopyala</value></data>
   <data name="LyricsWindowSwitchButtonToolTip.Content" xml:space="preserve"><value>Şarkı sözü penceresi değiştirici</value></data>
   <data name="LyricsWindowSwitchWindowHelp.Text" xml:space="preserve"><value>Daha fazla mod eklemek için "Ayarlar" bölümüne gidin</value></data>
   <data name="LyricsWindowSwitchWindowTitle" xml:space="preserve"><value>Şarkı sözü penceresi değiştirici</value></data>

@@ -375,6 +375,9 @@
   <data name="LyricsWindowSettingsControlLyricsWindowConfig.Text" xml:space="preserve"><value>कॉन्फ़िगरेशन</value></data>
   <data name="LyricsWindowSettingsControlSetDefault.Text" xml:space="preserve"><value>डिफ़ॉल्ट के रूप में सेट करें</value></data>
   <data name="LyricsWindowSettingsControlShare.Text" xml:space="preserve"><value>निर्यात करें</value></data>
+  <data name="LyricsWindowSettingsControlScreenshot.Text" xml:space="preserve"><value>स्क्रीनशॉट</value></data>
+  <data name="LyricsWindowSettingsControlSaveScreenshot.Text" xml:space="preserve"><value>स्क्रीनशॉट सहेजें</value></data>
+  <data name="LyricsWindowSettingsControlCopyScreenshot.Text" xml:space="preserve"><value>स्क्रीनशॉट कॉपी करें</value></data>
   <data name="LyricsWindowSwitchButtonToolTip.Content" xml:space="preserve"><value>बोल विंडो स्विचर</value></data>
   <data name="LyricsWindowSwitchWindowHelp.Text" xml:space="preserve"><value>अधिक मोड जोड़ने के लिए "सेटिंग्स" पर जाएँ</value></data>
   <data name="LyricsWindowSwitchWindowTitle" xml:space="preserve"><value>बोल विंडो स्विचर</value></data>
