@@ -152,11 +152,15 @@
   <data name="AppSettingsControlTheme.Header" xml:space="preserve"><value>مظهر التطبيق</value></data>
   <data name="AppUpdateServiceUpdateAvailable" xml:space="preserve"><value>يتوفر تحديث</value></data>
   <data name="Cancel" xml:space="preserve"><value>إلغاء</value></data>
+  <data name="ClearCacheConfirmTitle" xml:space="preserve"><value>مسح ملفات التخزين المؤقت؟</value></data>
+  <data name="ClearCacheConfirmDescription" xml:space="preserve"><value>سيتم حذف جميع ملفات التخزين المؤقت لكلمات الأغاني وصور الألبومات وملفات السجل. لا يمكن التراجع عن هذا الإجراء.</value></data>
   <data name="Column" xml:space="preserve"><value>عمود</value></data>
   <data name="Confirm" xml:space="preserve"><value>تأكيد</value></data>
   <data name="Copy.Content" xml:space="preserve"><value>نسخ</value></data>
   <data name="CreatePlaylistSuccessfully" xml:space="preserve"><value>تم إنشاء قائمة التشغيل</value></data>
   <data name="DemoWindowControlDefault.Text" xml:space="preserve"><value>افتراضي</value></data>
+  <data name="DeleteConfirmTitle" xml:space="preserve"><value>تأكيد الحذف</value></data>
+  <data name="DeleteConfirmDescription" xml:space="preserve"><value>هل تريد حذف "{0}"؟ لا يمكن التراجع عن هذا الإجراء.</value></data>
   <data name="DesktopMode" xml:space="preserve"><value>وضع سطح المكتب (شفاف)</value></data>
   <data name="DockedMode" xml:space="preserve"><value>الوضع المثبّت</value></data>
   <data name="Error" xml:space="preserve"><value>خطأ</value></data>
@@ -421,7 +425,7 @@
   <data name="MusicGalleryPagePlaylist.Text" xml:space="preserve"><value>قوائم التشغيل</value></data>
   <data name="MusicGalleryPageQueueLoop.Text" xml:space="preserve"><value>تكرار القائمة</value></data>
   <data name="MusicGalleryPageQueueRandom.Text" xml:space="preserve"><value>تشغيل عشوائي</value></data>
-  <data name="MusicGalleryPageRemoveFromCustomList.Text" xml:space="preserve"><value>إزالة من قائمة التشغيل</value></data>
+  <data name="MusicGalleryPageRemoveFromCustomList.Text" xml:space="preserve"><value>إزالة قائمة التشغيل</value></data>
   <data name="MusicGalleryPageRemoveFromPlayingQueue.Text" xml:space="preserve"><value>إزالة من قائمة الانتظار</value></data>
   <data name="MusicGalleryPageRepeatAll.Content" xml:space="preserve"><value>تكرار الكل</value></data>
   <data name="MusicGalleryPageScrollToPlayingItem.Text" xml:space="preserve"><value>التمرير إلى العنصر قيد التشغيل</value></data>
@@ -473,6 +477,8 @@
   <data name="RemoteServerConfigControlServerAddress.Header" xml:space="preserve"><value>عنوان الخادم</value></data>
   <data name="RemoteServerConfigControlServerAddressRequired" xml:space="preserve"><value>عنوان الخادم مطلوب</value></data>
   <data name="RemoteServerConfigControlUsername.Header" xml:space="preserve"><value>اسم المستخدم</value></data>
+  <data name="RemoveFolderConfirmTitle" xml:space="preserve"><value>إزالة من التطبيق؟</value></data>
+  <data name="RemoveFolderConfirmDescription" xml:space="preserve"><value>هل تريد إزالة "{0}" من التطبيق؟ لن يتم حذف الملفات الأصلية في المسار.</value></data>
   <data name="Row" xml:space="preserve"><value>صف</value></data>
   <data name="SetingsPageContributors.Text" xml:space="preserve"><value>المساهمون</value></data>
   <data name="SetingsPageDonation.Text" xml:space="preserve"><value>تبرّع</value></data>
@@ -1201,4 +1207,16 @@
   <data name="SettingsPageColorGradeTemperature.Header" xml:space="preserve"><value>حرارة اللون</value></data>
   <data name="SettingsPageFilmDust.Header" xml:space="preserve"><value>الغبار والخدوش</value></data>
   <data name="SettingsPageFilmGateWeave.Header" xml:space="preserve"><value>اهتزاز الإطار</value></data>
+  <data name="ImportSettingsConfirmTitle" xml:space="preserve"><value>استيراد الإعدادات؟</value></data>
+  <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>سيستبدل الملف المستورد إعداداتك وبياناتك الحالية، وسيتم إعادة تشغيل التطبيق. هل تريد المتابعة؟</value></data>
+  <data name="PluginUninstallConfirmTitle" xml:space="preserve"><value>إلغاء تثبيت الإضافة "{0}"؟</value></data>
+  <data name="PluginUninstallConfirmDescription" xml:space="preserve"><value>ستتم إزالة الإضافة وسيتم إعادة تشغيل التطبيق.</value></data>
+  <data name="MemoryReaderConfigImportConfirmTitle" xml:space="preserve"><value>استيراد إعدادات قارئ الذاكرة؟</value></data>
+  <data name="MemoryReaderConfigImportConfirmDescription" xml:space="preserve"><value>سيتم استبدال الإعدادات الحالية لـ "{0}".</value></data>
+  <data name="PlaylistRemoveConfirmTitle" xml:space="preserve"><value>إزالة قائمة التشغيل "{0}"؟</value></data>
+  <data name="PlaylistRemoveConfirmDescription" xml:space="preserve"><value>ستتم إزالة قائمة التشغيل من الشريط الجانبي. لن يتم حذف ملف قائمة التشغيل الأصلي.</value></data>
+  <data name="EmptyQueueConfirmTitle" xml:space="preserve"><value>مسح قائمة الانتظار؟</value></data>
+  <data name="EmptyQueueConfirmDescription" xml:space="preserve"><value>ستتم إزالة جميع المقطوعات من قائمة الانتظار وسيتوقف التشغيل.</value></data>
+  <data name="MediaFieldCorrectionResetConfirmTitle" xml:space="preserve"><value>استعادة القواعد الافتراضية؟</value></data>
+  <data name="MediaFieldCorrectionResetConfirmDescription" xml:space="preserve"><value>سيتم استبدال قواعدك المخصصة بالقواعد الافتراضية المضمنة.</value></data>
 </root>

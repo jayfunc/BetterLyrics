@@ -152,11 +152,15 @@
   <data name="AppSettingsControlTheme.Header" xml:space="preserve"><value>Thème de l’application</value></data>
   <data name="AppUpdateServiceUpdateAvailable" xml:space="preserve"><value>Mise à jour disponible</value></data>
   <data name="Cancel" xml:space="preserve"><value>Annuler</value></data>
+  <data name="ClearCacheConfirmTitle" xml:space="preserve"><value>Effacer les fichiers de cache ?</value></data>
+  <data name="ClearCacheConfirmDescription" xml:space="preserve"><value>Tous les caches de paroles, pochettes d’album et fichiers journaux seront supprimés. Cette action est irréversible.</value></data>
   <data name="Column" xml:space="preserve"><value>Colonne</value></data>
   <data name="Confirm" xml:space="preserve"><value>Confirmer</value></data>
   <data name="Copy.Content" xml:space="preserve"><value>Copier</value></data>
   <data name="CreatePlaylistSuccessfully" xml:space="preserve"><value>Liste de lecture créée avec succès</value></data>
   <data name="DemoWindowControlDefault.Text" xml:space="preserve"><value>Par défaut</value></data>
+  <data name="DeleteConfirmTitle" xml:space="preserve"><value>Confirmer la suppression</value></data>
+  <data name="DeleteConfirmDescription" xml:space="preserve"><value>Voulez-vous vraiment supprimer « {0} » ? Cette action est irréversible.</value></data>
   <data name="DesktopMode" xml:space="preserve"><value>Mode bureau (transparent)</value></data>
   <data name="DockedMode" xml:space="preserve"><value>Mode ancré</value></data>
   <data name="Error" xml:space="preserve"><value>Erreur</value></data>
@@ -421,7 +425,7 @@
   <data name="MusicGalleryPagePlaylist.Text" xml:space="preserve"><value>Listes de lecture</value></data>
   <data name="MusicGalleryPageQueueLoop.Text" xml:space="preserve"><value>Répéter la liste</value></data>
   <data name="MusicGalleryPageQueueRandom.Text" xml:space="preserve"><value>Lecture aléatoire</value></data>
-  <data name="MusicGalleryPageRemoveFromCustomList.Text" xml:space="preserve"><value>Retirer de la liste de lecture</value></data>
+  <data name="MusicGalleryPageRemoveFromCustomList.Text" xml:space="preserve"><value>Retirer la liste de lecture</value></data>
   <data name="MusicGalleryPageRemoveFromPlayingQueue.Text" xml:space="preserve"><value>Retirer de la file d’attente</value></data>
   <data name="MusicGalleryPageRepeatAll.Content" xml:space="preserve"><value>Tout répéter</value></data>
   <data name="MusicGalleryPageScrollToPlayingItem.Text" xml:space="preserve"><value>Faire défiler jusqu’à l’élément en lecture</value></data>
@@ -473,6 +477,8 @@
   <data name="RemoteServerConfigControlServerAddress.Header" xml:space="preserve"><value>Adresse du serveur</value></data>
   <data name="RemoteServerConfigControlServerAddressRequired" xml:space="preserve"><value>L’adresse du serveur est obligatoire</value></data>
   <data name="RemoteServerConfigControlUsername.Header" xml:space="preserve"><value>Nom d’utilisateur</value></data>
+  <data name="RemoveFolderConfirmTitle" xml:space="preserve"><value>Retirer de l’application ?</value></data>
+  <data name="RemoveFolderConfirmDescription" xml:space="preserve"><value>Retirer « {0} » de l’application ? Les fichiers d’origine du chemin ne seront pas supprimés.</value></data>
   <data name="Row" xml:space="preserve"><value>Ligne</value></data>
   <data name="SetingsPageContributors.Text" xml:space="preserve"><value>Contributeurs</value></data>
   <data name="SetingsPageDonation.Text" xml:space="preserve"><value>Faire un don</value></data>
@@ -1201,4 +1207,16 @@
   <data name="SettingsPageColorGradeTemperature.Header" xml:space="preserve"><value>Température</value></data>
   <data name="SettingsPageFilmDust.Header" xml:space="preserve"><value>Poussière et rayures</value></data>
   <data name="SettingsPageFilmGateWeave.Header" xml:space="preserve"><value>Ondulation de l'image</value></data>
+  <data name="ImportSettingsConfirmTitle" xml:space="preserve"><value>Importer les paramètres ?</value></data>
+  <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>Le fichier importé remplacera vos paramètres et données actuels, et l’application redémarrera. Continuer ?</value></data>
+  <data name="PluginUninstallConfirmTitle" xml:space="preserve"><value>Désinstaller l’extension « {0} » ?</value></data>
+  <data name="PluginUninstallConfirmDescription" xml:space="preserve"><value>L’extension sera supprimée et l’application redémarrera.</value></data>
+  <data name="MemoryReaderConfigImportConfirmTitle" xml:space="preserve"><value>Importer la configuration du lecteur de mémoire ?</value></data>
+  <data name="MemoryReaderConfigImportConfirmDescription" xml:space="preserve"><value>La configuration existante pour « {0} » sera remplacée.</value></data>
+  <data name="PlaylistRemoveConfirmTitle" xml:space="preserve"><value>Retirer la liste de lecture « {0} » ?</value></data>
+  <data name="PlaylistRemoveConfirmDescription" xml:space="preserve"><value>La liste de lecture sera retirée de la barre latérale. Le fichier d’origine ne sera pas supprimé.</value></data>
+  <data name="EmptyQueueConfirmTitle" xml:space="preserve"><value>Vider la file d’attente ?</value></data>
+  <data name="EmptyQueueConfirmDescription" xml:space="preserve"><value>Toutes les pistes en file d’attente seront retirées et la lecture s’arrêtera.</value></data>
+  <data name="MediaFieldCorrectionResetConfirmTitle" xml:space="preserve"><value>Restaurer les règles par défaut ?</value></data>
+  <data name="MediaFieldCorrectionResetConfirmDescription" xml:space="preserve"><value>Vos règles personnalisées seront remplacées par les règles par défaut intégrées.</value></data>
 </root>

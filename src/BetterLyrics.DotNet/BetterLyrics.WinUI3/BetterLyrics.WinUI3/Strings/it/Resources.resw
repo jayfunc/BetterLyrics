@@ -152,11 +152,15 @@
   <data name="AppSettingsControlTheme.Header" xml:space="preserve"><value>Tema dell'app</value></data>
   <data name="AppUpdateServiceUpdateAvailable" xml:space="preserve"><value>Aggiornamento disponibile</value></data>
   <data name="Cancel" xml:space="preserve"><value>Annulla</value></data>
+  <data name="ClearCacheConfirmTitle" xml:space="preserve"><value>Cancellare i file di cache?</value></data>
+  <data name="ClearCacheConfirmDescription" xml:space="preserve"><value>Verranno eliminati tutti i file di cache dei testi, delle copertine e dei log. Questa operazione non può essere annullata.</value></data>
   <data name="Column" xml:space="preserve"><value>Colonna</value></data>
   <data name="Confirm" xml:space="preserve"><value>Conferma</value></data>
   <data name="Copy.Content" xml:space="preserve"><value>Copia</value></data>
   <data name="CreatePlaylistSuccessfully" xml:space="preserve"><value>Playlist creata</value></data>
   <data name="DemoWindowControlDefault.Text" xml:space="preserve"><value>Predefinito</value></data>
+  <data name="DeleteConfirmTitle" xml:space="preserve"><value>Conferma eliminazione</value></data>
+  <data name="DeleteConfirmDescription" xml:space="preserve"><value>Eliminare «{0}»? Questa operazione non può essere annullata.</value></data>
   <data name="DesktopMode" xml:space="preserve"><value>Modalità desktop (trasparente)</value></data>
   <data name="DockedMode" xml:space="preserve"><value>Modalità ancorata</value></data>
   <data name="Error" xml:space="preserve"><value>Errore</value></data>
@@ -421,7 +425,7 @@
   <data name="MusicGalleryPagePlaylist.Text" xml:space="preserve"><value>Playlist</value></data>
   <data name="MusicGalleryPageQueueLoop.Text" xml:space="preserve"><value>Ripeti elenco</value></data>
   <data name="MusicGalleryPageQueueRandom.Text" xml:space="preserve"><value>Riproduzione casuale</value></data>
-  <data name="MusicGalleryPageRemoveFromCustomList.Text" xml:space="preserve"><value>Rimuovi dalla playlist</value></data>
+  <data name="MusicGalleryPageRemoveFromCustomList.Text" xml:space="preserve"><value>Rimuovi playlist</value></data>
   <data name="MusicGalleryPageRemoveFromPlayingQueue.Text" xml:space="preserve"><value>Rimuovi dalla coda</value></data>
   <data name="MusicGalleryPageRepeatAll.Content" xml:space="preserve"><value>Ripeti tutto</value></data>
   <data name="MusicGalleryPageScrollToPlayingItem.Text" xml:space="preserve"><value>Scorri fino all'elemento in riproduzione</value></data>
@@ -473,6 +477,8 @@
   <data name="RemoteServerConfigControlServerAddress.Header" xml:space="preserve"><value>Indirizzo del server</value></data>
   <data name="RemoteServerConfigControlServerAddressRequired" xml:space="preserve"><value>L'indirizzo del server è obbligatorio</value></data>
   <data name="RemoteServerConfigControlUsername.Header" xml:space="preserve"><value>Nome utente</value></data>
+  <data name="RemoveFolderConfirmTitle" xml:space="preserve"><value>Rimuovere dall'app?</value></data>
+  <data name="RemoveFolderConfirmDescription" xml:space="preserve"><value>Rimuovere «{0}» dall'app? I file originali nel percorso non verranno eliminati.</value></data>
   <data name="Row" xml:space="preserve"><value>Riga</value></data>
   <data name="SetingsPageContributors.Text" xml:space="preserve"><value>Collaboratori</value></data>
   <data name="SetingsPageDonation.Text" xml:space="preserve"><value>Dona</value></data>
@@ -1201,4 +1207,16 @@
   <data name="SettingsPageColorGradeTemperature.Header" xml:space="preserve"><value>Temperatura</value></data>
   <data name="SettingsPageFilmDust.Header" xml:space="preserve"><value>Polvere e graffi</value></data>
   <data name="SettingsPageFilmGateWeave.Header" xml:space="preserve"><value>Ondulazione dell'immagine</value></data>
+  <data name="ImportSettingsConfirmTitle" xml:space="preserve"><value>Importare le impostazioni?</value></data>
+  <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>Il file importato sovrascriverà le impostazioni e i dati attuali e l'app verrà riavviata. Continuare?</value></data>
+  <data name="PluginUninstallConfirmTitle" xml:space="preserve"><value>Disinstallare il plugin «{0}»?</value></data>
+  <data name="PluginUninstallConfirmDescription" xml:space="preserve"><value>Il plugin verrà rimosso e l'app verrà riavviata.</value></data>
+  <data name="MemoryReaderConfigImportConfirmTitle" xml:space="preserve"><value>Importare la configurazione del lettore di memoria?</value></data>
+  <data name="MemoryReaderConfigImportConfirmDescription" xml:space="preserve"><value>La configurazione esistente per «{0}» verrà sovrascritta.</value></data>
+  <data name="PlaylistRemoveConfirmTitle" xml:space="preserve"><value>Rimuovere la playlist «{0}»?</value></data>
+  <data name="PlaylistRemoveConfirmDescription" xml:space="preserve"><value>La playlist verrà rimossa dalla barra laterale. Il file originale non verrà eliminato.</value></data>
+  <data name="EmptyQueueConfirmTitle" xml:space="preserve"><value>Svuotare la coda di riproduzione?</value></data>
+  <data name="EmptyQueueConfirmDescription" xml:space="preserve"><value>Tutte le tracce in coda verranno rimosse e la riproduzione si fermerà.</value></data>
+  <data name="MediaFieldCorrectionResetConfirmTitle" xml:space="preserve"><value>Ripristinare le regole predefinite?</value></data>
+  <data name="MediaFieldCorrectionResetConfirmDescription" xml:space="preserve"><value>Le regole personalizzate saranno sostituite con quelle predefinite integrate.</value></data>
 </root>

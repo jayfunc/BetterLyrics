@@ -152,11 +152,15 @@
   <data name="AppSettingsControlTheme.Header" xml:space="preserve"><value>Tema aplikasi</value></data>
   <data name="AppUpdateServiceUpdateAvailable" xml:space="preserve"><value>Kemas kini tersedia</value></data>
   <data name="Cancel" xml:space="preserve"><value>Batal</value></data>
+  <data name="ClearCacheConfirmTitle" xml:space="preserve"><value>Kosongkan fail cache?</value></data>
+  <data name="ClearCacheConfirmDescription" xml:space="preserve"><value>Semua cache lirik, cache karya seni album dan fail log akan dipadam. Tindakan ini tidak boleh dibuat asal.</value></data>
   <data name="Column" xml:space="preserve"><value>Lajur</value></data>
   <data name="Confirm" xml:space="preserve"><value>Sahkan</value></data>
   <data name="Copy.Content" xml:space="preserve"><value>Salin</value></data>
   <data name="CreatePlaylistSuccessfully" xml:space="preserve"><value>Senarai main berjaya dicipta</value></data>
   <data name="DemoWindowControlDefault.Text" xml:space="preserve"><value>Lalai</value></data>
+  <data name="DeleteConfirmTitle" xml:space="preserve"><value>Sahkan padam</value></data>
+  <data name="DeleteConfirmDescription" xml:space="preserve"><value>Adakah anda pasti mahu memadam "{0}"? Tindakan ini tidak boleh dibuat asal.</value></data>
   <data name="DesktopMode" xml:space="preserve"><value>Mod desktop (lutsinar)</value></data>
   <data name="DockedMode" xml:space="preserve"><value>Mod berlabuh</value></data>
   <data name="Error" xml:space="preserve"><value>Ralat</value></data>
@@ -421,7 +425,7 @@
   <data name="MusicGalleryPagePlaylist.Text" xml:space="preserve"><value>Senarai main</value></data>
   <data name="MusicGalleryPageQueueLoop.Text" xml:space="preserve"><value>Ulang senarai</value></data>
   <data name="MusicGalleryPageQueueRandom.Text" xml:space="preserve"><value>Rawak</value></data>
-  <data name="MusicGalleryPageRemoveFromCustomList.Text" xml:space="preserve"><value>Alih keluar daripada senarai main</value></data>
+  <data name="MusicGalleryPageRemoveFromCustomList.Text" xml:space="preserve"><value>Buang senarai main</value></data>
   <data name="MusicGalleryPageRemoveFromPlayingQueue.Text" xml:space="preserve"><value>Alih keluar daripada baris gilir</value></data>
   <data name="MusicGalleryPageRepeatAll.Content" xml:space="preserve"><value>Ulang semua</value></data>
   <data name="MusicGalleryPageScrollToPlayingItem.Text" xml:space="preserve"><value>Tatal ke item yang sedang dimainkan</value></data>
@@ -473,6 +477,8 @@
   <data name="RemoteServerConfigControlServerAddress.Header" xml:space="preserve"><value>Alamat pelayan</value></data>
   <data name="RemoteServerConfigControlServerAddressRequired" xml:space="preserve"><value>Alamat pelayan diperlukan</value></data>
   <data name="RemoteServerConfigControlUsername.Header" xml:space="preserve"><value>Nama pengguna</value></data>
+  <data name="RemoveFolderConfirmTitle" xml:space="preserve"><value>Buang daripada aplikasi?</value></data>
+  <data name="RemoveFolderConfirmDescription" xml:space="preserve"><value>Buang "{0}" daripada aplikasi? Fail asal dalam laluan itu tidak akan dipadam.</value></data>
   <data name="Row" xml:space="preserve"><value>Baris</value></data>
   <data name="SetingsPageContributors.Text" xml:space="preserve"><value>Penyumbang</value></data>
   <data name="SetingsPageDonation.Text" xml:space="preserve"><value>Derma</value></data>
@@ -1201,4 +1207,16 @@
   <data name="SettingsPageColorGradeTemperature.Header" xml:space="preserve"><value>Suhu</value></data>
   <data name="SettingsPageFilmDust.Header" xml:space="preserve"><value>Habuk dan calar</value></data>
   <data name="SettingsPageFilmGateWeave.Header" xml:space="preserve"><value>Goyangan bingkai</value></data>
+  <data name="ImportSettingsConfirmTitle" xml:space="preserve"><value>Import tetapan?</value></data>
+  <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>Fail yang diimport akan menimpa tetapan dan data semasa anda, dan aplikasi akan dimulakan semula. Teruskan?</value></data>
+  <data name="PluginUninstallConfirmTitle" xml:space="preserve"><value>Nyahpasang pemalam "{0}"?</value></data>
+  <data name="PluginUninstallConfirmDescription" xml:space="preserve"><value>Pemalam akan dialih keluar dan aplikasi akan dimulakan semula.</value></data>
+  <data name="MemoryReaderConfigImportConfirmTitle" xml:space="preserve"><value>Import konfigurasi pembaca memori?</value></data>
+  <data name="MemoryReaderConfigImportConfirmDescription" xml:space="preserve"><value>Konfigurasi sedia ada untuk "{0}" akan ditimpa.</value></data>
+  <data name="PlaylistRemoveConfirmTitle" xml:space="preserve"><value>Buang senarai main "{0}"?</value></data>
+  <data name="PlaylistRemoveConfirmDescription" xml:space="preserve"><value>Senarai main akan dibuang daripada bar sisi. Fail senarai main asal tidak akan dipadam.</value></data>
+  <data name="EmptyQueueConfirmTitle" xml:space="preserve"><value>Kosongkan baris gilir main?</value></data>
+  <data name="EmptyQueueConfirmDescription" xml:space="preserve"><value>Semua trek dalam baris gilir akan dialih keluar dan mainan akan berhenti.</value></data>
+  <data name="MediaFieldCorrectionResetConfirmTitle" xml:space="preserve"><value>Pulihkan peraturan lalai?</value></data>
+  <data name="MediaFieldCorrectionResetConfirmDescription" xml:space="preserve"><value>Peraturan tersuai anda akan diganti dengan lalai terbina dalam.</value></data>
 </root>

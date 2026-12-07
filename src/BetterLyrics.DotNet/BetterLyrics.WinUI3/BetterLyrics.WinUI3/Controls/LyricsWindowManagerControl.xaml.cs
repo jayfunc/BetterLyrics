@@ -52,11 +52,13 @@ public sealed partial class LyricsWindowManagerControl : BaseUserControl
         Bindings?.StopTracking();
     }
 
-    private void DeleteMenuFlyoutItem_Click(object sender, RoutedEventArgs e)
+    private async void DeleteMenuFlyoutItem_Click(object sender, RoutedEventArgs e)
     {
         if (sender is MenuFlyoutItem menuFlyoutItem)
             if (menuFlyoutItem.DataContext is LyricsWindowStatus data)
             {
+                if (!await ConfirmDialogHelper.ShowDeleteConfirmAsync(XamlRoot, data.Name)) return;
+
                 var windows = _windowManagerProvider.GetWindows<NowPlayingWindow>();
                 var window = windows.FirstOrDefault(x => x.LyricsWindowStatus == data);
                 if (window != null) _windowManagerProvider.CloseWindow(window);

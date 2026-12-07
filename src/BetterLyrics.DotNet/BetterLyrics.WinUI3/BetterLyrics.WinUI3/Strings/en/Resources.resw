@@ -222,6 +222,12 @@
   <data name="Cancel" xml:space="preserve">
     <value>Cancel</value>
   </data>
+  <data name="ClearCacheConfirmTitle" xml:space="preserve">
+    <value>Clear cache files?</value>
+  </data>
+  <data name="ClearCacheConfirmDescription" xml:space="preserve">
+    <value>All lyrics cache, album art cache and log files will be deleted. This action cannot be undone.</value>
+  </data>
   <data name="Column" xml:space="preserve">
     <value>Column</value>
   </data>
@@ -236,6 +242,12 @@
   </data>
   <data name="DemoWindowControlDefault.Text" xml:space="preserve">
     <value>Default</value>
+  </data>
+  <data name="DeleteConfirmTitle" xml:space="preserve">
+    <value>Delete confirmation</value>
+  </data>
+  <data name="DeleteConfirmDescription" xml:space="preserve">
+    <value>Are you sure you want to delete "{0}"? This action cannot be undone.</value>
   </data>
   <data name="DesktopMode" xml:space="preserve">
     <value>Desktop Mode (Transparent)</value>
@@ -1030,7 +1042,7 @@
     <value>Shuffle</value>
   </data>
   <data name="MusicGalleryPageRemoveFromCustomList.Text" xml:space="preserve">
-    <value>Remove from playlist</value>
+    <value>Remove Playlist</value>
   </data>
   <data name="MusicGalleryPageRemoveFromPlayingQueue.Text" xml:space="preserve">
     <value>Remove from queue</value>
@@ -1184,6 +1196,12 @@
   </data>
   <data name="RemoteServerConfigControlUsername.Header" xml:space="preserve">
     <value>Username</value>
+  </data>
+  <data name="RemoveFolderConfirmTitle" xml:space="preserve">
+    <value>Remove from app?</value>
+  </data>
+  <data name="RemoveFolderConfirmDescription" xml:space="preserve">
+    <value>Remove "{0}" from the app? The original files in the path will not be deleted.</value>
   </data>
   <data name="Row" xml:space="preserve">
     <value>Row</value>
@@ -3151,4 +3169,40 @@
   <data name="SettingsPageColorGradeTemperature.Header" xml:space="preserve"><value>Temperature</value></data>
   <data name="SettingsPageFilmDust.Header" xml:space="preserve"><value>Dust and scratches</value></data>
   <data name="SettingsPageFilmGateWeave.Header" xml:space="preserve"><value>Gate weave</value></data>
+  <data name="ImportSettingsConfirmTitle" xml:space="preserve">
+    <value>Import settings?</value>
+  </data>
+  <data name="ImportSettingsConfirmDescription" xml:space="preserve">
+    <value>The imported file will overwrite your current settings and data, and the app will restart. Continue?</value>
+  </data>
+  <data name="PluginUninstallConfirmTitle" xml:space="preserve">
+    <value>Uninstall plugin "{0}"?</value>
+  </data>
+  <data name="PluginUninstallConfirmDescription" xml:space="preserve">
+    <value>The plugin will be removed and the app will restart.</value>
+  </data>
+  <data name="MemoryReaderConfigImportConfirmTitle" xml:space="preserve">
+    <value>Import memory reader config?</value>
+  </data>
+  <data name="MemoryReaderConfigImportConfirmDescription" xml:space="preserve">
+    <value>The existing config for "{0}" will be overwritten.</value>
+  </data>
+  <data name="PlaylistRemoveConfirmTitle" xml:space="preserve">
+    <value>Remove playlist "{0}"?</value>
+  </data>
+  <data name="PlaylistRemoveConfirmDescription" xml:space="preserve">
+    <value>The playlist will be removed from the sidebar. The original playlist file will not be deleted.</value>
+  </data>
+  <data name="EmptyQueueConfirmTitle" xml:space="preserve">
+    <value>Clear the play queue?</value>
+  </data>
+  <data name="EmptyQueueConfirmDescription" xml:space="preserve">
+    <value>All queued tracks will be removed and playback will stop.</value>
+  </data>
+  <data name="MediaFieldCorrectionResetConfirmTitle" xml:space="preserve">
+    <value>Restore default rules?</value>
+  </data>
+  <data name="MediaFieldCorrectionResetConfirmDescription" xml:space="preserve">
+    <value>Your custom rules will be replaced with the built-in defaults.</value>
+  </data>
 </root>

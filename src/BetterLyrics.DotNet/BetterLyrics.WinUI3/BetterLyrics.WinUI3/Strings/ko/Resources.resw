@@ -152,11 +152,15 @@
   <data name="AppSettingsControlTheme.Header" xml:space="preserve"><value>앱 테마</value></data>
   <data name="AppUpdateServiceUpdateAvailable" xml:space="preserve"><value>업데이트 사용 가능</value></data>
   <data name="Cancel" xml:space="preserve"><value>취소</value></data>
+  <data name="ClearCacheConfirmTitle" xml:space="preserve"><value>캐시 파일을 지우시겠습니까?</value></data>
+  <data name="ClearCacheConfirmDescription" xml:space="preserve"><value>모든 가사 캐시, 앨범 아트 캐시 및 로그 파일이 삭제됩니다. 이 작업은 취소할 수 없습니다.</value></data>
   <data name="Column" xml:space="preserve"><value>열</value></data>
   <data name="Confirm" xml:space="preserve"><value>확인</value></data>
   <data name="Copy.Content" xml:space="preserve"><value>복사</value></data>
   <data name="CreatePlaylistSuccessfully" xml:space="preserve"><value>재생 목록을 만들었습니다</value></data>
   <data name="DemoWindowControlDefault.Text" xml:space="preserve"><value>기본값</value></data>
+  <data name="DeleteConfirmTitle" xml:space="preserve"><value>삭제 확인</value></data>
+  <data name="DeleteConfirmDescription" xml:space="preserve"><value>"{0}"을(를) 삭제하시겠습니까? 이 작업은 취소할 수 없습니다.</value></data>
   <data name="DesktopMode" xml:space="preserve"><value>데스크톱 모드(투명)</value></data>
   <data name="DockedMode" xml:space="preserve"><value>도킹 모드</value></data>
   <data name="Error" xml:space="preserve"><value>오류</value></data>
@@ -421,7 +425,7 @@
   <data name="MusicGalleryPagePlaylist.Text" xml:space="preserve"><value>재생 목록</value></data>
   <data name="MusicGalleryPageQueueLoop.Text" xml:space="preserve"><value>목록 반복</value></data>
   <data name="MusicGalleryPageQueueRandom.Text" xml:space="preserve"><value>임의 재생</value></data>
-  <data name="MusicGalleryPageRemoveFromCustomList.Text" xml:space="preserve"><value>재생 목록에서 제거</value></data>
+  <data name="MusicGalleryPageRemoveFromCustomList.Text" xml:space="preserve"><value>재생목록 제거</value></data>
   <data name="MusicGalleryPageRemoveFromPlayingQueue.Text" xml:space="preserve"><value>대기열에서 제거</value></data>
   <data name="MusicGalleryPageRepeatAll.Content" xml:space="preserve"><value>모두 반복</value></data>
   <data name="MusicGalleryPageScrollToPlayingItem.Text" xml:space="preserve"><value>재생 중인 항목으로 스크롤</value></data>
@@ -473,6 +477,8 @@
   <data name="RemoteServerConfigControlServerAddress.Header" xml:space="preserve"><value>서버 주소</value></data>
   <data name="RemoteServerConfigControlServerAddressRequired" xml:space="preserve"><value>서버 주소는 필수입니다</value></data>
   <data name="RemoteServerConfigControlUsername.Header" xml:space="preserve"><value>사용자 이름</value></data>
+  <data name="RemoveFolderConfirmTitle" xml:space="preserve"><value>앱에서 제거하시겠습니까?</value></data>
+  <data name="RemoveFolderConfirmDescription" xml:space="preserve"><value>"{0}"을(를) 앱에서 제거하시겠습니까? 경로의 원본 파일은 삭제되지 않습니다.</value></data>
   <data name="Row" xml:space="preserve"><value>행</value></data>
   <data name="SetingsPageContributors.Text" xml:space="preserve"><value>기여자</value></data>
   <data name="SetingsPageDonation.Text" xml:space="preserve"><value>후원</value></data>
@@ -1201,4 +1207,16 @@
   <data name="SettingsPageColorGradeTemperature.Header" xml:space="preserve"><value>색온도</value></data>
   <data name="SettingsPageFilmDust.Header" xml:space="preserve"><value>먼지와 흠집</value></data>
   <data name="SettingsPageFilmGateWeave.Header" xml:space="preserve"><value>게이트 위브</value></data>
+  <data name="ImportSettingsConfirmTitle" xml:space="preserve"><value>설정을 가져오시겠습니까?</value></data>
+  <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>가져온 파일이 현재 설정과 데이터를 덮어쓰며 앱이 다시 시작됩니다. 계속하시겠습니까?</value></data>
+  <data name="PluginUninstallConfirmTitle" xml:space="preserve"><value>플러그인 "{0}"을(를) 제거하시겠습니까?</value></data>
+  <data name="PluginUninstallConfirmDescription" xml:space="preserve"><value>플러그인이 제거되고 앱이 다시 시작됩니다.</value></data>
+  <data name="MemoryReaderConfigImportConfirmTitle" xml:space="preserve"><value>메모리 리더 구성을 가져오시겠습니까?</value></data>
+  <data name="MemoryReaderConfigImportConfirmDescription" xml:space="preserve"><value>"{0}"의 기존 구성이 덮어써집니다.</value></data>
+  <data name="PlaylistRemoveConfirmTitle" xml:space="preserve"><value>재생목록 "{0}"을(를) 제거하시겠습니까?</value></data>
+  <data name="PlaylistRemoveConfirmDescription" xml:space="preserve"><value>재생목록이 사이드바에서 제거됩니다. 원본 재생목록 파일은 삭제되지 않습니다.</value></data>
+  <data name="EmptyQueueConfirmTitle" xml:space="preserve"><value>재생 대기열을 비우시겠습니까?</value></data>
+  <data name="EmptyQueueConfirmDescription" xml:space="preserve"><value>대기열의 모든 트랙이 제거되고 재생이 중지됩니다.</value></data>
+  <data name="MediaFieldCorrectionResetConfirmTitle" xml:space="preserve"><value>기본 규칙을 복원하시겠습니까?</value></data>
+  <data name="MediaFieldCorrectionResetConfirmDescription" xml:space="preserve"><value>사용자 지정 규칙이 기본 제공 기본값으로 대체됩니다.</value></data>
 </root>

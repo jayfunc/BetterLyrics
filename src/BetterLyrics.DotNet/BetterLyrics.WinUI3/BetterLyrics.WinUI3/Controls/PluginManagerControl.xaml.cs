@@ -1,5 +1,7 @@
-﻿using BetterLyrics.Core.Models.Settings;
+﻿using BetterLyrics.Core.Interfaces.Services;
+using BetterLyrics.Core.Models.Settings;
 using BetterLyrics.Core.ViewModels;
+using BetterLyrics.WinUI3.Helpers;
 using CommunityToolkit.Mvvm.DependencyInjection;
 using Microsoft.UI.Xaml;
 
@@ -28,10 +30,20 @@ public sealed partial class PluginManagerControl : BaseUserControl
         Bindings?.StopTracking();
     }
 
-    private void UninstallPluginButton_Click(object sender, RoutedEventArgs e)
+    private async void UninstallPluginButton_Click(object sender, RoutedEventArgs e)
     {
-        var element = (FrameworkElement)sender;
-        var plugin = (PluginInfo)element.DataContext;
-        ViewModel.UninstallPluginCommand.Execute(plugin.Plugin);
+        if ((sender as FrameworkElement)?.DataContext is not PluginInfo pluginInfo) return;
+        if (pluginInfo.Plugin is not { } plugin) return;
+
+        var localizationService = Ioc.Default.GetRequiredService<ILocalizationService>();
+        var confirmed = await ConfirmDialogHelper.ShowConfirmAsync(
+            XamlRoot,
+            string.Format(
+                localizationService.GetLocalizedString("PluginUninstallConfirmTitle"),
+                string.IsNullOrWhiteSpace(plugin.Title) ? plugin.Id : plugin.Title),
+            localizationService.GetLocalizedString("PluginUninstallConfirmDescription"));
+        if (!confirmed) return;
+
+        ViewModel.UninstallPluginCommand.Execute(plugin);
     }
 }

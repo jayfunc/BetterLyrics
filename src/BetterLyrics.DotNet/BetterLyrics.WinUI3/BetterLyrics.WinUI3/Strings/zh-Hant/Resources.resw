@@ -152,11 +152,15 @@
   <data name="AppSettingsControlTheme.Header" xml:space="preserve"><value>應用程式主題</value></data>
   <data name="AppUpdateServiceUpdateAvailable" xml:space="preserve"><value>有可用的更新</value></data>
   <data name="Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="ClearCacheConfirmTitle" xml:space="preserve"><value>清理快取檔案？</value></data>
+  <data name="ClearCacheConfirmDescription" xml:space="preserve"><value>將刪除所有歌詞快取、專輯封面快取和記錄檔，此操作無法復原。</value></data>
   <data name="Column" xml:space="preserve"><value>欄</value></data>
   <data name="Confirm" xml:space="preserve"><value>確認</value></data>
   <data name="Copy.Content" xml:space="preserve"><value>複製</value></data>
   <data name="CreatePlaylistSuccessfully" xml:space="preserve"><value>已成功建立播放清單</value></data>
   <data name="DemoWindowControlDefault.Text" xml:space="preserve"><value>預設</value></data>
+  <data name="DeleteConfirmTitle" xml:space="preserve"><value>刪除確認</value></data>
+  <data name="DeleteConfirmDescription" xml:space="preserve"><value>確定要刪除「{0}」嗎？此操作無法復原。</value></data>
   <data name="DesktopMode" xml:space="preserve"><value>桌面模式（透明）</value></data>
   <data name="DockedMode" xml:space="preserve"><value>停駐模式</value></data>
   <data name="Error" xml:space="preserve"><value>錯誤</value></data>
@@ -421,7 +425,7 @@
   <data name="MusicGalleryPagePlaylist.Text" xml:space="preserve"><value>播放清單</value></data>
   <data name="MusicGalleryPageQueueLoop.Text" xml:space="preserve"><value>清單循環</value></data>
   <data name="MusicGalleryPageQueueRandom.Text" xml:space="preserve"><value>隨機播放</value></data>
-  <data name="MusicGalleryPageRemoveFromCustomList.Text" xml:space="preserve"><value>從播放清單移除</value></data>
+  <data name="MusicGalleryPageRemoveFromCustomList.Text" xml:space="preserve"><value>移除播放清單</value></data>
   <data name="MusicGalleryPageRemoveFromPlayingQueue.Text" xml:space="preserve"><value>從佇列移除</value></data>
   <data name="MusicGalleryPageRepeatAll.Content" xml:space="preserve"><value>全部重複</value></data>
   <data name="MusicGalleryPageScrollToPlayingItem.Text" xml:space="preserve"><value>捲動至正在播放的項目</value></data>
@@ -473,6 +477,8 @@
   <data name="RemoteServerConfigControlServerAddress.Header" xml:space="preserve"><value>伺服器位址</value></data>
   <data name="RemoteServerConfigControlServerAddressRequired" xml:space="preserve"><value>伺服器位址為必填欄位</value></data>
   <data name="RemoteServerConfigControlUsername.Header" xml:space="preserve"><value>使用者名稱</value></data>
+  <data name="RemoveFolderConfirmTitle" xml:space="preserve"><value>從應用程式中移除？</value></data>
+  <data name="RemoveFolderConfirmDescription" xml:space="preserve"><value>確定要從應用程式中移除「{0}」嗎？路徑中的原始檔案不會被刪除。</value></data>
   <data name="Row" xml:space="preserve"><value>列</value></data>
   <data name="SetingsPageContributors.Text" xml:space="preserve"><value>貢獻者</value></data>
   <data name="SetingsPageDonation.Text" xml:space="preserve"><value>贊助</value></data>
@@ -1201,4 +1207,16 @@
   <data name="SettingsPageColorGradeTemperature.Header" xml:space="preserve"><value>色溫</value></data>
   <data name="SettingsPageFilmDust.Header" xml:space="preserve"><value>灰塵與刮痕</value></data>
   <data name="SettingsPageFilmGateWeave.Header" xml:space="preserve"><value>片門晃動</value></data>
+  <data name="ImportSettingsConfirmTitle" xml:space="preserve"><value>匯入設定？</value></data>
+  <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>匯入的檔案將覆寫目前的設定與資料，應用程式會自動重新啟動。是否繼續？</value></data>
+  <data name="PluginUninstallConfirmTitle" xml:space="preserve"><value>解除安裝外掛「{0}」？</value></data>
+  <data name="PluginUninstallConfirmDescription" xml:space="preserve"><value>此外掛將被移除，應用程式會自動重新啟動。</value></data>
+  <data name="MemoryReaderConfigImportConfirmTitle" xml:space="preserve"><value>匯入記憶體讀取器設定？</value></data>
+  <data name="MemoryReaderConfigImportConfirmDescription" xml:space="preserve"><value>播放器「{0}」的現有設定將被覆寫。</value></data>
+  <data name="PlaylistRemoveConfirmTitle" xml:space="preserve"><value>移除播放清單「{0}」？</value></data>
+  <data name="PlaylistRemoveConfirmDescription" xml:space="preserve"><value>播放清單將從側邊欄移除，原始播放清單檔案不會被刪除。</value></data>
+  <data name="EmptyQueueConfirmTitle" xml:space="preserve"><value>清空播放佇列？</value></data>
+  <data name="EmptyQueueConfirmDescription" xml:space="preserve"><value>佇列中的所有歌曲將被移除，目前播放將停止。</value></data>
+  <data name="MediaFieldCorrectionResetConfirmTitle" xml:space="preserve"><value>還原預設規則？</value></data>
+  <data name="MediaFieldCorrectionResetConfirmDescription" xml:space="preserve"><value>現有自訂規則將被替換為內建預設規則。</value></data>
 </root>

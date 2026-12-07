@@ -5,6 +5,7 @@ using BetterLyrics.Core.Interfaces.Services;
 using BetterLyrics.Core.Models;
 using BetterLyrics.Core.ViewModels;
 using BetterLyrics.Core.ViewModels.MusicGalleryPageViewModel;
+using BetterLyrics.WinUI3.Helpers;
 using CommunityToolkit.Mvvm.DependencyInjection;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -29,6 +30,17 @@ public sealed partial class PlayQueue : BaseUserControl
     {
         InitializeComponent();
         DataContext = Ioc.Default.GetRequiredService<PlayQueueViewModel>();
+    }
+
+    private async void EmptyPlayingQueueButton_Click(object sender, RoutedEventArgs e)
+    {
+        var confirmed = await ConfirmDialogHelper.ShowConfirmAsync(
+            XamlRoot,
+            _localizationService.GetLocalizedString("EmptyQueueConfirmTitle"),
+            _localizationService.GetLocalizedString("EmptyQueueConfirmDescription"));
+        if (!confirmed) return;
+
+        ViewModel.EmptyPlayingQueueCommand.Execute(null);
     }
 
     protected override void BindGeneratedControls()

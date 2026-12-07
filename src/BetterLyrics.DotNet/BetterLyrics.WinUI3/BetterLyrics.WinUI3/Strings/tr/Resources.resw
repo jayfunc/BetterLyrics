@@ -152,11 +152,15 @@
   <data name="AppSettingsControlTheme.Header" xml:space="preserve"><value>Uygulama teması</value></data>
   <data name="AppUpdateServiceUpdateAvailable" xml:space="preserve"><value>Güncelleme kullanılabilir</value></data>
   <data name="Cancel" xml:space="preserve"><value>İptal</value></data>
+  <data name="ClearCacheConfirmTitle" xml:space="preserve"><value>Önbellek dosyaları temizlensin mi?</value></data>
+  <data name="ClearCacheConfirmDescription" xml:space="preserve"><value>Tüm şarkı sözü önbelleği, albüm kapağı önbelleği ve günlük dosyaları silinecek. Bu işlem geri alınamaz.</value></data>
   <data name="Column" xml:space="preserve"><value>Sütun</value></data>
   <data name="Confirm" xml:space="preserve"><value>Onayla</value></data>
   <data name="Copy.Content" xml:space="preserve"><value>Kopyala</value></data>
   <data name="CreatePlaylistSuccessfully" xml:space="preserve"><value>Çalma listesi oluşturuldu</value></data>
   <data name="DemoWindowControlDefault.Text" xml:space="preserve"><value>Varsayılan</value></data>
+  <data name="DeleteConfirmTitle" xml:space="preserve"><value>Silmeyi onayla</value></data>
+  <data name="DeleteConfirmDescription" xml:space="preserve"><value>"{0}" öğesini silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.</value></data>
   <data name="DesktopMode" xml:space="preserve"><value>Masaüstü modu (saydam)</value></data>
   <data name="DockedMode" xml:space="preserve"><value>Kenetlenmiş mod</value></data>
   <data name="Error" xml:space="preserve"><value>Hata</value></data>
@@ -421,7 +425,7 @@
   <data name="MusicGalleryPagePlaylist.Text" xml:space="preserve"><value>Çalma listeleri</value></data>
   <data name="MusicGalleryPageQueueLoop.Text" xml:space="preserve"><value>Listeyi yinele</value></data>
   <data name="MusicGalleryPageQueueRandom.Text" xml:space="preserve"><value>Karıştır</value></data>
-  <data name="MusicGalleryPageRemoveFromCustomList.Text" xml:space="preserve"><value>Çalma listesinden kaldır</value></data>
+  <data name="MusicGalleryPageRemoveFromCustomList.Text" xml:space="preserve"><value>Çalma listesini kaldır</value></data>
   <data name="MusicGalleryPageRemoveFromPlayingQueue.Text" xml:space="preserve"><value>Kuyruktan kaldır</value></data>
   <data name="MusicGalleryPageRepeatAll.Content" xml:space="preserve"><value>Tümünü yinele</value></data>
   <data name="MusicGalleryPageScrollToPlayingItem.Text" xml:space="preserve"><value>Çalan öğeye kaydır</value></data>
@@ -473,6 +477,8 @@
   <data name="RemoteServerConfigControlServerAddress.Header" xml:space="preserve"><value>Sunucu adresi</value></data>
   <data name="RemoteServerConfigControlServerAddressRequired" xml:space="preserve"><value>Sunucu adresi gereklidir</value></data>
   <data name="RemoteServerConfigControlUsername.Header" xml:space="preserve"><value>Kullanıcı adı</value></data>
+  <data name="RemoveFolderConfirmTitle" xml:space="preserve"><value>Uygulamadan kaldırılsın mı?</value></data>
+  <data name="RemoveFolderConfirmDescription" xml:space="preserve"><value>"{0}" uygulamadan kaldırılsın mı? Yoldaki özgün dosyalar silinmeyecek.</value></data>
   <data name="Row" xml:space="preserve"><value>Satır</value></data>
   <data name="SetingsPageContributors.Text" xml:space="preserve"><value>Katkıda bulunanlar</value></data>
   <data name="SetingsPageDonation.Text" xml:space="preserve"><value>Bağış yap</value></data>
@@ -1201,4 +1207,16 @@
   <data name="SettingsPageColorGradeTemperature.Header" xml:space="preserve"><value>Sıcaklık</value></data>
   <data name="SettingsPageFilmDust.Header" xml:space="preserve"><value>Toz ve çizikler</value></data>
   <data name="SettingsPageFilmGateWeave.Header" xml:space="preserve"><value>Kare titremesi</value></data>
+  <data name="ImportSettingsConfirmTitle" xml:space="preserve"><value>Ayarlar içe aktarılsın mı?</value></data>
+  <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>İçe aktarılan dosya mevcut ayarlarınızın ve verilerinizin üzerine yazacak ve uygulama yeniden başlatılacak. Devam edilsin mi?</value></data>
+  <data name="PluginUninstallConfirmTitle" xml:space="preserve"><value>"{0}" eklentisi kaldırılsın mı?</value></data>
+  <data name="PluginUninstallConfirmDescription" xml:space="preserve"><value>Eklenti kaldırılacak ve uygulama yeniden başlatılacak.</value></data>
+  <data name="MemoryReaderConfigImportConfirmTitle" xml:space="preserve"><value>Bellek okuyucu yapılandırması içe aktarılsın mı?</value></data>
+  <data name="MemoryReaderConfigImportConfirmDescription" xml:space="preserve"><value>"{0}" için mevcut yapılandırmanın üzerine yazılacak.</value></data>
+  <data name="PlaylistRemoveConfirmTitle" xml:space="preserve"><value>"{0}" çalma listesi kaldırılsın mı?</value></data>
+  <data name="PlaylistRemoveConfirmDescription" xml:space="preserve"><value>Çalma listesi kenar çubuğundan kaldırılacak. Özgün çalma listesi dosyası silinmeyecek.</value></data>
+  <data name="EmptyQueueConfirmTitle" xml:space="preserve"><value>Çalma kuyruğu temizlensin mi?</value></data>
+  <data name="EmptyQueueConfirmDescription" xml:space="preserve"><value>Kuyruktaki tüm parçalar kaldırılacak ve oynatma duracak.</value></data>
+  <data name="MediaFieldCorrectionResetConfirmTitle" xml:space="preserve"><value>Varsayılan kurallar geri yüklensin mi?</value></data>
+  <data name="MediaFieldCorrectionResetConfirmDescription" xml:space="preserve"><value>Özel kurallarınız yerleşik varsayılanlarla değiştirilecek.</value></data>
 </root>

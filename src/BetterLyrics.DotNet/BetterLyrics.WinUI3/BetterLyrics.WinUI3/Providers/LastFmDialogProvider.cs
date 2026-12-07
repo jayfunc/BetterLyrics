@@ -56,7 +56,7 @@ public class LastFmDialogProvider : ILastFmDialogProvider
             Content = _localizationService.GetLocalizedString("LastFMRequestUnAuthDesc") ?? "",
             PrimaryButtonText = _localizationService.GetLocalizedString("LastFMRequestUnAuthConfirm") ?? "",
             CloseButtonText = _localizationService.GetLocalizedString("Cancel") ?? "",
-            DefaultButton = ContentDialogButton.Close,
+            DefaultButton = ContentDialogButton.Primary,
             XamlRoot = dialogXamlRoot
         };
 

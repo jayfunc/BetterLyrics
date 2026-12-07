@@ -236,7 +236,7 @@
                         <Button x:Uid="SettingsPageOpenFolderButton" Command="{x:Bind ViewModel.OpenCacheFolderCommand}" />
                         <controls:SettingsExpander.Items>
                             <controls:SettingsCard>
-                                <Button x:Uid="SettingsPageClearCache" Command="{x:Bind ViewModel.ClearCacheFilesCommand}" />
+                                <Button x:Uid="SettingsPageClearCache" Click="ClearCacheButton_Click" />
                             </controls:SettingsCard>
                         </controls:SettingsExpander.Items>
                     </controls:SettingsExpander>
@@ -247,7 +247,7 @@
 
                     <controls:SettingsExpander x:Uid="SettingsPageSettingsManager" IsExpanded="True">
                         <StackPanel Orientation="Horizontal" Spacing="6">
-                            <Button x:Uid="SettingsPageImportSettingsButton" Command="{x:Bind ViewModel.ImportSettingsCommand}" />
+                            <Button x:Uid="SettingsPageImportSettingsButton" Click="ImportSettingsButton_Click" />
                             <Button x:Uid="SettingsPageExportSettingsButton" Command="{x:Bind ViewModel.ExportSettingsCommand}" />
                         </StackPanel>
                         <controls:SettingsExpander.ItemsHeader>

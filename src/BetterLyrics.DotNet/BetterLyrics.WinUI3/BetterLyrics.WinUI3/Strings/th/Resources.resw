@@ -152,11 +152,15 @@
   <data name="AppSettingsControlTheme.Header" xml:space="preserve"><value>ธีมของแอป</value></data>
   <data name="AppUpdateServiceUpdateAvailable" xml:space="preserve"><value>มีอัปเดตให้ใช้งาน</value></data>
   <data name="Cancel" xml:space="preserve"><value>ยกเลิก</value></data>
+  <data name="ClearCacheConfirmTitle" xml:space="preserve"><value>ล้างไฟล์แคชหรือไม่</value></data>
+  <data name="ClearCacheConfirmDescription" xml:space="preserve"><value>แคชเนื้อเพลง แคชภาพปกอัลบั้ม และไฟล์บันทึกทั้งหมดจะถูกลบ การดำเนินการนี้ไม่สามารถย้อนกลับได้</value></data>
   <data name="Column" xml:space="preserve"><value>คอลัมน์</value></data>
   <data name="Confirm" xml:space="preserve"><value>ยืนยัน</value></data>
   <data name="Copy.Content" xml:space="preserve"><value>คัดลอก</value></data>
   <data name="CreatePlaylistSuccessfully" xml:space="preserve"><value>สร้างเพลย์ลิสต์เรียบร้อยแล้ว</value></data>
   <data name="DemoWindowControlDefault.Text" xml:space="preserve"><value>ค่าเริ่มต้น</value></data>
+  <data name="DeleteConfirmTitle" xml:space="preserve"><value>ยืนยันการลบ</value></data>
+  <data name="DeleteConfirmDescription" xml:space="preserve"><value>คุณต้องการลบ "{0}" หรือไม่ การดำเนินการนี้ไม่สามารถย้อนกลับได้</value></data>
   <data name="DesktopMode" xml:space="preserve"><value>โหมดเดสก์ท็อป (โปร่งใส)</value></data>
   <data name="DockedMode" xml:space="preserve"><value>โหมดตรึงหน้าจอ</value></data>
   <data name="Error" xml:space="preserve"><value>ข้อผิดพลาด</value></data>
@@ -421,7 +425,7 @@
   <data name="MusicGalleryPagePlaylist.Text" xml:space="preserve"><value>เพลย์ลิสต์</value></data>
   <data name="MusicGalleryPageQueueLoop.Text" xml:space="preserve"><value>วนซ้ำรายการ</value></data>
   <data name="MusicGalleryPageQueueRandom.Text" xml:space="preserve"><value>สุ่ม</value></data>
-  <data name="MusicGalleryPageRemoveFromCustomList.Text" xml:space="preserve"><value>นำออกจากเพลย์ลิสต์</value></data>
+  <data name="MusicGalleryPageRemoveFromCustomList.Text" xml:space="preserve"><value>นำเพลย์ลิสต์ออก</value></data>
   <data name="MusicGalleryPageRemoveFromPlayingQueue.Text" xml:space="preserve"><value>นำออกจากคิว</value></data>
   <data name="MusicGalleryPageRepeatAll.Content" xml:space="preserve"><value>วนซ้ำทั้งหมด</value></data>
   <data name="MusicGalleryPageScrollToPlayingItem.Text" xml:space="preserve"><value>เลื่อนไปยังรายการที่กำลังเล่น</value></data>
@@ -473,6 +477,8 @@
   <data name="RemoteServerConfigControlServerAddress.Header" xml:space="preserve"><value>ที่อยู่เซิร์ฟเวอร์</value></data>
   <data name="RemoteServerConfigControlServerAddressRequired" xml:space="preserve"><value>จำเป็นต้องระบุที่อยู่เซิร์ฟเวอร์</value></data>
   <data name="RemoteServerConfigControlUsername.Header" xml:space="preserve"><value>ชื่อผู้ใช้</value></data>
+  <data name="RemoveFolderConfirmTitle" xml:space="preserve"><value>นำออกจากแอปหรือไม่</value></data>
+  <data name="RemoveFolderConfirmDescription" xml:space="preserve"><value>นำ "{0}" ออกจากแอปหรือไม่ ไฟล์ต้นฉบับในพาธจะไม่ถูกลบ</value></data>
   <data name="Row" xml:space="preserve"><value>แถว</value></data>
   <data name="SetingsPageContributors.Text" xml:space="preserve"><value>ผู้มีส่วนร่วม</value></data>
   <data name="SetingsPageDonation.Text" xml:space="preserve"><value>บริจาค</value></data>
@@ -1201,4 +1207,16 @@
   <data name="SettingsPageColorGradeTemperature.Header" xml:space="preserve"><value>อุณหภูมิสี</value></data>
   <data name="SettingsPageFilmDust.Header" xml:space="preserve"><value>ฝุ่นและรอยขีดข่วน</value></data>
   <data name="SettingsPageFilmGateWeave.Header" xml:space="preserve"><value>การสั่นของเฟรม</value></data>
+  <data name="ImportSettingsConfirmTitle" xml:space="preserve"><value>นำเข้าการตั้งค่าหรือไม่</value></data>
+  <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>ไฟล์ที่นำเข้าจะเขียนทับการตั้งค่าและข้อมูลปัจจุบัน และแอปจะรีสตาร์ท ดำเนินการต่อหรือไม่</value></data>
+  <data name="PluginUninstallConfirmTitle" xml:space="preserve"><value>ถอนการติดตั้งปลั๊กอิน "{0}" หรือไม่</value></data>
+  <data name="PluginUninstallConfirmDescription" xml:space="preserve"><value>ปลั๊กอินจะถูกลบและแอปจะรีสตาร์ท</value></data>
+  <data name="MemoryReaderConfigImportConfirmTitle" xml:space="preserve"><value>นำเข้าการกำหนดค่าตัวอ่านหน่วยความจำหรือไม่</value></data>
+  <data name="MemoryReaderConfigImportConfirmDescription" xml:space="preserve"><value>การกำหนดค่าที่มีอยู่ของ "{0}" จะถูกเขียนทับ</value></data>
+  <data name="PlaylistRemoveConfirmTitle" xml:space="preserve"><value>นำเพลย์ลิสต์ "{0}" ออกหรือไม่</value></data>
+  <data name="PlaylistRemoveConfirmDescription" xml:space="preserve"><value>เพลย์ลิสต์จะถูกนำออกจากแถบด้านข้าง ไฟล์เพลย์ลิสต์ต้นฉบับจะไม่ถูกลบ</value></data>
+  <data name="EmptyQueueConfirmTitle" xml:space="preserve"><value>ล้างคิวการเล่นหรือไม่</value></data>
+  <data name="EmptyQueueConfirmDescription" xml:space="preserve"><value>แทร็กทั้งหมดในคิวจะถูกลบและการเล่นจะหยุดลง</value></data>
+  <data name="MediaFieldCorrectionResetConfirmTitle" xml:space="preserve"><value>คืนค่ากฎเริ่มต้นหรือไม่</value></data>
+  <data name="MediaFieldCorrectionResetConfirmDescription" xml:space="preserve"><value>กฎที่คุณกำหนดเองจะถูกแทนที่ด้วยค่าเริ่มต้นที่มีมาในตัว</value></data>
 </root>

@@ -6,6 +6,7 @@ using BetterLyrics.Core.Interfaces.Services;
 using BetterLyrics.Core.Models;
 using BetterLyrics.Core.Models.Settings;
 using BetterLyrics.Core.ViewModels.MusicGalleryPageViewModel;
+using BetterLyrics.WinUI3.Helpers;
 using CommunityToolkit.Mvvm.DependencyInjection;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -191,9 +192,19 @@ public sealed partial class MusicGalleryPage : BasePage
         }
     }
 
-    private void RemoveFromPlaylistMenuFlyoutItem_Click(object sender, RoutedEventArgs e)
+    private async void RemoveFromPlaylistMenuFlyoutItem_Click(object sender, RoutedEventArgs e)
     {
-        var playlist = (SongsTabInfo)((FrameworkElement)sender).DataContext;
+        if ((sender as FrameworkElement)?.DataContext is not SongsTabInfo playlist) return;
+
+        var localizationService = Ioc.Default.GetRequiredService<ILocalizationService>();
+        var confirmed = await ConfirmDialogHelper.ShowConfirmAsync(
+            XamlRoot,
+            string.Format(
+                localizationService.GetLocalizedString("PlaylistRemoveConfirmTitle"),
+                playlist.Name),
+            localizationService.GetLocalizedString("PlaylistRemoveConfirmDescription"));
+        if (!confirmed) return;
+
         ViewModel.AppSettings.StarredPlaylists.Remove(playlist);
         ViewModel.SelectedSongsTabInfoIndex = 0;
         ViewModel.ApplyPlaylist();

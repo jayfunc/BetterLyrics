@@ -3,8 +3,10 @@ using BetterLyrics.Core.Extensions;
 using BetterLyrics.Core.Helpers;
 using BetterLyrics.Core.Helpers.Lyrics;
 using BetterLyrics.Core.Interfaces.Providers;
+using BetterLyrics.Core.Interfaces.Services;
 using BetterLyrics.Core.Models.Settings;
 using BetterLyrics.Core.ViewModels;
+using BetterLyrics.WinUI3.Helpers;
 using CommunityToolkit.Mvvm.DependencyInjection;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -21,6 +23,7 @@ public sealed partial class PlaybackSettingsControl : BaseUserControl
 {
     private readonly IGlobalToastProvider _globalToastProvider = Ioc.Default.GetRequiredService<IGlobalToastProvider>();
     private readonly IFilePickerProvider _filePickerProvider = Ioc.Default.GetRequiredService<IFilePickerProvider>();
+    private readonly IProgramProvider _programProvider = Ioc.Default.GetRequiredService<IProgramProvider>();
 
     public PlaybackSettingsControlViewModel ViewModel => (PlaybackSettingsControlViewModel)DataContext;
 
@@ -68,9 +71,31 @@ public sealed partial class PlaybackSettingsControl : BaseUserControl
         ViewModel.ShowConfigPanelCommand.Execute(ViewModel.GsmtcService.CurrentMediaSourceProviderInfo);
     }
 
-    private void DeleteButton_Click(object sender, RoutedEventArgs e)
+    private async void ImportMemoryReaderConfigButton_Click(object sender, RoutedEventArgs e)
     {
-        var data = (MediaSourceProviderInfo)((Button)sender).DataContext;
+        var provider = ViewModel.SelectedMediaSourceProvider;
+        if (provider == null) return;
+
+        var localizationService = Ioc.Default.GetRequiredService<ILocalizationService>();
+        var displayName = await _programProvider.GetDisplayNameByAumidAsync(provider.Provider) ?? provider.Provider;
+        var confirmed = await ConfirmDialogHelper.ShowConfirmAsync(
+            XamlRoot,
+            localizationService.GetLocalizedString("MemoryReaderConfigImportConfirmTitle"),
+            string.Format(
+                localizationService.GetLocalizedString("MemoryReaderConfigImportConfirmDescription"),
+                displayName));
+        if (!confirmed) return;
+
+        ViewModel.ImportMemoryReaderConfigCommand.Execute(null);
+    }
+
+    private async void DeleteButton_Click(object sender, RoutedEventArgs e)
+    {
+        if ((sender as FrameworkElement)?.DataContext is not MediaSourceProviderInfo data) return;
+
+        var displayName = await _programProvider.GetDisplayNameByAumidAsync(data.Provider) ?? data.Provider;
+        if (!await ConfirmDialogHelper.ShowDeleteConfirmAsync(XamlRoot, displayName)) return;
+
         ViewModel.AppSettings.MediaSourceProvidersInfo.Remove(data);
     }
 

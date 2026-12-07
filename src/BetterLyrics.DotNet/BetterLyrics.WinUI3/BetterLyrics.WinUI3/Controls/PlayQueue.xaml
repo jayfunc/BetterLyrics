@@ -63,7 +63,7 @@
             <Button
                 Grid.Column="2"
                 HorizontalAlignment="Right"
-                Command="{x:Bind ViewModel.EmptyPlayingQueueCommand}"
+                Click="EmptyPlayingQueueButton_Click"
                 Content="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons},
                                       FontSize=16,
                                       Glyph=&#xE738;}"

@@ -152,11 +152,15 @@
   <data name="AppSettingsControlTheme.Header" xml:space="preserve"><value>ऐप थीम</value></data>
   <data name="AppUpdateServiceUpdateAvailable" xml:space="preserve"><value>अपडेट उपलब्ध है</value></data>
   <data name="Cancel" xml:space="preserve"><value>रद्द करें</value></data>
+  <data name="ClearCacheConfirmTitle" xml:space="preserve"><value>कैश फ़ाइलें साफ़ करें?</value></data>
+  <data name="ClearCacheConfirmDescription" xml:space="preserve"><value>सभी गीत कैश, एल्बम आर्ट कैश और लॉग फ़ाइलें हटा दी जाएँगी। यह कार्रवाई पूर्ववत नहीं की जा सकती।</value></data>
   <data name="Column" xml:space="preserve"><value>कॉलम</value></data>
   <data name="Confirm" xml:space="preserve"><value>पुष्टि करें</value></data>
   <data name="Copy.Content" xml:space="preserve"><value>कॉपी करें</value></data>
   <data name="CreatePlaylistSuccessfully" xml:space="preserve"><value>प्लेलिस्ट बन गई</value></data>
   <data name="DemoWindowControlDefault.Text" xml:space="preserve"><value>डिफ़ॉल्ट</value></data>
+  <data name="DeleteConfirmTitle" xml:space="preserve"><value>हटाने की पुष्टि करें</value></data>
+  <data name="DeleteConfirmDescription" xml:space="preserve"><value>क्या आप वाकई "{0}" को हटाना चाहते हैं? यह कार्रवाई पूर्ववत नहीं की जा सकती।</value></data>
   <data name="DesktopMode" xml:space="preserve"><value>डेस्कटॉप मोड (पारदर्शी)</value></data>
   <data name="DockedMode" xml:space="preserve"><value>डॉक मोड</value></data>
   <data name="Error" xml:space="preserve"><value>त्रुटि</value></data>
@@ -421,7 +425,7 @@
   <data name="MusicGalleryPagePlaylist.Text" xml:space="preserve"><value>प्लेलिस्ट</value></data>
   <data name="MusicGalleryPageQueueLoop.Text" xml:space="preserve"><value>सूची दोहराएँ</value></data>
   <data name="MusicGalleryPageQueueRandom.Text" xml:space="preserve"><value>शफ़ल</value></data>
-  <data name="MusicGalleryPageRemoveFromCustomList.Text" xml:space="preserve"><value>प्लेलिस्ट से हटाएँ</value></data>
+  <data name="MusicGalleryPageRemoveFromCustomList.Text" xml:space="preserve"><value>प्लेलिस्ट हटाएँ</value></data>
   <data name="MusicGalleryPageRemoveFromPlayingQueue.Text" xml:space="preserve"><value>क्यू से हटाएँ</value></data>
   <data name="MusicGalleryPageRepeatAll.Content" xml:space="preserve"><value>सभी दोहराएँ</value></data>
   <data name="MusicGalleryPageScrollToPlayingItem.Text" xml:space="preserve"><value>चल रहे आइटम तक स्क्रॉल करें</value></data>
@@ -473,6 +477,8 @@
   <data name="RemoteServerConfigControlServerAddress.Header" xml:space="preserve"><value>सर्वर पता</value></data>
   <data name="RemoteServerConfigControlServerAddressRequired" xml:space="preserve"><value>सर्वर पता आवश्यक है</value></data>
   <data name="RemoteServerConfigControlUsername.Header" xml:space="preserve"><value>उपयोगकर्ता नाम</value></data>
+  <data name="RemoveFolderConfirmTitle" xml:space="preserve"><value>ऐप से हटाएँ?</value></data>
+  <data name="RemoveFolderConfirmDescription" xml:space="preserve"><value>क्या "{0}" को ऐप से हटाना है? पथ की मूल फ़ाइलें नहीं हटाई जाएँगी।</value></data>
   <data name="Row" xml:space="preserve"><value>पंक्ति</value></data>
   <data name="SetingsPageContributors.Text" xml:space="preserve"><value>योगदानकर्ता</value></data>
   <data name="SetingsPageDonation.Text" xml:space="preserve"><value>दान करें</value></data>
@@ -1201,4 +1207,16 @@
   <data name="SettingsPageColorGradeTemperature.Header" xml:space="preserve"><value>तापमान</value></data>
   <data name="SettingsPageFilmDust.Header" xml:space="preserve"><value>धूल और खरोंचें</value></data>
   <data name="SettingsPageFilmGateWeave.Header" xml:space="preserve"><value>गेट वीव</value></data>
+  <data name="ImportSettingsConfirmTitle" xml:space="preserve"><value>सेटिंग्स आयात करें?</value></data>
+  <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>आयातित फ़ाइल आपकी वर्तमान सेटिंग्स और डेटा को अधिलेखित कर देगी, और ऐप पुनः आरंभ हो जाएगा। जारी रखें?</value></data>
+  <data name="PluginUninstallConfirmTitle" xml:space="preserve"><value>प्लगइन "{0}" को अनइंस्टॉल करें?</value></data>
+  <data name="PluginUninstallConfirmDescription" xml:space="preserve"><value>प्लगइन हटा दिया जाएगा और ऐप पुनः आरंभ हो जाएगा।</value></data>
+  <data name="MemoryReaderConfigImportConfirmTitle" xml:space="preserve"><value>मेमोरी रीडर कॉन्फ़िग आयात करें?</value></data>
+  <data name="MemoryReaderConfigImportConfirmDescription" xml:space="preserve"><value>"{0}" की मौजूदा कॉन्फ़िगरेशन अधिलेखित हो जाएगी।</value></data>
+  <data name="PlaylistRemoveConfirmTitle" xml:space="preserve"><value>प्लेलिस्ट "{0}" हटाएँ?</value></data>
+  <data name="PlaylistRemoveConfirmDescription" xml:space="preserve"><value>प्लेलिस्ट साइडबार से हटा दी जाएगी। मूल प्लेलिस्ट फ़ाइल नहीं हटाई जाएगी।</value></data>
+  <data name="EmptyQueueConfirmTitle" xml:space="preserve"><value>प्ले क्यू साफ़ करें?</value></data>
+  <data name="EmptyQueueConfirmDescription" xml:space="preserve"><value>क्यू की सभी ट्रैक हटा दी जाएँगी और प्लेबैक रुक जाएगा।</value></data>
+  <data name="MediaFieldCorrectionResetConfirmTitle" xml:space="preserve"><value>डिफ़ॉल्ट नियम पुनर्स्थापित करें?</value></data>
+  <data name="MediaFieldCorrectionResetConfirmDescription" xml:space="preserve"><value>आपके कस्टम नियम अंतर्निहित डिफ़ॉल्ट से बदल दिए जाएँगे।</value></data>
 </root>

@@ -152,11 +152,15 @@
   <data name="AppSettingsControlTheme.Header" xml:space="preserve"><value>Giao diện ứng dụng</value></data>
   <data name="AppUpdateServiceUpdateAvailable" xml:space="preserve"><value>Có bản cập nhật</value></data>
   <data name="Cancel" xml:space="preserve"><value>Hủy</value></data>
+  <data name="ClearCacheConfirmTitle" xml:space="preserve"><value>Xóa tệp bộ nhớ đệm?</value></data>
+  <data name="ClearCacheConfirmDescription" xml:space="preserve"><value>Toàn bộ bộ nhớ đệm lời bài hát, ảnh bìa album và tệp nhật ký sẽ bị xóa. Hành động này không thể hoàn tác.</value></data>
   <data name="Column" xml:space="preserve"><value>Cột</value></data>
   <data name="Confirm" xml:space="preserve"><value>Xác nhận</value></data>
   <data name="Copy.Content" xml:space="preserve"><value>Sao chép</value></data>
   <data name="CreatePlaylistSuccessfully" xml:space="preserve"><value>Đã tạo danh sách phát</value></data>
   <data name="DemoWindowControlDefault.Text" xml:space="preserve"><value>Mặc định</value></data>
+  <data name="DeleteConfirmTitle" xml:space="preserve"><value>Xác nhận xóa</value></data>
+  <data name="DeleteConfirmDescription" xml:space="preserve"><value>Bạn có chắc chắn muốn xóa "{0}"? Hành động này không thể hoàn tác.</value></data>
   <data name="DesktopMode" xml:space="preserve"><value>Chế độ màn hình nền (trong suốt)</value></data>
   <data name="DockedMode" xml:space="preserve"><value>Chế độ neo</value></data>
   <data name="Error" xml:space="preserve"><value>Lỗi</value></data>
@@ -421,7 +425,7 @@
   <data name="MusicGalleryPagePlaylist.Text" xml:space="preserve"><value>Danh sách phát</value></data>
   <data name="MusicGalleryPageQueueLoop.Text" xml:space="preserve"><value>Lặp danh sách</value></data>
   <data name="MusicGalleryPageQueueRandom.Text" xml:space="preserve"><value>Phát ngẫu nhiên</value></data>
-  <data name="MusicGalleryPageRemoveFromCustomList.Text" xml:space="preserve"><value>Xóa khỏi danh sách phát</value></data>
+  <data name="MusicGalleryPageRemoveFromCustomList.Text" xml:space="preserve"><value>Xóa danh sách phát</value></data>
   <data name="MusicGalleryPageRemoveFromPlayingQueue.Text" xml:space="preserve"><value>Xóa khỏi hàng đợi</value></data>
   <data name="MusicGalleryPageRepeatAll.Content" xml:space="preserve"><value>Lặp tất cả</value></data>
   <data name="MusicGalleryPageScrollToPlayingItem.Text" xml:space="preserve"><value>Cuộn đến mục đang phát</value></data>
@@ -473,6 +477,8 @@
   <data name="RemoteServerConfigControlServerAddress.Header" xml:space="preserve"><value>Địa chỉ máy chủ</value></data>
   <data name="RemoteServerConfigControlServerAddressRequired" xml:space="preserve"><value>Địa chỉ máy chủ là bắt buộc</value></data>
   <data name="RemoteServerConfigControlUsername.Header" xml:space="preserve"><value>Tên người dùng</value></data>
+  <data name="RemoveFolderConfirmTitle" xml:space="preserve"><value>Xóa khỏi ứng dụng?</value></data>
+  <data name="RemoveFolderConfirmDescription" xml:space="preserve"><value>Xóa "{0}" khỏi ứng dụng? Các tệp gốc trong đường dẫn sẽ không bị xóa.</value></data>
   <data name="Row" xml:space="preserve"><value>Hàng</value></data>
   <data name="SetingsPageContributors.Text" xml:space="preserve"><value>Người đóng góp</value></data>
   <data name="SetingsPageDonation.Text" xml:space="preserve"><value>Quyên góp</value></data>
@@ -1201,4 +1207,16 @@
   <data name="SettingsPageColorGradeTemperature.Header" xml:space="preserve"><value>Nhiệt độ màu</value></data>
   <data name="SettingsPageFilmDust.Header" xml:space="preserve"><value>Bụi và vết xước</value></data>
   <data name="SettingsPageFilmGateWeave.Header" xml:space="preserve"><value>Rung khung hình</value></data>
+  <data name="ImportSettingsConfirmTitle" xml:space="preserve"><value>Nhập cài đặt?</value></data>
+  <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>Tệp được nhập sẽ ghi đè cài đặt và dữ liệu hiện tại, ứng dụng sẽ khởi động lại. Tiếp tục?</value></data>
+  <data name="PluginUninstallConfirmTitle" xml:space="preserve"><value>Gỡ cài đặt tiện ích "{0}"?</value></data>
+  <data name="PluginUninstallConfirmDescription" xml:space="preserve"><value>Tiện ích sẽ bị xóa và ứng dụng sẽ khởi động lại.</value></data>
+  <data name="MemoryReaderConfigImportConfirmTitle" xml:space="preserve"><value>Nhập cấu hình trình đọc bộ nhớ?</value></data>
+  <data name="MemoryReaderConfigImportConfirmDescription" xml:space="preserve"><value>Cấu hình hiện có của "{0}" sẽ bị ghi đè.</value></data>
+  <data name="PlaylistRemoveConfirmTitle" xml:space="preserve"><value>Xóa danh sách phát "{0}"?</value></data>
+  <data name="PlaylistRemoveConfirmDescription" xml:space="preserve"><value>Danh sách phát sẽ bị xóa khỏi thanh bên. Tệp danh sách phát gốc sẽ không bị xóa.</value></data>
+  <data name="EmptyQueueConfirmTitle" xml:space="preserve"><value>Xóa hàng đợi phát?</value></data>
+  <data name="EmptyQueueConfirmDescription" xml:space="preserve"><value>Tất cả bài trong hàng đợi sẽ bị xóa và phát nhạc sẽ dừng.</value></data>
+  <data name="MediaFieldCorrectionResetConfirmTitle" xml:space="preserve"><value>Khôi phục quy tắc mặc định?</value></data>
+  <data name="MediaFieldCorrectionResetConfirmDescription" xml:space="preserve"><value>Quy tắc tùy chỉnh của bạn sẽ được thay thế bằng mặc định tích hợp.</value></data>
 </root>

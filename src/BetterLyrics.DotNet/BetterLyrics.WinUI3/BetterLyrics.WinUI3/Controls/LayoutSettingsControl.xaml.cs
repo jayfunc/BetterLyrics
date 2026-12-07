@@ -5,6 +5,7 @@ using BetterLyrics.Core.Interfaces.Services;
 using BetterLyrics.Core.Models;
 using BetterLyrics.Core.Models.Settings;
 using BetterLyrics.Core.Serialization;
+using BetterLyrics.WinUI3.Helpers;
 using CommunityToolkit.Mvvm.DependencyInjection;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -215,11 +216,14 @@ public sealed partial class LayoutSettingsControl : UserControl
         EditingLayoutProfile = null;
     }
 
-    private void DeleteMenuFlyoutItem_Click(object sender, RoutedEventArgs e)
+    private async void DeleteMenuFlyoutItem_Click(object sender, RoutedEventArgs e)
     {
         if (sender is MenuFlyoutItem menuFlyoutItem)
             if (menuFlyoutItem.DataContext is LayoutProfile data)
+            {
+                if (!await ConfirmDialogHelper.ShowDeleteConfirmAsync(XamlRoot, data.Name)) return;
                 _settingsService.AppSettings.LayoutProfiles.Remove(data);
+            }
     }
 
     private void MenuBarItemFlyout_Opened(object sender, object e)

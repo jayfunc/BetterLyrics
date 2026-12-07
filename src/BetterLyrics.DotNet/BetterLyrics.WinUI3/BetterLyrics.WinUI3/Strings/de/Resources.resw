@@ -152,11 +152,15 @@
   <data name="AppSettingsControlTheme.Header" xml:space="preserve"><value>App-Design</value></data>
   <data name="AppUpdateServiceUpdateAvailable" xml:space="preserve"><value>Update verfügbar</value></data>
   <data name="Cancel" xml:space="preserve"><value>Abbrechen</value></data>
+  <data name="ClearCacheConfirmTitle" xml:space="preserve"><value>Cache-Dateien löschen?</value></data>
+  <data name="ClearCacheConfirmDescription" xml:space="preserve"><value>Alle Songtext-, Albumcover- und Protokolldateien im Cache werden gelöscht. Dieser Vorgang kann nicht rückgängig gemacht werden.</value></data>
   <data name="Column" xml:space="preserve"><value>Spalte</value></data>
   <data name="Confirm" xml:space="preserve"><value>Bestätigen</value></data>
   <data name="Copy.Content" xml:space="preserve"><value>Kopieren</value></data>
   <data name="CreatePlaylistSuccessfully" xml:space="preserve"><value>Wiedergabeliste wurde erstellt</value></data>
   <data name="DemoWindowControlDefault.Text" xml:space="preserve"><value>Standard</value></data>
+  <data name="DeleteConfirmTitle" xml:space="preserve"><value>Löschen bestätigen</value></data>
+  <data name="DeleteConfirmDescription" xml:space="preserve"><value>Möchten Sie „{0}“ wirklich löschen? Dieser Vorgang kann nicht rückgängig gemacht werden.</value></data>
   <data name="DesktopMode" xml:space="preserve"><value>Desktopmodus (transparent)</value></data>
   <data name="DockedMode" xml:space="preserve"><value>Andockmodus</value></data>
   <data name="Error" xml:space="preserve"><value>Fehler</value></data>
@@ -421,7 +425,7 @@
   <data name="MusicGalleryPagePlaylist.Text" xml:space="preserve"><value>Wiedergabelisten</value></data>
   <data name="MusicGalleryPageQueueLoop.Text" xml:space="preserve"><value>Liste wiederholen</value></data>
   <data name="MusicGalleryPageQueueRandom.Text" xml:space="preserve"><value>Zufallswiedergabe</value></data>
-  <data name="MusicGalleryPageRemoveFromCustomList.Text" xml:space="preserve"><value>Aus der Wiedergabeliste entfernen</value></data>
+  <data name="MusicGalleryPageRemoveFromCustomList.Text" xml:space="preserve"><value>Wiedergabeliste entfernen</value></data>
   <data name="MusicGalleryPageRemoveFromPlayingQueue.Text" xml:space="preserve"><value>Aus der Warteschlange entfernen</value></data>
   <data name="MusicGalleryPageRepeatAll.Content" xml:space="preserve"><value>Alle wiederholen</value></data>
   <data name="MusicGalleryPageScrollToPlayingItem.Text" xml:space="preserve"><value>Zum wiedergegebenen Element scrollen</value></data>
@@ -473,6 +477,8 @@
   <data name="RemoteServerConfigControlServerAddress.Header" xml:space="preserve"><value>Serveradresse</value></data>
   <data name="RemoteServerConfigControlServerAddressRequired" xml:space="preserve"><value>Eine Serveradresse ist erforderlich</value></data>
   <data name="RemoteServerConfigControlUsername.Header" xml:space="preserve"><value>Benutzername</value></data>
+  <data name="RemoveFolderConfirmTitle" xml:space="preserve"><value>Aus der App entfernen?</value></data>
+  <data name="RemoveFolderConfirmDescription" xml:space="preserve"><value>„{0}“ aus der App entfernen? Die Originaldateien im Pfad werden nicht gelöscht.</value></data>
   <data name="Row" xml:space="preserve"><value>Zeile</value></data>
   <data name="SetingsPageContributors.Text" xml:space="preserve"><value>Mitwirkende</value></data>
   <data name="SetingsPageDonation.Text" xml:space="preserve"><value>Spenden</value></data>
@@ -1201,4 +1207,16 @@
   <data name="SettingsPageColorGradeTemperature.Header" xml:space="preserve"><value>Farbtemperatur</value></data>
   <data name="SettingsPageFilmDust.Header" xml:space="preserve"><value>Staub und Kratzer</value></data>
   <data name="SettingsPageFilmGateWeave.Header" xml:space="preserve"><value>Gate-Weave</value></data>
+  <data name="ImportSettingsConfirmTitle" xml:space="preserve"><value>Einstellungen importieren?</value></data>
+  <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>Die importierte Datei überschreibt Ihre aktuellen Einstellungen und Daten, und die App wird neu gestartet. Fortfahren?</value></data>
+  <data name="PluginUninstallConfirmTitle" xml:space="preserve"><value>Plugin „{0}“ deinstallieren?</value></data>
+  <data name="PluginUninstallConfirmDescription" xml:space="preserve"><value>Das Plugin wird entfernt und die App neu gestartet.</value></data>
+  <data name="MemoryReaderConfigImportConfirmTitle" xml:space="preserve"><value>Speicherleser-Konfiguration importieren?</value></data>
+  <data name="MemoryReaderConfigImportConfirmDescription" xml:space="preserve"><value>Die vorhandene Konfiguration für „{0}“ wird überschrieben.</value></data>
+  <data name="PlaylistRemoveConfirmTitle" xml:space="preserve"><value>Wiedergabeliste „{0}“ entfernen?</value></data>
+  <data name="PlaylistRemoveConfirmDescription" xml:space="preserve"><value>Die Wiedergabeliste wird aus der Seitenleiste entfernt. Die ursprüngliche Wiedergabelistendatei wird nicht gelöscht.</value></data>
+  <data name="EmptyQueueConfirmTitle" xml:space="preserve"><value>Warteschlange leeren?</value></data>
+  <data name="EmptyQueueConfirmDescription" xml:space="preserve"><value>Alle Titel in der Warteschlange werden entfernt und die Wiedergabe wird beendet.</value></data>
+  <data name="MediaFieldCorrectionResetConfirmTitle" xml:space="preserve"><value>Standardregeln wiederherstellen?</value></data>
+  <data name="MediaFieldCorrectionResetConfirmDescription" xml:space="preserve"><value>Ihre benutzerdefinierten Regeln werden durch die integrierten Standardregeln ersetzt.</value></data>
 </root>

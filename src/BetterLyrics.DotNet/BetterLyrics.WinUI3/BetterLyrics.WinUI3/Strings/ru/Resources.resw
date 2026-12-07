@@ -152,11 +152,15 @@
   <data name="AppSettingsControlTheme.Header" xml:space="preserve"><value>Тема приложения</value></data>
   <data name="AppUpdateServiceUpdateAvailable" xml:space="preserve"><value>Доступно обновление</value></data>
   <data name="Cancel" xml:space="preserve"><value>Отмена</value></data>
+  <data name="ClearCacheConfirmTitle" xml:space="preserve"><value>Очистить файлы кэша?</value></data>
+  <data name="ClearCacheConfirmDescription" xml:space="preserve"><value>Будут удалены кэш текстов песен, кэш обложек альбомов и файлы журналов. Это действие нельзя отменить.</value></data>
   <data name="Column" xml:space="preserve"><value>Столбец</value></data>
   <data name="Confirm" xml:space="preserve"><value>Подтвердить</value></data>
   <data name="Copy.Content" xml:space="preserve"><value>Копировать</value></data>
   <data name="CreatePlaylistSuccessfully" xml:space="preserve"><value>Плейлист создан</value></data>
   <data name="DemoWindowControlDefault.Text" xml:space="preserve"><value>По умолчанию</value></data>
+  <data name="DeleteConfirmTitle" xml:space="preserve"><value>Подтверждение удаления</value></data>
+  <data name="DeleteConfirmDescription" xml:space="preserve"><value>Вы действительно хотите удалить «{0}»? Это действие нельзя отменить.</value></data>
   <data name="DesktopMode" xml:space="preserve"><value>Режим рабочего стола (прозрачный)</value></data>
   <data name="DockedMode" xml:space="preserve"><value>Режим прикрепления</value></data>
   <data name="Error" xml:space="preserve"><value>Ошибка</value></data>
@@ -421,7 +425,7 @@
   <data name="MusicGalleryPagePlaylist.Text" xml:space="preserve"><value>Плейлисты</value></data>
   <data name="MusicGalleryPageQueueLoop.Text" xml:space="preserve"><value>Повтор списка</value></data>
   <data name="MusicGalleryPageQueueRandom.Text" xml:space="preserve"><value>Случайное воспроизведение</value></data>
-  <data name="MusicGalleryPageRemoveFromCustomList.Text" xml:space="preserve"><value>Удалить из плейлиста</value></data>
+  <data name="MusicGalleryPageRemoveFromCustomList.Text" xml:space="preserve"><value>Удалить плейлист</value></data>
   <data name="MusicGalleryPageRemoveFromPlayingQueue.Text" xml:space="preserve"><value>Удалить из очереди</value></data>
   <data name="MusicGalleryPageRepeatAll.Content" xml:space="preserve"><value>Повтор всех</value></data>
   <data name="MusicGalleryPageScrollToPlayingItem.Text" xml:space="preserve"><value>Перейти к воспроизводимому элементу</value></data>
@@ -473,6 +477,8 @@
   <data name="RemoteServerConfigControlServerAddress.Header" xml:space="preserve"><value>Адрес сервера</value></data>
   <data name="RemoteServerConfigControlServerAddressRequired" xml:space="preserve"><value>Адрес сервера обязателен</value></data>
   <data name="RemoteServerConfigControlUsername.Header" xml:space="preserve"><value>Имя пользователя</value></data>
+  <data name="RemoveFolderConfirmTitle" xml:space="preserve"><value>Удалить из приложения?</value></data>
+  <data name="RemoveFolderConfirmDescription" xml:space="preserve"><value>Удалить «{0}» из приложения? Исходные файлы по этому пути не будут удалены.</value></data>
   <data name="Row" xml:space="preserve"><value>Строка</value></data>
   <data name="SetingsPageContributors.Text" xml:space="preserve"><value>Участники</value></data>
   <data name="SetingsPageDonation.Text" xml:space="preserve"><value>Поддержать</value></data>
@@ -1201,4 +1207,16 @@
   <data name="SettingsPageColorGradeTemperature.Header" xml:space="preserve"><value>Температура</value></data>
   <data name="SettingsPageFilmDust.Header" xml:space="preserve"><value>Пыль и царапины</value></data>
   <data name="SettingsPageFilmGateWeave.Header" xml:space="preserve"><value>Дрожание кадра</value></data>
+  <data name="ImportSettingsConfirmTitle" xml:space="preserve"><value>Импортировать настройки?</value></data>
+  <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>Импортированный файл заменит текущие настройки и данные, приложение будет перезапущено. Продолжить?</value></data>
+  <data name="PluginUninstallConfirmTitle" xml:space="preserve"><value>Удалить плагин «{0}»?</value></data>
+  <data name="PluginUninstallConfirmDescription" xml:space="preserve"><value>Плагин будет удалён, приложение будет перезапущено.</value></data>
+  <data name="MemoryReaderConfigImportConfirmTitle" xml:space="preserve"><value>Импортировать конфигурацию чтения памяти?</value></data>
+  <data name="MemoryReaderConfigImportConfirmDescription" xml:space="preserve"><value>Текущая конфигурация для «{0}» будет заменена.</value></data>
+  <data name="PlaylistRemoveConfirmTitle" xml:space="preserve"><value>Удалить плейлист «{0}»?</value></data>
+  <data name="PlaylistRemoveConfirmDescription" xml:space="preserve"><value>Плейлист будет удалён из боковой панели. Исходный файл плейлиста не будет удалён.</value></data>
+  <data name="EmptyQueueConfirmTitle" xml:space="preserve"><value>Очистить очередь воспроизведения?</value></data>
+  <data name="EmptyQueueConfirmDescription" xml:space="preserve"><value>Все треки в очереди будут удалены, воспроизведение остановится.</value></data>
+  <data name="MediaFieldCorrectionResetConfirmTitle" xml:space="preserve"><value>Восстановить правила по умолчанию?</value></data>
+  <data name="MediaFieldCorrectionResetConfirmDescription" xml:space="preserve"><value>Ваши настраиваемые правила будут заменены встроенными по умолчанию.</value></data>
 </root>

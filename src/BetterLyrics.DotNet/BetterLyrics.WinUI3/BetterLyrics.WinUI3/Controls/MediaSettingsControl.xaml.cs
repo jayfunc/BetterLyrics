@@ -1,5 +1,7 @@
+using BetterLyrics.Core.Interfaces.Services;
 using BetterLyrics.Core.Models.Settings;
 using BetterLyrics.Core.ViewModels;
+using BetterLyrics.WinUI3.Helpers;
 using CommunityToolkit.Mvvm.DependencyInjection;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -29,9 +31,19 @@ public sealed partial class MediaSettingsControl : BaseUserControl
         Bindings?.StopTracking();
     }
 
-    private void SettingsPageRemovePathButton_Click(object sender, RoutedEventArgs e)
+    private async void SettingsPageRemovePathButton_Click(object sender, RoutedEventArgs e)
     {
-        var folder = (MediaFolder)((FrameworkElement)sender).DataContext;
+        if ((sender as FrameworkElement)?.DataContext is not MediaFolder folder) return;
+
+        var localizationService = Ioc.Default.GetRequiredService<ILocalizationService>();
+        var confirmed = await ConfirmDialogHelper.ShowConfirmAsync(
+            XamlRoot,
+            localizationService.GetLocalizedString("RemoveFolderConfirmTitle"),
+            string.Format(
+                localizationService.GetLocalizedString("RemoveFolderConfirmDescription"),
+                string.IsNullOrWhiteSpace(folder.Name) ? folder.ConnectionSummary : folder.Name));
+        if (!confirmed) return;
+
         ViewModel.RemoveFolder(folder);
     }
 

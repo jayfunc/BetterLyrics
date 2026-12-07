@@ -1,4 +1,6 @@
+using BetterLyrics.Core.Interfaces.Services;
 using BetterLyrics.Core.ViewModels;
+using BetterLyrics.WinUI3.Helpers;
 using CommunityToolkit.Mvvm.DependencyInjection;
 using Microsoft.UI.Xaml;
 
@@ -98,5 +100,29 @@ public sealed partial class AboutControl : BaseUserControl
     private void QQGroupButton_Click(object sender, RoutedEventArgs e)
     {
         QQGroupFlyout.ShowAt(QQGroupButton);
+    }
+
+    private async void ImportSettingsButton_Click(object sender, RoutedEventArgs e)
+    {
+        var localizationService = Ioc.Default.GetRequiredService<ILocalizationService>();
+        var confirmed = await ConfirmDialogHelper.ShowConfirmAsync(
+            XamlRoot,
+            localizationService.GetLocalizedString("ImportSettingsConfirmTitle"),
+            localizationService.GetLocalizedString("ImportSettingsConfirmDescription"));
+        if (!confirmed) return;
+
+        ViewModel.ImportSettingsCommand.Execute(null);
+    }
+
+    private async void ClearCacheButton_Click(object sender, RoutedEventArgs e)
+    {
+        var localizationService = Ioc.Default.GetRequiredService<ILocalizationService>();
+        var confirmed = await ConfirmDialogHelper.ShowConfirmAsync(
+            XamlRoot,
+            localizationService.GetLocalizedString("ClearCacheConfirmTitle"),
+            localizationService.GetLocalizedString("ClearCacheConfirmDescription"));
+        if (!confirmed) return;
+
+        ViewModel.ClearCacheFilesCommand.Execute(null);
     }
 }

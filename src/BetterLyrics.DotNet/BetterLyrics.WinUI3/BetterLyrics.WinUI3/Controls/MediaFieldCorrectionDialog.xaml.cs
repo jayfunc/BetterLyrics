@@ -218,8 +218,14 @@ public sealed partial class MediaFieldCorrectionDialog : ContentDialog
         ViewModel.ExportFieldCorrectionRulesCommand.Execute(null);
     }
 
-    private void ResetRules_Click(object sender, RoutedEventArgs e)
+    private async void ResetRules_Click(object sender, RoutedEventArgs e)
     {
+        if (!await ConfirmAsync("MediaFieldCorrectionResetConfirmTitle",
+                "MediaFieldCorrectionResetConfirmDescription"))
+        {
+            return;
+        }
+
         ViewModel.ResetFieldCorrectionRules();
     }
 

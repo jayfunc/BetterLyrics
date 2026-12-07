@@ -152,11 +152,15 @@
   <data name="AppSettingsControlTheme.Header" xml:space="preserve"><value>Tema aplikasi</value></data>
   <data name="AppUpdateServiceUpdateAvailable" xml:space="preserve"><value>Pembaruan tersedia</value></data>
   <data name="Cancel" xml:space="preserve"><value>Batal</value></data>
+  <data name="ClearCacheConfirmTitle" xml:space="preserve"><value>Hapus file cache?</value></data>
+  <data name="ClearCacheConfirmDescription" xml:space="preserve"><value>Semua cache lirik, cache sampul album, dan file log akan dihapus. Tindakan ini tidak dapat dibatalkan.</value></data>
   <data name="Column" xml:space="preserve"><value>Kolom</value></data>
   <data name="Confirm" xml:space="preserve"><value>Konfirmasi</value></data>
   <data name="Copy.Content" xml:space="preserve"><value>Salin</value></data>
   <data name="CreatePlaylistSuccessfully" xml:space="preserve"><value>Daftar putar berhasil dibuat</value></data>
   <data name="DemoWindowControlDefault.Text" xml:space="preserve"><value>Default</value></data>
+  <data name="DeleteConfirmTitle" xml:space="preserve"><value>Konfirmasi hapus</value></data>
+  <data name="DeleteConfirmDescription" xml:space="preserve"><value>Yakin ingin menghapus "{0}"? Tindakan ini tidak dapat dibatalkan.</value></data>
   <data name="DesktopMode" xml:space="preserve"><value>Mode desktop (transparan)</value></data>
   <data name="DockedMode" xml:space="preserve"><value>Mode tertambat</value></data>
   <data name="Error" xml:space="preserve"><value>Kesalahan</value></data>
@@ -421,7 +425,7 @@
   <data name="MusicGalleryPagePlaylist.Text" xml:space="preserve"><value>Daftar putar</value></data>
   <data name="MusicGalleryPageQueueLoop.Text" xml:space="preserve"><value>Ulangi daftar</value></data>
   <data name="MusicGalleryPageQueueRandom.Text" xml:space="preserve"><value>Acak</value></data>
-  <data name="MusicGalleryPageRemoveFromCustomList.Text" xml:space="preserve"><value>Hapus dari daftar putar</value></data>
+  <data name="MusicGalleryPageRemoveFromCustomList.Text" xml:space="preserve"><value>Hapus daftar putar</value></data>
   <data name="MusicGalleryPageRemoveFromPlayingQueue.Text" xml:space="preserve"><value>Hapus dari antrean</value></data>
   <data name="MusicGalleryPageRepeatAll.Content" xml:space="preserve"><value>Ulangi semua</value></data>
   <data name="MusicGalleryPageScrollToPlayingItem.Text" xml:space="preserve"><value>Gulir ke item yang sedang diputar</value></data>
@@ -473,6 +477,8 @@
   <data name="RemoteServerConfigControlServerAddress.Header" xml:space="preserve"><value>Alamat server</value></data>
   <data name="RemoteServerConfigControlServerAddressRequired" xml:space="preserve"><value>Alamat server wajib diisi</value></data>
   <data name="RemoteServerConfigControlUsername.Header" xml:space="preserve"><value>Nama pengguna</value></data>
+  <data name="RemoveFolderConfirmTitle" xml:space="preserve"><value>Hapus dari aplikasi?</value></data>
+  <data name="RemoveFolderConfirmDescription" xml:space="preserve"><value>Hapus "{0}" dari aplikasi? File asli di jalur tersebut tidak akan dihapus.</value></data>
   <data name="Row" xml:space="preserve"><value>Baris</value></data>
   <data name="SetingsPageContributors.Text" xml:space="preserve"><value>Kontributor</value></data>
   <data name="SetingsPageDonation.Text" xml:space="preserve"><value>Donasi</value></data>
@@ -1201,4 +1207,16 @@
   <data name="SettingsPageColorGradeTemperature.Header" xml:space="preserve"><value>Suhu</value></data>
   <data name="SettingsPageFilmDust.Header" xml:space="preserve"><value>Debu dan goresan</value></data>
   <data name="SettingsPageFilmGateWeave.Header" xml:space="preserve"><value>Goyangan bingkai</value></data>
+  <data name="ImportSettingsConfirmTitle" xml:space="preserve"><value>Impor pengaturan?</value></data>
+  <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>File yang diimpor akan menimpa pengaturan dan data Anda saat ini, dan aplikasi akan dimulai ulang. Lanjutkan?</value></data>
+  <data name="PluginUninstallConfirmTitle" xml:space="preserve"><value>Uninstal plugin "{0}"?</value></data>
+  <data name="PluginUninstallConfirmDescription" xml:space="preserve"><value>Plugin akan dihapus dan aplikasi akan dimulai ulang.</value></data>
+  <data name="MemoryReaderConfigImportConfirmTitle" xml:space="preserve"><value>Impor konfigurasi pembaca memori?</value></data>
+  <data name="MemoryReaderConfigImportConfirmDescription" xml:space="preserve"><value>Konfigurasi yang ada untuk "{0}" akan ditimpa.</value></data>
+  <data name="PlaylistRemoveConfirmTitle" xml:space="preserve"><value>Hapus daftar putar "{0}"?</value></data>
+  <data name="PlaylistRemoveConfirmDescription" xml:space="preserve"><value>Daftar putar akan dihapus dari bilah samping. File daftar putar asli tidak akan dihapus.</value></data>
+  <data name="EmptyQueueConfirmTitle" xml:space="preserve"><value>Kosongkan antrean putar?</value></data>
+  <data name="EmptyQueueConfirmDescription" xml:space="preserve"><value>Semua trek dalam antrean akan dihapus dan pemutaran akan berhenti.</value></data>
+  <data name="MediaFieldCorrectionResetConfirmTitle" xml:space="preserve"><value>Pulihkan aturan default?</value></data>
+  <data name="MediaFieldCorrectionResetConfirmDescription" xml:space="preserve"><value>Aturan kustom Anda akan diganti dengan default bawaan.</value></data>
 </root>

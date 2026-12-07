@@ -258,7 +258,7 @@
                                                     <controls:SettingsCard>
                                                         <StackPanel Orientation="Horizontal" Spacing="6">
                                                             <local:ExternalLinkButton x:Uid="Help" NavigateUri="https://gist.github.com/jayfunc/ad09a3df951b95c8cf6228695fecc067" />
-                                                            <Button x:Uid="SettingsPageImport" Command="{x:Bind ViewModel.ImportMemoryReaderConfigCommand}" />
+                                                            <Button x:Uid="SettingsPageImport" Click="ImportMemoryReaderConfigButton_Click" />
                                                         </StackPanel>
                                                     </controls:SettingsCard>
                                                 </controls:SettingsExpander.Items>
