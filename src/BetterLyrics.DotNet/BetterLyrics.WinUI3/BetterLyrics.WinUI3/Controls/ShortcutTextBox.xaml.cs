@@ -21,6 +21,10 @@ public sealed partial class ShortcutTextBox : UserControl
         DependencyProperty.Register(nameof(Shortcut), typeof(List<string>), typeof(ShortcutTextBox),
             new PropertyMetadata(default));
 
+    public static readonly DependencyProperty IsShortcutEnabledProperty =
+        DependencyProperty.Register(nameof(IsShortcutEnabled), typeof(bool), typeof(ShortcutTextBox),
+            new PropertyMetadata(true));
+
     private readonly IGlobalToastProvider _globalToastProvider = Ioc.Default.GetRequiredService<IGlobalToastProvider>();
     private readonly IGlobalShortcutService _globalShortcutService = Ioc.Default.GetRequiredService<IGlobalShortcutService>();
 
@@ -28,6 +32,12 @@ public sealed partial class ShortcutTextBox : UserControl
     {
         get => (List<string>)GetValue(ShortcutProperty);
         set => SetValue(ShortcutProperty, value);
+    }
+
+    public bool IsShortcutEnabled
+    {
+        get => (bool)GetValue(IsShortcutEnabledProperty);
+        set => SetValue(IsShortcutEnabledProperty, value);
     }
 
     public ShortcutTextBox()
@@ -79,12 +89,6 @@ public sealed partial class ShortcutTextBox : UserControl
 
     private void TextBox_Loaded(object sender, RoutedEventArgs e)
     {
-        UpdateTextBox();
-    }
-
-    private void ClearButton_Click(object sender, RoutedEventArgs e)
-    {
-        Shortcut = [];
         UpdateTextBox();
     }
 

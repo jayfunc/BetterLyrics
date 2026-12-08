@@ -1230,10 +1230,13 @@
   <data name="LyricsWindowRecordingAudioUnavailable" xml:space="preserve"><value>Nessun dispositivo audio di loopback disponibile; il video verrà registrato senza audio</value></data>
   <data name="LyricsWindowRecordingNoWindow" xml:space="preserve"><value>Nessuna finestra dei testi visibile da registrare</value></data>
   <data name="LyricsWindowRecordingPointToWindow" xml:space="preserve"><value>Sposta il cursore sulla finestra dei testi da registrare</value></data>
+  <data name="LyricsWindowScreenshotNoWindow" xml:space="preserve"><value>Nessuna finestra dei testi visibile da acquisire</value></data>
+  <data name="LyricsWindowScreenshotPointToWindow" xml:space="preserve"><value>Sposta il cursore sulla finestra dei testi da acquisire</value></data>
   <data name="LyricsWindowSettingsControlOpenScreenshotFolder.Text" xml:space="preserve"><value>Apri cartella screenshot</value></data>
   <data name="LyricsWindowSettingsControlOpenRecordingsFolder.Text" xml:space="preserve"><value>Apri cartella registrazioni</value></data>
   <data name="LyricsWindowSettingsControlSaveScreenshotAs.Text" xml:space="preserve"><value>Salva screenshot con nome…</value></data>
   <data name="SettingsPageLyricsWindowRecordingHotKey.Header" xml:space="preserve"><value>Scorciatoia di registrazione</value></data>
+  <data name="SettingsPageLyricsWindowScreenshotHotKey.Header" xml:space="preserve"><value>Scorciatoia per la schermata</value></data>
   <data name="NowPlayingPageOpenAlbumArtFolder.Content" xml:space="preserve"><value>Apri cartella copertine</value></data>
   <data name="LyricsSharePageOpenSharedImagesFolder.Content" xml:space="preserve"><value>Apri cartella immagini condivise</value></data>
   <data name="SettingsPageSettings.Description" xml:space="preserve"><value>Impostazioni, database, plugin e acquisizioni salvate</value></data>

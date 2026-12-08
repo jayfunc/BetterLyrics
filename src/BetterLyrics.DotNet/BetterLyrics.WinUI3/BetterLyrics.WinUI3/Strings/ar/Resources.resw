@@ -1230,10 +1230,13 @@
   <data name="LyricsWindowRecordingAudioUnavailable" xml:space="preserve"><value>لا يتوفر جهاز صوت استرجاعي؛ سيتم تسجيل الفيديو بدون صوت</value></data>
   <data name="LyricsWindowRecordingNoWindow" xml:space="preserve"><value>لا توجد نافذة كلمات مرئية للتسجيل</value></data>
   <data name="LyricsWindowRecordingPointToWindow" xml:space="preserve"><value>حرّك المؤشر فوق نافذة الكلمات التي تريد تسجيلها</value></data>
+  <data name="LyricsWindowScreenshotNoWindow" xml:space="preserve"><value>لا توجد نافذة كلمات مرئية لالتقاط لقطة شاشة</value></data>
+  <data name="LyricsWindowScreenshotPointToWindow" xml:space="preserve"><value>حرّك المؤشر فوق نافذة الكلمات التي تريد التقاطها</value></data>
   <data name="LyricsWindowSettingsControlOpenScreenshotFolder.Text" xml:space="preserve"><value>فتح مجلد لقطات الشاشة</value></data>
   <data name="LyricsWindowSettingsControlOpenRecordingsFolder.Text" xml:space="preserve"><value>فتح مجلد التسجيلات</value></data>
   <data name="LyricsWindowSettingsControlSaveScreenshotAs.Text" xml:space="preserve"><value>حفظ لقطة الشاشة باسم…</value></data>
   <data name="SettingsPageLyricsWindowRecordingHotKey.Header" xml:space="preserve"><value>اختصار التسجيل</value></data>
+  <data name="SettingsPageLyricsWindowScreenshotHotKey.Header" xml:space="preserve"><value>اختصار لقطة الشاشة</value></data>
   <data name="NowPlayingPageOpenAlbumArtFolder.Content" xml:space="preserve"><value>فتح مجلد أغلفة الألبومات</value></data>
   <data name="LyricsSharePageOpenSharedImagesFolder.Content" xml:space="preserve"><value>فتح مجلد الصور المشتركة</value></data>
   <data name="SettingsPageSettings.Description" xml:space="preserve"><value>الإعدادات وقواعد البيانات والإضافات واللقطات المحفوظة</value></data>

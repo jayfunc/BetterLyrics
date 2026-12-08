@@ -1230,10 +1230,13 @@
   <data name="LyricsWindowRecordingAudioUnavailable" xml:space="preserve"><value>ไม่พบอุปกรณ์เสียงแบบลูปแบ็ก จะบันทึกวิดีโอแบบไม่มีเสียง</value></data>
   <data name="LyricsWindowRecordingNoWindow" xml:space="preserve"><value>ไม่มีหน้าต่างเนื้อเพลงที่มองเห็นเพื่อบันทึก</value></data>
   <data name="LyricsWindowRecordingPointToWindow" xml:space="preserve"><value>เลื่อนเคอร์เซอร์ไปที่หน้าต่างเนื้อเพลงที่ต้องการบันทึก</value></data>
+  <data name="LyricsWindowScreenshotNoWindow" xml:space="preserve"><value>ไม่มีหน้าต่างเนื้อเพลงที่มองเห็นเพื่อจับภาพ</value></data>
+  <data name="LyricsWindowScreenshotPointToWindow" xml:space="preserve"><value>เลื่อนเคอร์เซอร์ไปที่หน้าต่างเนื้อเพลงที่ต้องการจับภาพ</value></data>
   <data name="LyricsWindowSettingsControlOpenScreenshotFolder.Text" xml:space="preserve"><value>เปิดโฟลเดอร์ภาพหน้าจอ</value></data>
   <data name="LyricsWindowSettingsControlOpenRecordingsFolder.Text" xml:space="preserve"><value>เปิดโฟลเดอร์วิดีโอที่บันทึก</value></data>
   <data name="LyricsWindowSettingsControlSaveScreenshotAs.Text" xml:space="preserve"><value>บันทึกภาพหน้าจอเป็น…</value></data>
   <data name="SettingsPageLyricsWindowRecordingHotKey.Header" xml:space="preserve"><value>ปุ่มลัดการบันทึก</value></data>
+  <data name="SettingsPageLyricsWindowScreenshotHotKey.Header" xml:space="preserve"><value>ปุ่มลัดการจับภาพหน้าจอ</value></data>
   <data name="NowPlayingPageOpenAlbumArtFolder.Content" xml:space="preserve"><value>เปิดโฟลเดอร์ปกอัลบั้ม</value></data>
   <data name="LyricsSharePageOpenSharedImagesFolder.Content" xml:space="preserve"><value>เปิดโฟลเดอร์รูปที่แชร์</value></data>
   <data name="SettingsPageSettings.Description" xml:space="preserve"><value>การตั้งค่า ฐานข้อมูล ปลั๊กอิน และภาพที่บันทึกไว้</value></data>

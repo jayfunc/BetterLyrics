@@ -346,6 +346,7 @@ public class Program
             .AddSingleton<IWallpaperEngineService, WallpaperEngineService>()
             .AddSingleton<ILyricsWindowVisibilityService, LyricsWindowVisibilityService>()
             .AddSingleton<ILyricsWindowRecordingService, LyricsWindowRecordingService>()
+            .AddSingleton<ILyricsWindowScreenshotService, LyricsWindowScreenshotService>()
             .AddSingleton<IWallpaperEngineLyricsWindowService, WallpaperEngineLyricsWindowService>()
             .AddSingleton<IWidgetLiveStateService, WidgetLiveStateService>()
 

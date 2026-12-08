@@ -1230,10 +1230,13 @@
   <data name="LyricsWindowRecordingAudioUnavailable" xml:space="preserve"><value>Không có thiết bị âm thanh loopback; video sẽ được ghi hình không có tiếng</value></data>
   <data name="LyricsWindowRecordingNoWindow" xml:space="preserve"><value>Không có cửa sổ lời bài hát nào hiển thị để ghi hình</value></data>
   <data name="LyricsWindowRecordingPointToWindow" xml:space="preserve"><value>Di chuyển con trỏ đến cửa sổ lời bài hát bạn muốn ghi hình</value></data>
+  <data name="LyricsWindowScreenshotNoWindow" xml:space="preserve"><value>Không có cửa sổ lời bài hát nào hiển thị để chụp</value></data>
+  <data name="LyricsWindowScreenshotPointToWindow" xml:space="preserve"><value>Di chuyển con trỏ đến cửa sổ lời bài hát bạn muốn chụp</value></data>
   <data name="LyricsWindowSettingsControlOpenScreenshotFolder.Text" xml:space="preserve"><value>Mở thư mục ảnh chụp màn hình</value></data>
   <data name="LyricsWindowSettingsControlOpenRecordingsFolder.Text" xml:space="preserve"><value>Mở thư mục bản ghi hình</value></data>
   <data name="LyricsWindowSettingsControlSaveScreenshotAs.Text" xml:space="preserve"><value>Lưu ảnh chụp màn hình thành…</value></data>
   <data name="SettingsPageLyricsWindowRecordingHotKey.Header" xml:space="preserve"><value>Phím tắt ghi hình</value></data>
+  <data name="SettingsPageLyricsWindowScreenshotHotKey.Header" xml:space="preserve"><value>Phím tắt chụp màn hình</value></data>
   <data name="NowPlayingPageOpenAlbumArtFolder.Content" xml:space="preserve"><value>Mở thư mục ảnh bìa album</value></data>
   <data name="LyricsSharePageOpenSharedImagesFolder.Content" xml:space="preserve"><value>Mở thư mục hình ảnh đã chia sẻ</value></data>
   <data name="SettingsPageSettings.Description" xml:space="preserve"><value>Cài đặt, cơ sở dữ liệu, plugin và ảnh đã lưu</value></data>

@@ -18,6 +18,7 @@ public class GlobalShortcutService : IGlobalShortcutService,
     private readonly IWindowManagerProvider _windowManagerProvider;
     private readonly IGsmtcService _gsmtcService;
     private readonly ILyricsWindowRecordingService _recordingService;
+    private readonly ILyricsWindowScreenshotService _screenshotService;
     private readonly ILogger<GlobalShortcutService> _logger;
 
     public GlobalShortcutService(
@@ -26,6 +27,7 @@ public class GlobalShortcutService : IGlobalShortcutService,
         IWindowManagerProvider windowManagerProvider,
         IGsmtcService gsmtcService,
         ILyricsWindowRecordingService recordingService,
+        ILyricsWindowScreenshotService screenshotService,
         ILogger<GlobalShortcutService> logger)
     {
         _shortcutProvider = shortcutProvider;
@@ -33,6 +35,7 @@ public class GlobalShortcutService : IGlobalShortcutService,
         _windowManagerProvider = windowManagerProvider;
         _gsmtcService = gsmtcService;
         _recordingService = recordingService;
+        _screenshotService = screenshotService;
         _logger = logger;
 
         WeakReferenceMessenger.Default.RegisterAll(this);
@@ -52,6 +55,7 @@ public class GlobalShortcutService : IGlobalShortcutService,
         UpdateNextSongShortcut();
         UpdateLyricsWindowShowHideShortcut();
         UpdateLyricsWindowRecordingShortcut();
+        UpdateLyricsWindowScreenshotShortcut();
     }
 
     private void LogShortcutUpdate(ShortcutId shortcutId, List<string> keys)
@@ -68,22 +72,35 @@ public class GlobalShortcutService : IGlobalShortcutService,
                 string.Join("+", keys));
         }
     }
+    private void UpdateShortcut(ShortcutId shortcutId, List<string> keys, bool enabled, Action action)
+    {
+        if (!enabled)
+        {
+            _shortcutProvider.UnregisterHotKey((int)shortcutId);
+            _logger.LogInformation("Shortcut {ShortcutId} is disabled.", shortcutId);
+            return;
+        }
+
+        _shortcutProvider.UpdateHotKey((int)shortcutId, keys, action);
+        LogShortcutUpdate(shortcutId, keys);
+    }
     private void UpdateLyricsWindowSwitchShortcut()
     {
-        var keys = _settingsService.AppSettings.GeneralSettings.LyricsWindowSwitchShortcut;
-        _shortcutProvider.UpdateHotKey(
-            (int)ShortcutId.LyricsWindowSwitch,
-            keys,
+        var settings = _settingsService.AppSettings.GeneralSettings;
+        UpdateShortcut(
+            ShortcutId.LyricsWindowSwitch,
+            settings.LyricsWindowSwitchShortcut,
+            settings.EnableLyricsWindowSwitchShortcut,
             () => _windowManagerProvider.OpenOrShowWindow(WindowType.LyricsWindowSwitchWindow)
         );
-        LogShortcutUpdate(ShortcutId.LyricsWindowSwitch, keys);
     }
     private void UpdatePlayOrPauseSongShortcut()
     {
-        var keys = _settingsService.AppSettings.GeneralSettings.PlayOrPauseShortcut;
-        _shortcutProvider.UpdateHotKey(
-            (int)ShortcutId.PlayOrPauseSong,
-            keys,
+        var settings = _settingsService.AppSettings.GeneralSettings;
+        UpdateShortcut(
+            ShortcutId.PlayOrPauseSong,
+            settings.PlayOrPauseShortcut,
+            settings.EnablePlayOrPauseShortcut,
             () =>
             {
                 if (_gsmtcService.CurrentIsPlaying)
@@ -96,47 +113,56 @@ public class GlobalShortcutService : IGlobalShortcutService,
                 }
             }
         );
-        LogShortcutUpdate(ShortcutId.PlayOrPauseSong, keys);
     }
     private void UpdatePreviousSongShortcut()
     {
-        var keys = _settingsService.AppSettings.GeneralSettings.PreviousSongShortcut;
-        _shortcutProvider.UpdateHotKey(
-            (int)ShortcutId.PreviousSong,
-            keys,
+        var settings = _settingsService.AppSettings.GeneralSettings;
+        UpdateShortcut(
+            ShortcutId.PreviousSong,
+            settings.PreviousSongShortcut,
+            settings.EnablePreviousSongShortcut,
             () => { _ = _gsmtcService.PreviousAsync(); }
         );
-        LogShortcutUpdate(ShortcutId.PreviousSong, keys);
     }
     private void UpdateNextSongShortcut()
     {
-        var keys = _settingsService.AppSettings.GeneralSettings.NextSongShortcut;
-        _shortcutProvider.UpdateHotKey(
-            (int)ShortcutId.NextSong,
-            keys,
+        var settings = _settingsService.AppSettings.GeneralSettings;
+        UpdateShortcut(
+            ShortcutId.NextSong,
+            settings.NextSongShortcut,
+            settings.EnableNextSongShortcut,
             () => { _ = _gsmtcService.NextAsync(); }
         );
-        LogShortcutUpdate(ShortcutId.NextSong, keys);
     }
     private void UpdateLyricsWindowShowHideShortcut()
     {
-        var keys = _settingsService.AppSettings.GeneralSettings.ShowOrHideLyricsWindowShortcut;
-        _shortcutProvider.UpdateHotKey(
-            (int)ShortcutId.LyricsWindowShowOrHide,
-            keys,
+        var settings = _settingsService.AppSettings.GeneralSettings;
+        UpdateShortcut(
+            ShortcutId.LyricsWindowShowOrHide,
+            settings.ShowOrHideLyricsWindowShortcut,
+            settings.EnableShowOrHideLyricsWindowShortcut,
             () => _windowManagerProvider.ToggleWindows(WindowType.NowPlayingWindow)
         );
-        LogShortcutUpdate(ShortcutId.LyricsWindowShowOrHide, keys);
     }
     private void UpdateLyricsWindowRecordingShortcut()
     {
-        var keys = _settingsService.AppSettings.GeneralSettings.LyricsWindowRecordingShortcut;
-        _shortcutProvider.UpdateHotKey(
-            (int)ShortcutId.LyricsWindowRecordingToggle,
-            keys,
+        var settings = _settingsService.AppSettings.GeneralSettings;
+        UpdateShortcut(
+            ShortcutId.LyricsWindowRecordingToggle,
+            settings.LyricsWindowRecordingShortcut,
+            settings.EnableLyricsWindowRecordingShortcut,
             _recordingService.ToggleRecording
         );
-        LogShortcutUpdate(ShortcutId.LyricsWindowRecordingToggle, keys);
+    }
+    private void UpdateLyricsWindowScreenshotShortcut()
+    {
+        var settings = _settingsService.AppSettings.GeneralSettings;
+        UpdateShortcut(
+            ShortcutId.LyricsWindowScreenshot,
+            settings.LyricsWindowScreenshotShortcut,
+            settings.EnableLyricsWindowScreenshotShortcut,
+            _screenshotService.Capture
+        );
     }
 
     public void Receive(GlobalShortcutChangedMessage message)
@@ -160,6 +186,9 @@ public class GlobalShortcutService : IGlobalShortcutService,
                 break;
             case ShortcutId.LyricsWindowRecordingToggle:
                 UpdateLyricsWindowRecordingShortcut();
+                break;
+            case ShortcutId.LyricsWindowScreenshot:
+                UpdateLyricsWindowScreenshotShortcut();
                 break;
         }
     }

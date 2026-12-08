@@ -204,27 +204,59 @@
                                 <!--<TextBlock x:Uid="SettingsPageShortcut" Style="{StaticResource SettingsSectionHeaderTextBlockStyle}" />-->
 
                                 <controls:SettingsCard x:Uid="SettingsPageShowHideHotKey" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xEDA7;}">
-                                    <local:ShortcutTextBox Shortcut="{x:Bind ViewModel.AppSettings.GeneralSettings.ShowOrHideLyricsWindowShortcut, Mode=TwoWay}" />
+                                    <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                                        <local:ShortcutTextBox Shortcut="{x:Bind ViewModel.AppSettings.GeneralSettings.ShowOrHideLyricsWindowShortcut, Mode=TwoWay}"
+                                                               IsShortcutEnabled="{x:Bind ViewModel.AppSettings.GeneralSettings.EnableShowOrHideLyricsWindowShortcut, Mode=OneWay}" />
+                                        <ToggleSwitch IsOn="{x:Bind ViewModel.AppSettings.GeneralSettings.EnableShowOrHideLyricsWindowShortcut, Mode=TwoWay}" />
+                                    </StackPanel>
                                 </controls:SettingsCard>
 
                                 <controls:SettingsCard x:Uid="SettingsPageLyricsWindowSwitchHotKey" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xEDA7;}">
-                                    <local:ShortcutTextBox Shortcut="{x:Bind ViewModel.AppSettings.GeneralSettings.LyricsWindowSwitchShortcut, Mode=TwoWay}" />
+                                    <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                                        <local:ShortcutTextBox Shortcut="{x:Bind ViewModel.AppSettings.GeneralSettings.LyricsWindowSwitchShortcut, Mode=TwoWay}"
+                                                               IsShortcutEnabled="{x:Bind ViewModel.AppSettings.GeneralSettings.EnableLyricsWindowSwitchShortcut, Mode=OneWay}" />
+                                        <ToggleSwitch IsOn="{x:Bind ViewModel.AppSettings.GeneralSettings.EnableLyricsWindowSwitchShortcut, Mode=TwoWay}" />
+                                    </StackPanel>
                                 </controls:SettingsCard>
 
                                 <controls:SettingsCard x:Uid="SettingsPagePlayOrPauseSongHotKey" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xEDA7;}">
-                                    <local:ShortcutTextBox Shortcut="{x:Bind ViewModel.AppSettings.GeneralSettings.PlayOrPauseShortcut, Mode=TwoWay}" />
+                                    <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                                        <local:ShortcutTextBox Shortcut="{x:Bind ViewModel.AppSettings.GeneralSettings.PlayOrPauseShortcut, Mode=TwoWay}"
+                                                               IsShortcutEnabled="{x:Bind ViewModel.AppSettings.GeneralSettings.EnablePlayOrPauseShortcut, Mode=OneWay}" />
+                                        <ToggleSwitch IsOn="{x:Bind ViewModel.AppSettings.GeneralSettings.EnablePlayOrPauseShortcut, Mode=TwoWay}" />
+                                    </StackPanel>
                                 </controls:SettingsCard>
 
                                 <controls:SettingsCard x:Uid="SettingsPageNextSongHotKey" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xEDA7;}">
-                                    <local:ShortcutTextBox Shortcut="{x:Bind ViewModel.AppSettings.GeneralSettings.NextSongShortcut, Mode=TwoWay}" />
+                                    <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                                        <local:ShortcutTextBox Shortcut="{x:Bind ViewModel.AppSettings.GeneralSettings.NextSongShortcut, Mode=TwoWay}"
+                                                               IsShortcutEnabled="{x:Bind ViewModel.AppSettings.GeneralSettings.EnableNextSongShortcut, Mode=OneWay}" />
+                                        <ToggleSwitch IsOn="{x:Bind ViewModel.AppSettings.GeneralSettings.EnableNextSongShortcut, Mode=TwoWay}" />
+                                    </StackPanel>
                                 </controls:SettingsCard>
 
                                 <controls:SettingsCard x:Uid="SettingsPagePreviousSongHotKey" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xEDA7;}">
-                                    <local:ShortcutTextBox Shortcut="{x:Bind ViewModel.AppSettings.GeneralSettings.PreviousSongShortcut, Mode=TwoWay}" />
+                                    <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                                        <local:ShortcutTextBox Shortcut="{x:Bind ViewModel.AppSettings.GeneralSettings.PreviousSongShortcut, Mode=TwoWay}"
+                                                               IsShortcutEnabled="{x:Bind ViewModel.AppSettings.GeneralSettings.EnablePreviousSongShortcut, Mode=OneWay}" />
+                                        <ToggleSwitch IsOn="{x:Bind ViewModel.AppSettings.GeneralSettings.EnablePreviousSongShortcut, Mode=TwoWay}" />
+                                    </StackPanel>
                                 </controls:SettingsCard>
 
                                 <controls:SettingsCard x:Uid="SettingsPageLyricsWindowRecordingHotKey" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE7C8;}">
-                                    <local:ShortcutTextBox Shortcut="{x:Bind ViewModel.AppSettings.GeneralSettings.LyricsWindowRecordingShortcut, Mode=TwoWay}" />
+                                    <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                                        <local:ShortcutTextBox Shortcut="{x:Bind ViewModel.AppSettings.GeneralSettings.LyricsWindowRecordingShortcut, Mode=TwoWay}"
+                                                               IsShortcutEnabled="{x:Bind ViewModel.AppSettings.GeneralSettings.EnableLyricsWindowRecordingShortcut, Mode=OneWay}" />
+                                        <ToggleSwitch IsOn="{x:Bind ViewModel.AppSettings.GeneralSettings.EnableLyricsWindowRecordingShortcut, Mode=TwoWay}" />
+                                    </StackPanel>
+                                </controls:SettingsCard>
+
+                                <controls:SettingsCard x:Uid="SettingsPageLyricsWindowScreenshotHotKey" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE722;}">
+                                    <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                                        <local:ShortcutTextBox Shortcut="{x:Bind ViewModel.AppSettings.GeneralSettings.LyricsWindowScreenshotShortcut, Mode=TwoWay}"
+                                                               IsShortcutEnabled="{x:Bind ViewModel.AppSettings.GeneralSettings.EnableLyricsWindowScreenshotShortcut, Mode=OneWay}" />
+                                        <ToggleSwitch IsOn="{x:Bind ViewModel.AppSettings.GeneralSettings.EnableLyricsWindowScreenshotShortcut, Mode=TwoWay}" />
+                                    </StackPanel>
                                 </controls:SettingsCard>
 
 

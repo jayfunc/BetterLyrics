@@ -957,9 +957,12 @@
   <data name="LyricsWindowRecordingPointToWindow" xml:space="preserve">
     <value>Move the cursor over the lyrics window you want to record</value>
   </data>
+  <data name="LyricsWindowScreenshotNoWindow" xml:space="preserve"><value>No visible lyrics window to capture</value></data>
+  <data name="LyricsWindowScreenshotPointToWindow" xml:space="preserve"><value>Move the cursor over the lyrics window you want to capture</value></data>
   <data name="SettingsPageLyricsWindowRecordingHotKey.Header" xml:space="preserve">
     <value>Recording hotkey</value>
   </data>
+  <data name="SettingsPageLyricsWindowScreenshotHotKey.Header" xml:space="preserve"><value>Screenshot hotkey</value></data>
   <data name="LyricsWindowRecordingBadge.Text" xml:space="preserve">
     <value>REC</value>
   </data>

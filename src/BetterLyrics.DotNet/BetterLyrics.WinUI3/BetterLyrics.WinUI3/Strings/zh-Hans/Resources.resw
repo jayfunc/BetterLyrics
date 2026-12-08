@@ -397,7 +397,10 @@
   <data name="LyricsWindowRecordingBusy" xml:space="preserve"><value>另一个歌词窗口正在录屏</value></data>
   <data name="LyricsWindowRecordingNoWindow" xml:space="preserve"><value>没有可录制的歌词窗口</value></data>
   <data name="LyricsWindowRecordingPointToWindow" xml:space="preserve"><value>请先把鼠标移到要录制的歌词窗口上</value></data>
+  <data name="LyricsWindowScreenshotNoWindow" xml:space="preserve"><value>没有可截屏的歌词窗口</value></data>
+  <data name="LyricsWindowScreenshotPointToWindow" xml:space="preserve"><value>请先把鼠标移到要截屏的歌词窗口上</value></data>
   <data name="SettingsPageLyricsWindowRecordingHotKey.Header" xml:space="preserve"><value>录屏快捷键</value></data>
+  <data name="SettingsPageLyricsWindowScreenshotHotKey.Header" xml:space="preserve"><value>截屏快捷键</value></data>
   <data name="LyricsWindowRecordingBadge.Text" xml:space="preserve"><value>REC</value></data>
   <data name="LyricsWindowSwitchButtonToolTip.Content" xml:space="preserve"><value>歌词窗口切换器</value></data>
   <data name="LyricsWindowSwitchWindowHelp.Text" xml:space="preserve"><value>前往“设置”添加更多模式</value></data>

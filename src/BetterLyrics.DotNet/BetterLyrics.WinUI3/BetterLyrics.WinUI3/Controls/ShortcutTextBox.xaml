@@ -19,19 +19,8 @@
             <Button
                 Margin="3,0,0,0"
                 HorizontalAlignment="Right"
-                Click="ClearButton_Click"
-                Content="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons},
-                                      FontSize=12,
-                                      Glyph=&#xE894;}"
-                Style="{ThemeResource GhostButtonStyle}">
-                <ToolTipService.ToolTip>
-                    <ToolTip x:Uid="SettingsPageClear" />
-                </ToolTipService.ToolTip>
-            </Button>
-            <Button
-                Margin="3,0,0,0"
-                HorizontalAlignment="Right"
                 Click="CheckButton_Click"
+                IsEnabled="{x:Bind IsShortcutEnabled, Mode=OneWay}"
                 Content="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons},
                                       FontSize=12,
                                       Glyph=&#xE721;}"

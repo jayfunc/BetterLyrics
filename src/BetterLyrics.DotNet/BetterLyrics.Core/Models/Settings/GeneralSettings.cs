@@ -27,6 +27,9 @@ public partial class GeneralSettings : ObservableObject
     public partial string AmllTtmlDbBaseUrl { get; set; } = AmllTTmlDB.BaseUrl;
 
     [ObservableProperty]
+    public partial bool EnableShowOrHideLyricsWindowShortcut { get; set; } = true;
+
+    [ObservableProperty]
     public partial List<string> ShowOrHideLyricsWindowShortcut { get; set; } = new() { "Ctrl", "Alt", "H" };
 
     [ObservableProperty]
@@ -42,19 +45,40 @@ public partial class GeneralSettings : ObservableObject
     public partial int MaxAutoRetryCount { get; set; } = 3;
 
     [ObservableProperty]
+    public partial bool EnableLyricsWindowSwitchShortcut { get; set; } = true;
+
+    [ObservableProperty]
     public partial List<string> LyricsWindowSwitchShortcut { get; set; } = new() { "Ctrl", "Alt", "S" };
+
+    [ObservableProperty]
+    public partial bool EnablePlayOrPauseShortcut { get; set; } = true;
 
     [ObservableProperty]
     public partial List<string> PlayOrPauseShortcut { get; set; } = new() { "Ctrl", "Alt", "P" };
 
     [ObservableProperty]
+    public partial bool EnableNextSongShortcut { get; set; } = true;
+
+    [ObservableProperty]
     public partial List<string> NextSongShortcut { get; set; } = new() { "Ctrl", "Alt", "Right" };
+
+    [ObservableProperty]
+    public partial bool EnablePreviousSongShortcut { get; set; } = true;
 
     [ObservableProperty]
     public partial List<string> PreviousSongShortcut { get; set; } = new() { "Ctrl", "Alt", "Left" };
 
     [ObservableProperty]
+    public partial bool EnableLyricsWindowRecordingShortcut { get; set; } = true;
+
+    [ObservableProperty]
     public partial List<string> LyricsWindowRecordingShortcut { get; set; } = new() { "Ctrl", "Alt", "R" };
+
+    [ObservableProperty]
+    public partial bool EnableLyricsWindowScreenshotShortcut { get; set; } = true;
+
+    [ObservableProperty]
+    public partial List<string> LyricsWindowScreenshotShortcut { get; set; } = new() { "Ctrl", "Alt", "C" };
 
     [ObservableProperty]
     public partial bool MultiNowPlayingWindowMode { get; set; } = false;
@@ -118,6 +142,30 @@ public partial class GeneralSettings : ObservableObject
 
     partial void OnLyricsWindowRecordingShortcutChanged(List<string> value) =>
         WeakReferenceMessenger.Default.Send(new GlobalShortcutChangedMessage(ShortcutId.LyricsWindowRecordingToggle, value));
+
+    partial void OnLyricsWindowScreenshotShortcutChanged(List<string> value) =>
+        WeakReferenceMessenger.Default.Send(new GlobalShortcutChangedMessage(ShortcutId.LyricsWindowScreenshot, value));
+
+    partial void OnEnableShowOrHideLyricsWindowShortcutChanged(bool value) =>
+        WeakReferenceMessenger.Default.Send(new GlobalShortcutChangedMessage(ShortcutId.LyricsWindowShowOrHide, []));
+
+    partial void OnEnableLyricsWindowSwitchShortcutChanged(bool value) =>
+        WeakReferenceMessenger.Default.Send(new GlobalShortcutChangedMessage(ShortcutId.LyricsWindowSwitch, []));
+
+    partial void OnEnablePlayOrPauseShortcutChanged(bool value) =>
+        WeakReferenceMessenger.Default.Send(new GlobalShortcutChangedMessage(ShortcutId.PlayOrPauseSong, []));
+
+    partial void OnEnableNextSongShortcutChanged(bool value) =>
+        WeakReferenceMessenger.Default.Send(new GlobalShortcutChangedMessage(ShortcutId.NextSong, []));
+
+    partial void OnEnablePreviousSongShortcutChanged(bool value) =>
+        WeakReferenceMessenger.Default.Send(new GlobalShortcutChangedMessage(ShortcutId.PreviousSong, []));
+
+    partial void OnEnableLyricsWindowRecordingShortcutChanged(bool value) =>
+        WeakReferenceMessenger.Default.Send(new GlobalShortcutChangedMessage(ShortcutId.LyricsWindowRecordingToggle, []));
+
+    partial void OnEnableLyricsWindowScreenshotShortcutChanged(bool value) =>
+        WeakReferenceMessenger.Default.Send(new GlobalShortcutChangedMessage(ShortcutId.LyricsWindowScreenshot, []));
 
     partial void OnMultiNowPlayingWindowModeChanged(bool value) =>
         WeakReferenceMessenger.Default.Send(new MultiNowPlayingWindowModeChangedMessage(value));

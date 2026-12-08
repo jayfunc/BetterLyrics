@@ -1230,10 +1230,13 @@
   <data name="LyricsWindowRecordingAudioUnavailable" xml:space="preserve"><value>ループバック音声デバイスが利用できないため、音声なしで録画します</value></data>
   <data name="LyricsWindowRecordingNoWindow" xml:space="preserve"><value>録画できる歌詞ウィンドウが表示されていません</value></data>
   <data name="LyricsWindowRecordingPointToWindow" xml:space="preserve"><value>録画する歌詞ウィンドウにカーソルを合わせてください</value></data>
+  <data name="LyricsWindowScreenshotNoWindow" xml:space="preserve"><value>キャプチャできる歌詞ウィンドウが表示されていません</value></data>
+  <data name="LyricsWindowScreenshotPointToWindow" xml:space="preserve"><value>キャプチャする歌詞ウィンドウにカーソルを合わせてください</value></data>
   <data name="LyricsWindowSettingsControlOpenScreenshotFolder.Text" xml:space="preserve"><value>スクリーンショットフォルダーを開く</value></data>
   <data name="LyricsWindowSettingsControlOpenRecordingsFolder.Text" xml:space="preserve"><value>録画フォルダーを開く</value></data>
   <data name="LyricsWindowSettingsControlSaveScreenshotAs.Text" xml:space="preserve"><value>スクリーンショットを名前を付けて保存…</value></data>
   <data name="SettingsPageLyricsWindowRecordingHotKey.Header" xml:space="preserve"><value>録画のショートカット</value></data>
+  <data name="SettingsPageLyricsWindowScreenshotHotKey.Header" xml:space="preserve"><value>スクリーンショットのショートカット</value></data>
   <data name="NowPlayingPageOpenAlbumArtFolder.Content" xml:space="preserve"><value>ジャケットフォルダーを開く</value></data>
   <data name="LyricsSharePageOpenSharedImagesFolder.Content" xml:space="preserve"><value>共有画像フォルダーを開く</value></data>
   <data name="SettingsPageSettings.Description" xml:space="preserve"><value>設定、データベース、プラグイン、保存されたキャプチャ</value></data>

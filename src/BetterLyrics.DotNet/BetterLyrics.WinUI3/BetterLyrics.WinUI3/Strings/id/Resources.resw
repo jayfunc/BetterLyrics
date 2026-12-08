@@ -1230,10 +1230,13 @@
   <data name="LyricsWindowRecordingAudioUnavailable" xml:space="preserve"><value>Tidak ada perangkat audio loopback; video akan direkam tanpa suara</value></data>
   <data name="LyricsWindowRecordingNoWindow" xml:space="preserve"><value>Tidak ada jendela lirik yang terlihat untuk direkam</value></data>
   <data name="LyricsWindowRecordingPointToWindow" xml:space="preserve"><value>Arahkan kursor ke jendela lirik yang ingin direkam</value></data>
+  <data name="LyricsWindowScreenshotNoWindow" xml:space="preserve"><value>Tidak ada jendela lirik yang terlihat untuk ditangkap</value></data>
+  <data name="LyricsWindowScreenshotPointToWindow" xml:space="preserve"><value>Arahkan kursor ke jendela lirik yang ingin ditangkap</value></data>
   <data name="LyricsWindowSettingsControlOpenScreenshotFolder.Text" xml:space="preserve"><value>Buka folder tangkapan layar</value></data>
   <data name="LyricsWindowSettingsControlOpenRecordingsFolder.Text" xml:space="preserve"><value>Buka folder rekaman</value></data>
   <data name="LyricsWindowSettingsControlSaveScreenshotAs.Text" xml:space="preserve"><value>Simpan tangkapan layar sebagai…</value></data>
   <data name="SettingsPageLyricsWindowRecordingHotKey.Header" xml:space="preserve"><value>Pintasan perekaman</value></data>
+  <data name="SettingsPageLyricsWindowScreenshotHotKey.Header" xml:space="preserve"><value>Pintasan tangkapan layar</value></data>
   <data name="NowPlayingPageOpenAlbumArtFolder.Content" xml:space="preserve"><value>Buka folder sampul album</value></data>
   <data name="LyricsSharePageOpenSharedImagesFolder.Content" xml:space="preserve"><value>Buka folder gambar yang dibagikan</value></data>
   <data name="SettingsPageSettings.Description" xml:space="preserve"><value>Pengaturan, basis data, plugin, dan tangkapan yang disimpan</value></data>

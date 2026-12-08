@@ -1230,10 +1230,13 @@
   <data name="LyricsWindowRecordingAudioUnavailable" xml:space="preserve"><value>No hay ningún dispositivo de audio de bucle disponible; se grabará el vídeo sin sonido</value></data>
   <data name="LyricsWindowRecordingNoWindow" xml:space="preserve"><value>No hay ninguna ventana de letras visible para grabar</value></data>
   <data name="LyricsWindowRecordingPointToWindow" xml:space="preserve"><value>Mueve el cursor sobre la ventana de letras que quieres grabar</value></data>
+  <data name="LyricsWindowScreenshotNoWindow" xml:space="preserve"><value>No hay ninguna ventana de letras visible para capturar</value></data>
+  <data name="LyricsWindowScreenshotPointToWindow" xml:space="preserve"><value>Mueve el cursor sobre la ventana de letras que quieres capturar</value></data>
   <data name="LyricsWindowSettingsControlOpenScreenshotFolder.Text" xml:space="preserve"><value>Abrir carpeta de capturas</value></data>
   <data name="LyricsWindowSettingsControlOpenRecordingsFolder.Text" xml:space="preserve"><value>Abrir carpeta de grabaciones</value></data>
   <data name="LyricsWindowSettingsControlSaveScreenshotAs.Text" xml:space="preserve"><value>Guardar captura como…</value></data>
   <data name="SettingsPageLyricsWindowRecordingHotKey.Header" xml:space="preserve"><value>Atajo de grabación</value></data>
+  <data name="SettingsPageLyricsWindowScreenshotHotKey.Header" xml:space="preserve"><value>Atajo de captura de pantalla</value></data>
   <data name="NowPlayingPageOpenAlbumArtFolder.Content" xml:space="preserve"><value>Abrir carpeta de carátulas</value></data>
   <data name="LyricsSharePageOpenSharedImagesFolder.Content" xml:space="preserve"><value>Abrir carpeta de imágenes compartidas</value></data>
   <data name="SettingsPageSettings.Description" xml:space="preserve"><value>Ajustes, bases de datos, complementos y capturas guardadas</value></data>

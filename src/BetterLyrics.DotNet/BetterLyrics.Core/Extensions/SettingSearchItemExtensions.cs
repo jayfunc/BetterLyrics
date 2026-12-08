@@ -40,6 +40,7 @@ public static class SettingSearchItemExtensions
         new SettingSearchItem { Uid = "SettingsPagePlayOrPauseSongHotKey/Header", Section = SettingsSection.App, Subsection = AppSettingsSection.Shortcut },
         new SettingSearchItem { Uid = "SettingsPageNextSongHotKey/Header", Section = SettingsSection.App, Subsection = AppSettingsSection.Shortcut },
         new SettingSearchItem { Uid = "SettingsPagePreviousSongHotKey/Header", Section = SettingsSection.App, Subsection = AppSettingsSection.Shortcut },
+        new SettingSearchItem { Uid = "SettingsPageLyricsWindowScreenshotHotKey/Header", Section = SettingsSection.App, Subsection = AppSettingsSection.Shortcut },
 
         // App apperance and behavior settings - System tray settings
 

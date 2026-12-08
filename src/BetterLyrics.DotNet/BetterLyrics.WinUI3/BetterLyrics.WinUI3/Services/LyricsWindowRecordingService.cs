@@ -3,12 +3,9 @@ using BetterLyrics.Core.Interfaces.Providers;
 using BetterLyrics.Core.Interfaces.Services;
 using BetterLyrics.Core.Messages.LyricsWindow;
 using BetterLyrics.Core.Models.Settings;
+using BetterLyrics.WinUI3.Helpers;
 using BetterLyrics.WinUI3.Views;
 using CommunityToolkit.Mvvm.Messaging;
-using System;
-using System.Linq;
-using Vanara.PInvoke;
-using WinRT.Interop;
 
 namespace BetterLyrics.WinUI3.Services;
 
@@ -94,51 +91,19 @@ public sealed class LyricsWindowRecordingService : ILyricsWindowRecordingService
             new LyricsWindowRecordingRequestedMessage(status, true, null, IncludeAudio));
     }
 
-    /// <summary>
-    /// Picks the visible lyrics window under the cursor; overlapping windows resolve to
-    /// the smallest one (usually the more specific overlay). A single visible window is
-    /// used directly so one-window setups do not depend on cursor position.
-    /// </summary>
     private NowPlayingWindow? FindTargetWindow()
     {
-        var windows = _windowManagerProvider.GetWindows<NowPlayingWindow>()
-            .Where(w => w.LyricsWindowStatus is { WindowState: LyricsWindowState.Opened })
-            .Where(w => !_windowManagerProvider.IsWindowMinimized(w))
-            .Where(w => User32.IsWindowVisible(WindowNative.GetWindowHandle(w)))
-            .ToList();
-
-        if (windows.Count == 0)
+        var search = LyricsWindowCaptureTargetFinder.Find(_windowManagerProvider);
+        switch (search.Result)
         {
-            _toastProvider.Show("LyricsWindowRecordingNoWindow", null, MessageSeverity.Informational);
-            return null;
+            case CaptureTargetFindResult.NoWindow:
+                _toastProvider.Show("LyricsWindowRecordingNoWindow", null, MessageSeverity.Informational);
+                return null;
+            case CaptureTargetFindResult.Ambiguous:
+                _toastProvider.Show("LyricsWindowRecordingPointToWindow", null, MessageSeverity.Informational);
+                return null;
+            default:
+                return search.Window;
         }
-
-        if (User32.GetCursorPos(out var cursor))
-        {
-            NowPlayingWindow? smallest = null;
-            long smallestArea = long.MaxValue;
-
-            foreach (var window in windows)
-            {
-                var hwnd = WindowNative.GetWindowHandle(window);
-                if (!User32.GetWindowRect(hwnd, out var rect)) continue;
-                if (cursor.X < rect.Left || cursor.X >= rect.Right ||
-                    cursor.Y < rect.Top || cursor.Y >= rect.Bottom) continue;
-
-                var area = (long)(rect.Right - rect.Left) * (rect.Bottom - rect.Top);
-                if (area < smallestArea)
-                {
-                    smallestArea = area;
-                    smallest = window;
-                }
-            }
-
-            if (smallest != null) return smallest;
-        }
-
-        if (windows.Count == 1) return windows[0];
-
-        _toastProvider.Show("LyricsWindowRecordingPointToWindow", null, MessageSeverity.Informational);
-        return null;
     }
 }

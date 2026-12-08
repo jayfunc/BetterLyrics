@@ -1230,10 +1230,13 @@
   <data name="LyricsWindowRecordingAudioUnavailable" xml:space="preserve"><value>Нет доступного устройства аудио-петли; видео будет записано без звука</value></data>
   <data name="LyricsWindowRecordingNoWindow" xml:space="preserve"><value>Нет видимого окна текста для записи</value></data>
   <data name="LyricsWindowRecordingPointToWindow" xml:space="preserve"><value>Наведите курсор на окно текста, которое нужно записать</value></data>
+  <data name="LyricsWindowScreenshotNoWindow" xml:space="preserve"><value>Нет видимого окна текста для снимка экрана</value></data>
+  <data name="LyricsWindowScreenshotPointToWindow" xml:space="preserve"><value>Наведите курсор на окно текста, которое нужно снять</value></data>
   <data name="LyricsWindowSettingsControlOpenScreenshotFolder.Text" xml:space="preserve"><value>Открыть папку снимков экрана</value></data>
   <data name="LyricsWindowSettingsControlOpenRecordingsFolder.Text" xml:space="preserve"><value>Открыть папку записей</value></data>
   <data name="LyricsWindowSettingsControlSaveScreenshotAs.Text" xml:space="preserve"><value>Сохранить снимок как…</value></data>
   <data name="SettingsPageLyricsWindowRecordingHotKey.Header" xml:space="preserve"><value>Горячая клавиша записи</value></data>
+  <data name="SettingsPageLyricsWindowScreenshotHotKey.Header" xml:space="preserve"><value>Горячая клавиша снимка экрана</value></data>
   <data name="NowPlayingPageOpenAlbumArtFolder.Content" xml:space="preserve"><value>Открыть папку обложек</value></data>
   <data name="LyricsSharePageOpenSharedImagesFolder.Content" xml:space="preserve"><value>Открыть папку общих изображений</value></data>
   <data name="SettingsPageSettings.Description" xml:space="preserve"><value>Параметры, базы данных, плагины и сохранённые записи</value></data>

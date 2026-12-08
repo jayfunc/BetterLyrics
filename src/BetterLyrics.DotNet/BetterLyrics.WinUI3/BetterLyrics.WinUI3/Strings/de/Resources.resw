@@ -1230,10 +1230,13 @@
   <data name="LyricsWindowRecordingAudioUnavailable" xml:space="preserve"><value>Kein Loopback-Audiogerät verfügbar; Video wird ohne Ton aufgenommen</value></data>
   <data name="LyricsWindowRecordingNoWindow" xml:space="preserve"><value>Kein sichtbares Liedtextfenster zum Aufnehmen</value></data>
   <data name="LyricsWindowRecordingPointToWindow" xml:space="preserve"><value>Bewegen Sie den Mauszeiger auf das aufzunehmende Liedtextfenster</value></data>
+  <data name="LyricsWindowScreenshotNoWindow" xml:space="preserve"><value>Kein sichtbares Liedtextfenster für den Screenshot</value></data>
+  <data name="LyricsWindowScreenshotPointToWindow" xml:space="preserve"><value>Bewegen Sie den Mauszeiger auf das Liedtextfenster, das Sie aufnehmen möchten</value></data>
   <data name="LyricsWindowSettingsControlOpenScreenshotFolder.Text" xml:space="preserve"><value>Screenshot-Ordner öffnen</value></data>
   <data name="LyricsWindowSettingsControlOpenRecordingsFolder.Text" xml:space="preserve"><value>Aufnahmeordner öffnen</value></data>
   <data name="LyricsWindowSettingsControlSaveScreenshotAs.Text" xml:space="preserve"><value>Screenshot speichern unter…</value></data>
   <data name="SettingsPageLyricsWindowRecordingHotKey.Header" xml:space="preserve"><value>Tastenkombination für Aufnahme</value></data>
+  <data name="SettingsPageLyricsWindowScreenshotHotKey.Header" xml:space="preserve"><value>Tastenkombination für Screenshot</value></data>
   <data name="NowPlayingPageOpenAlbumArtFolder.Content" xml:space="preserve"><value>Cover-Ordner öffnen</value></data>
   <data name="LyricsSharePageOpenSharedImagesFolder.Content" xml:space="preserve"><value>Ordner für geteilte Bilder öffnen</value></data>
   <data name="SettingsPageSettings.Description" xml:space="preserve"><value>Einstellungen, Datenbanken, Plugins und gespeicherte Aufnahmen</value></data>

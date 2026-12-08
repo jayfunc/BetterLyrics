@@ -1230,10 +1230,13 @@
   <data name="LyricsWindowRecordingAudioUnavailable" xml:space="preserve"><value>कोई लूपबैक ऑडियो डिवाइस उपलब्ध नहीं है; वीडियो बिना ध्वनि के रिकॉर्ड होगा</value></data>
   <data name="LyricsWindowRecordingNoWindow" xml:space="preserve"><value>रिकॉर्ड करने के लिए कोई दृश्यमान गीत-पाठ विंडो नहीं है</value></data>
   <data name="LyricsWindowRecordingPointToWindow" xml:space="preserve"><value>जिस गीत-पाठ विंडो को रिकॉर्ड करना है उस पर कर्सर ले जाएँ</value></data>
+  <data name="LyricsWindowScreenshotNoWindow" xml:space="preserve"><value>कैप्चर करने के लिए कोई दृश्यमान गीत-पाठ विंडो नहीं है</value></data>
+  <data name="LyricsWindowScreenshotPointToWindow" xml:space="preserve"><value>जिस गीत-पाठ विंडो को कैप्चर करना है उस पर कर्सर ले जाएँ</value></data>
   <data name="LyricsWindowSettingsControlOpenScreenshotFolder.Text" xml:space="preserve"><value>स्क्रीनशॉट फ़ोल्डर खोलें</value></data>
   <data name="LyricsWindowSettingsControlOpenRecordingsFolder.Text" xml:space="preserve"><value>रिकॉर्डिंग फ़ोल्डर खोलें</value></data>
   <data name="LyricsWindowSettingsControlSaveScreenshotAs.Text" xml:space="preserve"><value>स्क्रीनशॉट को इस नाम से सहेजें…</value></data>
   <data name="SettingsPageLyricsWindowRecordingHotKey.Header" xml:space="preserve"><value>रिकॉर्डिंग शॉर्टकट</value></data>
+  <data name="SettingsPageLyricsWindowScreenshotHotKey.Header" xml:space="preserve"><value>स्क्रीनशॉट शॉर्टकट</value></data>
   <data name="NowPlayingPageOpenAlbumArtFolder.Content" xml:space="preserve"><value>आल्बम आर्ट फ़ोल्डर खोलें</value></data>
   <data name="LyricsSharePageOpenSharedImagesFolder.Content" xml:space="preserve"><value>साझा छवियाँ फ़ोल्डर खोलें</value></data>
   <data name="SettingsPageSettings.Description" xml:space="preserve"><value>सेटिंग्स, डेटाबेस, प्लगइन और सहेजी गई कैप्चर</value></data>
