@@ -29,6 +29,7 @@ internal sealed partial class LoopbackAudioRecorder : IDisposable
     private volatile bool _running;
     private bool _disposed;
     private long _nextSampleTime = -1;
+    private readonly bool? _floatInput;
 
     private IMFSinkWriter? _writer;
     private int _streamIndex = -1;
@@ -42,15 +43,28 @@ internal sealed partial class LoopbackAudioRecorder : IDisposable
         _writeGate = writeGate;
         _originTimestamp = originTimestamp;
         _capture = new SafeWasapiLoopbackCapture();
+        _floatInput = ResolveFloatInput(_capture.WaveFormat);
     }
 
     /// <summary>Capture mix format, used to declare the sink writer input type.</summary>
     public WaveFormat Format => _capture.WaveFormat;
 
-    public bool IsFormatSupported =>
-        Format.Encoding is WaveFormatEncoding.IeeeFloat or WaveFormatEncoding.Pcm;
+    public bool IsFormatSupported => _floatInput.HasValue;
 
-    public bool IsFloatFormat => Format.Encoding == WaveFormatEncoding.IeeeFloat;
+    public bool IsFloatFormat => _floatInput == true;
+
+    /// <summary>
+    /// 现代端点几乎都上报 WAVE_FORMAT_EXTENSIBLE，真实编码藏在 SubFormat 里，
+    /// 只看 Encoding 会把这类设备全部误判为不可用（表现为“没有回环设备”）。
+    /// </summary>
+    private static bool? ResolveFloatInput(WaveFormat format) => format switch
+    {
+        WaveFormatExtensible ext when ext.SubFormat == AudioFormatGuids.Float => true,
+        WaveFormatExtensible ext when ext.SubFormat == AudioFormatGuids.Pcm => false,
+        { Encoding: WaveFormatEncoding.IeeeFloat } => true,
+        { Encoding: WaveFormatEncoding.Pcm } => false,
+        _ => null
+    };
 
     public void Attach(IMFSinkWriter writer, int streamIndex)
     {

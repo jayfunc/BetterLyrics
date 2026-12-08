@@ -1,3 +1,5 @@
+using CommunityToolkit.Mvvm.DependencyInjection;
+using Microsoft.Extensions.Logging;
 using Microsoft.Graphics.Canvas;
 using SharpGen.Runtime;
 using System;
@@ -33,6 +35,7 @@ public sealed partial class CanvasVideoRecorder : IDisposable
     private readonly int _stride;
     private readonly int _frameByteCount;
     private readonly long _frameDuration;
+    private readonly ILogger<CanvasVideoRecorder> _logger;
 
     private readonly object _writeGate = new();
     private readonly object _frameGate = new();
@@ -68,6 +71,7 @@ public sealed partial class CanvasVideoRecorder : IDisposable
         _stride = width * 4;
         _frameByteCount = _stride * height;
         _frameDuration = MediaTicksPerSecond / fps;
+        _logger = Ioc.Default.GetRequiredService<ILogger<CanvasVideoRecorder>>();
         _encodeThread = new Thread(EncodeLoop) { IsBackground = true, Name = "LyricsRecordingVideo" };
     }
 
@@ -159,6 +163,8 @@ public sealed partial class CanvasVideoRecorder : IDisposable
             audio = new LoopbackAudioRecorder(_writeGate, originTimestamp);
             if (!audio.IsFormatSupported)
             {
+                _logger.LogInformation("Loopback mix format {Format} is not supported; recording without audio.",
+                    audio.Format);
                 audio.Dispose();
                 return;
             }
@@ -196,9 +202,10 @@ public sealed partial class CanvasVideoRecorder : IDisposable
             _audio = audio;
             AudioEnabled = true;
         }
-        catch
+        catch (Exception ex)
         {
-            // 没有可用的回环设备（或格式不受支持）时降级为无声录像
+            // 没有可用的回环设备或 MF 配置失败时降级为无声录像
+            _logger.LogWarning(ex, "Failed to add the loopback audio stream; recording without audio.");
             audio?.Dispose();
             AudioEnabled = false;
         }
