@@ -72,7 +72,6 @@ public sealed partial class NowPlayingWindow : BaseWindow,
     private readonly ITaskbarThumbnailProvider _taskbarThumbnailProvider = Ioc.Default.GetRequiredService<ITaskbarThumbnailProvider>();
 
     private AppColor _backdropAccentColor = Colors.Transparent;
-    private bool _startupInputShield;
     private OverlayInputHelper? _overlayInputHelper;
     private TaskbarHook? _taskbarHook;
     private WindowMessageMonitor? _wmm;
@@ -195,8 +194,6 @@ public sealed partial class NowPlayingWindow : BaseWindow,
 
     private void InitStatus()
     {
-        BeginStartupInputShield();
-
         SyncMinimizedState();
         OnIsShownInSwitchersChanged();
         OnIsAlwaysOnTopChanged();
@@ -239,39 +236,6 @@ public sealed partial class NowPlayingWindow : BaseWindow,
 
         _lyricsWindowVisibilityService.NotifyWindowLoaded(LyricsWindowStatus);
         UpdateNowPlayingBarStatus();
-
-        _ = Task.Delay(TimeSpan.FromMilliseconds(500)).ContinueWith(_ =>
-            DispatcherQueue.TryEnqueue(ReleaseStartupInputShield));
-    }
-
-    /// <summary>
-    /// 首次显示/激活时 XAML 输入岛还没初始化完，此时如果有鼠标消息落在窗口上，
-    /// WinUI 输入栈会抛出 stowed E_INVALIDARG 直接崩溃。启动阶段先让窗口对鼠标透明，
-    /// 等激活稳定后再恢复命中测试。
-    /// </summary>
-    private void BeginStartupInputShield()
-    {
-        if (LyricsWindowStatus.IsLocked || LyricsWindowStatus.IsWallpaper) return;
-
-        _startupInputShield = true;
-        _windowManagerProvider.SetIsClickThrough(this, true);
-    }
-
-    private void ReleaseStartupInputShield()
-    {
-        if (!_startupInputShield) return;
-        _startupInputShield = false;
-
-        if (LyricsWindowStatus.IsLocked || LyricsWindowStatus.IsWallpaper) return;
-
-        try
-        {
-            _windowManagerProvider.SetIsClickThrough(this, false);
-        }
-        catch
-        {
-            // 窗口可能已在延时期间关闭，忽略。
-        }
     }
 
     private void SyncMinimizedState()
@@ -448,7 +412,7 @@ public sealed partial class NowPlayingWindow : BaseWindow,
         {
             LockToggleButtonContainer.Visibility = Visibility.Collapsed;
             UnlockButton.Opacity = 0;
-            if (!_startupInputShield) _windowManagerProvider.SetIsClickThrough(this, false);
+            _windowManagerProvider.SetIsClickThrough(this, false);
             if (LyricsWindowStatus.IsWallpaper)
             {
                 WorkerWHook.UnpinFromDesktop(this);
