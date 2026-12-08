@@ -353,6 +353,7 @@
   <data name="LyricsSharePageGroupTracesOfTime" xml:space="preserve"><value>Следы времени</value></data>
   <data name="LyricsSharePageImageQuality.Text" xml:space="preserve"><value>Качество изображения</value></data>
   <data name="LyricsSharePageSaveImage.Content" xml:space="preserve"><value>Сохранить изображение</value></data>
+  <data name="LyricsSharePageOpenSharedImagesFolder.Content" xml:space="preserve"><value>Открыть папку общих изображений</value></data>
   <data name="LyricsSharePageSelectLyricsTitle.Text" xml:space="preserve"><value>Выбор текста</value></data>
   <data name="LyricsSharePageStyleAncientBook" xml:space="preserve"><value>Старинная книга</value></data>
   <data name="LyricsSharePageStyleBambooSlips" xml:space="preserve"><value>Бамбуковые дощечки</value></data>
@@ -381,7 +382,26 @@
   <data name="LyricsWindowSettingsControlShare.Text" xml:space="preserve"><value>Экспорт</value></data>
   <data name="LyricsWindowSettingsControlScreenshot.Text" xml:space="preserve"><value>Снимок экрана</value></data>
   <data name="LyricsWindowSettingsControlSaveScreenshot.Text" xml:space="preserve"><value>Сохранить снимок экрана</value></data>
+  <data name="LyricsWindowSettingsControlSaveScreenshotAs.Text" xml:space="preserve"><value>Сохранить снимок как…</value></data>
   <data name="LyricsWindowSettingsControlCopyScreenshot.Text" xml:space="preserve"><value>Копировать снимок экрана</value></data>
+  <data name="LyricsWindowSettingsControlOpenScreenshotFolder.Text" xml:space="preserve"><value>Открыть папку снимков экрана</value></data>
+  <data name="LyricsWindowSettingsControlOpenRecordingsFolder.Text" xml:space="preserve"><value>Открыть папку записей</value></data>
+  <data name="NowPlayingPageOpenAlbumArtFolder.Content" xml:space="preserve"><value>Открыть папку обложек</value></data>
+  <data name="LyricsWindowSettingsControlRecord.Text" xml:space="preserve"><value>Запись</value></data>
+  <data name="LyricsWindowSettingsControlStartRecording.Text" xml:space="preserve"><value>Начать запись</value></data>
+  <data name="LyricsWindowSettingsControlStopRecording.Text" xml:space="preserve"><value>Остановить запись</value></data>
+  <data name="LyricsWindowSettingsControlRecordIncludeAudio.Text" xml:space="preserve"><value>Записывать системный звук</value></data>
+  <data name="LyricsWindowRecordingStarted" xml:space="preserve"><value>Запись начата</value></data>
+  <data name="LyricsWindowRecordingAudioUnavailable" xml:space="preserve"><value>Нет доступного устройства аудио-петли; видео будет записано без звука</value></data>
+  <data name="LyricsWindowRecordingSaved" xml:space="preserve"><value>Запись сохранена</value></data>
+  <data name="LyricsWindowRecordingBusy" xml:space="preserve"><value>Другое окно текста уже записывается</value></data>
+  <data name="LyricsWindowRecordingNoWindow" xml:space="preserve"><value>Нет видимого окна текста для записи</value></data>
+  <data name="LyricsWindowRecordingPointToWindow" xml:space="preserve"><value>Наведите курсор на окно текста, которое нужно записать</value></data>
+  <data name="LyricsWindowScreenshotNoWindow" xml:space="preserve"><value>Нет видимого окна текста для снимка экрана</value></data>
+  <data name="LyricsWindowScreenshotPointToWindow" xml:space="preserve"><value>Наведите курсор на окно текста, которое нужно снять</value></data>
+  <data name="SettingsPageLyricsWindowRecordingHotKey.Header" xml:space="preserve"><value>Горячая клавиша записи</value></data>
+  <data name="SettingsPageLyricsWindowScreenshotHotKey.Header" xml:space="preserve"><value>Горячая клавиша снимка экрана</value></data>
+  <data name="LyricsWindowRecordingBadge.Text" xml:space="preserve"><value>REC</value></data>
   <data name="LyricsWindowSwitchButtonToolTip.Content" xml:space="preserve"><value>Переключатель окон текста</value></data>
   <data name="LyricsWindowSwitchWindowHelp.Text" xml:space="preserve"><value>Перейдите в «Параметры», чтобы добавить другие режимы.</value></data>
   <data name="LyricsWindowSwitchWindowTitle" xml:space="preserve"><value>Переключатель окон текста</value></data>
@@ -771,6 +791,7 @@
   <data name="SettingsPageServerTestFailedInfo" xml:space="preserve"><value>Проверка сервера не удалась</value></data>
   <data name="SettingsPageServerTestSuccessInfo" xml:space="preserve"><value>Проверка сервера выполнена успешно</value></data>
   <data name="SettingsPageSettings.Header" xml:space="preserve"><value>Данные приложения</value></data>
+  <data name="SettingsPageSettings.Description" xml:space="preserve"><value>Параметры, базы данных, плагины и сохранённые записи</value></data>
   <data name="SettingsPageSettingsManager.Header" xml:space="preserve"><value>Резервное копирование и восстановление</value></data>
   <data name="SettingsPageShadowIntensity.Header" xml:space="preserve"><value>Интенсивность тени</value></data>
   <data name="SettingsPageShareHub.Content" xml:space="preserve"><value>Открыть центр обмена в Интернете</value></data>
@@ -1219,25 +1240,4 @@
   <data name="EmptyQueueConfirmDescription" xml:space="preserve"><value>Все треки в очереди будут удалены, воспроизведение остановится.</value></data>
   <data name="MediaFieldCorrectionResetConfirmTitle" xml:space="preserve"><value>Восстановить правила по умолчанию?</value></data>
   <data name="MediaFieldCorrectionResetConfirmDescription" xml:space="preserve"><value>Ваши настраиваемые правила будут заменены встроенными по умолчанию.</value></data>
-  <data name="LyricsWindowSettingsControlRecord.Text" xml:space="preserve"><value>Запись</value></data>
-  <data name="LyricsWindowSettingsControlStartRecording.Text" xml:space="preserve"><value>Начать запись</value></data>
-  <data name="LyricsWindowSettingsControlStopRecording.Text" xml:space="preserve"><value>Остановить запись</value></data>
-  <data name="LyricsWindowSettingsControlRecordIncludeAudio.Text" xml:space="preserve"><value>Записывать системный звук</value></data>
-  <data name="LyricsWindowRecordingStarted" xml:space="preserve"><value>Запись начата</value></data>
-  <data name="LyricsWindowRecordingSaved" xml:space="preserve"><value>Запись сохранена</value></data>
-  <data name="LyricsWindowRecordingBusy" xml:space="preserve"><value>Другое окно текста уже записывается</value></data>
-  <data name="LyricsWindowRecordingBadge.Text" xml:space="preserve"><value>REC</value></data>
-  <data name="LyricsWindowRecordingAudioUnavailable" xml:space="preserve"><value>Нет доступного устройства аудио-петли; видео будет записано без звука</value></data>
-  <data name="LyricsWindowRecordingNoWindow" xml:space="preserve"><value>Нет видимого окна текста для записи</value></data>
-  <data name="LyricsWindowRecordingPointToWindow" xml:space="preserve"><value>Наведите курсор на окно текста, которое нужно записать</value></data>
-  <data name="LyricsWindowScreenshotNoWindow" xml:space="preserve"><value>Нет видимого окна текста для снимка экрана</value></data>
-  <data name="LyricsWindowScreenshotPointToWindow" xml:space="preserve"><value>Наведите курсор на окно текста, которое нужно снять</value></data>
-  <data name="LyricsWindowSettingsControlOpenScreenshotFolder.Text" xml:space="preserve"><value>Открыть папку снимков экрана</value></data>
-  <data name="LyricsWindowSettingsControlOpenRecordingsFolder.Text" xml:space="preserve"><value>Открыть папку записей</value></data>
-  <data name="LyricsWindowSettingsControlSaveScreenshotAs.Text" xml:space="preserve"><value>Сохранить снимок как…</value></data>
-  <data name="SettingsPageLyricsWindowRecordingHotKey.Header" xml:space="preserve"><value>Горячая клавиша записи</value></data>
-  <data name="SettingsPageLyricsWindowScreenshotHotKey.Header" xml:space="preserve"><value>Горячая клавиша снимка экрана</value></data>
-  <data name="NowPlayingPageOpenAlbumArtFolder.Content" xml:space="preserve"><value>Открыть папку обложек</value></data>
-  <data name="LyricsSharePageOpenSharedImagesFolder.Content" xml:space="preserve"><value>Открыть папку общих изображений</value></data>
-  <data name="SettingsPageSettings.Description" xml:space="preserve"><value>Параметры, базы данных, плагины и сохранённые записи</value></data>
 </root>

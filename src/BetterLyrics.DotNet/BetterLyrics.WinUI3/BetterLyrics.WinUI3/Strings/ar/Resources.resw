@@ -353,6 +353,7 @@
   <data name="LyricsSharePageGroupTracesOfTime" xml:space="preserve"><value>آثار الزمن</value></data>
   <data name="LyricsSharePageImageQuality.Text" xml:space="preserve"><value>جودة الصورة</value></data>
   <data name="LyricsSharePageSaveImage.Content" xml:space="preserve"><value>حفظ الصورة</value></data>
+  <data name="LyricsSharePageOpenSharedImagesFolder.Content" xml:space="preserve"><value>فتح مجلد الصور المشتركة</value></data>
   <data name="LyricsSharePageSelectLyricsTitle.Text" xml:space="preserve"><value>تحديد الكلمات</value></data>
   <data name="LyricsSharePageStyleAncientBook" xml:space="preserve"><value>كتاب قديم</value></data>
   <data name="LyricsSharePageStyleBambooSlips" xml:space="preserve"><value>شرائح الخيزران</value></data>
@@ -381,7 +382,26 @@
   <data name="LyricsWindowSettingsControlShare.Text" xml:space="preserve"><value>تصدير</value></data>
   <data name="LyricsWindowSettingsControlScreenshot.Text" xml:space="preserve"><value>لقطة الشاشة</value></data>
   <data name="LyricsWindowSettingsControlSaveScreenshot.Text" xml:space="preserve"><value>حفظ لقطة الشاشة</value></data>
+  <data name="LyricsWindowSettingsControlSaveScreenshotAs.Text" xml:space="preserve"><value>حفظ لقطة الشاشة باسم…</value></data>
   <data name="LyricsWindowSettingsControlCopyScreenshot.Text" xml:space="preserve"><value>نسخ لقطة الشاشة</value></data>
+  <data name="LyricsWindowSettingsControlOpenScreenshotFolder.Text" xml:space="preserve"><value>فتح مجلد لقطات الشاشة</value></data>
+  <data name="LyricsWindowSettingsControlOpenRecordingsFolder.Text" xml:space="preserve"><value>فتح مجلد التسجيلات</value></data>
+  <data name="NowPlayingPageOpenAlbumArtFolder.Content" xml:space="preserve"><value>فتح مجلد أغلفة الألبومات</value></data>
+  <data name="LyricsWindowSettingsControlRecord.Text" xml:space="preserve"><value>تسجيل</value></data>
+  <data name="LyricsWindowSettingsControlStartRecording.Text" xml:space="preserve"><value>بدء التسجيل</value></data>
+  <data name="LyricsWindowSettingsControlStopRecording.Text" xml:space="preserve"><value>إيقاف التسجيل</value></data>
+  <data name="LyricsWindowSettingsControlRecordIncludeAudio.Text" xml:space="preserve"><value>تضمين صوت النظام</value></data>
+  <data name="LyricsWindowRecordingStarted" xml:space="preserve"><value>بدأ التسجيل</value></data>
+  <data name="LyricsWindowRecordingAudioUnavailable" xml:space="preserve"><value>لا يتوفر جهاز صوت استرجاعي؛ سيتم تسجيل الفيديو بدون صوت</value></data>
+  <data name="LyricsWindowRecordingSaved" xml:space="preserve"><value>تم حفظ التسجيل</value></data>
+  <data name="LyricsWindowRecordingBusy" xml:space="preserve"><value>نافذة كلمات أخرى تسجل بالفعل</value></data>
+  <data name="LyricsWindowRecordingNoWindow" xml:space="preserve"><value>لا توجد نافذة كلمات مرئية للتسجيل</value></data>
+  <data name="LyricsWindowRecordingPointToWindow" xml:space="preserve"><value>حرّك المؤشر فوق نافذة الكلمات التي تريد تسجيلها</value></data>
+  <data name="LyricsWindowScreenshotNoWindow" xml:space="preserve"><value>لا توجد نافذة كلمات مرئية لالتقاط لقطة شاشة</value></data>
+  <data name="LyricsWindowScreenshotPointToWindow" xml:space="preserve"><value>حرّك المؤشر فوق نافذة الكلمات التي تريد التقاطها</value></data>
+  <data name="SettingsPageLyricsWindowRecordingHotKey.Header" xml:space="preserve"><value>اختصار التسجيل</value></data>
+  <data name="SettingsPageLyricsWindowScreenshotHotKey.Header" xml:space="preserve"><value>اختصار لقطة الشاشة</value></data>
+  <data name="LyricsWindowRecordingBadge.Text" xml:space="preserve"><value>REC</value></data>
   <data name="LyricsWindowSwitchButtonToolTip.Content" xml:space="preserve"><value>مبدّل نوافذ الكلمات</value></data>
   <data name="LyricsWindowSwitchWindowHelp.Text" xml:space="preserve"><value>انتقل إلى «الإعدادات» لإضافة مزيد من الأوضاع</value></data>
   <data name="LyricsWindowSwitchWindowTitle" xml:space="preserve"><value>مبدّل نوافذ الكلمات</value></data>
@@ -771,6 +791,7 @@
   <data name="SettingsPageServerTestFailedInfo" xml:space="preserve"><value>فشل اختبار الخادم</value></data>
   <data name="SettingsPageServerTestSuccessInfo" xml:space="preserve"><value>نجح اختبار الخادم</value></data>
   <data name="SettingsPageSettings.Header" xml:space="preserve"><value>بيانات التطبيق</value></data>
+  <data name="SettingsPageSettings.Description" xml:space="preserve"><value>الإعدادات وقواعد البيانات والإضافات واللقطات المحفوظة</value></data>
   <data name="SettingsPageSettingsManager.Header" xml:space="preserve"><value>النسخ الاحتياطي والاستعادة</value></data>
   <data name="SettingsPageShadowIntensity.Header" xml:space="preserve"><value>شدة الظل</value></data>
   <data name="SettingsPageShareHub.Content" xml:space="preserve"><value>استعراض مركز المشاركة عبر الإنترنت</value></data>
@@ -1219,25 +1240,4 @@
   <data name="EmptyQueueConfirmDescription" xml:space="preserve"><value>ستتم إزالة جميع المقطوعات من قائمة الانتظار وسيتوقف التشغيل.</value></data>
   <data name="MediaFieldCorrectionResetConfirmTitle" xml:space="preserve"><value>استعادة القواعد الافتراضية؟</value></data>
   <data name="MediaFieldCorrectionResetConfirmDescription" xml:space="preserve"><value>سيتم استبدال قواعدك المخصصة بالقواعد الافتراضية المضمنة.</value></data>
-  <data name="LyricsWindowSettingsControlRecord.Text" xml:space="preserve"><value>تسجيل</value></data>
-  <data name="LyricsWindowSettingsControlStartRecording.Text" xml:space="preserve"><value>بدء التسجيل</value></data>
-  <data name="LyricsWindowSettingsControlStopRecording.Text" xml:space="preserve"><value>إيقاف التسجيل</value></data>
-  <data name="LyricsWindowSettingsControlRecordIncludeAudio.Text" xml:space="preserve"><value>تضمين صوت النظام</value></data>
-  <data name="LyricsWindowRecordingStarted" xml:space="preserve"><value>بدأ التسجيل</value></data>
-  <data name="LyricsWindowRecordingSaved" xml:space="preserve"><value>تم حفظ التسجيل</value></data>
-  <data name="LyricsWindowRecordingBusy" xml:space="preserve"><value>نافذة كلمات أخرى تسجل بالفعل</value></data>
-  <data name="LyricsWindowRecordingBadge.Text" xml:space="preserve"><value>REC</value></data>
-  <data name="LyricsWindowRecordingAudioUnavailable" xml:space="preserve"><value>لا يتوفر جهاز صوت استرجاعي؛ سيتم تسجيل الفيديو بدون صوت</value></data>
-  <data name="LyricsWindowRecordingNoWindow" xml:space="preserve"><value>لا توجد نافذة كلمات مرئية للتسجيل</value></data>
-  <data name="LyricsWindowRecordingPointToWindow" xml:space="preserve"><value>حرّك المؤشر فوق نافذة الكلمات التي تريد تسجيلها</value></data>
-  <data name="LyricsWindowScreenshotNoWindow" xml:space="preserve"><value>لا توجد نافذة كلمات مرئية لالتقاط لقطة شاشة</value></data>
-  <data name="LyricsWindowScreenshotPointToWindow" xml:space="preserve"><value>حرّك المؤشر فوق نافذة الكلمات التي تريد التقاطها</value></data>
-  <data name="LyricsWindowSettingsControlOpenScreenshotFolder.Text" xml:space="preserve"><value>فتح مجلد لقطات الشاشة</value></data>
-  <data name="LyricsWindowSettingsControlOpenRecordingsFolder.Text" xml:space="preserve"><value>فتح مجلد التسجيلات</value></data>
-  <data name="LyricsWindowSettingsControlSaveScreenshotAs.Text" xml:space="preserve"><value>حفظ لقطة الشاشة باسم…</value></data>
-  <data name="SettingsPageLyricsWindowRecordingHotKey.Header" xml:space="preserve"><value>اختصار التسجيل</value></data>
-  <data name="SettingsPageLyricsWindowScreenshotHotKey.Header" xml:space="preserve"><value>اختصار لقطة الشاشة</value></data>
-  <data name="NowPlayingPageOpenAlbumArtFolder.Content" xml:space="preserve"><value>فتح مجلد أغلفة الألبومات</value></data>
-  <data name="LyricsSharePageOpenSharedImagesFolder.Content" xml:space="preserve"><value>فتح مجلد الصور المشتركة</value></data>
-  <data name="SettingsPageSettings.Description" xml:space="preserve"><value>الإعدادات وقواعد البيانات والإضافات واللقطات المحفوظة</value></data>
 </root>

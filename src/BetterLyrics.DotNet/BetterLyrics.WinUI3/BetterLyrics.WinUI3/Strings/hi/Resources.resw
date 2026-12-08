@@ -353,6 +353,7 @@
   <data name="LyricsSharePageGroupTracesOfTime" xml:space="preserve"><value>समय के निशान</value></data>
   <data name="LyricsSharePageImageQuality.Text" xml:space="preserve"><value>छवि गुणवत्ता</value></data>
   <data name="LyricsSharePageSaveImage.Content" xml:space="preserve"><value>छवि सहेजें</value></data>
+  <data name="LyricsSharePageOpenSharedImagesFolder.Content" xml:space="preserve"><value>साझा छवियाँ फ़ोल्डर खोलें</value></data>
   <data name="LyricsSharePageSelectLyricsTitle.Text" xml:space="preserve"><value>बोल चुनें</value></data>
   <data name="LyricsSharePageStyleAncientBook" xml:space="preserve"><value>प्राचीन पुस्तक</value></data>
   <data name="LyricsSharePageStyleBambooSlips" xml:space="preserve"><value>बाँस की पट्टियाँ</value></data>
@@ -381,7 +382,26 @@
   <data name="LyricsWindowSettingsControlShare.Text" xml:space="preserve"><value>निर्यात करें</value></data>
   <data name="LyricsWindowSettingsControlScreenshot.Text" xml:space="preserve"><value>स्क्रीनशॉट</value></data>
   <data name="LyricsWindowSettingsControlSaveScreenshot.Text" xml:space="preserve"><value>स्क्रीनशॉट सहेजें</value></data>
+  <data name="LyricsWindowSettingsControlSaveScreenshotAs.Text" xml:space="preserve"><value>स्क्रीनशॉट को इस नाम से सहेजें…</value></data>
   <data name="LyricsWindowSettingsControlCopyScreenshot.Text" xml:space="preserve"><value>स्क्रीनशॉट कॉपी करें</value></data>
+  <data name="LyricsWindowSettingsControlOpenScreenshotFolder.Text" xml:space="preserve"><value>स्क्रीनशॉट फ़ोल्डर खोलें</value></data>
+  <data name="LyricsWindowSettingsControlOpenRecordingsFolder.Text" xml:space="preserve"><value>रिकॉर्डिंग फ़ोल्डर खोलें</value></data>
+  <data name="NowPlayingPageOpenAlbumArtFolder.Content" xml:space="preserve"><value>आल्बम आर्ट फ़ोल्डर खोलें</value></data>
+  <data name="LyricsWindowSettingsControlRecord.Text" xml:space="preserve"><value>रिकॉर्डिंग</value></data>
+  <data name="LyricsWindowSettingsControlStartRecording.Text" xml:space="preserve"><value>रिकॉर्डिंग शुरू करें</value></data>
+  <data name="LyricsWindowSettingsControlStopRecording.Text" xml:space="preserve"><value>रिकॉर्डिंग रोकें</value></data>
+  <data name="LyricsWindowSettingsControlRecordIncludeAudio.Text" xml:space="preserve"><value>सिस्टम ऑडियो शामिल करें</value></data>
+  <data name="LyricsWindowRecordingStarted" xml:space="preserve"><value>रिकॉर्डिंग शुरू हुई</value></data>
+  <data name="LyricsWindowRecordingAudioUnavailable" xml:space="preserve"><value>कोई लूपबैक ऑडियो डिवाइस उपलब्ध नहीं है; वीडियो बिना ध्वनि के रिकॉर्ड होगा</value></data>
+  <data name="LyricsWindowRecordingSaved" xml:space="preserve"><value>रिकॉर्डिंग सहेजी गई</value></data>
+  <data name="LyricsWindowRecordingBusy" xml:space="preserve"><value>कोई अन्य गीत-पाठ विंडो पहले से रिकॉर्ड कर रही है</value></data>
+  <data name="LyricsWindowRecordingNoWindow" xml:space="preserve"><value>रिकॉर्ड करने के लिए कोई दृश्यमान गीत-पाठ विंडो नहीं है</value></data>
+  <data name="LyricsWindowRecordingPointToWindow" xml:space="preserve"><value>जिस गीत-पाठ विंडो को रिकॉर्ड करना है उस पर कर्सर ले जाएँ</value></data>
+  <data name="LyricsWindowScreenshotNoWindow" xml:space="preserve"><value>कैप्चर करने के लिए कोई दृश्यमान गीत-पाठ विंडो नहीं है</value></data>
+  <data name="LyricsWindowScreenshotPointToWindow" xml:space="preserve"><value>जिस गीत-पाठ विंडो को कैप्चर करना है उस पर कर्सर ले जाएँ</value></data>
+  <data name="SettingsPageLyricsWindowRecordingHotKey.Header" xml:space="preserve"><value>रिकॉर्डिंग शॉर्टकट</value></data>
+  <data name="SettingsPageLyricsWindowScreenshotHotKey.Header" xml:space="preserve"><value>स्क्रीनशॉट शॉर्टकट</value></data>
+  <data name="LyricsWindowRecordingBadge.Text" xml:space="preserve"><value>REC</value></data>
   <data name="LyricsWindowSwitchButtonToolTip.Content" xml:space="preserve"><value>बोल विंडो स्विचर</value></data>
   <data name="LyricsWindowSwitchWindowHelp.Text" xml:space="preserve"><value>अधिक मोड जोड़ने के लिए "सेटिंग्स" पर जाएँ</value></data>
   <data name="LyricsWindowSwitchWindowTitle" xml:space="preserve"><value>बोल विंडो स्विचर</value></data>
@@ -771,6 +791,7 @@
   <data name="SettingsPageServerTestFailedInfo" xml:space="preserve"><value>सर्वर जाँच विफल</value></data>
   <data name="SettingsPageServerTestSuccessInfo" xml:space="preserve"><value>सर्वर जाँच सफल</value></data>
   <data name="SettingsPageSettings.Header" xml:space="preserve"><value>ऐप डेटा</value></data>
+  <data name="SettingsPageSettings.Description" xml:space="preserve"><value>सेटिंग्स, डेटाबेस, प्लगइन और सहेजी गई कैप्चर</value></data>
   <data name="SettingsPageSettingsManager.Header" xml:space="preserve"><value>बैकअप और पुनर्स्थापना</value></data>
   <data name="SettingsPageShadowIntensity.Header" xml:space="preserve"><value>छाया की तीव्रता</value></data>
   <data name="SettingsPageShareHub.Content" xml:space="preserve"><value>ऑनलाइन शेयर हब ब्राउज़ करें</value></data>
@@ -1219,25 +1240,4 @@
   <data name="EmptyQueueConfirmDescription" xml:space="preserve"><value>क्यू की सभी ट्रैक हटा दी जाएँगी और प्लेबैक रुक जाएगा।</value></data>
   <data name="MediaFieldCorrectionResetConfirmTitle" xml:space="preserve"><value>डिफ़ॉल्ट नियम पुनर्स्थापित करें?</value></data>
   <data name="MediaFieldCorrectionResetConfirmDescription" xml:space="preserve"><value>आपके कस्टम नियम अंतर्निहित डिफ़ॉल्ट से बदल दिए जाएँगे।</value></data>
-  <data name="LyricsWindowSettingsControlRecord.Text" xml:space="preserve"><value>रिकॉर्डिंग</value></data>
-  <data name="LyricsWindowSettingsControlStartRecording.Text" xml:space="preserve"><value>रिकॉर्डिंग शुरू करें</value></data>
-  <data name="LyricsWindowSettingsControlStopRecording.Text" xml:space="preserve"><value>रिकॉर्डिंग रोकें</value></data>
-  <data name="LyricsWindowSettingsControlRecordIncludeAudio.Text" xml:space="preserve"><value>सिस्टम ऑडियो शामिल करें</value></data>
-  <data name="LyricsWindowRecordingStarted" xml:space="preserve"><value>रिकॉर्डिंग शुरू हुई</value></data>
-  <data name="LyricsWindowRecordingSaved" xml:space="preserve"><value>रिकॉर्डिंग सहेजी गई</value></data>
-  <data name="LyricsWindowRecordingBusy" xml:space="preserve"><value>कोई अन्य गीत-पाठ विंडो पहले से रिकॉर्ड कर रही है</value></data>
-  <data name="LyricsWindowRecordingBadge.Text" xml:space="preserve"><value>REC</value></data>
-  <data name="LyricsWindowRecordingAudioUnavailable" xml:space="preserve"><value>कोई लूपबैक ऑडियो डिवाइस उपलब्ध नहीं है; वीडियो बिना ध्वनि के रिकॉर्ड होगा</value></data>
-  <data name="LyricsWindowRecordingNoWindow" xml:space="preserve"><value>रिकॉर्ड करने के लिए कोई दृश्यमान गीत-पाठ विंडो नहीं है</value></data>
-  <data name="LyricsWindowRecordingPointToWindow" xml:space="preserve"><value>जिस गीत-पाठ विंडो को रिकॉर्ड करना है उस पर कर्सर ले जाएँ</value></data>
-  <data name="LyricsWindowScreenshotNoWindow" xml:space="preserve"><value>कैप्चर करने के लिए कोई दृश्यमान गीत-पाठ विंडो नहीं है</value></data>
-  <data name="LyricsWindowScreenshotPointToWindow" xml:space="preserve"><value>जिस गीत-पाठ विंडो को कैप्चर करना है उस पर कर्सर ले जाएँ</value></data>
-  <data name="LyricsWindowSettingsControlOpenScreenshotFolder.Text" xml:space="preserve"><value>स्क्रीनशॉट फ़ोल्डर खोलें</value></data>
-  <data name="LyricsWindowSettingsControlOpenRecordingsFolder.Text" xml:space="preserve"><value>रिकॉर्डिंग फ़ोल्डर खोलें</value></data>
-  <data name="LyricsWindowSettingsControlSaveScreenshotAs.Text" xml:space="preserve"><value>स्क्रीनशॉट को इस नाम से सहेजें…</value></data>
-  <data name="SettingsPageLyricsWindowRecordingHotKey.Header" xml:space="preserve"><value>रिकॉर्डिंग शॉर्टकट</value></data>
-  <data name="SettingsPageLyricsWindowScreenshotHotKey.Header" xml:space="preserve"><value>स्क्रीनशॉट शॉर्टकट</value></data>
-  <data name="NowPlayingPageOpenAlbumArtFolder.Content" xml:space="preserve"><value>आल्बम आर्ट फ़ोल्डर खोलें</value></data>
-  <data name="LyricsSharePageOpenSharedImagesFolder.Content" xml:space="preserve"><value>साझा छवियाँ फ़ोल्डर खोलें</value></data>
-  <data name="SettingsPageSettings.Description" xml:space="preserve"><value>सेटिंग्स, डेटाबेस, प्लगइन और सहेजी गई कैप्चर</value></data>
 </root>

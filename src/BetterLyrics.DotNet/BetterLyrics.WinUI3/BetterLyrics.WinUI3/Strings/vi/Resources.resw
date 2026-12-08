@@ -353,6 +353,7 @@
   <data name="LyricsSharePageGroupTracesOfTime" xml:space="preserve"><value>Dấu vết thời gian</value></data>
   <data name="LyricsSharePageImageQuality.Text" xml:space="preserve"><value>Chất lượng hình ảnh</value></data>
   <data name="LyricsSharePageSaveImage.Content" xml:space="preserve"><value>Lưu hình ảnh</value></data>
+  <data name="LyricsSharePageOpenSharedImagesFolder.Content" xml:space="preserve"><value>Mở thư mục hình ảnh đã chia sẻ</value></data>
   <data name="LyricsSharePageSelectLyricsTitle.Text" xml:space="preserve"><value>Chọn lời bài hát</value></data>
   <data name="LyricsSharePageStyleAncientBook" xml:space="preserve"><value>Sách cổ</value></data>
   <data name="LyricsSharePageStyleBambooSlips" xml:space="preserve"><value>Thẻ tre</value></data>
@@ -381,7 +382,26 @@
   <data name="LyricsWindowSettingsControlShare.Text" xml:space="preserve"><value>Xuất</value></data>
   <data name="LyricsWindowSettingsControlScreenshot.Text" xml:space="preserve"><value>Ảnh chụp màn hình</value></data>
   <data name="LyricsWindowSettingsControlSaveScreenshot.Text" xml:space="preserve"><value>Lưu ảnh chụp màn hình</value></data>
+  <data name="LyricsWindowSettingsControlSaveScreenshotAs.Text" xml:space="preserve"><value>Lưu ảnh chụp màn hình thành…</value></data>
   <data name="LyricsWindowSettingsControlCopyScreenshot.Text" xml:space="preserve"><value>Sao chép ảnh chụp màn hình</value></data>
+  <data name="LyricsWindowSettingsControlOpenScreenshotFolder.Text" xml:space="preserve"><value>Mở thư mục ảnh chụp màn hình</value></data>
+  <data name="LyricsWindowSettingsControlOpenRecordingsFolder.Text" xml:space="preserve"><value>Mở thư mục bản ghi hình</value></data>
+  <data name="NowPlayingPageOpenAlbumArtFolder.Content" xml:space="preserve"><value>Mở thư mục ảnh bìa album</value></data>
+  <data name="LyricsWindowSettingsControlRecord.Text" xml:space="preserve"><value>Ghi hình</value></data>
+  <data name="LyricsWindowSettingsControlStartRecording.Text" xml:space="preserve"><value>Bắt đầu ghi hình</value></data>
+  <data name="LyricsWindowSettingsControlStopRecording.Text" xml:space="preserve"><value>Dừng ghi hình</value></data>
+  <data name="LyricsWindowSettingsControlRecordIncludeAudio.Text" xml:space="preserve"><value>Bao gồm âm thanh hệ thống</value></data>
+  <data name="LyricsWindowRecordingStarted" xml:space="preserve"><value>Đã bắt đầu ghi hình</value></data>
+  <data name="LyricsWindowRecordingAudioUnavailable" xml:space="preserve"><value>Không có thiết bị âm thanh loopback; video sẽ được ghi hình không có tiếng</value></data>
+  <data name="LyricsWindowRecordingSaved" xml:space="preserve"><value>Đã lưu bản ghi hình</value></data>
+  <data name="LyricsWindowRecordingBusy" xml:space="preserve"><value>Một cửa sổ lời bài hát khác đang ghi hình</value></data>
+  <data name="LyricsWindowRecordingNoWindow" xml:space="preserve"><value>Không có cửa sổ lời bài hát nào hiển thị để ghi hình</value></data>
+  <data name="LyricsWindowRecordingPointToWindow" xml:space="preserve"><value>Di chuyển con trỏ đến cửa sổ lời bài hát bạn muốn ghi hình</value></data>
+  <data name="LyricsWindowScreenshotNoWindow" xml:space="preserve"><value>Không có cửa sổ lời bài hát nào hiển thị để chụp</value></data>
+  <data name="LyricsWindowScreenshotPointToWindow" xml:space="preserve"><value>Di chuyển con trỏ đến cửa sổ lời bài hát bạn muốn chụp</value></data>
+  <data name="SettingsPageLyricsWindowRecordingHotKey.Header" xml:space="preserve"><value>Phím tắt ghi hình</value></data>
+  <data name="SettingsPageLyricsWindowScreenshotHotKey.Header" xml:space="preserve"><value>Phím tắt chụp màn hình</value></data>
+  <data name="LyricsWindowRecordingBadge.Text" xml:space="preserve"><value>REC</value></data>
   <data name="LyricsWindowSwitchButtonToolTip.Content" xml:space="preserve"><value>Bộ chuyển cửa sổ lời bài hát</value></data>
   <data name="LyricsWindowSwitchWindowHelp.Text" xml:space="preserve"><value>Vào "Cài đặt" để thêm chế độ khác</value></data>
   <data name="LyricsWindowSwitchWindowTitle" xml:space="preserve"><value>Bộ chuyển cửa sổ lời bài hát</value></data>
@@ -771,6 +791,7 @@
   <data name="SettingsPageServerTestFailedInfo" xml:space="preserve"><value>Kiểm tra máy chủ thất bại</value></data>
   <data name="SettingsPageServerTestSuccessInfo" xml:space="preserve"><value>Kiểm tra máy chủ thành công</value></data>
   <data name="SettingsPageSettings.Header" xml:space="preserve"><value>Dữ liệu ứng dụng</value></data>
+  <data name="SettingsPageSettings.Description" xml:space="preserve"><value>Cài đặt, cơ sở dữ liệu, plugin và ảnh đã lưu</value></data>
   <data name="SettingsPageSettingsManager.Header" xml:space="preserve"><value>Sao lưu và khôi phục</value></data>
   <data name="SettingsPageShadowIntensity.Header" xml:space="preserve"><value>Cường độ bóng đổ</value></data>
   <data name="SettingsPageShareHub.Content" xml:space="preserve"><value>Duyệt trung tâm chia sẻ trực tuyến</value></data>
@@ -1219,25 +1240,4 @@
   <data name="EmptyQueueConfirmDescription" xml:space="preserve"><value>Tất cả bài trong hàng đợi sẽ bị xóa và phát nhạc sẽ dừng.</value></data>
   <data name="MediaFieldCorrectionResetConfirmTitle" xml:space="preserve"><value>Khôi phục quy tắc mặc định?</value></data>
   <data name="MediaFieldCorrectionResetConfirmDescription" xml:space="preserve"><value>Quy tắc tùy chỉnh của bạn sẽ được thay thế bằng mặc định tích hợp.</value></data>
-  <data name="LyricsWindowSettingsControlRecord.Text" xml:space="preserve"><value>Ghi hình</value></data>
-  <data name="LyricsWindowSettingsControlStartRecording.Text" xml:space="preserve"><value>Bắt đầu ghi hình</value></data>
-  <data name="LyricsWindowSettingsControlStopRecording.Text" xml:space="preserve"><value>Dừng ghi hình</value></data>
-  <data name="LyricsWindowSettingsControlRecordIncludeAudio.Text" xml:space="preserve"><value>Bao gồm âm thanh hệ thống</value></data>
-  <data name="LyricsWindowRecordingStarted" xml:space="preserve"><value>Đã bắt đầu ghi hình</value></data>
-  <data name="LyricsWindowRecordingSaved" xml:space="preserve"><value>Đã lưu bản ghi hình</value></data>
-  <data name="LyricsWindowRecordingBusy" xml:space="preserve"><value>Một cửa sổ lời bài hát khác đang ghi hình</value></data>
-  <data name="LyricsWindowRecordingBadge.Text" xml:space="preserve"><value>REC</value></data>
-  <data name="LyricsWindowRecordingAudioUnavailable" xml:space="preserve"><value>Không có thiết bị âm thanh loopback; video sẽ được ghi hình không có tiếng</value></data>
-  <data name="LyricsWindowRecordingNoWindow" xml:space="preserve"><value>Không có cửa sổ lời bài hát nào hiển thị để ghi hình</value></data>
-  <data name="LyricsWindowRecordingPointToWindow" xml:space="preserve"><value>Di chuyển con trỏ đến cửa sổ lời bài hát bạn muốn ghi hình</value></data>
-  <data name="LyricsWindowScreenshotNoWindow" xml:space="preserve"><value>Không có cửa sổ lời bài hát nào hiển thị để chụp</value></data>
-  <data name="LyricsWindowScreenshotPointToWindow" xml:space="preserve"><value>Di chuyển con trỏ đến cửa sổ lời bài hát bạn muốn chụp</value></data>
-  <data name="LyricsWindowSettingsControlOpenScreenshotFolder.Text" xml:space="preserve"><value>Mở thư mục ảnh chụp màn hình</value></data>
-  <data name="LyricsWindowSettingsControlOpenRecordingsFolder.Text" xml:space="preserve"><value>Mở thư mục bản ghi hình</value></data>
-  <data name="LyricsWindowSettingsControlSaveScreenshotAs.Text" xml:space="preserve"><value>Lưu ảnh chụp màn hình thành…</value></data>
-  <data name="SettingsPageLyricsWindowRecordingHotKey.Header" xml:space="preserve"><value>Phím tắt ghi hình</value></data>
-  <data name="SettingsPageLyricsWindowScreenshotHotKey.Header" xml:space="preserve"><value>Phím tắt chụp màn hình</value></data>
-  <data name="NowPlayingPageOpenAlbumArtFolder.Content" xml:space="preserve"><value>Mở thư mục ảnh bìa album</value></data>
-  <data name="LyricsSharePageOpenSharedImagesFolder.Content" xml:space="preserve"><value>Mở thư mục hình ảnh đã chia sẻ</value></data>
-  <data name="SettingsPageSettings.Description" xml:space="preserve"><value>Cài đặt, cơ sở dữ liệu, plugin và ảnh đã lưu</value></data>
 </root>

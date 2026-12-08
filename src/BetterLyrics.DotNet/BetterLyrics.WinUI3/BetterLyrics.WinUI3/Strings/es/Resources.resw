@@ -353,6 +353,7 @@
   <data name="LyricsSharePageGroupTracesOfTime" xml:space="preserve"><value>Huellas del tiempo</value></data>
   <data name="LyricsSharePageImageQuality.Text" xml:space="preserve"><value>Calidad de imagen</value></data>
   <data name="LyricsSharePageSaveImage.Content" xml:space="preserve"><value>Guardar imagen</value></data>
+  <data name="LyricsSharePageOpenSharedImagesFolder.Content" xml:space="preserve"><value>Abrir carpeta de imágenes compartidas</value></data>
   <data name="LyricsSharePageSelectLyricsTitle.Text" xml:space="preserve"><value>Seleccionar letra</value></data>
   <data name="LyricsSharePageStyleAncientBook" xml:space="preserve"><value>Libro antiguo</value></data>
   <data name="LyricsSharePageStyleBambooSlips" xml:space="preserve"><value>Tablillas de bambú</value></data>
@@ -381,7 +382,26 @@
   <data name="LyricsWindowSettingsControlShare.Text" xml:space="preserve"><value>Exportar</value></data>
   <data name="LyricsWindowSettingsControlScreenshot.Text" xml:space="preserve"><value>Captura de pantalla</value></data>
   <data name="LyricsWindowSettingsControlSaveScreenshot.Text" xml:space="preserve"><value>Guardar captura de pantalla</value></data>
+  <data name="LyricsWindowSettingsControlSaveScreenshotAs.Text" xml:space="preserve"><value>Guardar captura como…</value></data>
   <data name="LyricsWindowSettingsControlCopyScreenshot.Text" xml:space="preserve"><value>Copiar captura de pantalla</value></data>
+  <data name="LyricsWindowSettingsControlOpenScreenshotFolder.Text" xml:space="preserve"><value>Abrir carpeta de capturas</value></data>
+  <data name="LyricsWindowSettingsControlOpenRecordingsFolder.Text" xml:space="preserve"><value>Abrir carpeta de grabaciones</value></data>
+  <data name="NowPlayingPageOpenAlbumArtFolder.Content" xml:space="preserve"><value>Abrir carpeta de carátulas</value></data>
+  <data name="LyricsWindowSettingsControlRecord.Text" xml:space="preserve"><value>Grabación</value></data>
+  <data name="LyricsWindowSettingsControlStartRecording.Text" xml:space="preserve"><value>Iniciar grabación</value></data>
+  <data name="LyricsWindowSettingsControlStopRecording.Text" xml:space="preserve"><value>Detener grabación</value></data>
+  <data name="LyricsWindowSettingsControlRecordIncludeAudio.Text" xml:space="preserve"><value>Incluir audio del sistema</value></data>
+  <data name="LyricsWindowRecordingStarted" xml:space="preserve"><value>Grabación iniciada</value></data>
+  <data name="LyricsWindowRecordingAudioUnavailable" xml:space="preserve"><value>No hay ningún dispositivo de audio de bucle disponible; se grabará el vídeo sin sonido</value></data>
+  <data name="LyricsWindowRecordingSaved" xml:space="preserve"><value>Grabación guardada</value></data>
+  <data name="LyricsWindowRecordingBusy" xml:space="preserve"><value>Otra ventana de letras ya está grabando</value></data>
+  <data name="LyricsWindowRecordingNoWindow" xml:space="preserve"><value>No hay ninguna ventana de letras visible para grabar</value></data>
+  <data name="LyricsWindowRecordingPointToWindow" xml:space="preserve"><value>Mueve el cursor sobre la ventana de letras que quieres grabar</value></data>
+  <data name="LyricsWindowScreenshotNoWindow" xml:space="preserve"><value>No hay ninguna ventana de letras visible para capturar</value></data>
+  <data name="LyricsWindowScreenshotPointToWindow" xml:space="preserve"><value>Mueve el cursor sobre la ventana de letras que quieres capturar</value></data>
+  <data name="SettingsPageLyricsWindowRecordingHotKey.Header" xml:space="preserve"><value>Atajo de grabación</value></data>
+  <data name="SettingsPageLyricsWindowScreenshotHotKey.Header" xml:space="preserve"><value>Atajo de captura de pantalla</value></data>
+  <data name="LyricsWindowRecordingBadge.Text" xml:space="preserve"><value>REC</value></data>
   <data name="LyricsWindowSwitchButtonToolTip.Content" xml:space="preserve"><value>Selector de ventanas de letras</value></data>
   <data name="LyricsWindowSwitchWindowHelp.Text" xml:space="preserve"><value>Vaya a «Configuración» para agregar más modos</value></data>
   <data name="LyricsWindowSwitchWindowTitle" xml:space="preserve"><value>Selector de ventanas de letras</value></data>
@@ -771,6 +791,7 @@
   <data name="SettingsPageServerTestFailedInfo" xml:space="preserve"><value>La prueba del servidor ha fallado</value></data>
   <data name="SettingsPageServerTestSuccessInfo" xml:space="preserve"><value>La prueba del servidor ha finalizado correctamente</value></data>
   <data name="SettingsPageSettings.Header" xml:space="preserve"><value>Datos de la aplicación</value></data>
+  <data name="SettingsPageSettings.Description" xml:space="preserve"><value>Ajustes, bases de datos, complementos y capturas guardadas</value></data>
   <data name="SettingsPageSettingsManager.Header" xml:space="preserve"><value>Copia de seguridad y restauración</value></data>
   <data name="SettingsPageShadowIntensity.Header" xml:space="preserve"><value>Intensidad de la sombra</value></data>
   <data name="SettingsPageShareHub.Content" xml:space="preserve"><value>Explorar el centro de uso compartido en línea</value></data>
@@ -1219,25 +1240,4 @@
   <data name="EmptyQueueConfirmDescription" xml:space="preserve"><value>Se quitarán todas las pistas de la cola y se detendrá la reproducción.</value></data>
   <data name="MediaFieldCorrectionResetConfirmTitle" xml:space="preserve"><value>¿Restaurar las reglas predeterminadas?</value></data>
   <data name="MediaFieldCorrectionResetConfirmDescription" xml:space="preserve"><value>Tus reglas personalizadas se sustituirán por las predeterminadas integradas.</value></data>
-  <data name="LyricsWindowSettingsControlRecord.Text" xml:space="preserve"><value>Grabación</value></data>
-  <data name="LyricsWindowSettingsControlStartRecording.Text" xml:space="preserve"><value>Iniciar grabación</value></data>
-  <data name="LyricsWindowSettingsControlStopRecording.Text" xml:space="preserve"><value>Detener grabación</value></data>
-  <data name="LyricsWindowSettingsControlRecordIncludeAudio.Text" xml:space="preserve"><value>Incluir audio del sistema</value></data>
-  <data name="LyricsWindowRecordingStarted" xml:space="preserve"><value>Grabación iniciada</value></data>
-  <data name="LyricsWindowRecordingSaved" xml:space="preserve"><value>Grabación guardada</value></data>
-  <data name="LyricsWindowRecordingBusy" xml:space="preserve"><value>Otra ventana de letras ya está grabando</value></data>
-  <data name="LyricsWindowRecordingBadge.Text" xml:space="preserve"><value>REC</value></data>
-  <data name="LyricsWindowRecordingAudioUnavailable" xml:space="preserve"><value>No hay ningún dispositivo de audio de bucle disponible; se grabará el vídeo sin sonido</value></data>
-  <data name="LyricsWindowRecordingNoWindow" xml:space="preserve"><value>No hay ninguna ventana de letras visible para grabar</value></data>
-  <data name="LyricsWindowRecordingPointToWindow" xml:space="preserve"><value>Mueve el cursor sobre la ventana de letras que quieres grabar</value></data>
-  <data name="LyricsWindowScreenshotNoWindow" xml:space="preserve"><value>No hay ninguna ventana de letras visible para capturar</value></data>
-  <data name="LyricsWindowScreenshotPointToWindow" xml:space="preserve"><value>Mueve el cursor sobre la ventana de letras que quieres capturar</value></data>
-  <data name="LyricsWindowSettingsControlOpenScreenshotFolder.Text" xml:space="preserve"><value>Abrir carpeta de capturas</value></data>
-  <data name="LyricsWindowSettingsControlOpenRecordingsFolder.Text" xml:space="preserve"><value>Abrir carpeta de grabaciones</value></data>
-  <data name="LyricsWindowSettingsControlSaveScreenshotAs.Text" xml:space="preserve"><value>Guardar captura como…</value></data>
-  <data name="SettingsPageLyricsWindowRecordingHotKey.Header" xml:space="preserve"><value>Atajo de grabación</value></data>
-  <data name="SettingsPageLyricsWindowScreenshotHotKey.Header" xml:space="preserve"><value>Atajo de captura de pantalla</value></data>
-  <data name="NowPlayingPageOpenAlbumArtFolder.Content" xml:space="preserve"><value>Abrir carpeta de carátulas</value></data>
-  <data name="LyricsSharePageOpenSharedImagesFolder.Content" xml:space="preserve"><value>Abrir carpeta de imágenes compartidas</value></data>
-  <data name="SettingsPageSettings.Description" xml:space="preserve"><value>Ajustes, bases de datos, complementos y capturas guardadas</value></data>
 </root>

@@ -353,6 +353,7 @@
   <data name="LyricsSharePageGroupTracesOfTime" xml:space="preserve"><value>Jejak masa</value></data>
   <data name="LyricsSharePageImageQuality.Text" xml:space="preserve"><value>Kualiti imej</value></data>
   <data name="LyricsSharePageSaveImage.Content" xml:space="preserve"><value>Simpan imej</value></data>
+  <data name="LyricsSharePageOpenSharedImagesFolder.Content" xml:space="preserve"><value>Buka folder imej dikongsi</value></data>
   <data name="LyricsSharePageSelectLyricsTitle.Text" xml:space="preserve"><value>Pilih lirik</value></data>
   <data name="LyricsSharePageStyleAncientBook" xml:space="preserve"><value>Buku kuno</value></data>
   <data name="LyricsSharePageStyleBambooSlips" xml:space="preserve"><value>Kepingan buluh</value></data>
@@ -381,7 +382,26 @@
   <data name="LyricsWindowSettingsControlShare.Text" xml:space="preserve"><value>Eksport</value></data>
   <data name="LyricsWindowSettingsControlScreenshot.Text" xml:space="preserve"><value>Tangkapan skrin</value></data>
   <data name="LyricsWindowSettingsControlSaveScreenshot.Text" xml:space="preserve"><value>Simpan tangkapan skrin</value></data>
+  <data name="LyricsWindowSettingsControlSaveScreenshotAs.Text" xml:space="preserve"><value>Simpan tangkapan skrin sebagai…</value></data>
   <data name="LyricsWindowSettingsControlCopyScreenshot.Text" xml:space="preserve"><value>Salin tangkapan skrin</value></data>
+  <data name="LyricsWindowSettingsControlOpenScreenshotFolder.Text" xml:space="preserve"><value>Buka folder tangkapan skrin</value></data>
+  <data name="LyricsWindowSettingsControlOpenRecordingsFolder.Text" xml:space="preserve"><value>Buka folder rakaman</value></data>
+  <data name="NowPlayingPageOpenAlbumArtFolder.Content" xml:space="preserve"><value>Buka folder kulit album</value></data>
+  <data name="LyricsWindowSettingsControlRecord.Text" xml:space="preserve"><value>Rakaman</value></data>
+  <data name="LyricsWindowSettingsControlStartRecording.Text" xml:space="preserve"><value>Mula merakam</value></data>
+  <data name="LyricsWindowSettingsControlStopRecording.Text" xml:space="preserve"><value>Hentikan rakaman</value></data>
+  <data name="LyricsWindowSettingsControlRecordIncludeAudio.Text" xml:space="preserve"><value>Sertakan audio sistem</value></data>
+  <data name="LyricsWindowRecordingStarted" xml:space="preserve"><value>Rakaman dimulakan</value></data>
+  <data name="LyricsWindowRecordingAudioUnavailable" xml:space="preserve"><value>Tiada peranti audio gelung balik tersedia; video akan dirakam tanpa bunyi</value></data>
+  <data name="LyricsWindowRecordingSaved" xml:space="preserve"><value>Rakaman disimpan</value></data>
+  <data name="LyricsWindowRecordingBusy" xml:space="preserve"><value>Tetingkap lirik lain sedang merakam</value></data>
+  <data name="LyricsWindowRecordingNoWindow" xml:space="preserve"><value>Tiada tetingkap lirik yang kelihatan untuk dirakam</value></data>
+  <data name="LyricsWindowRecordingPointToWindow" xml:space="preserve"><value>Alihkan kursor ke tetingkap lirik yang ingin dirakam</value></data>
+  <data name="LyricsWindowScreenshotNoWindow" xml:space="preserve"><value>Tiada tetingkap lirik yang kelihatan untuk ditangkap</value></data>
+  <data name="LyricsWindowScreenshotPointToWindow" xml:space="preserve"><value>Alihkan kursor ke tetingkap lirik yang ingin ditangkap</value></data>
+  <data name="SettingsPageLyricsWindowRecordingHotKey.Header" xml:space="preserve"><value>Pintasan rakaman</value></data>
+  <data name="SettingsPageLyricsWindowScreenshotHotKey.Header" xml:space="preserve"><value>Pintasan tangkapan skrin</value></data>
+  <data name="LyricsWindowRecordingBadge.Text" xml:space="preserve"><value>REC</value></data>
   <data name="LyricsWindowSwitchButtonToolTip.Content" xml:space="preserve"><value>Penukar tetingkap lirik</value></data>
   <data name="LyricsWindowSwitchWindowHelp.Text" xml:space="preserve"><value>Pergi ke "Tetapan" untuk menambah mod lain</value></data>
   <data name="LyricsWindowSwitchWindowTitle" xml:space="preserve"><value>Penukar tetingkap lirik</value></data>
@@ -771,6 +791,7 @@
   <data name="SettingsPageServerTestFailedInfo" xml:space="preserve"><value>Ujian pelayan gagal</value></data>
   <data name="SettingsPageServerTestSuccessInfo" xml:space="preserve"><value>Ujian pelayan berjaya</value></data>
   <data name="SettingsPageSettings.Header" xml:space="preserve"><value>Data aplikasi</value></data>
+  <data name="SettingsPageSettings.Description" xml:space="preserve"><value>Tetapan, pangkalan data, pemalam dan tangkapan yang disimpan</value></data>
   <data name="SettingsPageSettingsManager.Header" xml:space="preserve"><value>Sandaran &amp; pulih</value></data>
   <data name="SettingsPageShadowIntensity.Header" xml:space="preserve"><value>Keamatan bayang</value></data>
   <data name="SettingsPageShareHub.Content" xml:space="preserve"><value>Semak imbas hab perkongsian dalam talian</value></data>
@@ -1219,25 +1240,4 @@
   <data name="EmptyQueueConfirmDescription" xml:space="preserve"><value>Semua trek dalam baris gilir akan dialih keluar dan mainan akan berhenti.</value></data>
   <data name="MediaFieldCorrectionResetConfirmTitle" xml:space="preserve"><value>Pulihkan peraturan lalai?</value></data>
   <data name="MediaFieldCorrectionResetConfirmDescription" xml:space="preserve"><value>Peraturan tersuai anda akan diganti dengan lalai terbina dalam.</value></data>
-  <data name="LyricsWindowSettingsControlRecord.Text" xml:space="preserve"><value>Rakaman</value></data>
-  <data name="LyricsWindowSettingsControlStartRecording.Text" xml:space="preserve"><value>Mula merakam</value></data>
-  <data name="LyricsWindowSettingsControlStopRecording.Text" xml:space="preserve"><value>Hentikan rakaman</value></data>
-  <data name="LyricsWindowSettingsControlRecordIncludeAudio.Text" xml:space="preserve"><value>Sertakan audio sistem</value></data>
-  <data name="LyricsWindowRecordingStarted" xml:space="preserve"><value>Rakaman dimulakan</value></data>
-  <data name="LyricsWindowRecordingSaved" xml:space="preserve"><value>Rakaman disimpan</value></data>
-  <data name="LyricsWindowRecordingBusy" xml:space="preserve"><value>Tetingkap lirik lain sedang merakam</value></data>
-  <data name="LyricsWindowRecordingBadge.Text" xml:space="preserve"><value>REC</value></data>
-  <data name="LyricsWindowRecordingAudioUnavailable" xml:space="preserve"><value>Tiada peranti audio gelung balik tersedia; video akan dirakam tanpa bunyi</value></data>
-  <data name="LyricsWindowRecordingNoWindow" xml:space="preserve"><value>Tiada tetingkap lirik yang kelihatan untuk dirakam</value></data>
-  <data name="LyricsWindowRecordingPointToWindow" xml:space="preserve"><value>Alihkan kursor ke tetingkap lirik yang ingin dirakam</value></data>
-  <data name="LyricsWindowScreenshotNoWindow" xml:space="preserve"><value>Tiada tetingkap lirik yang kelihatan untuk ditangkap</value></data>
-  <data name="LyricsWindowScreenshotPointToWindow" xml:space="preserve"><value>Alihkan kursor ke tetingkap lirik yang ingin ditangkap</value></data>
-  <data name="LyricsWindowSettingsControlOpenScreenshotFolder.Text" xml:space="preserve"><value>Buka folder tangkapan skrin</value></data>
-  <data name="LyricsWindowSettingsControlOpenRecordingsFolder.Text" xml:space="preserve"><value>Buka folder rakaman</value></data>
-  <data name="LyricsWindowSettingsControlSaveScreenshotAs.Text" xml:space="preserve"><value>Simpan tangkapan skrin sebagai…</value></data>
-  <data name="SettingsPageLyricsWindowRecordingHotKey.Header" xml:space="preserve"><value>Pintasan rakaman</value></data>
-  <data name="SettingsPageLyricsWindowScreenshotHotKey.Header" xml:space="preserve"><value>Pintasan tangkapan skrin</value></data>
-  <data name="NowPlayingPageOpenAlbumArtFolder.Content" xml:space="preserve"><value>Buka folder kulit album</value></data>
-  <data name="LyricsSharePageOpenSharedImagesFolder.Content" xml:space="preserve"><value>Buka folder imej dikongsi</value></data>
-  <data name="SettingsPageSettings.Description" xml:space="preserve"><value>Tetapan, pangkalan data, pemalam dan tangkapan yang disimpan</value></data>
 </root>
