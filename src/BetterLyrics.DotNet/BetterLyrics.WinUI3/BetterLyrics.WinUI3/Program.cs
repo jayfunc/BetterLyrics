@@ -29,10 +29,10 @@ using System;
 using System.Diagnostics;
 using System.Linq;
 using System.Net.Http;
-using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using Vanara.PInvoke;
 using Windows.ApplicationModel.Activation;
 using Windows.Foundation;
 using Windows.Storage;
@@ -46,7 +46,7 @@ public class Program
 
     private static ServiceProvider? _serviceProvider;
 
-    private static IntPtr redirectEventHandle = IntPtr.Zero;
+    private static HEVENT? redirectEventHandle;
 
     [STAThread]
     private static int Main(string[] args)
@@ -345,6 +345,7 @@ public class Program
             .AddSingleton<IMonitorBindingService, MonitorBindingService>()
             .AddSingleton<IWallpaperEngineService, WallpaperEngineService>()
             .AddSingleton<ILyricsWindowVisibilityService, LyricsWindowVisibilityService>()
+            .AddSingleton<ILyricsWindowRecordingService, LyricsWindowRecordingService>()
             .AddSingleton<IWallpaperEngineLyricsWindowService, WallpaperEngineLyricsWindowService>()
             .AddSingleton<IWidgetLiveStateService, WidgetLiveStateService>()
 
@@ -414,42 +415,24 @@ public class Program
         AppLogging.Shutdown();
     }
 
-    [DllImport("kernel32.dll", CharSet = CharSet.Unicode)]
-    private static extern IntPtr CreateEvent(
-        IntPtr lpEventAttributes, bool bManualReset,
-        bool bInitialState, string lpName);
-
-    [DllImport("kernel32.dll")]
-    private static extern bool SetEvent(IntPtr hEvent);
-
-    [DllImport("ole32.dll")]
-    private static extern uint CoWaitForMultipleObjects(
-        uint dwFlags, uint dwMilliseconds, ulong nHandles,
-        IntPtr[] pHandles, out uint dwIndex);
-
-    [DllImport("user32.dll")]
-    private static extern bool SetForegroundWindow(IntPtr hWnd);
-
     // Do the redirection on another thread, and use a non-blocking
     // wait method to wait for the redirection to complete.
     public static void RedirectActivationTo(AppActivationArguments args, AppInstance keyInstance)
     {
-        redirectEventHandle = CreateEvent(IntPtr.Zero, true, false, null);
+        redirectEventHandle = Kernel32.CreateEvent(null, true, false, null);
         _ = Task.Run(() =>
         {
             keyInstance.RedirectActivationToAsync(args).AsTask().Wait();
-            SetEvent(redirectEventHandle);
+            Kernel32.SetEvent(redirectEventHandle.Value);
         });
 
-        uint CWMO_DEFAULT = 0;
-        var INFINITE = 0xFFFFFFFF;
-        _ = CoWaitForMultipleObjects(
-            CWMO_DEFAULT, INFINITE, 1,
-            [redirectEventHandle], out var handleIndex);
+        _ = Ole32.CoWaitForMultipleObjects(
+            Ole32.CWMO_FLAGS.CWMO_DEFAULT, uint.MaxValue, 1,
+            [redirectEventHandle.Value.DangerousGetHandle()], out var handleIndex);
 
         // Bring the window to the foreground
         var process = Process.GetProcessById((int)keyInstance.ProcessId);
-        SetForegroundWindow(process.MainWindowHandle);
+        _ = User32.SetForegroundWindow(process.MainWindowHandle);
     }
 
     private static bool TryParseSettingsSubsection(string? value, out Enum? parsedSubsection)

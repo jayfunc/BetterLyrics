@@ -183,7 +183,7 @@
   <data name="HostWindowMusicGalleryButtonToolTip.Content" xml:space="preserve"><value>音乐库</value></data>
   <data name="HostWindowSettingsButtonToolTip.Content" xml:space="preserve"><value>设置</value></data>
   <data name="ImportPlaylistSuccessfully" xml:space="preserve"><value>播放列表导入成功</value></data>
-  <data name="ImportSettingsFailed" xml:space="preserve"><value>设置文件导入失败，应用设置保持不变。</value></data>
+  <data name="ImportSettingsFailed" xml:space="preserve"><value>应用数据导入失败，当前数据保持不变。</value></data>
   <data name="ImportSettingsSuccess" xml:space="preserve"><value>导入成功</value></data>
   <data name="LastFMAuthFailed" xml:space="preserve"><value>授权失败，请重试。</value></data>
   <data name="LastFMCredentialsRequired" xml:space="preserve"><value>需要填写 Last.fm API Key 与 Shared Secret</value></data>
@@ -353,6 +353,7 @@
   <data name="LyricsSharePageGroupTracesOfTime" xml:space="preserve"><value>时光印记</value></data>
   <data name="LyricsSharePageImageQuality.Text" xml:space="preserve"><value>图像质量</value></data>
   <data name="LyricsSharePageSaveImage.Content" xml:space="preserve"><value>保存图片</value></data>
+  <data name="LyricsSharePageOpenSharedImagesFolder.Content" xml:space="preserve"><value>打开分享图文件夹</value></data>
   <data name="LyricsSharePageSelectLyricsTitle.Text" xml:space="preserve"><value>选择歌词</value></data>
   <data name="LyricsSharePageStyleAncientBook" xml:space="preserve"><value>古籍</value></data>
   <data name="LyricsSharePageStyleBambooSlips" xml:space="preserve"><value>竹简</value></data>
@@ -381,7 +382,23 @@
   <data name="LyricsWindowSettingsControlShare.Text" xml:space="preserve"><value>导出</value></data>
   <data name="LyricsWindowSettingsControlScreenshot.Text" xml:space="preserve"><value>截屏</value></data>
   <data name="LyricsWindowSettingsControlSaveScreenshot.Text" xml:space="preserve"><value>保存截图</value></data>
+  <data name="LyricsWindowSettingsControlSaveScreenshotAs.Text" xml:space="preserve"><value>截图另存为…</value></data>
   <data name="LyricsWindowSettingsControlCopyScreenshot.Text" xml:space="preserve"><value>复制截图</value></data>
+  <data name="LyricsWindowSettingsControlOpenScreenshotFolder.Text" xml:space="preserve"><value>打开截图文件夹</value></data>
+  <data name="LyricsWindowSettingsControlOpenRecordingsFolder.Text" xml:space="preserve"><value>打开录屏文件夹</value></data>
+  <data name="NowPlayingPageOpenAlbumArtFolder.Content" xml:space="preserve"><value>打开封面文件夹</value></data>
+  <data name="LyricsWindowSettingsControlRecord.Text" xml:space="preserve"><value>录屏</value></data>
+  <data name="LyricsWindowSettingsControlStartRecording.Text" xml:space="preserve"><value>开始录制</value></data>
+  <data name="LyricsWindowSettingsControlStopRecording.Text" xml:space="preserve"><value>停止录制</value></data>
+  <data name="LyricsWindowSettingsControlRecordIncludeAudio.Text" xml:space="preserve"><value>包含系统声音</value></data>
+  <data name="LyricsWindowRecordingStarted" xml:space="preserve"><value>已开始录制</value></data>
+  <data name="LyricsWindowRecordingAudioUnavailable" xml:space="preserve"><value>没有可用的回环音频设备，将录制无声视频</value></data>
+  <data name="LyricsWindowRecordingSaved" xml:space="preserve"><value>录屏已保存</value></data>
+  <data name="LyricsWindowRecordingBusy" xml:space="preserve"><value>另一个歌词窗口正在录屏</value></data>
+  <data name="LyricsWindowRecordingNoWindow" xml:space="preserve"><value>没有可录制的歌词窗口</value></data>
+  <data name="LyricsWindowRecordingPointToWindow" xml:space="preserve"><value>请先把鼠标移到要录制的歌词窗口上</value></data>
+  <data name="SettingsPageLyricsWindowRecordingHotKey.Header" xml:space="preserve"><value>录屏快捷键</value></data>
+  <data name="LyricsWindowRecordingBadge.Text" xml:space="preserve"><value>REC</value></data>
   <data name="LyricsWindowSwitchButtonToolTip.Content" xml:space="preserve"><value>歌词窗口切换器</value></data>
   <data name="LyricsWindowSwitchWindowHelp.Text" xml:space="preserve"><value>前往“设置”添加更多模式</value></data>
   <data name="LyricsWindowSwitchWindowTitle" xml:space="preserve"><value>歌词窗口切换器</value></data>
@@ -528,7 +545,7 @@
   <data name="SettingsPageLyricsLayer.Header" xml:space="preserve"><value>歌词</value></data>
   <data name="SettingsPageBlurAmount.Header" xml:space="preserve"><value>模糊强度</value></data>
   <data name="SettingsPageBottom.Content" xml:space="preserve"><value>底部</value></data>
-  <data name="SettingsPageCache.Description" xml:space="preserve"><value>包含日志文件与在线歌词缓存</value></data>
+  <data name="SettingsPageCache.Description" xml:space="preserve"><value>包含日志、歌词缓存与专辑封面缓存</value></data>
   <data name="SettingsPageCache.Header" xml:space="preserve"><value>缓存</value></data>
   <data name="SettingsPageCenter.Content" xml:space="preserve"><value>居中</value></data>
   <data name="SettingsPageCheckShortcut.Content" xml:space="preserve"><value>检查快捷键</value></data>
@@ -590,7 +607,7 @@
   <data name="SettingsPageEnvColorSampleWallpaper.Content" xml:space="preserve"><value>壁纸</value></data>
   <data name="SettingsPageExitOnGalleryWindowClosed.Header" xml:space="preserve"><value>音乐库窗口关闭时退出应用</value></data>
   <data name="SettingsPageExitOnLyricsWindowClosed.Header" xml:space="preserve"><value>歌词窗口关闭时退出应用</value></data>
-  <data name="SettingsPageExportSettingsButton.Content" xml:space="preserve"><value>导出设置</value></data>
+  <data name="SettingsPageExportSettingsButton.Content" xml:space="preserve"><value>导出数据</value></data>
   <data name="SettingsPageFan.Header" xml:space="preserve"><value>扇形歌词</value></data>
   <data name="SettingsPageFluidLayer.Header" xml:space="preserve"><value>流体图层</value></data>
   <data name="SettingsPageFluidOverlayStatic.Header" xml:space="preserve"><value>静态模式</value></data>
@@ -608,8 +625,8 @@
   <data name="SettingsPageHoldDragSort.Content" xml:space="preserve"><value>按住此处拖动以排序</value></data>
   <data name="SettingsPageImageSwitchType.Header" xml:space="preserve"><value>专辑封面切换动画</value></data>
   <data name="SettingsPageImport.Content" xml:space="preserve"><value>导入</value></data>
-  <data name="SettingsPageImportSettingsButton.Content" xml:space="preserve"><value>导入设置</value></data>
-  <data name="SettingsPageImportSettingsInfo.Message" xml:space="preserve"><value>导入成功后应用将自动重启</value></data>
+  <data name="SettingsPageImportSettingsButton.Content" xml:space="preserve"><value>导入数据</value></data>
+  <data name="SettingsPageImportSettingsInfo.Message" xml:space="preserve"><value>导入成功后应用数据将被替换，并自动重启</value></data>
   <data name="SettingsPageJapanese.Header" xml:space="preserve"><value>日语罗马字</value></data>
   <data name="SettingsPageJyutping.Header" xml:space="preserve"><value>粤拼</value></data>
   <data name="SettingsPageKeepNowPlayingBarInteractive.Header" xml:space="preserve"><value>锁定时保持媒体控制栏可交互</value></data>
@@ -770,8 +787,9 @@
   <data name="SettingsPageServerTestButton.Content" xml:space="preserve"><value>测试服务器</value></data>
   <data name="SettingsPageServerTestFailedInfo" xml:space="preserve"><value>服务器测试失败</value></data>
   <data name="SettingsPageServerTestSuccessInfo" xml:space="preserve"><value>服务器测试成功</value></data>
-  <data name="SettingsPageSettings.Header" xml:space="preserve"><value>设置</value></data>
-  <data name="SettingsPageSettingsManager.Header" xml:space="preserve"><value>设置管理</value></data>
+  <data name="SettingsPageSettings.Header" xml:space="preserve"><value>应用数据</value></data>
+  <data name="SettingsPageSettings.Description" xml:space="preserve"><value>包含设置、数据库、插件与保存的截图/录屏</value></data>
+  <data name="SettingsPageSettingsManager.Header" xml:space="preserve"><value>备份与恢复</value></data>
   <data name="SettingsPageShadowIntensity.Header" xml:space="preserve"><value>阴影强度</value></data>
   <data name="SettingsPageShareHub.Content" xml:space="preserve"><value>浏览在线分享中心</value></data>
   <data name="SettingsPageShortcut.Text" xml:space="preserve"><value>快捷键</value></data>
@@ -1207,8 +1225,8 @@
   <data name="SettingsPageColorGradeTemperature.Header" xml:space="preserve"><value>色温</value></data>
   <data name="SettingsPageFilmDust.Header" xml:space="preserve"><value>灰尘与划痕</value></data>
   <data name="SettingsPageFilmGateWeave.Header" xml:space="preserve"><value>片门晃动</value></data>
-  <data name="ImportSettingsConfirmTitle" xml:space="preserve"><value>导入设置？</value></data>
-  <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>导入的文件将覆盖当前的设置与数据，应用会自动重启。是否继续？</value></data>
+  <data name="ImportSettingsConfirmTitle" xml:space="preserve"><value>导入应用数据？</value></data>
+  <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>导入的文件将覆盖当前的应用数据（设置、数据库、插件与已保存的截图/录屏），应用会自动重启。是否继续？</value></data>
   <data name="PluginUninstallConfirmTitle" xml:space="preserve"><value>卸载插件“{0}”？</value></data>
   <data name="PluginUninstallConfirmDescription" xml:space="preserve"><value>插件将被删除，应用会自动重启。</value></data>
   <data name="MemoryReaderConfigImportConfirmTitle" xml:space="preserve"><value>导入记忆读取器配置？</value></data>

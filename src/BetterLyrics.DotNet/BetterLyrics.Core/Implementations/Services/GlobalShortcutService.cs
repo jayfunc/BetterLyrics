@@ -17,6 +17,7 @@ public class GlobalShortcutService : IGlobalShortcutService,
     private readonly ISettingsService _settingsService;
     private readonly IWindowManagerProvider _windowManagerProvider;
     private readonly IGsmtcService _gsmtcService;
+    private readonly ILyricsWindowRecordingService _recordingService;
     private readonly ILogger<GlobalShortcutService> _logger;
 
     public GlobalShortcutService(
@@ -24,12 +25,14 @@ public class GlobalShortcutService : IGlobalShortcutService,
         ISettingsService settingsService,
         IWindowManagerProvider windowManagerProvider,
         IGsmtcService gsmtcService,
+        ILyricsWindowRecordingService recordingService,
         ILogger<GlobalShortcutService> logger)
     {
         _shortcutProvider = shortcutProvider;
         _settingsService = settingsService;
         _windowManagerProvider = windowManagerProvider;
         _gsmtcService = gsmtcService;
+        _recordingService = recordingService;
         _logger = logger;
 
         WeakReferenceMessenger.Default.RegisterAll(this);
@@ -48,6 +51,7 @@ public class GlobalShortcutService : IGlobalShortcutService,
         UpdatePreviousSongShortcut();
         UpdateNextSongShortcut();
         UpdateLyricsWindowShowHideShortcut();
+        UpdateLyricsWindowRecordingShortcut();
     }
 
     private void LogShortcutUpdate(ShortcutId shortcutId, List<string> keys)
@@ -124,6 +128,16 @@ public class GlobalShortcutService : IGlobalShortcutService,
         );
         LogShortcutUpdate(ShortcutId.LyricsWindowShowOrHide, keys);
     }
+    private void UpdateLyricsWindowRecordingShortcut()
+    {
+        var keys = _settingsService.AppSettings.GeneralSettings.LyricsWindowRecordingShortcut;
+        _shortcutProvider.UpdateHotKey(
+            (int)ShortcutId.LyricsWindowRecordingToggle,
+            keys,
+            _recordingService.ToggleRecording
+        );
+        LogShortcutUpdate(ShortcutId.LyricsWindowRecordingToggle, keys);
+    }
 
     public void Receive(GlobalShortcutChangedMessage message)
     {
@@ -143,6 +157,9 @@ public class GlobalShortcutService : IGlobalShortcutService,
                 break;
             case ShortcutId.LyricsWindowShowOrHide:
                 UpdateLyricsWindowShowHideShortcut();
+                break;
+            case ShortcutId.LyricsWindowRecordingToggle:
+                UpdateLyricsWindowRecordingShortcut();
                 break;
         }
     }

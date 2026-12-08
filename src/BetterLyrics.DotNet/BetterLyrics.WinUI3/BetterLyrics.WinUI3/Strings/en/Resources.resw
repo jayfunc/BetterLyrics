@@ -316,7 +316,7 @@
     <value>Playlist imported successfully</value>
   </data>
   <data name="ImportSettingsFailed" xml:space="preserve">
-    <value>Settings file import failed, application settings remain unchanged.</value>
+    <value>App data import failed; current data remains unchanged.</value>
   </data>
   <data name="ImportSettingsSuccess" xml:space="preserve">
     <value>Import successful</value>
@@ -825,6 +825,9 @@
   <data name="LyricsSharePageSaveImage.Content" xml:space="preserve">
     <value>Save Image</value>
   </data>
+  <data name="LyricsSharePageOpenSharedImagesFolder.Content" xml:space="preserve">
+    <value>Open shared images folder</value>
+  </data>
   <data name="LyricsSharePageSelectLyricsTitle.Text" xml:space="preserve">
     <value>Select Lyrics</value>
   </data>
@@ -909,8 +912,56 @@
   <data name="LyricsWindowSettingsControlSaveScreenshot.Text" xml:space="preserve">
     <value>Save screenshot</value>
   </data>
+  <data name="LyricsWindowSettingsControlSaveScreenshotAs.Text" xml:space="preserve">
+    <value>Save screenshot as…</value>
+  </data>
   <data name="LyricsWindowSettingsControlCopyScreenshot.Text" xml:space="preserve">
     <value>Copy screenshot</value>
+  </data>
+  <data name="LyricsWindowSettingsControlOpenScreenshotFolder.Text" xml:space="preserve">
+    <value>Open screenshots folder</value>
+  </data>
+  <data name="LyricsWindowSettingsControlOpenRecordingsFolder.Text" xml:space="preserve">
+    <value>Open recordings folder</value>
+  </data>
+  <data name="NowPlayingPageOpenAlbumArtFolder.Content" xml:space="preserve">
+    <value>Open album art folder</value>
+  </data>
+  <data name="LyricsWindowSettingsControlRecord.Text" xml:space="preserve">
+    <value>Record</value>
+  </data>
+  <data name="LyricsWindowSettingsControlStartRecording.Text" xml:space="preserve">
+    <value>Start recording</value>
+  </data>
+  <data name="LyricsWindowSettingsControlStopRecording.Text" xml:space="preserve">
+    <value>Stop recording</value>
+  </data>
+  <data name="LyricsWindowSettingsControlRecordIncludeAudio.Text" xml:space="preserve">
+    <value>Include system audio</value>
+  </data>
+  <data name="LyricsWindowRecordingStarted" xml:space="preserve">
+    <value>Recording started</value>
+  </data>
+  <data name="LyricsWindowRecordingAudioUnavailable" xml:space="preserve">
+    <value>No loopback audio device is available; recording video without sound</value>
+  </data>
+  <data name="LyricsWindowRecordingSaved" xml:space="preserve">
+    <value>Recording saved</value>
+  </data>
+  <data name="LyricsWindowRecordingBusy" xml:space="preserve">
+    <value>Another lyrics window is already recording</value>
+  </data>
+  <data name="LyricsWindowRecordingNoWindow" xml:space="preserve">
+    <value>No visible lyrics window to record</value>
+  </data>
+  <data name="LyricsWindowRecordingPointToWindow" xml:space="preserve">
+    <value>Move the cursor over the lyrics window you want to record</value>
+  </data>
+  <data name="SettingsPageLyricsWindowRecordingHotKey.Header" xml:space="preserve">
+    <value>Recording hotkey</value>
+  </data>
+  <data name="LyricsWindowRecordingBadge.Text" xml:space="preserve">
+    <value>REC</value>
   </data>
   <data name="LyricsWindowSwitchButtonToolTip.Content" xml:space="preserve">
     <value>Lyrics Window Switcher</value>
@@ -1343,7 +1394,7 @@
     <value>Bottom</value>
   </data>
   <data name="SettingsPageCache.Description" xml:space="preserve">
-    <value>Includes log files, online lyrics cache</value>
+    <value>Includes logs, lyrics cache and album art cache</value>
   </data>
   <data name="SettingsPageCache.Header" xml:space="preserve">
     <value>Cache</value>
@@ -1529,7 +1580,7 @@
     <value>Exit app when lyrics window is closed</value>
   </data>
   <data name="SettingsPageExportSettingsButton.Content" xml:space="preserve">
-    <value>Export Settings</value>
+    <value>Export data</value>
   </data>
   <data name="SettingsPageFan.Header" xml:space="preserve">
     <value>Fan-shaped Lyrics</value>
@@ -1583,10 +1634,10 @@
     <value>Import</value>
   </data>
   <data name="SettingsPageImportSettingsButton.Content" xml:space="preserve">
-    <value>Import Settings</value>
+    <value>Import data</value>
   </data>
   <data name="SettingsPageImportSettingsInfo.Message" xml:space="preserve">
-    <value>The app will restart automatically after successful import</value>
+    <value>App data will be replaced; the app restarts automatically after import</value>
   </data>
   <data name="SettingsPageJapanese.Header" xml:space="preserve">
     <value>Romaji</value>
@@ -2069,10 +2120,13 @@
     <value>Server test successful</value>
   </data>
   <data name="SettingsPageSettings.Header" xml:space="preserve">
-    <value>Settings</value>
+    <value>App data</value>
+  </data>
+  <data name="SettingsPageSettings.Description" xml:space="preserve">
+    <value>Settings, databases, plugins and saved captures</value>
   </data>
   <data name="SettingsPageSettingsManager.Header" xml:space="preserve">
-    <value>Settings Manager</value>
+    <value>Backup &amp; restore</value>
   </data>
   <data name="SettingsPageShadowIntensity.Header" xml:space="preserve">
     <value>Shadow Intensity</value>
@@ -3170,10 +3224,10 @@
   <data name="SettingsPageFilmDust.Header" xml:space="preserve"><value>Dust and scratches</value></data>
   <data name="SettingsPageFilmGateWeave.Header" xml:space="preserve"><value>Gate weave</value></data>
   <data name="ImportSettingsConfirmTitle" xml:space="preserve">
-    <value>Import settings?</value>
+    <value>Import app data?</value>
   </data>
   <data name="ImportSettingsConfirmDescription" xml:space="preserve">
-    <value>The imported file will overwrite your current settings and data, and the app will restart. Continue?</value>
+    <value>The imported file will overwrite your current app data (settings, databases, plugins and saved captures), and the app will restart. Continue?</value>
   </data>
   <data name="PluginUninstallConfirmTitle" xml:space="preserve">
     <value>Uninstall plugin "{0}"?</value>

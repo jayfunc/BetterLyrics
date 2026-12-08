@@ -44,7 +44,8 @@ public sealed partial class NowPlayingPage : BasePage,
     IRecipient<LyricsFontFamilyChangedMessage>,
     IRecipient<LyricsWindowLockConfigChangedMessage>,
     IRecipient<LayoutChangedMessage>,
-    IRecipient<LyricsWindowScreenshotRequestedMessage>
+    IRecipient<LyricsWindowScreenshotRequestedMessage>,
+    IRecipient<LyricsWindowRecordingRequestedMessage>
 {
     public static readonly DependencyProperty LyricsWindowStatusProperty =
         DependencyProperty.Register(nameof(LyricsWindowStatus), typeof(LyricsWindowStatus), typeof(NowPlayingPage),
@@ -73,8 +74,6 @@ public sealed partial class NowPlayingPage : BasePage,
 
     private readonly IGlobalToastProvider _globalToastProvider = Ioc.Default.GetRequiredService<IGlobalToastProvider>();
 
-    private readonly IFilePickerProvider _filePickerProvider = Ioc.Default.GetRequiredService<IFilePickerProvider>();
-
     private IGsmtcService _gsmtcService = Ioc.Default.GetRequiredService<IGsmtcService>();
     private readonly ISmtcService _smtcService = Ioc.Default.GetRequiredService<ISmtcService>();
 
@@ -83,6 +82,12 @@ public sealed partial class NowPlayingPage : BasePage,
     private readonly ParallaxTiltEffect _parallaxEffect = new();
 
     private readonly ISettingsService _settingsService = Ioc.Default.GetRequiredService<ISettingsService>();
+
+    private readonly ILyricsWindowRecordingService _recordingService = Ioc.Default.GetRequiredService<ILyricsWindowRecordingService>();
+
+    private readonly ILauncherProvider _launcherProvider = Ioc.Default.GetRequiredService<ILauncherProvider>();
+
+    private bool _isStoppingRecording;
 
     private readonly ISongSearchMapService _songSearchMapService = Ioc.Default.GetRequiredService<ISongSearchMapService>();
 
@@ -106,6 +111,7 @@ public sealed partial class NowPlayingPage : BasePage,
         InitializeComponent();
         DataContext = Ioc.Default.GetRequiredService<NowPlayingPageViewModel>();
         _lockedHoverPollTimer.Tick += LockedHoverPollTimer_Tick;
+        NowPlayingCanvas.RecordingAborted += OnRecordingAborted;
     }
 
     public NowPlayingPageViewModel ViewModel => (NowPlayingPageViewModel)DataContext;
@@ -159,6 +165,138 @@ public sealed partial class NowPlayingPage : BasePage,
         DispatcherQueue.TryEnqueue(() => _ = HandleScreenshotAsync(message.FilePath));
     }
 
+    public void Receive(LyricsWindowRecordingRequestedMessage message)
+    {
+        if (message.Target != _lyricsWindowStatus) return;
+        // 消息由设置窗口的 UI 线程发出，切回本页线程再操作画布与文件
+        DispatcherQueue.TryEnqueue(() => _ = message.IsStarting
+            ? HandleStartRecordingAsync(message.FilePath, message.IncludeAudio)
+            : HandleStopRecordingAsync(showToast: true));
+    }
+
+    private async Task HandleStartRecordingAsync(string? finalPath, bool includeAudio)
+    {
+        if (_lyricsWindowStatus == null) return;
+
+        try
+        {
+            finalPath ??= PathHelper.CreateSaveFilePath(SaveLocationKind.Recording,
+                $"{_lyricsWindowStatus.Name} {DateTime.Now:yyyy-MM-dd HH-mm-ss}", ".mp4");
+        }
+        catch (Exception ex)
+        {
+            _globalToastProvider.Show("Error", ex.Message, MessageSeverity.Error);
+            return;
+        }
+
+        if (!_recordingService.TryBegin(_lyricsWindowStatus, finalPath))
+        {
+            // 同一时间只允许一个窗口录制，避免两路硬件编码互相抢占
+            _globalToastProvider.Show("LyricsWindowRecordingBusy", null, MessageSeverity.Informational);
+            return;
+        }
+
+        // 临时文件与最终文件放在同一目录，停止后只需一次改名即可完成落盘
+        var tempPath = Path.ChangeExtension(finalPath, ".tmp.mp4");
+
+        try
+        {
+            // 隐藏或最小化的窗口不会触发画布 Draw，超时后取消挂起请求
+            await NowPlayingCanvas.StartRecordingAsync(tempPath, includeAudio)
+                .WaitAsync(TimeSpan.FromSeconds(10));
+        }
+        catch (Exception ex)
+        {
+            await NowPlayingCanvas.StopRecordingAsync();
+            TryDeleteFile(tempPath);
+            _recordingService.End(_lyricsWindowStatus);
+            _globalToastProvider.Show("Error", ex is TimeoutException ? null : ex.Message,
+                MessageSeverity.Error);
+            return;
+        }
+
+        RecordingIndicator.Visibility = Visibility.Visible;
+        _globalToastProvider.Show("LyricsWindowRecordingStarted", null, MessageSeverity.Success);
+
+        if (includeAudio && !NowPlayingCanvas.RecordingAudioEnabled)
+            _globalToastProvider.Show("LyricsWindowRecordingAudioUnavailable", null,
+                MessageSeverity.Informational);
+    }
+
+    private Task HandleStopRecordingAsync(bool showToast) => FinalizeActiveRecordingAsync(showToast);
+
+    private void OnRecordingAborted()
+    {
+        // 在画布中止线程上先记下临时文件，避免随后开始的新录制把共享路径清掉
+        var tempPath = NowPlayingCanvas.LastRecordingPath;
+        DispatcherQueue.TryEnqueue(() => _ = FinalizeActiveRecordingAsync(showToast: true, tempPath));
+    }
+
+    /// <summary>
+    /// Single exit path for user stops, window closes and internal aborts. The first
+    /// caller finalizes the encoder and copies the temporary file; later callers no-op.
+    /// </summary>
+    private async Task FinalizeActiveRecordingAsync(bool showToast, string? knownTempPath = null)
+    {
+        if (_isStoppingRecording || _lyricsWindowStatus == null) return;
+        if (!_recordingService.IsRecordingTarget(_lyricsWindowStatus)) return;
+
+        _isStoppingRecording = true;
+        try
+        {
+            // 先同步清理状态，窗口关闭时即使 UI 线程随后退出也不会留下“仍在录制”的假状态
+            var finalPath = _recordingService.FinalPath;
+            _recordingService.End(_lyricsWindowStatus);
+            RecordingIndicator.Visibility = Visibility.Collapsed;
+
+            var tempPath = await NowPlayingCanvas.StopRecordingAsync();
+            // 画布内部先一步停止时，从它已落盘的临时文件继续收尾
+            tempPath ??= knownTempPath ?? NowPlayingCanvas.LastRecordingPath;
+
+            if (tempPath == null || finalPath == null)
+            {
+                if (showToast && tempPath == null)
+                    _globalToastProvider.Show("Error", NowPlayingCanvas.RecordingError,
+                        MessageSeverity.Error);
+                return;
+            }
+
+            await CopyRecordingToTargetAsync(tempPath, finalPath, showToast);
+        }
+        finally
+        {
+            _isStoppingRecording = false;
+        }
+    }
+
+    private async Task CopyRecordingToTargetAsync(string tempPath, string finalPath, bool showToast)
+    {
+        try
+        {
+            // 临时文件与目标同目录，改名完成；失败时保留临时文件，避免录制内容丢失
+            await Task.Run(() => File.Move(tempPath, finalPath, overwrite: true));
+
+            if (showToast)
+                _globalToastProvider.Show("LyricsWindowRecordingSaved", finalPath, MessageSeverity.Success);
+        }
+        catch (Exception ex)
+        {
+            _globalToastProvider.Show("Error", ex.Message, MessageSeverity.Error);
+        }
+    }
+
+    private static void TryDeleteFile(string path)
+    {
+        try
+        {
+            if (File.Exists(path)) File.Delete(path);
+        }
+        catch
+        {
+            // 临时文件清理失败不影响结果
+        }
+    }
+
     private async Task HandleScreenshotAsync(string? filePath)
     {
         try
@@ -177,7 +315,7 @@ public sealed partial class NowPlayingPage : BasePage,
                 await CopyScreenshotToClipboardAsync(stream);
             }
 
-            _globalToastProvider.Show("ActionCompleted", null, MessageSeverity.Success);
+            _globalToastProvider.Show("ActionCompleted", filePath, MessageSeverity.Success);
         }
         catch (TimeoutException)
         {
@@ -815,26 +953,38 @@ public sealed partial class NowPlayingPage : BasePage,
 
         if (imageBytes == null || imageBytes.Length == 0) return;
 
-        IDictionary<string, IList<string>> fileTypeChoices = new Dictionary<string, IList<string>>
+        try
         {
-            { "PNG", new List<string> { ".png" } },
-            { "JPEG", new List<string> { ".jpg", ".jpeg" } }
-        };
+            var title = LyricsCard.Title;
+            var artist = LyricsCard.Artist;
+            var baseName = string.IsNullOrWhiteSpace(title)
+                ? "AlbumArt"
+                : string.IsNullOrWhiteSpace(artist) ? title : $"{title} - {artist}";
 
-        var (_, filePath) =
-            await _filePickerProvider.PickSaveFileAsync(fileTypeChoices, null, WindowType.NowPlayingWindow,
-                _lyricsWindowStatus);
+            // 直接保存到 LocalState\AlbumArt，扩展名按图片头判断，写入的仍是原始字节
+            var filePath = PathHelper.CreateSaveFilePath(SaveLocationKind.AlbumArt,
+                baseName, FileHelper.GetImageFileExtension(imageBytes));
 
-        if (filePath != null)
-            try
-            {
-                await File.WriteAllBytesAsync(filePath, imageBytes);
-                _globalToastProvider.Show("ActionCompleted", null, MessageSeverity.Success);
-            }
-            catch (Exception ex)
-            {
-                _globalToastProvider.Show("Error", ex.Message, MessageSeverity.Error);
-            }
+            await File.WriteAllBytesAsync(filePath, imageBytes);
+            _globalToastProvider.Show("ActionCompleted", filePath, MessageSeverity.Success);
+        }
+        catch (Exception ex)
+        {
+            _globalToastProvider.Show("Error", ex.Message, MessageSeverity.Error);
+        }
+    }
+
+    private async void OpenAlbumArtFolderButton_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            await _launcherProvider.LaunchFolderPathAsync(
+                PathHelper.GetSaveFolder(SaveLocationKind.AlbumArt));
+        }
+        catch (Exception ex)
+        {
+            _globalToastProvider.Show("Error", ex.Message, MessageSeverity.Error);
+        }
     }
 
     private async void CopyAlbumArtButton_Click(object sender, RoutedEventArgs e)
@@ -931,6 +1081,11 @@ public sealed partial class NowPlayingPage : BasePage,
         StopLockedHoverTracking();
         WeakReferenceMessenger.Default.UnregisterAll(this, GsmtcMessageToken.BuiltIn);
         _layoutChangedDebouncer.Dispose();
+        NowPlayingCanvas.RecordingAborted -= OnRecordingAborted;
+
+        // 窗口关闭时自动结束录制并保存已录内容
+        if (_lyricsWindowStatus != null && _recordingService.IsRecordingTarget(_lyricsWindowStatus))
+            _ = HandleStopRecordingAsync(showToast: false);
     }
 
     private void DynamicLayoutGrid_Loaded(object sender, RoutedEventArgs e)

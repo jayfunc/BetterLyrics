@@ -183,7 +183,7 @@
   <data name="HostWindowMusicGalleryButtonToolTip.Content" xml:space="preserve"><value>แกลเลอรีเพลง</value></data>
   <data name="HostWindowSettingsButtonToolTip.Content" xml:space="preserve"><value>การตั้งค่า</value></data>
   <data name="ImportPlaylistSuccessfully" xml:space="preserve"><value>นำเข้าเพลย์ลิสต์เรียบร้อยแล้ว</value></data>
-  <data name="ImportSettingsFailed" xml:space="preserve"><value>นำเข้าไฟล์การตั้งค่าไม่สำเร็จ การตั้งค่าของแอปยังคงเดิม</value></data>
+  <data name="ImportSettingsFailed" xml:space="preserve"><value>นำเข้าข้อมูลแอปไม่สำเร็จ ข้อมูลปัจจุบันยังไม่เปลี่ยนแปลง</value></data>
   <data name="ImportSettingsSuccess" xml:space="preserve"><value>นำเข้าเรียบร้อยแล้ว</value></data>
   <data name="LastFMAuthFailed" xml:space="preserve"><value>การอนุญาตไม่สำเร็จ โปรดลองอีกครั้ง</value></data>
   <data name="LastFMCredentialsRequired" xml:space="preserve"><value>จำเป็นต้องมี API Key และ Shared Secret ของ Last.fm</value></data>
@@ -528,7 +528,7 @@
   <data name="SettingsPageLyricsLayer.Header" xml:space="preserve"><value>เนื้อเพลง</value></data>
   <data name="SettingsPageBlurAmount.Header" xml:space="preserve"><value>ระดับความเบลอ</value></data>
   <data name="SettingsPageBottom.Content" xml:space="preserve"><value>ด้านล่าง</value></data>
-  <data name="SettingsPageCache.Description" xml:space="preserve"><value>รวมไฟล์ Log และแคชเนื้อเพลงออนไลน์</value></data>
+  <data name="SettingsPageCache.Description" xml:space="preserve"><value>รวมบันทึก แคชเนื้อเพลง และแคชปกอัลบั้ม</value></data>
   <data name="SettingsPageCache.Header" xml:space="preserve"><value>แคช</value></data>
   <data name="SettingsPageCenter.Content" xml:space="preserve"><value>กึ่งกลาง</value></data>
   <data name="SettingsPageCheckShortcut.Content" xml:space="preserve"><value>ตรวจสอบทางลัด</value></data>
@@ -590,7 +590,7 @@
   <data name="SettingsPageEnvColorSampleWallpaper.Content" xml:space="preserve"><value>วอลเปเปอร์</value></data>
   <data name="SettingsPageExitOnGalleryWindowClosed.Header" xml:space="preserve"><value>ออกจากแอปเมื่อปิดหน้าต่างแกลเลอรีเพลง</value></data>
   <data name="SettingsPageExitOnLyricsWindowClosed.Header" xml:space="preserve"><value>ออกจากแอปเมื่อปิดหน้าต่างเนื้อเพลง</value></data>
-  <data name="SettingsPageExportSettingsButton.Content" xml:space="preserve"><value>ส่งออกการตั้งค่า</value></data>
+  <data name="SettingsPageExportSettingsButton.Content" xml:space="preserve"><value>ส่งออกข้อมูล</value></data>
   <data name="SettingsPageFan.Header" xml:space="preserve"><value>เนื้อเพลงรูปพัด</value></data>
   <data name="SettingsPageFluidLayer.Header" xml:space="preserve"><value>เลเยอร์ของเหลว</value></data>
   <data name="SettingsPageFluidOverlayStatic.Header" xml:space="preserve"><value>โหมดคงที่</value></data>
@@ -608,8 +608,8 @@
   <data name="SettingsPageHoldDragSort.Content" xml:space="preserve"><value>กดค้างที่นี่แล้วลากเพื่อจัดเรียง</value></data>
   <data name="SettingsPageImageSwitchType.Header" xml:space="preserve"><value>แอนิเมชันการเปลี่ยนปกอัลบั้ม</value></data>
   <data name="SettingsPageImport.Content" xml:space="preserve"><value>นำเข้า</value></data>
-  <data name="SettingsPageImportSettingsButton.Content" xml:space="preserve"><value>นำเข้าการตั้งค่า</value></data>
-  <data name="SettingsPageImportSettingsInfo.Message" xml:space="preserve"><value>แอปจะรีสตาร์ทโดยอัตโนมัติหลังจากนำเข้าสำเร็จ</value></data>
+  <data name="SettingsPageImportSettingsButton.Content" xml:space="preserve"><value>นำเข้าข้อมูล</value></data>
+  <data name="SettingsPageImportSettingsInfo.Message" xml:space="preserve"><value>ข้อมูลแอปจะถูกแทนที่ แอปจะรีสตาร์ทอัตโนมัติหลังนำเข้า</value></data>
   <data name="SettingsPageJapanese.Header" xml:space="preserve"><value>โรมาจิ</value></data>
   <data name="SettingsPageJyutping.Header" xml:space="preserve"><value>ยูทพิง</value></data>
   <data name="SettingsPageKeepNowPlayingBarInteractive.Header" xml:space="preserve"><value>ให้แถบควบคุมสื่อยังโต้ตอบได้เมื่อล็อกอยู่</value></data>
@@ -770,8 +770,8 @@
   <data name="SettingsPageServerTestButton.Content" xml:space="preserve"><value>ทดสอบเซิร์ฟเวอร์</value></data>
   <data name="SettingsPageServerTestFailedInfo" xml:space="preserve"><value>การทดสอบเซิร์ฟเวอร์ไม่สำเร็จ</value></data>
   <data name="SettingsPageServerTestSuccessInfo" xml:space="preserve"><value>การทดสอบเซิร์ฟเวอร์สำเร็จ</value></data>
-  <data name="SettingsPageSettings.Header" xml:space="preserve"><value>การตั้งค่า</value></data>
-  <data name="SettingsPageSettingsManager.Header" xml:space="preserve"><value>ตัวจัดการการตั้งค่า</value></data>
+  <data name="SettingsPageSettings.Header" xml:space="preserve"><value>ข้อมูลแอป</value></data>
+  <data name="SettingsPageSettingsManager.Header" xml:space="preserve"><value>สำรองและกู้คืน</value></data>
   <data name="SettingsPageShadowIntensity.Header" xml:space="preserve"><value>ความเข้มของเงา</value></data>
   <data name="SettingsPageShareHub.Content" xml:space="preserve"><value>เรียกดูศูนย์แชร์ออนไลน์</value></data>
   <data name="SettingsPageShortcut.Text" xml:space="preserve"><value>ทางลัด</value></data>
@@ -1207,8 +1207,8 @@
   <data name="SettingsPageColorGradeTemperature.Header" xml:space="preserve"><value>อุณหภูมิสี</value></data>
   <data name="SettingsPageFilmDust.Header" xml:space="preserve"><value>ฝุ่นและรอยขีดข่วน</value></data>
   <data name="SettingsPageFilmGateWeave.Header" xml:space="preserve"><value>การสั่นของเฟรม</value></data>
-  <data name="ImportSettingsConfirmTitle" xml:space="preserve"><value>นำเข้าการตั้งค่าหรือไม่</value></data>
-  <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>ไฟล์ที่นำเข้าจะเขียนทับการตั้งค่าและข้อมูลปัจจุบัน และแอปจะรีสตาร์ท ดำเนินการต่อหรือไม่</value></data>
+  <data name="ImportSettingsConfirmTitle" xml:space="preserve"><value>นำเข้าข้อมูลแอปหรือไม่</value></data>
+  <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>ไฟล์ที่นำเข้าจะเขียนทับข้อมูลแอปปัจจุบัน (การตั้งค่า ฐานข้อมูล ปลั๊กอิน และภาพที่บันทึกไว้) และแอปจะรีสตาร์ท ดำเนินการต่อหรือไม่</value></data>
   <data name="PluginUninstallConfirmTitle" xml:space="preserve"><value>ถอนการติดตั้งปลั๊กอิน "{0}" หรือไม่</value></data>
   <data name="PluginUninstallConfirmDescription" xml:space="preserve"><value>ปลั๊กอินจะถูกลบและแอปจะรีสตาร์ท</value></data>
   <data name="MemoryReaderConfigImportConfirmTitle" xml:space="preserve"><value>นำเข้าการกำหนดค่าตัวอ่านหน่วยความจำหรือไม่</value></data>
@@ -1219,4 +1219,22 @@
   <data name="EmptyQueueConfirmDescription" xml:space="preserve"><value>แทร็กทั้งหมดในคิวจะถูกลบและการเล่นจะหยุดลง</value></data>
   <data name="MediaFieldCorrectionResetConfirmTitle" xml:space="preserve"><value>คืนค่ากฎเริ่มต้นหรือไม่</value></data>
   <data name="MediaFieldCorrectionResetConfirmDescription" xml:space="preserve"><value>กฎที่คุณกำหนดเองจะถูกแทนที่ด้วยค่าเริ่มต้นที่มีมาในตัว</value></data>
+  <data name="LyricsWindowSettingsControlRecord.Text" xml:space="preserve"><value>การบันทึก</value></data>
+  <data name="LyricsWindowSettingsControlStartRecording.Text" xml:space="preserve"><value>เริ่มบันทึก</value></data>
+  <data name="LyricsWindowSettingsControlStopRecording.Text" xml:space="preserve"><value>หยุดบันทึก</value></data>
+  <data name="LyricsWindowSettingsControlRecordIncludeAudio.Text" xml:space="preserve"><value>รวมเสียงระบบ</value></data>
+  <data name="LyricsWindowRecordingStarted" xml:space="preserve"><value>เริ่มบันทึกแล้ว</value></data>
+  <data name="LyricsWindowRecordingSaved" xml:space="preserve"><value>บันทึกวิดีโอแล้ว</value></data>
+  <data name="LyricsWindowRecordingBusy" xml:space="preserve"><value>หน้าต่างเนื้อเพลงอื่นกำลังบันทึกอยู่</value></data>
+  <data name="LyricsWindowRecordingBadge.Text" xml:space="preserve"><value>REC</value></data>
+  <data name="LyricsWindowRecordingAudioUnavailable" xml:space="preserve"><value>ไม่พบอุปกรณ์เสียงแบบลูปแบ็ก จะบันทึกวิดีโอแบบไม่มีเสียง</value></data>
+  <data name="LyricsWindowRecordingNoWindow" xml:space="preserve"><value>ไม่มีหน้าต่างเนื้อเพลงที่มองเห็นเพื่อบันทึก</value></data>
+  <data name="LyricsWindowRecordingPointToWindow" xml:space="preserve"><value>เลื่อนเคอร์เซอร์ไปที่หน้าต่างเนื้อเพลงที่ต้องการบันทึก</value></data>
+  <data name="LyricsWindowSettingsControlOpenScreenshotFolder.Text" xml:space="preserve"><value>เปิดโฟลเดอร์ภาพหน้าจอ</value></data>
+  <data name="LyricsWindowSettingsControlOpenRecordingsFolder.Text" xml:space="preserve"><value>เปิดโฟลเดอร์วิดีโอที่บันทึก</value></data>
+  <data name="LyricsWindowSettingsControlSaveScreenshotAs.Text" xml:space="preserve"><value>บันทึกภาพหน้าจอเป็น…</value></data>
+  <data name="SettingsPageLyricsWindowRecordingHotKey.Header" xml:space="preserve"><value>ปุ่มลัดการบันทึก</value></data>
+  <data name="NowPlayingPageOpenAlbumArtFolder.Content" xml:space="preserve"><value>เปิดโฟลเดอร์ปกอัลบั้ม</value></data>
+  <data name="LyricsSharePageOpenSharedImagesFolder.Content" xml:space="preserve"><value>เปิดโฟลเดอร์รูปที่แชร์</value></data>
+  <data name="SettingsPageSettings.Description" xml:space="preserve"><value>การตั้งค่า ฐานข้อมูล ปลั๊กอิน และภาพที่บันทึกไว้</value></data>
 </root>

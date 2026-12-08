@@ -67,10 +67,13 @@
         <PackageReference Include="Ude.NetStandard" Version="1.2.0" />
         <PackageReference Include="Vanara.PInvoke.DwmApi" Version="5.0.8" />
         <PackageReference Include="Vanara.PInvoke.Gdi32" Version="5.0.8" />
+        <PackageReference Include="Vanara.PInvoke.Kernel32" Version="5.0.8" />
+        <PackageReference Include="Vanara.PInvoke.Ole" Version="5.0.8" />
         <PackageReference Include="Vanara.PInvoke.Shell32" Version="5.0.8" />
         <PackageReference Include="Vanara.PInvoke.User32" Version="5.0.8" />
         <PackageReference Include="Vanara.Windows.Shell" Version="5.0.8" />
         <PackageReference Include="Vortice.Direct3D11" Version="3.8.3" />
+        <PackageReference Include="Vortice.MediaFoundation" Version="3.8.3" />
         <PackageReference Include="WinUIEx" Version="2.9.3" />
     </ItemGroup>
     <ItemGroup>

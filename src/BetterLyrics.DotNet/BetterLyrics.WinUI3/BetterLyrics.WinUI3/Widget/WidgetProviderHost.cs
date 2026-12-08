@@ -1,7 +1,7 @@
 using BetterLyrics.WinUI3.Logging;
 using System;
-using System.Runtime.InteropServices;
 using System.Threading;
+using Vanara.PInvoke;
 
 namespace BetterLyrics.WinUI3.Widget;
 
@@ -12,10 +12,6 @@ namespace BetterLyrics.WinUI3.Widget;
 internal static class WidgetProviderHost
 {
     public static readonly Guid Clsid = new("9C1F2E7A-6B4D-4E8A-9F52-3D7C1A8B5E64");
-
-    private const uint ClsctxLocalServer = 0x4;
-    private const uint RegclsMultipleUse = 0x1;
-    private const uint CoInitMultithreaded = 0x0;
 
     public static int Run()
     {
@@ -61,16 +57,17 @@ internal static class WidgetProviderHost
 
     private static int RunServer()
     {
-        var initResult = CoInitializeEx(IntPtr.Zero, CoInitMultithreaded);
-        if (initResult < 0) Marshal.ThrowExceptionForHR(initResult);
+        var initResult = Ole32.CoInitializeEx(IntPtr.Zero, Ole32.COINIT.COINIT_MULTITHREADED);
+        initResult.ThrowIfFailed();
 
         try
         {
             Serilog.Log.Information("Starting the BetterLyrics widget provider (COM activation).");
 
             var factory = new WidgetProviderFactory<WidgetProvider>();
-            var hr = CoRegisterClassObject(Clsid, factory, ClsctxLocalServer, RegclsMultipleUse, out var cookie);
-            if (hr < 0) Marshal.ThrowExceptionForHR(hr);
+            var hr = Ole32.CoRegisterClassObject(Clsid, factory,
+                Ole32.CLSCTX.CLSCTX_LOCAL_SERVER, Ole32.REGCLS.REGCLS_MULTIPLEUSE, out var cookie);
+            hr.ThrowIfFailed();
 
             try
             {
@@ -78,7 +75,7 @@ internal static class WidgetProviderHost
             }
             finally
             {
-                CoRevokeClassObject(cookie);
+                _ = Ole32.CoRevokeClassObject(cookie);
                 GC.KeepAlive(factory);
             }
 
@@ -87,24 +84,7 @@ internal static class WidgetProviderHost
         }
         finally
         {
-            CoUninitialize();
+            Ole32.CoUninitialize();
         }
     }
-
-    [DllImport("ole32.dll")]
-    private static extern int CoInitializeEx(IntPtr pvReserved, uint dwCoInit);
-
-    [DllImport("ole32.dll")]
-    private static extern void CoUninitialize();
-
-    [DllImport("ole32.dll")]
-    private static extern int CoRegisterClassObject(
-        [MarshalAs(UnmanagedType.LPStruct)] Guid rclsid,
-        [MarshalAs(UnmanagedType.IUnknown)] object pUnk,
-        uint dwClsContext,
-        uint flags,
-        out uint lpdwRegister);
-
-    [DllImport("ole32.dll")]
-    private static extern int CoRevokeClassObject(uint dwRegister);
 }

@@ -3,7 +3,7 @@ using Microsoft.Extensions.Logging;
 
 namespace BetterLyrics.Core.Helpers;
 
-public class AsyncPoller : IDisposable
+public partial class AsyncPoller : IDisposable
 {
     private static ILogger<AsyncPoller>? Logger
     {

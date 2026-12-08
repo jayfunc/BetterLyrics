@@ -183,7 +183,7 @@
   <data name="HostWindowMusicGalleryButtonToolTip.Content" xml:space="preserve"><value>音樂庫</value></data>
   <data name="HostWindowSettingsButtonToolTip.Content" xml:space="preserve"><value>設定</value></data>
   <data name="ImportPlaylistSuccessfully" xml:space="preserve"><value>已成功匯入播放清單</value></data>
-  <data name="ImportSettingsFailed" xml:space="preserve"><value>設定檔案匯入失敗，應用程式設定維持不變。</value></data>
+  <data name="ImportSettingsFailed" xml:space="preserve"><value>應用程式資料匯入失敗，目前資料維持不變。</value></data>
   <data name="ImportSettingsSuccess" xml:space="preserve"><value>匯入成功</value></data>
   <data name="LastFMAuthFailed" xml:space="preserve"><value>授權失敗，請再試一次。</value></data>
   <data name="LastFMCredentialsRequired" xml:space="preserve"><value>需要填寫 Last.fm API Key 與 Shared Secret</value></data>
@@ -353,6 +353,7 @@
   <data name="LyricsSharePageGroupTracesOfTime" xml:space="preserve"><value>時光印記</value></data>
   <data name="LyricsSharePageImageQuality.Text" xml:space="preserve"><value>影像品質</value></data>
   <data name="LyricsSharePageSaveImage.Content" xml:space="preserve"><value>儲存影像</value></data>
+  <data name="LyricsSharePageOpenSharedImagesFolder.Content" xml:space="preserve"><value>開啟分享圖資料夾</value></data>
   <data name="LyricsSharePageSelectLyricsTitle.Text" xml:space="preserve"><value>選取歌詞</value></data>
   <data name="LyricsSharePageStyleAncientBook" xml:space="preserve"><value>古籍</value></data>
   <data name="LyricsSharePageStyleBambooSlips" xml:space="preserve"><value>竹簡</value></data>
@@ -381,7 +382,23 @@
   <data name="LyricsWindowSettingsControlShare.Text" xml:space="preserve"><value>匯出</value></data>
   <data name="LyricsWindowSettingsControlScreenshot.Text" xml:space="preserve"><value>截圖</value></data>
   <data name="LyricsWindowSettingsControlSaveScreenshot.Text" xml:space="preserve"><value>儲存截圖</value></data>
+  <data name="LyricsWindowSettingsControlSaveScreenshotAs.Text" xml:space="preserve"><value>截圖另存為…</value></data>
   <data name="LyricsWindowSettingsControlCopyScreenshot.Text" xml:space="preserve"><value>複製截圖</value></data>
+  <data name="LyricsWindowSettingsControlOpenScreenshotFolder.Text" xml:space="preserve"><value>開啟截圖資料夾</value></data>
+  <data name="LyricsWindowSettingsControlOpenRecordingsFolder.Text" xml:space="preserve"><value>開啟錄影資料夾</value></data>
+  <data name="NowPlayingPageOpenAlbumArtFolder.Content" xml:space="preserve"><value>開啟封面資料夾</value></data>
+  <data name="LyricsWindowSettingsControlRecord.Text" xml:space="preserve"><value>錄影</value></data>
+  <data name="LyricsWindowSettingsControlStartRecording.Text" xml:space="preserve"><value>開始錄製</value></data>
+  <data name="LyricsWindowSettingsControlStopRecording.Text" xml:space="preserve"><value>停止錄製</value></data>
+  <data name="LyricsWindowSettingsControlRecordIncludeAudio.Text" xml:space="preserve"><value>包含系統聲音</value></data>
+  <data name="LyricsWindowRecordingStarted" xml:space="preserve"><value>已開始錄製</value></data>
+  <data name="LyricsWindowRecordingAudioUnavailable" xml:space="preserve"><value>沒有可用的回環音訊裝置，將錄製無聲影片</value></data>
+  <data name="LyricsWindowRecordingSaved" xml:space="preserve"><value>錄影已儲存</value></data>
+  <data name="LyricsWindowRecordingBusy" xml:space="preserve"><value>另一個歌詞視窗正在錄影</value></data>
+  <data name="LyricsWindowRecordingNoWindow" xml:space="preserve"><value>沒有可錄製的歌詞視窗</value></data>
+  <data name="LyricsWindowRecordingPointToWindow" xml:space="preserve"><value>請先將游標移到要錄製的歌詞視窗上</value></data>
+  <data name="SettingsPageLyricsWindowRecordingHotKey.Header" xml:space="preserve"><value>錄影快速鍵</value></data>
+  <data name="LyricsWindowRecordingBadge.Text" xml:space="preserve"><value>REC</value></data>
   <data name="LyricsWindowSwitchButtonToolTip.Content" xml:space="preserve"><value>歌詞視窗切換器</value></data>
   <data name="LyricsWindowSwitchWindowHelp.Text" xml:space="preserve"><value>前往「設定」新增更多模式</value></data>
   <data name="LyricsWindowSwitchWindowTitle" xml:space="preserve"><value>歌詞視窗切換器</value></data>
@@ -528,7 +545,7 @@
   <data name="SettingsPageLyricsLayer.Header" xml:space="preserve"><value>歌詞</value></data>
   <data name="SettingsPageBlurAmount.Header" xml:space="preserve"><value>模糊強度</value></data>
   <data name="SettingsPageBottom.Content" xml:space="preserve"><value>底部</value></data>
-  <data name="SettingsPageCache.Description" xml:space="preserve"><value>包含記錄檔與線上歌詞快取</value></data>
+  <data name="SettingsPageCache.Description" xml:space="preserve"><value>包含記錄檔、歌詞快取與專輯封面快取</value></data>
   <data name="SettingsPageCache.Header" xml:space="preserve"><value>快取</value></data>
   <data name="SettingsPageCenter.Content" xml:space="preserve"><value>置中</value></data>
   <data name="SettingsPageCheckShortcut.Content" xml:space="preserve"><value>檢查快速鍵</value></data>
@@ -590,7 +607,7 @@
   <data name="SettingsPageEnvColorSampleWallpaper.Content" xml:space="preserve"><value>桌布</value></data>
   <data name="SettingsPageExitOnGalleryWindowClosed.Header" xml:space="preserve"><value>音樂庫視窗關閉時結束應用程式</value></data>
   <data name="SettingsPageExitOnLyricsWindowClosed.Header" xml:space="preserve"><value>歌詞視窗關閉時結束應用程式</value></data>
-  <data name="SettingsPageExportSettingsButton.Content" xml:space="preserve"><value>匯出設定</value></data>
+  <data name="SettingsPageExportSettingsButton.Content" xml:space="preserve"><value>匯出資料</value></data>
   <data name="SettingsPageFan.Header" xml:space="preserve"><value>扇形歌詞</value></data>
   <data name="SettingsPageFluidLayer.Header" xml:space="preserve"><value>流體圖層</value></data>
   <data name="SettingsPageFluidOverlayStatic.Header" xml:space="preserve"><value>靜態模式</value></data>
@@ -608,8 +625,8 @@
   <data name="SettingsPageHoldDragSort.Content" xml:space="preserve"><value>按住此處拖曳以排序</value></data>
   <data name="SettingsPageImageSwitchType.Header" xml:space="preserve"><value>專輯封面切換動畫</value></data>
   <data name="SettingsPageImport.Content" xml:space="preserve"><value>匯入</value></data>
-  <data name="SettingsPageImportSettingsButton.Content" xml:space="preserve"><value>匯入設定</value></data>
-  <data name="SettingsPageImportSettingsInfo.Message" xml:space="preserve"><value>匯入成功後應用程式將自動重新啟動</value></data>
+  <data name="SettingsPageImportSettingsButton.Content" xml:space="preserve"><value>匯入資料</value></data>
+  <data name="SettingsPageImportSettingsInfo.Message" xml:space="preserve"><value>匯入成功後應用程式資料將被取代，並自動重新啟動</value></data>
   <data name="SettingsPageJapanese.Header" xml:space="preserve"><value>日語羅馬拼音</value></data>
   <data name="SettingsPageJyutping.Header" xml:space="preserve"><value>粵拼</value></data>
   <data name="SettingsPageKeepNowPlayingBarInteractive.Header" xml:space="preserve"><value>鎖定時保持媒體控制列可互動</value></data>
@@ -770,8 +787,9 @@
   <data name="SettingsPageServerTestButton.Content" xml:space="preserve"><value>測試伺服器</value></data>
   <data name="SettingsPageServerTestFailedInfo" xml:space="preserve"><value>伺服器測試失敗</value></data>
   <data name="SettingsPageServerTestSuccessInfo" xml:space="preserve"><value>伺服器測試成功</value></data>
-  <data name="SettingsPageSettings.Header" xml:space="preserve"><value>設定</value></data>
-  <data name="SettingsPageSettingsManager.Header" xml:space="preserve"><value>設定管理</value></data>
+  <data name="SettingsPageSettings.Header" xml:space="preserve"><value>應用程式資料</value></data>
+  <data name="SettingsPageSettings.Description" xml:space="preserve"><value>包含設定、資料庫、外掛與儲存的截圖/錄影</value></data>
+  <data name="SettingsPageSettingsManager.Header" xml:space="preserve"><value>備份與還原</value></data>
   <data name="SettingsPageShadowIntensity.Header" xml:space="preserve"><value>陰影強度</value></data>
   <data name="SettingsPageShareHub.Content" xml:space="preserve"><value>瀏覽線上分享中心</value></data>
   <data name="SettingsPageShortcut.Text" xml:space="preserve"><value>快速鍵</value></data>
@@ -1207,8 +1225,8 @@
   <data name="SettingsPageColorGradeTemperature.Header" xml:space="preserve"><value>色溫</value></data>
   <data name="SettingsPageFilmDust.Header" xml:space="preserve"><value>灰塵與刮痕</value></data>
   <data name="SettingsPageFilmGateWeave.Header" xml:space="preserve"><value>片門晃動</value></data>
-  <data name="ImportSettingsConfirmTitle" xml:space="preserve"><value>匯入設定？</value></data>
-  <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>匯入的檔案將覆寫目前的設定與資料，應用程式會自動重新啟動。是否繼續？</value></data>
+  <data name="ImportSettingsConfirmTitle" xml:space="preserve"><value>匯入應用程式資料？</value></data>
+  <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>匯入的檔案將覆寫目前的應用程式資料（設定、資料庫、外掛與已儲存的截圖/錄影），應用程式會自動重新啟動。是否繼續？</value></data>
   <data name="PluginUninstallConfirmTitle" xml:space="preserve"><value>解除安裝外掛「{0}」？</value></data>
   <data name="PluginUninstallConfirmDescription" xml:space="preserve"><value>此外掛將被移除，應用程式會自動重新啟動。</value></data>
   <data name="MemoryReaderConfigImportConfirmTitle" xml:space="preserve"><value>匯入記憶體讀取器設定？</value></data>

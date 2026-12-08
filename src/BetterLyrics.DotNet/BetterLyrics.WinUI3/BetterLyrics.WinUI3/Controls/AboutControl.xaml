@@ -417,6 +417,15 @@
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
+
+                        <TextBlock
+                            Margin="0,32,0,0"
+                            HorizontalAlignment="Center"
+                            FontSize="14"
+                            Foreground="White"
+                            Text="{x:Bind ViewModel.PurchasedUsersText}"
+                            TextAlignment="Center"
+                            TextWrapping="Wrap" />
                         <!--  Special Thanks & Info  -->
                         <StackPanel
                             Margin="0,160,0,120"

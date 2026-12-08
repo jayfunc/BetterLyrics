@@ -200,8 +200,37 @@
                                                         </MenuFlyoutSubItem>
                                                         <MenuFlyoutItem x:Uid="LyricsWindowSettingsControlShare" Click="ShareMenuFlyoutItem_Click" />
                                                         <MenuFlyoutSubItem x:Uid="LyricsWindowSettingsControlScreenshot" Tag="Screenshot">
-                                                            <MenuFlyoutItem x:Uid="LyricsWindowSettingsControlSaveScreenshot" Click="SaveScreenshotMenuFlyoutItem_Click" />
-                                                            <MenuFlyoutItem x:Uid="LyricsWindowSettingsControlCopyScreenshot" Click="CopyScreenshotMenuFlyoutItem_Click" />
+                                                            <MenuFlyoutItem
+                                                                x:Uid="LyricsWindowSettingsControlSaveScreenshot"
+                                                                Click="SaveScreenshotMenuFlyoutItem_Click"
+                                                                Tag="ScreenshotCapture" />
+                                                            <MenuFlyoutItem
+                                                                x:Uid="LyricsWindowSettingsControlSaveScreenshotAs"
+                                                                Click="SaveScreenshotAsMenuFlyoutItem_Click"
+                                                                Tag="ScreenshotCapture" />
+                                                            <MenuFlyoutItem
+                                                                x:Uid="LyricsWindowSettingsControlCopyScreenshot"
+                                                                Click="CopyScreenshotMenuFlyoutItem_Click"
+                                                                Tag="ScreenshotCapture" />
+                                                            <MenuFlyoutItem
+                                                                x:Uid="LyricsWindowSettingsControlOpenScreenshotFolder"
+                                                                Click="OpenScreenshotFolderMenuFlyoutItem_Click"
+                                                                Tag="ScreenshotOpen" />
+                                                        </MenuFlyoutSubItem>
+                                                        <MenuFlyoutSubItem x:Uid="LyricsWindowSettingsControlRecord" Tag="Record">
+                                                            <MenuFlyoutItem
+                                                                x:Uid="LyricsWindowSettingsControlStartRecording"
+                                                                Click="RecordToggleMenuFlyoutItem_Click"
+                                                                Tag="RecordToggle" />
+                                                            <ToggleMenuFlyoutItem
+                                                                x:Uid="LyricsWindowSettingsControlRecordIncludeAudio"
+                                                                Click="RecordIncludeAudioMenuFlyoutItem_Click"
+                                                                IsChecked="True"
+                                                                Tag="RecordIncludeAudio" />
+                                                            <MenuFlyoutItem
+                                                                x:Uid="LyricsWindowSettingsControlOpenRecordingsFolder"
+                                                                Click="OpenRecordingsFolderMenuFlyoutItem_Click"
+                                                                Tag="RecordOpen" />
                                                         </MenuFlyoutSubItem>
                                                         <MenuFlyoutItem
                                                             x:Uid="SettingsPageDelete"

@@ -38,6 +38,9 @@ public partial class AboutControlViewModel : ObservableObject, ITransientViewMod
     public ObservableCollection<Contributor> Contributors { get; set; } = new();
     public ObservableCollection<Donor> Donors { get; set; } = new();
 
+    /// <summary>Displayed as its own centered line after the donor grid.</summary>
+    public string PurchasedUsersText => _localizationService.GetLocalizedString("SettingsPageUserWhoPurchased");
+
     public AboutControlViewModel(ISettingsService settingsService, ILyricsCacheService lyricsCacheService,
         IAppUpdateService appUpdateService, ILocalizationService localizationService,
         IGlobalToastProvider globalToastProvider, IWindowManagerProvider windowManagerProvider,
@@ -103,9 +106,6 @@ public partial class AboutControlViewModel : ObservableObject, ITransientViewMod
                     PatronName = parts[1].Trim('"', ' ')
                 });
         }
-
-        Donors.Add(new Donor
-        { PatronName = _localizationService.GetLocalizedString("SettingsPageUserWhoPurchased") });
     }
 
     [RelayCommand]
@@ -213,7 +213,19 @@ public partial class AboutControlViewModel : ObservableObject, ITransientViewMod
 
         DirectoryHelper.DeleteAllFiles(PathHelper.LogDirectory);
         DirectoryHelper.DeleteAllFiles(PathHelper.LyricsCacheDirectory);
-        DirectoryHelper.DeleteAllFiles(PathHelper.iTunesAlbumArtCacheDirectory);
+
+        // 清理所有来源的封面缓存，避免只清掉 iTunes 一家
+        foreach (var albumArtCacheDirectory in new[]
+                 {
+                     PathHelper.LocalAlbumArtCacheDirectory,
+                     PathHelper.iTunesAlbumArtCacheDirectory,
+                     PathHelper.KugouAlbumArtCacheDirectory,
+                     PathHelper.NeteaseAlbumArtCacheDirectory,
+                     PathHelper.LastFmAlbumArtCacheDirectory
+                 })
+        {
+            DirectoryHelper.DeleteAllFiles(albumArtCacheDirectory);
+        }
 
         _logger.LogInformation("Application cache files cleared.");
         _globalToastProvider.Show("ActionCompleted", null, MessageSeverity.Success);

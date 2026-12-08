@@ -54,6 +54,9 @@ public partial class GeneralSettings : ObservableObject
     public partial List<string> PreviousSongShortcut { get; set; } = new() { "Ctrl", "Alt", "Left" };
 
     [ObservableProperty]
+    public partial List<string> LyricsWindowRecordingShortcut { get; set; } = new() { "Ctrl", "Alt", "R" };
+
+    [ObservableProperty]
     public partial bool MultiNowPlayingWindowMode { get; set; } = false;
 
     [ObservableProperty]
@@ -112,6 +115,9 @@ public partial class GeneralSettings : ObservableObject
 
     partial void OnPreviousSongShortcutChanged(List<string> value) =>
         WeakReferenceMessenger.Default.Send(new GlobalShortcutChangedMessage(ShortcutId.PreviousSong, value));
+
+    partial void OnLyricsWindowRecordingShortcutChanged(List<string> value) =>
+        WeakReferenceMessenger.Default.Send(new GlobalShortcutChangedMessage(ShortcutId.LyricsWindowRecordingToggle, value));
 
     partial void OnMultiNowPlayingWindowModeChanged(bool value) =>
         WeakReferenceMessenger.Default.Send(new MultiNowPlayingWindowModeChangedMessage(value));

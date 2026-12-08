@@ -9,7 +9,7 @@ namespace BetterLyrics.Core.Implementations.Services;
 /// <summary>
 /// Singleton Service
 /// </summary>
-public sealed class MonitorBindingService : IMonitorBindingService, IDisposable
+public sealed partial class MonitorBindingService : IMonitorBindingService, IDisposable
 {
     private readonly ISettingsService _settingsService;
     private readonly IMonitorProvider _monitorProvider;

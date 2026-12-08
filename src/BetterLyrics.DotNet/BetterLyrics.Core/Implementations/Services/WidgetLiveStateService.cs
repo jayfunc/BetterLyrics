@@ -16,7 +16,7 @@ namespace BetterLyrics.Core.Implementations.Services;
 /// <summary>
 /// Singleton Service
 /// </summary>
-public class WidgetLiveStateService : IWidgetLiveStateService, IDisposable
+public partial class WidgetLiveStateService : IWidgetLiveStateService, IDisposable
 {
     private readonly IGsmtcService _gsmtcService;
     private readonly ISettingsService _settingsService;

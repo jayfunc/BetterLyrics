@@ -11,7 +11,7 @@ namespace BetterLyrics.Core.Implementations.Services;
 /// <summary>
 /// Singleton Service
 /// </summary>
-public class PlaybackStateService : IPlaybackStateService, IDisposable
+public partial class PlaybackStateService : IPlaybackStateService, IDisposable
 {
     private readonly IDatabaseService _databaseService;
     private readonly ISettingsService _settingsService;

@@ -88,6 +88,14 @@
                                     <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" Glyph="&#xE8C8;" />
                                 </AppBarButton.Icon>
                             </AppBarButton>
+                            <AppBarButton Click="OpenAlbumArtFolderButton_Click">
+                                <ToolTipService.ToolTip>
+                                    <ToolTip x:Uid="NowPlayingPageOpenAlbumArtFolder" />
+                                </ToolTipService.ToolTip>
+                                <AppBarButton.Icon>
+                                    <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" Glyph="&#xE838;" />
+                                </AppBarButton.Icon>
+                            </AppBarButton>
                         </CommandBarFlyout.PrimaryCommands>
                     </CommandBarFlyout>
                 </Grid.ContextFlyout>
@@ -98,7 +106,10 @@
                     NaturalSize="{x:Bind NowPlayingCanvas.AlbumArtNaturalSize, Mode=OneWay}" />
             </Grid>
 
-            <Grid x:Name="SongTitleContainer" SizeChanged="SongInfoContainer_SizeChanged" Visibility="Collapsed">
+            <Grid
+                x:Name="SongTitleContainer"
+                SizeChanged="SongInfoContainer_SizeChanged"
+                Visibility="Collapsed">
                 <!--  由 NowPlayingCanvas 以 Win2D 绘制；此 TextBlock 仅用于占位测量与无障碍  -->
                 <TextBlock
                     x:Name="TitleTextBlock"
@@ -109,7 +120,10 @@
                     TextTrimming="None" />
             </Grid>
 
-            <Grid x:Name="SongArtistContainer" SizeChanged="SongInfoContainer_SizeChanged" Visibility="Collapsed">
+            <Grid
+                x:Name="SongArtistContainer"
+                SizeChanged="SongInfoContainer_SizeChanged"
+                Visibility="Collapsed">
                 <TextBlock
                     x:Name="ArtistsTextBlock"
                     Padding="2,0"
@@ -119,7 +133,10 @@
                     TextTrimming="None" />
             </Grid>
 
-            <Grid x:Name="SongAlbumContainer" SizeChanged="SongInfoContainer_SizeChanged" Visibility="Collapsed">
+            <Grid
+                x:Name="SongAlbumContainer"
+                SizeChanged="SongInfoContainer_SizeChanged"
+                Visibility="Collapsed">
                 <TextBlock
                     x:Name="AlbumTextBlock"
                     Padding="2,0"
@@ -145,6 +162,28 @@
             </Grid>
 
         </Grid>
+
+        <Border
+            x:Name="RecordingIndicator"
+            Margin="12"
+            Padding="8,4"
+            HorizontalAlignment="Right"
+            VerticalAlignment="Top"
+            Background="#B3000000"
+            CornerRadius="4"
+            IsHitTestVisible="False"
+            Visibility="Collapsed">
+            <StackPanel Orientation="Horizontal" Spacing="6">
+                <Ellipse
+                    Width="8"
+                    Height="8"
+                    Fill="#FFFF3B30" />
+                <TextBlock
+                    x:Uid="LyricsWindowRecordingBadge"
+                    FontSize="12"
+                    Foreground="White" />
+            </StackPanel>
+        </Border>
 
     </Grid>
 </views:BasePage>

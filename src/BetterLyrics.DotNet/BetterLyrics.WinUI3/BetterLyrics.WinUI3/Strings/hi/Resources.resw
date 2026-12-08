@@ -183,7 +183,7 @@
   <data name="HostWindowMusicGalleryButtonToolTip.Content" xml:space="preserve"><value>संगीत गैलरी</value></data>
   <data name="HostWindowSettingsButtonToolTip.Content" xml:space="preserve"><value>सेटिंग्स</value></data>
   <data name="ImportPlaylistSuccessfully" xml:space="preserve"><value>प्लेलिस्ट आयात हो गई</value></data>
-  <data name="ImportSettingsFailed" xml:space="preserve"><value>सेटिंग्स फ़ाइल आयात नहीं हो सकी; ऐप की सेटिंग्स अपरिवर्तित रहीं।</value></data>
+  <data name="ImportSettingsFailed" xml:space="preserve"><value>ऐप डेटा आयात विफल रहा; वर्तमान डेटा अपरिवर्तित रहेगा।</value></data>
   <data name="ImportSettingsSuccess" xml:space="preserve"><value>आयात सफल</value></data>
   <data name="LastFMAuthFailed" xml:space="preserve"><value>प्राधिकरण विफल रहा, कृपया पुनः प्रयास करें।</value></data>
   <data name="LastFMCredentialsRequired" xml:space="preserve"><value>Last.fm API कुंजी और साझा गोपनीय कोड आवश्यक हैं</value></data>
@@ -528,7 +528,7 @@
   <data name="SettingsPageLyricsLayer.Header" xml:space="preserve"><value>बोल</value></data>
   <data name="SettingsPageBlurAmount.Header" xml:space="preserve"><value>धुंधलापन मात्रा</value></data>
   <data name="SettingsPageBottom.Content" xml:space="preserve"><value>नीचे</value></data>
-  <data name="SettingsPageCache.Description" xml:space="preserve"><value>लॉग फ़ाइलें और ऑनलाइन बोल कैश शामिल हैं</value></data>
+  <data name="SettingsPageCache.Description" xml:space="preserve"><value>लॉग, गीत-पाठ कैश और आल्बम आर्ट कैश शामिल हैं</value></data>
   <data name="SettingsPageCache.Header" xml:space="preserve"><value>कैश</value></data>
   <data name="SettingsPageCenter.Content" xml:space="preserve"><value>केंद्र</value></data>
   <data name="SettingsPageCheckShortcut.Content" xml:space="preserve"><value>शॉर्टकट जाँचें</value></data>
@@ -590,7 +590,7 @@
   <data name="SettingsPageEnvColorSampleWallpaper.Content" xml:space="preserve"><value>वॉलपेपर</value></data>
   <data name="SettingsPageExitOnGalleryWindowClosed.Header" xml:space="preserve"><value>संगीत गैलरी विंडो बंद होने पर ऐप से बाहर निकलें</value></data>
   <data name="SettingsPageExitOnLyricsWindowClosed.Header" xml:space="preserve"><value>बोल विंडो बंद होने पर ऐप से बाहर निकलें</value></data>
-  <data name="SettingsPageExportSettingsButton.Content" xml:space="preserve"><value>सेटिंग्स निर्यात करें</value></data>
+  <data name="SettingsPageExportSettingsButton.Content" xml:space="preserve"><value>डेटा निर्यात करें</value></data>
   <data name="SettingsPageFan.Header" xml:space="preserve"><value>पंखे के आकार के बोल</value></data>
   <data name="SettingsPageFluidLayer.Header" xml:space="preserve"><value>तरल लेयर</value></data>
   <data name="SettingsPageFluidOverlayStatic.Header" xml:space="preserve"><value>स्थैतिक मोड</value></data>
@@ -608,8 +608,8 @@
   <data name="SettingsPageHoldDragSort.Content" xml:space="preserve"><value>क्रम बदलने के लिए यहाँ दबाए रखें और खींचें</value></data>
   <data name="SettingsPageImageSwitchType.Header" xml:space="preserve"><value>एल्बम कवर बदलने का एनिमेशन</value></data>
   <data name="SettingsPageImport.Content" xml:space="preserve"><value>आयात करें</value></data>
-  <data name="SettingsPageImportSettingsButton.Content" xml:space="preserve"><value>सेटिंग्स आयात करें</value></data>
-  <data name="SettingsPageImportSettingsInfo.Message" xml:space="preserve"><value>सफल आयात के बाद ऐप स्वतः पुनः आरंभ हो जाएगा</value></data>
+  <data name="SettingsPageImportSettingsButton.Content" xml:space="preserve"><value>डेटा आयात करें</value></data>
+  <data name="SettingsPageImportSettingsInfo.Message" xml:space="preserve"><value>ऐप डेटा बदल दिया जाएगा; आयात के बाद ऐप स्वतः पुनः आरंभ होगा</value></data>
   <data name="SettingsPageJapanese.Header" xml:space="preserve"><value>रोमाजी</value></data>
   <data name="SettingsPageJyutping.Header" xml:space="preserve"><value>यूटपिंग</value></data>
   <data name="SettingsPageKeepNowPlayingBarInteractive.Header" xml:space="preserve"><value>लॉक होने पर मीडिया नियंत्रण बार को इंटरैक्टिव रखें</value></data>
@@ -770,8 +770,8 @@
   <data name="SettingsPageServerTestButton.Content" xml:space="preserve"><value>सर्वर जाँचें</value></data>
   <data name="SettingsPageServerTestFailedInfo" xml:space="preserve"><value>सर्वर जाँच विफल</value></data>
   <data name="SettingsPageServerTestSuccessInfo" xml:space="preserve"><value>सर्वर जाँच सफल</value></data>
-  <data name="SettingsPageSettings.Header" xml:space="preserve"><value>सेटिंग्स</value></data>
-  <data name="SettingsPageSettingsManager.Header" xml:space="preserve"><value>सेटिंग्स प्रबंधक</value></data>
+  <data name="SettingsPageSettings.Header" xml:space="preserve"><value>ऐप डेटा</value></data>
+  <data name="SettingsPageSettingsManager.Header" xml:space="preserve"><value>बैकअप और पुनर्स्थापना</value></data>
   <data name="SettingsPageShadowIntensity.Header" xml:space="preserve"><value>छाया की तीव्रता</value></data>
   <data name="SettingsPageShareHub.Content" xml:space="preserve"><value>ऑनलाइन शेयर हब ब्राउज़ करें</value></data>
   <data name="SettingsPageShortcut.Text" xml:space="preserve"><value>शॉर्टकट</value></data>
@@ -1207,8 +1207,8 @@
   <data name="SettingsPageColorGradeTemperature.Header" xml:space="preserve"><value>तापमान</value></data>
   <data name="SettingsPageFilmDust.Header" xml:space="preserve"><value>धूल और खरोंचें</value></data>
   <data name="SettingsPageFilmGateWeave.Header" xml:space="preserve"><value>गेट वीव</value></data>
-  <data name="ImportSettingsConfirmTitle" xml:space="preserve"><value>सेटिंग्स आयात करें?</value></data>
-  <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>आयातित फ़ाइल आपकी वर्तमान सेटिंग्स और डेटा को अधिलेखित कर देगी, और ऐप पुनः आरंभ हो जाएगा। जारी रखें?</value></data>
+  <data name="ImportSettingsConfirmTitle" xml:space="preserve"><value>ऐप डेटा आयात करें?</value></data>
+  <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>आयातित फ़ाइल आपका वर्तमान ऐप डेटा (सेटिंग्स, डेटाबेस, प्लगइन और सहेजी गई कैप्चर) अधिलेखित कर देगी और ऐप पुनः आरंभ होगा। जारी रखें?</value></data>
   <data name="PluginUninstallConfirmTitle" xml:space="preserve"><value>प्लगइन "{0}" को अनइंस्टॉल करें?</value></data>
   <data name="PluginUninstallConfirmDescription" xml:space="preserve"><value>प्लगइन हटा दिया जाएगा और ऐप पुनः आरंभ हो जाएगा।</value></data>
   <data name="MemoryReaderConfigImportConfirmTitle" xml:space="preserve"><value>मेमोरी रीडर कॉन्फ़िग आयात करें?</value></data>
@@ -1219,4 +1219,22 @@
   <data name="EmptyQueueConfirmDescription" xml:space="preserve"><value>क्यू की सभी ट्रैक हटा दी जाएँगी और प्लेबैक रुक जाएगा।</value></data>
   <data name="MediaFieldCorrectionResetConfirmTitle" xml:space="preserve"><value>डिफ़ॉल्ट नियम पुनर्स्थापित करें?</value></data>
   <data name="MediaFieldCorrectionResetConfirmDescription" xml:space="preserve"><value>आपके कस्टम नियम अंतर्निहित डिफ़ॉल्ट से बदल दिए जाएँगे।</value></data>
+  <data name="LyricsWindowSettingsControlRecord.Text" xml:space="preserve"><value>रिकॉर्डिंग</value></data>
+  <data name="LyricsWindowSettingsControlStartRecording.Text" xml:space="preserve"><value>रिकॉर्डिंग शुरू करें</value></data>
+  <data name="LyricsWindowSettingsControlStopRecording.Text" xml:space="preserve"><value>रिकॉर्डिंग रोकें</value></data>
+  <data name="LyricsWindowSettingsControlRecordIncludeAudio.Text" xml:space="preserve"><value>सिस्टम ऑडियो शामिल करें</value></data>
+  <data name="LyricsWindowRecordingStarted" xml:space="preserve"><value>रिकॉर्डिंग शुरू हुई</value></data>
+  <data name="LyricsWindowRecordingSaved" xml:space="preserve"><value>रिकॉर्डिंग सहेजी गई</value></data>
+  <data name="LyricsWindowRecordingBusy" xml:space="preserve"><value>कोई अन्य गीत-पाठ विंडो पहले से रिकॉर्ड कर रही है</value></data>
+  <data name="LyricsWindowRecordingBadge.Text" xml:space="preserve"><value>REC</value></data>
+  <data name="LyricsWindowRecordingAudioUnavailable" xml:space="preserve"><value>कोई लूपबैक ऑडियो डिवाइस उपलब्ध नहीं है; वीडियो बिना ध्वनि के रिकॉर्ड होगा</value></data>
+  <data name="LyricsWindowRecordingNoWindow" xml:space="preserve"><value>रिकॉर्ड करने के लिए कोई दृश्यमान गीत-पाठ विंडो नहीं है</value></data>
+  <data name="LyricsWindowRecordingPointToWindow" xml:space="preserve"><value>जिस गीत-पाठ विंडो को रिकॉर्ड करना है उस पर कर्सर ले जाएँ</value></data>
+  <data name="LyricsWindowSettingsControlOpenScreenshotFolder.Text" xml:space="preserve"><value>स्क्रीनशॉट फ़ोल्डर खोलें</value></data>
+  <data name="LyricsWindowSettingsControlOpenRecordingsFolder.Text" xml:space="preserve"><value>रिकॉर्डिंग फ़ोल्डर खोलें</value></data>
+  <data name="LyricsWindowSettingsControlSaveScreenshotAs.Text" xml:space="preserve"><value>स्क्रीनशॉट को इस नाम से सहेजें…</value></data>
+  <data name="SettingsPageLyricsWindowRecordingHotKey.Header" xml:space="preserve"><value>रिकॉर्डिंग शॉर्टकट</value></data>
+  <data name="NowPlayingPageOpenAlbumArtFolder.Content" xml:space="preserve"><value>आल्बम आर्ट फ़ोल्डर खोलें</value></data>
+  <data name="LyricsSharePageOpenSharedImagesFolder.Content" xml:space="preserve"><value>साझा छवियाँ फ़ोल्डर खोलें</value></data>
+  <data name="SettingsPageSettings.Description" xml:space="preserve"><value>सेटिंग्स, डेटाबेस, प्लगइन और सहेजी गई कैप्चर</value></data>
 </root>

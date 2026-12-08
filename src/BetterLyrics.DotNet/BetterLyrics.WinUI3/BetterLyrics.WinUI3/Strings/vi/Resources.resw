@@ -183,7 +183,7 @@
   <data name="HostWindowMusicGalleryButtonToolTip.Content" xml:space="preserve"><value>Thư viện nhạc</value></data>
   <data name="HostWindowSettingsButtonToolTip.Content" xml:space="preserve"><value>Cài đặt</value></data>
   <data name="ImportPlaylistSuccessfully" xml:space="preserve"><value>Đã nhập danh sách phát</value></data>
-  <data name="ImportSettingsFailed" xml:space="preserve"><value>Nhập tệp cài đặt thất bại, cài đặt ứng dụng không thay đổi.</value></data>
+  <data name="ImportSettingsFailed" xml:space="preserve"><value>Nhập dữ liệu ứng dụng thất bại; dữ liệu hiện tại không thay đổi.</value></data>
   <data name="ImportSettingsSuccess" xml:space="preserve"><value>Nhập thành công</value></data>
   <data name="LastFMAuthFailed" xml:space="preserve"><value>Ủy quyền thất bại, vui lòng thử lại.</value></data>
   <data name="LastFMCredentialsRequired" xml:space="preserve"><value>Cần có API Key và Shared Secret của Last.fm</value></data>
@@ -528,7 +528,7 @@
   <data name="SettingsPageLyricsLayer.Header" xml:space="preserve"><value>Lời bài hát</value></data>
   <data name="SettingsPageBlurAmount.Header" xml:space="preserve"><value>Mức độ nhòe</value></data>
   <data name="SettingsPageBottom.Content" xml:space="preserve"><value>Dưới</value></data>
-  <data name="SettingsPageCache.Description" xml:space="preserve"><value>Bao gồm tệp nhật ký và bộ nhớ đệm lời bài hát trực tuyến</value></data>
+  <data name="SettingsPageCache.Description" xml:space="preserve"><value>Bao gồm nhật ký, bộ nhớ đệm lời bài hát và bộ nhớ đệm ảnh bìa</value></data>
   <data name="SettingsPageCache.Header" xml:space="preserve"><value>Bộ nhớ đệm</value></data>
   <data name="SettingsPageCenter.Content" xml:space="preserve"><value>Giữa</value></data>
   <data name="SettingsPageCheckShortcut.Content" xml:space="preserve"><value>Kiểm tra phím tắt</value></data>
@@ -590,7 +590,7 @@
   <data name="SettingsPageEnvColorSampleWallpaper.Content" xml:space="preserve"><value>Hình nền</value></data>
   <data name="SettingsPageExitOnGalleryWindowClosed.Header" xml:space="preserve"><value>Thoát ứng dụng khi đóng cửa sổ thư viện nhạc</value></data>
   <data name="SettingsPageExitOnLyricsWindowClosed.Header" xml:space="preserve"><value>Thoát ứng dụng khi đóng cửa sổ lời bài hát</value></data>
-  <data name="SettingsPageExportSettingsButton.Content" xml:space="preserve"><value>Xuất cài đặt</value></data>
+  <data name="SettingsPageExportSettingsButton.Content" xml:space="preserve"><value>Xuất dữ liệu</value></data>
   <data name="SettingsPageFan.Header" xml:space="preserve"><value>Lời bài hát hình quạt</value></data>
   <data name="SettingsPageFluidLayer.Header" xml:space="preserve"><value>Lớp chất lỏng</value></data>
   <data name="SettingsPageFluidOverlayStatic.Header" xml:space="preserve"><value>Chế độ tĩnh</value></data>
@@ -608,8 +608,8 @@
   <data name="SettingsPageHoldDragSort.Content" xml:space="preserve"><value>Nhấn giữ tại đây và kéo để sắp xếp</value></data>
   <data name="SettingsPageImageSwitchType.Header" xml:space="preserve"><value>Hoạt ảnh chuyển ảnh bìa album</value></data>
   <data name="SettingsPageImport.Content" xml:space="preserve"><value>Nhập</value></data>
-  <data name="SettingsPageImportSettingsButton.Content" xml:space="preserve"><value>Nhập cài đặt</value></data>
-  <data name="SettingsPageImportSettingsInfo.Message" xml:space="preserve"><value>Ứng dụng sẽ tự động khởi động lại sau khi nhập thành công</value></data>
+  <data name="SettingsPageImportSettingsButton.Content" xml:space="preserve"><value>Nhập dữ liệu</value></data>
+  <data name="SettingsPageImportSettingsInfo.Message" xml:space="preserve"><value>Dữ liệu ứng dụng sẽ bị thay thế; ứng dụng sẽ tự động khởi động lại sau khi nhập</value></data>
   <data name="SettingsPageJapanese.Header" xml:space="preserve"><value>Romaji</value></data>
   <data name="SettingsPageJyutping.Header" xml:space="preserve"><value>Việt bính</value></data>
   <data name="SettingsPageKeepNowPlayingBarInteractive.Header" xml:space="preserve"><value>Giữ thanh điều khiển phương tiện có thể tương tác khi khóa</value></data>
@@ -770,8 +770,8 @@
   <data name="SettingsPageServerTestButton.Content" xml:space="preserve"><value>Kiểm tra máy chủ</value></data>
   <data name="SettingsPageServerTestFailedInfo" xml:space="preserve"><value>Kiểm tra máy chủ thất bại</value></data>
   <data name="SettingsPageServerTestSuccessInfo" xml:space="preserve"><value>Kiểm tra máy chủ thành công</value></data>
-  <data name="SettingsPageSettings.Header" xml:space="preserve"><value>Cài đặt</value></data>
-  <data name="SettingsPageSettingsManager.Header" xml:space="preserve"><value>Trình quản lý cài đặt</value></data>
+  <data name="SettingsPageSettings.Header" xml:space="preserve"><value>Dữ liệu ứng dụng</value></data>
+  <data name="SettingsPageSettingsManager.Header" xml:space="preserve"><value>Sao lưu và khôi phục</value></data>
   <data name="SettingsPageShadowIntensity.Header" xml:space="preserve"><value>Cường độ bóng đổ</value></data>
   <data name="SettingsPageShareHub.Content" xml:space="preserve"><value>Duyệt trung tâm chia sẻ trực tuyến</value></data>
   <data name="SettingsPageShortcut.Text" xml:space="preserve"><value>Phím tắt</value></data>
@@ -1207,8 +1207,8 @@
   <data name="SettingsPageColorGradeTemperature.Header" xml:space="preserve"><value>Nhiệt độ màu</value></data>
   <data name="SettingsPageFilmDust.Header" xml:space="preserve"><value>Bụi và vết xước</value></data>
   <data name="SettingsPageFilmGateWeave.Header" xml:space="preserve"><value>Rung khung hình</value></data>
-  <data name="ImportSettingsConfirmTitle" xml:space="preserve"><value>Nhập cài đặt?</value></data>
-  <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>Tệp được nhập sẽ ghi đè cài đặt và dữ liệu hiện tại, ứng dụng sẽ khởi động lại. Tiếp tục?</value></data>
+  <data name="ImportSettingsConfirmTitle" xml:space="preserve"><value>Nhập dữ liệu ứng dụng?</value></data>
+  <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>Tệp được nhập sẽ ghi đè dữ liệu ứng dụng hiện tại (cài đặt, cơ sở dữ liệu, plugin và ảnh đã lưu) và ứng dụng sẽ khởi động lại. Tiếp tục?</value></data>
   <data name="PluginUninstallConfirmTitle" xml:space="preserve"><value>Gỡ cài đặt tiện ích "{0}"?</value></data>
   <data name="PluginUninstallConfirmDescription" xml:space="preserve"><value>Tiện ích sẽ bị xóa và ứng dụng sẽ khởi động lại.</value></data>
   <data name="MemoryReaderConfigImportConfirmTitle" xml:space="preserve"><value>Nhập cấu hình trình đọc bộ nhớ?</value></data>
@@ -1219,4 +1219,22 @@
   <data name="EmptyQueueConfirmDescription" xml:space="preserve"><value>Tất cả bài trong hàng đợi sẽ bị xóa và phát nhạc sẽ dừng.</value></data>
   <data name="MediaFieldCorrectionResetConfirmTitle" xml:space="preserve"><value>Khôi phục quy tắc mặc định?</value></data>
   <data name="MediaFieldCorrectionResetConfirmDescription" xml:space="preserve"><value>Quy tắc tùy chỉnh của bạn sẽ được thay thế bằng mặc định tích hợp.</value></data>
+  <data name="LyricsWindowSettingsControlRecord.Text" xml:space="preserve"><value>Ghi hình</value></data>
+  <data name="LyricsWindowSettingsControlStartRecording.Text" xml:space="preserve"><value>Bắt đầu ghi hình</value></data>
+  <data name="LyricsWindowSettingsControlStopRecording.Text" xml:space="preserve"><value>Dừng ghi hình</value></data>
+  <data name="LyricsWindowSettingsControlRecordIncludeAudio.Text" xml:space="preserve"><value>Bao gồm âm thanh hệ thống</value></data>
+  <data name="LyricsWindowRecordingStarted" xml:space="preserve"><value>Đã bắt đầu ghi hình</value></data>
+  <data name="LyricsWindowRecordingSaved" xml:space="preserve"><value>Đã lưu bản ghi hình</value></data>
+  <data name="LyricsWindowRecordingBusy" xml:space="preserve"><value>Một cửa sổ lời bài hát khác đang ghi hình</value></data>
+  <data name="LyricsWindowRecordingBadge.Text" xml:space="preserve"><value>REC</value></data>
+  <data name="LyricsWindowRecordingAudioUnavailable" xml:space="preserve"><value>Không có thiết bị âm thanh loopback; video sẽ được ghi hình không có tiếng</value></data>
+  <data name="LyricsWindowRecordingNoWindow" xml:space="preserve"><value>Không có cửa sổ lời bài hát nào hiển thị để ghi hình</value></data>
+  <data name="LyricsWindowRecordingPointToWindow" xml:space="preserve"><value>Di chuyển con trỏ đến cửa sổ lời bài hát bạn muốn ghi hình</value></data>
+  <data name="LyricsWindowSettingsControlOpenScreenshotFolder.Text" xml:space="preserve"><value>Mở thư mục ảnh chụp màn hình</value></data>
+  <data name="LyricsWindowSettingsControlOpenRecordingsFolder.Text" xml:space="preserve"><value>Mở thư mục bản ghi hình</value></data>
+  <data name="LyricsWindowSettingsControlSaveScreenshotAs.Text" xml:space="preserve"><value>Lưu ảnh chụp màn hình thành…</value></data>
+  <data name="SettingsPageLyricsWindowRecordingHotKey.Header" xml:space="preserve"><value>Phím tắt ghi hình</value></data>
+  <data name="NowPlayingPageOpenAlbumArtFolder.Content" xml:space="preserve"><value>Mở thư mục ảnh bìa album</value></data>
+  <data name="LyricsSharePageOpenSharedImagesFolder.Content" xml:space="preserve"><value>Mở thư mục hình ảnh đã chia sẻ</value></data>
+  <data name="SettingsPageSettings.Description" xml:space="preserve"><value>Cài đặt, cơ sở dữ liệu, plugin và ảnh đã lưu</value></data>
 </root>

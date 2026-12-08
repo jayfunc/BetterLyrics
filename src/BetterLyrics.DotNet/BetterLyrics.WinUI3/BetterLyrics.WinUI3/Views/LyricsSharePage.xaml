@@ -312,6 +312,15 @@
                         Click="SaveImage_Click"
                         Style="{ThemeResource AccentButtonStyle}" />
                     <Button x:Uid="LyricsSharePageCopyImage" Click="CopyImage_Click" />
+                    <Button Click="OpenSharedImagesFolder_Click">
+                        <ToolTipService.ToolTip>
+                            <ToolTip x:Uid="LyricsSharePageOpenSharedImagesFolder" />
+                        </ToolTipService.ToolTip>
+                        <FontIcon
+                            FontFamily="{StaticResource SegoeFluentIcons}"
+                            FontSize="16"
+                            Glyph="&#xE838;" />
+                    </Button>
                 </StackPanel>
             </Grid>
         </Grid>

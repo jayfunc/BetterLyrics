@@ -223,6 +223,10 @@
                                     <local:ShortcutTextBox Shortcut="{x:Bind ViewModel.AppSettings.GeneralSettings.PreviousSongShortcut, Mode=TwoWay}" />
                                 </controls:SettingsCard>
 
+                                <controls:SettingsCard x:Uid="SettingsPageLyricsWindowRecordingHotKey" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE7C8;}">
+                                    <local:ShortcutTextBox Shortcut="{x:Bind ViewModel.AppSettings.GeneralSettings.LyricsWindowRecordingShortcut, Mode=TwoWay}" />
+                                </controls:SettingsCard>
+
 
                             </StackPanel>
                         </controls:Case>

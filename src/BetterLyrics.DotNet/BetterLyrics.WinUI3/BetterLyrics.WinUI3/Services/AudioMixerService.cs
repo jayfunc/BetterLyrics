@@ -9,7 +9,7 @@ using Vanara.PInvoke;
 
 namespace BetterLyrics.WinUI3.Services;
 
-public class AudioMixerService : IAudioMixerService, IDisposable
+public partial class AudioMixerService : IAudioMixerService, IDisposable
 {
     private readonly ILogger<AudioMixerService> _logger;
 

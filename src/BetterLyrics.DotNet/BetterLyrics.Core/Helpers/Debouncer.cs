@@ -4,7 +4,7 @@ using Microsoft.Extensions.Logging;
 
 namespace BetterLyrics.Core.Helpers;
 
-public class Debouncer : IDisposable
+public partial class Debouncer : IDisposable
 {
     private static ILogger<Debouncer>? Logger
     {

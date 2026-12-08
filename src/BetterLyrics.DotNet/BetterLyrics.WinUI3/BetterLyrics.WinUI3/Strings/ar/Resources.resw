@@ -183,7 +183,7 @@
   <data name="HostWindowMusicGalleryButtonToolTip.Content" xml:space="preserve"><value>معرض الموسيقى</value></data>
   <data name="HostWindowSettingsButtonToolTip.Content" xml:space="preserve"><value>الإعدادات</value></data>
   <data name="ImportPlaylistSuccessfully" xml:space="preserve"><value>تم استيراد قائمة التشغيل</value></data>
-  <data name="ImportSettingsFailed" xml:space="preserve"><value>تعذّر استيراد ملف الإعدادات، وبقيت إعدادات التطبيق دون تغيير.</value></data>
+  <data name="ImportSettingsFailed" xml:space="preserve"><value>فشل استيراد بيانات التطبيق؛ ستبقى البيانات الحالية دون تغيير.</value></data>
   <data name="ImportSettingsSuccess" xml:space="preserve"><value>تم الاستيراد بنجاح</value></data>
   <data name="LastFMAuthFailed" xml:space="preserve"><value>فشلت عملية التفويض، يُرجى المحاولة مرة أخرى.</value></data>
   <data name="LastFMCredentialsRequired" xml:space="preserve"><value>يلزم توفّر مفتاح واجهة برمجة تطبيقات Last.fm وسرّ مشترك</value></data>
@@ -528,7 +528,7 @@
   <data name="SettingsPageLyricsLayer.Header" xml:space="preserve"><value>كلمات الأغنية</value></data>
   <data name="SettingsPageBlurAmount.Header" xml:space="preserve"><value>مقدار التمويه</value></data>
   <data name="SettingsPageBottom.Content" xml:space="preserve"><value>أسفل</value></data>
-  <data name="SettingsPageCache.Description" xml:space="preserve"><value>يتضمّن ملفات السجلات وذاكرة التخزين المؤقت لكلمات الأغاني المتصلة</value></data>
+  <data name="SettingsPageCache.Description" xml:space="preserve"><value>يشمل السجلات وذاكرة الكلمات المؤقتة وذاكرة أغلفة الألبومات المؤقتة</value></data>
   <data name="SettingsPageCache.Header" xml:space="preserve"><value>ذاكرة التخزين المؤقت</value></data>
   <data name="SettingsPageCenter.Content" xml:space="preserve"><value>وسط</value></data>
   <data name="SettingsPageCheckShortcut.Content" xml:space="preserve"><value>التحقق من الاختصار</value></data>
@@ -590,7 +590,7 @@
   <data name="SettingsPageEnvColorSampleWallpaper.Content" xml:space="preserve"><value>خلفية سطح المكتب</value></data>
   <data name="SettingsPageExitOnGalleryWindowClosed.Header" xml:space="preserve"><value>إنهاء التطبيق عند إغلاق نافذة معرض الموسيقى</value></data>
   <data name="SettingsPageExitOnLyricsWindowClosed.Header" xml:space="preserve"><value>إنهاء التطبيق عند إغلاق نافذة الكلمات</value></data>
-  <data name="SettingsPageExportSettingsButton.Content" xml:space="preserve"><value>تصدير الإعدادات</value></data>
+  <data name="SettingsPageExportSettingsButton.Content" xml:space="preserve"><value>تصدير البيانات</value></data>
   <data name="SettingsPageFan.Header" xml:space="preserve"><value>كلمات مروحية</value></data>
   <data name="SettingsPageFluidLayer.Header" xml:space="preserve"><value>طبقة سائلة</value></data>
   <data name="SettingsPageFluidOverlayStatic.Header" xml:space="preserve"><value>الوضع الثابت</value></data>
@@ -608,8 +608,8 @@
   <data name="SettingsPageHoldDragSort.Content" xml:space="preserve"><value>اضغط هنا مطوّلًا واسحب لإعادة الترتيب</value></data>
   <data name="SettingsPageImageSwitchType.Header" xml:space="preserve"><value>حركة تبديل غلاف الألبوم</value></data>
   <data name="SettingsPageImport.Content" xml:space="preserve"><value>استيراد</value></data>
-  <data name="SettingsPageImportSettingsButton.Content" xml:space="preserve"><value>استيراد الإعدادات</value></data>
-  <data name="SettingsPageImportSettingsInfo.Message" xml:space="preserve"><value>سيُعاد تشغيل التطبيق تلقائيًا بعد نجاح الاستيراد</value></data>
+  <data name="SettingsPageImportSettingsButton.Content" xml:space="preserve"><value>استيراد البيانات</value></data>
+  <data name="SettingsPageImportSettingsInfo.Message" xml:space="preserve"><value>سيتم استبدال بيانات التطبيق؛ وسيعيد التطبيق التشغيل تلقائيًا بعد الاستيراد</value></data>
   <data name="SettingsPageJapanese.Header" xml:space="preserve"><value>الروماجي</value></data>
   <data name="SettingsPageJyutping.Header" xml:space="preserve"><value>اليوت بينغ</value></data>
   <data name="SettingsPageKeepNowPlayingBarInteractive.Header" xml:space="preserve"><value>إبقاء شريط التحكم بالوسائط تفاعليًا عند القفل</value></data>
@@ -770,8 +770,8 @@
   <data name="SettingsPageServerTestButton.Content" xml:space="preserve"><value>اختبار الخادم</value></data>
   <data name="SettingsPageServerTestFailedInfo" xml:space="preserve"><value>فشل اختبار الخادم</value></data>
   <data name="SettingsPageServerTestSuccessInfo" xml:space="preserve"><value>نجح اختبار الخادم</value></data>
-  <data name="SettingsPageSettings.Header" xml:space="preserve"><value>الإعدادات</value></data>
-  <data name="SettingsPageSettingsManager.Header" xml:space="preserve"><value>إدارة الإعدادات</value></data>
+  <data name="SettingsPageSettings.Header" xml:space="preserve"><value>بيانات التطبيق</value></data>
+  <data name="SettingsPageSettingsManager.Header" xml:space="preserve"><value>النسخ الاحتياطي والاستعادة</value></data>
   <data name="SettingsPageShadowIntensity.Header" xml:space="preserve"><value>شدة الظل</value></data>
   <data name="SettingsPageShareHub.Content" xml:space="preserve"><value>استعراض مركز المشاركة عبر الإنترنت</value></data>
   <data name="SettingsPageShortcut.Text" xml:space="preserve"><value>الاختصارات</value></data>
@@ -1207,8 +1207,8 @@
   <data name="SettingsPageColorGradeTemperature.Header" xml:space="preserve"><value>حرارة اللون</value></data>
   <data name="SettingsPageFilmDust.Header" xml:space="preserve"><value>الغبار والخدوش</value></data>
   <data name="SettingsPageFilmGateWeave.Header" xml:space="preserve"><value>اهتزاز الإطار</value></data>
-  <data name="ImportSettingsConfirmTitle" xml:space="preserve"><value>استيراد الإعدادات؟</value></data>
-  <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>سيستبدل الملف المستورد إعداداتك وبياناتك الحالية، وسيتم إعادة تشغيل التطبيق. هل تريد المتابعة؟</value></data>
+  <data name="ImportSettingsConfirmTitle" xml:space="preserve"><value>استيراد بيانات التطبيق؟</value></data>
+  <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>سيستبدل الملف المستورد بيانات التطبيق الحالية (الإعدادات وقواعد البيانات والإضافات واللقطات المحفوظة) وسيعيد التطبيق التشغيل. هل تريد المتابعة؟</value></data>
   <data name="PluginUninstallConfirmTitle" xml:space="preserve"><value>إلغاء تثبيت الإضافة "{0}"؟</value></data>
   <data name="PluginUninstallConfirmDescription" xml:space="preserve"><value>ستتم إزالة الإضافة وسيتم إعادة تشغيل التطبيق.</value></data>
   <data name="MemoryReaderConfigImportConfirmTitle" xml:space="preserve"><value>استيراد إعدادات قارئ الذاكرة؟</value></data>
@@ -1219,4 +1219,22 @@
   <data name="EmptyQueueConfirmDescription" xml:space="preserve"><value>ستتم إزالة جميع المقطوعات من قائمة الانتظار وسيتوقف التشغيل.</value></data>
   <data name="MediaFieldCorrectionResetConfirmTitle" xml:space="preserve"><value>استعادة القواعد الافتراضية؟</value></data>
   <data name="MediaFieldCorrectionResetConfirmDescription" xml:space="preserve"><value>سيتم استبدال قواعدك المخصصة بالقواعد الافتراضية المضمنة.</value></data>
+  <data name="LyricsWindowSettingsControlRecord.Text" xml:space="preserve"><value>تسجيل</value></data>
+  <data name="LyricsWindowSettingsControlStartRecording.Text" xml:space="preserve"><value>بدء التسجيل</value></data>
+  <data name="LyricsWindowSettingsControlStopRecording.Text" xml:space="preserve"><value>إيقاف التسجيل</value></data>
+  <data name="LyricsWindowSettingsControlRecordIncludeAudio.Text" xml:space="preserve"><value>تضمين صوت النظام</value></data>
+  <data name="LyricsWindowRecordingStarted" xml:space="preserve"><value>بدأ التسجيل</value></data>
+  <data name="LyricsWindowRecordingSaved" xml:space="preserve"><value>تم حفظ التسجيل</value></data>
+  <data name="LyricsWindowRecordingBusy" xml:space="preserve"><value>نافذة كلمات أخرى تسجل بالفعل</value></data>
+  <data name="LyricsWindowRecordingBadge.Text" xml:space="preserve"><value>REC</value></data>
+  <data name="LyricsWindowRecordingAudioUnavailable" xml:space="preserve"><value>لا يتوفر جهاز صوت استرجاعي؛ سيتم تسجيل الفيديو بدون صوت</value></data>
+  <data name="LyricsWindowRecordingNoWindow" xml:space="preserve"><value>لا توجد نافذة كلمات مرئية للتسجيل</value></data>
+  <data name="LyricsWindowRecordingPointToWindow" xml:space="preserve"><value>حرّك المؤشر فوق نافذة الكلمات التي تريد تسجيلها</value></data>
+  <data name="LyricsWindowSettingsControlOpenScreenshotFolder.Text" xml:space="preserve"><value>فتح مجلد لقطات الشاشة</value></data>
+  <data name="LyricsWindowSettingsControlOpenRecordingsFolder.Text" xml:space="preserve"><value>فتح مجلد التسجيلات</value></data>
+  <data name="LyricsWindowSettingsControlSaveScreenshotAs.Text" xml:space="preserve"><value>حفظ لقطة الشاشة باسم…</value></data>
+  <data name="SettingsPageLyricsWindowRecordingHotKey.Header" xml:space="preserve"><value>اختصار التسجيل</value></data>
+  <data name="NowPlayingPageOpenAlbumArtFolder.Content" xml:space="preserve"><value>فتح مجلد أغلفة الألبومات</value></data>
+  <data name="LyricsSharePageOpenSharedImagesFolder.Content" xml:space="preserve"><value>فتح مجلد الصور المشتركة</value></data>
+  <data name="SettingsPageSettings.Description" xml:space="preserve"><value>الإعدادات وقواعد البيانات والإضافات واللقطات المحفوظة</value></data>
 </root>

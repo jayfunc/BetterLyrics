@@ -183,7 +183,7 @@
   <data name="HostWindowMusicGalleryButtonToolTip.Content" xml:space="preserve"><value>Galeria de músicas</value></data>
   <data name="HostWindowSettingsButtonToolTip.Content" xml:space="preserve"><value>Configurações</value></data>
   <data name="ImportPlaylistSuccessfully" xml:space="preserve"><value>Lista de reprodução importada</value></data>
-  <data name="ImportSettingsFailed" xml:space="preserve"><value>Falha ao importar o arquivo de configurações; as configurações do aplicativo permanecem inalteradas.</value></data>
+  <data name="ImportSettingsFailed" xml:space="preserve"><value>Falha ao importar os dados da aplicação; os dados atuais permanecem inalterados.</value></data>
   <data name="ImportSettingsSuccess" xml:space="preserve"><value>Importação concluída</value></data>
   <data name="LastFMAuthFailed" xml:space="preserve"><value>Falha na autorização. Tente novamente.</value></data>
   <data name="LastFMCredentialsRequired" xml:space="preserve"><value>São necessários uma chave de API e um segredo compartilhado do Last.fm</value></data>
@@ -528,7 +528,7 @@
   <data name="SettingsPageLyricsLayer.Header" xml:space="preserve"><value>Letra</value></data>
   <data name="SettingsPageBlurAmount.Header" xml:space="preserve"><value>Intensidade do desfoque</value></data>
   <data name="SettingsPageBottom.Content" xml:space="preserve"><value>Inferior</value></data>
-  <data name="SettingsPageCache.Description" xml:space="preserve"><value>Inclui arquivos de log e o cache de letras online</value></data>
+  <data name="SettingsPageCache.Description" xml:space="preserve"><value>Inclui registos, cache de letras e cache de capas</value></data>
   <data name="SettingsPageCache.Header" xml:space="preserve"><value>Cache</value></data>
   <data name="SettingsPageCenter.Content" xml:space="preserve"><value>Centro</value></data>
   <data name="SettingsPageCheckShortcut.Content" xml:space="preserve"><value>Verificar o atalho</value></data>
@@ -590,7 +590,7 @@
   <data name="SettingsPageEnvColorSampleWallpaper.Content" xml:space="preserve"><value>Papel de parede</value></data>
   <data name="SettingsPageExitOnGalleryWindowClosed.Header" xml:space="preserve"><value>Sair do aplicativo quando a galeria de músicas for fechada</value></data>
   <data name="SettingsPageExitOnLyricsWindowClosed.Header" xml:space="preserve"><value>Sair do aplicativo quando a janela de letras for fechada</value></data>
-  <data name="SettingsPageExportSettingsButton.Content" xml:space="preserve"><value>Exportar configurações</value></data>
+  <data name="SettingsPageExportSettingsButton.Content" xml:space="preserve"><value>Exportar dados</value></data>
   <data name="SettingsPageFan.Header" xml:space="preserve"><value>Letra em leque</value></data>
   <data name="SettingsPageFluidLayer.Header" xml:space="preserve"><value>Camada fluida</value></data>
   <data name="SettingsPageFluidOverlayStatic.Header" xml:space="preserve"><value>Modo estático</value></data>
@@ -608,8 +608,8 @@
   <data name="SettingsPageHoldDragSort.Content" xml:space="preserve"><value>Mantenha pressionado aqui e arraste para ordenar</value></data>
   <data name="SettingsPageImageSwitchType.Header" xml:space="preserve"><value>Animação de troca de capa</value></data>
   <data name="SettingsPageImport.Content" xml:space="preserve"><value>Importar</value></data>
-  <data name="SettingsPageImportSettingsButton.Content" xml:space="preserve"><value>Importar configurações</value></data>
-  <data name="SettingsPageImportSettingsInfo.Message" xml:space="preserve"><value>O aplicativo será reiniciado automaticamente após uma importação bem-sucedida</value></data>
+  <data name="SettingsPageImportSettingsButton.Content" xml:space="preserve"><value>Importar dados</value></data>
+  <data name="SettingsPageImportSettingsInfo.Message" xml:space="preserve"><value>Os dados da aplicação serão substituídos; a aplicação reinicia automaticamente após a importação</value></data>
   <data name="SettingsPageJapanese.Header" xml:space="preserve"><value>Romaji</value></data>
   <data name="SettingsPageJyutping.Header" xml:space="preserve"><value>Jyutping</value></data>
   <data name="SettingsPageKeepNowPlayingBarInteractive.Header" xml:space="preserve"><value>Manter a barra de controle de mídia interativa quando bloqueada</value></data>
@@ -770,8 +770,8 @@
   <data name="SettingsPageServerTestButton.Content" xml:space="preserve"><value>Testar servidor</value></data>
   <data name="SettingsPageServerTestFailedInfo" xml:space="preserve"><value>Falha no teste do servidor</value></data>
   <data name="SettingsPageServerTestSuccessInfo" xml:space="preserve"><value>Teste do servidor bem-sucedido</value></data>
-  <data name="SettingsPageSettings.Header" xml:space="preserve"><value>Configurações</value></data>
-  <data name="SettingsPageSettingsManager.Header" xml:space="preserve"><value>Gerenciamento de configurações</value></data>
+  <data name="SettingsPageSettings.Header" xml:space="preserve"><value>Dados da aplicação</value></data>
+  <data name="SettingsPageSettingsManager.Header" xml:space="preserve"><value>Cópia de segurança e restauro</value></data>
   <data name="SettingsPageShadowIntensity.Header" xml:space="preserve"><value>Intensidade da sombra</value></data>
   <data name="SettingsPageShareHub.Content" xml:space="preserve"><value>Explorar o hub de compartilhamento online</value></data>
   <data name="SettingsPageShortcut.Text" xml:space="preserve"><value>Atalhos</value></data>
@@ -1207,8 +1207,8 @@
   <data name="SettingsPageColorGradeTemperature.Header" xml:space="preserve"><value>Temperatura</value></data>
   <data name="SettingsPageFilmDust.Header" xml:space="preserve"><value>Poeira e arranhões</value></data>
   <data name="SettingsPageFilmGateWeave.Header" xml:space="preserve"><value>Oscilação de quadro</value></data>
-  <data name="ImportSettingsConfirmTitle" xml:space="preserve"><value>Importar configurações?</value></data>
-  <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>O arquivo importado substituirá as configurações e os dados atuais, e o aplicativo será reiniciado. Continuar?</value></data>
+  <data name="ImportSettingsConfirmTitle" xml:space="preserve"><value>Importar dados da aplicação?</value></data>
+  <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>O ficheiro importado substituirá os dados atuais da aplicação (definições, bases de dados, plugins e capturas guardadas) e a aplicação será reiniciada. Continuar?</value></data>
   <data name="PluginUninstallConfirmTitle" xml:space="preserve"><value>Desinstalar o plug-in "{0}"?</value></data>
   <data name="PluginUninstallConfirmDescription" xml:space="preserve"><value>O plug-in será removido e o aplicativo será reiniciado.</value></data>
   <data name="MemoryReaderConfigImportConfirmTitle" xml:space="preserve"><value>Importar configuração do leitor de memória?</value></data>
@@ -1219,4 +1219,22 @@
   <data name="EmptyQueueConfirmDescription" xml:space="preserve"><value>Todas as faixas da fila serão removidas e a reprodução será interrompida.</value></data>
   <data name="MediaFieldCorrectionResetConfirmTitle" xml:space="preserve"><value>Restaurar as regras padrão?</value></data>
   <data name="MediaFieldCorrectionResetConfirmDescription" xml:space="preserve"><value>Suas regras personalizadas serão substituídas pelas padrão internas.</value></data>
+  <data name="LyricsWindowSettingsControlRecord.Text" xml:space="preserve"><value>Gravação</value></data>
+  <data name="LyricsWindowSettingsControlStartRecording.Text" xml:space="preserve"><value>Iniciar gravação</value></data>
+  <data name="LyricsWindowSettingsControlStopRecording.Text" xml:space="preserve"><value>Parar gravação</value></data>
+  <data name="LyricsWindowSettingsControlRecordIncludeAudio.Text" xml:space="preserve"><value>Incluir áudio do sistema</value></data>
+  <data name="LyricsWindowRecordingStarted" xml:space="preserve"><value>Gravação iniciada</value></data>
+  <data name="LyricsWindowRecordingSaved" xml:space="preserve"><value>Gravação guardada</value></data>
+  <data name="LyricsWindowRecordingBusy" xml:space="preserve"><value>Outra janela de letras já está a gravar</value></data>
+  <data name="LyricsWindowRecordingBadge.Text" xml:space="preserve"><value>REC</value></data>
+  <data name="LyricsWindowRecordingAudioUnavailable" xml:space="preserve"><value>Nenhum dispositivo de áudio de loopback disponível; o vídeo será gravado sem som</value></data>
+  <data name="LyricsWindowRecordingNoWindow" xml:space="preserve"><value>Nenhuma janela de letras visível para gravar</value></data>
+  <data name="LyricsWindowRecordingPointToWindow" xml:space="preserve"><value>Mova o cursor para a janela de letras que pretende gravar</value></data>
+  <data name="LyricsWindowSettingsControlOpenScreenshotFolder.Text" xml:space="preserve"><value>Abrir pasta de capturas de ecrã</value></data>
+  <data name="LyricsWindowSettingsControlOpenRecordingsFolder.Text" xml:space="preserve"><value>Abrir pasta de gravações</value></data>
+  <data name="LyricsWindowSettingsControlSaveScreenshotAs.Text" xml:space="preserve"><value>Guardar captura como…</value></data>
+  <data name="SettingsPageLyricsWindowRecordingHotKey.Header" xml:space="preserve"><value>Atalho de gravação</value></data>
+  <data name="NowPlayingPageOpenAlbumArtFolder.Content" xml:space="preserve"><value>Abrir pasta de capas</value></data>
+  <data name="LyricsSharePageOpenSharedImagesFolder.Content" xml:space="preserve"><value>Abrir pasta de imagens partilhadas</value></data>
+  <data name="SettingsPageSettings.Description" xml:space="preserve"><value>Definições, bases de dados, plugins e capturas guardadas</value></data>
 </root>

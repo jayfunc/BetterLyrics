@@ -18,6 +18,7 @@ using BetterLyrics.WinUI3.Extensions;
 using BetterLyrics.WinUI3.Helpers.Lyrics.LyricsLayoutStrategy;
 using BetterLyrics.WinUI3.Models.Lyrics;
 using BetterLyrics.WinUI3.Providers;
+using BetterLyrics.WinUI3.Recorders;
 using BetterLyrics.WinUI3.Renderer;
 using BetterLyrics.WinUI3.Renderer.LyricsRenderer;
 using BetterLyrics.WinUI3.Renderer.SemanticEffectsRenderer;
@@ -168,6 +169,25 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
     private TaskCompletionSource<InMemoryRandomAccessStream>? _pendingScreenshot;
     private readonly VisualStyleRenderer _visualStyleRenderer = new();
     private readonly CoverBackgroundRenderer _coverRenderer = new();
+
+    private (string Path, bool IncludeAudio, TaskCompletionSource Completion)? _pendingRecording;
+    private readonly object _recordingGate = new();
+    private CanvasVideoRecorder? _videoRecorder;
+    private CanvasRenderTarget? _recordTarget;
+    private long _recordOrigin;
+    private long _recordLastFrame;
+    private bool _recordingAbortSignaled;
+
+    /// <summary>录制在画布内部中止时触发；停止与文件拷贝由页面统一处理。</summary>
+    public event Action? RecordingAborted;
+
+    public string? RecordingError { get; private set; }
+
+    /// <summary>本次录制是否实际带上了回环音频；请求了音频但没有可用设备时为 false。</summary>
+    public bool RecordingAudioEnabled { get; private set; }
+
+    /// <summary>最近一次录制最终落盘的临时文件路径。</summary>
+    public string? LastRecordingPath { get; private set; }
 
     private int _coverReloadVersion;
     private string? _lastAppliedCoverSignature;
@@ -566,6 +586,7 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
             DrawFrame(sender, args.DrawingSession, args.Timing, 1, showOnCanvas: !hdrVisible);
 
         ProcessPendingScreenshot(sender);
+        ProcessRecording(sender);
     }
 
     private void DrawFrame(ICanvasAnimatedControl sender, CanvasDrawingSession ds, CanvasTimingInformation timing,
@@ -748,6 +769,232 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
             stream?.Dispose();
             target?.Dispose();
         }
+    }
+
+    /// <summary>
+    /// Starts an MP4 recording. The encoder is created on the next draw so the canvas
+    /// size and device are current; the returned task completes once recording is live.
+    /// </summary>
+    public Task StartRecordingAsync(string outputPath, bool includeAudio)
+    {
+        TaskCompletionSource completion;
+
+        lock (_recordingGate)
+        {
+            _pendingRecording?.Completion.TrySetCanceled();
+
+            completion = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+            _pendingRecording = (outputPath, includeAudio, completion);
+            _recordingAbortSignaled = false;
+            LastRecordingPath = null;
+        }
+
+        return completion.Task;
+    }
+
+    /// <summary>Stops recording and returns the finalized temporary file, if any.</summary>
+    public async Task<string?> StopRecordingAsync()
+    {
+        CanvasVideoRecorder? recorder;
+
+        // Draw 运行在 Win2D 渲染线程，停止请求来自 UI 线程：取出录制器与离屏目标时与其互斥
+        lock (_recordingGate)
+        {
+            if (_pendingRecording is { } pending)
+            {
+                _pendingRecording = null;
+                pending.Completion.TrySetCanceled();
+            }
+
+            recorder = _videoRecorder;
+            _videoRecorder = null;
+            _recordLastFrame = 0;
+
+            var target = _recordTarget;
+            _recordTarget = null;
+            target?.Dispose();
+        }
+
+        if (recorder == null) return null;
+
+        try
+        {
+            var path = await recorder.StopAsync();
+            RecordingError = recorder.Error;
+            if (path != null) LastRecordingPath = path;
+            return path;
+        }
+        finally
+        {
+            recorder.Dispose();
+        }
+    }
+
+    private void ProcessRecording(ICanvasAnimatedControl sender)
+    {
+        var abort = false;
+        string? abortReason = null;
+
+        lock (_recordingGate)
+        {
+            if (_pendingRecording is { } pending)
+            {
+                try
+                {
+                    InitializeRecording(sender, pending.Path, pending.IncludeAudio);
+                    pending.Completion.TrySetResult();
+                }
+                catch (Exception ex)
+                {
+                    ReleaseRecordingResources();
+                    pending.Completion.TrySetException(ex);
+                    return;
+                }
+
+                _pendingRecording = null;
+            }
+
+            if (_videoRecorder != null)
+            {
+                if (_videoRecorder.HasFailed)
+                {
+                    abort = true;
+                    abortReason = _videoRecorder.Error;
+                }
+                else
+                {
+                    // 窗口帧率可能高于输出帧率，按 60fps 节拍抽帧；0.8 系数吸收绘制间隔抖动
+                    var interval = Stopwatch.Frequency / 60.0 * 0.8;
+                    var now = Stopwatch.GetTimestamp();
+
+                    if (_recordLastFrame == 0 || now - _recordLastFrame >= interval)
+                    {
+                        try
+                        {
+                            using (var ds = _recordTarget!.CreateDrawingSession())
+                            {
+                                ds.Clear(Microsoft.UI.Colors.Black);
+                                DrawRecordingScene(sender, ds);
+                            }
+
+                            var time = (long)((now - _recordOrigin) * (10_000_000.0 / Stopwatch.Frequency));
+                            if (_videoRecorder.SubmitFrame(_recordTarget, time))
+                            {
+                                _recordLastFrame = now;
+                            }
+                            else
+                            {
+                                abort = true;
+                                abortReason = _videoRecorder.Error;
+                            }
+                        }
+                        catch (Exception ex)
+                        {
+                            _videoRecorder.Fail(ex.Message);
+                            abort = true;
+                            abortReason = ex.Message;
+                        }
+                    }
+                }
+            }
+        }
+
+        if (abort) _ = AbortRecordingAsync(abortReason);
+    }
+
+    private void InitializeRecording(ICanvasAnimatedControl sender, string outputPath, bool includeAudio)
+    {
+        var size = sender.Size;
+        if (size.Width <= 0 || size.Height <= 0 || sender.Dpi <= 0)
+            throw new InvalidOperationException("The lyrics canvas has no drawable area.");
+
+        var ratio = sender.Dpi / 96.0;
+        var pixelWidth = Math.Max(2, (int)Math.Round(size.Width * ratio));
+        var pixelHeight = Math.Max(2, (int)Math.Round(size.Height * ratio));
+        pixelWidth &= ~1; // H.264 4:2:0 需要偶数尺寸
+        pixelHeight &= ~1;
+
+        var target = new CanvasRenderTarget(sender,
+            (float)(pixelWidth * 96.0 / sender.Dpi),
+            (float)(pixelHeight * 96.0 / sender.Dpi),
+            sender.Dpi,
+            DirectXPixelFormat.B8G8R8A8UIntNormalized,
+            CanvasAlphaMode.Premultiplied);
+
+        var actualWidth = (int)target.SizeInPixels.Width;
+        var actualHeight = (int)target.SizeInPixels.Height;
+        if (actualWidth <= 0 || actualHeight <= 0 || (actualWidth & 1) != 0 || (actualHeight & 1) != 0)
+        {
+            target.Dispose();
+            throw new InvalidOperationException("The recording canvas size is not encodable.");
+        }
+
+        var recorder = new CanvasVideoRecorder(outputPath, actualWidth, actualHeight, 60, includeAudio);
+        var origin = Stopwatch.GetTimestamp();
+        try
+        {
+            recorder.Start(origin);
+        }
+        catch
+        {
+            recorder.Dispose();
+            target.Dispose();
+            throw;
+        }
+
+        _recordTarget = target;
+        _videoRecorder = recorder;
+        _recordOrigin = origin;
+        _recordLastFrame = 0;
+        RecordingError = null;
+        RecordingAudioEnabled = recorder.AudioEnabled;
+    }
+
+    private void DrawRecordingScene(ICanvasAnimatedControl sender, CanvasDrawingSession ds)
+    {
+        var targetSize = _recordTarget!.Size;
+        var scale = (float)Math.Min(targetSize.Width / sender.Size.Width, targetSize.Height / sender.Size.Height);
+        var offsetX = (float)((targetSize.Width - sender.Size.Width * scale) / 2);
+        var offsetY = (float)((targetSize.Height - sender.Size.Height * scale) / 2);
+
+        ds.Transform = Matrix3x2.CreateScale(scale) * Matrix3x2.CreateTranslation(offsetX, offsetY);
+        DrawScene(sender, ds, 1);
+        ds.Transform = Matrix3x2.Identity;
+    }
+
+    private async Task AbortRecordingAsync(string? reason)
+    {
+        bool signal;
+
+        lock (_recordingGate)
+        {
+            if (_videoRecorder == null && _pendingRecording == null) return;
+
+            signal = !_recordingAbortSignaled;
+            _recordingAbortSignaled = true;
+        }
+
+        try
+        {
+            await StopRecordingAsync();
+        }
+        catch
+        {
+            // 收尾失败时页面会以 RecordingError 反馈
+        }
+
+        RecordingError ??= reason;
+
+        if (signal) RecordingAborted?.Invoke();
+    }
+
+    private void ReleaseRecordingResources()
+    {
+        _recordTarget?.Dispose();
+        _recordTarget = null;
+        _videoRecorder?.Dispose();
+        _videoRecorder = null;
+        _recordLastFrame = 0;
     }
 
     private void Canvas_Update(ICanvasAnimatedControl sender, CanvasAnimatedUpdateEventArgs args)
@@ -1062,6 +1309,10 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
 
     private void Canvas_CreateResources(CanvasAnimatedControl sender, CanvasCreateResourcesEventArgs args)
     {
+        // 设备资源重建会让录制用的离屏目标失效，停止并落盘已录内容
+        if (_videoRecorder != null || _pendingRecording != null)
+            _ = AbortRecordingAsync("The canvas device resources were reset.");
+
         _hdrPresenter?.Reset();
         _compositionRenderer?.Dispose();
         _visualStyleRenderer.ResetDeviceResources();

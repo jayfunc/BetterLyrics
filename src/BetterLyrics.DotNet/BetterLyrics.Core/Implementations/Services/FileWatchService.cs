@@ -13,7 +13,7 @@ namespace BetterLyrics.Core.Implementations.Services;
 /// <summary>
 /// Singleton Service
 /// </summary>
-public class FileWatchService : IDisposable, IFileWatchService,
+public partial class FileWatchService : IDisposable, IFileWatchService,
     IRecipient<MediaFolderRealTimeScanChangedMessage>,
     IRecipient<MediaFolderEnabledChangedMessage>
 {

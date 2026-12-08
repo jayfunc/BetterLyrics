@@ -183,7 +183,7 @@
   <data name="HostWindowMusicGalleryButtonToolTip.Content" xml:space="preserve"><value>Galeri musik</value></data>
   <data name="HostWindowSettingsButtonToolTip.Content" xml:space="preserve"><value>Pengaturan</value></data>
   <data name="ImportPlaylistSuccessfully" xml:space="preserve"><value>Daftar putar berhasil diimpor</value></data>
-  <data name="ImportSettingsFailed" xml:space="preserve"><value>File pengaturan gagal diimpor; pengaturan aplikasi tidak berubah.</value></data>
+  <data name="ImportSettingsFailed" xml:space="preserve"><value>Impor data aplikasi gagal; data saat ini tidak berubah.</value></data>
   <data name="ImportSettingsSuccess" xml:space="preserve"><value>Impor berhasil</value></data>
   <data name="LastFMAuthFailed" xml:space="preserve"><value>Otorisasi gagal, silakan coba lagi.</value></data>
   <data name="LastFMCredentialsRequired" xml:space="preserve"><value>Kunci API dan Shared Secret Last.fm diperlukan</value></data>
@@ -528,7 +528,7 @@
   <data name="SettingsPageLyricsLayer.Header" xml:space="preserve"><value>Lirik</value></data>
   <data name="SettingsPageBlurAmount.Header" xml:space="preserve"><value>Besaran keburaman</value></data>
   <data name="SettingsPageBottom.Content" xml:space="preserve"><value>Bawah</value></data>
-  <data name="SettingsPageCache.Description" xml:space="preserve"><value>Mencakup file log dan cache lirik daring</value></data>
+  <data name="SettingsPageCache.Description" xml:space="preserve"><value>Mencakup log, cache lirik, dan cache sampul album</value></data>
   <data name="SettingsPageCache.Header" xml:space="preserve"><value>Cache</value></data>
   <data name="SettingsPageCenter.Content" xml:space="preserve"><value>Tengah</value></data>
   <data name="SettingsPageCheckShortcut.Content" xml:space="preserve"><value>Periksa pintasan</value></data>
@@ -590,7 +590,7 @@
   <data name="SettingsPageEnvColorSampleWallpaper.Content" xml:space="preserve"><value>Wallpaper</value></data>
   <data name="SettingsPageExitOnGalleryWindowClosed.Header" xml:space="preserve"><value>Keluar dari aplikasi saat jendela galeri musik ditutup</value></data>
   <data name="SettingsPageExitOnLyricsWindowClosed.Header" xml:space="preserve"><value>Keluar dari aplikasi saat jendela lirik ditutup</value></data>
-  <data name="SettingsPageExportSettingsButton.Content" xml:space="preserve"><value>Ekspor pengaturan</value></data>
+  <data name="SettingsPageExportSettingsButton.Content" xml:space="preserve"><value>Ekspor data</value></data>
   <data name="SettingsPageFan.Header" xml:space="preserve"><value>Lirik berbentuk kipas</value></data>
   <data name="SettingsPageFluidLayer.Header" xml:space="preserve"><value>Lapisan cairan</value></data>
   <data name="SettingsPageFluidOverlayStatic.Header" xml:space="preserve"><value>Mode statis</value></data>
@@ -608,8 +608,8 @@
   <data name="SettingsPageHoldDragSort.Content" xml:space="preserve"><value>Tekan dan tahan di sini lalu seret untuk mengurutkan</value></data>
   <data name="SettingsPageImageSwitchType.Header" xml:space="preserve"><value>Animasi pergantian sampul album</value></data>
   <data name="SettingsPageImport.Content" xml:space="preserve"><value>Impor</value></data>
-  <data name="SettingsPageImportSettingsButton.Content" xml:space="preserve"><value>Impor pengaturan</value></data>
-  <data name="SettingsPageImportSettingsInfo.Message" xml:space="preserve"><value>Aplikasi akan dimulai ulang secara otomatis setelah impor berhasil</value></data>
+  <data name="SettingsPageImportSettingsButton.Content" xml:space="preserve"><value>Impor data</value></data>
+  <data name="SettingsPageImportSettingsInfo.Message" xml:space="preserve"><value>Data aplikasi akan diganti; aplikasi akan dimulai ulang otomatis setelah impor</value></data>
   <data name="SettingsPageJapanese.Header" xml:space="preserve"><value>Romaji</value></data>
   <data name="SettingsPageJyutping.Header" xml:space="preserve"><value>Jyutping</value></data>
   <data name="SettingsPageKeepNowPlayingBarInteractive.Header" xml:space="preserve"><value>Jaga bilah kontrol media tetap interaktif saat terkunci</value></data>
@@ -770,8 +770,8 @@
   <data name="SettingsPageServerTestButton.Content" xml:space="preserve"><value>Uji server</value></data>
   <data name="SettingsPageServerTestFailedInfo" xml:space="preserve"><value>Uji server gagal</value></data>
   <data name="SettingsPageServerTestSuccessInfo" xml:space="preserve"><value>Uji server berhasil</value></data>
-  <data name="SettingsPageSettings.Header" xml:space="preserve"><value>Pengaturan</value></data>
-  <data name="SettingsPageSettingsManager.Header" xml:space="preserve"><value>Pengelola pengaturan</value></data>
+  <data name="SettingsPageSettings.Header" xml:space="preserve"><value>Data aplikasi</value></data>
+  <data name="SettingsPageSettingsManager.Header" xml:space="preserve"><value>Cadangkan &amp; pulihkan</value></data>
   <data name="SettingsPageShadowIntensity.Header" xml:space="preserve"><value>Intensitas bayangan</value></data>
   <data name="SettingsPageShareHub.Content" xml:space="preserve"><value>Telusuri pusat berbagi daring</value></data>
   <data name="SettingsPageShortcut.Text" xml:space="preserve"><value>Pintasan</value></data>
@@ -1207,8 +1207,8 @@
   <data name="SettingsPageColorGradeTemperature.Header" xml:space="preserve"><value>Suhu</value></data>
   <data name="SettingsPageFilmDust.Header" xml:space="preserve"><value>Debu dan goresan</value></data>
   <data name="SettingsPageFilmGateWeave.Header" xml:space="preserve"><value>Goyangan bingkai</value></data>
-  <data name="ImportSettingsConfirmTitle" xml:space="preserve"><value>Impor pengaturan?</value></data>
-  <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>File yang diimpor akan menimpa pengaturan dan data Anda saat ini, dan aplikasi akan dimulai ulang. Lanjutkan?</value></data>
+  <data name="ImportSettingsConfirmTitle" xml:space="preserve"><value>Impor data aplikasi?</value></data>
+  <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>Berkas yang diimpor akan menimpa data aplikasi Anda saat ini (pengaturan, basis data, plugin, dan tangkapan yang disimpan), lalu aplikasi akan dimulai ulang. Lanjutkan?</value></data>
   <data name="PluginUninstallConfirmTitle" xml:space="preserve"><value>Uninstal plugin "{0}"?</value></data>
   <data name="PluginUninstallConfirmDescription" xml:space="preserve"><value>Plugin akan dihapus dan aplikasi akan dimulai ulang.</value></data>
   <data name="MemoryReaderConfigImportConfirmTitle" xml:space="preserve"><value>Impor konfigurasi pembaca memori?</value></data>
@@ -1219,4 +1219,22 @@
   <data name="EmptyQueueConfirmDescription" xml:space="preserve"><value>Semua trek dalam antrean akan dihapus dan pemutaran akan berhenti.</value></data>
   <data name="MediaFieldCorrectionResetConfirmTitle" xml:space="preserve"><value>Pulihkan aturan default?</value></data>
   <data name="MediaFieldCorrectionResetConfirmDescription" xml:space="preserve"><value>Aturan kustom Anda akan diganti dengan default bawaan.</value></data>
+  <data name="LyricsWindowSettingsControlRecord.Text" xml:space="preserve"><value>Rekaman</value></data>
+  <data name="LyricsWindowSettingsControlStartRecording.Text" xml:space="preserve"><value>Mulai merekam</value></data>
+  <data name="LyricsWindowSettingsControlStopRecording.Text" xml:space="preserve"><value>Hentikan perekaman</value></data>
+  <data name="LyricsWindowSettingsControlRecordIncludeAudio.Text" xml:space="preserve"><value>Sertakan audio sistem</value></data>
+  <data name="LyricsWindowRecordingStarted" xml:space="preserve"><value>Perekaman dimulai</value></data>
+  <data name="LyricsWindowRecordingSaved" xml:space="preserve"><value>Perekaman disimpan</value></data>
+  <data name="LyricsWindowRecordingBusy" xml:space="preserve"><value>Jendela lirik lain sedang merekam</value></data>
+  <data name="LyricsWindowRecordingBadge.Text" xml:space="preserve"><value>REC</value></data>
+  <data name="LyricsWindowRecordingAudioUnavailable" xml:space="preserve"><value>Tidak ada perangkat audio loopback; video akan direkam tanpa suara</value></data>
+  <data name="LyricsWindowRecordingNoWindow" xml:space="preserve"><value>Tidak ada jendela lirik yang terlihat untuk direkam</value></data>
+  <data name="LyricsWindowRecordingPointToWindow" xml:space="preserve"><value>Arahkan kursor ke jendela lirik yang ingin direkam</value></data>
+  <data name="LyricsWindowSettingsControlOpenScreenshotFolder.Text" xml:space="preserve"><value>Buka folder tangkapan layar</value></data>
+  <data name="LyricsWindowSettingsControlOpenRecordingsFolder.Text" xml:space="preserve"><value>Buka folder rekaman</value></data>
+  <data name="LyricsWindowSettingsControlSaveScreenshotAs.Text" xml:space="preserve"><value>Simpan tangkapan layar sebagai…</value></data>
+  <data name="SettingsPageLyricsWindowRecordingHotKey.Header" xml:space="preserve"><value>Pintasan perekaman</value></data>
+  <data name="NowPlayingPageOpenAlbumArtFolder.Content" xml:space="preserve"><value>Buka folder sampul album</value></data>
+  <data name="LyricsSharePageOpenSharedImagesFolder.Content" xml:space="preserve"><value>Buka folder gambar yang dibagikan</value></data>
+  <data name="SettingsPageSettings.Description" xml:space="preserve"><value>Pengaturan, basis data, plugin, dan tangkapan yang disimpan</value></data>
 </root>

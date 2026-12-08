@@ -1,5 +1,6 @@
 using BetterLyrics.Core.Constants;
 using BetterLyrics.Core.Enums;
+using BetterLyrics.Core.Helpers;
 using BetterLyrics.Core.Interfaces.Providers;
 using BetterLyrics.Core.Models.Lyrics;
 using BetterLyrics.Core.ViewModels;
@@ -25,7 +26,7 @@ public sealed partial class LyricsSharePage : BasePage
 {
     private readonly IGlobalToastProvider _globalToastProvider = Ioc.Default.GetRequiredService<IGlobalToastProvider>();
 
-    private readonly IFilePickerProvider _filePickerProvider = Ioc.Default.GetRequiredService<IFilePickerProvider>();
+    private readonly ILauncherProvider _launcherProvider = Ioc.Default.GetRequiredService<ILauncherProvider>();
 
     public LyricsSharePageViewModel ViewModel => (LyricsSharePageViewModel)DataContext;
 
@@ -66,24 +67,21 @@ public sealed partial class LyricsSharePage : BasePage
             using (var memoryStream =
                    await RenderToStreamAsync(PreviewCard, ImageQualitySlider.Value / 100.0 * 4.0))
             {
-                var (_, filePath) = await _filePickerProvider.PickSaveFileAsync(
-                    new Dictionary<string, IList<string>> { { "PNG Image", new List<string> { ".png" } } },
-                    $"BetterLyrics_{ViewModel.SelectedStyleItem.StyleKey}_{DateTime.Now:yyyyMMdd_HHmmss_fff}.png"
-                    , WindowType.LyricsShareWindow);
+                // 分享图属于“捕获类”内容：直接存到 图片\BetterLyrics
+                var filePath = PathHelper.CreateSaveFilePath(SaveLocationKind.SharedImage,
+                    $"BetterLyrics_{ViewModel.SelectedStyleItem.StyleKey}_{DateTime.Now:yyyyMMdd_HHmmss_fff}",
+                    ".png");
 
-                if (filePath != null)
+                await using (var sourceStream = memoryStream.AsStream())
                 {
-                    await using (var sourceStream = memoryStream.AsStream())
+                    sourceStream.Position = 0;
+                    await using (var fileStream = File.OpenWrite(filePath))
                     {
-                        sourceStream.Position = 0;
-                        await using (var fileStream = File.OpenWrite(filePath))
-                        {
-                            await sourceStream.CopyToAsync(fileStream);
-                        }
+                        await sourceStream.CopyToAsync(fileStream);
                     }
-
-                    _globalToastProvider.Show("ActionCompleted", filePath, MessageSeverity.Success);
                 }
+
+                _globalToastProvider.Show("ActionCompleted", filePath, MessageSeverity.Success);
             }
         }
         catch (Exception ex)
@@ -93,6 +91,19 @@ public sealed partial class LyricsSharePage : BasePage
         finally
         {
             await SetPreviewModeAsync(false);
+        }
+    }
+
+    private async void OpenSharedImagesFolder_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            await _launcherProvider.LaunchFolderPathAsync(
+                PathHelper.GetSaveFolder(SaveLocationKind.SharedImage));
+        }
+        catch (Exception ex)
+        {
+            _globalToastProvider.Show("Error", ex.Message, MessageSeverity.Error);
         }
     }
 

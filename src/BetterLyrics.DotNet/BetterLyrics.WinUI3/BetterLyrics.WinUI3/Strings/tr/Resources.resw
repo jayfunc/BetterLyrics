@@ -183,7 +183,7 @@
   <data name="HostWindowMusicGalleryButtonToolTip.Content" xml:space="preserve"><value>Müzik galerisi</value></data>
   <data name="HostWindowSettingsButtonToolTip.Content" xml:space="preserve"><value>Ayarlar</value></data>
   <data name="ImportPlaylistSuccessfully" xml:space="preserve"><value>Çalma listesi içe aktarıldı</value></data>
-  <data name="ImportSettingsFailed" xml:space="preserve"><value>Ayarlar dosyası içe aktarılamadı, uygulama ayarları değişmedi.</value></data>
+  <data name="ImportSettingsFailed" xml:space="preserve"><value>Uygulama verileri içe aktarılamadı; mevcut veriler değişmedi.</value></data>
   <data name="ImportSettingsSuccess" xml:space="preserve"><value>İçe aktarma başarılı</value></data>
   <data name="LastFMAuthFailed" xml:space="preserve"><value>Yetkilendirme başarısız oldu, lütfen yeniden deneyin.</value></data>
   <data name="LastFMCredentialsRequired" xml:space="preserve"><value>Last.fm API anahtarı ve ortak gizli anahtar gereklidir</value></data>
@@ -528,7 +528,7 @@
   <data name="SettingsPageLyricsLayer.Header" xml:space="preserve"><value>Şarkı sözleri</value></data>
   <data name="SettingsPageBlurAmount.Header" xml:space="preserve"><value>Bulanıklık miktarı</value></data>
   <data name="SettingsPageBottom.Content" xml:space="preserve"><value>Alt</value></data>
-  <data name="SettingsPageCache.Description" xml:space="preserve"><value>Günlük dosyalarını ve çevrimiçi şarkı sözü önbelleğini içerir</value></data>
+  <data name="SettingsPageCache.Description" xml:space="preserve"><value>Günlükler, şarkı sözü önbelleği ve albüm kapağı önbelleğini içerir</value></data>
   <data name="SettingsPageCache.Header" xml:space="preserve"><value>Önbellek</value></data>
   <data name="SettingsPageCenter.Content" xml:space="preserve"><value>Orta</value></data>
   <data name="SettingsPageCheckShortcut.Content" xml:space="preserve"><value>Kısayolu denetle</value></data>
@@ -590,7 +590,7 @@
   <data name="SettingsPageEnvColorSampleWallpaper.Content" xml:space="preserve"><value>Duvar kağıdı</value></data>
   <data name="SettingsPageExitOnGalleryWindowClosed.Header" xml:space="preserve"><value>Müzik galerisi penceresi kapatıldığında uygulamadan çık</value></data>
   <data name="SettingsPageExitOnLyricsWindowClosed.Header" xml:space="preserve"><value>Şarkı sözü penceresi kapatıldığında uygulamadan çık</value></data>
-  <data name="SettingsPageExportSettingsButton.Content" xml:space="preserve"><value>Ayarları dışarı aktar</value></data>
+  <data name="SettingsPageExportSettingsButton.Content" xml:space="preserve"><value>Verileri dışa aktar</value></data>
   <data name="SettingsPageFan.Header" xml:space="preserve"><value>Yelpaze biçimli şarkı sözleri</value></data>
   <data name="SettingsPageFluidLayer.Header" xml:space="preserve"><value>Akışkan katman</value></data>
   <data name="SettingsPageFluidOverlayStatic.Header" xml:space="preserve"><value>Statik mod</value></data>
@@ -608,8 +608,8 @@
   <data name="SettingsPageHoldDragSort.Content" xml:space="preserve"><value>Sıralamak için buradan basılı tutup sürükleyin</value></data>
   <data name="SettingsPageImageSwitchType.Header" xml:space="preserve"><value>Albüm kapağı geçiş animasyonu</value></data>
   <data name="SettingsPageImport.Content" xml:space="preserve"><value>İçe aktar</value></data>
-  <data name="SettingsPageImportSettingsButton.Content" xml:space="preserve"><value>Ayarları içe aktar</value></data>
-  <data name="SettingsPageImportSettingsInfo.Message" xml:space="preserve"><value>İçe aktarma başarılı olduktan sonra uygulama otomatik olarak yeniden başlatılır</value></data>
+  <data name="SettingsPageImportSettingsButton.Content" xml:space="preserve"><value>Verileri içe aktar</value></data>
+  <data name="SettingsPageImportSettingsInfo.Message" xml:space="preserve"><value>Uygulama verileri değiştirilecek; içe aktarmadan sonra uygulama otomatik yeniden başlayacak</value></data>
   <data name="SettingsPageJapanese.Header" xml:space="preserve"><value>Romaji</value></data>
   <data name="SettingsPageJyutping.Header" xml:space="preserve"><value>Jyutping</value></data>
   <data name="SettingsPageKeepNowPlayingBarInteractive.Header" xml:space="preserve"><value>Kilitliyken medya denetim çubuğunu etkileşimli tut</value></data>
@@ -770,8 +770,8 @@
   <data name="SettingsPageServerTestButton.Content" xml:space="preserve"><value>Sunucuyu sına</value></data>
   <data name="SettingsPageServerTestFailedInfo" xml:space="preserve"><value>Sunucu sınaması başarısız</value></data>
   <data name="SettingsPageServerTestSuccessInfo" xml:space="preserve"><value>Sunucu sınaması başarılı</value></data>
-  <data name="SettingsPageSettings.Header" xml:space="preserve"><value>Ayarlar</value></data>
-  <data name="SettingsPageSettingsManager.Header" xml:space="preserve"><value>Ayarlar yöneticisi</value></data>
+  <data name="SettingsPageSettings.Header" xml:space="preserve"><value>Uygulama verileri</value></data>
+  <data name="SettingsPageSettingsManager.Header" xml:space="preserve"><value>Yedekle ve geri yükle</value></data>
   <data name="SettingsPageShadowIntensity.Header" xml:space="preserve"><value>Gölge yoğunluğu</value></data>
   <data name="SettingsPageShareHub.Content" xml:space="preserve"><value>Çevrimiçi paylaşım merkezine göz at</value></data>
   <data name="SettingsPageShortcut.Text" xml:space="preserve"><value>Kısayollar</value></data>
@@ -1207,8 +1207,8 @@
   <data name="SettingsPageColorGradeTemperature.Header" xml:space="preserve"><value>Sıcaklık</value></data>
   <data name="SettingsPageFilmDust.Header" xml:space="preserve"><value>Toz ve çizikler</value></data>
   <data name="SettingsPageFilmGateWeave.Header" xml:space="preserve"><value>Kare titremesi</value></data>
-  <data name="ImportSettingsConfirmTitle" xml:space="preserve"><value>Ayarlar içe aktarılsın mı?</value></data>
-  <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>İçe aktarılan dosya mevcut ayarlarınızın ve verilerinizin üzerine yazacak ve uygulama yeniden başlatılacak. Devam edilsin mi?</value></data>
+  <data name="ImportSettingsConfirmTitle" xml:space="preserve"><value>Uygulama verileri içe aktarılsın mı?</value></data>
+  <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>İçe aktarılan dosya mevcut uygulama verilerinizin (ayarlar, veritabanları, eklentiler ve kaydedilen görüntüler) üzerine yazacak ve uygulama yeniden başlayacak. Devam edilsin mi?</value></data>
   <data name="PluginUninstallConfirmTitle" xml:space="preserve"><value>"{0}" eklentisi kaldırılsın mı?</value></data>
   <data name="PluginUninstallConfirmDescription" xml:space="preserve"><value>Eklenti kaldırılacak ve uygulama yeniden başlatılacak.</value></data>
   <data name="MemoryReaderConfigImportConfirmTitle" xml:space="preserve"><value>Bellek okuyucu yapılandırması içe aktarılsın mı?</value></data>
@@ -1219,4 +1219,22 @@
   <data name="EmptyQueueConfirmDescription" xml:space="preserve"><value>Kuyruktaki tüm parçalar kaldırılacak ve oynatma duracak.</value></data>
   <data name="MediaFieldCorrectionResetConfirmTitle" xml:space="preserve"><value>Varsayılan kurallar geri yüklensin mi?</value></data>
   <data name="MediaFieldCorrectionResetConfirmDescription" xml:space="preserve"><value>Özel kurallarınız yerleşik varsayılanlarla değiştirilecek.</value></data>
+  <data name="LyricsWindowSettingsControlRecord.Text" xml:space="preserve"><value>Kayıt</value></data>
+  <data name="LyricsWindowSettingsControlStartRecording.Text" xml:space="preserve"><value>Kaydı başlat</value></data>
+  <data name="LyricsWindowSettingsControlStopRecording.Text" xml:space="preserve"><value>Kaydı durdur</value></data>
+  <data name="LyricsWindowSettingsControlRecordIncludeAudio.Text" xml:space="preserve"><value>Sistem sesini dahil et</value></data>
+  <data name="LyricsWindowRecordingStarted" xml:space="preserve"><value>Kayıt başladı</value></data>
+  <data name="LyricsWindowRecordingSaved" xml:space="preserve"><value>Kayıt kaydedildi</value></data>
+  <data name="LyricsWindowRecordingBusy" xml:space="preserve"><value>Başka bir şarkı sözü penceresi zaten kayıt yapıyor</value></data>
+  <data name="LyricsWindowRecordingBadge.Text" xml:space="preserve"><value>REC</value></data>
+  <data name="LyricsWindowRecordingAudioUnavailable" xml:space="preserve"><value>Geri döngü ses cihazı yok; video sessiz kaydedilecek</value></data>
+  <data name="LyricsWindowRecordingNoWindow" xml:space="preserve"><value>Kaydedilecek görünür bir şarkı sözü penceresi yok</value></data>
+  <data name="LyricsWindowRecordingPointToWindow" xml:space="preserve"><value>İmleci kaydetmek istediğiniz şarkı sözü penceresine getirin</value></data>
+  <data name="LyricsWindowSettingsControlOpenScreenshotFolder.Text" xml:space="preserve"><value>Ekran görüntüleri klasörünü aç</value></data>
+  <data name="LyricsWindowSettingsControlOpenRecordingsFolder.Text" xml:space="preserve"><value>Kayıtlar klasörünü aç</value></data>
+  <data name="LyricsWindowSettingsControlSaveScreenshotAs.Text" xml:space="preserve"><value>Ekran görüntüsünü farklı kaydet…</value></data>
+  <data name="SettingsPageLyricsWindowRecordingHotKey.Header" xml:space="preserve"><value>Kayıt kısayolu</value></data>
+  <data name="NowPlayingPageOpenAlbumArtFolder.Content" xml:space="preserve"><value>Albüm kapağı klasörünü aç</value></data>
+  <data name="LyricsSharePageOpenSharedImagesFolder.Content" xml:space="preserve"><value>Paylaşılan görüntüler klasörünü aç</value></data>
+  <data name="SettingsPageSettings.Description" xml:space="preserve"><value>Ayarlar, veritabanları, eklentiler ve kaydedilen görüntüler</value></data>
 </root>

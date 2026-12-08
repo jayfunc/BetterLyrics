@@ -8,7 +8,7 @@ namespace BetterLyrics.Core.Implementations.Services;
 /// <summary>
 /// Singleton Service
 /// </summary>
-public class DatabaseService : IDatabaseService, IDisposable
+public partial class DatabaseService : IDatabaseService, IDisposable
 {
     private readonly ILogger<DatabaseService> _logger;
 

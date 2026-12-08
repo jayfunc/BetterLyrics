@@ -3,7 +3,7 @@ using LiteDB;
 
 namespace BetterLyrics.Core.Tests.Implementations;
 
-internal sealed class TestDatabaseService : IDatabaseService, IDisposable
+internal sealed partial class TestDatabaseService : IDatabaseService, IDisposable
 {
     private readonly LiteDatabase _database;
 

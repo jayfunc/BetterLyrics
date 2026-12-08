@@ -183,7 +183,7 @@
   <data name="HostWindowMusicGalleryButtonToolTip.Content" xml:space="preserve"><value>ミュージック ギャラリー</value></data>
   <data name="HostWindowSettingsButtonToolTip.Content" xml:space="preserve"><value>設定</value></data>
   <data name="ImportPlaylistSuccessfully" xml:space="preserve"><value>プレイリストをインポートしました</value></data>
-  <data name="ImportSettingsFailed" xml:space="preserve"><value>設定ファイルのインポートに失敗しました。アプリの設定は変更されていません。</value></data>
+  <data name="ImportSettingsFailed" xml:space="preserve"><value>アプリのデータのインポートに失敗しました。現在のデータは変更されていません。</value></data>
   <data name="ImportSettingsSuccess" xml:space="preserve"><value>インポートしました</value></data>
   <data name="LastFMAuthFailed" xml:space="preserve"><value>認証に失敗しました。もう一度お試しください。</value></data>
   <data name="LastFMCredentialsRequired" xml:space="preserve"><value>Last.fm の API キーと Shared Secret が必要です</value></data>
@@ -528,7 +528,7 @@
   <data name="SettingsPageLyricsLayer.Header" xml:space="preserve"><value>歌詞</value></data>
   <data name="SettingsPageBlurAmount.Header" xml:space="preserve"><value>ぼかしの強さ</value></data>
   <data name="SettingsPageBottom.Content" xml:space="preserve"><value>下</value></data>
-  <data name="SettingsPageCache.Description" xml:space="preserve"><value>ログ ファイルとオンライン歌詞キャッシュが含まれます</value></data>
+  <data name="SettingsPageCache.Description" xml:space="preserve"><value>ログ、歌詞キャッシュ、ジャケットキャッシュが含まれます</value></data>
   <data name="SettingsPageCache.Header" xml:space="preserve"><value>キャッシュ</value></data>
   <data name="SettingsPageCenter.Content" xml:space="preserve"><value>中央</value></data>
   <data name="SettingsPageCheckShortcut.Content" xml:space="preserve"><value>ショートカットを確認</value></data>
@@ -590,7 +590,7 @@
   <data name="SettingsPageEnvColorSampleWallpaper.Content" xml:space="preserve"><value>壁紙</value></data>
   <data name="SettingsPageExitOnGalleryWindowClosed.Header" xml:space="preserve"><value>ミュージック ギャラリー ウィンドウを閉じたときにアプリを終了する</value></data>
   <data name="SettingsPageExitOnLyricsWindowClosed.Header" xml:space="preserve"><value>歌詞ウィンドウを閉じたときにアプリを終了する</value></data>
-  <data name="SettingsPageExportSettingsButton.Content" xml:space="preserve"><value>設定をエクスポート</value></data>
+  <data name="SettingsPageExportSettingsButton.Content" xml:space="preserve"><value>データをエクスポート</value></data>
   <data name="SettingsPageFan.Header" xml:space="preserve"><value>扇形の歌詞</value></data>
   <data name="SettingsPageFluidLayer.Header" xml:space="preserve"><value>フルード レイヤー</value></data>
   <data name="SettingsPageFluidOverlayStatic.Header" xml:space="preserve"><value>スタティック モード</value></data>
@@ -608,8 +608,8 @@
   <data name="SettingsPageHoldDragSort.Content" xml:space="preserve"><value>ここを押したままドラッグして並べ替え</value></data>
   <data name="SettingsPageImageSwitchType.Header" xml:space="preserve"><value>アルバム アート切り替えアニメーション</value></data>
   <data name="SettingsPageImport.Content" xml:space="preserve"><value>インポート</value></data>
-  <data name="SettingsPageImportSettingsButton.Content" xml:space="preserve"><value>設定をインポート</value></data>
-  <data name="SettingsPageImportSettingsInfo.Message" xml:space="preserve"><value>インポートが成功すると、アプリは自動的に再起動します。</value></data>
+  <data name="SettingsPageImportSettingsButton.Content" xml:space="preserve"><value>データをインポート</value></data>
+  <data name="SettingsPageImportSettingsInfo.Message" xml:space="preserve"><value>アプリのデータは置き換えられ、インポート後にアプリが自動的に再起動します</value></data>
   <data name="SettingsPageJapanese.Header" xml:space="preserve"><value>日本語ローマ字</value></data>
   <data name="SettingsPageJyutping.Header" xml:space="preserve"><value>粤拼（広東語ローマ字）</value></data>
   <data name="SettingsPageKeepNowPlayingBarInteractive.Header" xml:space="preserve"><value>ロック中もメディア コントロール バーを操作可能にする</value></data>
@@ -770,8 +770,8 @@
   <data name="SettingsPageServerTestButton.Content" xml:space="preserve"><value>サーバーをテスト</value></data>
   <data name="SettingsPageServerTestFailedInfo" xml:space="preserve"><value>サーバー テストに失敗しました</value></data>
   <data name="SettingsPageServerTestSuccessInfo" xml:space="preserve"><value>サーバー テストに成功しました</value></data>
-  <data name="SettingsPageSettings.Header" xml:space="preserve"><value>設定</value></data>
-  <data name="SettingsPageSettingsManager.Header" xml:space="preserve"><value>設定の管理</value></data>
+  <data name="SettingsPageSettings.Header" xml:space="preserve"><value>アプリのデータ</value></data>
+  <data name="SettingsPageSettingsManager.Header" xml:space="preserve"><value>バックアップと復元</value></data>
   <data name="SettingsPageShadowIntensity.Header" xml:space="preserve"><value>影の強さ</value></data>
   <data name="SettingsPageShareHub.Content" xml:space="preserve"><value>オンライン共有ハブを参照</value></data>
   <data name="SettingsPageShortcut.Text" xml:space="preserve"><value>ショートカット</value></data>
@@ -1207,8 +1207,8 @@
   <data name="SettingsPageColorGradeTemperature.Header" xml:space="preserve"><value>色温度</value></data>
   <data name="SettingsPageFilmDust.Header" xml:space="preserve"><value>ほこりと傷</value></data>
   <data name="SettingsPageFilmGateWeave.Header" xml:space="preserve"><value>ゲートウィーブ</value></data>
-  <data name="ImportSettingsConfirmTitle" xml:space="preserve"><value>設定をインポートしますか？</value></data>
-  <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>インポートしたファイルで現在の設定とデータが上書きされ、アプリが再起動します。続行しますか？</value></data>
+  <data name="ImportSettingsConfirmTitle" xml:space="preserve"><value>アプリのデータをインポートしますか？</value></data>
+  <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>インポートしたファイルは現在のアプリのデータ（設定、データベース、プラグイン、保存されたキャプチャ）を上書きし、アプリが再起動されます。続行しますか？</value></data>
   <data name="PluginUninstallConfirmTitle" xml:space="preserve"><value>プラグイン「{0}」をアンインストールしますか？</value></data>
   <data name="PluginUninstallConfirmDescription" xml:space="preserve"><value>プラグインは削除され、アプリが再起動します。</value></data>
   <data name="MemoryReaderConfigImportConfirmTitle" xml:space="preserve"><value>メモリ リーダーの構成をインポートしますか？</value></data>
@@ -1219,4 +1219,22 @@
   <data name="EmptyQueueConfirmDescription" xml:space="preserve"><value>キューのすべてのトラックが削除され、再生が停止します。</value></data>
   <data name="MediaFieldCorrectionResetConfirmTitle" xml:space="preserve"><value>既定のルールに戻しますか？</value></data>
   <data name="MediaFieldCorrectionResetConfirmDescription" xml:space="preserve"><value>カスタム ルールは組み込みの既定ルールに置き換えられます。</value></data>
+  <data name="LyricsWindowSettingsControlRecord.Text" xml:space="preserve"><value>録画</value></data>
+  <data name="LyricsWindowSettingsControlStartRecording.Text" xml:space="preserve"><value>録画を開始</value></data>
+  <data name="LyricsWindowSettingsControlStopRecording.Text" xml:space="preserve"><value>録画を停止</value></data>
+  <data name="LyricsWindowSettingsControlRecordIncludeAudio.Text" xml:space="preserve"><value>システム音声を含める</value></data>
+  <data name="LyricsWindowRecordingStarted" xml:space="preserve"><value>録画を開始しました</value></data>
+  <data name="LyricsWindowRecordingSaved" xml:space="preserve"><value>録画を保存しました</value></data>
+  <data name="LyricsWindowRecordingBusy" xml:space="preserve"><value>別の歌詞ウィンドウが録画中です</value></data>
+  <data name="LyricsWindowRecordingBadge.Text" xml:space="preserve"><value>REC</value></data>
+  <data name="LyricsWindowRecordingAudioUnavailable" xml:space="preserve"><value>ループバック音声デバイスが利用できないため、音声なしで録画します</value></data>
+  <data name="LyricsWindowRecordingNoWindow" xml:space="preserve"><value>録画できる歌詞ウィンドウが表示されていません</value></data>
+  <data name="LyricsWindowRecordingPointToWindow" xml:space="preserve"><value>録画する歌詞ウィンドウにカーソルを合わせてください</value></data>
+  <data name="LyricsWindowSettingsControlOpenScreenshotFolder.Text" xml:space="preserve"><value>スクリーンショットフォルダーを開く</value></data>
+  <data name="LyricsWindowSettingsControlOpenRecordingsFolder.Text" xml:space="preserve"><value>録画フォルダーを開く</value></data>
+  <data name="LyricsWindowSettingsControlSaveScreenshotAs.Text" xml:space="preserve"><value>スクリーンショットを名前を付けて保存…</value></data>
+  <data name="SettingsPageLyricsWindowRecordingHotKey.Header" xml:space="preserve"><value>録画のショートカット</value></data>
+  <data name="NowPlayingPageOpenAlbumArtFolder.Content" xml:space="preserve"><value>ジャケットフォルダーを開く</value></data>
+  <data name="LyricsSharePageOpenSharedImagesFolder.Content" xml:space="preserve"><value>共有画像フォルダーを開く</value></data>
+  <data name="SettingsPageSettings.Description" xml:space="preserve"><value>設定、データベース、プラグイン、保存されたキャプチャ</value></data>
 </root>

@@ -6,5 +6,6 @@ public enum ShortcutId
     LyricsWindowSwitch,
     PlayOrPauseSong,
     NextSong,
-    PreviousSong
+    PreviousSong,
+    LyricsWindowRecordingToggle
 }

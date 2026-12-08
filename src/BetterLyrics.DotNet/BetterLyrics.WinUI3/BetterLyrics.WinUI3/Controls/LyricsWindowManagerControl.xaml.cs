@@ -1,5 +1,6 @@
 using BetterLyrics.Core.Enums;
 using BetterLyrics.Core.Extensions;
+using BetterLyrics.Core.Helpers;
 using BetterLyrics.Core.Interfaces.Providers;
 using BetterLyrics.Core.Interfaces.Services;
 using BetterLyrics.Core.Messages.LyricsWindow;
@@ -33,6 +34,8 @@ public sealed partial class LyricsWindowManagerControl : BaseUserControl
     private readonly IWindowManagerProvider _windowManagerProvider = Ioc.Default.GetRequiredService<IWindowManagerProvider>();
     private readonly IMonitorProvider _monitorProvider = Ioc.Default.GetRequiredService<IMonitorProvider>();
     private readonly ILyricsWindowVisibilityService _lyricsWindowVisibilityService = Ioc.Default.GetRequiredService<ILyricsWindowVisibilityService>();
+    private readonly ILyricsWindowRecordingService _recordingService = Ioc.Default.GetRequiredService<ILyricsWindowRecordingService>();
+    private readonly ILauncherProvider _launcherProvider = Ioc.Default.GetRequiredService<ILauncherProvider>();
 
     public LyricsWindowManagerControlViewModel ViewModel => (LyricsWindowManagerControlViewModel)DataContext;
 
@@ -96,7 +99,19 @@ public sealed partial class LyricsWindowManagerControl : BaseUserControl
             }
     }
 
-    private async void SaveScreenshotMenuFlyoutItem_Click(object sender, RoutedEventArgs e)
+    private void SaveScreenshotMenuFlyoutItem_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is not MenuFlyoutItem menuFlyoutItem) return;
+        if (menuFlyoutItem.DataContext is not LyricsWindowStatus data) return;
+        if (_windowManagerProvider.GetNowPlayingWindow(data) == null) return;
+
+        // 截图属于“捕获类”内容：直接存到 图片\BetterLyrics，不再弹保存对话框
+        var filePath = PathHelper.CreateSaveFilePath(SaveLocationKind.Screenshot,
+            $"{data.Name} {DateTime.Now:yyyy-MM-dd HH-mm-ss}", ".png");
+        WeakReferenceMessenger.Default.Send(new LyricsWindowScreenshotRequestedMessage(data, filePath));
+    }
+
+    private async void SaveScreenshotAsMenuFlyoutItem_Click(object sender, RoutedEventArgs e)
     {
         if (sender is not MenuFlyoutItem menuFlyoutItem) return;
         if (menuFlyoutItem.DataContext is not LyricsWindowStatus data) return;
@@ -129,6 +144,50 @@ public sealed partial class LyricsWindowManagerControl : BaseUserControl
         if (_windowManagerProvider.GetNowPlayingWindow(data) == null) return;
 
         WeakReferenceMessenger.Default.Send(new LyricsWindowScreenshotRequestedMessage(data, null));
+    }
+
+    private async void OpenScreenshotFolderMenuFlyoutItem_Click(object sender, RoutedEventArgs e) =>
+        await OpenSaveFolderAsync(SaveLocationKind.Screenshot);
+
+    private async void OpenRecordingsFolderMenuFlyoutItem_Click(object sender, RoutedEventArgs e) =>
+        await OpenSaveFolderAsync(SaveLocationKind.Recording);
+
+    private async Task OpenSaveFolderAsync(SaveLocationKind kind)
+    {
+        try
+        {
+            await _launcherProvider.LaunchFolderPathAsync(PathHelper.GetSaveFolder(kind));
+        }
+        catch (Exception ex)
+        {
+            _globalToastProvider.Show("Error", ex.Message, MessageSeverity.Error);
+        }
+    }
+
+    private void RecordToggleMenuFlyoutItem_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is not MenuFlyoutItem menuFlyoutItem) return;
+        if (menuFlyoutItem.DataContext is not LyricsWindowStatus data) return;
+
+        if (_recordingService.IsRecordingTarget(data))
+        {
+            WeakReferenceMessenger.Default.Send(
+                new LyricsWindowRecordingRequestedMessage(data, false, null, false));
+            return;
+        }
+
+        if (_recordingService.ActiveTarget != null) return;
+        if (_windowManagerProvider.GetNowPlayingWindow(data) == null) return;
+
+        // 保存路径由窗口页面自动生成（视频\BetterLyrics），点击即开始，不再弹保存对话框
+        WeakReferenceMessenger.Default.Send(
+            new LyricsWindowRecordingRequestedMessage(data, true, null, _recordingService.IncludeAudio));
+    }
+
+    private void RecordIncludeAudioMenuFlyoutItem_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is ToggleMenuFlyoutItem toggle)
+            _recordingService.IncludeAudio = toggle.IsChecked;
     }
 
     private void CopyMenuFlyoutItem_Click(object sender, RoutedEventArgs e)
@@ -231,14 +290,55 @@ public sealed partial class LyricsWindowManagerControl : BaseUserControl
         var menuFlyoutSubItem = (MenuFlyoutSubItem)menuFlyout.Items.Last();
         var status = (LyricsWindowStatus)menuFlyoutSubItem.DataContext;
 
-        // 截图依赖可见窗口持续绘制；隐藏、最小化或未打开的窗口无法出图
+        // 截图依赖可见窗口持续绘制；隐藏、最小化或未打开的窗口无法出图。
+        // “打开截图文件夹”不依赖窗口状态，因此菜单本身保持可用，只禁用捕获类操作。
         var targetWindow = _windowManagerProvider.GetNowPlayingWindow(status);
+        var canCapture = status.WindowState == LyricsWindowState.Opened &&
+                         targetWindow != null &&
+                         !_windowManagerProvider.IsWindowMinimized(targetWindow);
+
         var screenshotSubItem = menuFlyout.Items.OfType<MenuFlyoutSubItem>()
             .FirstOrDefault(x => (string?)x.Tag == "Screenshot");
         if (screenshotSubItem != null)
-            screenshotSubItem.IsEnabled = status.WindowState == LyricsWindowState.Opened &&
-                                          targetWindow != null &&
-                                          !_windowManagerProvider.IsWindowMinimized(targetWindow);
+        {
+            screenshotSubItem.IsEnabled = true;
+            foreach (var item in screenshotSubItem.Items.OfType<MenuFlyoutItem>()
+                         .Where(x => (string?)x.Tag == "ScreenshotCapture"))
+                item.IsEnabled = canCapture;
+        }
+
+        var recordSubItem = menuFlyout.Items.OfType<MenuFlyoutSubItem>()
+            .FirstOrDefault(x => (string?)x.Tag == "Record");
+        if (recordSubItem != null)
+        {
+            // 窗口已不在（例如异常关闭）却仍登记为录制中时，清掉过期状态
+            if (_recordingService.IsRecordingTarget(status) && targetWindow == null)
+                _recordingService.End(status);
+
+            // 录制依赖画布持续绘制；正在录制的窗口即使最小化也允许停止。
+            // “打开录屏文件夹”始终可用，因此菜单本身不禁用，只控制各操作项。
+            var isThisRecording = _recordingService.IsRecordingTarget(status);
+            var isOtherRecording = !isThisRecording && _recordingService.ActiveTarget != null;
+            recordSubItem.IsEnabled = true;
+
+            var toggle = recordSubItem.Items.OfType<MenuFlyoutItem>()
+                .FirstOrDefault(x => (string?)x.Tag == "RecordToggle");
+            if (toggle != null)
+            {
+                toggle.Text = _localizationService.GetLocalizedString(isThisRecording
+                    ? "LyricsWindowSettingsControlStopRecording/Text"
+                    : "LyricsWindowSettingsControlStartRecording/Text");
+                toggle.IsEnabled = isThisRecording || (!isOtherRecording && canCapture);
+            }
+
+            var audioItem = recordSubItem.Items.OfType<ToggleMenuFlyoutItem>()
+                .FirstOrDefault(x => (string?)x.Tag == "RecordIncludeAudio");
+            if (audioItem != null)
+            {
+                audioItem.IsChecked = _recordingService.IncludeAudio;
+                audioItem.IsEnabled = !isThisRecording && !isOtherRecording;
+            }
+        }
 
         menuFlyoutSubItem.Items.Clear();
         foreach (var monitor in _monitorProvider.GetAllConnectedMonitors())
