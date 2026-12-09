@@ -77,57 +77,9 @@
 
 ## Screenshots
 
-<p align="center">
-  <img src="docs/assets/screenshots/std.png" width="49%">
-  <img src="docs/assets/screenshots/narrow.png" width="49%">
-</p>
-
-<details>
-<summary><b>Click here to view more screenshots</b></summary>
-<br>
-
-<p align="center">
-  <img src="docs/assets/screenshots/effect.png" width="49%">
-  <img src="docs/assets/screenshots/all-in-one.png" width="49%">
-  <br>
-  <img src="docs/assets/screenshots/fs3.png" width="49%">
-  <img src="docs/assets/screenshots/fs2.png" width="49%">
-  <br>
-  <img src="docs/assets/screenshots/music-gallery.png" width="49%">
-  <img src="docs/assets/screenshots/stats.png" width="49%">
-</p>
-
-</details>
-
-### Lyrics Card
-
-<p align="center">
-  <img src="docs/assets/screenshots/card-feat.png" alt="Lyrics Card Feature">
-</p>
-
-<details>
-<summary><b>Click here to view all card styles</b></summary>
-<br>
-
-#### Classic Design
-<img src="docs/assets/screenshots/card-0.png">
-
-#### Physical
-<img src="docs/assets/screenshots/card-1.png">
-
-#### Digital Retro
-<img src="docs/assets/screenshots/card-2.png">
-
-#### Atmosphere
-<img src="docs/assets/screenshots/card-3.png">
-
-#### Chinese Elegance
-<img src="docs/assets/screenshots/card-4.png">
-
-#### Traces of Time
-<img src="docs/assets/screenshots/card-5.png">
-
-</details>
+<img src="docs/assets/promotion/artwork-01.png" width="100%">
+<img src="docs/assets/promotion/artwork-02.png" width="100%">
+<img src="docs/assets/promotion/artwork-03.png" width="100%">
 
 ### Demonstration
 

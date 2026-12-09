@@ -78,57 +78,9 @@
 
 ## 软件截图
 
-<p align="center">
-  <img src="docs/assets/screenshots/std.png" width="49%">
-  <img src="docs/assets/screenshots/narrow.png" width="49%">
-</p>
-
-<details>
-<summary><b>点击此处查看更多截图</b></summary>
-<br>
-
-<p align="center">
-  <img src="docs/assets/screenshots/effect.png" width="49%">
-  <img src="docs/assets/screenshots/all-in-one.png" width="49%">
-  <br>
-  <img src="docs/assets/screenshots/fs3.png" width="49%">
-  <img src="docs/assets/screenshots/fs2.png" width="49%">
-  <br>
-  <img src="docs/assets/screenshots/music-gallery.png" width="49%">
-  <img src="docs/assets/screenshots/stats.png" width="49%">
-</p>
-
-</details>
-
-### 歌词卡片
-
-<p align="center">
-  <img src="docs/assets/screenshots/card-feat.png" alt="Lyrics Card Feature">
-</p>
-
-<details>
-<summary><b>点击此处查看所有样式</b></summary>
-<br>
-
-#### 经典设计
-<img src="docs/assets/screenshots/card-0.png">
-
-#### 实体质感
-<img src="docs/assets/screenshots/card-1.png">
-
-#### 数码怀旧
-<img src="docs/assets/screenshots/card-2.png">
-
-#### 氛围创意
-<img src="docs/assets/screenshots/card-3.png">
-
-#### 国风雅韵
-<img src="docs/assets/screenshots/card-4.png">
-
-#### 时光印记
-<img src="docs/assets/screenshots/card-5.png">
-
-</details>
+<img src="docs/assets/promotion/artwork-01.png" width="100%">
+<img src="docs/assets/promotion/artwork-02.png" width="100%">
+<img src="docs/assets/promotion/artwork-03.png" width="100%">
 
 ### 演示视频
 
