@@ -25,21 +25,21 @@
         <PackageReference Include="Hqub.Last.fm" Version="2.5.1" />
         <PackageReference Include="Impressionist.Next.Jayfunc" Version="1.0.0" />
         <PackageReference Include="Lyricify.Lyrics.Helper.Jayfunc" Version="0.1.4" />
-        <PackageReference Include="Microsoft.Data.Sqlite" Version="11.0.0" />
+        <PackageReference Include="Microsoft.Data.Sqlite" Version="11.0.1" />
         <PackageReference Include="LiteDB" Version="5.0.21" />
-        <PackageReference Include="Microsoft.Extensions.Http" Version="11.0.0" />
-        <PackageReference Include="Microsoft.Extensions.Logging" Version="11.0.0" />
+        <PackageReference Include="Microsoft.Extensions.Http" Version="11.0.1" />
+        <PackageReference Include="Microsoft.Extensions.Logging" Version="11.0.1" />
         <PackageReference Include="MimeMapping" Version="4.0.0" />
         <PackageReference Include="NAudio" Version="3.3.0" />
         <PackageReference Include="Panlingo.LanguageIdentification.CLD3" Version="0.8.1" />
         <PackageReference Include="SixLabors.ImageSharp" Version="4.1.4" />
         <PackageReference Include="SMBLibrary" Version="1.5.8.1" />
-        <PackageReference Include="System.IO.Hashing" Version="11.0.0" />
+        <PackageReference Include="System.IO.Hashing" Version="11.0.1" />
         <PackageReference Include="TagLibSharp" Version="2.3.0" />
         <PackageReference Include="TextCopy" Version="6.2.1" />
         <PackageReference Include="WanaKana-net" Version="1.0.0" />
         <PackageReference Include="WebDav.Client" Version="2.9.0" />
-        <PackageReference Include="z440.atl.core" Version="7.22.0" />
+        <PackageReference Include="z440.atl.core" Version="7.23.0" />
     </ItemGroup>
 
     <ItemGroup>

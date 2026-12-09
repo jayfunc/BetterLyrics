@@ -217,15 +217,14 @@
             <Grid>
                 <uc:LayoutEditorControl LayoutProfile="{x:Bind EditingLayoutProfile, Mode=OneWay}" PreviewBounds="{x:Bind LyricsWindowStatus.WindowBounds, Mode=OneWay}" />
                 <Button
-                    Height="42"
-                    Margin="0,0,36,0"
-                    HorizontalAlignment="Right"
+                    Margin="40,9,0,0"
+                    HorizontalAlignment="Left"
                     VerticalAlignment="Top"
                     Click="BackButton_Click"
                     Content="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons},
-                                          FontSize=16,
+                                          FontSize=14,
                                           Glyph=&#xE72B;}"
-                    Style="{ThemeResource AccentButtonStyle}" />
+                    Style="{ThemeResource GhostButtonStyle}" />
             </Grid>
         </uc:FloatSidePanel>
 

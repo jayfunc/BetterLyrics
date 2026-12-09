@@ -704,7 +704,6 @@
         <Grid
             Grid.Column="0"
             Grid.ColumnSpan="2"
-            Margin="0,0,42,0"
             Padding="4"
             Style="{ThemeResource CardGridStyle}">
             <Grid.ColumnDefinitions>
@@ -726,7 +725,7 @@
                 </Grid.ColumnDefinitions>
                 <FontIcon
                     Grid.Column="0"
-                    Margin="8,0,0,0"
+                    Margin="42,0,0,0"
                     FontFamily="{StaticResource SegoeFluentIcons}"
                     FontSize="16"
                     Glyph="&#xE8AC;" />
