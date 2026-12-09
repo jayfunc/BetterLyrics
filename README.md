@@ -77,9 +77,11 @@
 
 ## Screenshots
 
-<img src="docs/assets/promotion/artwork-01.png" width="100%" style="border-radius: 10px;">
-<img src="docs/assets/promotion/artwork-02.png" width="100%" style="border-radius: 10px;">
-<img src="docs/assets/promotion/artwork-03.png" width="100%" style="border-radius: 10px;">
+<div>
+  <img src="docs/assets/promotion/artwork-01.png" width="100%" style="border-radius: 10px;">
+  <img src="docs/assets/promotion/artwork-02.png" width="100%" style="border-radius: 10px;">
+  <img src="docs/assets/promotion/artwork-03.png" width="100%" style="border-radius: 10px;">
+</div>
 
 ### Demonstration
 
