@@ -1230,6 +1230,8 @@
   <data name="SettingsPageFilmGateWeave.Header" xml:space="preserve"><value>การสั่นของเฟรม</value></data>
   <data name="ImportSettingsConfirmTitle" xml:space="preserve"><value>นำเข้าข้อมูลแอปหรือไม่</value></data>
   <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>ไฟล์ที่นำเข้าจะเขียนทับข้อมูลแอปปัจจุบัน (การตั้งค่า ฐานข้อมูล ปลั๊กอิน และภาพที่บันทึกไว้) และแอปจะรีสตาร์ท ดำเนินการต่อหรือไม่</value></data>
+  <data name="PluginNonStandardNameConfirmTitle" xml:space="preserve"><value>ชื่อปลั๊กอินที่ไม่เป็นไปตามมาตรฐาน</value></data>
+  <data name="PluginNonStandardNameConfirmDescription" xml:space="preserve"><value>ID ปลั๊กอิน "{0}" ไม่เป็นไปตามกฎการตั้งชื่อที่กำหนด "BetterLyrics.Plugins.&lt;Capability&gt;.&lt;Name&gt;" โดย Capability ต้องเป็นหนึ่งใน Source, Translation, Transliteration, PostProcessor หรือ AI ติดตั้งต่อไปหรือไม่</value></data>
   <data name="PluginUninstallConfirmTitle" xml:space="preserve"><value>ถอนการติดตั้งปลั๊กอิน "{0}" หรือไม่</value></data>
   <data name="PluginUninstallConfirmDescription" xml:space="preserve"><value>ปลั๊กอินจะถูกลบและแอปจะรีสตาร์ท</value></data>
   <data name="MemoryReaderConfigImportConfirmTitle" xml:space="preserve"><value>นำเข้าการกำหนดค่าตัวอ่านหน่วยความจำหรือไม่</value></data>

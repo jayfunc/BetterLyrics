@@ -1230,6 +1230,8 @@
   <data name="SettingsPageFilmGateWeave.Header" xml:space="preserve"><value>Oscilação de quadro</value></data>
   <data name="ImportSettingsConfirmTitle" xml:space="preserve"><value>Importar dados da aplicação?</value></data>
   <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>O ficheiro importado substituirá os dados atuais da aplicação (definições, bases de dados, plugins e capturas guardadas) e a aplicação será reiniciada. Continuar?</value></data>
+  <data name="PluginNonStandardNameConfirmTitle" xml:space="preserve"><value>Nome de plug-in não padrão</value></data>
+  <data name="PluginNonStandardNameConfirmDescription" xml:space="preserve"><value>O ID do plug-in "{0}" não segue a convenção de nomenclatura exigida "BetterLyrics.Plugins.&lt;Capability&gt;.&lt;Name&gt;". Capability deve ser Source, Translation, Transliteration, PostProcessor ou AI. Instalar mesmo assim?</value></data>
   <data name="PluginUninstallConfirmTitle" xml:space="preserve"><value>Desinstalar o plug-in "{0}"?</value></data>
   <data name="PluginUninstallConfirmDescription" xml:space="preserve"><value>O plug-in será removido e o aplicativo será reiniciado.</value></data>
   <data name="MemoryReaderConfigImportConfirmTitle" xml:space="preserve"><value>Importar configuração do leitor de memória?</value></data>

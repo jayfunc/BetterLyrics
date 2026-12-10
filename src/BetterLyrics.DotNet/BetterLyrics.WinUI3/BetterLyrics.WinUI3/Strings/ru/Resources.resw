@@ -1230,6 +1230,8 @@
   <data name="SettingsPageFilmGateWeave.Header" xml:space="preserve"><value>Дрожание кадра</value></data>
   <data name="ImportSettingsConfirmTitle" xml:space="preserve"><value>Импортировать данные приложения?</value></data>
   <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>Импортированный файл заменит текущие данные приложения (параметры, базы данных, плагины и сохранённые записи), после чего приложение перезапустится. Продолжить?</value></data>
+  <data name="PluginNonStandardNameConfirmTitle" xml:space="preserve"><value>Нестандартное имя плагина</value></data>
+  <data name="PluginNonStandardNameConfirmDescription" xml:space="preserve"><value>Идентификатор плагина «{0}» не соответствует обязательному соглашению об именовании «BetterLyrics.Plugins.&lt;Capability&gt;.&lt;Name&gt;». Capability должен быть одним из: Source, Translation, Transliteration, PostProcessor или AI. Всё равно установить?</value></data>
   <data name="PluginUninstallConfirmTitle" xml:space="preserve"><value>Удалить плагин «{0}»?</value></data>
   <data name="PluginUninstallConfirmDescription" xml:space="preserve"><value>Плагин будет удалён, приложение будет перезапущено.</value></data>
   <data name="MemoryReaderConfigImportConfirmTitle" xml:space="preserve"><value>Импортировать конфигурацию чтения памяти?</value></data>

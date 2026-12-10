@@ -1230,6 +1230,8 @@
   <data name="SettingsPageFilmGateWeave.Header" xml:space="preserve"><value>Ondulation de l'image</value></data>
   <data name="ImportSettingsConfirmTitle" xml:space="preserve"><value>Importer les données de l’application ?</value></data>
   <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>Le fichier importé remplacera les données actuelles de l’application (paramètres, bases de données, extensions et captures enregistrées), puis l’application redémarrera. Continuer ?</value></data>
+  <data name="PluginNonStandardNameConfirmTitle" xml:space="preserve"><value>Nom d’extension non standard</value></data>
+  <data name="PluginNonStandardNameConfirmDescription" xml:space="preserve"><value>L’identifiant de l’extension « {0} » ne suit pas la convention de nommage requise « BetterLyrics.Plugins.&lt;Capability&gt;.&lt;Name&gt; ». Capability doit être Source, Translation, Transliteration, PostProcessor ou AI. L’installer quand même ?</value></data>
   <data name="PluginUninstallConfirmTitle" xml:space="preserve"><value>Désinstaller l’extension « {0} » ?</value></data>
   <data name="PluginUninstallConfirmDescription" xml:space="preserve"><value>L’extension sera supprimée et l’application redémarrera.</value></data>
   <data name="MemoryReaderConfigImportConfirmTitle" xml:space="preserve"><value>Importer la configuration du lecteur de mémoire ?</value></data>

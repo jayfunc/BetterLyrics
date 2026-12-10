@@ -1230,6 +1230,8 @@
   <data name="SettingsPageFilmGateWeave.Header" xml:space="preserve"><value>片門晃動</value></data>
   <data name="ImportSettingsConfirmTitle" xml:space="preserve"><value>匯入應用程式資料？</value></data>
   <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>匯入的檔案將覆寫目前的應用程式資料（設定、資料庫、外掛與已儲存的截圖/錄影），應用程式會自動重新啟動。是否繼續？</value></data>
+  <data name="PluginNonStandardNameConfirmTitle" xml:space="preserve"><value>非標準外掛名稱</value></data>
+  <data name="PluginNonStandardNameConfirmDescription" xml:space="preserve"><value>外掛 ID「{0}」不符合命名規範「BetterLyrics.Plugins.&lt;Capability&gt;.&lt;Name&gt;」。Capability 必須是 Source、Translation、Transliteration、PostProcessor、AI 之一。仍要安裝嗎？</value></data>
   <data name="PluginUninstallConfirmTitle" xml:space="preserve"><value>解除安裝外掛「{0}」？</value></data>
   <data name="PluginUninstallConfirmDescription" xml:space="preserve"><value>此外掛將被移除，應用程式會自動重新啟動。</value></data>
   <data name="MemoryReaderConfigImportConfirmTitle" xml:space="preserve"><value>匯入記憶體讀取器設定？</value></data>

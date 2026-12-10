@@ -20,17 +20,29 @@ The host loads its own copy of `BetterLyrics.Sdk.dll`; the copy inside your plug
 
 ## Plugin identity
 
+Every plugin, official or community, follows the same naming convention:
+
+```
+BetterLyrics.Plugins.<Capability>.<Name>
+```
+
+- `<Capability>` is one of `Source`, `Translation`, `Transliteration`, `PostProcessor`, or `AI`, matching the interface the plugin primarily implements. A plugin that implements several capabilities uses its primary one.
+- `<Name>` is one or more PascalCase segments, such as `LRCLIB`, `LocalAI`, or `Local.LLM`.
+- The name does not indicate official status; that is determined by the publisher.
+
 The plugin id is the assembly name, which must also be the DLL file name and the folder name inside the plugin package:
 
 ```
-MyPlugin.blp
-└── MyPlugin/
-    ├── MyPlugin.dll
+BetterLyrics.Plugins.Source.MySource.blp
+└── BetterLyrics.Plugins.Source.MySource/
+    ├── BetterLyrics.Plugins.Source.MySource.dll
     ├── Langs/
     │   ├── en.json
     │   └── zh-Hans.json
     └── config/config.json   (created by the host)
 ```
+
+The host warns when you install a package whose id does not follow the convention and asks for confirmation before continuing.
 
 ## Core interfaces & base classes
 

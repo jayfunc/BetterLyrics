@@ -1230,6 +1230,8 @@
   <data name="SettingsPageFilmGateWeave.Header" xml:space="preserve"><value>Kare titremesi</value></data>
   <data name="ImportSettingsConfirmTitle" xml:space="preserve"><value>Uygulama verileri içe aktarılsın mı?</value></data>
   <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>İçe aktarılan dosya mevcut uygulama verilerinizin (ayarlar, veritabanları, eklentiler ve kaydedilen görüntüler) üzerine yazacak ve uygulama yeniden başlayacak. Devam edilsin mi?</value></data>
+  <data name="PluginNonStandardNameConfirmTitle" xml:space="preserve"><value>Standart dışı eklenti adı</value></data>
+  <data name="PluginNonStandardNameConfirmDescription" xml:space="preserve"><value>"{0}" eklenti kimliği gerekli adlandırma kuralına uymuyor: "BetterLyrics.Plugins.&lt;Capability&gt;.&lt;Name&gt;". Capability şunlardan biri olmalıdır: Source, Translation, Transliteration, PostProcessor veya AI. Yine de yüklensin mi?</value></data>
   <data name="PluginUninstallConfirmTitle" xml:space="preserve"><value>"{0}" eklentisi kaldırılsın mı?</value></data>
   <data name="PluginUninstallConfirmDescription" xml:space="preserve"><value>Eklenti kaldırılacak ve uygulama yeniden başlatılacak.</value></data>
   <data name="MemoryReaderConfigImportConfirmTitle" xml:space="preserve"><value>Bellek okuyucu yapılandırması içe aktarılsın mı?</value></data>

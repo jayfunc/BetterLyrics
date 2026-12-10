@@ -1230,6 +1230,8 @@
   <data name="SettingsPageFilmGateWeave.Header" xml:space="preserve"><value>片门晃动</value></data>
   <data name="ImportSettingsConfirmTitle" xml:space="preserve"><value>导入应用数据？</value></data>
   <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>导入的文件将覆盖当前的应用数据（设置、数据库、插件与已保存的截图/录屏），应用会自动重启。是否继续？</value></data>
+  <data name="PluginNonStandardNameConfirmTitle" xml:space="preserve"><value>非标准插件名称</value></data>
+  <data name="PluginNonStandardNameConfirmDescription" xml:space="preserve"><value>插件 ID“{0}”不符合命名规范“BetterLyrics.Plugins.&lt;Capability&gt;.&lt;Name&gt;”。Capability 必须是 Source、Translation、Transliteration、PostProcessor、AI 之一。仍要安装吗？</value></data>
   <data name="PluginUninstallConfirmTitle" xml:space="preserve"><value>卸载插件“{0}”？</value></data>
   <data name="PluginUninstallConfirmDescription" xml:space="preserve"><value>插件将被删除，应用会自动重启。</value></data>
   <data name="MemoryReaderConfigImportConfirmTitle" xml:space="preserve"><value>导入记忆读取器配置？</value></data>

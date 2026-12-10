@@ -3232,6 +3232,12 @@
   <data name="ImportSettingsConfirmDescription" xml:space="preserve">
     <value>The imported file will overwrite your current app data (settings, databases, plugins and saved captures), and the app will restart. Continue?</value>
   </data>
+  <data name="PluginNonStandardNameConfirmTitle" xml:space="preserve">
+    <value>Non-standard plugin name</value>
+  </data>
+  <data name="PluginNonStandardNameConfirmDescription" xml:space="preserve">
+    <value>The plugin id "{0}" does not follow the required naming convention "BetterLyrics.Plugins.&lt;Capability&gt;.&lt;Name&gt;", where Capability is one of Source, Translation, Transliteration, PostProcessor, or AI. Install it anyway?</value>
+  </data>
   <data name="PluginUninstallConfirmTitle" xml:space="preserve">
     <value>Uninstall plugin "{0}"?</value>
   </data>

@@ -359,6 +359,7 @@ public class Program
             .AddSingleton<IUniversalMemoryReaderProvider, UniversalMemoryReaderProvider>()
             .AddSingleton<IAppUIThreadProvider, AppUIThreadProvider>()
             .AddSingleton<IGlobalToastProvider, GlobalToastProvider>()
+            .AddSingleton<IConfirmDialogProvider, ConfirmDialogProvider>()
             .AddSingleton<INowPlayingToastProvider, NowPlayingToastProvider>()
             .AddSingleton<INowPlayingNotificationService, NowPlayingNotificationService>()
             .AddSingleton<IWindowManagerProvider, WindowManagerProvider>()

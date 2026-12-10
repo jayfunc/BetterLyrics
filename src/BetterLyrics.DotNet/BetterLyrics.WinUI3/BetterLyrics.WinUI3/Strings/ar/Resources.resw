@@ -1230,6 +1230,8 @@
   <data name="SettingsPageFilmGateWeave.Header" xml:space="preserve"><value>اهتزاز الإطار</value></data>
   <data name="ImportSettingsConfirmTitle" xml:space="preserve"><value>استيراد بيانات التطبيق؟</value></data>
   <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>سيستبدل الملف المستورد بيانات التطبيق الحالية (الإعدادات وقواعد البيانات والإضافات واللقطات المحفوظة) وسيعيد التطبيق التشغيل. هل تريد المتابعة؟</value></data>
+  <data name="PluginNonStandardNameConfirmTitle" xml:space="preserve"><value>اسم إضافة غير قياسي</value></data>
+  <data name="PluginNonStandardNameConfirmDescription" xml:space="preserve"><value>معرف الإضافة "{0}" لا يتبع اصطلاح التسمية المطلوب "BetterLyrics.Plugins.&lt;Capability&gt;.&lt;Name&gt;"، حيث يجب أن تكون Capability واحدة من Source أو Translation أو Transliteration أو PostProcessor أو AI. هل تريد تثبيتها على أي حال؟</value></data>
   <data name="PluginUninstallConfirmTitle" xml:space="preserve"><value>إلغاء تثبيت الإضافة "{0}"؟</value></data>
   <data name="PluginUninstallConfirmDescription" xml:space="preserve"><value>ستتم إزالة الإضافة وسيتم إعادة تشغيل التطبيق.</value></data>
   <data name="MemoryReaderConfigImportConfirmTitle" xml:space="preserve"><value>استيراد إعدادات قارئ الذاكرة؟</value></data>

@@ -58,6 +58,10 @@ public class PluginService : IPluginService,
         foreach (var folder in pluginFolders)
         {
             var pluginId = Path.GetFileName(folder);
+            if (!PluginNaming.IsValid(pluginId))
+                _logger.LogWarning("Plugin {PluginId} does not follow the naming convention {Pattern}.",
+                    pluginId, PluginNaming.Pattern);
+
             var dllPath = Path.Combine(folder, $"{pluginId}.dll");
 
             if (!File.Exists(dllPath)) continue;

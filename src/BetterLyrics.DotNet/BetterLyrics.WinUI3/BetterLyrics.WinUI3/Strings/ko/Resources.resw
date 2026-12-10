@@ -1230,6 +1230,8 @@
   <data name="SettingsPageFilmGateWeave.Header" xml:space="preserve"><value>게이트 위브</value></data>
   <data name="ImportSettingsConfirmTitle" xml:space="preserve"><value>앱 데이터를 가져올까요?</value></data>
   <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>가져온 파일이 현재 앱 데이터(설정, 데이터베이스, 플러그인 및 저장된 캡처)를 덮어쓰고 앱이 다시 시작됩니다. 계속할까요?</value></data>
+  <data name="PluginNonStandardNameConfirmTitle" xml:space="preserve"><value>비표준 플러그인 이름</value></data>
+  <data name="PluginNonStandardNameConfirmDescription" xml:space="preserve"><value>플러그인 ID "{0}"이(가) 필수 명명 규칙 "BetterLyrics.Plugins.&lt;Capability&gt;.&lt;Name&gt;"을(를) 따르지 않습니다. Capability는 Source, Translation, Transliteration, PostProcessor, AI 중 하나여야 합니다. 그래도 설치하시겠습니까?</value></data>
   <data name="PluginUninstallConfirmTitle" xml:space="preserve"><value>플러그인 "{0}"을(를) 제거하시겠습니까?</value></data>
   <data name="PluginUninstallConfirmDescription" xml:space="preserve"><value>플러그인이 제거되고 앱이 다시 시작됩니다.</value></data>
   <data name="MemoryReaderConfigImportConfirmTitle" xml:space="preserve"><value>메모리 리더 구성을 가져오시겠습니까?</value></data>

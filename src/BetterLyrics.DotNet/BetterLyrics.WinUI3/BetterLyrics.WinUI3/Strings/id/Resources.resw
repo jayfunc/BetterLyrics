@@ -1230,6 +1230,8 @@
   <data name="SettingsPageFilmGateWeave.Header" xml:space="preserve"><value>Goyangan bingkai</value></data>
   <data name="ImportSettingsConfirmTitle" xml:space="preserve"><value>Impor data aplikasi?</value></data>
   <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>Berkas yang diimpor akan menimpa data aplikasi Anda saat ini (pengaturan, basis data, plugin, dan tangkapan yang disimpan), lalu aplikasi akan dimulai ulang. Lanjutkan?</value></data>
+  <data name="PluginNonStandardNameConfirmTitle" xml:space="preserve"><value>Nama plugin nonstandar</value></data>
+  <data name="PluginNonStandardNameConfirmDescription" xml:space="preserve"><value>ID plugin "{0}" tidak mengikuti konvensyen penamaan yang diwajibkan "BetterLyrics.Plugins.&lt;Capability&gt;.&lt;Name&gt;". Capability harus salah satu dari Source, Translation, Transliteration, PostProcessor, atau AI. Tetap instal?</value></data>
   <data name="PluginUninstallConfirmTitle" xml:space="preserve"><value>Uninstal plugin "{0}"?</value></data>
   <data name="PluginUninstallConfirmDescription" xml:space="preserve"><value>Plugin akan dihapus dan aplikasi akan dimulai ulang.</value></data>
   <data name="MemoryReaderConfigImportConfirmTitle" xml:space="preserve"><value>Impor konfigurasi pembaca memori?</value></data>

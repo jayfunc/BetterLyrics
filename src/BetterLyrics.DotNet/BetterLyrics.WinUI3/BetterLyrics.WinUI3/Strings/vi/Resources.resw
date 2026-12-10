@@ -1230,6 +1230,8 @@
   <data name="SettingsPageFilmGateWeave.Header" xml:space="preserve"><value>Rung khung hình</value></data>
   <data name="ImportSettingsConfirmTitle" xml:space="preserve"><value>Nhập dữ liệu ứng dụng?</value></data>
   <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>Tệp được nhập sẽ ghi đè dữ liệu ứng dụng hiện tại (cài đặt, cơ sở dữ liệu, plugin và ảnh đã lưu) và ứng dụng sẽ khởi động lại. Tiếp tục?</value></data>
+  <data name="PluginNonStandardNameConfirmTitle" xml:space="preserve"><value>Tên tiện ích không chuẩn</value></data>
+  <data name="PluginNonStandardNameConfirmDescription" xml:space="preserve"><value>ID tiện ích "{0}" không tuân theo quy ước đặt tên bắt buộc "BetterLyrics.Plugins.&lt;Capability&gt;.&lt;Name&gt;". Capability phải là một trong Source, Translation, Transliteration, PostProcessor hoặc AI. Vẫn cài đặt?</value></data>
   <data name="PluginUninstallConfirmTitle" xml:space="preserve"><value>Gỡ cài đặt tiện ích "{0}"?</value></data>
   <data name="PluginUninstallConfirmDescription" xml:space="preserve"><value>Tiện ích sẽ bị xóa và ứng dụng sẽ khởi động lại.</value></data>
   <data name="MemoryReaderConfigImportConfirmTitle" xml:space="preserve"><value>Nhập cấu hình trình đọc bộ nhớ?</value></data>

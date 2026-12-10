@@ -1,5 +1,6 @@
 ﻿using BetterLyrics.Core.Constants;
 using BetterLyrics.Core.Enums;
+using BetterLyrics.Core.Helpers;
 using BetterLyrics.Core.Interfaces.Providers;
 using BetterLyrics.Core.Interfaces.Services;
 using BetterLyrics.Core.Interfaces.ViewModels;
@@ -17,6 +18,8 @@ namespace BetterLyrics.Core.ViewModels;
 public partial class PluginManagerControlViewModel : ObservableObject, ITransientViewModel
 {
     private readonly IGlobalToastProvider _globalToastProvider;
+    private readonly IConfirmDialogProvider _confirmDialogProvider;
+    private readonly ILocalizationService _localizationService;
     private readonly IPluginService _pluginService;
     private readonly ISettingsService _settingsService;
     private readonly IWindowManagerProvider _windowManagerProvider;
@@ -24,13 +27,16 @@ public partial class PluginManagerControlViewModel : ObservableObject, ITransien
     private readonly ILogger<PluginManagerControlViewModel> _logger;
 
     public PluginManagerControlViewModel(IPluginService pluginService, ISettingsService settingsService,
-        IGlobalToastProvider globalToastProvider,
+        IGlobalToastProvider globalToastProvider, IConfirmDialogProvider confirmDialogProvider,
+        ILocalizationService localizationService,
         IWindowManagerProvider windowManagerProvider, IFilePickerProvider filePickerProvider,
         ILogger<PluginManagerControlViewModel> logger)
     {
         _pluginService = pluginService;
         _settingsService = settingsService;
         _globalToastProvider = globalToastProvider;
+        _confirmDialogProvider = confirmDialogProvider;
+        _localizationService = localizationService;
         _windowManagerProvider = windowManagerProvider;
         _filePickerProvider = filePickerProvider;
         _logger = logger;
@@ -50,21 +56,34 @@ public partial class PluginManagerControlViewModel : ObservableObject, ITransien
 
     public async Task InstallPluginAsync(string? filePath)
     {
-        if (filePath != null)
-            try
-            {
-                _pluginService.InstallPlugin(filePath);
+        if (filePath == null) return;
 
-                // 确保程序已保存设置
-                await Task.Delay(Time.DebounceTimeout * 2);
-
-                _windowManagerProvider.RestartApp();
-            }
-            catch (Exception ex)
+        try
+        {
+            var pluginId = PluginMetadataHelper.IdentifyPluginIdFromPackage(filePath);
+            if (pluginId != null && !PluginNaming.IsValid(pluginId))
             {
-                _logger.LogError(ex, "Failed to install plugin from {Path}.", filePath);
-                _globalToastProvider.Show("Error", ex.Message, MessageSeverity.Error);
+                var confirmed = await _confirmDialogProvider.ShowConfirmAsync(
+                    _localizationService.GetLocalizedString("PluginNonStandardNameConfirmTitle"),
+                    string.Format(
+                        _localizationService.GetLocalizedString("PluginNonStandardNameConfirmDescription"),
+                        pluginId));
+
+                if (!confirmed) return;
             }
+
+            _pluginService.InstallPlugin(filePath);
+
+            // 确保程序已保存设置
+            await Task.Delay(Time.DebounceTimeout * 2);
+
+            _windowManagerProvider.RestartApp();
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Failed to install plugin from {Path}.", filePath);
+            _globalToastProvider.Show("Error", ex.Message, MessageSeverity.Error);
+        }
     }
 
     [RelayCommand]

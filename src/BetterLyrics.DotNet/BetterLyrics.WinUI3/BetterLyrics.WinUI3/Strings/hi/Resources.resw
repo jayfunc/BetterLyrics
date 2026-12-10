@@ -1230,6 +1230,8 @@
   <data name="SettingsPageFilmGateWeave.Header" xml:space="preserve"><value>गेट वीव</value></data>
   <data name="ImportSettingsConfirmTitle" xml:space="preserve"><value>ऐप डेटा आयात करें?</value></data>
   <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>आयातित फ़ाइल आपका वर्तमान ऐप डेटा (सेटिंग्स, डेटाबेस, प्लगइन और सहेजी गई कैप्चर) अधिलेखित कर देगी और ऐप पुनः आरंभ होगा। जारी रखें?</value></data>
+  <data name="PluginNonStandardNameConfirmTitle" xml:space="preserve"><value>गैर-मानक प्लगइन नाम</value></data>
+  <data name="PluginNonStandardNameConfirmDescription" xml:space="preserve"><value>प्लगइन आईडी "{0}" आवश्यक नामकरण परंपरा "BetterLyrics.Plugins.&lt;Capability&gt;.&lt;Name&gt;" का पालन नहीं करती। Capability को Source, Translation, Transliteration, PostProcessor या AI में से एक होना चाहिए। क्या फिर भी इंस्टॉल करें?</value></data>
   <data name="PluginUninstallConfirmTitle" xml:space="preserve"><value>प्लगइन "{0}" को अनइंस्टॉल करें?</value></data>
   <data name="PluginUninstallConfirmDescription" xml:space="preserve"><value>प्लगइन हटा दिया जाएगा और ऐप पुनः आरंभ हो जाएगा।</value></data>
   <data name="MemoryReaderConfigImportConfirmTitle" xml:space="preserve"><value>मेमोरी रीडर कॉन्फ़िग आयात करें?</value></data>
