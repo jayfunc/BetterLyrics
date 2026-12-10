@@ -9,7 +9,7 @@ Start from the official [plugin generator](https://github.com/BetterLyrics/Bette
 | BetterLyrics version | BetterLyrics.Sdk version |
 | --- | --- |
 | <= 1.3.479 | 1.0.0 |
-| 1.3.480 – 1.3.563 | 1.0.3 |
+| 1.3.480 – 1.3.564 | 1.0.3 |
 | > 1.3.564 | 1.1.0 |
 
 > Use the latest version of both. A plugin compiled against a newer SDK may use APIs that older hosts do not expose.
