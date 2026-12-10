@@ -27,7 +27,9 @@ public partial class PluginInfo : ObservableObject
 
     [JsonIgnore] public IPlugin? Plugin { get; set; }
 
-    [JsonIgnore] public bool IsInitialized { get; set; } = false;
+    [ObservableProperty]
+    [JsonIgnore]
+    public partial bool IsInitialized { get; set; }
 
     partial void OnIsEnabledChanged(bool value)
     {

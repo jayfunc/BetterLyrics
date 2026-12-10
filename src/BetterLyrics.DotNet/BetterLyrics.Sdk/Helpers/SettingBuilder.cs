@@ -6,82 +6,72 @@ namespace BetterLyrics.Sdk.Helpers;
 
 public static class SettingBuilder
 {
-    public static BoolSettingDef Bool(PropertyInfo propertyInfo, ILocalizer loc, bool defaultValue = false)
+    public static BoolSettingDef Bool(PropertyInfo propertyInfo, ILocalizer loc, bool value = false)
     {
-        var key = propertyInfo.Name;
         return new BoolSettingDef
         {
-            Key = key,
-            Header = loc[$"Settings.{key}.Label"],
-            Description = loc[$"Settings.{key}.Desc"],
-            Value = defaultValue
+            Key = propertyInfo.Name,
+            Header = SettingMetadata.GetHeader(loc, propertyInfo),
+            Description = SettingMetadata.GetDescription(loc, propertyInfo),
+            Value = value
         };
     }
 
-    public static TextSettingDef Text(PropertyInfo propertyInfo, ILocalizer loc, string defaultValue = "")
+    public static TextSettingDef Text(PropertyInfo propertyInfo, ILocalizer loc, string value = "",
+        bool isPassword = false)
     {
-        var key = propertyInfo.Name;
         return new TextSettingDef
         {
-            Key = key,
-            Header = loc[$"Settings.{key}.Label"],
-            Description = loc[$"Settings.{key}.Desc"],
-            Value = defaultValue
+            Key = propertyInfo.Name,
+            Header = SettingMetadata.GetHeader(loc, propertyInfo),
+            Description = SettingMetadata.GetDescription(loc, propertyInfo),
+            Value = value,
+            IsPassword = isPassword
         };
     }
 
-    public static TextSettingDef Password(PropertyInfo propertyInfo, ILocalizer loc, string defaultValue = "")
+    public static TextSettingDef Password(PropertyInfo propertyInfo, ILocalizer loc, string value = "")
     {
-        var key = propertyInfo.Name;
-        return new TextSettingDef
-        {
-            Key = key,
-            Header = loc[$"Settings.{key}.Label"],
-            Description = loc[$"Settings.{key}.Desc"],
-            Value = defaultValue,
-            IsPassword = true
-        };
+        return Text(propertyInfo, loc, value, true);
     }
 
-    public static NumberSettingDef Number(PropertyInfo propertyInfo, ILocalizer loc, double defaultValue,
-        double min = 0, double max = 100, double step = 1)
+    public static NumberSettingDef Number(PropertyInfo propertyInfo, ILocalizer loc, double value,
+        double min = NumberSettingDef.DefaultMin, double max = NumberSettingDef.DefaultMax, double step = 1)
     {
-        var key = propertyInfo.Name;
         return new NumberSettingDef
         {
-            Key = key,
-            Header = loc[$"Settings.{key}.Label"],
-            Description = loc[$"Settings.{key}.Desc"],
-            Value = defaultValue,
+            Key = propertyInfo.Name,
+            Header = SettingMetadata.GetHeader(loc, propertyInfo),
+            Description = SettingMetadata.GetDescription(loc, propertyInfo),
+            Value = value,
             Min = min,
             Max = max,
             Step = step
         };
     }
 
-    public static ChoiceSettingDef Choice(PropertyInfo propertyInfo, ILocalizer loc, List<string> options,
-        string defaultValue)
+    public static ChoiceSettingDef Choice(PropertyInfo propertyInfo, ILocalizer loc, IReadOnlyList<string> options,
+        string value)
     {
-        var key = propertyInfo.Name;
         return new ChoiceSettingDef
         {
-            Key = key,
-            Header = loc[$"Settings.{key}.Label"],
-            Description = loc[$"Settings.{key}.Desc"],
+            Key = propertyInfo.Name,
+            Header = SettingMetadata.GetHeader(loc, propertyInfo),
+            Description = SettingMetadata.GetDescription(loc, propertyInfo),
             Options = options,
-            Value = defaultValue
+            Value = value
         };
     }
 
-    public static ActionSettingDef Action(PropertyInfo propertyInfo, ILocalizer loc, Action<string> action)
+    public static ActionSettingDef Action(string key, string header, string description, string buttonText,
+        Func<string, Task> action)
     {
-        var key = propertyInfo.Name;
         return new ActionSettingDef
         {
             Key = key,
-            Header = loc[$"Settings.{key}.Label"],
-            Description = loc[$"Settings.{key}.Desc"],
-            ButtonText = loc[$"Settings.{key}.Button"],
+            Header = header,
+            Description = description,
+            ButtonText = buttonText,
             Action = action
         };
     }

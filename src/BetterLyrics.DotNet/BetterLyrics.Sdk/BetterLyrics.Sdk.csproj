@@ -5,8 +5,9 @@
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
         <Authors>jayfunc</Authors>
-        <Authors>jayfunc</Authors>
-        <Version>1.0.3</Version>
+        <Version>1.1.0</Version>
+        <Description>Interfaces, base classes, and helpers for building BetterLyrics plugins.</Description>
+        <PackageTags>betterlyrics;plugins;sdk;lyrics</PackageTags>
         <PackageLicenseExpression>GPL-3.0-or-later</PackageLicenseExpression>
         <PackageProjectUrl>https://github.com/jayfunc/BetterLyrics/tree/dev/src/BetterLyrics.Sdk</PackageProjectUrl>
         <RepositoryUrl>https://github.com/jayfunc/BetterLyrics/tree/dev/src/BetterLyrics.Sdk</RepositoryUrl>

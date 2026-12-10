@@ -1,78 +1,161 @@
 # BetterLyrics.Sdk
 
-The BetterLyrics SDK provides the essential interfaces, base classes, and services required to build plugins for BetterLyrics. By implementing the provided interfaces, you can extend the app with custom lyrics sources, translators, and transliterators.
+The BetterLyrics SDK provides the interfaces, base classes, and services required to build plugins for BetterLyrics. By implementing the provided interfaces you can extend the app with custom lyrics sources, translators, transliterators, and AI providers.
+
+Start from the official [plugin template](https://github.com/new?template_name=BetterLyrics.Plugins.Template&template_owner=BetterLyrics).
 
 ## Compatibility
 
 | BetterLyrics version | BetterLyrics.Sdk version |
 | --- | --- |
-| <=1.3.479 | 1.0.0 |
-| >1.3.497 | 1.0.3 |
+| <= 1.3.479 | 1.0.0 |
+| 1.3.480 – 1.3.563 | 1.0.3 |
+| > 1.3.563 | 1.1.0 |
 
-> We recommend using the latest version of both BetterLyrics and BetterLyrics.Sdk to ensure you have access to the latest features and improvements.
+> Use the latest version of both. A plugin compiled against a newer SDK may use APIs that older hosts do not expose.
 
----
+**1.1.0 breaking changes:** `ILyricsTranslator.GetTranslationAsync` now takes a `CancellationToken`; `ActionSettingDef.Action` is asynchronous (`Func<string, Task>`); `SettingBuilder.Action` builds button actions from `[SettingAction]` methods. Rebuild plugins against 1.1.0.
 
-## Core Interfaces & Base Classes
+The host loads its own copy of `BetterLyrics.Sdk.dll`; the copy inside your plugin package is stripped during packing. Target the same `net10.0` runtime the host uses.
+
+## Plugin identity
+
+The plugin id is the assembly name, which must also be the DLL file name and the folder name inside the plugin package:
+
+```
+MyPlugin.blp
+└── MyPlugin/
+    ├── MyPlugin.dll
+    ├── Langs/
+    │   ├── en.json
+    │   └── zh-Hans.json
+    └── config/config.json   (created by the host)
+```
+
+## Core interfaces & base classes
 
 ### `IPlugin`
-The entry point for all plugins. Every plugin MUST implement `IPlugin`.
-It defines the metadata of your plugin (Title, Description, Author, Id, Version, etc.) and provides the lifecycle hooks `InitializeAsync()` and `DisposeAsync()`.
 
-### `PluginBase<TConfig>` (Recommended)
-An abstract base class that implements `IPlugin` and significantly simplifies the boilerplate code for handling plugin settings. 
-Instead of manually mapping configuration dictionaries, you can define a strongly typed `TConfig` class. `PluginBase` uses Reflection and the `SettingBuilder` to automatically generate the settings UI in BetterLyrics and automatically bind configuration changes to your properties.
+Entry point of every plugin. It exposes metadata (`Title`, `Description`, `Author`, `Id`, `Version`, `LastUpdated`, `RepositoryUrl`), the lifecycle hooks `InitializeAsync` / `DisposeAsync`, and `GetSettingDefDict()`.
 
----
+### `PluginBase<TConfig>` (recommended)
 
-## Plugin Capabilities (Feature Interfaces)
+Implements `IPlugin` and removes the settings boilerplate. Define a strongly typed `TConfig : PluginConfigBase`, and the base class:
 
-To add capabilities to BetterLyrics, your plugin class should implement one or more of the following feature interfaces:
+- reads/writes values through `Get` / `Set`;
+- generates the settings UI from your property types and attributes;
+- calls `OnConfigChanged` when either side writes a value;
+- exposes `[SettingAction]` methods as buttons;
+- resets the lifecycle correctly when the plugin is disabled and enabled again.
+
+```csharp
+public class Config : PluginConfigBase
+{
+    [Display(Name = "API key", Description = "Token used for the lyrics service.")]
+    [DataType(DataType.Password)]
+    public string ApiKey { get => Get(""); set => Set(value); }
+
+    [Display(Name = "Region")]
+    [SettingChoice("Global", "China", "Japan")]
+    public string Region { get => Get("Global"); set => Set(value); }
+
+    [Display(Name = "Timeout (seconds)")]
+    [Range(5, 120)]
+    public int TimeoutSeconds { get => Get(30); set => Set(value); }
+}
+
+public class Plugin : PluginBase<Config>, ILyricsSource
+{
+    public override string Title { get; set; } = "My Lyrics Source";
+
+    [SettingAction("Test connection")]
+    [Display(Name = "Connection test", Description = "Sends a sample query.")]
+    public async Task TestConnectionAsync()
+    {
+        // Context.Logger and Context.HostVersion are available after initialization.
+        Context.Logger.Info("Running connection test.");
+    }
+
+    public Task<LyricsSearchResult> GetLyricsAsync(string title, string artist, string album,
+        double duration, CancellationToken token) => throw new NotImplementedException();
+}
+```
+
+### Settings attributes
+
+| Attribute | Effect |
+| --- | --- |
+| `Display(Name, Description)` | Label and description fallback when `Langs/*.json` has no matching key. |
+| `Range(min, max)` | Bounds of a numeric `NumberBox`. |
+| `DataType(DataType.Password)` | Renders the text field as a `PasswordBox`. |
+| `SettingChoice("a", "b", ...)` | Renders a string property as a `ComboBox`; the property value is persisted. |
+| `SettingAction("Button text")` | Renders a parameterless `void` / `Task` method as a button. The button stays disabled until the task completes. |
+
+Localization wins over attributes. Keys use `Settings.<PropertyOrMethodName>.Label`, `.Desc`, and `.Button`.
+
+### Lifecycle
+
+- `InitializeAsync(IPluginContext)` runs when the plugin is enabled (at startup or after the user toggles it).
+- `OnInitializeAsync` / `OnShutdownAsync` are the virtual hooks for your own setup and cleanup.
+- `DisposeAsync` is called when the plugin is disabled or uninstalled. A later enable uses the same instance, so do not keep state outside the hooks.
+- `OnConfigChanged(key, changedBy)` is raised after `IConfigurator.Set` from either the host UI or the plugin.
+
+## Capabilities
+
+Implement one or more feature interfaces on the plugin class.
 
 ### `ILyricsSource`
-Implement this to provide a custom lyrics search and fetching engine.
-- **`GetLyricsAsync(title, artist, album, duration, token)`**: 
-  Called by the host when searching for lyrics. You must return a `LyricsSearchResult` record which can contain the Raw lyrics text, Translation, Transliteration, and a Reference URL.
+
+```csharp
+Task<LyricsSearchResult> GetLyricsAsync(string title, string artist, string album, double duration,
+    CancellationToken token);
+```
+
+`duration` is in **seconds**. Return LRC / ESLRC / TTML text in `LyricsSearchResult.Raw`; the host detects the format. `Translation`, `Transliteration`, and `Reference` are optional. A result without `Raw` is treated as "not found". Your provider appears automatically in the per-player lyrics source list.
 
 ### `ILyricsTranslator`
-Implement this to provide lyrics translation services.
-- **`GetTranslationAsync(text, targetLangTag)`**: 
-  Translates the given lyrics string into the language specified by the `LanguageTag`.
+
+```csharp
+Task<string?> GetTranslationAsync(string text, LanguageTag? targetLangTag, CancellationToken token);
+```
+
+Receives a block of lines and must return the same line count. Return `null`, an empty string, or the input unchanged to let the host try the next translator plugin.
+
+The host uses translation plugins when LibreTranslate is disabled. When LibreTranslate is enabled, it takes precedence.
 
 ### `ILyricsTransliterator`
-Implement this to provide transliteration (e.g., converting Japanese Kanji to Romaji, or Chinese characters to Pinyin).
-- **`GetTransliterationAsync(text, targetLangTag, token)`**: 
-  Returns the transliterated string.
 
----
+```csharp
+Task<string?> GetTransliterationAsync(string text, LanguageTag? targetLangTag, CancellationToken token);
+```
 
-## SDK Services & Context (`IPluginContext`)
-
-When your plugin's `InitializeAsync(IPluginContext context)` is called, the host passes an `IPluginContext` which provides access to several built-in services:
-
-### `ILocalizer`
-Used for internationalization and retrieving localized strings. 
-- You can access language strings via `Localizer["Key"]`. 
-- Provides the `CurrentLanguage` property.
+Receives the whole lyric text and returns one line per input line. The first enabled plugin returning a non-empty result wins.
 
 ### `IAIService`
-Provides access to the built-in AI capabilities of BetterLyrics.
-- **`ChatAsync(systemPrompt, userPrompt)`**: Allows your plugin to leverage LLM generation natively.
 
-### `IConfigurator`
-Allows raw access to read and write plugin settings. 
-- *Note: If you inherit from `PluginBase<TConfig>`, you rarely need to use this directly, as `PluginBase` manages settings injection for you.*
+```csharp
+Task<string> ChatAsync(string systemPrompt, string userPrompt);
+Task<string> ChatAsync(string systemPrompt, string userPrompt, CancellationToken token); // has a default implementation
+```
 
----
+An AI plugin publishes this capability so other plugins can share a model/session. Resolve it lazily through `Context.AIService`; do not cache it during initialization because the AI plugin may be enabled later or disabled at runtime.
 
-## Settings & UI Schema
+## Context services (`IPluginContext`)
 
-BetterLyrics automatically generates a settings UI for your plugin without you writing any XAML. You do this by returning a dictionary of `SettingDef` from `GetSettingDefDict()`. 
+| Member | Purpose |
+| --- | --- |
+| `PluginDirectory` | Absolute plugin folder; host config lives in `config/config.json`. |
+| `HostVersion` | `Version` of the running BetterLyrics, or `null` when unknown. |
+| `Logger` | Writes to the BetterLyrics log with the plugin id prefix. Supports `Debug` / `Info` / `Warn` / `Error`. |
+| `AIService` | Current enabled AI provider, or `null`. Resolve per call. |
+| `Localizer` | Strings from the plugin's `Langs` folder. Missing keys return the key itself. |
+| `Configurator` | Raw key/value access; `PluginBase<TConfig>.Config` wraps it. |
 
-If you use `PluginBase<TConfig>`, you can define properties in your config class and use the `SettingBuilder` helpers to expose them:
+## Packaging
 
-- **`BoolSettingDef`** (ToggleSwitch): Created via `SettingBuilder.Bool()`
-- **`TextSettingDef`** (TextBox): Created via `SettingBuilder.Text()` or `SettingBuilder.Password()` (for masked input)
-- **`NumberSettingDef`** (NumberBox): Created via `SettingBuilder.Number()`
-- **`ChoiceSettingDef`** (ComboBox): Created via `SettingBuilder.Choice()`
-- **`ActionSettingDef`** (Button): Created via `SettingBuilder.Action()`
+Build the plugin project with `BetterLyrics.DevTools` referenced. It produces:
+
+- the `.blp` package under `Dist/` for installation through **Settings → Plugins**;
+- the `Langs` folder referenced by `ILocalizer`.
+
+Dependencies already shipped by the host are trimmed from the package automatically.

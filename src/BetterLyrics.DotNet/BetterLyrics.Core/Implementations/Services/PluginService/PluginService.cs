@@ -46,7 +46,10 @@ public class PluginService : IPluginService,
         PerformFileSynchronization();
 
         var pluginsList = _settingsService.AppSettings.PluginsInfo;
-        pluginsList.ToList().RemoveAll(p => !Directory.Exists(Path.Combine(PathHelper.PluginsDirectory, p.Id)));
+
+        foreach (var info in pluginsList.ToList())
+            if (!Directory.Exists(Path.Combine(PathHelper.PluginsDirectory, info.Id)))
+                pluginsList.Remove(info);
 
         if (!Directory.Exists(PathHelper.PluginsDirectory)) return;
 
@@ -76,9 +79,10 @@ public class PluginService : IPluginService,
             }
         }
 
-        foreach (var info in pluginsList)
-            if (info.IsEnabled && !info.IsInitialized)
-                await InitializePluginsAsync(info);
+        // AI providers initialize first so dependent plugins can resolve them.
+        var pending = pluginsList.Where(p => p.IsEnabled && !p.IsInitialized).ToList();
+        foreach (var info in pending.Where(p => p.Plugin is IAIService)) await InitializePluginsAsync(info);
+        foreach (var info in pending.Where(p => p.Plugin is not IAIService)) await InitializePluginsAsync(info);
     }
 
     public void InstallPlugin(string zipPath)
@@ -210,13 +214,18 @@ public class PluginService : IPluginService,
 
             var localizer = new PluginLocalizer(pluginDir);
             var configurator = new PluginConfigurator(pluginDir);
-            var context = new PluginContext(this, pluginDir, localizer, configurator);
+            var logger = new PluginLogger(_logger, pluginInfo.Id);
+            var hostVersion = Version.TryParse(MetadataHelper.AppVersion, out var version) ? version : null;
+            var context = new PluginContext(this, pluginDir, localizer, configurator, logger, hostVersion);
 
             _configurator[pluginInfo.Id] = configurator;
             _hashedId[pluginInfo.Id] = HashHelper.GetSafeHash(pluginInfo.Id, 1000);
 
             await pluginInfo.Plugin.InitializeAsync(context);
             pluginInfo.IsInitialized = true;
+
+            _logger.LogInformation("Initialized plugin {Id} (version {Version}).", pluginInfo.Id,
+                pluginInfo.Plugin.Version);
         }
         catch (Exception ex)
         {

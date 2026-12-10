@@ -269,15 +269,16 @@ public partial class LyricsContentParser
         var targetTranslationLangTag = rule.TargetTranslationTag;
         if (!rule.IsTranslationEnabled || targetTranslationLangTag == null) return;
 
-        var translationSettings = _settingsService.AppSettings.TranslationSettings;
-        if (!translationSettings.IsLibreTranslateEnabled) return;
+        if (!_translationService.IsAvailable) return;
 
         if (LanguageHelper.IsLanguageMatch(original.LanguageTag, targetTranslationLangTag, true)) return;
         if (LyricsDataArr.Any(x => LanguageHelper.IsLanguageMatch(x.LanguageTag, targetTranslationLangTag, true))) return;
 
         try
         {
-            var translated = await _translationService.TranslateTextAsync(original.WrappedPrimaryText, targetTranslationLangTag, token);
+            var (translated, translationProvider) =
+                await _translationService.TranslateWithProviderAsync(original.WrappedPrimaryText,
+                    targetTranslationLangTag, token);
             token.ThrowIfCancellationRequested();
 
             if (!string.IsNullOrEmpty(translated))
@@ -286,7 +287,7 @@ public partial class LyricsContentParser
                 AddLyricsData(new LyricsData
                 {
                     LanguageTag = targetTranslationLangTag,
-                    Provider = LyricsProvider.LibreTranslate,
+                    Provider = translationProvider,
                     TrackType = LyricsTrackType.Translation,
                     LyricsLines = original.LyricsLines.Select((line, index) => new LyricsLine
                     {

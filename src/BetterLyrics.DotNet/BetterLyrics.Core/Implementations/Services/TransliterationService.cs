@@ -25,22 +25,20 @@ public class TransliterationService : ITransliterationService
 
     public async Task<(string, LyricsProvider)> TransliterateTextAsync(string text, LanguageTag? targetLangTag, CancellationToken token)
     {
-        var pluginsInfo = _settingsService.AppSettings.PluginsInfo.Where(x => x.Plugin is ILyricsTransliterator);
-        if (pluginsInfo != null)
+        var pluginsInfo = _settingsService.AppSettings.PluginsInfo
+            .Where(x => x.IsEnabled && x.IsInitialized && x.Plugin is ILyricsTransliterator);
+        foreach (var pluginInfo in pluginsInfo)
         {
-            foreach (var pluginInfo in pluginsInfo)
+            var plugin = (ILyricsTransliterator?)pluginInfo.Plugin;
+            if (plugin != null)
             {
-                var plugin = (ILyricsTransliterator?)pluginInfo.Plugin;
-                if (plugin != null)
-                {
-                    var result = await plugin.GetTransliterationAsync(text, targetLangTag, token);
-                    token.ThrowIfCancellationRequested();
+                var result = await plugin.GetTransliterationAsync(text, targetLangTag, token);
+                token.ThrowIfCancellationRequested();
 
-                    if (!string.IsNullOrEmpty(result))
-                    {
-                        _logger.LogDebug("Transliteration applied by plugin {PluginId}.", pluginInfo.Id);
-                        return (result, (LyricsProvider)_pluginService.GetPluginHashedId(pluginInfo?.Id ?? ""));
-                    }
+                if (!string.IsNullOrEmpty(result))
+                {
+                    _logger.LogDebug("Transliteration applied by plugin {PluginId}.", pluginInfo.Id);
+                    return (result, (LyricsProvider)_pluginService.GetPluginHashedId(pluginInfo.Id));
                 }
             }
         }

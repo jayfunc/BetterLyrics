@@ -96,6 +96,8 @@ public sealed class TestBootstrap
     {
         public Func<string, string> Converter { get; set; } = text => $"translated:{text}";
 
+        public bool IsAvailable => true;
+
         public Task<string> TranslateTextAsync(string text, LanguageTag? targetLangTag, CancellationToken token)
         {
             return Task.FromResult(Converter(text));
@@ -104,6 +106,12 @@ public sealed class TestBootstrap
         public Task<string> TranslateTextAsync(string text, string? targetLangCode, CancellationToken token)
         {
             return Task.FromResult(Converter(text));
+        }
+
+        public Task<(string Text, LyricsProvider Provider)> TranslateWithProviderAsync(string text,
+            LanguageTag? targetLangTag, CancellationToken token)
+        {
+            return Task.FromResult((Converter(text), LyricsProvider.LibreTranslate));
         }
     }
 

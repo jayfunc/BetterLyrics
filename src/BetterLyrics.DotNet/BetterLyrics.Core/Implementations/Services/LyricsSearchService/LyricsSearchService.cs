@@ -245,7 +245,7 @@ public class LyricsSearchService : ILyricsSearchService
             searchTasks.Add(SearchSingleAsync(songInfo, provider, checkCache, cancellationToken));
 
         foreach (var plugin in _settingsService.AppSettings.PluginsInfo)
-            if (plugin.Plugin is ILyricsSource)
+            if (plugin.IsEnabled && plugin.IsInitialized && plugin.Plugin is ILyricsSource)
             {
                 var provider = (LyricsProvider)_pluginService.GetPluginHashedId(plugin.Plugin.Id);
                 searchTasks.Add(SearchSingleAsync(songInfo, provider, checkCache, cancellationToken));
@@ -287,7 +287,7 @@ public class LyricsSearchService : ILyricsSearchService
         foreach (var provider in Enum.GetValues<LyricsProvider>().Where(p => !p.IsInternal())) providers.Add(provider);
 
         foreach (var plugin in _settingsService.AppSettings.PluginsInfo)
-            if (plugin.Plugin is ILyricsSource)
+            if (plugin.IsEnabled && plugin.IsInitialized && plugin.Plugin is ILyricsSource)
             {
                 var provider = (LyricsProvider)_pluginService.GetPluginHashedId(plugin.Plugin.Id);
                 providers.Add(provider);
@@ -353,6 +353,12 @@ public class LyricsSearchService : ILyricsSearchService
         {
             Provider = provider
         };
+
+        if (provider.IsPlugin() && FindPluginInfo(provider) is not { IsEnabled: true, IsInitialized: true })
+        {
+            _logger.LogDebug("SearchSingleAsync: Skipping disabled plugin provider {Provider}.", provider);
+            return lyricsSearchResult;
+        }
 
         // Check cache first if allowed
         if (checkCache && provider.IsCacheable())
@@ -865,11 +871,16 @@ public class LyricsSearchService : ILyricsSearchService
     private async Task<LyricsCacheItem> SearchPluginAsync(SongInfo songInfo, LyricsProvider provider,
         CancellationToken token)
     {
-        var pluginInfo =
-            _settingsService.AppSettings.PluginsInfo.FirstOrDefault(p =>
-                _pluginService.GetPluginHashedId(p.Id) == (int)provider);
-        if (pluginInfo == null) throw new ArgumentNullException(nameof(pluginInfo));
+        var pluginInfo = FindPluginInfo(provider);
+        if (pluginInfo is not { IsEnabled: true, IsInitialized: true })
+            return new LyricsCacheItem { Provider = provider };
 
         return await SearchPluginAsync(songInfo, pluginInfo, token);
+    }
+
+    private PluginInfo? FindPluginInfo(LyricsProvider provider)
+    {
+        return _settingsService.AppSettings.PluginsInfo.FirstOrDefault(p =>
+            _pluginService.GetPluginHashedId(p.Id) == (int)provider);
     }
 }

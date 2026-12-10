@@ -64,7 +64,7 @@
 
         <controls:SettingsExpander.ItemsHeader>
             <controls:SettingsCard x:Uid="PluginItemControlEnablePlugin">
-                <ToggleSwitch IsOn="{x:Bind PluginInfo.IsEnabled, Mode=TwoWay}" Toggled="ToggleSwitch_Toggled" />
+                <ToggleSwitch IsOn="{x:Bind PluginInfo.IsEnabled, Mode=TwoWay}" />
             </controls:SettingsCard>
         </controls:SettingsExpander.ItemsHeader>
 

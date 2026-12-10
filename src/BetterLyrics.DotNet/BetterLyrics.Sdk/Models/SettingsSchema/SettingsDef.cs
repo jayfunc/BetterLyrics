@@ -2,8 +2,8 @@
 
 public abstract class SettingDef
 {
-    public string Key { get; set; }
-    public string Header { get; set; }
-    public string Description { get; set; }
-    public object Value { get; set; }
+    public string Key { get; set; } = string.Empty;
+    public string Header { get; set; } = string.Empty;
+    public string Description { get; set; } = string.Empty;
+    public object? Value { get; set; }
 }

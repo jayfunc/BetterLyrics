@@ -1,8 +1,11 @@
-﻿using BetterLyrics.Sdk.Helpers;
+﻿using BetterLyrics.Sdk.Attributes;
+using BetterLyrics.Sdk.Enums;
+using BetterLyrics.Sdk.Helpers;
 using BetterLyrics.Sdk.Interfaces.Plugins;
 using BetterLyrics.Sdk.Models.SettingsSchema;
 using System.Globalization;
 using System.Reflection;
+using System.Runtime.ExceptionServices;
 
 namespace BetterLyrics.Sdk.Abstractions.Plugins;
 
@@ -19,7 +22,7 @@ public abstract class PluginBase<TConfig> : IPlugin where TConfig : PluginConfig
 
     public abstract string Title { get; set; }
 
-    public string Description
+    public virtual string Description
     {
         get
         {
@@ -30,7 +33,7 @@ public abstract class PluginBase<TConfig> : IPlugin where TConfig : PluginConfig
         }
     }
 
-    public string Author
+    public virtual string Author
     {
         get
         {
@@ -99,13 +102,21 @@ public abstract class PluginBase<TConfig> : IPlugin where TConfig : PluginConfig
     public async Task InitializeAsync(IPluginContext context)
     {
         _context = context;
+        _isDisposed = false;
+
         Config.BindConfigurator(_context.Configurator);
+
+        _context.Configurator.OnConfigChanged -= HandleConfiguratorConfigChanged;
+        _context.Configurator.OnConfigChanged += HandleConfiguratorConfigChanged;
+
         await OnInitializeAsync();
     }
 
     public async ValueTask DisposeAsync()
     {
         if (_isDisposed) return;
+
+        if (_context != null) _context.Configurator.OnConfigChanged -= HandleConfiguratorConfigChanged;
 
         await OnShutdownAsync();
         _context = null;
@@ -118,41 +129,13 @@ public abstract class PluginBase<TConfig> : IPlugin where TConfig : PluginConfig
     {
         var dict = new Dictionary<string, SettingDef>();
 
-        var props = typeof(TConfig).GetProperties(BindingFlags.Public | BindingFlags.Instance);
-
-        foreach (var prop in props)
+        foreach (var prop in typeof(TConfig).GetProperties(BindingFlags.Public | BindingFlags.Instance))
         {
-            var value = prop.GetValue(Config) ?? Context.Configurator.Get(prop.Name, default);
-
-            SettingDef? settingDef = null;
-
-            switch (value)
-            {
-                case string:
-                    settingDef = SettingBuilder.Text(prop, Context.Localizer, (string)value);
-                    break;
-                case bool:
-                    settingDef = SettingBuilder.Bool(prop, Context.Localizer, (bool)value);
-                    break;
-                case double:
-                    settingDef = SettingBuilder.Number(prop, Context.Localizer, (double)value);
-                    break;
-                case float:
-                    settingDef = SettingBuilder.Number(prop, Context.Localizer, (float)value);
-                    break;
-                case int:
-                    settingDef = SettingBuilder.Number(prop, Context.Localizer, (int)value);
-                    break;
-                case Array:
-                    settingDef = SettingBuilder.Choice(prop, Context.Localizer, ((Array)value).Cast<string>().ToList(),
-                        ((Array)value).GetValue(0)?.ToString() ?? string.Empty);
-                    break;
-            }
-
-            if (settingDef == null) continue;
-
-            dict.Add(prop.Name, settingDef);
+            var settingDef = CreateSetting(prop);
+            if (settingDef != null) dict[prop.Name] = settingDef;
         }
+
+        foreach (var settingDef in GetActionSettings()) dict.TryAdd(settingDef.Key, settingDef);
 
         return dict;
     }
@@ -165,5 +148,102 @@ public abstract class PluginBase<TConfig> : IPlugin where TConfig : PluginConfig
     protected virtual Task OnShutdownAsync()
     {
         return Task.CompletedTask;
+    }
+
+    /// <summary>
+    /// Called after the host or the plugin writes a configuration value.
+    /// Use it when a property is cached instead of reading it through <see cref="Config"/> each time.
+    /// </summary>
+    protected virtual void OnConfigChanged(string key, ConfigChangedBy changedBy)
+    {
+    }
+
+    private void HandleConfiguratorConfigChanged(string key, ConfigChangedBy changedBy)
+    {
+        try
+        {
+            OnConfigChanged(key, changedBy);
+        }
+        catch (Exception ex)
+        {
+            _context?.Logger.Error($"OnConfigChanged failed for '{key}'.", ex);
+        }
+    }
+
+    private SettingDef? CreateSetting(PropertyInfo property)
+    {
+        var value = property.GetValue(Config);
+        var type = Nullable.GetUnderlyingType(property.PropertyType) ?? property.PropertyType;
+
+        if (type == typeof(string))
+        {
+            var text = value as string ?? string.Empty;
+            var choice = property.GetCustomAttribute<SettingChoiceAttribute>();
+            if (choice is { Options.Count: > 0 })
+                return SettingBuilder.Choice(property, Context.Localizer, choice.Options, text);
+
+            return SettingBuilder.Text(property, Context.Localizer, text, SettingMetadata.IsPassword(property));
+        }
+
+        if (type == typeof(bool)) return SettingBuilder.Bool(property, Context.Localizer, value is bool b && b);
+
+        if (type.IsEnum)
+        {
+            var options = Enum.GetNames(type);
+            return SettingBuilder.Choice(property, Context.Localizer, options,
+                value?.ToString() ?? options[0]);
+        }
+
+        if (IsNumeric(type))
+        {
+            var (min, max) = SettingMetadata.GetRange(property);
+            var number = value == null ? 0 : Convert.ToDouble(value, CultureInfo.InvariantCulture);
+            return SettingBuilder.Number(property, Context.Localizer, number, min, max);
+        }
+
+        return null;
+    }
+
+    private IEnumerable<SettingDef> GetActionSettings()
+    {
+        foreach (var method in GetType().GetMethods(BindingFlags.Public | BindingFlags.Instance))
+        {
+            var attribute = method.GetCustomAttribute<SettingActionAttribute>();
+            if (attribute == null) continue;
+            if (method.GetParameters().Length != 0) continue;
+            if (method.ReturnType != typeof(void) && !typeof(Task).IsAssignableFrom(method.ReturnType)) continue;
+
+            yield return SettingBuilder.Action(
+                method.Name,
+                SettingMetadata.GetHeader(Context.Localizer, method),
+                SettingMetadata.GetDescription(Context.Localizer, method),
+                SettingMetadata.GetButtonText(Context.Localizer, method, attribute.ButtonText),
+                CreateActionDelegate(method));
+        }
+    }
+
+    private Func<string, Task> CreateActionDelegate(MethodInfo method)
+    {
+        return async _ =>
+        {
+            try
+            {
+                if (method.Invoke(this, null) is Task task) await task.ConfigureAwait(false);
+            }
+            catch (TargetInvocationException ex) when (ex.InnerException != null)
+            {
+                ExceptionDispatchInfo.Capture(ex.InnerException).Throw();
+            }
+        };
+    }
+
+    private static bool IsNumeric(Type type)
+    {
+        return Type.GetTypeCode(type) is TypeCode.Byte or TypeCode.SByte
+            or TypeCode.Int16 or TypeCode.UInt16
+            or TypeCode.Int32 or TypeCode.UInt32
+            or TypeCode.Int64 or TypeCode.UInt64
+            or TypeCode.Single or TypeCode.Double
+            or TypeCode.Decimal;
     }
 }

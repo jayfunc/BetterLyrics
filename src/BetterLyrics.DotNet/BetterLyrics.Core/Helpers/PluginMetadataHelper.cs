@@ -26,7 +26,7 @@ public static class PluginMetadataHelper
                 var assemblyDefinition = reader.GetAssemblyDefinition();
                 var assemblyName = reader.GetString(assemblyDefinition.Name);
 
-                if (assemblyName.Contains("BetterLyrics.Plugins") || IsReferencingCore(reader)) return assemblyName;
+                if (assemblyName.Contains("BetterLyrics.Plugins") || IsReferencingHost(reader)) return assemblyName;
             }
             catch
             {
@@ -35,13 +35,13 @@ public static class PluginMetadataHelper
         return null;
     }
 
-    private static bool IsReferencingCore(MetadataReader reader)
+    private static bool IsReferencingHost(MetadataReader reader)
     {
         foreach (var handle in reader.AssemblyReferences)
         {
             var reference = reader.GetAssemblyReference(handle);
             var refName = reader.GetString(reference.Name);
-            if (refName == "BetterLyrics.Core") return true;
+            if (refName is "BetterLyrics.Core" or "BetterLyrics.Sdk") return true;
         }
 
         return false;
