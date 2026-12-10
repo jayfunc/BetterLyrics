@@ -2,7 +2,7 @@
 
 The BetterLyrics SDK provides the interfaces, base classes, and services required to build plugins for BetterLyrics. By implementing the provided interfaces you can extend the app with custom lyrics sources, translators, transliterators, and AI providers.
 
-Start from the official [plugin template](https://github.com/new?template_name=BetterLyrics.Plugins.Template&template_owner=BetterLyrics).
+Start from the official [plugin generator](https://github.com/BetterLyrics/BetterLyrics.Plugins.Generator): install it with `dotnet tool install --global BetterLyrics.Plugins.Generator`, then run `blp-new` to scaffold a complete, buildable plugin repository.
 
 ## Compatibility
 
@@ -10,7 +10,7 @@ Start from the official [plugin template](https://github.com/new?template_name=B
 | --- | --- |
 | <= 1.3.479 | 1.0.0 |
 | 1.3.480 – 1.3.563 | 1.0.3 |
-| > 1.3.563 | 1.1.0 |
+| > 1.3.564 | 1.1.0 |
 
 > Use the latest version of both. A plugin compiled against a newer SDK may use APIs that older hosts do not expose.
 
