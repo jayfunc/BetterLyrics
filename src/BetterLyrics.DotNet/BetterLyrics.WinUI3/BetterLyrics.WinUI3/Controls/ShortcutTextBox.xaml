@@ -13,6 +13,7 @@
         <StackPanel Orientation="Horizontal">
             <TextBox
                 x:Name="TextBox"
+                IsEnabled="{x:Bind IsShortcutEnabled, Mode=OneWay}"
                 IsReadOnly="True"
                 KeyDown="TextBox_KeyDown"
                 Loaded="TextBox_Loaded" />
@@ -20,10 +21,10 @@
                 Margin="3,0,0,0"
                 HorizontalAlignment="Right"
                 Click="CheckButton_Click"
-                IsEnabled="{x:Bind IsShortcutEnabled, Mode=OneWay}"
                 Content="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons},
                                       FontSize=12,
                                       Glyph=&#xE721;}"
+                IsEnabled="{x:Bind IsShortcutEnabled, Mode=OneWay}"
                 Style="{ThemeResource GhostButtonStyle}">
                 <ToolTipService.ToolTip>
                     <ToolTip x:Uid="SettingsPageCheckShortcut" />
