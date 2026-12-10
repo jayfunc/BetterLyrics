@@ -31,7 +31,8 @@ public abstract partial class GsmtcServiceBase : ObservableObject, IGsmtcService
     IRecipient<TranslationSettingsChangedMessage>,
     IRecipient<MediaFolderEnabledChangedMessage>,
     IRecipient<MediaFolderLastSyncTimeChangedMessage>,
-    IRecipient<MediaSourceTargetAlbumArtSizeChangedMessage>
+    IRecipient<MediaSourceTargetAlbumArtSizeChangedMessage>,
+    IRecipient<PluginToggleCompletedMessage>
 {
     protected readonly IAlbumArtSearchService _albumArtSearchService;
     protected readonly IAppUIThreadProvider _appUIThreadProvider;

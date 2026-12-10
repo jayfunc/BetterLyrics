@@ -1,9 +1,11 @@
 ﻿using BetterLyrics.Core.Extensions;
 using BetterLyrics.Core.Helpers;
 using BetterLyrics.Core.Interfaces.Services;
+using BetterLyrics.Core.Messages.AppSettings;
 using BetterLyrics.Core.Messages.Playback;
 using BetterLyrics.Core.Models.Entities;
 using BetterLyrics.Core.Models.Lyrics;
+using BetterLyrics.Sdk.Interfaces.Plugins;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Messaging;
 using Microsoft.Extensions.Logging;
@@ -64,6 +66,15 @@ public abstract partial class GsmtcServiceBase : IGsmtcService
                 _isPresentationUpdate = false;
             }
         });
+    }
+
+    public void Receive(PluginToggleCompletedMessage message)
+    {
+        // Only plugins that rewrite the rendered lyrics change the current song's text.
+        if (message.PluginInfo.Plugin is not (ILyricsPostProcessor or ILyricsTranslator or ILyricsTransliterator))
+            return;
+
+        UpdateLyricsPresentation();
     }
 
     private async Task RefreshLyricsAsync(CancellationToken token)

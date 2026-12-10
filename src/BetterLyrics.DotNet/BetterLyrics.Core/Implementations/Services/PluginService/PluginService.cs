@@ -200,7 +200,13 @@ public class PluginService : IPluginService,
 
     public void Receive(PluginEnabledChangedMessage message)
     {
-        _ = TogglePluginAsync(message.PluginInfo.Id);
+        _ = TogglePluginAndNotifyAsync(message);
+    }
+
+    private async Task TogglePluginAndNotifyAsync(PluginEnabledChangedMessage message)
+    {
+        await TogglePluginAsync(message.PluginInfo.Id);
+        WeakReferenceMessenger.Default.Send(new PluginToggleCompletedMessage(message.PluginInfo));
     }
 
     private async Task InitializePluginsAsync(PluginInfo pluginInfo)
