@@ -123,3 +123,4 @@ jobs:
           files: |
             artifacts/*.zip
             artifacts/*.cer
+            artifacts/*.deps.json

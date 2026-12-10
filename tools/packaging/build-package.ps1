@@ -28,8 +28,8 @@
     Certificate used to sign the package. Required unless -SkipSigning is set.
 
 .PARAMETER OutputDirectory
-    Folder that receives the zip, certificate and build-result.json. Relative paths are resolved
-    against the repository root.
+    Folder that receives the zip, certificate, host manifest (BetterLyrics.WinUI3.deps.json)
+    and build-result.json. Relative paths are resolved against the repository root.
 #>
 [CmdletBinding()]
 param(
@@ -303,6 +303,61 @@ if ($null -eq $testPackage) {
     throw "No sideload package folder was produced for version $Version."
 }
 
+# Plugin repositories resolve the host manifest from the release assets, so publish
+# the packaged deps.json next to the zip instead of making them unpack the bundle.
+foreach ($assembly in @('System.IO.Compression', 'System.IO.Compression.FileSystem')) {
+    try { Add-Type -AssemblyName $assembly -ErrorAction Stop } catch { }
+}
+
+$bundle = Get-ChildItem -LiteralPath $testPackage.FullName -Filter '*.msixbundle' | Select-Object -First 1
+if ($null -eq $bundle) {
+    throw "No .msixbundle was produced for version $Version."
+}
+
+$depsJsonPath = Join-Path $OutputDirectory 'BetterLyrics.WinUI3.deps.json'
+$tempMsix = Join-Path ([System.IO.Path]::GetTempPath()) ("betterlyrics-$([guid]::NewGuid().ToString('N')).msix")
+
+try {
+    $bundleArchive = [System.IO.Compression.ZipFile]::OpenRead($bundle.FullName)
+    try {
+        $platformEntry = $bundleArchive.Entries |
+            Where-Object { $_.FullName -match "_$Platform\.msix$" } |
+            Select-Object -First 1
+        if ($null -eq $platformEntry) {
+            $platformEntry = $bundleArchive.Entries |
+                Where-Object { $_.FullName -like '*.msix' } |
+                Select-Object -First 1
+        }
+        if ($null -eq $platformEntry) { throw "No .msix entry found in $($bundle.Name)." }
+
+        [System.IO.Compression.ZipFileExtensions]::ExtractToFile($platformEntry, $tempMsix, $true)
+    }
+    finally {
+        $bundleArchive.Dispose()
+    }
+
+    $msixArchive = [System.IO.Compression.ZipFile]::OpenRead($tempMsix)
+    try {
+        $depsEntry = $msixArchive.Entries |
+            Where-Object { $_.Name -eq 'BetterLyrics.WinUI3.deps.json' } |
+            Select-Object -First 1
+        if ($null -eq $depsEntry) {
+            $depsEntry = $msixArchive.Entries |
+                Where-Object { $_.Name -eq 'BetterLyrics.deps.json' } |
+                Select-Object -First 1
+        }
+        if ($null -eq $depsEntry) { throw 'No BetterLyrics deps.json was found in the package.' }
+
+        [System.IO.Compression.ZipFileExtensions]::ExtractToFile($depsEntry, $depsJsonPath, $true)
+    }
+    finally {
+        $msixArchive.Dispose()
+    }
+}
+finally {
+    Remove-Item -LiteralPath $tempMsix -Force -ErrorAction SilentlyContinue
+}
+
 $buildInfo = @(
     "Channel: $Channel",
     "Version: $Version",
@@ -335,10 +390,6 @@ $zipSuffix = if ($Channel -eq 'Dev') { '_Dev_Test.zip' } else { '_Test.zip' }
 $zipPath = Join-Path $OutputDirectory "BetterLyrics.WinUI3.Package._${Version}${zipSuffix}"
 if (Test-Path -LiteralPath $zipPath) { Remove-Item -LiteralPath $zipPath -Force }
 
-foreach ($assembly in @('System.IO.Compression', 'System.IO.Compression.FileSystem')) {
-    try { Add-Type -AssemblyName $assembly -ErrorAction Stop } catch { }
-}
-
 $archive = [System.IO.Compression.ZipFile]::Open($zipPath, [System.IO.Compression.ZipArchiveMode]::Create)
 try {
     foreach ($file in Get-ChildItem -LiteralPath $testPackage.FullName -Recurse -File) {
@@ -357,6 +408,7 @@ $result = [ordered]@{
     version = $Version
     zip = $zipPath
     certificate = $certificatePath
+    depsJson = $depsJsonPath
     packageFolder = $testPackage.FullName
 }
 $result | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $OutputDirectory 'build-result.json') -Encoding utf8
