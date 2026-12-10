@@ -1,0 +1,97 @@
+name: Dev build
+
+on:
+  push:
+    branches: ["dev"]
+  workflow_dispatch:
+
+concurrency:
+  group: dev-build-${{ github.ref }}
+  # Keep every commit's artifact; queue instead of cancelling older builds.
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: windows-latest
+
+    env:
+      PFX_PATH: ${{ runner.temp }}\BetterLyrics.pfx
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.x"
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Add CommunityToolkit Labs source
+        run: dotnet nuget add source "https://pkgs.dev.azure.com/dotnet/CommunityToolkit/_packaging/CommunityToolkit-Labs/nuget/v3/index.json" -n CommunityToolkit-Labs
+
+      - name: Resolve dev version
+        id: version
+        shell: pwsh
+        run: |
+          [xml]$manifest = Get-Content "src/BetterLyrics.DotNet/BetterLyrics.WinUI3/BetterLyrics.WinUI3 (Package)/Package.appxmanifest" -Raw
+          $parts = ([string]$manifest.Package.Identity.Version).Split(".")
+          if ($parts.Length -lt 2) { throw "Unexpected manifest version." }
+          $run = [int]$env:GITHUB_RUN_NUMBER
+          if ($run -gt 65535) { throw "GitHub run number exceeds the MSIX version limit of 65535." }
+          "version=$($parts[0]).$($parts[1]).$run.0" >> $env:GITHUB_OUTPUT
+
+      - name: Decode signing certificate
+        shell: pwsh
+        env:
+          BASE64_ENCODED_PFX: ${{ secrets.BASE64_ENCODED_PFX }}
+        run: |
+          if ([string]::IsNullOrWhiteSpace($env:BASE64_ENCODED_PFX)) {
+            throw "Add the BASE64_ENCODED_PFX repository secret."
+          }
+          [IO.File]::WriteAllBytes($env:PFX_PATH, [Convert]::FromBase64String($env:BASE64_ENCODED_PFX))
+
+      - name: Build dev package
+        shell: pwsh
+        env:
+          PFX_PASSWORD: ${{ secrets.PFX_PASSWORD }}
+        run: |
+          ./tools/packaging/build-package.ps1 `
+            -Channel Dev `
+            -Version "${{ steps.version.outputs.version }}" `
+            -Platform x64 `
+            -BundlePlatforms x64 `
+            -PfxPath "$env:PFX_PATH" `
+            -PfxPassword "$env:PFX_PASSWORD" `
+            -OutputDirectory artifacts
+
+      - name: Remove signing certificate
+        if: always()
+        shell: pwsh
+        run: Remove-Item -LiteralPath $env:PFX_PATH -Force -ErrorAction SilentlyContinue
+
+      - name: Upload dev package
+        uses: actions/upload-artifact@v4
+        with:
+          name: BetterLyrics-Dev-${{ steps.version.outputs.version }}-${{ github.sha }}
+          path: artifacts/**
+          retention-days: 14
+          if-no-files-found: error
+
+      - name: Summary
+        shell: pwsh
+        run: |
+          $lines = @(
+            "### BetterLyrics dev ${{ steps.version.outputs.version }}",
+            "",
+            "- Commit: ${{ github.sha }}",
+            "- Configuration: Release, x64",
+            "- Display name: BetterLyrics (Dev); installs side by side with the release build.",
+            "- Download the artifact, trust the included certificate, then run Add-AppDevPackage.ps1."
+          )
+          $lines -join "`n" >> $env:GITHUB_STEP_SUMMARY

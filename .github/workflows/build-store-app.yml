@@ -1,9 +1,9 @@
 name: Build WinUI 3 for Store
 
+# Legacy manual store-upload build. Automatic sideload releases use release.yml.
+# It expects a local Package.StoreAssociation.xml and is not run on every commit.
 on:
-  push:
-    branches: [ "dev" ]
-  workflow_dispatch: # 允许手动触发
+  workflow_dispatch:
 
 jobs:
   build:

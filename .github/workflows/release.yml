@@ -1,0 +1,119 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to release, for example 1.3.565.0
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+
+    env:
+      PFX_PATH: ${{ runner.temp }}\BetterLyrics.pfx
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.x"
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Add CommunityToolkit Labs source
+        run: dotnet nuget add source "https://pkgs.dev.azure.com/dotnet/CommunityToolkit/_packaging/CommunityToolkit-Labs/nuget/v3/index.json" -n CommunityToolkit-Labs
+
+      - name: Resolve release version
+        id: version
+        shell: pwsh
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          if ($env:GITHUB_REF_TYPE -eq "tag") {
+            $raw = $env:GITHUB_REF_NAME
+            $releaseTag = $env:GITHUB_REF_NAME
+          }
+          else {
+            $raw = $env:INPUT_VERSION
+            $releaseTag = "v$raw"
+          }
+
+          $raw = $raw.Trim().TrimStart("v")
+          $parts = $raw.Split(".")
+          $numbers = New-Object System.Collections.Generic.List[int]
+          foreach ($part in $parts) {
+            $number = 0
+            if (-not [int]::TryParse($part, [ref]$number) -or $number -lt 0 -or $number -gt 65535) {
+              throw "Invalid release version '$raw'."
+            }
+            $numbers.Add($number)
+          }
+          while ($numbers.Count -lt 4) { $numbers.Add(0) }
+
+          $version = $numbers -join "."
+          if ($env:GITHUB_REF_TYPE -ne "tag") { $releaseTag = "v$version" }
+
+          "version=$version" >> $env:GITHUB_OUTPUT
+          "release_tag=$releaseTag" >> $env:GITHUB_OUTPUT
+
+      - name: Decode signing certificate
+        shell: pwsh
+        env:
+          BASE64_ENCODED_PFX: ${{ secrets.BASE64_ENCODED_PFX }}
+        run: |
+          if ([string]::IsNullOrWhiteSpace($env:BASE64_ENCODED_PFX)) {
+            throw "Add the BASE64_ENCODED_PFX repository secret."
+          }
+          [IO.File]::WriteAllBytes($env:PFX_PATH, [Convert]::FromBase64String($env:BASE64_ENCODED_PFX))
+
+      - name: Build release package
+        shell: pwsh
+        env:
+          PFX_PASSWORD: ${{ secrets.PFX_PASSWORD }}
+        run: |
+          ./tools/packaging/build-package.ps1 `
+            -Channel Release `
+            -Version "${{ steps.version.outputs.version }}" `
+            -Platform x64 `
+            -BundlePlatforms "x86|x64|arm64" `
+            -PfxPath "$env:PFX_PATH" `
+            -PfxPassword "$env:PFX_PASSWORD" `
+            -OutputDirectory artifacts
+
+      - name: Remove signing certificate
+        if: always()
+        shell: pwsh
+        run: Remove-Item -LiteralPath $env:PFX_PATH -Force -ErrorAction SilentlyContinue
+
+      - name: Upload release artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: BetterLyrics-${{ steps.version.outputs.version }}
+          path: artifacts/**
+          retention-days: 7
+          if-no-files-found: error
+
+      - name: Publish GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.version.outputs.release_tag }}
+          name: v${{ steps.version.outputs.version }}
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          files: |
+            artifacts/*.zip
+            artifacts/*.cer
