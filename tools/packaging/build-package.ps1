@@ -49,6 +49,8 @@ param(
 
     [switch]$SkipSigning,
 
+    [string]$DiscordAppId,
+
     [string]$OutputDirectory = 'artifacts',
 
     [string]$MSBuildPath,
@@ -203,6 +205,8 @@ if ($sourceManifest.Package.Identity.Name -like '*.Dev') {
 $manifestBackup = [System.IO.File]::ReadAllBytes($manifestPath)
 [System.IO.File]::WriteAllBytes($manifestBackupPath, $manifestBackup)
 $storeAssociationMoved = $false
+$discordConstantsCreated = $false
+$discordConstantsPath = Join-Path $repoRoot 'src/BetterLyrics.DotNet/BetterLyrics.Core/Constants/Discord.cs'
 
 if ($Channel -eq 'Dev' -and (Test-Path -LiteralPath $storeAssociationPath -PathType Leaf)) {
     Move-Item -LiteralPath $storeAssociationPath -Destination $storeAssociationBackupPath -Force
@@ -210,6 +214,32 @@ if ($Channel -eq 'Dev' -and (Test-Path -LiteralPath $storeAssociationPath -PathT
 }
 
 try {
+    if (-not (Test-Path -LiteralPath $discordConstantsPath -PathType Leaf)) {
+        $appId = if ([string]::IsNullOrWhiteSpace($DiscordAppId)) {
+            'Your Discord app ID here'
+        }
+        else {
+            $DiscordAppId
+        }
+        $appId = $appId.Replace('\', '\\').Replace('"', '\"')
+
+        if ([string]::IsNullOrWhiteSpace($DiscordAppId)) {
+            Write-Warning 'Discord.cs is missing; generating a placeholder for this build.'
+        }
+
+        $content = @"
+namespace BetterLyrics.Core.Constants
+{
+    public class Discord
+    {
+        public const string AppID = "$appId";
+    }
+}
+"@
+        Set-Content -LiteralPath $discordConstantsPath -Value $content -Encoding utf8
+        $discordConstantsCreated = $true
+    }
+
     Update-AppxManifest $manifestPath $Channel $Version
 
     # The package layout caches MakeAppx file maps; a channel switch (Dev <-> Release)
@@ -255,6 +285,9 @@ try {
 finally {
     [System.IO.File]::WriteAllBytes($manifestPath, $manifestBackup)
     Remove-Item -LiteralPath $manifestBackupPath -Force -ErrorAction SilentlyContinue
+    if ($discordConstantsCreated) {
+        Remove-Item -LiteralPath $discordConstantsPath -Force -ErrorAction SilentlyContinue
+    }
     if ($storeAssociationMoved) {
         Move-Item -LiteralPath $storeAssociationBackupPath -Destination $storeAssociationPath -Force
     }

@@ -60,6 +60,7 @@ jobs:
         shell: pwsh
         env:
           PFX_PASSWORD: ${{ secrets.PFX_PASSWORD }}
+          DISCORD_APP_ID: ${{ secrets.DISCORD_APP_ID }}
         run: |
           ./tools/packaging/build-package.ps1 `
             -Channel Dev `
@@ -68,6 +69,7 @@ jobs:
             -BundlePlatforms x64 `
             -PfxPath "$env:PFX_PATH" `
             -PfxPassword "$env:PFX_PASSWORD" `
+            -DiscordAppId "$env:DISCORD_APP_ID" `
             -OutputDirectory artifacts
 
       - name: Remove signing certificate
