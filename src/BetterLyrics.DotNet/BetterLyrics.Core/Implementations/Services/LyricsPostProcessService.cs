@@ -1,3 +1,4 @@
+using System.Text;
 using BetterLyrics.Core.Interfaces.Services;
 using BetterLyrics.Core.Models.Entities;
 using BetterLyrics.Core.Models.Lyrics;
@@ -82,7 +83,20 @@ public class LyricsPostProcessService : ILyricsPostProcessService
             EndMs = line.EndMs,
             Text = line.PrimaryText,
             TranslationText = line.SecondaryText,
-            TransliterationText = line.TertiaryText
+            TransliterationText = line.TertiaryText,
+            PrimarySyllables = line.IsPrimaryHasRealSyllableInfo && line.PrimarySyllables.Count > 0
+                ? line.PrimarySyllables.Select(ToSyllable).ToList()
+                : null
+        };
+    }
+
+    private static LyricsPostProcessSyllable ToSyllable(BaseLyrics syllable)
+    {
+        return new LyricsPostProcessSyllable
+        {
+            StartMs = syllable.StartMs,
+            EndMs = syllable.EndMs,
+            Text = syllable.Text
         };
     }
 
@@ -106,14 +120,18 @@ public class LyricsPostProcessService : ILyricsPostProcessService
                 continue;
             }
 
-            // Changed or new text: drop the old word-by-word timing and let the parser rebuild it.
+            // Changed or new text: keep word-by-word timing only when the processor returned
+            // syllables that rebuild the new text; otherwise let the parser re-create even timing.
+            var syllables = BuildSyllables(dto);
             result.Add(new LyricsLine
             {
                 StartMs = dto.StartMs,
                 EndMs = dto.EndMs,
                 PrimaryText = dto.Text,
                 SecondaryText = dto.TranslationText,
-                TertiaryText = dto.TransliterationText
+                TertiaryText = dto.TransliterationText,
+                PrimarySyllables = syllables,
+                IsPrimaryHasRealSyllableInfo = syllables.Count > 0
             });
         }
 
@@ -121,5 +139,29 @@ public class LyricsPostProcessService : ILyricsPostProcessService
 
         // The text may have changed language (for example, translations rewritten into another script).
         lyricsData.LanguageTag = null;
+    }
+
+    private static List<BaseLyrics> BuildSyllables(LyricsPostProcessLine dto)
+    {
+        if (dto.PrimarySyllables is not { Count: > 0 } syllables) return [];
+
+        var startIndex = 0;
+        var text = new StringBuilder(dto.Text.Length);
+        var result = new List<BaseLyrics>(syllables.Count);
+
+        foreach (var syllable in syllables)
+        {
+            result.Add(new BaseLyrics
+            {
+                StartIndex = startIndex,
+                StartMs = syllable.StartMs,
+                EndMs = syllable.EndMs,
+                Text = syllable.Text
+            });
+            text.Append(syllable.Text);
+            startIndex += syllable.Text.Length;
+        }
+
+        return text.ToString() == dto.Text ? result : [];
     }
 }

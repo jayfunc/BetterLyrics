@@ -10,11 +10,11 @@ Start from the official [plugin generator](https://github.com/BetterLyrics/Bette
 | --- | --- |
 | <= 1.3.479 | 1.0.0 |
 | 1.3.480 – 1.3.564 | 1.0.3 |
-| > 1.3.564 | 1.1.0 |
+| > 1.3.564 | 1.2.0 |
 
 > Use the latest version of both. A plugin compiled against a newer SDK may use APIs that older hosts do not expose.
 
-**1.1.0 breaking changes:** `ILyricsTranslator.GetTranslationAsync` now takes a `CancellationToken`; `ActionSettingDef.Action` is asynchronous (`Func<string, Task>`); `SettingBuilder.Action` builds button actions from `[SettingAction]` methods. Rebuild plugins against 1.1.0.
+**1.2.0 changes:** `LyricsPostProcessLine.PrimarySyllables` exposes real word-by-word timing; return updated syllables that concatenate to the new `Text` to keep it, otherwise changed lines fall back to even timing as before. Since 1.1.0, `ILyricsTranslator.GetTranslationAsync` takes a `CancellationToken`, `ActionSettingDef.Action` is asynchronous (`Func<string, Task>`), and `SettingBuilder.Action` builds button actions from `[SettingAction]` methods. Rebuild plugins against 1.2.0.
 
 The host loads its own copy of `BetterLyrics.Sdk.dll`; the copy inside your plugin package is stripped during packing. Target the same `net10.0` runtime the host uses.
 
@@ -167,7 +167,7 @@ public class Plugin : PluginBase<Config>, ILyricsPostProcessor
 }
 ```
 
-Return `null` or `LyricsPostProcessResult.Unchanged` to leave the lyrics untouched. Lines can be reordered, removed, or added. Changing a line's `Text` drops its word-by-word timing; unchanged lines keep it. Keep this work fast — it runs on every lyric parse, and exceptions from one plugin are logged and skipped.
+Return `null` or `LyricsPostProcessResult.Unchanged` to leave the lyrics untouched. Lines can be reordered, removed, or added. Changing a line's `Text` drops its word-by-word timing unless the line also returns `PrimarySyllables` whose texts concatenate to the new text; unchanged lines keep their timing. Keep this work fast — it runs on every lyric parse, and exceptions from one plugin are logged and skipped.
 
 ### `IAIService`
 
