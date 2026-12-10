@@ -57,7 +57,7 @@
                             <Image
                                 Width="32"
                                 Height="32"
-                                Source="ms-appx:///Assets/Logo.png" />
+                                Source="{x:Bind AppLogoSource}" />
                             <TextBlock
                                 FontFamily="{StaticResource SloganENFont}"
                                 FontSize="36"
@@ -89,7 +89,7 @@
                     <controls:SettingsExpander
                         Description="© 2025-2026 The BetterLyrics Contributors. All rights reserved. Licensed under GPL-3.0."
                         Header="{x:Bind constants:App.AppName}"
-                        HeaderIcon="{ui:BitmapIcon Source=ms-appx:///Assets/Logo.png}">
+                        HeaderIcon="{x:Bind AppLogoIcon}">
                         <StackPanel Orientation="Horizontal" Spacing="8">
                             <TextBlock
                                 Margin="0,0,0,4"
@@ -436,7 +436,7 @@
                                 Height="48"
                                 Margin="0,0,0,12"
                                 HorizontalAlignment="Center"
-                                Source="ms-appx:///Assets/Logo.png" />
+                                Source="{x:Bind AppLogoSource}" />
                             <TextBlock
                                 HorizontalAlignment="Center"
                                 FontFamily="{StaticResource SloganENFont}"

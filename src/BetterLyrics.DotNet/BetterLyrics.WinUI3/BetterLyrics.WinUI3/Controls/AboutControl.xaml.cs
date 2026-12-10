@@ -1,8 +1,13 @@
+using BetterLyrics.Core.Helpers;
 using BetterLyrics.Core.Interfaces.Services;
 using BetterLyrics.Core.ViewModels;
 using BetterLyrics.WinUI3.Helpers;
 using CommunityToolkit.Mvvm.DependencyInjection;
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Media;
+using Microsoft.UI.Xaml.Media.Imaging;
+using System;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -14,6 +19,14 @@ public sealed partial class AboutControl : BaseUserControl
     private double _creditsOffset = 0;
     private bool _isCreditsHovered = false;
     private bool _creditsInitialized = false;
+
+    private static readonly Uri AppLogoUri = new(PackageHelper.IsDevPackage
+        ? "ms-appx:///Assets/Logo.Dev.png"
+        : "ms-appx:///Assets/Logo.png");
+
+    public ImageSource AppLogoSource { get; } = new BitmapImage(AppLogoUri);
+
+    public IconElement AppLogoIcon { get; } = new BitmapIcon { UriSource = AppLogoUri };
 
     public AboutControlViewModel ViewModel => (AboutControlViewModel)DataContext;
 

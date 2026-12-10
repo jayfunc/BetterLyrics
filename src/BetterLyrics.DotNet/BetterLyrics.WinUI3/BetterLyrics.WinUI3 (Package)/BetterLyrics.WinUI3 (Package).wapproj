@@ -135,11 +135,14 @@
     <Content Include="Images\Wide310x150Logo.scale-150.png" />
     <Content Include="Images\Wide310x150Logo.scale-200.png" />
     <Content Include="Images\Wide310x150Logo.scale-400.png" />
-    <None Include="Package.StoreAssociation.xml" />
+    <None Include="Package.StoreAssociation.xml" Condition="Exists('Package.StoreAssociation.xml')" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="ProviderAssets\WidgetIcon.png" />
     <Content Include="ProviderAssets\WidgetScreenshot.png" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(BetterLyricsChannel)' == 'Dev'">
+    <Content Include="Images\Dev\*.png" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\BetterLyrics.WinUI3\BetterLyrics.WinUI3.csproj">

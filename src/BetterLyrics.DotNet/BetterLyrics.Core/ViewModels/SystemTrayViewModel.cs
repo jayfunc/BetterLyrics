@@ -1,4 +1,5 @@
 ﻿using BetterLyrics.Core.Enums;
+using BetterLyrics.Core.Helpers;
 using BetterLyrics.Core.Interfaces.Providers;
 using BetterLyrics.Core.Interfaces.Services;
 using BetterLyrics.Core.Interfaces.ViewModels;
@@ -22,7 +23,7 @@ public partial class SystemTrayViewModel : ObservableRecipient, ISingletonViewMo
     public INavigationService NavigationService { get; }
     public IAppLifecycleService AppLifecycleService { get; }
 
-    [ObservableProperty] public partial string TrayIconPath { get; set; } = "ms-appx:///Assets/Logo.ico";
+    [ObservableProperty] public partial string TrayIconPath { get; set; } = GetDefaultTrayIconPath();
 
     public SystemTrayViewModel(
         INavigationService navigationService,
@@ -67,16 +68,25 @@ public partial class SystemTrayViewModel : ObservableRecipient, ISingletonViewMo
         }
     }
 
+    private static string GetDefaultTrayIconPath()
+    {
+        return PackageHelper.IsDevPackage
+            ? "ms-appx:///Assets/Logo.Dev.ico"
+            : "ms-appx:///Assets/Logo.ico";
+    }
+
     public void UpdateSystemTrayIcon()
     {
+        var suffix = PackageHelper.IsDevPackage ? ".Dev" : "";
+
         if (_settingsService.AppSettings.SystemTraySettings.ColorfulSystemTrayIcon)
         {
-            TrayIconPath = "ms-appx:///Assets/Logo.ico";
+            TrayIconPath = $"ms-appx:///Assets/Logo{suffix}.ico";
         }
         else
         {
             var isDark = _systemUiProvider.GetSystemTheme() == AppTheme.Dark;
-            TrayIconPath = $"ms-appx:///Assets/Logo{(isDark ? "White" : "Black")}.ico";
+            TrayIconPath = $"ms-appx:///Assets/Logo{(isDark ? "White" : "Black")}{suffix}.ico";
         }
     }
 

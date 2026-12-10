@@ -27,6 +27,13 @@
         <Content Include="Logo.ico">
             <CopyToOutputDirectory>Always</CopyToOutputDirectory>
         </Content>
+        <Content Include="Logo.Dev.ico" Condition="'$(BetterLyricsChannel)' == 'Dev'">
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </Content>
+        <Content Remove="Assets\Logo.Dev.png;Assets\Logo.Dev.ico;Assets\LogoWhite.Dev.ico;Assets\LogoBlack.Dev.ico"
+                 Condition="'$(BetterLyricsChannel)' != 'Dev'" />
+        <None Remove="Assets\Logo.Dev.png;Assets\Logo.Dev.ico;Assets\LogoWhite.Dev.ico;Assets\LogoBlack.Dev.ico"
+              Condition="'$(BetterLyricsChannel)' != 'Dev'" />
     </ItemGroup>
     <ItemGroup>
         <Manifest Include="$(ApplicationManifest)" />
@@ -551,7 +558,8 @@
     <PropertyGroup>
         <DefineConstants>$(DefineConstants)</DefineConstants>
         <ApplicationManifest>app.manifest</ApplicationManifest>
-        <ApplicationIcon>Logo.ico</ApplicationIcon>
+        <ApplicationIcon Condition="'$(BetterLyricsChannel)' == 'Dev'">Logo.Dev.ico</ApplicationIcon>
+        <ApplicationIcon Condition="'$(BetterLyricsChannel)' != 'Dev'">Logo.ico</ApplicationIcon>
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
         <ShouldCreateLogs>True</ShouldCreateLogs>
         <AdvancedSettingsExpanded>True</AdvancedSettingsExpanded>

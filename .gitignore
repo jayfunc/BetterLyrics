@@ -458,3 +458,6 @@ $RECYCLE.BIN/
 
 # Workbuddy
 .workbuddy
+# CI packaging backups
+*.appxmanifest.build-backup
+Package.StoreAssociation.xml.dev-backup

@@ -1,4 +1,5 @@
-﻿using Microsoft.UI.Windowing;
+﻿using BetterLyrics.Core.Helpers;
+using Microsoft.UI.Windowing;
 
 namespace BetterLyrics.WinUI3.Extensions;
 
@@ -8,7 +9,7 @@ public static class AppWindowExtensions
     {
         public void SetIcons()
         {
-            string icon = "Logo.ico";
+            string icon = PackageHelper.IsDevPackage ? "Logo.Dev.ico" : "Logo.ico";
             appWindow.SetIcon(icon);
             appWindow.SetTaskbarIcon(icon);
             appWindow.SetTitleBarIcon(icon);
