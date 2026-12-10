@@ -329,6 +329,7 @@ public class Program
             .AddSingleton<ILyricsSearchService, LyricsSearchService>()
             .AddSingleton<ITranslationService, TranslationService>()
             .AddSingleton<ITransliterationService, TransliterationService>()
+            .AddSingleton<ILyricsPostProcessService, LyricsPostProcessService>()
             .AddSingleton<ILastFmService, LastFmService>()
             .AddSingleton<IListenBrainzService, ListenBrainzService>()
             .AddSingleton<IDiscordService, DiscordService>()

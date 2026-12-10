@@ -3,6 +3,8 @@ using BetterLyrics.Core.Helpers.Lyrics.ContentParser;
 using BetterLyrics.Core.Interfaces.Providers;
 using BetterLyrics.Core.Interfaces.Services;
 using BetterLyrics.Core.Models.Domain;
+using BetterLyrics.Core.Models.Entities;
+using BetterLyrics.Core.Models.Lyrics;
 using BetterLyrics.Core.Models.Settings;
 using CommunityToolkit.Mvvm.DependencyInjection;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -36,6 +38,7 @@ public sealed class TestBootstrap
             [typeof(ISettingsService)] = Settings,
             [typeof(ITransliterationService)] = Transliteration,
             [typeof(ITranslationService)] = Translation,
+            [typeof(ILyricsPostProcessService)] = new TestLyricsPostProcessService(),
             [typeof(IGlobalToastProvider)] = Toast,
             [typeof(IAppUIThreadProvider)] = new TestAppUIThreadProvider(),
             [typeof(IMonitorProvider)] = new TestMonitorProvider(),
@@ -112,6 +115,15 @@ public sealed class TestBootstrap
             LanguageTag? targetLangTag, CancellationToken token)
         {
             return Task.FromResult((Converter(text), LyricsProvider.LibreTranslate));
+        }
+    }
+
+    internal sealed class TestLyricsPostProcessService : ILyricsPostProcessService
+    {
+        public Task<bool> PostProcessAsync(LyricsData lyricsData, LyricsCacheItem? lyricsSearchResult,
+            CancellationToken token)
+        {
+            return Task.FromResult(false);
         }
     }
 

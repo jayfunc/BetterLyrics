@@ -131,6 +131,32 @@ Task<string?> GetTransliterationAsync(string text, LanguageTag? targetLangTag, C
 
 Receives the whole lyric text and returns one line per input line. The first enabled plugin returning a non-empty result wins.
 
+### `ILyricsPostProcessor`
+
+```csharp
+Task<LyricsPostProcessResult?> PostProcessAsync(LyricsPostProcessRequest request, CancellationToken token);
+```
+
+Runs on the final lines after **all** built-in lyrics processing has completed — the info-line filter, translation, transliteration, and Chinese conversion — regardless of whether the built-in filter is enabled. Every enabled post-processor runs in plugin order; each receives the previous one's output.
+
+```csharp
+public class Plugin : PluginBase<Config>, ILyricsPostProcessor
+{
+    public Task<LyricsPostProcessResult?> PostProcessAsync(LyricsPostProcessRequest request,
+        CancellationToken token)
+    {
+        var lines = request.Lines
+            .Where(line => !line.Text.Contains("[Chorus]"))
+            .Select(line => line.Text.StartsWith('♪') ? line with { Text = "" } : line)
+            .ToList();
+
+        return Task.FromResult<LyricsPostProcessResult?>(new() { Lines = lines });
+    }
+}
+```
+
+Return `null` or `LyricsPostProcessResult.Unchanged` to leave the lyrics untouched. Lines can be reordered, removed, or added. Changing a line's `Text` drops its word-by-word timing; unchanged lines keep it. Keep this work fast — it runs on every lyric parse, and exceptions from one plugin are logged and skipped.
+
 ### `IAIService`
 
 ```csharp
