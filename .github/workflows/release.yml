@@ -63,6 +63,9 @@ jobs:
             $numbers.Add($number)
           }
           while ($numbers.Count -lt 4) { $numbers.Add(0) }
+          if ($numbers[3] -ne 0) {
+            throw "Release tags must end in .0; dev builds use the revision as their build counter."
+          }
 
           $version = $numbers -join "."
           if ($env:GITHUB_REF_TYPE -ne "tag") { $releaseTag = "v$version" }

@@ -23,6 +23,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
@@ -39,12 +41,38 @@ jobs:
         id: version
         shell: pwsh
         run: |
-          [xml]$manifest = Get-Content "src/BetterLyrics.DotNet/BetterLyrics.WinUI3/BetterLyrics.WinUI3 (Package)/Package.appxmanifest" -Raw
-          $parts = ([string]$manifest.Package.Identity.Version).Split(".")
-          if ($parts.Length -lt 2) { throw "Unexpected manifest version." }
+          # Use the latest release tag as the shared version base. Release and store
+          # packages use <major>.<minor>.<build>.0; dev builds only advance the revision.
+          $tags = @(git tag --list "v*" --sort=-v:refname)
+          if ($tags.Count -gt 0) {
+            $source = $tags[0]
+            $parts = $source.TrimStart("v").Split(".")
+          }
+          else {
+            [xml]$manifest = Get-Content "src/BetterLyrics.DotNet/BetterLyrics.WinUI3/BetterLyrics.WinUI3 (Package)/Package.appxmanifest" -Raw
+            $source = [string]$manifest.Package.Identity.Version
+            $parts = $source.Split(".")
+          }
+
+          if ($parts.Length -lt 3) { throw "Unexpected version base '$source'." }
+
+          $base = @()
+          for ($i = 0; $i -lt 3; $i++) {
+            $number = 0
+            if (-not [int]::TryParse($parts[$i], [ref]$number) -or $number -lt 0 -or $number -gt 65535) {
+              throw "Invalid version part '$($parts[$i])' in '$source'."
+            }
+            $base += $number
+          }
+
           $run = [int]$env:GITHUB_RUN_NUMBER
-          if ($run -gt 65535) { throw "GitHub run number exceeds the MSIX version limit of 65535." }
-          "version=$($parts[0]).$($parts[1]).$run.0" >> $env:GITHUB_OUTPUT
+          if ($run -lt 1 -or $run -gt 65535) {
+            throw "GitHub run number is outside the MSIX version range."
+          }
+
+          $baseText = $base -join "."
+          "version=$baseText.$run" >> $env:GITHUB_OUTPUT
+          Write-Host "Version base: $baseText (source: $source); dev revision: $run"
 
       - name: Decode signing certificate
         shell: pwsh
