@@ -3,6 +3,16 @@ name: Dev build
 on:
   push:
     branches: ["dev"]
+    paths:
+      - "src/**"
+      - "tools/packaging/**"
+      - ".github/workflows/build-dev.yml"
+      - "Directory.Build.props"
+      - "Directory.Build.targets"
+      - "Directory.Packages.props"
+      - "global.json"
+      - "nuget.config"
+      - "NuGet.config"
   workflow_dispatch:
 
 concurrency:
