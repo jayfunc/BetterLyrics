@@ -26,7 +26,11 @@ public sealed partial class AboutControl : BaseUserControl
 
     public ImageSource AppLogoSource { get; } = new BitmapImage(AppLogoUri);
 
-    public IconElement AppLogoIcon { get; } = new BitmapIcon { UriSource = AppLogoUri };
+    public IconElement AppLogoIcon { get; } = new BitmapIcon
+    {
+        UriSource = AppLogoUri,
+        ShowAsMonochrome = false,
+    };
 
     public AboutControlViewModel ViewModel => (AboutControlViewModel)DataContext;
 
