@@ -276,6 +276,9 @@ public partial class LyricsWindowStatus : ObservableObject, ICloneable
     public partial bool IsSpoutOutputEnabled { get; set; } = false;
 
     [ObservableProperty]
+    public partial bool IsNdiOutputEnabled { get; set; } = false;
+
+    [ObservableProperty]
     public partial FPS FPS { get; set; } = FPS.Hz60;
 
     [ObservableProperty]
@@ -523,6 +526,7 @@ public partial class LyricsWindowStatus : ObservableObject, ICloneable
             LyricsCardStyleKey = LyricsCardStyleKey,
 
             IsSpoutOutputEnabled = IsSpoutOutputEnabled,
+            IsNdiOutputEnabled = IsNdiOutputEnabled,
 
             FPS = FPS,
             ShowDebugOverlay = ShowDebugOverlay,

@@ -931,6 +931,10 @@
   <data name="WindowSettingsControlCopyWallpaperName.Text" xml:space="preserve"><value>نسخ اسم الخلفية</value></data>
   <data name="WindowSettingsControlCopyCurrentWallpaperName.Text" xml:space="preserve"><value>نسخ اسم الخلفية الحالية</value></data>
   <data name="WindowSettingsControlSpoutOutput.Header" xml:space="preserve"><value>خرج Spout</value></data>
+  <data name="WindowSettingsControlNdiOutput.Header" xml:space="preserve"><value>إخراج NDI®</value></data>
+  <data name="WindowSettingsControlNdiOutput.Description" xml:space="preserve"><value>شارك نافذة الكلمات على الشبكة للتحكم في الشاشة وإعدادات متعددة الحواسيب. يتطلب وقت تشغيل NDI® ‏(NDI Tools). NDI® علامة تجارية مسجلة لشركة Vizrt NDI AB.</value></data>
+  <data name="WindowSettingsControlNdiOutputUnavailable" xml:space="preserve"><value>لم يتم العثور على وقت تشغيل NDI®. ثبّت NDI Tools، أو ضع Processing.NDI.Lib.x64.dll بجوار التطبيق.</value></data>
+  <data name="AboutControlNdiTrademark.Text" xml:space="preserve"><value>NDI® علامة تجارية مسجلة لشركة Vizrt NDI AB.</value></data>
   <data name="WindowSettingsControlTheme.Header" xml:space="preserve"><value>مظهر النافذة</value></data>
   <data name="MusicGalleryPageSongsTab.Content" xml:space="preserve"><value>الأغاني</value></data>
   <data name="MusicGalleryPageAlbumsTab.Content" xml:space="preserve"><value>الألبومات</value></data>

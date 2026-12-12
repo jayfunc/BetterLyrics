@@ -931,6 +931,10 @@
   <data name="WindowSettingsControlCopyWallpaperName.Text" xml:space="preserve"><value>वॉलपेपर का नाम कॉपी करें</value></data>
   <data name="WindowSettingsControlCopyCurrentWallpaperName.Text" xml:space="preserve"><value>वर्तमान वॉलपेपर का नाम कॉपी करें</value></data>
   <data name="WindowSettingsControlSpoutOutput.Header" xml:space="preserve"><value>Spout आउटपुट</value></data>
+  <data name="WindowSettingsControlNdiOutput.Header" xml:space="preserve"><value>NDI® आउटपुट</value></data>
+  <data name="WindowSettingsControlNdiOutput.Description" xml:space="preserve"><value>स्क्रीन नियंत्रण और मल्टी-पीसी सेटअप के लिए लिरिक्स विंडो को नेटवर्क पर साझा करें। NDI® रनटाइम (NDI Tools) आवश्यक है। NDI® Vizrt NDI AB का पंजीकृत ट्रेडमार्क है।</value></data>
+  <data name="WindowSettingsControlNdiOutputUnavailable" xml:space="preserve"><value>NDI® रनटाइम नहीं मिला। NDI Tools इंस्टॉल करें, या Processing.NDI.Lib.x64.dll को ऐप के फ़ोल्डर में रखें।</value></data>
+  <data name="AboutControlNdiTrademark.Text" xml:space="preserve"><value>NDI® Vizrt NDI AB का पंजीकृत ट्रेडमार्क है।</value></data>
   <data name="WindowSettingsControlTheme.Header" xml:space="preserve"><value>विंडो थीम</value></data>
   <data name="MusicGalleryPageSongsTab.Content" xml:space="preserve"><value>गाने</value></data>
   <data name="MusicGalleryPageAlbumsTab.Content" xml:space="preserve"><value>एल्बम</value></data>

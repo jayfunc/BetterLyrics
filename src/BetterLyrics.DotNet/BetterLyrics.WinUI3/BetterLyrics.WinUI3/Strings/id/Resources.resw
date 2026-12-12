@@ -931,6 +931,10 @@
   <data name="WindowSettingsControlCopyWallpaperName.Text" xml:space="preserve"><value>Salin nama wallpaper</value></data>
   <data name="WindowSettingsControlCopyCurrentWallpaperName.Text" xml:space="preserve"><value>Salin nama wallpaper saat ini</value></data>
   <data name="WindowSettingsControlSpoutOutput.Header" xml:space="preserve"><value>Keluaran Spout</value></data>
+  <data name="WindowSettingsControlNdiOutput.Header" xml:space="preserve"><value>Keluaran NDI®</value></data>
+  <data name="WindowSettingsControlNdiOutput.Description" xml:space="preserve"><value>Bagikan jendela lirik di jaringan untuk kontrol layar dan pengaturan multi-PC. Memerlukan runtime NDI® (NDI Tools). NDI® adalah merek dagang terdaftar milik Vizrt NDI AB.</value></data>
+  <data name="WindowSettingsControlNdiOutputUnavailable" xml:space="preserve"><value>Runtime NDI® tidak ditemukan. Instal NDI Tools, atau letakkan Processing.NDI.Lib.x64.dll di samping aplikasi.</value></data>
+  <data name="AboutControlNdiTrademark.Text" xml:space="preserve"><value>NDI® adalah merek dagang terdaftar milik Vizrt NDI AB.</value></data>
   <data name="WindowSettingsControlTheme.Header" xml:space="preserve"><value>Tema jendela</value></data>
   <data name="MusicGalleryPageSongsTab.Content" xml:space="preserve"><value>Lagu</value></data>
   <data name="MusicGalleryPageAlbumsTab.Content" xml:space="preserve"><value>Album</value></data>

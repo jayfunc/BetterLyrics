@@ -931,6 +931,10 @@
   <data name="WindowSettingsControlCopyWallpaperName.Text" xml:space="preserve"><value>คัดลอกชื่อวอลเปเปอร์</value></data>
   <data name="WindowSettingsControlCopyCurrentWallpaperName.Text" xml:space="preserve"><value>คัดลอกชื่อวอลเปเปอร์ปัจจุบัน</value></data>
   <data name="WindowSettingsControlSpoutOutput.Header" xml:space="preserve"><value>เอาต์พุต Spout</value></data>
+  <data name="WindowSettingsControlNdiOutput.Header" xml:space="preserve"><value>เอาต์พุต NDI®</value></data>
+  <data name="WindowSettingsControlNdiOutput.Description" xml:space="preserve"><value>แชร์หน้าต่างเนื้อเพลงผ่านเครือข่ายสำหรับควบคุมหน้าจอและการแสดงผลหลายเครื่อง ต้องใช้รันไทม์ NDI® (NDI Tools) NDI® เป็นเครื่องหมายการค้าจดทะเบียนของ Vizrt NDI AB</value></data>
+  <data name="WindowSettingsControlNdiOutputUnavailable" xml:space="preserve"><value>ไม่พบรันไทม์ NDI® โปรดติดตั้ง NDI Tools หรือวาง Processing.NDI.Lib.x64.dll ไว้ข้างแอป</value></data>
+  <data name="AboutControlNdiTrademark.Text" xml:space="preserve"><value>NDI® เป็นเครื่องหมายการค้าจดทะเบียนของ Vizrt NDI AB</value></data>
   <data name="WindowSettingsControlTheme.Header" xml:space="preserve"><value>ธีมหน้าต่าง</value></data>
   <data name="MusicGalleryPageSongsTab.Content" xml:space="preserve"><value>เพลง</value></data>
   <data name="MusicGalleryPageAlbumsTab.Content" xml:space="preserve"><value>อัลบั้ม</value></data>

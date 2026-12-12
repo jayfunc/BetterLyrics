@@ -931,6 +931,10 @@
   <data name="WindowSettingsControlCopyWallpaperName.Text" xml:space="preserve"><value>Sao chép tên hình nền</value></data>
   <data name="WindowSettingsControlCopyCurrentWallpaperName.Text" xml:space="preserve"><value>Sao chép tên hình nền hiện tại</value></data>
   <data name="WindowSettingsControlSpoutOutput.Header" xml:space="preserve"><value>Đầu ra Spout</value></data>
+  <data name="WindowSettingsControlNdiOutput.Header" xml:space="preserve"><value>Đầu ra NDI®</value></data>
+  <data name="WindowSettingsControlNdiOutput.Description" xml:space="preserve"><value>Chia sẻ cửa sổ lời bài hát qua mạng để điều khiển màn hình và hiển thị trên nhiều máy tính. Cần có runtime NDI® (NDI Tools). NDI® là nhãn hiệu đã đăng ký của Vizrt NDI AB.</value></data>
+  <data name="WindowSettingsControlNdiOutputUnavailable" xml:space="preserve"><value>Không tìm thấy runtime NDI®. Hãy cài NDI Tools hoặc đặt Processing.NDI.Lib.x64.dll cạnh ứng dụng.</value></data>
+  <data name="AboutControlNdiTrademark.Text" xml:space="preserve"><value>NDI® là nhãn hiệu đã đăng ký của Vizrt NDI AB.</value></data>
   <data name="WindowSettingsControlTheme.Header" xml:space="preserve"><value>Giao diện cửa sổ</value></data>
   <data name="MusicGalleryPageSongsTab.Content" xml:space="preserve"><value>Bài hát</value></data>
   <data name="MusicGalleryPageAlbumsTab.Content" xml:space="preserve"><value>Album</value></data>

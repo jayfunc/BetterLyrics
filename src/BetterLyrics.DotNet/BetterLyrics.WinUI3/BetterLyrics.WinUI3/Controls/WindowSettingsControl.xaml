@@ -173,6 +173,16 @@
                         <ToggleSwitch IsOn="{x:Bind LyricsWindowStatus.IsSpoutOutputEnabled, Mode=TwoWay}" />
                     </controls:SettingsCard>
 
+                    <controls:SettingsCard x:Uid="WindowSettingsControlNdiOutput" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE774;}">
+                        <StackPanel
+                            VerticalAlignment="Center"
+                            Orientation="Horizontal"
+                            Spacing="12">
+                            <HyperlinkButton Content="ndi.video" NavigateUri="https://ndi.video/" />
+                            <ToggleSwitch IsOn="{x:Bind LyricsWindowStatus.IsNdiOutputEnabled, Mode=TwoWay}" Toggled="NdiOutputToggle_Toggled" />
+                        </StackPanel>
+                    </controls:SettingsCard>
+
                     <TextBlock
                         x:Uid="WindowSettingsControlShowAndHide"
                         Style="{StaticResource SettingsSectionHeaderTextBlockStyle}"

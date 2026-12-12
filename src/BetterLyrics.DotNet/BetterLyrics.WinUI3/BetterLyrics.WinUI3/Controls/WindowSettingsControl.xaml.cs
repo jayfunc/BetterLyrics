@@ -22,6 +22,8 @@ public sealed partial class WindowSettingsControl : BaseUserControl
     private readonly ILyricsWindowVisibilityService _lyricsWindowVisibilityService = Ioc.Default.GetRequiredService<ILyricsWindowVisibilityService>();
     private readonly IMonitorProvider _monitorProvider = Ioc.Default.GetRequiredService<IMonitorProvider>();
     private readonly IWindowManagerProvider _windowManagerProvider = Ioc.Default.GetRequiredService<IWindowManagerProvider>();
+    private readonly ILocalizationService _localizationService = Ioc.Default.GetRequiredService<ILocalizationService>();
+    private bool _isRevertingNdiToggle;
 
     public WindowSettingsControlViewModel ViewModel => (WindowSettingsControlViewModel)DataContext;
 
@@ -108,6 +110,32 @@ public sealed partial class WindowSettingsControl : BaseUserControl
     private async void RefreshWallpaperButton_Click(object sender, RoutedEventArgs e)
     {
         await ViewModel.LoadWallpaperOptionsAsync(forceRefresh: true);
+    }
+
+    private void NdiOutputToggle_Toggled(object sender, RoutedEventArgs e)
+    {
+        if (_isRevertingNdiToggle) return;
+        if (sender is not ToggleSwitch { IsOn: true }) return;
+
+        var ndiProvider = Ioc.Default.GetRequiredService<INdiOutputProvider>();
+        if (ndiProvider.IsRuntimeAvailable) return;
+
+        _isRevertingNdiToggle = true;
+        try
+        {
+            if (LyricsWindowStatus is not null)
+                LyricsWindowStatus.IsNdiOutputEnabled = false;
+            ((ToggleSwitch)sender).IsOn = false;
+        }
+        finally
+        {
+            _isRevertingNdiToggle = false;
+        }
+
+        _globalToastProvider.Show(
+            "WindowSettingsControlNdiOutput.Header",
+            _localizationService.GetLocalizedString("WindowSettingsControlNdiOutputUnavailable"),
+            MessageSeverity.Warning);
     }
 
     private void CopyWallpaperName_Click(object sender, RoutedEventArgs e)

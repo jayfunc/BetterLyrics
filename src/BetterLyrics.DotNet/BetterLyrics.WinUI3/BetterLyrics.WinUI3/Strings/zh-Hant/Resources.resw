@@ -931,6 +931,10 @@
   <data name="WindowSettingsControlCopyWallpaperName.Text" xml:space="preserve"><value>複製桌布名稱</value></data>
   <data name="WindowSettingsControlCopyCurrentWallpaperName.Text" xml:space="preserve"><value>複製目前桌布名稱</value></data>
   <data name="WindowSettingsControlSpoutOutput.Header" xml:space="preserve"><value>Spout 輸出</value></data>
+  <data name="WindowSettingsControlNdiOutput.Header" xml:space="preserve"><value>NDI® 輸出</value></data>
+  <data name="WindowSettingsControlNdiOutput.Description" xml:space="preserve"><value>透過網路輸出歌詞視窗畫面，可用於螢幕控制與多機協同顯示。需要安裝 NDI® 執行階段（NDI Tools）。NDI® 是 Vizrt NDI AB 的註冊商標。</value></data>
+  <data name="WindowSettingsControlNdiOutputUnavailable" xml:space="preserve"><value>找不到 NDI® 執行階段。請安裝 NDI Tools，或將 Processing.NDI.Lib.x64.dll 放到應用程式目錄。</value></data>
+  <data name="AboutControlNdiTrademark.Text" xml:space="preserve"><value>NDI® 是 Vizrt NDI AB 的註冊商標。</value></data>
   <data name="WindowSettingsControlTheme.Header" xml:space="preserve"><value>視窗主題</value></data>
   <data name="MusicGalleryPageSongsTab.Content" xml:space="preserve"><value>歌曲</value></data>
   <data name="MusicGalleryPageAlbumsTab.Content" xml:space="preserve"><value>專輯</value></data>

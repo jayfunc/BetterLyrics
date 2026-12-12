@@ -931,6 +931,10 @@
   <data name="WindowSettingsControlCopyWallpaperName.Text" xml:space="preserve"><value>壁紙の名前をコピー</value></data>
   <data name="WindowSettingsControlCopyCurrentWallpaperName.Text" xml:space="preserve"><value>現在の壁紙の名前をコピー</value></data>
   <data name="WindowSettingsControlSpoutOutput.Header" xml:space="preserve"><value>Spout 出力</value></data>
+  <data name="WindowSettingsControlNdiOutput.Header" xml:space="preserve"><value>NDI® 出力</value></data>
+  <data name="WindowSettingsControlNdiOutput.Description" xml:space="preserve"><value>歌詞ウィンドウをネットワーク経由で出力し、画面制御や複数 PC での表示に使用します。NDI® ランタイム（NDI Tools）が必要です。NDI® は Vizrt NDI AB の登録商標です。</value></data>
+  <data name="WindowSettingsControlNdiOutputUnavailable" xml:space="preserve"><value>NDI® ランタイムが見つかりません。NDI Tools をインストールするか、Processing.NDI.Lib.x64.dll をアプリと同じフォルダーに置いてください。</value></data>
+  <data name="AboutControlNdiTrademark.Text" xml:space="preserve"><value>NDI® は Vizrt NDI AB の登録商標です。</value></data>
   <data name="WindowSettingsControlTheme.Header" xml:space="preserve"><value>ウィンドウのテーマ</value></data>
   <data name="MusicGalleryPageSongsTab.Content" xml:space="preserve"><value>曲</value></data>
   <data name="MusicGalleryPageAlbumsTab.Content" xml:space="preserve"><value>アルバム</value></data>

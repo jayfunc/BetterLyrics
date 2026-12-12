@@ -931,6 +931,10 @@
   <data name="WindowSettingsControlCopyWallpaperName.Text" xml:space="preserve"><value>Duvar kağıdı adını kopyala</value></data>
   <data name="WindowSettingsControlCopyCurrentWallpaperName.Text" xml:space="preserve"><value>Geçerli duvar kağıdı adını kopyala</value></data>
   <data name="WindowSettingsControlSpoutOutput.Header" xml:space="preserve"><value>Spout çıkışı</value></data>
+  <data name="WindowSettingsControlNdiOutput.Header" xml:space="preserve"><value>NDI® çıkışı</value></data>
+  <data name="WindowSettingsControlNdiOutput.Description" xml:space="preserve"><value>Şarkı sözü penceresini ekran denetimi ve çoklu bilgisayar kurulumları için ağ üzerinden paylaşın. NDI® çalışma zamanı (NDI Tools) gerekir. NDI® Vizrt NDI AB'nin tescilli ticari markasıdır.</value></data>
+  <data name="WindowSettingsControlNdiOutputUnavailable" xml:space="preserve"><value>NDI® çalışma zamanı bulunamadı. NDI Tools'u yükleyin veya Processing.NDI.Lib.x64.dll dosyasını uygulamanın yanına koyun.</value></data>
+  <data name="AboutControlNdiTrademark.Text" xml:space="preserve"><value>NDI® Vizrt NDI AB'nin tescilli ticari markasıdır.</value></data>
   <data name="WindowSettingsControlTheme.Header" xml:space="preserve"><value>Pencere teması</value></data>
   <data name="MusicGalleryPageSongsTab.Content" xml:space="preserve"><value>Şarkılar</value></data>
   <data name="MusicGalleryPageAlbumsTab.Content" xml:space="preserve"><value>Albümler</value></data>

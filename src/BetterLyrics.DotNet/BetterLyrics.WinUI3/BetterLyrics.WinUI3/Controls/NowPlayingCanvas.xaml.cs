@@ -35,6 +35,7 @@ using Microsoft.UI.Xaml.Input;
 using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.Linq;
 using System.Numerics;
@@ -313,6 +314,7 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
 
     private TimeSpan _songPositionWithOffset;
     private readonly ISpoutTextureProvider _spoutHook = Ioc.Default.GetRequiredService<ISpoutTextureProvider>();
+    private readonly INdiOutputProvider _ndiHook = Ioc.Default.GetRequiredService<INdiOutputProvider>();
     private (int Start, int End) _visibleRange;
 
     public TimeSpan SongPosition => _songPosition;
@@ -486,6 +488,9 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
                 oldValue?.LyricsStyleSettings.LyricsLayerOrder.CollectionChanged -= canvas.LyricsLayerOrder_CollectionChanged;
                 newValue?.LyricsStyleSettings.LyricsLayerOrder.CollectionChanged += canvas.LyricsLayerOrder_CollectionChanged;
 
+                oldValue?.PropertyChanged -= canvas.LyricsWindowStatus_PropertyChanged;
+                newValue?.PropertyChanged += canvas.LyricsWindowStatus_PropertyChanged;
+
                 canvas._lyricsWindowStatus = newValue;
                 canvas.RequestRelayout();
                 canvas.UpdatePalette();
@@ -582,7 +587,7 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
 
         var enableHdr = _lyricsWindowStatus.LyricsEffectSettings.IsLyricsHdrGlowEnabled;
         var hdrVisible = _hdrPresenter?.TryDraw(sender, args.Timing, enableHdr) == true;
-        if (!hdrVisible || _lyricsWindowStatus.IsSpoutOutputEnabled)
+        if (!hdrVisible || HasExternalOutput())
             DrawFrame(sender, args.DrawingSession, args.Timing, 1, showOnCanvas: !hdrVisible);
 
         ProcessPendingScreenshot(sender);
@@ -594,7 +599,7 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
     {
         if (_lyricsWindowStatus == null) return;
 
-        if (hdrHighlightGain == 1 && _lyricsWindowStatus.IsSpoutOutputEnabled)
+        if (hdrHighlightGain == 1 && HasExternalOutput())
         {
             var finalTexture = _compositionRenderer.Render(
                 sender,
@@ -603,7 +608,15 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
                 ColorExtensions.FromAppColor(Colors.Transparent),
                 sceneDs => DrawScene(sender, sceneDs, hdrHighlightGain));
 
-            _spoutHook.SendTexture(finalTexture);
+            if (_lyricsWindowStatus.IsSpoutOutputEnabled)
+                _spoutHook.SendTexture(finalTexture);
+
+            if (_lyricsWindowStatus.IsNdiOutputEnabled)
+            {
+                _ndiHook.TryInitialize(GetNdiSourceName(), (int)_lyricsWindowStatus.FPS);
+                _ndiHook.SendTexture(finalTexture);
+            }
+
             if (!showOnCanvas) return;
             ds.DrawImage(finalTexture);
         }
@@ -623,6 +636,7 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
 
             var debugText =
                 $"Spout Sender : {_spoutHook.SenderName ?? "Disabled"}\n" +
+                $"NDI Source   : {(_ndiHook.IsActive ? _ndiHook.SourceName : "Disabled")}\n" +
                 $"FPS          : {1.0 / timing.ElapsedTime.TotalSeconds:00.0} (Avg: {timing.UpdateCount / timing.TotalTime.TotalSeconds:00.0})\n" +
                 $"----------------------------------------\n" +
                 $"Render Pos   : [{(int)_renderLyricsStartX}, {(int)_renderLyricsStartY}]\n" +
@@ -1335,6 +1349,7 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
         _desktopWallpaperPathCheckTimer = TimeSpan.FromSeconds(1);
 
         InitSpectrumAnalyzer();
+        _ndiHook.Close();
         InitSpoutHook(sender);
 
         RequestRelayout();
@@ -1347,6 +1362,9 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
     {
         _uiDispatcherQueue = DispatcherQueue;
         EffectiveViewportChanged += OnEffectiveViewportChanged;
+
+        _lyricsWindowStatus?.PropertyChanged -= LyricsWindowStatus_PropertyChanged;
+        _lyricsWindowStatus?.PropertyChanged += LyricsWindowStatus_PropertyChanged;
 
         _hdrPresenter = HdrLyricsPresenter.TryCreate(HdrPanel, XamlRoot.ContentIslandEnvironment.AppWindowId,
             (sender, ds, timing, gain) => DrawFrame(sender, ds, timing, gain));
@@ -1410,7 +1428,9 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
         _compositionRenderer?.Dispose();
         _visualStyleRenderer.Dispose();
         _spoutHook.Close();
+        _ndiHook.Close();
 
+        _lyricsWindowStatus?.PropertyChanged -= LyricsWindowStatus_PropertyChanged;
         _lyricsWindowStatus?.LyricsStyleSettings.LyricsLayerOrder.CollectionChanged -=
             LyricsLayerOrder_CollectionChanged;
 
@@ -1826,6 +1846,25 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
     {
         _spoutHook.Close();
         _spoutHook.Initialize(sender.Device, $"BetterLyrics ({_lyricsWindowStatus?.GetHashCode()})");
+    }
+
+    private bool HasExternalOutput() =>
+        _lyricsWindowStatus?.IsSpoutOutputEnabled == true ||
+        _lyricsWindowStatus?.IsNdiOutputEnabled == true;
+
+    private string GetNdiSourceName()
+    {
+        var name = _lyricsWindowStatus?.Name;
+        return string.IsNullOrWhiteSpace(name)
+            ? $"BetterLyrics ({_lyricsWindowStatus?.GetHashCode()})"
+            : $"BetterLyrics - {name}";
+    }
+
+    private void LyricsWindowStatus_PropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(LyricsWindowStatus.IsNdiOutputEnabled) &&
+            _lyricsWindowStatus?.IsNdiOutputEnabled != true)
+            _ndiHook.Close();
     }
 
     private void InitSpectrumAnalyzer()

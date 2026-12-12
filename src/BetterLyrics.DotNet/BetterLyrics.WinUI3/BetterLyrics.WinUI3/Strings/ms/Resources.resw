@@ -931,6 +931,10 @@
   <data name="WindowSettingsControlCopyWallpaperName.Text" xml:space="preserve"><value>Salin nama kertas dinding</value></data>
   <data name="WindowSettingsControlCopyCurrentWallpaperName.Text" xml:space="preserve"><value>Salin nama kertas dinding semasa</value></data>
   <data name="WindowSettingsControlSpoutOutput.Header" xml:space="preserve"><value>Output Spout</value></data>
+  <data name="WindowSettingsControlNdiOutput.Header" xml:space="preserve"><value>Output NDI®</value></data>
+  <data name="WindowSettingsControlNdiOutput.Description" xml:space="preserve"><value>Kongsi tetingkap lirik melalui rangkaian untuk kawalan skrin dan persediaan berbilang PC. Memerlukan runtime NDI® (NDI Tools). NDI® ialah tanda dagangan berdaftar Vizrt NDI AB.</value></data>
+  <data name="WindowSettingsControlNdiOutputUnavailable" xml:space="preserve"><value>Runtime NDI® tidak ditemui. Pasang NDI Tools, atau letakkan Processing.NDI.Lib.x64.dll di sebelah aplikasi.</value></data>
+  <data name="AboutControlNdiTrademark.Text" xml:space="preserve"><value>NDI® ialah tanda dagangan berdaftar Vizrt NDI AB.</value></data>
   <data name="WindowSettingsControlTheme.Header" xml:space="preserve"><value>Tema tetingkap</value></data>
   <data name="MusicGalleryPageSongsTab.Content" xml:space="preserve"><value>Lagu</value></data>
   <data name="MusicGalleryPageAlbumsTab.Content" xml:space="preserve"><value>Album</value></data>

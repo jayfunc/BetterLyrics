@@ -229,6 +229,12 @@
                                     TextWrapping="Wrap" />
                             </Grid>
 
+                            <TextBlock
+                                x:Uid="AboutControlNdiTrademark"
+                                Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                                Style="{StaticResource CaptionTextBlockStyle}"
+                                TextWrapping="Wrap" />
+
                         </StackPanel>
                     </Grid>
 

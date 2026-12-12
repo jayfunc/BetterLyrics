@@ -931,6 +931,10 @@
   <data name="WindowSettingsControlCopyWallpaperName.Text" xml:space="preserve"><value>Copia il nome dello sfondo</value></data>
   <data name="WindowSettingsControlCopyCurrentWallpaperName.Text" xml:space="preserve"><value>Copia il nome dello sfondo corrente</value></data>
   <data name="WindowSettingsControlSpoutOutput.Header" xml:space="preserve"><value>Output Spout</value></data>
+  <data name="WindowSettingsControlNdiOutput.Header" xml:space="preserve"><value>Output NDI®</value></data>
+  <data name="WindowSettingsControlNdiOutput.Description" xml:space="preserve"><value>Condividi la finestra dei testi sulla rete per il controllo dello schermo e configurazioni multi-PC. Richiede il runtime NDI® (NDI Tools). NDI® è un marchio registrato di Vizrt NDI AB.</value></data>
+  <data name="WindowSettingsControlNdiOutputUnavailable" xml:space="preserve"><value>Runtime NDI® non trovato. Installa NDI Tools oppure copia Processing.NDI.Lib.x64.dll accanto all'app.</value></data>
+  <data name="AboutControlNdiTrademark.Text" xml:space="preserve"><value>NDI® è un marchio registrato di Vizrt NDI AB.</value></data>
   <data name="WindowSettingsControlTheme.Header" xml:space="preserve"><value>Tema della finestra</value></data>
   <data name="MusicGalleryPageSongsTab.Content" xml:space="preserve"><value>Brani</value></data>
   <data name="MusicGalleryPageAlbumsTab.Content" xml:space="preserve"><value>Album</value></data>

@@ -931,6 +931,10 @@
   <data name="WindowSettingsControlCopyWallpaperName.Text" xml:space="preserve"><value>Copier le nom du fond d’écran</value></data>
   <data name="WindowSettingsControlCopyCurrentWallpaperName.Text" xml:space="preserve"><value>Copier le nom du fond d’écran actuel</value></data>
   <data name="WindowSettingsControlSpoutOutput.Header" xml:space="preserve"><value>Sortie Spout</value></data>
+  <data name="WindowSettingsControlNdiOutput.Header" xml:space="preserve"><value>Sortie NDI®</value></data>
+  <data name="WindowSettingsControlNdiOutput.Description" xml:space="preserve"><value>Diffusez la fenêtre de paroles sur le réseau pour le contrôle d'écran et les configurations multi-PC. Nécessite le runtime NDI® (NDI Tools). NDI® est une marque déposée de Vizrt NDI AB.</value></data>
+  <data name="WindowSettingsControlNdiOutputUnavailable" xml:space="preserve"><value>Le runtime NDI® est introuvable. Installez NDI Tools ou placez Processing.NDI.Lib.x64.dll à côté de l'application.</value></data>
+  <data name="AboutControlNdiTrademark.Text" xml:space="preserve"><value>NDI® est une marque déposée de Vizrt NDI AB.</value></data>
   <data name="WindowSettingsControlTheme.Header" xml:space="preserve"><value>Thème de la fenêtre</value></data>
   <data name="MusicGalleryPageSongsTab.Content" xml:space="preserve"><value>Morceaux</value></data>
   <data name="MusicGalleryPageAlbumsTab.Content" xml:space="preserve"><value>Albums</value></data>

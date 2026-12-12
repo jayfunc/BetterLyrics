@@ -57,6 +57,7 @@
 - **Any-Scenario Layouts:** Choose your vibe: immersive Full Screen, floating Desktop mode, a discreet Taskbar integration, or a Wallpaper mode that embeds right beneath your icons (Wallpaper Engine friendly).
 - **Precision Matching & AI-Ready:** High-accuracy lyric matching with automatic metadata correction and noise reduction. Built with a modular architecture ready for offline translations and Local LLM integrations.
 - **Community Plugin System:** Expand BetterLyrics endlessly. Add custom lyric sources, transliterations (like Romaji), and translation engines via community-built plugins.
+- **Broadcast-Ready Output:** Send the lyrics window to OBS, vMix, and other screen-control software over Spout or NDI®, ideal for multi-PC stage displays. NDI® output requires the [NDI® runtime](https://ndi.video/tools/).
 - **Artistic Lyrics Cards & Analytics:** Share your favorite lines using 10+ artistic templates (Vinyl, Polaroid, Cyberpunk), and explore your listening habits through a beautiful "Wrapped-style" stats story.
 
 ---
@@ -157,6 +158,8 @@ Discover what the community and media are saying about BetterLyrics! Check out o
 ## License & Credits
 
 This project is licensed under the **[GNU General Public License v3.0](LICENSE)**.
+
+NDI® is a registered trademark of Vizrt NDI AB.
 
 ### Special Thanks, Credits & Inspiration
 

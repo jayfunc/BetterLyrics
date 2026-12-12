@@ -372,6 +372,7 @@ public class Program
             .AddSingleton<IProgramProvider, ProgramProvider>()
             .AddSingleton<IMonitorProvider, MonitorProvider>()
             .AddTransient<ISpoutTextureProvider, SpoutTextureProvider>()
+            .AddTransient<INdiOutputProvider, NdiOutputProvider>()
             .AddSingleton<ITaskbarThumbnailProvider, TaskbarThumbnailProvider>()
             .AddSingleton<IGlobalShortcutProvider, GlobalShortcutProvider>()
 
