@@ -66,9 +66,9 @@
 
 <div align="center">
 
-| Microsoft Store (推荐) | 手动安装 |
-| :---: | :---: |
-| <a href="https://apps.microsoft.com/detail/9P1WCD1P597R?referrer=appbadge&mode=direct"><img src="https://get.microsoft.com/images/en-us%20dark.svg" width="160" alt="Get it from Microsoft"/></a><br>无限期免费试用（功能与付费版一致） | [**最新版本 (.zip)**](https://github.com/jayfunc/BetterLyrics/releases/latest)<br>[查看安装指南](https://betterlyrics.github.io/zh-cn/docs/get-started/install) |
+| Microsoft Store (推荐) | 手动安装 | 开发版 |
+| :---: | :---: | :---: |
+| <a href="https://apps.microsoft.com/detail/9P1WCD1P597R?referrer=appbadge&mode=direct"><img src="https://get.microsoft.com/images/en-us%20dark.svg" width="160" alt="Get it from Microsoft"/></a><br>无限期免费试用（功能与付费版一致） | [**最新版本 (.zip)**](https://github.com/jayfunc/BetterLyrics/releases/latest)<br>[查看安装指南](https://betterlyrics.github.io/zh-cn/docs/get-started/install) | [**最新开发版**](https://github.com/jayfunc/BetterLyrics/actions/workflows/build-dev.yml)<br>由 `dev` 分支自动构建的 CI 产物<br>可与正式版并存，可能不稳定 |
 
 **[使用文档](https://betterlyrics.github.io/zh-cn) | [插件商店](https://betterlyrics.github.io/zh-cn/docs/add-ons/plugins-store) | [隐私政策](docs/PRIVACY_POLICY.CN.md) | [服务条款](docs/TERMS_OF_SERVICE.CN.md)**
 

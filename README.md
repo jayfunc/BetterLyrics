@@ -65,9 +65,9 @@
 
 <div align="center">
 
-| Microsoft Store (Recommended) | Manual Install |
-| :---: | :---: |
-| <a href="https://apps.microsoft.com/detail/9P1WCD1P597R?referrer=appbadge&mode=direct"><img src="https://get.microsoft.com/images/en-us%20dark.svg" width="160" alt="Get it from Microsoft"/></a><br>Unlimited free trial (Same as paid) | [**Latest Release (.zip)**](https://github.com/jayfunc/BetterLyrics/releases/latest)<br>See [Installation Guide](https://betterlyrics.github.io/docs/get-started/install) |
+| Microsoft Store (Recommended) | Manual Install | Dev Build |
+| :---: | :---: | :---: |
+| <a href="https://apps.microsoft.com/detail/9P1WCD1P597R?referrer=appbadge&mode=direct"><img src="https://get.microsoft.com/images/en-us%20dark.svg" width="160" alt="Get it from Microsoft"/></a><br>Unlimited free trial (Same as paid) | [**Latest Release (.zip)**](https://github.com/jayfunc/BetterLyrics/releases/latest)<br>See [Installation Guide](https://betterlyrics.github.io/docs/get-started/install) | [**Latest Dev Build**](https://github.com/jayfunc/BetterLyrics/actions/workflows/build-dev.yml)<br>CI artifact built from `dev`<br>Installs side by side, may be unstable |
 
 **[Docs](https://betterlyrics.github.io) | [Plugin Store](https://betterlyrics.github.io/docs/add-ons/plugins-store) | [Privacy Policy](docs/PRIVACY_POLICY.md) | [Terms of Service](docs/TERMS_OF_SERVICE.md)**
 
