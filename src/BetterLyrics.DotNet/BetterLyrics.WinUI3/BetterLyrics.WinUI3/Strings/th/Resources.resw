@@ -637,6 +637,10 @@
   <data name="SettingsPageKeepScreenOpen.Header" xml:space="preserve"><value>ให้หน้าจอเปิดอยู่เสมอ</value></data>
   <data name="SettingsPageLanguage.Header" xml:space="preserve"><value>ภาษา</value></data>
   <data name="SettingsPageLastFMAuth.Content" xml:space="preserve"><value>อนุญาต</value></data>
+  <data name="SettingsPageLastFMCredentialMode.Header" xml:space="preserve"><value>ข้อมูลรับรอง API</value></data>
+  <data name="SettingsPageLastFMCredentialMode.Description" xml:space="preserve"><value>คีย์ในตัวอัปโหลดเท่านั้น การอ่านข้อมูลผู้ใช้และปกอัลบั้มต้องใช้คีย์ Last.fm Pro ของคุณเอง</value></data>
+  <data name="SettingsPageLastFMCredentialModeBuiltIn.Content" xml:space="preserve"><value>คีย์ในตัว (อัปโหลดเท่านั้น)</value></data>
+  <data name="SettingsPageLastFMCredentialModeCustom.Content" xml:space="preserve"><value>คีย์ Pro ของฉันเอง</value></data>
   <data name="SettingsPageLastFMPlaycount.Header" xml:space="preserve"><value>จำนวนครั้งที่ฟังทั้งหมด</value></data>
   <data name="SettingsPageLastFMRefresh.Content" xml:space="preserve"><value>รีเฟรช</value></data>
   <data name="SettingsPageLastFMRegistered.Header" xml:space="preserve"><value>วันที่ลงทะเบียน</value></data>

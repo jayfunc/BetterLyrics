@@ -637,6 +637,10 @@
   <data name="SettingsPageKeepScreenOpen.Header" xml:space="preserve"><value>Giữ màn hình luôn bật</value></data>
   <data name="SettingsPageLanguage.Header" xml:space="preserve"><value>Ngôn ngữ</value></data>
   <data name="SettingsPageLastFMAuth.Content" xml:space="preserve"><value>Ủy quyền</value></data>
+  <data name="SettingsPageLastFMCredentialMode.Header" xml:space="preserve"><value>Thông tin xác thực API</value></data>
+  <data name="SettingsPageLastFMCredentialMode.Description" xml:space="preserve"><value>Khóa tích hợp chỉ tải lên. Đọc thông tin người dùng và ảnh bìa cần khóa Last.fm Pro của riêng bạn.</value></data>
+  <data name="SettingsPageLastFMCredentialModeBuiltIn.Content" xml:space="preserve"><value>Khóa tích hợp (chỉ tải lên)</value></data>
+  <data name="SettingsPageLastFMCredentialModeCustom.Content" xml:space="preserve"><value>Khóa Pro của tôi</value></data>
   <data name="SettingsPageLastFMPlaycount.Header" xml:space="preserve"><value>Tổng số lần nghe</value></data>
   <data name="SettingsPageLastFMRefresh.Content" xml:space="preserve"><value>Làm mới</value></data>
   <data name="SettingsPageLastFMRegistered.Header" xml:space="preserve"><value>Ngày đăng ký</value></data>

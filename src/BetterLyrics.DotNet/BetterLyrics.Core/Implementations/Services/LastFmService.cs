@@ -27,6 +27,7 @@ public class LastFmService : ILastFmService
     private string? _apiKey;
     private string? _sharedSecret;
     private string? _sessionKey;
+    private LastFMCredentialMode _credentialMode;
 
     public event EventHandler<LastFMUserChangedEventArgs>? UserChanged;
     public event EventHandler<LastFMIsAuthenticatedChangedEventArgs>? IsAuthenticatedChanged;
@@ -36,6 +37,10 @@ public class LastFmService : ILastFmService
     public bool IsAuthenticated { get; private set; }
 
     public bool IsConfigured => !string.IsNullOrEmpty(_apiKey) && !string.IsNullOrEmpty(_sharedSecret);
+
+    public LastFMCredentialMode CredentialMode => _credentialMode;
+
+    public bool SupportsProReads => _credentialMode == LastFMCredentialMode.Custom;
 
     public string? ApiKey => _apiKey;
 
@@ -55,14 +60,14 @@ public class LastFmService : ILastFmService
         _lastFmDialogProvider = lastFmDialogProvider;
         _logger = logger;
 
-        _apiKey = _passwordVaultProvider.Get(Core.Constants.App.AppName, LastFmApi.ApiKeyCredentialKey);
-        _sharedSecret = _passwordVaultProvider.Get(Core.Constants.App.AppName, LastFmApi.SharedSecretCredentialKey);
+        _credentialMode = ResolveInitialCredentialMode();
+        LoadCredentials();
         _sessionKey = _passwordVaultProvider.Get(Core.Constants.App.AppName, LastFmApi.SessionKeyCredentialKey);
 
         RebuildClient();
 
-        _logger.LogDebug("Last.fm service initialized. Configured: {IsConfigured}. Session key present: {HasSessionKey}.",
-            IsConfigured, !string.IsNullOrEmpty(_sessionKey));
+        _logger.LogDebug("Last.fm service initialized. Mode: {Mode}. Configured: {IsConfigured}. Session key present: {HasSessionKey}.",
+            _credentialMode, IsConfigured, !string.IsNullOrEmpty(_sessionKey));
         _ = UpdateAuthStatusAsync();
     }
 
@@ -71,7 +76,15 @@ public class LastFmService : ILastFmService
         var newApiKey = string.IsNullOrWhiteSpace(apiKey) ? null : apiKey.Trim();
         var newSharedSecret = string.IsNullOrWhiteSpace(sharedSecret) ? null : sharedSecret.Trim();
 
-        if (newApiKey != _apiKey || newSharedSecret != _sharedSecret)
+        var modeChanged = _credentialMode != LastFMCredentialMode.Custom;
+        if (modeChanged)
+        {
+            _credentialMode = LastFMCredentialMode.Custom;
+            _settingsService.AppSettings.LastFMSettings.CredentialMode = _credentialMode;
+            _settingsService.TryWriteImmediately();
+        }
+
+        if (modeChanged || newApiKey != _apiKey || newSharedSecret != _sharedSecret)
         {
             _apiKey = newApiKey;
             _sharedSecret = newSharedSecret;
@@ -86,6 +99,26 @@ public class LastFmService : ILastFmService
 
             _logger.LogInformation("Last.fm API credentials were updated. Configured: {IsConfigured}.", IsConfigured);
         }
+
+        await UpdateAuthStatusAsync();
+    }
+
+    public async Task SetCredentialModeAsync(LastFMCredentialMode mode)
+    {
+        if (_credentialMode == mode) return;
+
+        _credentialMode = mode;
+        _settingsService.AppSettings.LastFMSettings.CredentialMode = mode;
+        _settingsService.TryWriteImmediately();
+
+        LoadCredentials();
+
+        // A session key is bound to the credentials that created it, so it has to be discarded.
+        ClearSession();
+        RebuildClient();
+
+        _logger.LogInformation("Last.fm credential mode changed to {Mode}. Configured: {IsConfigured}.",
+            mode, IsConfigured);
 
         await UpdateAuthStatusAsync();
     }
@@ -218,6 +251,36 @@ public class LastFmService : ILastFmService
         await UpdateAuthStatusAsync();
     }
 
+    private LastFMCredentialMode ResolveInitialCredentialMode()
+    {
+        var settings = _settingsService.AppSettings.LastFMSettings;
+        if (settings.CredentialMode is { } savedMode)
+        {
+            return savedMode;
+        }
+
+        // Settings written before the credential-mode split have no value; infer from the vault.
+        var hasCustomCredentials =
+            !string.IsNullOrEmpty(_passwordVaultProvider.Get(Core.Constants.App.AppName, LastFmApi.ApiKeyCredentialKey)) &&
+            !string.IsNullOrEmpty(_passwordVaultProvider.Get(Core.Constants.App.AppName, LastFmApi.SharedSecretCredentialKey));
+        var migratedMode = hasCustomCredentials ? LastFMCredentialMode.Custom : LastFMCredentialMode.BuiltIn;
+        settings.CredentialMode = migratedMode;
+        return migratedMode;
+    }
+
+    private void LoadCredentials()
+    {
+        if (_credentialMode == LastFMCredentialMode.BuiltIn)
+        {
+            _apiKey = LastFM.ApiKey;
+            _sharedSecret = LastFM.SharedSecret;
+            return;
+        }
+
+        _apiKey = _passwordVaultProvider.Get(Core.Constants.App.AppName, LastFmApi.ApiKeyCredentialKey);
+        _sharedSecret = _passwordVaultProvider.Get(Core.Constants.App.AppName, LastFmApi.SharedSecretCredentialKey);
+    }
+
     private void RebuildClient()
     {
         _client = IsConfigured ? new LastfmClient(_apiKey!, _sharedSecret!) : null;
@@ -248,7 +311,7 @@ public class LastFmService : ILastFmService
             client!.Session.SessionKey = _sessionKey;
         }
         IsAuthenticatedChanged?.Invoke(this, new LastFMIsAuthenticatedChangedEventArgs(IsAuthenticated));
-        if (IsAuthenticated)
+        if (IsAuthenticated && SupportsProReads)
         {
             try
             {
@@ -265,7 +328,14 @@ public class LastFmService : ILastFmService
         else
         {
             User = null;
-            _logger.LogDebug("Last.fm is not authenticated.");
+            if (IsAuthenticated)
+            {
+                _logger.LogDebug("Skipped Last.fm user info because the built-in key can only upload scrobbles.");
+            }
+            else
+            {
+                _logger.LogDebug("Last.fm is not authenticated.");
+            }
         }
 
         UserChanged?.Invoke(this, new LastFMUserChangedEventArgs(User));
@@ -275,6 +345,11 @@ public class LastFmService : ILastFmService
     {
         var client = _client;
         if (client == null) return null;
+        if (!SupportsProReads)
+        {
+            // Reading album art requires a Pro API key; the built-in key only uploads.
+            return null;
+        }
 
         try
         {

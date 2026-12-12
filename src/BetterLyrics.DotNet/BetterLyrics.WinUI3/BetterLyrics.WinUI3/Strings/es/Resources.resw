@@ -637,6 +637,10 @@
   <data name="SettingsPageKeepScreenOpen.Header" xml:space="preserve"><value>Mantener la pantalla encendida</value></data>
   <data name="SettingsPageLanguage.Header" xml:space="preserve"><value>Idioma</value></data>
   <data name="SettingsPageLastFMAuth.Content" xml:space="preserve"><value>Autorizar</value></data>
+  <data name="SettingsPageLastFMCredentialMode.Header" xml:space="preserve"><value>Credenciales de API</value></data>
+  <data name="SettingsPageLastFMCredentialMode.Description" xml:space="preserve"><value>La clave integrada solo sube scrobbles. Leer el perfil y las portadas requiere tu propia clave Last.fm Pro.</value></data>
+  <data name="SettingsPageLastFMCredentialModeBuiltIn.Content" xml:space="preserve"><value>Clave integrada (solo subida)</value></data>
+  <data name="SettingsPageLastFMCredentialModeCustom.Content" xml:space="preserve"><value>Mi propia clave Pro</value></data>
   <data name="SettingsPageLastFMPlaycount.Header" xml:space="preserve"><value>Total de reproducciones registradas</value></data>
   <data name="SettingsPageLastFMRefresh.Content" xml:space="preserve"><value>Actualizar</value></data>
   <data name="SettingsPageLastFMRegistered.Header" xml:space="preserve"><value>Fecha de registro</value></data>

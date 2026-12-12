@@ -637,6 +637,10 @@
   <data name="SettingsPageKeepScreenOpen.Header" xml:space="preserve"><value>保持屏幕常亮</value></data>
   <data name="SettingsPageLanguage.Header" xml:space="preserve"><value>语言</value></data>
   <data name="SettingsPageLastFMAuth.Content" xml:space="preserve"><value>授权</value></data>
+  <data name="SettingsPageLastFMCredentialMode.Header" xml:space="preserve"><value>API 凭据</value></data>
+  <data name="SettingsPageLastFMCredentialMode.Description" xml:space="preserve"><value>内置密钥仅支持上传听歌记录；读取用户资料和封面需自备 Last.fm Pro 密钥。</value></data>
+  <data name="SettingsPageLastFMCredentialModeBuiltIn.Content" xml:space="preserve"><value>内置密钥（仅上传听歌记录）</value></data>
+  <data name="SettingsPageLastFMCredentialModeCustom.Content" xml:space="preserve"><value>自备 Pro 密钥</value></data>
   <data name="SettingsPageLastFMPlaycount.Header" xml:space="preserve"><value>累计记录次数</value></data>
   <data name="SettingsPageLastFMRefresh.Content" xml:space="preserve"><value>刷新</value></data>
   <data name="SettingsPageLastFMRegistered.Header" xml:space="preserve"><value>注册日期</value></data>

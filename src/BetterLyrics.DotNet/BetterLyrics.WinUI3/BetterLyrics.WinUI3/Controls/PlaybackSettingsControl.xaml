@@ -366,7 +366,9 @@
                                                         <ListView.ItemTemplate>
                                                             <DataTemplate x:DataType="settings:AlbumArtSearchProviderInfo">
                                                                 <Grid>
-                                                                    <controls:SettingsCard Header="{Binding Provider, Converter={StaticResource AlbumArtSearchProviderToDisplayNameConverter}, Mode=OneWay}">
+                                                                    <controls:SettingsCard
+                                                                        Header="{Binding Provider, Converter={StaticResource AlbumArtSearchProviderToDisplayNameConverter}, Mode=OneWay}"
+                                                                        IsEnabled="{Binding IsReadAvailable, Mode=OneWay}">
                                                                         <controls:SettingsCard.HeaderIcon>
                                                                             <FontIcon FontFamily="Segoe UI Symbol" Glyph="&#x283F;" />
                                                                         </controls:SettingsCard.HeaderIcon>
@@ -611,7 +613,13 @@
                                             IsEnabled="{x:Bind ViewModel.IsLastFmAuthenticated, Mode=OneWay}" />
                                     </StackPanel>
                                     <controls:SettingsExpander.Items>
-                                        <controls:SettingsCard Header="API Key">
+                                        <controls:SettingsCard x:Uid="SettingsPageLastFMCredentialMode">
+                                            <ComboBox SelectedIndex="{x:Bind ViewModel.LastFmCredentialMode, Mode=TwoWay, Converter={StaticResource EnumToIntConverter}}">
+                                                <ComboBoxItem x:Uid="SettingsPageLastFMCredentialModeBuiltIn" />
+                                                <ComboBoxItem x:Uid="SettingsPageLastFMCredentialModeCustom" />
+                                            </ComboBox>
+                                        </controls:SettingsCard>
+                                        <controls:SettingsCard Header="API Key" Visibility="{x:Bind ViewModel.CanEditLastFmCredentials, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
                                             <Grid ColumnSpacing="6">
                                                 <Grid.ColumnDefinitions>
                                                     <ColumnDefinition Width="*" />
@@ -630,7 +638,7 @@
                                                     Style="{ThemeResource GhostButtonStyle}" />
                                             </Grid>
                                         </controls:SettingsCard>
-                                        <controls:SettingsCard Header="Shared Secret">
+                                        <controls:SettingsCard Header="Shared Secret" Visibility="{x:Bind ViewModel.CanEditLastFmCredentials, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
                                             <Grid ColumnSpacing="6">
                                                 <Grid.ColumnDefinitions>
                                                     <ColumnDefinition Width="*" />
@@ -649,19 +657,19 @@
                                                     Style="{ThemeResource GhostButtonStyle}" />
                                             </Grid>
                                         </controls:SettingsCard>
-                                        <controls:SettingsCard x:Uid="SettingsPageLastFMUsername" IsEnabled="{x:Bind ViewModel.IsLastFmAuthenticated, Mode=OneWay}">
+                                        <controls:SettingsCard x:Uid="SettingsPageLastFMUsername" IsEnabled="{x:Bind ViewModel.CanReadLastFmUserInfo, Mode=OneWay}">
                                             <local:ExternalLinkButton
                                                 Padding="0"
                                                 Content="{x:Bind ViewModel.LastFmUser.Name, Mode=OneWay}"
                                                 NavigateUri="{x:Bind ViewModel.LastFmUser.Url, Mode=OneWay}" />
                                         </controls:SettingsCard>
-                                        <controls:SettingsCard x:Uid="SettingsPageLastFMPlaycount" IsEnabled="{x:Bind ViewModel.IsLastFmAuthenticated, Mode=OneWay}">
+                                        <controls:SettingsCard x:Uid="SettingsPageLastFMPlaycount" IsEnabled="{x:Bind ViewModel.CanReadLastFmUserInfo, Mode=OneWay}">
                                             <TextBlock Text="{x:Bind ViewModel.LastFmUser.Playcount, Mode=OneWay}" />
                                         </controls:SettingsCard>
-                                        <controls:SettingsCard x:Uid="SettingsPageLastFMRegistered" IsEnabled="{x:Bind ViewModel.IsLastFmAuthenticated, Mode=OneWay}">
+                                        <controls:SettingsCard x:Uid="SettingsPageLastFMRegistered" IsEnabled="{x:Bind ViewModel.CanReadLastFmUserInfo, Mode=OneWay}">
                                             <TextBlock Text="{x:Bind ViewModel.LastFmUser.Registered.ToLongDateString(), Mode=OneWay}" />
                                         </controls:SettingsCard>
-                                        <controls:SettingsCard IsEnabled="{x:Bind ViewModel.IsLastFmAuthenticated, Mode=OneWay}">
+                                        <controls:SettingsCard IsEnabled="{x:Bind ViewModel.CanReadLastFmUserInfo, Mode=OneWay}">
                                             <Button x:Uid="SettingsPageLastFMRefresh" Command="{x:Bind ViewModel.LastFmRefreshCommand}" />
                                         </controls:SettingsCard>
                                     </controls:SettingsExpander.Items>

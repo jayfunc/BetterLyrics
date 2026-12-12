@@ -27,6 +27,9 @@
 .PARAMETER PfxPath / PfxPassword
     Certificate used to sign the package. Required unless -SkipSigning is set.
 
+.PARAMETER LastFmApiKey / LastFmSharedSecret
+    Built-in Last.fm API credentials compiled into the package. Placeholders are used when omitted.
+
 .PARAMETER OutputDirectory
     Folder that receives the zip, certificate, host manifest (BetterLyrics.WinUI3.deps.json)
     and build-result.json. Relative paths are resolved against the repository root.
@@ -50,6 +53,10 @@ param(
     [switch]$SkipSigning,
 
     [string]$DiscordAppId,
+
+    [string]$LastFmApiKey,
+
+    [string]$LastFmSharedSecret,
 
     [string]$OutputDirectory = 'artifacts',
 
@@ -207,6 +214,8 @@ $manifestBackup = [System.IO.File]::ReadAllBytes($manifestPath)
 $storeAssociationMoved = $false
 $discordConstantsCreated = $false
 $discordConstantsPath = Join-Path $repoRoot 'src/BetterLyrics.DotNet/BetterLyrics.Core/Constants/Discord.cs'
+$lastFmConstantsCreated = $false
+$lastFmConstantsPath = Join-Path $repoRoot 'src/BetterLyrics.DotNet/BetterLyrics.Core/Constants/LastFM.cs'
 
 if ($Channel -eq 'Dev' -and (Test-Path -LiteralPath $storeAssociationPath -PathType Leaf)) {
     Move-Item -LiteralPath $storeAssociationPath -Destination $storeAssociationBackupPath -Force
@@ -238,6 +247,42 @@ namespace BetterLyrics.Core.Constants
 "@
         Set-Content -LiteralPath $discordConstantsPath -Value $content -Encoding utf8
         $discordConstantsCreated = $true
+    }
+
+    if (-not (Test-Path -LiteralPath $lastFmConstantsPath -PathType Leaf)) {
+        $apiKey = if ([string]::IsNullOrWhiteSpace($LastFmApiKey)) {
+            'Your api key here'
+        }
+        else {
+            $LastFmApiKey
+        }
+        $sharedSecret = if ([string]::IsNullOrWhiteSpace($LastFmSharedSecret)) {
+            'Your shared secret here'
+        }
+        else {
+            $LastFmSharedSecret
+        }
+        $apiKey = $apiKey.Replace('\', '\\').Replace('"', '\"')
+        $sharedSecret = $sharedSecret.Replace('\', '\\').Replace('"', '\"')
+
+        if ([string]::IsNullOrWhiteSpace($LastFmApiKey) -or [string]::IsNullOrWhiteSpace($LastFmSharedSecret)) {
+            Write-Warning 'LastFM.cs is missing; generating a placeholder for this build.'
+        }
+
+        $content = @"
+namespace BetterLyrics.Core.Constants
+{
+    public static class LastFM
+    {
+        public const string ApiKey = "$apiKey";
+        public const string SharedSecret = "$sharedSecret";
+        public const string UnAuthUrl = "https://www.last.fm/settings/applications";
+        public const string SessionKeyCredentialKey = "LastFMSessionKey";
+    }
+}
+"@
+        Set-Content -LiteralPath $lastFmConstantsPath -Value $content -Encoding utf8
+        $lastFmConstantsCreated = $true
     }
 
     Update-AppxManifest $manifestPath $Channel $Version
@@ -287,6 +332,9 @@ finally {
     Remove-Item -LiteralPath $manifestBackupPath -Force -ErrorAction SilentlyContinue
     if ($discordConstantsCreated) {
         Remove-Item -LiteralPath $discordConstantsPath -Force -ErrorAction SilentlyContinue
+    }
+    if ($lastFmConstantsCreated) {
+        Remove-Item -LiteralPath $lastFmConstantsPath -Force -ErrorAction SilentlyContinue
     }
     if ($storeAssociationMoved) {
         Move-Item -LiteralPath $storeAssociationBackupPath -Destination $storeAssociationPath -Force

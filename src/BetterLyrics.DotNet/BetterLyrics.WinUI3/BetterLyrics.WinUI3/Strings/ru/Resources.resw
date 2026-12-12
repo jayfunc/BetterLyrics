@@ -637,6 +637,10 @@
   <data name="SettingsPageKeepScreenOpen.Header" xml:space="preserve"><value>Не выключать экран</value></data>
   <data name="SettingsPageLanguage.Header" xml:space="preserve"><value>Язык</value></data>
   <data name="SettingsPageLastFMAuth.Content" xml:space="preserve"><value>Авторизовать</value></data>
+  <data name="SettingsPageLastFMCredentialMode.Header" xml:space="preserve"><value>Учётные данные API</value></data>
+  <data name="SettingsPageLastFMCredentialMode.Description" xml:space="preserve"><value>Встроенный ключ только отправляет скробблы. Для чтения профиля и обложек нужен собственный ключ Last.fm Pro.</value></data>
+  <data name="SettingsPageLastFMCredentialModeBuiltIn.Content" xml:space="preserve"><value>Встроенный ключ (только отправка)</value></data>
+  <data name="SettingsPageLastFMCredentialModeCustom.Content" xml:space="preserve"><value>Собственный ключ Pro</value></data>
   <data name="SettingsPageLastFMPlaycount.Header" xml:space="preserve"><value>Всего прослушиваний</value></data>
   <data name="SettingsPageLastFMRefresh.Content" xml:space="preserve"><value>Обновить</value></data>
   <data name="SettingsPageLastFMRegistered.Header" xml:space="preserve"><value>Дата регистрации</value></data>

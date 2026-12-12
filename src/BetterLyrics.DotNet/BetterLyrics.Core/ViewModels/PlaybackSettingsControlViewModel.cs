@@ -73,6 +73,7 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
 
     private readonly Debouncer _fieldCorrectionPreviewDebouncer = new();
     private long _fieldCorrectionPreviewVersion;
+    private bool _isSyncingLastFmState;
 
     public ObservableCollection<PlaybackLibSettingsNavMenuItem> NavItems = [];
 
@@ -80,6 +81,7 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(CanAuthorizeLastFm))]
+    [NotifyPropertyChangedFor(nameof(CanReadLastFmUserInfo))]
     public partial bool IsLastFmAuthenticated { get; set; }
 
     [ObservableProperty]
@@ -92,7 +94,19 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
 
     [ObservableProperty] public partial string LastFmSharedSecret { get; set; }
 
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsUsingBuiltInLastFmCredentials))]
+    [NotifyPropertyChangedFor(nameof(CanEditLastFmCredentials))]
+    [NotifyPropertyChangedFor(nameof(CanReadLastFmUserInfo))]
+    public partial LastFMCredentialMode LastFmCredentialMode { get; set; }
+
     public bool CanAuthorizeLastFm => IsLastFmConfigured && !IsLastFmAuthenticated;
+
+    public bool IsUsingBuiltInLastFmCredentials => LastFmCredentialMode == LastFMCredentialMode.BuiltIn;
+
+    public bool CanEditLastFmCredentials => !IsUsingBuiltInLastFmCredentials;
+
+    public bool CanReadLastFmUserInfo => IsLastFmAuthenticated && LastFmCredentialMode == LastFMCredentialMode.Custom;
 
     [ObservableProperty] public partial bool IsListenBrainzAuthenticated { get; set; }
 
@@ -161,11 +175,7 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
         SelectedTargetLanguageIndex = LanguageHelper.SupportedTranslationTargetLanguages.ToList().FindIndex(x =>
             x.LanguageCode == AppSettings.TranslationSettings.SelectedTargetLanguageCode);
 
-        IsLastFmAuthenticated = _lastFmService.IsAuthenticated;
-        IsLastFmConfigured = _lastFmService.IsConfigured;
-        LastFmUser = _lastFmService.User;
-        LastFmApiKey = _lastFmService.ApiKey ?? string.Empty;
-        LastFmSharedSecret = _lastFmService.SharedSecret ?? string.Empty;
+        SyncLastFmState();
 
         IsListenBrainzAuthenticated = _listenBrainzService.IsAuthenticated;
         ListenBrainzUsername = _listenBrainzService.Username;
@@ -220,9 +230,7 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
         AttachFieldCorrectionRules(SelectedMediaSourceProvider);
 
         // 重新激活时同步一次外部状态，避免控件隐藏期间状态变旧
-        IsLastFmAuthenticated = _lastFmService.IsAuthenticated;
-        IsLastFmConfigured = _lastFmService.IsConfigured;
-        LastFmUser = _lastFmService.User;
+        SyncLastFmState();
         SyncListenBrainzState();
         DiscordUser = _discordService.CurrentUser;
         DiscordUsername = DiscordUser != null ? $"{DiscordUser.Username}" : null;
@@ -536,6 +544,7 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
     private void MediaSourceProvidersInfo_CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
     {
         SelectedMediaSourceProvider = AppSettings.MediaSourceProvidersInfo.FirstOrDefault();
+        ApplyLastFmReadAvailability();
     }
 
     private void LastFMService_IsAuthenticatedChanged(object? sender, LastFMIsAuthenticatedChangedEventArgs e)
@@ -744,14 +753,58 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
     {
         await _lastFmService.ConfigureAsync(LastFmApiKey, LastFmSharedSecret);
 
-        // Reflect the normalized values (trimmed / cleared) back to the UI.
-        LastFmApiKey = _lastFmService.ApiKey ?? string.Empty;
-        LastFmSharedSecret = _lastFmService.SharedSecret ?? string.Empty;
-        IsLastFmConfigured = _lastFmService.IsConfigured;
-        IsLastFmAuthenticated = _lastFmService.IsAuthenticated;
-        LastFmUser = _lastFmService.User;
+        // Reflect the normalized values (trimmed / cleared) and the mode switch back to the UI.
+        SyncLastFmState();
 
         _globalToastProvider.Show("ActionCompleted", null, MessageSeverity.Success);
+    }
+
+    private void SyncLastFmState()
+    {
+        _isSyncingLastFmState = true;
+        try
+        {
+            LastFmCredentialMode = _lastFmService.CredentialMode;
+            IsLastFmAuthenticated = _lastFmService.IsAuthenticated;
+            IsLastFmConfigured = _lastFmService.IsConfigured;
+            LastFmUser = _lastFmService.User;
+            LastFmApiKey = LastFmCredentialMode == LastFMCredentialMode.Custom
+                ? _lastFmService.ApiKey ?? string.Empty
+                : string.Empty;
+            LastFmSharedSecret = LastFmCredentialMode == LastFMCredentialMode.Custom
+                ? _lastFmService.SharedSecret ?? string.Empty
+                : string.Empty;
+        }
+        finally
+        {
+            _isSyncingLastFmState = false;
+        }
+
+        ApplyLastFmReadAvailability();
+    }
+
+    private void ApplyLastFmReadAvailability()
+    {
+        var lastFmReadsAvailable = LastFmCredentialMode == LastFMCredentialMode.Custom;
+        foreach (var source in AppSettings.MediaSourceProvidersInfo)
+        {
+            foreach (var provider in source.AlbumArtSearchProvidersInfo)
+            {
+                provider.IsReadAvailable = lastFmReadsAvailable || provider.Provider != AlbumArtProvider.LastFm;
+            }
+        }
+    }
+
+    partial void OnLastFmCredentialModeChanged(LastFMCredentialMode value)
+    {
+        if (_isSyncingLastFmState) return;
+        _ = SetLastFmCredentialModeAsync(value);
+    }
+
+    private async Task SetLastFmCredentialModeAsync(LastFMCredentialMode mode)
+    {
+        await _lastFmService.SetCredentialModeAsync(mode);
+        SyncLastFmState();
     }
 
     [RelayCommand]

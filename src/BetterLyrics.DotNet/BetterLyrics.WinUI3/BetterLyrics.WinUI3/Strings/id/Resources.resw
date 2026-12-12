@@ -637,6 +637,10 @@
   <data name="SettingsPageKeepScreenOpen.Header" xml:space="preserve"><value>Jaga layar tetap menyala</value></data>
   <data name="SettingsPageLanguage.Header" xml:space="preserve"><value>Bahasa</value></data>
   <data name="SettingsPageLastFMAuth.Content" xml:space="preserve"><value>Otorisasi</value></data>
+  <data name="SettingsPageLastFMCredentialMode.Header" xml:space="preserve"><value>Kredensial API</value></data>
+  <data name="SettingsPageLastFMCredentialMode.Description" xml:space="preserve"><value>Kunci bawaan hanya untuk unggah. Membaca info pengguna dan sampul memerlukan kunci Last.fm Pro Anda sendiri.</value></data>
+  <data name="SettingsPageLastFMCredentialModeBuiltIn.Content" xml:space="preserve"><value>Kunci bawaan (hanya unggah)</value></data>
+  <data name="SettingsPageLastFMCredentialModeCustom.Content" xml:space="preserve"><value>Kunci Pro saya sendiri</value></data>
   <data name="SettingsPageLastFMPlaycount.Header" xml:space="preserve"><value>Total scrobble</value></data>
   <data name="SettingsPageLastFMRefresh.Content" xml:space="preserve"><value>Segarkan</value></data>
   <data name="SettingsPageLastFMRegistered.Header" xml:space="preserve"><value>Tanggal pendaftaran</value></data>

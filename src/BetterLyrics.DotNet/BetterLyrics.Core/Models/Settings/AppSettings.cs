@@ -35,6 +35,9 @@ public partial class AppSettings : ObservableObject
     public partial DiscordSettings DiscordSettings { get; set; } = new();
 
     [ObservableProperty]
+    public partial LastFMSettings LastFMSettings { get; set; } = new();
+
+    [ObservableProperty]
     public partial FullyObservableCollection<MediaFolder> LocalMediaFolders { get; set; } = [];
 
     [ObservableProperty]

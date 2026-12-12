@@ -637,6 +637,10 @@
   <data name="SettingsPageKeepScreenOpen.Header" xml:space="preserve"><value>Maintenir l’écran allumé</value></data>
   <data name="SettingsPageLanguage.Header" xml:space="preserve"><value>Langue</value></data>
   <data name="SettingsPageLastFMAuth.Content" xml:space="preserve"><value>Autoriser</value></data>
+  <data name="SettingsPageLastFMCredentialMode.Header" xml:space="preserve"><value>Identifiants API</value></data>
+  <data name="SettingsPageLastFMCredentialMode.Description" xml:space="preserve"><value>La clé intégrée sert uniquement à l'envoi. La lecture du profil et des pochettes nécessite votre propre clé Last.fm Pro.</value></data>
+  <data name="SettingsPageLastFMCredentialModeBuiltIn.Content" xml:space="preserve"><value>Clé intégrée (envoi uniquement)</value></data>
+  <data name="SettingsPageLastFMCredentialModeCustom.Content" xml:space="preserve"><value>Ma propre clé Pro</value></data>
   <data name="SettingsPageLastFMPlaycount.Header" xml:space="preserve"><value>Total des écoutes</value></data>
   <data name="SettingsPageLastFMRefresh.Content" xml:space="preserve"><value>Actualiser</value></data>
   <data name="SettingsPageLastFMRegistered.Header" xml:space="preserve"><value>Date d’inscription</value></data>

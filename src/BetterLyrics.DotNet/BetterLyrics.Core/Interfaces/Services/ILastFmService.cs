@@ -1,3 +1,4 @@
+using BetterLyrics.Core.Enums;
 using BetterLyrics.Core.Events;
 using BetterLyrics.Core.Models;
 using Hqub.Lastfm.Entities;
@@ -10,17 +11,28 @@ public interface ILastFmService
     bool IsAuthenticated { get; }
 
     /// <summary>
-    /// Whether the user has provided their own Last.fm API key pair.
+    /// Whether an API key pair is available, either built in or user provided.
     /// </summary>
     bool IsConfigured { get; }
 
     /// <summary>
-    /// The Last.fm API key provided by the user, if any.
+    /// Where the active API credentials come from.
+    /// </summary>
+    LastFMCredentialMode CredentialMode { get; }
+
+    /// <summary>
+    /// Whether the active credentials can call read APIs such as user info and album art.
+    /// The built-in key can only upload scrobbles.
+    /// </summary>
+    bool SupportsProReads { get; }
+
+    /// <summary>
+    /// The active Last.fm API key.
     /// </summary>
     string? ApiKey { get; }
 
     /// <summary>
-    /// The Last.fm shared secret provided by the user, if any.
+    /// The active Last.fm shared secret.
     /// </summary>
     string? SharedSecret { get; }
 
@@ -28,9 +40,15 @@ public interface ILastFmService
     event EventHandler<LastFMIsAuthenticatedChangedEventArgs>? IsAuthenticatedChanged;
 
     /// <summary>
-    /// Stores the user provided API credentials. Passing empty values removes them.
+    /// Stores the user provided API credentials and switches to custom mode.
+    /// Passing empty values removes them.
     /// </summary>
     Task ConfigureAsync(string? apiKey, string? sharedSecret);
+
+    /// <summary>
+    /// Switches between the built-in upload-only key and user provided credentials.
+    /// </summary>
+    Task SetCredentialModeAsync(LastFMCredentialMode mode);
 
     Task AuthAsync();
     Task ConfirmAuthAsync();

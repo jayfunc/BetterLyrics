@@ -88,6 +88,8 @@ jobs:
         env:
           PFX_PASSWORD: ${{ secrets.PFX_PASSWORD }}
           DISCORD_APP_ID: ${{ secrets.DISCORD_APP_ID }}
+          LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
+          LASTFM_SHARED_SECRET: ${{ secrets.LASTFM_SHARED_SECRET }}
         run: |
           ./tools/packaging/build-package.ps1 `
             -Channel Release `
@@ -97,6 +99,8 @@ jobs:
             -PfxPath "$env:PFX_PATH" `
             -PfxPassword "$env:PFX_PASSWORD" `
             -DiscordAppId "$env:DISCORD_APP_ID" `
+            -LastFmApiKey "$env:LASTFM_API_KEY" `
+            -LastFmSharedSecret "$env:LASTFM_SHARED_SECRET" `
             -OutputDirectory artifacts
 
       - name: Remove signing certificate
