@@ -1,0 +1,33 @@
+name: contributors check
+
+on:
+  push:
+    branches: [ "dev" ]
+    paths:
+      - "src/**/Assets/Contributors.csv"
+      - "src/**/Assets/Donors.csv"
+      - "README.md"
+      - "README.CN.md"
+      - "docs/SPONSORS.md"
+      - "tools/contributors/**"
+      - ".github/workflows/contributors-check.yml"
+  pull_request:
+    paths:
+      - "src/**/Assets/Contributors.csv"
+      - "src/**/Assets/Donors.csv"
+      - "README.md"
+      - "README.CN.md"
+      - "docs/SPONSORS.md"
+      - "tools/contributors/**"
+      - ".github/workflows/contributors-check.yml"
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node tools/contributors/generate.mjs --check

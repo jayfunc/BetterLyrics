@@ -1,0 +1,13 @@
+{
+  "coreMaintainers": ["jayfunc"],
+  "coreMaintainerRole": {
+    "en": "Core Developer / Project Lead",
+    "zh": "核心开发者 / 项目发起人"
+  },
+  "badgeCodes": {
+    "💻": "C",
+    "🌐": "I",
+    "🧪": "Q",
+    "📝": "D"
+  }
+}

@@ -4,6 +4,7 @@ Special thanks to the following people for their support!
 
 <table>
   <tbody>
+    <!-- donors:start -->
     <tr>
       <td></td>
       <td>Oct 19, 2026 *车</td>
@@ -64,6 +65,7 @@ Special thanks to the following people for their support!
       <td>Nov 2, 2025 借过</td>
       <td>Aug 28, 2025 **华</td>
     </tr>
+    <!-- donors:end -->
   </tbody>
 </table>
 
@@ -81,9 +83,9 @@ Special thanks to the following people for their support!
 > 
 > 我们尊重支持者的匿名意愿，匿名支持不列入名单，在此一并致谢。
 
-> *List is updated manually. If you donated but don't see your name here, please contact me.*
+> *The list is generated from `Donors.csv`. If you donated but don't see your name here, please contact me.*
 > 
-> *名单手动更新。如果您已捐赠但未在此看到您的名字，请联系我。*
+> *名单由 `Donors.csv` 生成。如果您已捐赠但未在此看到您的名字，请联系我。*
 
 I would also like to express my sincere gratitude to **all users who purchased the app from the Store**. Your support is the driving force behind this project!
 
