@@ -87,7 +87,7 @@
 
 ### 演示视频
 
-> 观看我们在 Bilibili 发布的演示视频（上传于 2025 年 10 月 21 日）：[点击观看](https://www.bilibili.com/video/BV1QRstz1EGt/)。
+> 观看我们在 Bilibili 发布的演示视频（上传于 2026 年 12 月 13 日）：[点击观看](https://www.bilibili.com/video/BV1r7C2zbEoN/)。
 
 ---
 

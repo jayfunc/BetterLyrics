@@ -86,7 +86,7 @@
 
 ### Demonstration
 
-> Watch our demo video on Bilibili [here](https://www.bilibili.com/video/BV1QRstz1EGt/).
+> Watch our demo video on Bilibili [here](https://www.bilibili.com/video/BV1r7C2zbEoN/).
 
 ---
 
