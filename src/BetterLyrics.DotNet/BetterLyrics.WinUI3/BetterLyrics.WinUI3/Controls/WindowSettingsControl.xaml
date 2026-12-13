@@ -566,6 +566,13 @@
                         </StackPanel>
                     </Expander>
 
+                    <TextBlock
+                        x:Uid="AboutControlNdiTrademark"
+                        Margin="12,0,12,12"
+                        Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                        Style="{StaticResource CaptionTextBlockStyle}"
+                        TextWrapping="Wrap" />
+
                 </StackPanel>
             </Grid>
         </ScrollViewer>

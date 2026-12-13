@@ -123,6 +123,12 @@
   <data name="AppUpdateStoreButton.Content" xml:space="preserve"><value>التحديث من Microsoft Store</value></data>
   <data name="AppUpdateAvailable.Title" xml:space="preserve"><value>يتوفر إصدار جديد من BetterLyrics</value></data>
   <data name="AboutControlUpToDate.Title" xml:space="preserve"><value>BetterLyrics محدّث بالكامل</value></data>
+  <data name="AboutControlOpenSource.Header" xml:space="preserve"><value>تراخيص المصادر المفتوحة</value></data>
+  <data name="AboutControlOpenSource.Description" xml:space="preserve"><value>GPL-3.0 وإشعارات تراخيص المكونات الخارجية المضمنة</value></data>
+  <data name="AboutControlOpenSourceView.Content" xml:space="preserve"><value>عرض</value></data>
+  <data name="AboutControlLicensesPackages" xml:space="preserve"><value>الحزم</value></data>
+  <data name="AboutControlOpenSourceMissing" xml:space="preserve"><value>لم يتم العثور على ملفات الترخيص في مجلد التطبيق.</value></data>
+  <data name="Close" xml:space="preserve"><value>إغلاق</value></data>
   <data name="ActionCompleted" xml:space="preserve"><value>تم تنفيذ الإجراء</value></data>
   <data name="Add" xml:space="preserve"><value>إضافة</value></data>
   <data name="AlbumArtAreaEffectSettingsControlSongInfoAutoScroll.Description" xml:space="preserve"><value>يمرّر معلومات الأغنية تلقائيًا عند طولها، بغضّ النظر عن مرور مؤشر الفأرة فوقها</value></data>
@@ -932,7 +938,7 @@
   <data name="WindowSettingsControlCopyCurrentWallpaperName.Text" xml:space="preserve"><value>نسخ اسم الخلفية الحالية</value></data>
   <data name="WindowSettingsControlSpoutOutput.Header" xml:space="preserve"><value>خرج Spout</value></data>
   <data name="WindowSettingsControlNdiOutput.Header" xml:space="preserve"><value>إخراج NDI®</value></data>
-  <data name="WindowSettingsControlNdiOutput.Description" xml:space="preserve"><value>شارك نافذة الكلمات على الشبكة للتحكم في الشاشة وإعدادات متعددة الحواسيب. يتطلب وقت تشغيل NDI® ‏(NDI Tools). NDI® علامة تجارية مسجلة لشركة Vizrt NDI AB.</value></data>
+  <data name="WindowSettingsControlNdiOutput.Description" xml:space="preserve"><value>شارك نافذة الكلمات على الشبكة للتحكم في الشاشة وإعدادات متعددة الحواسيب. يتطلب وقت تشغيل NDI® ‏(NDI Tools).</value></data>
   <data name="WindowSettingsControlNdiOutputUnavailable" xml:space="preserve"><value>لم يتم العثور على وقت تشغيل NDI®. ثبّت NDI Tools، أو ضع Processing.NDI.Lib.x64.dll بجوار التطبيق.</value></data>
   <data name="AboutControlNdiTrademark.Text" xml:space="preserve"><value>NDI® علامة تجارية مسجلة لشركة Vizrt NDI AB.</value></data>
   <data name="WindowSettingsControlTheme.Header" xml:space="preserve"><value>مظهر النافذة</value></data>

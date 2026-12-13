@@ -123,6 +123,12 @@
   <data name="AppUpdateStoreButton.Content" xml:space="preserve"><value>Microsoft Store से अपडेट करें</value></data>
   <data name="AppUpdateAvailable.Title" xml:space="preserve"><value>BetterLyrics का नया संस्करण उपलब्ध है</value></data>
   <data name="AboutControlUpToDate.Title" xml:space="preserve"><value>BetterLyrics पहले से अद्यतित है</value></data>
+  <data name="AboutControlOpenSource.Header" xml:space="preserve"><value>ओपन सोर्स लाइसेंस</value></data>
+  <data name="AboutControlOpenSource.Description" xml:space="preserve"><value>GPL-3.0 और शामिल तृतीय-पक्ष घटकों की लाइसेंस सूचनाएँ</value></data>
+  <data name="AboutControlOpenSourceView.Content" xml:space="preserve"><value>देखें</value></data>
+  <data name="AboutControlLicensesPackages" xml:space="preserve"><value>पैकेज</value></data>
+  <data name="AboutControlOpenSourceMissing" xml:space="preserve"><value>ऐप फ़ोल्डर में लाइसेंस फ़ाइलें नहीं मिलीं।</value></data>
+  <data name="Close" xml:space="preserve"><value>बंद करें</value></data>
   <data name="ActionCompleted" xml:space="preserve"><value>कार्रवाई पूरी हुई</value></data>
   <data name="Add" xml:space="preserve"><value>जोड़ें</value></data>
   <data name="AlbumArtAreaEffectSettingsControlSongInfoAutoScroll.Description" xml:space="preserve"><value>गाने की जानकारी अधिक लंबी होने पर, माउस होवर की स्थिति से स्वतंत्र रूप से उसे स्वतः स्क्रॉल करता है</value></data>
@@ -932,7 +938,7 @@
   <data name="WindowSettingsControlCopyCurrentWallpaperName.Text" xml:space="preserve"><value>वर्तमान वॉलपेपर का नाम कॉपी करें</value></data>
   <data name="WindowSettingsControlSpoutOutput.Header" xml:space="preserve"><value>Spout आउटपुट</value></data>
   <data name="WindowSettingsControlNdiOutput.Header" xml:space="preserve"><value>NDI® आउटपुट</value></data>
-  <data name="WindowSettingsControlNdiOutput.Description" xml:space="preserve"><value>स्क्रीन नियंत्रण और मल्टी-पीसी सेटअप के लिए लिरिक्स विंडो को नेटवर्क पर साझा करें। NDI® रनटाइम (NDI Tools) आवश्यक है। NDI® Vizrt NDI AB का पंजीकृत ट्रेडमार्क है।</value></data>
+  <data name="WindowSettingsControlNdiOutput.Description" xml:space="preserve"><value>स्क्रीन नियंत्रण और मल्टी-पीसी सेटअप के लिए लिरिक्स विंडो को नेटवर्क पर साझा करें। NDI® रनटाइम (NDI Tools) आवश्यक है।</value></data>
   <data name="WindowSettingsControlNdiOutputUnavailable" xml:space="preserve"><value>NDI® रनटाइम नहीं मिला। NDI Tools इंस्टॉल करें, या Processing.NDI.Lib.x64.dll को ऐप के फ़ोल्डर में रखें।</value></data>
   <data name="AboutControlNdiTrademark.Text" xml:space="preserve"><value>NDI® Vizrt NDI AB का पंजीकृत ट्रेडमार्क है।</value></data>
   <data name="WindowSettingsControlTheme.Header" xml:space="preserve"><value>विंडो थीम</value></data>

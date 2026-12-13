@@ -167,12 +167,15 @@ NDI® is a registered trademark of Vizrt NDI AB.
 
 ##### Core Maintainer
 
+<!-- contributors-core:start -->
 | Maintainer | Roles |
 | :--- | :--- |
 | **[jayfunc](https://github.com/jayfunc)** | Core Developer / Project Lead (`C` `I` `Q` `D`) |
+<!-- contributors-core:end -->
 
 ##### Contributors (Alphabetical)
 
+<!-- contributors:start -->
 | Contributor | Contributions |
 | :--- | :--- |
 | borcolasky | `I` |
@@ -188,6 +191,7 @@ NDI® is a registered trademark of Vizrt NDI AB.
 | [YUZU384](https://github.com/YUZU384) | `C` |
 | [ZHider](https://github.com/ZHider) | `C` |
 | [zxbmmmmmmmmm](https://github.com/zxbmmmmmmmmm) | `C` |
+<!-- contributors:end -->
 
 > `C` Code ╹ `I` i18n ╹ `Q` QA ╹ `D` Docs
 
@@ -202,6 +206,8 @@ NDI® is a registered trademark of Vizrt NDI AB.
 | [Win2D](https://github.com/microsoft/Win2D) | Hardware-accelerated 2D graphics rendering for WinUI |
 
 *See [dependencies](https://github.com/jayfunc/BetterLyrics/network/dependencies) for the full list.*
+
+Full license and copyright notices for bundled third-party components are listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 #### References
 

@@ -123,6 +123,12 @@
   <data name="AppUpdateStoreButton.Content" xml:space="preserve"><value>Cập nhật trên Microsoft Store</value></data>
   <data name="AppUpdateAvailable.Title" xml:space="preserve"><value>Đã có phiên bản mới của BetterLyrics</value></data>
   <data name="AboutControlUpToDate.Title" xml:space="preserve"><value>BetterLyrics đã là phiên bản mới nhất</value></data>
+  <data name="AboutControlOpenSource.Header" xml:space="preserve"><value>Giấy phép nguồn mở</value></data>
+  <data name="AboutControlOpenSource.Description" xml:space="preserve"><value>GPL-3.0 và thông báo giấy phép của các thành phần bên thứ ba đi kèm</value></data>
+  <data name="AboutControlOpenSourceView.Content" xml:space="preserve"><value>Xem</value></data>
+  <data name="AboutControlLicensesPackages" xml:space="preserve"><value>Gói</value></data>
+  <data name="AboutControlOpenSourceMissing" xml:space="preserve"><value>Không tìm thấy tệp giấy phép trong thư mục ứng dụng.</value></data>
+  <data name="Close" xml:space="preserve"><value>Đóng</value></data>
   <data name="ActionCompleted" xml:space="preserve"><value>Đã hoàn tất thao tác</value></data>
   <data name="Add" xml:space="preserve"><value>Thêm</value></data>
   <data name="AlbumArtAreaEffectSettingsControlSongInfoAutoScroll.Description" xml:space="preserve"><value>Tự động cuộn thông tin bài hát khi quá dài, không phụ thuộc vào việc rê chuột</value></data>
@@ -932,7 +938,7 @@
   <data name="WindowSettingsControlCopyCurrentWallpaperName.Text" xml:space="preserve"><value>Sao chép tên hình nền hiện tại</value></data>
   <data name="WindowSettingsControlSpoutOutput.Header" xml:space="preserve"><value>Đầu ra Spout</value></data>
   <data name="WindowSettingsControlNdiOutput.Header" xml:space="preserve"><value>Đầu ra NDI®</value></data>
-  <data name="WindowSettingsControlNdiOutput.Description" xml:space="preserve"><value>Chia sẻ cửa sổ lời bài hát qua mạng để điều khiển màn hình và hiển thị trên nhiều máy tính. Cần có runtime NDI® (NDI Tools). NDI® là nhãn hiệu đã đăng ký của Vizrt NDI AB.</value></data>
+  <data name="WindowSettingsControlNdiOutput.Description" xml:space="preserve"><value>Chia sẻ cửa sổ lời bài hát qua mạng để điều khiển màn hình và hiển thị trên nhiều máy tính. Cần có runtime NDI® (NDI Tools).</value></data>
   <data name="WindowSettingsControlNdiOutputUnavailable" xml:space="preserve"><value>Không tìm thấy runtime NDI®. Hãy cài NDI Tools hoặc đặt Processing.NDI.Lib.x64.dll cạnh ứng dụng.</value></data>
   <data name="AboutControlNdiTrademark.Text" xml:space="preserve"><value>NDI® là nhãn hiệu đã đăng ký của Vizrt NDI AB.</value></data>
   <data name="WindowSettingsControlTheme.Header" xml:space="preserve"><value>Giao diện cửa sổ</value></data>

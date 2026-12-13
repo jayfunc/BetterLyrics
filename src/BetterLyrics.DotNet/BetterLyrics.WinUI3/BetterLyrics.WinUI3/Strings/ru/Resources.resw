@@ -123,6 +123,12 @@
   <data name="AppUpdateStoreButton.Content" xml:space="preserve"><value>Обновить в Microsoft Store</value></data>
   <data name="AppUpdateAvailable.Title" xml:space="preserve"><value>Доступна новая версия BetterLyrics</value></data>
   <data name="AboutControlUpToDate.Title" xml:space="preserve"><value>Установлена последняя версия BetterLyrics</value></data>
+  <data name="AboutControlOpenSource.Header" xml:space="preserve"><value>Лицензии открытого исходного кода</value></data>
+  <data name="AboutControlOpenSource.Description" xml:space="preserve"><value>GPL-3.0 и уведомления о лицензиях сторонних компонентов</value></data>
+  <data name="AboutControlOpenSourceView.Content" xml:space="preserve"><value>Просмотр</value></data>
+  <data name="AboutControlLicensesPackages" xml:space="preserve"><value>Пакеты</value></data>
+  <data name="AboutControlOpenSourceMissing" xml:space="preserve"><value>Файлы лицензий не найдены в папке приложения.</value></data>
+  <data name="Close" xml:space="preserve"><value>Закрыть</value></data>
   <data name="ActionCompleted" xml:space="preserve"><value>Действие выполнено</value></data>
   <data name="Add" xml:space="preserve"><value>Добавить</value></data>
   <data name="AlbumArtAreaEffectSettingsControlSongInfoAutoScroll.Description" xml:space="preserve"><value>Автоматически прокручивает сведения о песне, если они слишком длинные, независимо от наведения указателя мыши</value></data>
@@ -932,7 +938,7 @@
   <data name="WindowSettingsControlCopyCurrentWallpaperName.Text" xml:space="preserve"><value>Копировать название текущих обоев</value></data>
   <data name="WindowSettingsControlSpoutOutput.Header" xml:space="preserve"><value>Вывод Spout</value></data>
   <data name="WindowSettingsControlNdiOutput.Header" xml:space="preserve"><value>Вывод NDI®</value></data>
-  <data name="WindowSettingsControlNdiOutput.Description" xml:space="preserve"><value>Транслируйте окно текста по сети для управления экранами и работы с несколькими ПК. Требуется среда выполнения NDI® (NDI Tools). NDI® — зарегистрированный товарный знак Vizrt NDI AB.</value></data>
+  <data name="WindowSettingsControlNdiOutput.Description" xml:space="preserve"><value>Транслируйте окно текста по сети для управления экранами и работы с несколькими ПК. Требуется среда выполнения NDI® (NDI Tools).</value></data>
   <data name="WindowSettingsControlNdiOutputUnavailable" xml:space="preserve"><value>Среда выполнения NDI® не найдена. Установите NDI Tools или поместите Processing.NDI.Lib.x64.dll рядом с приложением.</value></data>
   <data name="AboutControlNdiTrademark.Text" xml:space="preserve"><value>NDI® — зарегистрированный товарный знак Vizrt NDI AB.</value></data>
   <data name="WindowSettingsControlTheme.Header" xml:space="preserve"><value>Тема окна</value></data>

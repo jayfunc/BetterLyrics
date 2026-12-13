@@ -168,12 +168,15 @@ NDI® 是 Vizrt NDI AB 的注册商标。
 
 ##### 核心维护者
 
+<!-- contributors-core:start -->
 | 维护者 | 角色 / 贡献 |
 | :--- | :--- |
 | **[jayfunc](https://github.com/jayfunc)** | 核心开发者 / 项目发起人 (`C` `I` `Q` `D`) |
+<!-- contributors-core:end -->
 
 ##### 贡献者 (按字母顺序)
 
+<!-- contributors:start -->
 | 贡献者 | 贡献类型 |
 | :--- | :--- |
 | borcolasky | `I` |
@@ -189,6 +192,7 @@ NDI® 是 Vizrt NDI AB 的注册商标。
 | [YUZU384](https://github.com/YUZU384) | `C` |
 | [ZHider](https://github.com/ZHider) | `C` |
 | [zxbmmmmmmmmm](https://github.com/zxbmmmmmmmmm) | `C` |
+<!-- contributors:end -->
 
 > `C` 代码 (Code) ╹ `I` 国际化 (i18n) ╹ `Q` 测试 (QA) ╹ `D` 文档 (Docs)
 
@@ -203,6 +207,8 @@ NDI® 是 Vizrt NDI AB 的注册商标。
 | [Win2D](https://github.com/microsoft/Win2D) | WinUI 的硬件加速 2D 图形渲染库 |
 
 *查看[完整依赖列表](https://github.com/jayfunc/BetterLyrics/network/dependencies)。*
+
+第三方组件的完整许可与版权声明见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。
 
 #### 引用 (References)
 

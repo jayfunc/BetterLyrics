@@ -123,6 +123,12 @@
   <data name="AppUpdateStoreButton.Content" xml:space="preserve"><value>Microsoft Store'da güncelle</value></data>
   <data name="AppUpdateAvailable.Title" xml:space="preserve"><value>BetterLyrics'in yeni bir sürümü kullanılabilir</value></data>
   <data name="AboutControlUpToDate.Title" xml:space="preserve"><value>BetterLyrics güncel</value></data>
+  <data name="AboutControlOpenSource.Header" xml:space="preserve"><value>Açık kaynak lisansları</value></data>
+  <data name="AboutControlOpenSource.Description" xml:space="preserve"><value>GPL-3.0 ve birlikte gelen üçüncü taraf bileşenlerin lisans bildirimleri</value></data>
+  <data name="AboutControlOpenSourceView.Content" xml:space="preserve"><value>Görüntüle</value></data>
+  <data name="AboutControlLicensesPackages" xml:space="preserve"><value>Paketler</value></data>
+  <data name="AboutControlOpenSourceMissing" xml:space="preserve"><value>Lisans dosyaları uygulama klasöründe bulunamadı.</value></data>
+  <data name="Close" xml:space="preserve"><value>Kapat</value></data>
   <data name="ActionCompleted" xml:space="preserve"><value>İşlem tamamlandı</value></data>
   <data name="Add" xml:space="preserve"><value>Ekle</value></data>
   <data name="AlbumArtAreaEffectSettingsControlSongInfoAutoScroll.Description" xml:space="preserve"><value>Fare üzerine gelmese bile şarkı bilgileri çok uzun olduğunda otomatik olarak kaydırır</value></data>
@@ -932,7 +938,7 @@
   <data name="WindowSettingsControlCopyCurrentWallpaperName.Text" xml:space="preserve"><value>Geçerli duvar kağıdı adını kopyala</value></data>
   <data name="WindowSettingsControlSpoutOutput.Header" xml:space="preserve"><value>Spout çıkışı</value></data>
   <data name="WindowSettingsControlNdiOutput.Header" xml:space="preserve"><value>NDI® çıkışı</value></data>
-  <data name="WindowSettingsControlNdiOutput.Description" xml:space="preserve"><value>Şarkı sözü penceresini ekran denetimi ve çoklu bilgisayar kurulumları için ağ üzerinden paylaşın. NDI® çalışma zamanı (NDI Tools) gerekir. NDI® Vizrt NDI AB'nin tescilli ticari markasıdır.</value></data>
+  <data name="WindowSettingsControlNdiOutput.Description" xml:space="preserve"><value>Şarkı sözü penceresini ekran denetimi ve çoklu bilgisayar kurulumları için ağ üzerinden paylaşın. NDI® çalışma zamanı (NDI Tools) gerekir.</value></data>
   <data name="WindowSettingsControlNdiOutputUnavailable" xml:space="preserve"><value>NDI® çalışma zamanı bulunamadı. NDI Tools'u yükleyin veya Processing.NDI.Lib.x64.dll dosyasını uygulamanın yanına koyun.</value></data>
   <data name="AboutControlNdiTrademark.Text" xml:space="preserve"><value>NDI® Vizrt NDI AB'nin tescilli ticari markasıdır.</value></data>
   <data name="WindowSettingsControlTheme.Header" xml:space="preserve"><value>Pencere teması</value></data>

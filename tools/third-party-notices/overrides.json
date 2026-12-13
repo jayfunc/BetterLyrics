@@ -1,0 +1,16 @@
+{
+  "CHTCHSConv": {
+    "licenseUrl": "https://www.microsoft.com/en-us/download/details.aspx?id=15251",
+    "note": "The NuGet package does not declare a license. See the original Microsoft download page."
+  },
+  "Ude.NetStandard": {
+    "license": "MPL-1.1",
+    "copyright": "Original Ude by Mozilla; .NET port by its contributors",
+    "note": "The package's COPYING file points to an upstream license directory. The original Ude project is tri-licensed MPL 1.1 / GPL 2.0+ / LGPL 2.1+; MPL 1.1 is reproduced here."
+  },
+  "Impressionist.Next.Jayfunc": {
+    "license": "MIT",
+    "copyright": "Copyright (c) 2024 Storyteller Studios and contributors",
+    "note": "The NuGet package does not declare a license. Its upstream project, Storyteller-Studios/Impressionist, is MIT licensed."
+  }
+}

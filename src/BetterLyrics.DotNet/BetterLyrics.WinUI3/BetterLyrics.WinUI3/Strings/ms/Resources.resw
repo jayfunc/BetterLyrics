@@ -123,6 +123,12 @@
   <data name="AppUpdateStoreButton.Content" xml:space="preserve"><value>Kemas kini dalam Microsoft Store</value></data>
   <data name="AppUpdateAvailable.Title" xml:space="preserve"><value>Versi baharu BetterLyrics tersedia</value></data>
   <data name="AboutControlUpToDate.Title" xml:space="preserve"><value>BetterLyrics sudah versi terkini</value></data>
+  <data name="AboutControlOpenSource.Header" xml:space="preserve"><value>Lesen sumber terbuka</value></data>
+  <data name="AboutControlOpenSource.Description" xml:space="preserve"><value>GPL-3.0 dan notis lesen komponen pihak ketiga yang disertakan</value></data>
+  <data name="AboutControlOpenSourceView.Content" xml:space="preserve"><value>Lihat</value></data>
+  <data name="AboutControlLicensesPackages" xml:space="preserve"><value>Pakej</value></data>
+  <data name="AboutControlOpenSourceMissing" xml:space="preserve"><value>Fail lesen tidak ditemui dalam folder aplikasi.</value></data>
+  <data name="Close" xml:space="preserve"><value>Tutup</value></data>
   <data name="ActionCompleted" xml:space="preserve"><value>Tindakan selesai</value></data>
   <data name="Add" xml:space="preserve"><value>Tambah</value></data>
   <data name="AlbumArtAreaEffectSettingsControlSongInfoAutoScroll.Description" xml:space="preserve"><value>Menatal maklumat lagu secara automatik apabila terlalu panjang, tanpa mengira kedudukan penuding</value></data>
@@ -932,7 +938,7 @@
   <data name="WindowSettingsControlCopyCurrentWallpaperName.Text" xml:space="preserve"><value>Salin nama kertas dinding semasa</value></data>
   <data name="WindowSettingsControlSpoutOutput.Header" xml:space="preserve"><value>Output Spout</value></data>
   <data name="WindowSettingsControlNdiOutput.Header" xml:space="preserve"><value>Output NDI®</value></data>
-  <data name="WindowSettingsControlNdiOutput.Description" xml:space="preserve"><value>Kongsi tetingkap lirik melalui rangkaian untuk kawalan skrin dan persediaan berbilang PC. Memerlukan runtime NDI® (NDI Tools). NDI® ialah tanda dagangan berdaftar Vizrt NDI AB.</value></data>
+  <data name="WindowSettingsControlNdiOutput.Description" xml:space="preserve"><value>Kongsi tetingkap lirik melalui rangkaian untuk kawalan skrin dan persediaan berbilang PC. Memerlukan runtime NDI® (NDI Tools).</value></data>
   <data name="WindowSettingsControlNdiOutputUnavailable" xml:space="preserve"><value>Runtime NDI® tidak ditemui. Pasang NDI Tools, atau letakkan Processing.NDI.Lib.x64.dll di sebelah aplikasi.</value></data>
   <data name="AboutControlNdiTrademark.Text" xml:space="preserve"><value>NDI® ialah tanda dagangan berdaftar Vizrt NDI AB.</value></data>
   <data name="WindowSettingsControlTheme.Header" xml:space="preserve"><value>Tema tetingkap</value></data>

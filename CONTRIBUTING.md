@@ -16,6 +16,19 @@ We welcome code contributions through GitHub Pull Requests:
 
 [Open a Pull Request / 提交 Pull Request](https://github.com/jayfunc/BetterLyrics/pulls)
 
+### Contributors / 贡献者名单
+
+- Contributor and donor lists live in `Assets/Contributors.csv` and `Assets/Donors.csv`; the app reads them directly.
+- After editing either CSV, run `node tools/contributors/generate.mjs`. It rewrites the contributor tables in both READMEs and the donor table in `docs/SPONSORS.md`; `config.json` maps badge emoji and the core maintainer role.
+- 贡献者与赞助者名单以 `Assets/Contributors.csv`、`Assets/Donors.csv` 为唯一来源；修改任一 CSV 后运行上述脚本同步 README 与 `docs/SPONSORS.md`（徽章与核心维护者文案在 `tools/contributors/config.json`）。
+
+### Third-party notices / 第三方许可
+
+- `THIRD-PARTY-NOTICES.md` is generated from the NuGet graph. After changing NuGet dependencies, run `node tools/third-party-notices/generate.mjs` and commit the result. The generated `THIRD-PARTY-NOTICES.json` feeds the structured license viewer in the About screen.
+- License texts live in `tools/third-party-notices/license-texts/`; packages whose NuGet metadata does not declare a license are mapped in `overrides.json`.
+- Packaging regenerates the file with `--strict` and ships it inside the MSIX and next to the sideload package.
+- 修改 NuGet 依赖后运行 `node tools/third-party-notices/generate.mjs` 并提交生成结果；许可证正文在 `tools/third-party-notices/license-texts/`，未声明许可的包在 `overrides.json` 中映射；打包时会以 `--strict` 重新生成，并放入 MSIX 与 sideload 包旁。
+
 ---
 
 ## 🌍 Translation / 翻译

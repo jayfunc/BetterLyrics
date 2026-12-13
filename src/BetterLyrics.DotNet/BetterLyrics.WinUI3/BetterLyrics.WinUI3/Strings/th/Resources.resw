@@ -123,6 +123,12 @@
   <data name="AppUpdateStoreButton.Content" xml:space="preserve"><value>อัปเดตใน Microsoft Store</value></data>
   <data name="AppUpdateAvailable.Title" xml:space="preserve"><value>มี BetterLyrics เวอร์ชันใหม่ให้ใช้งาน</value></data>
   <data name="AboutControlUpToDate.Title" xml:space="preserve"><value>BetterLyrics เป็นเวอร์ชันล่าสุดแล้ว</value></data>
+  <data name="AboutControlOpenSource.Header" xml:space="preserve"><value>สัญญาอนุญาตโอเพนซอร์ส</value></data>
+  <data name="AboutControlOpenSource.Description" xml:space="preserve"><value>GPL-3.0 และประกาศสัญญาอนุญาตของคอมโพเนนต์บุคคลที่สามที่มาพร้อมแอป</value></data>
+  <data name="AboutControlOpenSourceView.Content" xml:space="preserve"><value>ดู</value></data>
+  <data name="AboutControlLicensesPackages" xml:space="preserve"><value>แพ็กเกจ</value></data>
+  <data name="AboutControlOpenSourceMissing" xml:space="preserve"><value>ไม่พบไฟล์สัญญาอนุญาตในโฟลเดอร์แอป</value></data>
+  <data name="Close" xml:space="preserve"><value>ปิด</value></data>
   <data name="ActionCompleted" xml:space="preserve"><value>ดำเนินการเสร็จสิ้น</value></data>
   <data name="Add" xml:space="preserve"><value>เพิ่ม</value></data>
   <data name="AlbumArtAreaEffectSettingsControlSongInfoAutoScroll.Description" xml:space="preserve"><value>เลื่อนข้อมูลเพลงโดยอัตโนมัติเมื่อข้อความยาวเกินไป โดยไม่ขึ้นอยู่กับการวางเมาส์</value></data>
@@ -932,7 +938,7 @@
   <data name="WindowSettingsControlCopyCurrentWallpaperName.Text" xml:space="preserve"><value>คัดลอกชื่อวอลเปเปอร์ปัจจุบัน</value></data>
   <data name="WindowSettingsControlSpoutOutput.Header" xml:space="preserve"><value>เอาต์พุต Spout</value></data>
   <data name="WindowSettingsControlNdiOutput.Header" xml:space="preserve"><value>เอาต์พุต NDI®</value></data>
-  <data name="WindowSettingsControlNdiOutput.Description" xml:space="preserve"><value>แชร์หน้าต่างเนื้อเพลงผ่านเครือข่ายสำหรับควบคุมหน้าจอและการแสดงผลหลายเครื่อง ต้องใช้รันไทม์ NDI® (NDI Tools) NDI® เป็นเครื่องหมายการค้าจดทะเบียนของ Vizrt NDI AB</value></data>
+  <data name="WindowSettingsControlNdiOutput.Description" xml:space="preserve"><value>แชร์หน้าต่างเนื้อเพลงผ่านเครือข่ายสำหรับควบคุมหน้าจอและการแสดงผลหลายเครื่อง ต้องใช้รันไทม์ NDI® (NDI Tools)</value></data>
   <data name="WindowSettingsControlNdiOutputUnavailable" xml:space="preserve"><value>ไม่พบรันไทม์ NDI® โปรดติดตั้ง NDI Tools หรือวาง Processing.NDI.Lib.x64.dll ไว้ข้างแอป</value></data>
   <data name="AboutControlNdiTrademark.Text" xml:space="preserve"><value>NDI® เป็นเครื่องหมายการค้าจดทะเบียนของ Vizrt NDI AB</value></data>
   <data name="WindowSettingsControlTheme.Header" xml:space="preserve"><value>ธีมหน้าต่าง</value></data>

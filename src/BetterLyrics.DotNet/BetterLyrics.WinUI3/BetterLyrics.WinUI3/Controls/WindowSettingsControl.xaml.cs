@@ -133,7 +133,7 @@ public sealed partial class WindowSettingsControl : BaseUserControl
         }
 
         _globalToastProvider.Show(
-            "WindowSettingsControlNdiOutput.Header",
+            "WindowSettingsControlNdiOutput/Header",
             _localizationService.GetLocalizedString("WindowSettingsControlNdiOutputUnavailable"),
             MessageSeverity.Warning);
     }

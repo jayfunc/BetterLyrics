@@ -123,6 +123,12 @@
   <data name="AppUpdateStoreButton.Content" xml:space="preserve"><value>Microsoft Store에서 업데이트</value></data>
   <data name="AppUpdateAvailable.Title" xml:space="preserve"><value>BetterLyrics의 새 버전을 사용할 수 있습니다</value></data>
   <data name="AboutControlUpToDate.Title" xml:space="preserve"><value>BetterLyrics가 최신 상태입니다</value></data>
+  <data name="AboutControlOpenSource.Header" xml:space="preserve"><value>오픈 소스 라이선스</value></data>
+  <data name="AboutControlOpenSource.Description" xml:space="preserve"><value>GPL-3.0 및 앱에 포함된 타사 구성 요소의 라이선스 고지</value></data>
+  <data name="AboutControlOpenSourceView.Content" xml:space="preserve"><value>보기</value></data>
+  <data name="AboutControlLicensesPackages" xml:space="preserve"><value>패키지</value></data>
+  <data name="AboutControlOpenSourceMissing" xml:space="preserve"><value>앱 폴더에서 라이선스 파일을 찾을 수 없습니다.</value></data>
+  <data name="Close" xml:space="preserve"><value>닫기</value></data>
   <data name="ActionCompleted" xml:space="preserve"><value>작업이 완료되었습니다</value></data>
   <data name="Add" xml:space="preserve"><value>추가</value></data>
   <data name="AlbumArtAreaEffectSettingsControlSongInfoAutoScroll.Description" xml:space="preserve"><value>곡 정보가 길면 마우스를 올려 둔 상태와 관계없이 자동으로 스크롤합니다</value></data>
@@ -932,7 +938,7 @@
   <data name="WindowSettingsControlCopyCurrentWallpaperName.Text" xml:space="preserve"><value>현재 배경 화면 이름 복사</value></data>
   <data name="WindowSettingsControlSpoutOutput.Header" xml:space="preserve"><value>Spout 출력</value></data>
   <data name="WindowSettingsControlNdiOutput.Header" xml:space="preserve"><value>NDI® 출력</value></data>
-  <data name="WindowSettingsControlNdiOutput.Description" xml:space="preserve"><value>네트워크로 가사 창을 출력해 화면 제어와 여러 PC 표시에 사용합니다. NDI® 런타임(NDI Tools)이 필요합니다. NDI®는 Vizrt NDI AB의 등록 상표입니다.</value></data>
+  <data name="WindowSettingsControlNdiOutput.Description" xml:space="preserve"><value>네트워크로 가사 창을 출력해 화면 제어와 여러 PC 표시에 사용합니다. NDI® 런타임(NDI Tools)이 필요합니다.</value></data>
   <data name="WindowSettingsControlNdiOutputUnavailable" xml:space="preserve"><value>NDI® 런타임을 찾을 수 없습니다. NDI Tools를 설치하거나 Processing.NDI.Lib.x64.dll을 앱 폴더에 두세요.</value></data>
   <data name="AboutControlNdiTrademark.Text" xml:space="preserve"><value>NDI®는 Vizrt NDI AB의 등록 상표입니다.</value></data>
   <data name="WindowSettingsControlTheme.Header" xml:space="preserve"><value>창 테마</value></data>

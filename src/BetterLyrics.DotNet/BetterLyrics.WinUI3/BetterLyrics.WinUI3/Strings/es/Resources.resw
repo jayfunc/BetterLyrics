@@ -123,6 +123,12 @@
   <data name="AppUpdateStoreButton.Content" xml:space="preserve"><value>Actualizar en Microsoft Store</value></data>
   <data name="AppUpdateAvailable.Title" xml:space="preserve"><value>Hay disponible una nueva versión de BetterLyrics</value></data>
   <data name="AboutControlUpToDate.Title" xml:space="preserve"><value>BetterLyrics está actualizado</value></data>
+  <data name="AboutControlOpenSource.Header" xml:space="preserve"><value>Licencias de código abierto</value></data>
+  <data name="AboutControlOpenSource.Description" xml:space="preserve"><value>GPL-3.0 y avisos de licencia de los componentes de terceros incluidos</value></data>
+  <data name="AboutControlOpenSourceView.Content" xml:space="preserve"><value>Ver</value></data>
+  <data name="AboutControlLicensesPackages" xml:space="preserve"><value>Paquetes</value></data>
+  <data name="AboutControlOpenSourceMissing" xml:space="preserve"><value>No se encontraron los archivos de licencia en la carpeta de la aplicación.</value></data>
+  <data name="Close" xml:space="preserve"><value>Cerrar</value></data>
   <data name="ActionCompleted" xml:space="preserve"><value>Acción completada</value></data>
   <data name="Add" xml:space="preserve"><value>Agregar</value></data>
   <data name="AlbumArtAreaEffectSettingsControlSongInfoAutoScroll.Description" xml:space="preserve"><value>Desplaza automáticamente la información de la canción cuando es demasiado larga, independientemente de si el puntero se sitúa sobre ella</value></data>
@@ -932,7 +938,7 @@
   <data name="WindowSettingsControlCopyCurrentWallpaperName.Text" xml:space="preserve"><value>Copiar el nombre del fondo de pantalla actual</value></data>
   <data name="WindowSettingsControlSpoutOutput.Header" xml:space="preserve"><value>Salida de Spout</value></data>
   <data name="WindowSettingsControlNdiOutput.Header" xml:space="preserve"><value>Salida NDI®</value></data>
-  <data name="WindowSettingsControlNdiOutput.Description" xml:space="preserve"><value>Comparte la ventana de letras en la red para control de pantalla y configuraciones con varios equipos. Requiere el runtime de NDI® (NDI Tools). NDI® es una marca registrada de Vizrt NDI AB.</value></data>
+  <data name="WindowSettingsControlNdiOutput.Description" xml:space="preserve"><value>Comparte la ventana de letras en la red para control de pantalla y configuraciones con varios equipos. Requiere el runtime de NDI® (NDI Tools).</value></data>
   <data name="WindowSettingsControlNdiOutputUnavailable" xml:space="preserve"><value>No se encontró el runtime de NDI®. Instala NDI Tools o coloca Processing.NDI.Lib.x64.dll junto a la aplicación.</value></data>
   <data name="AboutControlNdiTrademark.Text" xml:space="preserve"><value>NDI® es una marca registrada de Vizrt NDI AB.</value></data>
   <data name="WindowSettingsControlTheme.Header" xml:space="preserve"><value>Tema de la ventana</value></data>

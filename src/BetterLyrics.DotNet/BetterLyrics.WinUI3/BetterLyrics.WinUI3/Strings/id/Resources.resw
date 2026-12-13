@@ -123,6 +123,12 @@
   <data name="AppUpdateStoreButton.Content" xml:space="preserve"><value>Perbarui di Microsoft Store</value></data>
   <data name="AppUpdateAvailable.Title" xml:space="preserve"><value>Versi baru BetterLyrics tersedia</value></data>
   <data name="AboutControlUpToDate.Title" xml:space="preserve"><value>BetterLyrics sudah versi terbaru</value></data>
+  <data name="AboutControlOpenSource.Header" xml:space="preserve"><value>Lisensi sumber terbuka</value></data>
+  <data name="AboutControlOpenSource.Description" xml:space="preserve"><value>GPL-3.0 dan pemberitahuan lisensi komponen pihak ketiga yang disertakan</value></data>
+  <data name="AboutControlOpenSourceView.Content" xml:space="preserve"><value>Lihat</value></data>
+  <data name="AboutControlLicensesPackages" xml:space="preserve"><value>Paket</value></data>
+  <data name="AboutControlOpenSourceMissing" xml:space="preserve"><value>File lisensi tidak ditemukan di folder aplikasi.</value></data>
+  <data name="Close" xml:space="preserve"><value>Tutup</value></data>
   <data name="ActionCompleted" xml:space="preserve"><value>Tindakan selesai</value></data>
   <data name="Add" xml:space="preserve"><value>Tambah</value></data>
   <data name="AlbumArtAreaEffectSettingsControlSongInfoAutoScroll.Description" xml:space="preserve"><value>Menggulir informasi lagu secara otomatis bila terlalu panjang, terlepas dari posisi kursor</value></data>
@@ -932,7 +938,7 @@
   <data name="WindowSettingsControlCopyCurrentWallpaperName.Text" xml:space="preserve"><value>Salin nama wallpaper saat ini</value></data>
   <data name="WindowSettingsControlSpoutOutput.Header" xml:space="preserve"><value>Keluaran Spout</value></data>
   <data name="WindowSettingsControlNdiOutput.Header" xml:space="preserve"><value>Keluaran NDI®</value></data>
-  <data name="WindowSettingsControlNdiOutput.Description" xml:space="preserve"><value>Bagikan jendela lirik di jaringan untuk kontrol layar dan pengaturan multi-PC. Memerlukan runtime NDI® (NDI Tools). NDI® adalah merek dagang terdaftar milik Vizrt NDI AB.</value></data>
+  <data name="WindowSettingsControlNdiOutput.Description" xml:space="preserve"><value>Bagikan jendela lirik di jaringan untuk kontrol layar dan pengaturan multi-PC. Memerlukan runtime NDI® (NDI Tools).</value></data>
   <data name="WindowSettingsControlNdiOutputUnavailable" xml:space="preserve"><value>Runtime NDI® tidak ditemukan. Instal NDI Tools, atau letakkan Processing.NDI.Lib.x64.dll di samping aplikasi.</value></data>
   <data name="AboutControlNdiTrademark.Text" xml:space="preserve"><value>NDI® adalah merek dagang terdaftar milik Vizrt NDI AB.</value></data>
   <data name="WindowSettingsControlTheme.Header" xml:space="preserve"><value>Tema jendela</value></data>

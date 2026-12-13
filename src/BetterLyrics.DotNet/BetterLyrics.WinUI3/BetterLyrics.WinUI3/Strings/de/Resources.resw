@@ -123,6 +123,12 @@
   <data name="AppUpdateStoreButton.Content" xml:space="preserve"><value>Im Microsoft Store aktualisieren</value></data>
   <data name="AppUpdateAvailable.Title" xml:space="preserve"><value>Eine neue Version von BetterLyrics ist verfügbar</value></data>
   <data name="AboutControlUpToDate.Title" xml:space="preserve"><value>BetterLyrics ist auf dem neuesten Stand</value></data>
+  <data name="AboutControlOpenSource.Header" xml:space="preserve"><value>Open-Source-Lizenzen</value></data>
+  <data name="AboutControlOpenSource.Description" xml:space="preserve"><value>GPL-3.0 und Lizenzhinweise der mitgelieferten Drittanbieter-Komponenten</value></data>
+  <data name="AboutControlOpenSourceView.Content" xml:space="preserve"><value>Anzeigen</value></data>
+  <data name="AboutControlLicensesPackages" xml:space="preserve"><value>Pakete</value></data>
+  <data name="AboutControlOpenSourceMissing" xml:space="preserve"><value>Die Lizenzdateien wurden im Anwendungsordner nicht gefunden.</value></data>
+  <data name="Close" xml:space="preserve"><value>Schließen</value></data>
   <data name="ActionCompleted" xml:space="preserve"><value>Aktion abgeschlossen</value></data>
   <data name="Add" xml:space="preserve"><value>Hinzufügen</value></data>
   <data name="AlbumArtAreaEffectSettingsControlSongInfoAutoScroll.Description" xml:space="preserve"><value>Titelinformationen werden automatisch gescrollt, wenn sie zu lang sind – unabhängig davon, ob sich der Mauszeiger darüber befindet</value></data>
@@ -932,7 +938,7 @@
   <data name="WindowSettingsControlCopyCurrentWallpaperName.Text" xml:space="preserve"><value>Namen des aktuellen Hintergrundbilds kopieren</value></data>
   <data name="WindowSettingsControlSpoutOutput.Header" xml:space="preserve"><value>Spout-Ausgabe</value></data>
   <data name="WindowSettingsControlNdiOutput.Header" xml:space="preserve"><value>NDI®-Ausgabe</value></data>
-  <data name="WindowSettingsControlNdiOutput.Description" xml:space="preserve"><value>Übertrage das Textfenster über das Netzwerk für Bildschirmsteuerung und Setups mit mehreren PCs. Erfordert die NDI®-Laufzeit (NDI Tools). NDI® ist eine eingetragene Marke von Vizrt NDI AB.</value></data>
+  <data name="WindowSettingsControlNdiOutput.Description" xml:space="preserve"><value>Übertrage das Textfenster über das Netzwerk für Bildschirmsteuerung und Setups mit mehreren PCs. Erfordert die NDI®-Laufzeit (NDI Tools).</value></data>
   <data name="WindowSettingsControlNdiOutputUnavailable" xml:space="preserve"><value>Die NDI®-Laufzeit wurde nicht gefunden. Installiere NDI Tools oder lege Processing.NDI.Lib.x64.dll neben die Anwendung.</value></data>
   <data name="AboutControlNdiTrademark.Text" xml:space="preserve"><value>NDI® ist eine eingetragene Marke von Vizrt NDI AB.</value></data>
   <data name="WindowSettingsControlTheme.Header" xml:space="preserve"><value>Fensterdesign</value></data>

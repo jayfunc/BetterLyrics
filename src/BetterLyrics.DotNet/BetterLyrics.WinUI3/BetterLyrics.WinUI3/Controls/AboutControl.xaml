@@ -8,6 +8,7 @@
     xmlns:controls="using:CommunityToolkit.WinUI.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:helpers="using:BetterLyrics.Core.Helpers"
+    xmlns:licenseModels="using:BetterLyrics.WinUI3.Models"
     xmlns:local="using:BetterLyrics.WinUI3.Controls"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:media="using:CommunityToolkit.WinUI.Media"
@@ -16,6 +17,29 @@
     xmlns:ui="using:CommunityToolkit.WinUI"
     xmlns:views="using:BetterLyrics.WinUI3.Views"
     mc:Ignorable="d">
+
+    <local:BaseUserControl.Resources>
+        <DataTemplate x:Key="ThirdPartyPackageTemplate" x:DataType="licenseModels:ThirdPartyPackageItem">
+            <StackPanel Padding="0,8" Spacing="2">
+                <TextBlock
+                    FontWeight="SemiBold"
+                    Text="{x:Bind DisplayName}"
+                    TextWrapping="Wrap" />
+                <TextBlock
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    Style="{StaticResource CaptionTextBlockStyle}"
+                    Text="{x:Bind License}"
+                    TextWrapping="Wrap" />
+                <TextBlock
+                    Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                    IsTextSelectionEnabled="True"
+                    Style="{StaticResource CaptionTextBlockStyle}"
+                    Text="{x:Bind Project}"
+                    TextWrapping="Wrap"
+                    Visibility="{x:Bind HasProject, Converter={StaticResource BoolToVisibilityConverter}}" />
+            </StackPanel>
+        </DataTemplate>
+    </local:BaseUserControl.Resources>
 
     <Grid>
 
@@ -105,7 +129,7 @@
                             </Button>
                         </StackPanel>
                         <controls:SettingsExpander.Items>
-                            <controls:SettingsCard Description="{x:Bind ViewModel.AppSettings.GeneralSettings.LastAppUpateCheckDateTime.ToString(), Mode=OneWay}">
+                            <controls:SettingsCard Description="{x:Bind ViewModel.AppSettings.GeneralSettings.LastAppUpateCheckDateTime.ToString(), Mode=OneWay}" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE895;}">
                                 <controls:SettingsCard.Header>
                                     <TextBlock x:Uid="AboutControlLastCheckTime" />
                                 </controls:SettingsCard.Header>
@@ -229,16 +253,14 @@
                                     TextWrapping="Wrap" />
                             </Grid>
 
-                            <TextBlock
-                                x:Uid="AboutControlNdiTrademark"
-                                Foreground="{ThemeResource TextFillColorTertiaryBrush}"
-                                Style="{StaticResource CaptionTextBlockStyle}"
-                                TextWrapping="Wrap" />
-
                         </StackPanel>
                     </Grid>
 
-                    <controls:SettingsExpander x:Uid="SettingsPageCache" IsExpanded="True">
+                    <controls:SettingsExpander
+                        x:Uid="SettingsPageCache"
+                        HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons},
+                                                 Glyph=&#xE8B7;}"
+                        IsExpanded="True">
                         <Button x:Uid="SettingsPageOpenFolderButton" Command="{x:Bind ViewModel.OpenCacheFolderCommand}" />
                         <controls:SettingsExpander.Items>
                             <controls:SettingsCard>
@@ -247,11 +269,19 @@
                         </controls:SettingsExpander.Items>
                     </controls:SettingsExpander>
 
-                    <controls:SettingsCard x:Uid="SettingsPageSettings">
+                    <controls:SettingsCard x:Uid="SettingsPageSettings" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE713;}">
                         <Button x:Uid="SettingsPageOpenFolderButton" Command="{x:Bind ViewModel.OpenSettingsFolderCommand}" />
                     </controls:SettingsCard>
 
-                    <controls:SettingsExpander x:Uid="SettingsPageSettingsManager" IsExpanded="True">
+                    <controls:SettingsCard x:Uid="AboutControlOpenSource" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE8A5;}">
+                        <Button x:Uid="AboutControlOpenSourceView" Click="OpenSourceLicensesButton_Click" />
+                    </controls:SettingsCard>
+
+                    <controls:SettingsExpander
+                        x:Uid="SettingsPageSettingsManager"
+                        HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons},
+                                                 Glyph=&#xE81C;}"
+                        IsExpanded="True">
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <Button x:Uid="SettingsPageImportSettingsButton" Click="ImportSettingsButton_Click" />
                             <Button x:Uid="SettingsPageExportSettingsButton" Command="{x:Bind ViewModel.ExportSettingsCommand}" />
@@ -271,6 +301,13 @@
                         Margin="12"
                         Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                         Style="{StaticResource CaptionTextBlockStyle}" />
+
+                    <TextBlock
+                        x:Uid="AboutControlNdiTrademark"
+                        Margin="12,0,12,12"
+                        Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                        Style="{StaticResource CaptionTextBlockStyle}"
+                        TextWrapping="Wrap" />
 
                 </StackPanel>
             </Grid>

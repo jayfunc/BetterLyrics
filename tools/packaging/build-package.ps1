@@ -287,6 +287,25 @@ namespace BetterLyrics.Core.Constants
 
     Update-AppxManifest $manifestPath $Channel $Version
 
+    # The MSIX and the release zip must carry the license notices, and the notices
+    # must be generated before the package is built.
+    $appProject = Join-Path $repoRoot 'src/BetterLyrics.DotNet/BetterLyrics.WinUI3/BetterLyrics.WinUI3/BetterLyrics.WinUI3.csproj'
+    if (-not (Get-Command node -ErrorAction SilentlyContinue)) {
+        throw 'Node.js is required to generate THIRD-PARTY-NOTICES.md.'
+    }
+
+    Write-Host 'Restoring dependencies for third-party notices...'
+    & dotnet restore $appProject "-p:Platform=$Platform" -v:q
+    if ($LASTEXITCODE -ne 0) {
+        throw 'dotnet restore failed.'
+    }
+
+    Write-Host 'Generating third-party notices...'
+    & node (Join-Path $repoRoot 'tools/third-party-notices/generate.mjs') '--strict'
+    if ($LASTEXITCODE -ne 0) {
+        throw 'Third-party notice generation failed.'
+    }
+
     # The package layout caches MakeAppx file maps; a channel switch (Dev <-> Release)
     # otherwise leaves stale entries such as Logo.Dev.ico in the Release map.
     Remove-Item -LiteralPath (Join-Path $packageDir "obj/$Platform/Release") `
@@ -397,6 +416,15 @@ try {
         if ($null -eq $depsEntry) { throw 'No BetterLyrics deps.json was found in the package.' }
 
         [System.IO.Compression.ZipFileExtensions]::ExtractToFile($depsEntry, $depsJsonPath, $true)
+
+        foreach ($requiredNotice in @('LICENSE', 'THIRD-PARTY-NOTICES.md', 'THIRD-PARTY-NOTICES.json')) {
+            $noticeEntry = $msixArchive.Entries |
+                Where-Object { $_.Name -eq $requiredNotice } |
+                Select-Object -First 1
+            if ($null -eq $noticeEntry) {
+                throw "The package does not contain $requiredNotice. Check the Content items in BetterLyrics.WinUI3.csproj."
+            }
+        }
     }
     finally {
         $msixArchive.Dispose()
@@ -419,6 +447,15 @@ $buildInfo = @(
     "Install: trust the included .cer certificate, then run Add-AppDevPackage.ps1"
 )
 $buildInfo | Set-Content -LiteralPath (Join-Path $testPackage.FullName 'BUILD_INFO.txt') -Encoding utf8
+
+# Keep the notices next to the MSIX so they are visible before installation too.
+foreach ($noticeName in @('LICENSE', 'THIRD-PARTY-NOTICES.md', 'THIRD-PARTY-NOTICES.json')) {
+    $noticeSource = Join-Path $repoRoot $noticeName
+    if (-not (Test-Path -LiteralPath $noticeSource -PathType Leaf)) {
+        throw "Missing $noticeName at the repository root."
+    }
+    Copy-Item -LiteralPath $noticeSource -Destination $testPackage.FullName -Force
+}
 
 $certificatePath = $null
 if (-not $SkipSigning) {

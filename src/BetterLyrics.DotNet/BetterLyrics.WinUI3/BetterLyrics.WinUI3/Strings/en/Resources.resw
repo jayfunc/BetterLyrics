@@ -135,6 +135,24 @@
   <data name="AboutControlUpToDate.Title" xml:space="preserve">
     <value>BetterLyrics is up to date</value>
   </data>
+  <data name="AboutControlOpenSource.Header" xml:space="preserve">
+    <value>Open source licenses</value>
+  </data>
+  <data name="AboutControlOpenSource.Description" xml:space="preserve">
+    <value>GPL-3.0 and the license notices of third-party components bundled with this app</value>
+  </data>
+  <data name="AboutControlOpenSourceView.Content" xml:space="preserve">
+    <value>View</value>
+  </data>
+  <data name="AboutControlLicensesPackages" xml:space="preserve">
+    <value>Packages</value>
+  </data>
+  <data name="AboutControlOpenSourceMissing" xml:space="preserve">
+    <value>License files were not found in the application folder.</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
   <data name="ActionCompleted" xml:space="preserve">
     <value>Action completed</value>
   </data>
@@ -2549,7 +2567,7 @@
     <value>NDI® Output</value>
   </data>
   <data name="WindowSettingsControlNdiOutput.Description" xml:space="preserve">
-    <value>Share the lyrics window on the network for screen control and multi-PC setups. Requires the NDI® runtime (NDI Tools). NDI® is a registered trademark of Vizrt NDI AB.</value>
+    <value>Share the lyrics window on the network for screen control and multi-PC setups. Requires the NDI® runtime (NDI Tools).</value>
   </data>
   <data name="WindowSettingsControlNdiOutputUnavailable" xml:space="preserve">
     <value>The NDI® runtime was not found. Install NDI Tools, or place Processing.NDI.Lib.x64.dll next to the application.</value>
