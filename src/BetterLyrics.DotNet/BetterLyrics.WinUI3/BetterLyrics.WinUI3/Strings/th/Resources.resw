@@ -923,6 +923,9 @@
   <data name="WindowSettingsControlEdgeFeatheringRight.Header" xml:space="preserve"><value>ด้านขวา</value></data>
   <data name="WindowSettingsControlEdgeFeatheringTop.Header" xml:space="preserve"><value>ด้านบน</value></data>
   <data name="WindowSettingsControlLockAndUnlock.Text" xml:space="preserve"><value>การล็อกและการปลดล็อก</value></data>
+  <data name="WindowSettingsControlMouseEnterOpacity.Description" xml:space="preserve"><value>ปรับความทึบของหน้าต่างเนื้อเพลงทั้งหมดชั่วคราวขณะที่เคอร์เซอร์อยู่เหนือหน้าต่าง และคืนค่าเมื่อเคอร์เซอร์ออกไป</value></data>
+  <data name="WindowSettingsControlMouseEnterOpacity.Header" xml:space="preserve"><value>เปลี่ยนความทึบเมื่อเมาส์เข้า</value></data>
+  <data name="WindowSettingsControlMouseEnterOpacityValue.Header" xml:space="preserve"><value>ความทึบขณะเมาส์อยู่ในหน้าต่าง</value></data>
   <data name="WindowSettingsControlNowPlayingBar.Text" xml:space="preserve"><value>แผงควบคุมสื่อ</value></data>
   <data name="WindowSettingsControlNowPlayingBarResident.Header" xml:space="preserve"><value>แสดงเสมอ</value></data>
   <data name="WindowSettingsControlNowPlayingBarBackgroundStyle.Header" xml:space="preserve"><value>พื้นหลังแถบควบคุมสื่อ</value></data>

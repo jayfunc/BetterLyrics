@@ -31,6 +31,7 @@ using System.Threading.Tasks;
 using Windows.ApplicationModel.DataTransfer;
 using Windows.Foundation;
 using Windows.Storage.Streams;
+using WinUIEx;
 using ColorExtensions = BetterLyrics.WinUI3.Extensions.ColorExtensions;
 using Win32Interop = Microsoft.UI.Win32Interop;
 
@@ -91,12 +92,18 @@ public sealed partial class NowPlayingPage : BasePage,
 
     private readonly ISongSearchMapService _songSearchMapService = Ioc.Default.GetRequiredService<ISongSearchMapService>();
 
-    private readonly DispatcherTimer _lockedHoverPollTimer = new()
+    private readonly DispatcherTimer _cursorHoverPollTimer = new()
     {
-        Interval = TimeSpan.FromMilliseconds(100)
+        Interval = TimeSpan.FromMilliseconds(50)
     };
 
     private IntPtr _windowHandle;
+
+    private bool _isWindowHoverTracked;
+    private bool _isCursorInsideWindow;
+
+    public event Action<bool>? CursorInsideWindowChanged;
+    public event Action<Vanara.PInvoke.POINT>? CursorPolled;
 
     private Rect _songTitleBounds;
     private Rect _songArtistBounds;
@@ -110,7 +117,7 @@ public sealed partial class NowPlayingPage : BasePage,
     {
         InitializeComponent();
         DataContext = Ioc.Default.GetRequiredService<NowPlayingPageViewModel>();
-        _lockedHoverPollTimer.Tick += LockedHoverPollTimer_Tick;
+        _cursorHoverPollTimer.Tick += CursorHoverPollTimer_Tick;
         NowPlayingCanvas.RecordingAborted += OnRecordingAborted;
     }
 
@@ -358,6 +365,9 @@ public sealed partial class NowPlayingPage : BasePage,
         {
             if (e.Property == LyricsWindowStatusProperty)
             {
+                if (e.OldValue is LyricsWindowStatus oldStatus && !ReferenceEquals(oldStatus, e.NewValue))
+                    oldStatus.IsCursorHoverPollTimerRunning = false;
+
                 page._lyricsWindowStatus = (LyricsWindowStatus?)e.NewValue;
                 page.UpdateLockedHoverTracking();
                 page.OnLayoutChanged();
@@ -828,37 +838,102 @@ public sealed partial class NowPlayingPage : BasePage,
     }
 
     // 锁定窗口除播放栏外均为鼠标穿透（WS_EX_TRANSPARENT），拿不到 PointerEntered，
-    // 故在锁定期间轮询光标位置来驱动歌曲信息的悬停滚动
+    // 故在锁定期间轮询光标位置来驱动歌曲信息的悬停滚动；开启鼠标进入不透明度时也用此计时器
     private bool IsLockedHoverTrackingRequired =>
         _lyricsWindowStatus is { IsLocked: true, IsWallpaper: false };
 
+    private bool IsHoverTrackingRequired =>
+        IsLockedHoverTrackingRequired || _isWindowHoverTracked;
+
+    public void SetWindowHoverTracking(bool enabled)
+    {
+        if (_isWindowHoverTracked == enabled) return;
+
+        _isWindowHoverTracked = enabled;
+        if (!enabled) SetCursorInsideWindow(false);
+        UpdateHoverTracking();
+    }
+
     private void UpdateLockedHoverTracking()
     {
-        if (IsLockedHoverTrackingRequired)
-            _lockedHoverPollTimer.Start();
-        else
-            StopLockedHoverTracking();
+        if (!IsLockedHoverTrackingRequired) ResetSongInfoHover();
+        UpdateHoverTracking();
     }
 
-    private void StopLockedHoverTracking()
+    private void UpdateHoverTracking()
     {
-        if (!_lockedHoverPollTimer.IsEnabled) return;
-
-        _lockedHoverPollTimer.Stop();
-        ResetSongInfoHover();
-    }
-
-    private void LockedHoverPollTimer_Tick(object? sender, object e)
-    {
-        if (!IsLockedHoverTrackingRequired)
+        if (IsHoverTrackingRequired)
         {
-            StopLockedHoverTracking();
+            if (!_cursorHoverPollTimer.IsEnabled) _cursorHoverPollTimer.Start();
+            SyncCursorHoverPollTimerStatus();
+            PollCursorHover();
+        }
+        else
+        {
+            StopHoverTracking();
+        }
+    }
+
+    private void StopHoverTracking()
+    {
+        if (_cursorHoverPollTimer.IsEnabled) _cursorHoverPollTimer.Stop();
+        SyncCursorHoverPollTimerStatus();
+        ResetSongInfoHover();
+        SetCursorInsideWindow(false);
+    }
+
+    private void SyncCursorHoverPollTimerStatus()
+    {
+        if (_lyricsWindowStatus != null)
+            _lyricsWindowStatus.IsCursorHoverPollTimerRunning = _cursorHoverPollTimer.IsEnabled;
+    }
+
+    private void CursorHoverPollTimer_Tick(object? sender, object e)
+    {
+        if (!IsHoverTrackingRequired)
+        {
+            StopHoverTracking();
             return;
         }
 
+        PollCursorHover();
+    }
+
+    private void PollCursorHover()
+    {
         if (!Vanara.PInvoke.User32.GetCursorPos(out var cursor)) return;
 
-        UpdateSongInfoHoverFromCursor(cursor);
+        CursorPolled?.Invoke(cursor);
+        if (IsLockedHoverTrackingRequired) UpdateSongInfoHoverFromCursor(cursor);
+        if (_isWindowHoverTracked) SetCursorInsideWindow(IsCursorInsideWindow(cursor));
+    }
+
+    private void SetCursorInsideWindow(bool isInside)
+    {
+        if (_isCursorInsideWindow == isInside) return;
+
+        _isCursorInsideWindow = isInside;
+        CursorInsideWindowChanged?.Invoke(isInside);
+    }
+
+    private bool IsCursorInsideWindow(Vanara.PInvoke.POINT cursor)
+    {
+        var hwnd = GetWindowHandle(RootGrid);
+        if (hwnd == IntPtr.Zero) return false;
+        if (Vanara.PInvoke.User32.IsIconic(hwnd) || !Vanara.PInvoke.User32.IsWindowVisible(hwnd)) return false;
+        if (!Vanara.PInvoke.User32.GetWindowRect(hwnd, out var rect)) return false;
+        if (cursor.X < rect.Left || cursor.X >= rect.Right ||
+            cursor.Y < rect.Top || cursor.Y >= rect.Bottom) return false;
+
+        // 点击穿透和壁纸模式窗口不会被 WindowFromPoint 命中，直接按窗口矩形判断
+        var exStyle = Vanara.PInvoke.User32.GetWindowLong(hwnd, Vanara.PInvoke.User32.WindowLongFlags.GWL_EXSTYLE);
+        if ((exStyle & (int)ExtendedWindowStyle.Transparent) != 0 ||
+            _lyricsWindowStatus?.IsWallpaper == true)
+            return true;
+
+        var hit = Vanara.PInvoke.User32.WindowFromPoint(cursor);
+        return hit != Vanara.PInvoke.HWND.NULL &&
+               Vanara.PInvoke.User32.GetAncestor(hit, Vanara.PInvoke.User32.GetAncestorFlag.GA_ROOT) == (Vanara.PInvoke.HWND)hwnd;
     }
 
     private void UpdateSongInfoHover(Point position)
@@ -1078,7 +1153,8 @@ public sealed partial class NowPlayingPage : BasePage,
 
     protected override void OnUnloaded()
     {
-        StopLockedHoverTracking();
+        StopHoverTracking();
+        _isWindowHoverTracked = false;
         WeakReferenceMessenger.Default.UnregisterAll(this, GsmtcMessageToken.BuiltIn);
         _layoutChangedDebouncer.Dispose();
         NowPlayingCanvas.RecordingAborted -= OnRecordingAborted;

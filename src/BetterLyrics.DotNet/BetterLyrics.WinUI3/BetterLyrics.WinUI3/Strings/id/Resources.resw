@@ -923,6 +923,9 @@
   <data name="WindowSettingsControlEdgeFeatheringRight.Header" xml:space="preserve"><value>Kanan</value></data>
   <data name="WindowSettingsControlEdgeFeatheringTop.Header" xml:space="preserve"><value>Atas</value></data>
   <data name="WindowSettingsControlLockAndUnlock.Text" xml:space="preserve"><value>Kunci dan buka kunci</value></data>
+  <data name="WindowSettingsControlMouseEnterOpacity.Description" xml:space="preserve"><value>Ubah sementara opasitas keseluruhan jendela lirik saat penunjuk berada di atasnya, lalu pulihkan saat penunjuk keluar.</value></data>
+  <data name="WindowSettingsControlMouseEnterOpacity.Header" xml:space="preserve"><value>Ubah opasitas saat mouse masuk</value></data>
+  <data name="WindowSettingsControlMouseEnterOpacityValue.Header" xml:space="preserve"><value>Opasitas saat mouse di dalam</value></data>
   <data name="WindowSettingsControlNowPlayingBar.Text" xml:space="preserve"><value>Panel kontrol media</value></data>
   <data name="WindowSettingsControlNowPlayingBarResident.Header" xml:space="preserve"><value>Selalu terlihat</value></data>
   <data name="WindowSettingsControlNowPlayingBarBackgroundStyle.Header" xml:space="preserve"><value>Latar bilah kontrol media</value></data>

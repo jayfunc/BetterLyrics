@@ -258,6 +258,12 @@ public partial class LyricsWindowStatus : ObservableObject, ICloneable
     public partial bool IsEdgeFeatheringEnabled { get; set; } = false;
 
     [ObservableProperty]
+    public partial bool IsMouseEnterOpacityEnabled { get; set; } = false;
+
+    [ObservableProperty]
+    public partial int MouseEnterOpacity { get; set; } = 50; // 50 %
+
+    [ObservableProperty]
     public partial int EdgeFeatheringLeft { get; set; } = 0;
 
     [ObservableProperty]
@@ -284,9 +290,12 @@ public partial class LyricsWindowStatus : ObservableObject, ICloneable
     [ObservableProperty]
     public partial bool ShowDebugOverlay { get; set; } = false;
 
-    [JsonIgnore][ObservableProperty] public partial bool IsOverlayInputHelperRunning { get; set; } = false;
     [JsonIgnore][ObservableProperty] public partial bool IsAlwaysOnTopPollingTimerRunning { get; set; } = false;
     [JsonIgnore][ObservableProperty] public partial bool IsUnderlayColorTimerRunning { get; set; } = false;
+
+    [JsonIgnore]
+    [ObservableProperty]
+    public partial bool IsCursorHoverPollTimerRunning { get; set; } = false;
 
     [JsonIgnore]
     [ObservableProperty]
@@ -452,6 +461,12 @@ public partial class LyricsWindowStatus : ObservableObject, ICloneable
     partial void OnIsKeepScreenOpenChanged(bool value) =>
         WeakReferenceMessenger.Default.Send(new LyricsWindowKeepScreenOpenChangedMessage(this, value));
 
+    partial void OnIsMouseEnterOpacityEnabledChanged(bool value) =>
+        WeakReferenceMessenger.Default.Send(new LyricsWindowMouseEnterOpacityChangedMessage(this));
+
+    partial void OnMouseEnterOpacityChanged(int value) =>
+        WeakReferenceMessenger.Default.Send(new LyricsWindowMouseEnterOpacityChangedMessage(this));
+
     partial void OnIsMinimizedChanged(bool value) =>
         WeakReferenceMessenger.Default.Send(new LyricsWindowDisplayStateChangedMessage(this, value));
 
@@ -522,6 +537,9 @@ public partial class LyricsWindowStatus : ObservableObject, ICloneable
             EdgeFeatheringTop = EdgeFeatheringTop,
             EdgeFeatheringRight = EdgeFeatheringRight,
             EdgeFeatheringBottom = EdgeFeatheringBottom,
+
+            IsMouseEnterOpacityEnabled = IsMouseEnterOpacityEnabled,
+            MouseEnterOpacity = MouseEnterOpacity,
 
             LyricsCardStyleKey = LyricsCardStyleKey,
 

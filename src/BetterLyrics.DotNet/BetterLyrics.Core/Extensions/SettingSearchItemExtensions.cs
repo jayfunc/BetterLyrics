@@ -165,6 +165,9 @@ public static class SettingSearchItemExtensions
         new SettingSearchItem { Uid = "WindowSettingsControlEdgeFeatheringRight/Header", Section = SettingsSection.LyricsWindowMgr, Subsection = LyricsWindowManagerSettingsSection.Window, ParentUid = "WindowSettingsControlEdgeFeathering/Header" },
         new SettingSearchItem { Uid = "WindowSettingsControlEdgeFeatheringBottom/Header", Section = SettingsSection.LyricsWindowMgr, Subsection = LyricsWindowManagerSettingsSection.Window, ParentUid = "WindowSettingsControlEdgeFeathering/Header" },
 
+        new SettingSearchItem { Uid = "WindowSettingsControlMouseEnterOpacity/Header", Section = SettingsSection.LyricsWindowMgr, Subsection = LyricsWindowManagerSettingsSection.Window },
+        new SettingSearchItem { Uid = "WindowSettingsControlMouseEnterOpacityValue/Header", Section = SettingsSection.LyricsWindowMgr, Subsection = LyricsWindowManagerSettingsSection.Window, ParentUid = "WindowSettingsControlMouseEnterOpacity/Header" },
+
         new SettingSearchItem { Uid = "WindowSettingsControlSpoutOutput/Header", Section = SettingsSection.LyricsWindowMgr, Subsection = LyricsWindowManagerSettingsSection.Window },
         new SettingSearchItem { Uid = "WindowSettingsControlNdiOutput/Header", Section = SettingsSection.LyricsWindowMgr, Subsection = LyricsWindowManagerSettingsSection.Window },
         new SettingSearchItem { Uid = "SettingsPageHideWindow/Header", Section = SettingsSection.LyricsWindowMgr, Subsection = LyricsWindowManagerSettingsSection.Window },

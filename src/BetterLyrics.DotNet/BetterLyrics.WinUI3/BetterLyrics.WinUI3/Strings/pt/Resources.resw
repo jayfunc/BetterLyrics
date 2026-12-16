@@ -923,6 +923,9 @@
   <data name="WindowSettingsControlEdgeFeatheringRight.Header" xml:space="preserve"><value>Direita</value></data>
   <data name="WindowSettingsControlEdgeFeatheringTop.Header" xml:space="preserve"><value>Superior</value></data>
   <data name="WindowSettingsControlLockAndUnlock.Text" xml:space="preserve"><value>Bloqueio e desbloqueio</value></data>
+  <data name="WindowSettingsControlMouseEnterOpacity.Description" xml:space="preserve"><value>Altera temporariamente a opacidade de toda a janela de letras enquanto o ponteiro está sobre ela e a restaura quando o ponteiro sai.</value></data>
+  <data name="WindowSettingsControlMouseEnterOpacity.Header" xml:space="preserve"><value>Alterar a opacidade quando o mouse entra</value></data>
+  <data name="WindowSettingsControlMouseEnterOpacityValue.Header" xml:space="preserve"><value>Opacidade com o mouse dentro</value></data>
   <data name="WindowSettingsControlNowPlayingBar.Text" xml:space="preserve"><value>Painel de controle de mídia</value></data>
   <data name="WindowSettingsControlNowPlayingBarResident.Header" xml:space="preserve"><value>Sempre visível</value></data>
   <data name="WindowSettingsControlNowPlayingBarBackgroundStyle.Header" xml:space="preserve"><value>Fundo da barra de controle de mídia</value></data>

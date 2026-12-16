@@ -50,10 +50,13 @@ public sealed partial class NowPlayingWindow : BaseWindow,
     IRecipient<LyricsWindowWorkAreaConfigChangedMessage>,
     IRecipient<LyricsWindowNameChangedMessage>,
     IRecipient<LyricsWindowTaskbarPlacementChangedMessage>,
-    IRecipient<LyricsWindowTitleBarAreaChangedMessage>
+    IRecipient<LyricsWindowTitleBarAreaChangedMessage>,
+    IRecipient<LyricsWindowMouseEnterOpacityChangedMessage>
 {
     private readonly Debouncer _albumArtThemeColorsDebounder = new();
     private readonly AsyncPoller _alwaysOnTopPoller = new();
+
+    private bool _isMouseInsideWindow;
 
     private readonly IAppUIThreadProvider _appUIThreadProvider = Ioc.Default.GetRequiredService<IAppUIThreadProvider>();
 
@@ -72,7 +75,7 @@ public sealed partial class NowPlayingWindow : BaseWindow,
     private readonly ITaskbarThumbnailProvider _taskbarThumbnailProvider = Ioc.Default.GetRequiredService<ITaskbarThumbnailProvider>();
 
     private AppColor _backdropAccentColor = Colors.Transparent;
-    private OverlayInputHelper? _overlayInputHelper;
+    private OverlayInputTracker? _overlayInputTracker;
     private TaskbarHook? _taskbarHook;
     private WindowMessageMonitor? _wmm;
     private uint _taskbarButtonCreatedMsg;
@@ -84,6 +87,8 @@ public sealed partial class NowPlayingWindow : BaseWindow,
     public NowPlayingWindow(LyricsWindowStatus status)
     {
         InitializeComponent();
+        NowPlayingPage.CursorInsideWindowChanged += NowPlayingPage_CursorInsideWindowChanged;
+        NowPlayingPage.CursorPolled += NowPlayingPage_CursorPolled;
         _wmm = new WindowMessageMonitor(this);
         _wmm.WindowMessageReceived += Wmm_WindowMessageReceived;
         _taskbarButtonCreatedMsg = User32.RegisterWindowMessage("TaskbarButtonCreated");
@@ -236,6 +241,7 @@ public sealed partial class NowPlayingWindow : BaseWindow,
 
         _lyricsWindowVisibilityService.NotifyWindowLoaded(LyricsWindowStatus);
         UpdateNowPlayingBarStatus();
+        UpdateMouseEnterOpacityTracking();
     }
 
     private void SyncMinimizedState()
@@ -615,6 +621,9 @@ public sealed partial class NowPlayingWindow : BaseWindow,
     {
         StopOverlayInputHelper();
 
+        NowPlayingPage.CursorInsideWindowChanged -= NowPlayingPage_CursorInsideWindowChanged;
+        NowPlayingPage.CursorPolled -= NowPlayingPage_CursorPolled;
+
         DetachXamlEventHandlers();
 
         RootGrid.XamlRoot?.Changed -= XamlRoot_Changed;
@@ -629,6 +638,8 @@ public sealed partial class NowPlayingWindow : BaseWindow,
         _alwaysOnTopPoller.Stop();
         _alwaysOnTopPoller.Dispose();
         LyricsWindowStatus.IsAlwaysOnTopPollingTimerRunning = false;
+
+        LyricsWindowStatus.IsCursorHoverPollTimerRunning = false;
 
         _underlayColorPoller.Stop();
         _underlayColorPoller.Dispose();
@@ -822,6 +833,36 @@ public sealed partial class NowPlayingWindow : BaseWindow,
         bar?.UpdateStatus();
     }
 
+    private void UpdateMouseEnterOpacityTracking()
+    {
+        var isEnabled = LyricsWindowStatus.IsMouseEnterOpacityEnabled;
+        if (!isEnabled) _isMouseInsideWindow = false;
+
+        NowPlayingPage.SetWindowHoverTracking(isEnabled);
+        ApplyWindowOpacity();
+    }
+
+    private void NowPlayingPage_CursorInsideWindowChanged(bool isInside)
+    {
+        _isMouseInsideWindow = isInside;
+        ApplyWindowOpacity();
+    }
+
+    private void NowPlayingPage_CursorPolled(POINT cursor)
+    {
+        _overlayInputTracker?.Poll(cursor);
+    }
+
+    private void ApplyWindowOpacity()
+    {
+        var targetOpacity = LyricsWindowStatus.IsMouseEnterOpacityEnabled && _isMouseInsideWindow
+            ? Math.Clamp(LyricsWindowStatus.MouseEnterOpacity, 0, 100) / 100.0
+            : 1.0;
+
+        if (Math.Abs(RootGrid.Opacity - targetOpacity) > 0.001)
+            RootGrid.Opacity = targetOpacity;
+    }
+
     private void UpdateTopCommandGridStatus()
     {
         if (RootGrid.ActualWidth < 400 || RootGrid.ActualHeight <= 64)
@@ -853,15 +894,15 @@ public sealed partial class NowPlayingWindow : BaseWindow,
 
     private void StartOverlayInputHelper()
     {
-        if (_overlayInputHelper != null) return;
+        if (_overlayInputTracker != null) return;
 
-        _overlayInputHelper = new OverlayInputHelper(this);
-        _overlayInputHelper.Register(RootGrid);
-        _overlayInputHelper.Register(LockToggleButtonContainer);
+        _overlayInputTracker = new OverlayInputTracker(this);
+        _overlayInputTracker.Register(RootGrid);
+        _overlayInputTracker.Register(LockToggleButtonContainer);
         var bar = NowPlayingPage.PlaybackControlBar;
-        if (LyricsWindowStatus.KeepNowPlayingBarInteractiveWhenLocked && bar != null) _overlayInputHelper.Register(bar);
+        if (LyricsWindowStatus.KeepNowPlayingBarInteractiveWhenLocked && bar != null) _overlayInputTracker.Register(bar);
 
-        _overlayInputHelper.OnInteractiveAreaMoved = args =>
+        _overlayInputTracker.OnInteractiveAreaMoved = args =>
         {
             if (args.Elements.Contains(LockToggleButtonContainer) || (bar != null && args.Elements.Contains(bar)))
             {
@@ -873,20 +914,18 @@ public sealed partial class NowPlayingWindow : BaseWindow,
                 _windowManagerProvider.SetIsClickThrough(this, true);
             }
         };
-        _overlayInputHelper.OnInteractiveAreaExited = () =>
+        _overlayInputTracker.OnInteractiveAreaExited = () =>
         {
             UnlockButton.Opacity = 0;
             _windowManagerProvider.SetIsClickThrough(this, true);
         };
-        _overlayInputHelper.Start();
-        LyricsWindowStatus.IsOverlayInputHelperRunning = true;
+        _overlayInputTracker.Begin();
     }
 
     public void StopOverlayInputHelper()
     {
-        _overlayInputHelper?.Stop();
-        _overlayInputHelper = null;
-        LyricsWindowStatus.IsOverlayInputHelperRunning = false;
+        _overlayInputTracker?.Clear();
+        _overlayInputTracker = null;
     }
 
     public void RestartOverlayInputHelper()
@@ -1035,5 +1074,11 @@ public sealed partial class NowPlayingWindow : BaseWindow,
     {
         if (message.Sender == LyricsWindowStatus)
             OnTitleBarAreaChanged();
+    }
+
+    public void Receive(LyricsWindowMouseEnterOpacityChangedMessage message)
+    {
+        if (message.Sender == LyricsWindowStatus)
+            UpdateMouseEnterOpacityTracking();
     }
 }

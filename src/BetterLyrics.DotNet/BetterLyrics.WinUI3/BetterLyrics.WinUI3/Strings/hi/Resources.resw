@@ -923,6 +923,9 @@
   <data name="WindowSettingsControlEdgeFeatheringRight.Header" xml:space="preserve"><value>दाएँ</value></data>
   <data name="WindowSettingsControlEdgeFeatheringTop.Header" xml:space="preserve"><value>ऊपर</value></data>
   <data name="WindowSettingsControlLockAndUnlock.Text" xml:space="preserve"><value>लॉक और अनलॉक</value></data>
+  <data name="WindowSettingsControlMouseEnterOpacity.Description" xml:space="preserve"><value>जब पॉइंटर बोल विंडो के ऊपर हो, तब पूरी विंडो की अपारदर्शिता अस्थायी रूप से बदलें और पॉइंटर बाहर जाने पर उसे बहाल करें।</value></data>
+  <data name="WindowSettingsControlMouseEnterOpacity.Header" xml:space="preserve"><value>माउस अंदर आने पर अपारदर्शिता बदलें</value></data>
+  <data name="WindowSettingsControlMouseEnterOpacityValue.Header" xml:space="preserve"><value>माउस अंदर होने पर अपारदर्शिता</value></data>
   <data name="WindowSettingsControlNowPlayingBar.Text" xml:space="preserve"><value>मीडिया नियंत्रण पैनल</value></data>
   <data name="WindowSettingsControlNowPlayingBarResident.Header" xml:space="preserve"><value>सदैव दृश्यमान</value></data>
   <data name="WindowSettingsControlNowPlayingBarBackgroundStyle.Header" xml:space="preserve"><value>मीडिया नियंत्रण बार की पृष्ठभूमि</value></data>

@@ -923,6 +923,9 @@
   <data name="WindowSettingsControlEdgeFeatheringRight.Header" xml:space="preserve"><value>Справа</value></data>
   <data name="WindowSettingsControlEdgeFeatheringTop.Header" xml:space="preserve"><value>Сверху</value></data>
   <data name="WindowSettingsControlLockAndUnlock.Text" xml:space="preserve"><value>Блокировка и разблокировка</value></data>
+  <data name="WindowSettingsControlMouseEnterOpacity.Description" xml:space="preserve"><value>Временно изменяет общую непрозрачность окна текста, пока указатель находится над ним, и восстанавливает её после выхода.</value></data>
+  <data name="WindowSettingsControlMouseEnterOpacity.Header" xml:space="preserve"><value>Изменять непрозрачность при наведении мыши</value></data>
+  <data name="WindowSettingsControlMouseEnterOpacityValue.Header" xml:space="preserve"><value>Непрозрачность при наведении мыши</value></data>
   <data name="WindowSettingsControlNowPlayingBar.Text" xml:space="preserve"><value>Панель управления мультимедиа</value></data>
   <data name="WindowSettingsControlNowPlayingBarResident.Header" xml:space="preserve"><value>Всегда видима</value></data>
   <data name="WindowSettingsControlNowPlayingBarBackgroundStyle.Header" xml:space="preserve"><value>Фон панели управления мультимедиа</value></data>

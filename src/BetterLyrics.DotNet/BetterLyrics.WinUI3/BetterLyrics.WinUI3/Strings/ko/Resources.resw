@@ -923,6 +923,9 @@
   <data name="WindowSettingsControlEdgeFeatheringRight.Header" xml:space="preserve"><value>오른쪽</value></data>
   <data name="WindowSettingsControlEdgeFeatheringTop.Header" xml:space="preserve"><value>위</value></data>
   <data name="WindowSettingsControlLockAndUnlock.Text" xml:space="preserve"><value>잠금 및 잠금 해제</value></data>
+  <data name="WindowSettingsControlMouseEnterOpacity.Description" xml:space="preserve"><value>포인터가 가사 창 위에 있는 동안 창 전체의 불투명도를 임시로 변경하고, 벗어나면 복원합니다.</value></data>
+  <data name="WindowSettingsControlMouseEnterOpacity.Header" xml:space="preserve"><value>마우스가 들어올 때 불투명도 변경</value></data>
+  <data name="WindowSettingsControlMouseEnterOpacityValue.Header" xml:space="preserve"><value>마우스가 들어왔을 때 불투명도</value></data>
   <data name="WindowSettingsControlNowPlayingBar.Text" xml:space="preserve"><value>미디어 제어 패널</value></data>
   <data name="WindowSettingsControlNowPlayingBarResident.Header" xml:space="preserve"><value>항상 표시</value></data>
   <data name="WindowSettingsControlNowPlayingBarBackgroundStyle.Header" xml:space="preserve"><value>미디어 제어 표시줄 배경</value></data>

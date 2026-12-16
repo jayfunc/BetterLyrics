@@ -923,6 +923,9 @@
   <data name="WindowSettingsControlEdgeFeatheringRight.Header" xml:space="preserve"><value>Phải</value></data>
   <data name="WindowSettingsControlEdgeFeatheringTop.Header" xml:space="preserve"><value>Trên</value></data>
   <data name="WindowSettingsControlLockAndUnlock.Text" xml:space="preserve"><value>Khóa và mở khóa</value></data>
+  <data name="WindowSettingsControlMouseEnterOpacity.Description" xml:space="preserve"><value>Tạm thời thay đổi độ mờ của toàn bộ cửa sổ lời bài hát khi con trỏ ở trên cửa sổ và khôi phục khi con trỏ rời đi.</value></data>
+  <data name="WindowSettingsControlMouseEnterOpacity.Header" xml:space="preserve"><value>Thay đổi độ mờ khi chuột đi vào</value></data>
+  <data name="WindowSettingsControlMouseEnterOpacityValue.Header" xml:space="preserve"><value>Độ mờ khi chuột ở trong cửa sổ</value></data>
   <data name="WindowSettingsControlNowPlayingBar.Text" xml:space="preserve"><value>Bảng điều khiển phương tiện</value></data>
   <data name="WindowSettingsControlNowPlayingBarResident.Header" xml:space="preserve"><value>Luôn hiển thị</value></data>
   <data name="WindowSettingsControlNowPlayingBarBackgroundStyle.Header" xml:space="preserve"><value>Nền thanh điều khiển phương tiện</value></data>

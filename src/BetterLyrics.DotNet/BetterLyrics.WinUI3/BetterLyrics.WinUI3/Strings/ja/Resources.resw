@@ -923,6 +923,9 @@
   <data name="WindowSettingsControlEdgeFeatheringRight.Header" xml:space="preserve"><value>右</value></data>
   <data name="WindowSettingsControlEdgeFeatheringTop.Header" xml:space="preserve"><value>上</value></data>
   <data name="WindowSettingsControlLockAndUnlock.Text" xml:space="preserve"><value>ロックとロック解除</value></data>
+  <data name="WindowSettingsControlMouseEnterOpacity.Description" xml:space="preserve"><value>マウスが歌詞ウィンドウ上にある間、ウィンドウ全体の不透明度を一時的に変更し、離れると元に戻します。</value></data>
+  <data name="WindowSettingsControlMouseEnterOpacity.Header" xml:space="preserve"><value>マウスを入れたときに不透明度を変更</value></data>
+  <data name="WindowSettingsControlMouseEnterOpacityValue.Header" xml:space="preserve"><value>マウスが入っているときの不透明度</value></data>
   <data name="WindowSettingsControlNowPlayingBar.Text" xml:space="preserve"><value>メディア コントロール パネル</value></data>
   <data name="WindowSettingsControlNowPlayingBarResident.Header" xml:space="preserve"><value>常に表示</value></data>
   <data name="WindowSettingsControlNowPlayingBarBackgroundStyle.Header" xml:space="preserve"><value>メディア コントロール バーの背景</value></data>

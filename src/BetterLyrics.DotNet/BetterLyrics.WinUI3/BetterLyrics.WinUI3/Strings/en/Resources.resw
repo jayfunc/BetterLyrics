@@ -2521,6 +2521,15 @@
   <data name="WindowSettingsControlLockAndUnlock.Text" xml:space="preserve">
     <value>Lock and Unlock</value>
   </data>
+  <data name="WindowSettingsControlMouseEnterOpacity.Description" xml:space="preserve">
+    <value>Temporarily change the overall opacity of the lyrics window while the pointer is over it, and restore it when the pointer leaves.</value>
+  </data>
+  <data name="WindowSettingsControlMouseEnterOpacity.Header" xml:space="preserve">
+    <value>Change opacity when the mouse enters</value>
+  </data>
+  <data name="WindowSettingsControlMouseEnterOpacityValue.Header" xml:space="preserve">
+    <value>Opacity while the mouse is inside</value>
+  </data>
   <data name="WindowSettingsControlNowPlayingBar.Text" xml:space="preserve">
     <value>Media Control Panel</value>
   </data>

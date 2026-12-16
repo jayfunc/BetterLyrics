@@ -923,6 +923,9 @@
   <data name="WindowSettingsControlEdgeFeatheringRight.Header" xml:space="preserve"><value>Sağ</value></data>
   <data name="WindowSettingsControlEdgeFeatheringTop.Header" xml:space="preserve"><value>Üst</value></data>
   <data name="WindowSettingsControlLockAndUnlock.Text" xml:space="preserve"><value>Kilitleme ve kilit açma</value></data>
+  <data name="WindowSettingsControlMouseEnterOpacity.Description" xml:space="preserve"><value>İşaretçi şarkı sözü penceresinin üzerindeyken pencerenin genel opaklığını geçici olarak değiştirir ve işaretçi ayrıldığında geri yükler.</value></data>
+  <data name="WindowSettingsControlMouseEnterOpacity.Header" xml:space="preserve"><value>Fare girdiğinde opaklığı değiştir</value></data>
+  <data name="WindowSettingsControlMouseEnterOpacityValue.Header" xml:space="preserve"><value>Fare içerideyken opaklık</value></data>
   <data name="WindowSettingsControlNowPlayingBar.Text" xml:space="preserve"><value>Medya denetim paneli</value></data>
   <data name="WindowSettingsControlNowPlayingBarResident.Header" xml:space="preserve"><value>Her zaman görünür</value></data>
   <data name="WindowSettingsControlNowPlayingBarBackgroundStyle.Header" xml:space="preserve"><value>Medya denetim çubuğu arka planı</value></data>

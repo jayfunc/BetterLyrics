@@ -16,6 +16,10 @@
         Loaded="RootGrid_Loaded"
         SizeChanged="RootGrid_SizeChanged">
 
+        <Grid.OpacityTransition>
+            <ScalarTransition Duration="0:0:0.35" />
+        </Grid.OpacityTransition>
+
         <local:NowPlayingPage x:Name="NowPlayingPage" />
 
         <!--  Top command  -->
