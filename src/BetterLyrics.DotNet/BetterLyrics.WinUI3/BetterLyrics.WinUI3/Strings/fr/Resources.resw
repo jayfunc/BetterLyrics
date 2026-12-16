@@ -138,6 +138,12 @@
   <data name="AlbumArtAreaSettingsControlStartPoint.Header" xml:space="preserve"><value>Point de départ</value></data>
   <data name="AlbumArtOnlyLayout" xml:space="preserve"><value>Disposition avec pochette seule</value></data>
   <data name="AlbumArtSearchLocalProvider" xml:space="preserve"><value>Fichiers musicaux locaux</value></data>
+  <data name="AlbumArtSearchProvidersLastFmUnavailableInfoBar.Message" xml:space="preserve"><value>La recherche de pochettes sur Last.fm nécessite votre propre clé Last.fm Pro. La clé intégrée n'envoie que les scrobbles ; passez à une clé Pro personnelle dans Intégration pour l'activer.</value></data>
+  <data name="AlbumArtSearchProvidersSyncConfirmDescription" xml:space="preserve"><value>Les interrupteurs et l'ordre des sources de pochettes de la source de lecture actuelle remplaceront ceux de toutes les autres sources de lecture. Cette action est irréversible.</value></data>
+  <data name="AlbumArtSearchProvidersSyncConfirmTitle" xml:space="preserve"><value>Synchroniser avec toutes les sources de lecture ?</value></data>
+  <data name="AlbumArtSearchProvidersSyncToAll.Description" xml:space="preserve"><value>Appliquer les interrupteurs et l'ordre des sources de pochettes de la source de lecture actuelle à toutes les autres sources de lecture</value></data>
+  <data name="AlbumArtSearchProvidersSyncToAll.Header" xml:space="preserve"><value>Synchroniser avec toutes les sources de lecture</value></data>
+  <data name="AlbumArtSearchProvidersSyncToAllButton.Content" xml:space="preserve"><value>Synchroniser</value></data>
   <data name="AlbumArtSearchProvidersTargetSize.Description" xml:space="preserve"><value>S’applique uniquement aux sources en ligne. Il s’agit d’une résolution cible qui peut ne pas être atteinte.</value></data>
   <data name="AlbumArtSearchProvidersTargetSize.Header" xml:space="preserve"><value>Taille cible</value></data>
   <data name="AlbumArtSearchSMTCProvider" xml:space="preserve"><value>Lecteur de musique</value></data>
@@ -348,6 +354,11 @@
   <data name="LyricsSearchProviderLocalLrcFile" xml:space="preserve"><value>Fichier .LRC local</value></data>
   <data name="LyricsSearchProviderLocalMusicFile" xml:space="preserve"><value>Fichier musical local</value></data>
   <data name="LyricsSearchProviderTtmlFile" xml:space="preserve"><value>Fichier .TTML local</value></data>
+  <data name="LyricsSearchProvidersSyncConfirmDescription" xml:space="preserve"><value>La configuration, la stratégie de recherche, le seuil de correspondance minimal et l'ordre des sources de paroles de la source de lecture actuelle remplaceront ceux de toutes les autres sources de lecture. Cette action est irréversible.</value></data>
+  <data name="LyricsSearchProvidersSyncConfirmTitle" xml:space="preserve"><value>Synchroniser avec toutes les sources de lecture ?</value></data>
+  <data name="LyricsSearchProvidersSyncToAll.Description" xml:space="preserve"><value>Appliquer la configuration et l'ordre des sources de paroles de la source de lecture actuelle à toutes les autres sources de lecture</value></data>
+  <data name="LyricsSearchProvidersSyncToAll.Header" xml:space="preserve"><value>Synchroniser avec toutes les sources de lecture</value></data>
+  <data name="LyricsSearchProvidersSyncToAllButton.Content" xml:space="preserve"><value>Synchroniser</value></data>
   <data name="LyricsSharePageCopyImage.Content" xml:space="preserve"><value>Copier l’image</value></data>
   <data name="LyricsSharePageFontFamily.Text" xml:space="preserve"><value>Police</value></data>
   <data name="LyricsSharePageGroupAtmosphere" xml:space="preserve"><value>Atmosphère</value></data>
@@ -753,6 +764,7 @@
   <data name="SettingsPageMatchingThreshold.Header" xml:space="preserve"><value>Seuil de correspondance minimal</value></data>
   <data name="SettingsPageMediaLib" xml:space="preserve"><value>Médiathèque</value></data>
   <data name="SettingsPageMediaSourceProvidersConfig.Header" xml:space="preserve"><value>Écouter cette source de lecture</value></data>
+  <data name="SettingsPageMediaSourceProvidersDisabledInfoTag.Text" xml:space="preserve"><value>Non écoutée</value></data>
   <data name="SettingsPageMultiNowPlayingWindows.Text" xml:space="preserve"><value>Mode multifenêtre</value></data>
   <data name="SettingsPageMusicGallery.Text" xml:space="preserve"><value>Galerie musicale</value></data>
   <data name="SettingsPageMusicLib.Description" xml:space="preserve"><value>Ajouter des dossiers contenant de la musique ou des paroles</value></data>

@@ -94,8 +94,7 @@
                                                 <Grid>
                                                     <Grid
                                                         Padding="12"
-                                                        ColumnSpacing="12"
-                                                        Opacity="{Binding IsEnabled, Converter={StaticResource BoolToPartialOpacityConverter}, Mode=OneWay}">
+                                                        ColumnSpacing="12">
                                                         <Grid.ColumnDefinitions>
                                                             <ColumnDefinition Width="Auto" />
                                                             <ColumnDefinition Width="Auto" />
@@ -111,7 +110,7 @@
                                                                 FontSize="16"
                                                                 Glyph="&#x283F;" />
                                                         </Grid>
-                                                        <Grid Grid.Column="1">
+                                                        <Grid Grid.Column="1" Opacity="{Binding IsEnabled, Converter={StaticResource BoolToPartialOpacityConverter}, Mode=OneWay}">
                                                             <Image Height="24" behaviors:AppProperties.Aumid="{Binding Provider, Mode=OneWay}" />
                                                         </Grid>
                                                         <StackPanel Grid.Column="2">
@@ -119,7 +118,12 @@
                                                                 <TextBlock
                                                                     VerticalAlignment="Center"
                                                                     behaviors:AppProperties.Aumid="{Binding Provider}"
+                                                                    Opacity="{Binding IsEnabled, Converter={StaticResource BoolToPartialOpacityConverter}, Mode=OneWay}"
                                                                     TextWrapping="Wrap" />
+                                                                <local:InfoTag
+                                                                    x:Uid="SettingsPageMediaSourceProvidersDisabledInfoTag"
+                                                                    VerticalAlignment="Center"
+                                                                    Visibility="{Binding IsEnabled, Mode=OneWay, Converter={StaticResource BoolNegationToVisibilityConverter}}" />
                                                                 <Image
                                                                     Height="16"
                                                                     behaviors:AnimatedImage.IsPlaying="{Binding ElementName=MediaSourceProvidersListView, Path=DataContext.GsmtcService.CurrentIsPlaying, Mode=OneWay}"
@@ -130,6 +134,7 @@
                                                                 VerticalAlignment="Center"
                                                                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                                                 MaxLines="1"
+                                                                Opacity="{Binding IsEnabled, Converter={StaticResource BoolToPartialOpacityConverter}, Mode=OneWay}"
                                                                 Style="{StaticResource CaptionTextBlockStyle}"
                                                                 Text="{Binding Provider}"
                                                                 TextTrimming="CharacterEllipsis" />
@@ -352,6 +357,11 @@
                                                             Unit="px"
                                                             Value="{x:Bind ViewModel.SelectedMediaSourceProvider.TargetAlbumArtSize, Mode=TwoWay}" />
                                                     </controls:SettingsCard>
+                                                    <InfoBar
+                                                        x:Uid="AlbumArtSearchProvidersLastFmUnavailableInfoBar"
+                                                        IsClosable="False"
+                                                        IsOpen="{x:Bind ViewModel.IsLastFmAlbumArtUnavailable, Mode=OneWay}"
+                                                        Severity="Informational" />
                                                     <ListView
                                                         AllowDrop="True"
                                                         CanDragItems="True"
@@ -379,6 +389,9 @@
                                                             </DataTemplate>
                                                         </ListView.ItemTemplate>
                                                     </ListView>
+                                                    <controls:SettingsCard x:Uid="AlbumArtSearchProvidersSyncToAll">
+                                                        <Button x:Uid="AlbumArtSearchProvidersSyncToAllButton" Click="SyncAlbumArtSearchProvidersToAllButton_Click" />
+                                                    </controls:SettingsCard>
                                                 </StackPanel>
                                             </Expander>
 
@@ -465,6 +478,9 @@
                                                             </DataTemplate>
                                                         </ListView.ItemTemplate>
                                                     </ListView>
+                                                    <controls:SettingsCard x:Uid="LyricsSearchProvidersSyncToAll">
+                                                        <Button x:Uid="LyricsSearchProvidersSyncToAllButton" Click="SyncLyricsSearchProvidersToAllButton_Click" />
+                                                    </controls:SettingsCard>
                                                 </StackPanel>
                                             </Expander>
                                         </StackPanel>

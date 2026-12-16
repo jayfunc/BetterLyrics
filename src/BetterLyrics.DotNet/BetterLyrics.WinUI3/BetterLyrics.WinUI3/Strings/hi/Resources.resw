@@ -138,6 +138,12 @@
   <data name="AlbumArtAreaSettingsControlStartPoint.Header" xml:space="preserve"><value>आरंभिक बिंदु</value></data>
   <data name="AlbumArtOnlyLayout" xml:space="preserve"><value>केवल एल्बम कवर वाला लेआउट</value></data>
   <data name="AlbumArtSearchLocalProvider" xml:space="preserve"><value>स्थानीय संगीत फ़ाइलें</value></data>
+  <data name="AlbumArtSearchProvidersLastFmUnavailableInfoBar.Message" xml:space="preserve"><value>Last.fm कवर खोज के लिए आपकी अपनी Last.fm Pro कुंजी आवश्यक है। अंतर्निहित कुंजी केवल स्क्रॉबल अपलोड करती है; इसे सक्षम करने के लिए एकीकरण में अपनी Pro कुंजी पर स्विच करें।</value></data>
+  <data name="AlbumArtSearchProvidersSyncConfirmDescription" xml:space="preserve"><value>वर्तमान प्लेबैक स्रोत के एल्बम कवर स्रोत स्विच और क्रम अन्य सभी प्लेबैक स्रोतों की सेटिंग्स को अधिलेखित कर देंगे। इसे पूर्ववत नहीं किया जा सकता।</value></data>
+  <data name="AlbumArtSearchProvidersSyncConfirmTitle" xml:space="preserve"><value>सभी प्लेबैक स्रोतों पर सिंक करें?</value></data>
+  <data name="AlbumArtSearchProvidersSyncToAll.Description" xml:space="preserve"><value>वर्तमान प्लेबैक स्रोत के एल्बम कवर स्रोत स्विच और क्रम को अन्य सभी प्लेबैक स्रोतों पर लागू करें</value></data>
+  <data name="AlbumArtSearchProvidersSyncToAll.Header" xml:space="preserve"><value>सभी प्लेबैक स्रोतों पर सिंक करें</value></data>
+  <data name="AlbumArtSearchProvidersSyncToAllButton.Content" xml:space="preserve"><value>सिंक करें</value></data>
   <data name="AlbumArtSearchProvidersTargetSize.Description" xml:space="preserve"><value>केवल ऑनलाइन स्रोतों पर लागू होता है। यह लक्षित रिज़ॉल्यूशन है और संभव है कि प्राप्त न हो सके।</value></data>
   <data name="AlbumArtSearchProvidersTargetSize.Header" xml:space="preserve"><value>लक्षित आकार</value></data>
   <data name="AlbumArtSearchSMTCProvider" xml:space="preserve"><value>संगीत प्लेयर</value></data>
@@ -348,6 +354,11 @@
   <data name="LyricsSearchProviderLocalLrcFile" xml:space="preserve"><value>स्थानीय .LRC फ़ाइल</value></data>
   <data name="LyricsSearchProviderLocalMusicFile" xml:space="preserve"><value>स्थानीय संगीत फ़ाइल</value></data>
   <data name="LyricsSearchProviderTtmlFile" xml:space="preserve"><value>स्थानीय .TTML फ़ाइल</value></data>
+  <data name="LyricsSearchProvidersSyncConfirmDescription" xml:space="preserve"><value>वर्तमान प्लेबैक स्रोत की बोल स्रोत सेटिंग्स, खोज रणनीति, न्यूनतम मिलान सीमा और क्रम अन्य सभी प्लेबैक स्रोतों की सेटिंग्स को अधिलेखित कर देंगे। इसे पूर्ववत नहीं किया जा सकता।</value></data>
+  <data name="LyricsSearchProvidersSyncConfirmTitle" xml:space="preserve"><value>सभी प्लेबैक स्रोतों पर सिंक करें?</value></data>
+  <data name="LyricsSearchProvidersSyncToAll.Description" xml:space="preserve"><value>वर्तमान प्लेबैक स्रोत की बोल स्रोत सेटिंग्स और क्रम को अन्य सभी प्लेबैक स्रोतों पर लागू करें</value></data>
+  <data name="LyricsSearchProvidersSyncToAll.Header" xml:space="preserve"><value>सभी प्लेबैक स्रोतों पर सिंक करें</value></data>
+  <data name="LyricsSearchProvidersSyncToAllButton.Content" xml:space="preserve"><value>सिंक करें</value></data>
   <data name="LyricsSharePageCopyImage.Content" xml:space="preserve"><value>छवि कॉपी करें</value></data>
   <data name="LyricsSharePageFontFamily.Text" xml:space="preserve"><value>फ़ॉन्ट</value></data>
   <data name="LyricsSharePageGroupAtmosphere" xml:space="preserve"><value>माहौल</value></data>
@@ -753,6 +764,7 @@
   <data name="SettingsPageMatchingThreshold.Header" xml:space="preserve"><value>न्यूनतम मिलान सीमा</value></data>
   <data name="SettingsPageMediaLib" xml:space="preserve"><value>मीडिया लाइब्रेरी</value></data>
   <data name="SettingsPageMediaSourceProvidersConfig.Header" xml:space="preserve"><value>इस प्लेबैक स्रोत को सुनें</value></data>
+  <data name="SettingsPageMediaSourceProvidersDisabledInfoTag.Text" xml:space="preserve"><value>सुना नहीं जा रहा</value></data>
   <data name="SettingsPageMultiNowPlayingWindows.Text" xml:space="preserve"><value>बहु-विंडो मोड</value></data>
   <data name="SettingsPageMusicGallery.Text" xml:space="preserve"><value>संगीत गैलरी</value></data>
   <data name="SettingsPageMusicLib.Description" xml:space="preserve"><value>संगीत या बोल वाले फ़ोल्डर जोड़ें</value></data>

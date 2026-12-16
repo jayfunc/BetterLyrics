@@ -138,6 +138,12 @@
   <data name="AlbumArtAreaSettingsControlStartPoint.Header" xml:space="preserve"><value>Titik awal</value></data>
   <data name="AlbumArtOnlyLayout" xml:space="preserve"><value>Tata letak hanya sampul album</value></data>
   <data name="AlbumArtSearchLocalProvider" xml:space="preserve"><value>File musik lokal</value></data>
+  <data name="AlbumArtSearchProvidersLastFmUnavailableInfoBar.Message" xml:space="preserve"><value>Pencarian sampul album Last.fm memerlukan kunci Last.fm Pro Anda sendiri. Kunci bawaan hanya mengunggah scrobble; beralihlah ke kunci Pro sendiri di Integrasi untuk mengaktifkannya.</value></data>
+  <data name="AlbumArtSearchProvidersSyncConfirmDescription" xml:space="preserve"><value>Tombol dan urutan sumber sampul album dari sumber pemutaran saat ini akan menimpa milik semua sumber pemutaran lainnya. Tindakan ini tidak dapat dibatalkan.</value></data>
+  <data name="AlbumArtSearchProvidersSyncConfirmTitle" xml:space="preserve"><value>Sinkronkan ke semua sumber pemutaran?</value></data>
+  <data name="AlbumArtSearchProvidersSyncToAll.Description" xml:space="preserve"><value>Terapkan tombol dan urutan sumber sampul album dari sumber pemutaran saat ini ke semua sumber pemutaran lainnya</value></data>
+  <data name="AlbumArtSearchProvidersSyncToAll.Header" xml:space="preserve"><value>Sinkronkan ke semua sumber pemutaran</value></data>
+  <data name="AlbumArtSearchProvidersSyncToAllButton.Content" xml:space="preserve"><value>Sinkronkan</value></data>
   <data name="AlbumArtSearchProvidersTargetSize.Description" xml:space="preserve"><value>Hanya berlaku untuk sumber daring. Ini adalah resolusi target yang mungkin tidak dapat dicapai.</value></data>
   <data name="AlbumArtSearchProvidersTargetSize.Header" xml:space="preserve"><value>Ukuran target</value></data>
   <data name="AlbumArtSearchSMTCProvider" xml:space="preserve"><value>Pemutar musik</value></data>
@@ -348,6 +354,11 @@
   <data name="LyricsSearchProviderLocalLrcFile" xml:space="preserve"><value>File .LRC lokal</value></data>
   <data name="LyricsSearchProviderLocalMusicFile" xml:space="preserve"><value>File musik lokal</value></data>
   <data name="LyricsSearchProviderTtmlFile" xml:space="preserve"><value>File .TTML lokal</value></data>
+  <data name="LyricsSearchProvidersSyncConfirmDescription" xml:space="preserve"><value>Pengaturan, strategi pencarian, ambang kecocokan minimum, dan urutan sumber lirik dari sumber pemutaran saat ini akan menimpa milik semua sumber pemutaran lainnya. Tindakan ini tidak dapat dibatalkan.</value></data>
+  <data name="LyricsSearchProvidersSyncConfirmTitle" xml:space="preserve"><value>Sinkronkan ke semua sumber pemutaran?</value></data>
+  <data name="LyricsSearchProvidersSyncToAll.Description" xml:space="preserve"><value>Terapkan pengaturan dan urutan sumber lirik dari sumber pemutaran saat ini ke semua sumber pemutaran lainnya</value></data>
+  <data name="LyricsSearchProvidersSyncToAll.Header" xml:space="preserve"><value>Sinkronkan ke semua sumber pemutaran</value></data>
+  <data name="LyricsSearchProvidersSyncToAllButton.Content" xml:space="preserve"><value>Sinkronkan</value></data>
   <data name="LyricsSharePageCopyImage.Content" xml:space="preserve"><value>Salin gambar</value></data>
   <data name="LyricsSharePageFontFamily.Text" xml:space="preserve"><value>Font</value></data>
   <data name="LyricsSharePageGroupAtmosphere" xml:space="preserve"><value>Suasana</value></data>
@@ -753,6 +764,7 @@
   <data name="SettingsPageMatchingThreshold.Header" xml:space="preserve"><value>Ambang kecocokan minimum</value></data>
   <data name="SettingsPageMediaLib" xml:space="preserve"><value>Pustaka media</value></data>
   <data name="SettingsPageMediaSourceProvidersConfig.Header" xml:space="preserve"><value>Pantau sumber pemutaran ini</value></data>
+  <data name="SettingsPageMediaSourceProvidersDisabledInfoTag.Text" xml:space="preserve"><value>Tidak dipantau</value></data>
   <data name="SettingsPageMultiNowPlayingWindows.Text" xml:space="preserve"><value>Mode multi-jendela</value></data>
   <data name="SettingsPageMusicGallery.Text" xml:space="preserve"><value>Galeri musik</value></data>
   <data name="SettingsPageMusicLib.Description" xml:space="preserve"><value>Tambahkan folder yang berisi musik atau lirik</value></data>

@@ -89,6 +89,36 @@ public sealed partial class PlaybackSettingsControl : BaseUserControl
         ViewModel.ImportMemoryReaderConfigCommand.Execute(null);
     }
 
+    private async void SyncAlbumArtSearchProvidersToAllButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (ViewModel.SelectedMediaSourceProvider == null) return;
+
+        var localizationService = Ioc.Default.GetRequiredService<ILocalizationService>();
+        var confirmed = await ConfirmDialogHelper.ShowConfirmAsync(
+            XamlRoot,
+            localizationService.GetLocalizedString("AlbumArtSearchProvidersSyncConfirmTitle"),
+            localizationService.GetLocalizedString("AlbumArtSearchProvidersSyncConfirmDescription"));
+        if (!confirmed) return;
+
+        ViewModel.SyncAlbumArtSearchProvidersToAllCommand.Execute(null);
+        _globalToastProvider.Show("ActionCompleted", null, MessageSeverity.Success);
+    }
+
+    private async void SyncLyricsSearchProvidersToAllButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (ViewModel.SelectedMediaSourceProvider == null) return;
+
+        var localizationService = Ioc.Default.GetRequiredService<ILocalizationService>();
+        var confirmed = await ConfirmDialogHelper.ShowConfirmAsync(
+            XamlRoot,
+            localizationService.GetLocalizedString("LyricsSearchProvidersSyncConfirmTitle"),
+            localizationService.GetLocalizedString("LyricsSearchProvidersSyncConfirmDescription"));
+        if (!confirmed) return;
+
+        ViewModel.SyncLyricsSearchProvidersToAllCommand.Execute(null);
+        _globalToastProvider.Show("ActionCompleted", null, MessageSeverity.Success);
+    }
+
     private async void DeleteButton_Click(object sender, RoutedEventArgs e)
     {
         if ((sender as FrameworkElement)?.DataContext is not MediaSourceProviderInfo data) return;

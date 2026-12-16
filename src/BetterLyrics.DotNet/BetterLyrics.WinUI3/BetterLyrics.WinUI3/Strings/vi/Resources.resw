@@ -138,6 +138,12 @@
   <data name="AlbumArtAreaSettingsControlStartPoint.Header" xml:space="preserve"><value>Điểm bắt đầu</value></data>
   <data name="AlbumArtOnlyLayout" xml:space="preserve"><value>Bố cục chỉ có ảnh bìa album</value></data>
   <data name="AlbumArtSearchLocalProvider" xml:space="preserve"><value>Tệp nhạc cục bộ</value></data>
+  <data name="AlbumArtSearchProvidersLastFmUnavailableInfoBar.Message" xml:space="preserve"><value>Tìm kiếm ảnh bìa album trên Last.fm cần khóa Last.fm Pro của riêng bạn. Khóa tích hợp chỉ tải lên scrobble; hãy chuyển sang khóa Pro riêng trong Tích hợp để bật tính năng này.</value></data>
+  <data name="AlbumArtSearchProvidersSyncConfirmDescription" xml:space="preserve"><value>Công tắc và thứ tự nguồn ảnh bìa album của nguồn phát hiện tại sẽ ghi đè lên của tất cả nguồn phát khác. Không thể hoàn tác thao tác này.</value></data>
+  <data name="AlbumArtSearchProvidersSyncConfirmTitle" xml:space="preserve"><value>Đồng bộ với tất cả nguồn phát?</value></data>
+  <data name="AlbumArtSearchProvidersSyncToAll.Description" xml:space="preserve"><value>Áp dụng công tắc và thứ tự nguồn ảnh bìa album của nguồn phát hiện tại cho tất cả nguồn phát khác</value></data>
+  <data name="AlbumArtSearchProvidersSyncToAll.Header" xml:space="preserve"><value>Đồng bộ với tất cả nguồn phát</value></data>
+  <data name="AlbumArtSearchProvidersSyncToAllButton.Content" xml:space="preserve"><value>Đồng bộ</value></data>
   <data name="AlbumArtSearchProvidersTargetSize.Description" xml:space="preserve"><value>Chỉ áp dụng cho các nguồn trực tuyến. Đây là độ phân giải mục tiêu và có thể không đạt được.</value></data>
   <data name="AlbumArtSearchProvidersTargetSize.Header" xml:space="preserve"><value>Kích thước mục tiêu</value></data>
   <data name="AlbumArtSearchSMTCProvider" xml:space="preserve"><value>Trình phát nhạc</value></data>
@@ -348,6 +354,11 @@
   <data name="LyricsSearchProviderLocalLrcFile" xml:space="preserve"><value>Tệp .LRC cục bộ</value></data>
   <data name="LyricsSearchProviderLocalMusicFile" xml:space="preserve"><value>Tệp nhạc cục bộ</value></data>
   <data name="LyricsSearchProviderTtmlFile" xml:space="preserve"><value>Tệp .TTML cục bộ</value></data>
+  <data name="LyricsSearchProvidersSyncConfirmDescription" xml:space="preserve"><value>Cài đặt, chiến lược tìm kiếm, ngưỡng khớp tối thiểu và thứ tự nguồn lời bài hát của nguồn phát hiện tại sẽ ghi đè lên của tất cả nguồn phát khác. Không thể hoàn tác thao tác này.</value></data>
+  <data name="LyricsSearchProvidersSyncConfirmTitle" xml:space="preserve"><value>Đồng bộ với tất cả nguồn phát?</value></data>
+  <data name="LyricsSearchProvidersSyncToAll.Description" xml:space="preserve"><value>Áp dụng cài đặt và thứ tự nguồn lời bài hát của nguồn phát hiện tại cho tất cả nguồn phát khác</value></data>
+  <data name="LyricsSearchProvidersSyncToAll.Header" xml:space="preserve"><value>Đồng bộ với tất cả nguồn phát</value></data>
+  <data name="LyricsSearchProvidersSyncToAllButton.Content" xml:space="preserve"><value>Đồng bộ</value></data>
   <data name="LyricsSharePageCopyImage.Content" xml:space="preserve"><value>Sao chép hình ảnh</value></data>
   <data name="LyricsSharePageFontFamily.Text" xml:space="preserve"><value>Phông chữ</value></data>
   <data name="LyricsSharePageGroupAtmosphere" xml:space="preserve"><value>Không khí</value></data>
@@ -753,6 +764,7 @@
   <data name="SettingsPageMatchingThreshold.Header" xml:space="preserve"><value>Ngưỡng khớp tối thiểu</value></data>
   <data name="SettingsPageMediaLib" xml:space="preserve"><value>Thư viện phương tiện</value></data>
   <data name="SettingsPageMediaSourceProvidersConfig.Header" xml:space="preserve"><value>Lắng nghe nguồn phát này</value></data>
+  <data name="SettingsPageMediaSourceProvidersDisabledInfoTag.Text" xml:space="preserve"><value>Không lắng nghe</value></data>
   <data name="SettingsPageMultiNowPlayingWindows.Text" xml:space="preserve"><value>Chế độ nhiều cửa sổ</value></data>
   <data name="SettingsPageMusicGallery.Text" xml:space="preserve"><value>Thư viện nhạc</value></data>
   <data name="SettingsPageMusicLib.Description" xml:space="preserve"><value>Thêm thư mục chứa nhạc hoặc lời bài hát</value></data>

@@ -138,6 +138,12 @@
   <data name="AlbumArtAreaSettingsControlStartPoint.Header" xml:space="preserve"><value>نقطة البداية</value></data>
   <data name="AlbumArtOnlyLayout" xml:space="preserve"><value>تخطيط غلاف الألبوم فقط</value></data>
   <data name="AlbumArtSearchLocalProvider" xml:space="preserve"><value>ملفات الموسيقى المحلية</value></data>
+  <data name="AlbumArtSearchProvidersLastFmUnavailableInfoBar.Message" xml:space="preserve"><value>يتطلب البحث عن أغلفة الألبومات عبر Last.fm مفتاح Last.fm Pro خاصًا بك. المفتاح المضمّن يرفع السجلات فقط؛ بدّل إلى مفتاح Pro خاص في التكامل لتفعيله.</value></data>
+  <data name="AlbumArtSearchProvidersSyncConfirmDescription" xml:space="preserve"><value>سيتم استبدال مفاتيح مصادر أغلفة الألبومات وترتيبها لدى جميع مصادر التشغيل الأخرى بما لدى مصدر التشغيل الحالي. لا يمكن التراجع عن هذا الإجراء.</value></data>
+  <data name="AlbumArtSearchProvidersSyncConfirmTitle" xml:space="preserve"><value>مزامنة مع جميع مصادر التشغيل؟</value></data>
+  <data name="AlbumArtSearchProvidersSyncToAll.Description" xml:space="preserve"><value>تطبيق مفاتيح مصادر أغلفة الألبومات وترتيبها لمصدر التشغيل الحالي على جميع مصادر التشغيل الأخرى</value></data>
+  <data name="AlbumArtSearchProvidersSyncToAll.Header" xml:space="preserve"><value>المزامنة مع جميع مصادر التشغيل</value></data>
+  <data name="AlbumArtSearchProvidersSyncToAllButton.Content" xml:space="preserve"><value>مزامنة</value></data>
   <data name="AlbumArtSearchProvidersTargetSize.Description" xml:space="preserve"><value>يُطبَّق على المصادر المتصلة بالإنترنت فقط. هذا دقة مستهدفة وقد لا تكون قابلة للتحقيق.</value></data>
   <data name="AlbumArtSearchProvidersTargetSize.Header" xml:space="preserve"><value>الحجم المستهدف</value></data>
   <data name="AlbumArtSearchSMTCProvider" xml:space="preserve"><value>مشغّل الموسيقى</value></data>
@@ -348,6 +354,11 @@
   <data name="LyricsSearchProviderLocalLrcFile" xml:space="preserve"><value>ملف .LRC محلي</value></data>
   <data name="LyricsSearchProviderLocalMusicFile" xml:space="preserve"><value>ملف موسيقى محلي</value></data>
   <data name="LyricsSearchProviderTtmlFile" xml:space="preserve"><value>ملف .TTML محلي</value></data>
+  <data name="LyricsSearchProvidersSyncConfirmDescription" xml:space="preserve"><value>ستحل إعدادات مصادر الكلمات واستراتيجية البحث وأدنى حدّ للتطابق والترتيب الخاصة بمصدر التشغيل الحالي محل إعدادات جميع مصادر التشغيل الأخرى. لا يمكن التراجع عن هذا الإجراء.</value></data>
+  <data name="LyricsSearchProvidersSyncConfirmTitle" xml:space="preserve"><value>مزامنة مع جميع مصادر التشغيل؟</value></data>
+  <data name="LyricsSearchProvidersSyncToAll.Description" xml:space="preserve"><value>تطبيق إعدادات مصادر الكلمات وترتيبها لمصدر التشغيل الحالي على جميع مصادر التشغيل الأخرى</value></data>
+  <data name="LyricsSearchProvidersSyncToAll.Header" xml:space="preserve"><value>المزامنة مع جميع مصادر التشغيل</value></data>
+  <data name="LyricsSearchProvidersSyncToAllButton.Content" xml:space="preserve"><value>مزامنة</value></data>
   <data name="LyricsSharePageCopyImage.Content" xml:space="preserve"><value>نسخ الصورة</value></data>
   <data name="LyricsSharePageFontFamily.Text" xml:space="preserve"><value>الخط</value></data>
   <data name="LyricsSharePageGroupAtmosphere" xml:space="preserve"><value>الأجواء</value></data>
@@ -753,6 +764,7 @@
   <data name="SettingsPageMatchingThreshold.Header" xml:space="preserve"><value>أدنى حدّ للتطابق</value></data>
   <data name="SettingsPageMediaLib" xml:space="preserve"><value>مكتبة الوسائط</value></data>
   <data name="SettingsPageMediaSourceProvidersConfig.Header" xml:space="preserve"><value>الاستماع إلى مصدر التشغيل هذا</value></data>
+  <data name="SettingsPageMediaSourceProvidersDisabledInfoTag.Text" xml:space="preserve"><value>غير مُستمع إليه</value></data>
   <data name="SettingsPageMultiNowPlayingWindows.Text" xml:space="preserve"><value>وضع النوافذ المتعدّدة</value></data>
   <data name="SettingsPageMusicGallery.Text" xml:space="preserve"><value>معرض الموسيقى</value></data>
   <data name="SettingsPageMusicLib.Description" xml:space="preserve"><value>إضافة مجلدات تحتوي على موسيقى أو كلمات</value></data>

@@ -180,6 +180,24 @@
   <data name="AlbumArtSearchLocalProvider" xml:space="preserve">
     <value>Local music files</value>
   </data>
+  <data name="AlbumArtSearchProvidersLastFmUnavailableInfoBar.Message" xml:space="preserve">
+    <value>Last.fm album art search requires your own Last.fm Pro key. The built-in key only uploads scrobbles; switch to a custom Pro key in Integration to enable it.</value>
+  </data>
+  <data name="AlbumArtSearchProvidersSyncConfirmDescription" xml:space="preserve">
+    <value>The album art source switches and order from the current playback source will overwrite those of all other playback sources. This cannot be undone.</value>
+  </data>
+  <data name="AlbumArtSearchProvidersSyncConfirmTitle" xml:space="preserve">
+    <value>Sync to all playback sources?</value>
+  </data>
+  <data name="AlbumArtSearchProvidersSyncToAll.Description" xml:space="preserve">
+    <value>Apply the current playback source's album art source switches and order to all other playback sources</value>
+  </data>
+  <data name="AlbumArtSearchProvidersSyncToAll.Header" xml:space="preserve">
+    <value>Sync to All Playback Sources</value>
+  </data>
+  <data name="AlbumArtSearchProvidersSyncToAllButton.Content" xml:space="preserve">
+    <value>Sync</value>
+  </data>
   <data name="AlbumArtSearchProvidersTargetSize.Description" xml:space="preserve">
     <value>Applies to online sources only. This is a target resolution and may not be achievable.</value>
   </data>
@@ -809,6 +827,21 @@
   </data>
   <data name="LyricsSearchProviderTtmlFile" xml:space="preserve">
     <value>Local .TTML File</value>
+  </data>
+  <data name="LyricsSearchProvidersSyncConfirmDescription" xml:space="preserve">
+    <value>The lyrics source settings, search strategy, minimum match threshold and order from the current playback source will overwrite those of all other playback sources. This cannot be undone.</value>
+  </data>
+  <data name="LyricsSearchProvidersSyncConfirmTitle" xml:space="preserve">
+    <value>Sync to all playback sources?</value>
+  </data>
+  <data name="LyricsSearchProvidersSyncToAll.Description" xml:space="preserve">
+    <value>Apply the current playback source's lyrics source settings and order to all other playback sources</value>
+  </data>
+  <data name="LyricsSearchProvidersSyncToAll.Header" xml:space="preserve">
+    <value>Sync to All Playback Sources</value>
+  </data>
+  <data name="LyricsSearchProvidersSyncToAllButton.Content" xml:space="preserve">
+    <value>Sync</value>
   </data>
   <data name="LyricsSharePageCopyImage.Content" xml:space="preserve">
     <value>Copy Image</value>
@@ -2010,6 +2043,9 @@
   </data>
   <data name="SettingsPageMediaSourceProvidersConfig.Header" xml:space="preserve">
     <value>Listen to this playback source</value>
+  </data>
+  <data name="SettingsPageMediaSourceProvidersDisabledInfoTag.Text" xml:space="preserve">
+    <value>Not listening</value>
   </data>
   <data name="SettingsPageMultiNowPlayingWindows.Text" xml:space="preserve">
     <value>Multi-Window Mode</value>

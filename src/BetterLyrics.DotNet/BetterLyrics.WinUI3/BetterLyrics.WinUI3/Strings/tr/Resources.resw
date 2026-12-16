@@ -138,6 +138,12 @@
   <data name="AlbumArtAreaSettingsControlStartPoint.Header" xml:space="preserve"><value>Başlangıç noktası</value></data>
   <data name="AlbumArtOnlyLayout" xml:space="preserve"><value>Yalnızca albüm kapağı düzeni</value></data>
   <data name="AlbumArtSearchLocalProvider" xml:space="preserve"><value>Yerel müzik dosyaları</value></data>
+  <data name="AlbumArtSearchProvidersLastFmUnavailableInfoBar.Message" xml:space="preserve"><value>Last.fm albüm kapağı araması kendi Last.fm Pro anahtarınızı gerektirir. Yerleşik anahtar yalnızca scrobble yükler; etkinleştirmek için Tümleştirme bölümünde kendi Pro anahtarınıza geçin.</value></data>
+  <data name="AlbumArtSearchProvidersSyncConfirmDescription" xml:space="preserve"><value>Geçerli çalma kaynağının albüm kapağı kaynağı anahtarları ve sırası, diğer tüm çalma kaynaklarındakilerin üzerine yazılacak. Bu işlem geri alınamaz.</value></data>
+  <data name="AlbumArtSearchProvidersSyncConfirmTitle" xml:space="preserve"><value>Tüm çalma kaynaklarıyla eşitlensin mi?</value></data>
+  <data name="AlbumArtSearchProvidersSyncToAll.Description" xml:space="preserve"><value>Geçerli çalma kaynağının albüm kapağı kaynağı anahtarlarını ve sırasını diğer tüm çalma kaynaklarına uygula</value></data>
+  <data name="AlbumArtSearchProvidersSyncToAll.Header" xml:space="preserve"><value>Tüm çalma kaynaklarıyla eşitle</value></data>
+  <data name="AlbumArtSearchProvidersSyncToAllButton.Content" xml:space="preserve"><value>Eşitle</value></data>
   <data name="AlbumArtSearchProvidersTargetSize.Description" xml:space="preserve"><value>Yalnızca çevrimiçi kaynaklar için geçerlidir. Bu bir hedef çözünürlüktür ve elde edilemeyebilir.</value></data>
   <data name="AlbumArtSearchProvidersTargetSize.Header" xml:space="preserve"><value>Hedef boyut</value></data>
   <data name="AlbumArtSearchSMTCProvider" xml:space="preserve"><value>Müzik çalar</value></data>
@@ -348,6 +354,11 @@
   <data name="LyricsSearchProviderLocalLrcFile" xml:space="preserve"><value>Yerel .LRC dosyası</value></data>
   <data name="LyricsSearchProviderLocalMusicFile" xml:space="preserve"><value>Yerel müzik dosyası</value></data>
   <data name="LyricsSearchProviderTtmlFile" xml:space="preserve"><value>Yerel .TTML dosyası</value></data>
+  <data name="LyricsSearchProvidersSyncConfirmDescription" xml:space="preserve"><value>Geçerli çalma kaynağının şarkı sözü kaynağı ayarları, arama stratejisi, en düşük eşleşme eşiği ve sırası, diğer tüm çalma kaynaklarındakilerin üzerine yazılacak. Bu işlem geri alınamaz.</value></data>
+  <data name="LyricsSearchProvidersSyncConfirmTitle" xml:space="preserve"><value>Tüm çalma kaynaklarıyla eşitlensin mi?</value></data>
+  <data name="LyricsSearchProvidersSyncToAll.Description" xml:space="preserve"><value>Geçerli çalma kaynağının şarkı sözü kaynağı ayarlarını ve sırasını diğer tüm çalma kaynaklarına uygula</value></data>
+  <data name="LyricsSearchProvidersSyncToAll.Header" xml:space="preserve"><value>Tüm çalma kaynaklarıyla eşitle</value></data>
+  <data name="LyricsSearchProvidersSyncToAllButton.Content" xml:space="preserve"><value>Eşitle</value></data>
   <data name="LyricsSharePageCopyImage.Content" xml:space="preserve"><value>Görüntüyü kopyala</value></data>
   <data name="LyricsSharePageFontFamily.Text" xml:space="preserve"><value>Yazı tipi</value></data>
   <data name="LyricsSharePageGroupAtmosphere" xml:space="preserve"><value>Atmosfer</value></data>
@@ -753,6 +764,7 @@
   <data name="SettingsPageMatchingThreshold.Header" xml:space="preserve"><value>En düşük eşleşme eşiği</value></data>
   <data name="SettingsPageMediaLib" xml:space="preserve"><value>Medya kitaplığı</value></data>
   <data name="SettingsPageMediaSourceProvidersConfig.Header" xml:space="preserve"><value>Bu çalma kaynağını dinle</value></data>
+  <data name="SettingsPageMediaSourceProvidersDisabledInfoTag.Text" xml:space="preserve"><value>Dinlenmiyor</value></data>
   <data name="SettingsPageMultiNowPlayingWindows.Text" xml:space="preserve"><value>Çoklu pencere modu</value></data>
   <data name="SettingsPageMusicGallery.Text" xml:space="preserve"><value>Müzik galerisi</value></data>
   <data name="SettingsPageMusicLib.Description" xml:space="preserve"><value>Müzik veya şarkı sözü içeren klasörler ekleyin</value></data>

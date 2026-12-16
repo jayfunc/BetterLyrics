@@ -69,6 +69,8 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
     /// </summary>
     [ObservableProperty] public partial string FieldCorrectionPreviewText { get; set; } = string.Empty;
 
+    [ObservableProperty] public partial bool IsLastFmAlbumArtUnavailable { get; set; }
+
     private MediaSourceProviderInfo? _fieldCorrectionProvider;
 
     private readonly Debouncer _fieldCorrectionPreviewDebouncer = new();
@@ -269,6 +271,7 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
             this, SettingsSection.PlaybackLib, SelectedNavItem?.Section, SelectedMediaSourceProvider?.Provider));
 
         AttachFieldCorrectionRules(value);
+        UpdateLastFmAlbumArtAvailability();
     }
 
     private void GsmtcService_PropertyChanged(object? sender, PropertyChangedEventArgs e)
@@ -793,6 +796,14 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
                 provider.IsReadAvailable = lastFmReadsAvailable || provider.Provider != AlbumArtProvider.LastFm;
             }
         }
+
+        UpdateLastFmAlbumArtAvailability();
+    }
+
+    private void UpdateLastFmAlbumArtAvailability()
+    {
+        IsLastFmAlbumArtUnavailable = SelectedMediaSourceProvider?.AlbumArtSearchProvidersInfo
+            .FirstOrDefault(x => x.Provider == AlbumArtProvider.LastFm) is { IsReadAvailable: false };
     }
 
     partial void OnLastFmCredentialModeChanged(LastFMCredentialMode value)
@@ -876,6 +887,87 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
             AppleMusicMediaUserToken);
         GsmtcService.UpdateLyrics();
         _globalToastProvider.Show("ActionCompleted", null, MessageSeverity.Success);
+    }
+
+    [RelayCommand]
+    private void SyncAlbumArtSearchProvidersToAll()
+    {
+        var source = SelectedMediaSourceProvider;
+        if (source == null) return;
+
+        var sourceOrder = source.AlbumArtSearchProvidersInfo
+            .Select(x => (x.Provider, x.IsEnabled))
+            .ToList();
+        var sourceState = sourceOrder.ToDictionary(x => x.Provider, x => x.IsEnabled);
+
+        foreach (var target in AppSettings.MediaSourceProvidersInfo)
+        {
+            if (ReferenceEquals(target, source)) continue;
+
+            var targetList = target.AlbumArtSearchProvidersInfo;
+            foreach (var item in targetList)
+            {
+                if (sourceState.TryGetValue(item.Provider, out var isEnabled))
+                {
+                    item.IsEnabled = isEnabled;
+                }
+            }
+
+            var ordered = new List<AlbumArtSearchProviderInfo>(targetList.Count);
+            foreach (var (provider, _) in sourceOrder)
+            {
+                var match = targetList.FirstOrDefault(x => x.Provider == provider);
+                if (match != null) ordered.Add(match);
+            }
+            foreach (var item in targetList)
+            {
+                if (!ordered.Contains(item)) ordered.Add(item);
+            }
+
+            targetList.ReplaceAll(ordered);
+        }
+    }
+
+    [RelayCommand]
+    private void SyncLyricsSearchProvidersToAll()
+    {
+        var source = SelectedMediaSourceProvider;
+        if (source == null) return;
+
+        var sourceOrder = source.LyricsSearchProvidersInfo.ToList();
+        var sourceByProvider = sourceOrder.ToDictionary(x => x.Provider);
+
+        foreach (var target in AppSettings.MediaSourceProvidersInfo)
+        {
+            if (ReferenceEquals(target, source)) continue;
+
+            target.LyricsSearchType = source.LyricsSearchType;
+            target.MatchingThreshold = source.MatchingThreshold;
+
+            var targetList = target.LyricsSearchProvidersInfo;
+            foreach (var item in targetList)
+            {
+                if (!sourceByProvider.TryGetValue(item.Provider, out var sourceItem)) continue;
+
+                item.IsEnabled = sourceItem.IsEnabled;
+                item.IgnoreCacheWhenSearching = sourceItem.IgnoreCacheWhenSearching;
+                item.IsMatchingThresholdOverwritten = sourceItem.IsMatchingThresholdOverwritten;
+                item.MatchingThreshold = sourceItem.MatchingThreshold;
+            }
+
+            var ordered = new List<LyricsSearchProviderInfo>(targetList.Count);
+            foreach (var sourceItem in sourceOrder)
+            {
+                var match = targetList.FirstOrDefault(x => x.Provider == sourceItem.Provider);
+                if (match != null) ordered.Add(match);
+            }
+            foreach (var item in targetList)
+            {
+                if (!ordered.Contains(item)) ordered.Add(item);
+            }
+
+            targetList.ReplaceAll(ordered);
+        }
     }
 
     [RelayCommand]

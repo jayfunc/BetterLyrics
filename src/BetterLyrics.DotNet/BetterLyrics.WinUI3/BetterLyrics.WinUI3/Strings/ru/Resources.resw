@@ -138,6 +138,12 @@
   <data name="AlbumArtAreaSettingsControlStartPoint.Header" xml:space="preserve"><value>Начальная точка</value></data>
   <data name="AlbumArtOnlyLayout" xml:space="preserve"><value>Макет только с обложкой</value></data>
   <data name="AlbumArtSearchLocalProvider" xml:space="preserve"><value>Локальные музыкальные файлы</value></data>
+  <data name="AlbumArtSearchProvidersLastFmUnavailableInfoBar.Message" xml:space="preserve"><value>Поиск обложек через Last.fm требует собственного ключа Last.fm Pro. Встроенный ключ только отправляет скробблы; переключитесь на собственный ключ Pro в разделе «Интеграция», чтобы включить его.</value></data>
+  <data name="AlbumArtSearchProvidersSyncConfirmDescription" xml:space="preserve"><value>Переключатели и порядок источников обложек текущего источника воспроизведения заменят настройки всех остальных источников воспроизведения. Это действие нельзя отменить.</value></data>
+  <data name="AlbumArtSearchProvidersSyncConfirmTitle" xml:space="preserve"><value>Синхронизировать со всеми источниками воспроизведения?</value></data>
+  <data name="AlbumArtSearchProvidersSyncToAll.Description" xml:space="preserve"><value>Применить переключатели и порядок источников обложек текущего источника воспроизведения ко всем остальным источникам воспроизведения</value></data>
+  <data name="AlbumArtSearchProvidersSyncToAll.Header" xml:space="preserve"><value>Синхронизировать со всеми источниками воспроизведения</value></data>
+  <data name="AlbumArtSearchProvidersSyncToAllButton.Content" xml:space="preserve"><value>Синхронизировать</value></data>
   <data name="AlbumArtSearchProvidersTargetSize.Description" xml:space="preserve"><value>Применяется только к сетевым источникам. Это целевое разрешение, которое может быть недостижимо.</value></data>
   <data name="AlbumArtSearchProvidersTargetSize.Header" xml:space="preserve"><value>Целевой размер</value></data>
   <data name="AlbumArtSearchSMTCProvider" xml:space="preserve"><value>Музыкальный проигрыватель</value></data>
@@ -348,6 +354,11 @@
   <data name="LyricsSearchProviderLocalLrcFile" xml:space="preserve"><value>Локальный файл .LRC</value></data>
   <data name="LyricsSearchProviderLocalMusicFile" xml:space="preserve"><value>Локальный музыкальный файл</value></data>
   <data name="LyricsSearchProviderTtmlFile" xml:space="preserve"><value>Локальный файл .TTML</value></data>
+  <data name="LyricsSearchProvidersSyncConfirmDescription" xml:space="preserve"><value>Настройки, стратегия поиска, минимальный порог совпадения и порядок источников текстов текущего источника воспроизведения заменят настройки всех остальных источников воспроизведения. Это действие нельзя отменить.</value></data>
+  <data name="LyricsSearchProvidersSyncConfirmTitle" xml:space="preserve"><value>Синхронизировать со всеми источниками воспроизведения?</value></data>
+  <data name="LyricsSearchProvidersSyncToAll.Description" xml:space="preserve"><value>Применить настройки и порядок источников текстов текущего источника воспроизведения ко всем остальным источникам воспроизведения</value></data>
+  <data name="LyricsSearchProvidersSyncToAll.Header" xml:space="preserve"><value>Синхронизировать со всеми источниками воспроизведения</value></data>
+  <data name="LyricsSearchProvidersSyncToAllButton.Content" xml:space="preserve"><value>Синхронизировать</value></data>
   <data name="LyricsSharePageCopyImage.Content" xml:space="preserve"><value>Копировать изображение</value></data>
   <data name="LyricsSharePageFontFamily.Text" xml:space="preserve"><value>Шрифт</value></data>
   <data name="LyricsSharePageGroupAtmosphere" xml:space="preserve"><value>Атмосфера</value></data>
@@ -753,6 +764,7 @@
   <data name="SettingsPageMatchingThreshold.Header" xml:space="preserve"><value>Минимальный порог совпадения</value></data>
   <data name="SettingsPageMediaLib" xml:space="preserve"><value>Медиатека</value></data>
   <data name="SettingsPageMediaSourceProvidersConfig.Header" xml:space="preserve"><value>Отслеживать этот источник воспроизведения</value></data>
+  <data name="SettingsPageMediaSourceProvidersDisabledInfoTag.Text" xml:space="preserve"><value>Не отслеживается</value></data>
   <data name="SettingsPageMultiNowPlayingWindows.Text" xml:space="preserve"><value>Режим нескольких окон</value></data>
   <data name="SettingsPageMusicGallery.Text" xml:space="preserve"><value>Музыкальная галерея</value></data>
   <data name="SettingsPageMusicLib.Description" xml:space="preserve"><value>Добавьте папки, содержащие музыку или тексты песен</value></data>

@@ -138,6 +138,12 @@
   <data name="AlbumArtAreaSettingsControlStartPoint.Header" xml:space="preserve"><value>起點</value></data>
   <data name="AlbumArtOnlyLayout" xml:space="preserve"><value>僅專輯封面版面</value></data>
   <data name="AlbumArtSearchLocalProvider" xml:space="preserve"><value>本機音樂檔案</value></data>
+  <data name="AlbumArtSearchProvidersLastFmUnavailableInfoBar.Message" xml:space="preserve"><value>Last.fm 封面搜尋需要自備 Last.fm Pro 金鑰。內建金鑰僅支援上傳聽歌記錄，可在「整合」中切換為自備 Pro 金鑰後啟用。</value></data>
+  <data name="AlbumArtSearchProvidersSyncConfirmDescription" xml:space="preserve"><value>目前播放來源的專輯封面來源開關與順序將覆蓋所有其他播放來源，此操作無法復原。</value></data>
+  <data name="AlbumArtSearchProvidersSyncConfirmTitle" xml:space="preserve"><value>同步到全部播放來源？</value></data>
+  <data name="AlbumArtSearchProvidersSyncToAll.Description" xml:space="preserve"><value>將目前播放來源的專輯封面來源開關與順序同步到所有其他播放來源</value></data>
+  <data name="AlbumArtSearchProvidersSyncToAll.Header" xml:space="preserve"><value>同步到全部播放來源</value></data>
+  <data name="AlbumArtSearchProvidersSyncToAllButton.Content" xml:space="preserve"><value>同步</value></data>
   <data name="AlbumArtSearchProvidersTargetSize.Description" xml:space="preserve"><value>僅適用於線上來源。此處為目標解析度，實際可能無法達成。</value></data>
   <data name="AlbumArtSearchProvidersTargetSize.Header" xml:space="preserve"><value>目標尺寸</value></data>
   <data name="AlbumArtSearchSMTCProvider" xml:space="preserve"><value>音樂播放器</value></data>
@@ -348,6 +354,11 @@
   <data name="LyricsSearchProviderLocalLrcFile" xml:space="preserve"><value>本機 .LRC 檔案</value></data>
   <data name="LyricsSearchProviderLocalMusicFile" xml:space="preserve"><value>本機音樂檔案</value></data>
   <data name="LyricsSearchProviderTtmlFile" xml:space="preserve"><value>本機 .TTML 檔案</value></data>
+  <data name="LyricsSearchProvidersSyncConfirmDescription" xml:space="preserve"><value>目前播放來源的歌詞來源設定、搜尋策略、最低符合閾值與順序將覆蓋所有其他播放來源，此操作無法復原。</value></data>
+  <data name="LyricsSearchProvidersSyncConfirmTitle" xml:space="preserve"><value>同步到全部播放來源？</value></data>
+  <data name="LyricsSearchProvidersSyncToAll.Description" xml:space="preserve"><value>將目前播放來源的歌詞來源設定與順序同步到所有其他播放來源</value></data>
+  <data name="LyricsSearchProvidersSyncToAll.Header" xml:space="preserve"><value>同步到全部播放來源</value></data>
+  <data name="LyricsSearchProvidersSyncToAllButton.Content" xml:space="preserve"><value>同步</value></data>
   <data name="LyricsSharePageCopyImage.Content" xml:space="preserve"><value>複製影像</value></data>
   <data name="LyricsSharePageFontFamily.Text" xml:space="preserve"><value>字型</value></data>
   <data name="LyricsSharePageGroupAtmosphere" xml:space="preserve"><value>氛圍</value></data>
@@ -753,6 +764,7 @@
   <data name="SettingsPageMatchingThreshold.Header" xml:space="preserve"><value>最低符合閾值</value></data>
   <data name="SettingsPageMediaLib" xml:space="preserve"><value>媒體庫</value></data>
   <data name="SettingsPageMediaSourceProvidersConfig.Header" xml:space="preserve"><value>監聽此播放來源</value></data>
+  <data name="SettingsPageMediaSourceProvidersDisabledInfoTag.Text" xml:space="preserve"><value>未監聽</value></data>
   <data name="SettingsPageMultiNowPlayingWindows.Text" xml:space="preserve"><value>多視窗模式</value></data>
   <data name="SettingsPageMusicGallery.Text" xml:space="preserve"><value>音樂庫</value></data>
   <data name="SettingsPageMusicLib.Description" xml:space="preserve"><value>新增包含音樂或歌詞的資料夾</value></data>

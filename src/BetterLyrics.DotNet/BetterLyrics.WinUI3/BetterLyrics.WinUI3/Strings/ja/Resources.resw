@@ -138,6 +138,12 @@
   <data name="AlbumArtAreaSettingsControlStartPoint.Header" xml:space="preserve"><value>始点</value></data>
   <data name="AlbumArtOnlyLayout" xml:space="preserve"><value>アルバム アートのみのレイアウト</value></data>
   <data name="AlbumArtSearchLocalProvider" xml:space="preserve"><value>ローカルの音楽ファイル</value></data>
+  <data name="AlbumArtSearchProvidersLastFmUnavailableInfoBar.Message" xml:space="preserve"><value>Last.fm でのアルバム アート検索には、独自の Last.fm Pro キーが必要です。内蔵キーはスキャロブルをアップロードするだけです。有効にするには、統合で独自の Pro キーに切り替えてください。</value></data>
+  <data name="AlbumArtSearchProvidersSyncConfirmDescription" xml:space="preserve"><value>現在の再生ソースのアルバム アートのソースのスイッチと順序が、他のすべての再生ソースの設定を上書きします。この操作は元に戻せません。</value></data>
+  <data name="AlbumArtSearchProvidersSyncConfirmTitle" xml:space="preserve"><value>すべての再生ソースに同期しますか？</value></data>
+  <data name="AlbumArtSearchProvidersSyncToAll.Description" xml:space="preserve"><value>現在の再生ソースのアルバム アートのソースのスイッチと順序を、他のすべての再生ソースに適用します</value></data>
+  <data name="AlbumArtSearchProvidersSyncToAll.Header" xml:space="preserve"><value>すべての再生ソースに同期</value></data>
+  <data name="AlbumArtSearchProvidersSyncToAllButton.Content" xml:space="preserve"><value>同期</value></data>
   <data name="AlbumArtSearchProvidersTargetSize.Description" xml:space="preserve"><value>オンラインのソースにのみ適用されます。これは目標の解像度であり、実際には達成できない場合があります。</value></data>
   <data name="AlbumArtSearchProvidersTargetSize.Header" xml:space="preserve"><value>目標サイズ</value></data>
   <data name="AlbumArtSearchSMTCProvider" xml:space="preserve"><value>音楽プレーヤー</value></data>
@@ -348,6 +354,11 @@
   <data name="LyricsSearchProviderLocalLrcFile" xml:space="preserve"><value>ローカルの .LRC ファイル</value></data>
   <data name="LyricsSearchProviderLocalMusicFile" xml:space="preserve"><value>ローカルの音楽ファイル</value></data>
   <data name="LyricsSearchProviderTtmlFile" xml:space="preserve"><value>ローカルの .TTML ファイル</value></data>
+  <data name="LyricsSearchProvidersSyncConfirmDescription" xml:space="preserve"><value>現在の再生ソースの歌詞のソース設定、検索戦略、最小一致しきい値、順序が、他のすべての再生ソースの設定を上書きします。この操作は元に戻せません。</value></data>
+  <data name="LyricsSearchProvidersSyncConfirmTitle" xml:space="preserve"><value>すべての再生ソースに同期しますか？</value></data>
+  <data name="LyricsSearchProvidersSyncToAll.Description" xml:space="preserve"><value>現在の再生ソースの歌詞のソース設定と順序を、他のすべての再生ソースに適用します</value></data>
+  <data name="LyricsSearchProvidersSyncToAll.Header" xml:space="preserve"><value>すべての再生ソースに同期</value></data>
+  <data name="LyricsSearchProvidersSyncToAllButton.Content" xml:space="preserve"><value>同期</value></data>
   <data name="LyricsSharePageCopyImage.Content" xml:space="preserve"><value>画像をコピー</value></data>
   <data name="LyricsSharePageFontFamily.Text" xml:space="preserve"><value>フォント</value></data>
   <data name="LyricsSharePageGroupAtmosphere" xml:space="preserve"><value>雰囲気</value></data>
@@ -753,6 +764,7 @@
   <data name="SettingsPageMatchingThreshold.Header" xml:space="preserve"><value>最小一致しきい値</value></data>
   <data name="SettingsPageMediaLib" xml:space="preserve"><value>メディア ライブラリ</value></data>
   <data name="SettingsPageMediaSourceProvidersConfig.Header" xml:space="preserve"><value>この再生ソースを監視する</value></data>
+  <data name="SettingsPageMediaSourceProvidersDisabledInfoTag.Text" xml:space="preserve"><value>未監視</value></data>
   <data name="SettingsPageMultiNowPlayingWindows.Text" xml:space="preserve"><value>マルチウィンドウ モード</value></data>
   <data name="SettingsPageMusicGallery.Text" xml:space="preserve"><value>ミュージック ギャラリー</value></data>
   <data name="SettingsPageMusicLib.Description" xml:space="preserve"><value>音楽または歌詞を含むフォルダーを追加します</value></data>
