@@ -1,10 +1,13 @@
 ﻿using BetterLyrics.Core.Enums;
+using BetterLyrics.Core.Models;
 
 namespace BetterLyrics.Core.Interfaces.Providers
 {
     public interface IMediaSessionProvider
     {
         string SessionId { get; }
+
+        MediaPropsSnapshot Snapshot { get; }
 
         string? Title { get; }
         string? Artist { get; }

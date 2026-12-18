@@ -1,10 +1,13 @@
 using BetterLyrics.Core.Enums;
 using BetterLyrics.Core.Interfaces.Providers;
+using BetterLyrics.Core.Models;
 using BetterLyrics.WinUI3.Extensions;
 using Microsoft.Extensions.Logging;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Cryptography;
+using System.Threading;
 using System.Threading.Tasks;
 using WindowsMediaController;
 
@@ -17,8 +20,12 @@ public class MediaSessionProvider : IMediaSessionProvider
 {
     private readonly MediaManager.MediaSession _session;
     private readonly ILogger<MediaSessionProvider> _logger;
+    private readonly SemaphoreSlim _mediaPropsRefreshLock = new(1, 1);
+    private MediaPropsSnapshot _snapshot;
 
     public string SessionId { get; }
+
+    public MediaPropsSnapshot Snapshot => _snapshot;
 
     public string? Title { get; private set; }
 
@@ -41,6 +48,7 @@ public class MediaSessionProvider : IMediaSessionProvider
         _session = session;
         _logger = logger;
         SessionId = session.Id;
+        _snapshot = MediaPropsSnapshot.Empty(SessionId);
 
         // 初始化播放状态：MediaManager.Start() 期间的播放状态事件在 BetterLyrics 完成订阅前就已发出，
         // 若不在此读取，所有已存在的会话都会停留在默认的 Stopped，导致“正在播放的播放源优先”在选择时失效。
@@ -49,19 +57,64 @@ public class MediaSessionProvider : IMediaSessionProvider
 
     public async Task TryRefreshMediaPropsAsync()
     {
+        await _mediaPropsRefreshLock.WaitAsync();
         try
         {
             var mediaProperties = await _session.ControlSession?.TryGetMediaPropertiesAsync();
-            Title = mediaProperties?.Title;
-            Artist = mediaProperties?.Artist;
-            Album = mediaProperties?.AlbumTitle;
 
-            Genres = mediaProperties?.Genres?.ToList();
-            Thumbnail = mediaProperties == null ? null : await mediaProperties.Thumbnail.ToByteArrayAsync();
+            var title = mediaProperties?.Title;
+            var artist = mediaProperties?.Artist;
+            var album = mediaProperties?.AlbumTitle;
+            var albumArtist = mediaProperties?.AlbumArtist;
+            var subtitle = mediaProperties?.Subtitle;
+            var trackNumber = mediaProperties?.TrackNumber;
+            var playbackType = mediaProperties?.PlaybackType.ToString();
+            var genres = mediaProperties?.Genres?.ToList();
+            var thumbnail = mediaProperties == null ? null : await mediaProperties.Thumbnail.ToByteArrayAsync();
+
+            string? thumbnailHash = null;
+            if (thumbnail != null)
+            {
+                var previousThumbnail = _snapshot.Thumbnail;
+                if (previousThumbnail != null && previousThumbnail.AsSpan().SequenceEqual(thumbnail))
+                {
+                    thumbnail = previousThumbnail;
+                    thumbnailHash = _snapshot.ThumbnailHash;
+                }
+                else
+                {
+                    thumbnailHash = Convert.ToHexString(SHA256.HashData(thumbnail));
+                }
+            }
+
+            Title = title;
+            Artist = artist;
+            Album = album;
+            Genres = genres;
+            Thumbnail = thumbnail;
+
+            _snapshot = new MediaPropsSnapshot
+            {
+                SessionId = SessionId,
+                Title = title,
+                Artist = artist,
+                Album = album,
+                AlbumArtist = albumArtist,
+                Subtitle = subtitle,
+                TrackNumber = trackNumber,
+                PlaybackType = playbackType,
+                Genres = genres is null ? Array.Empty<string>() : genres,
+                Thumbnail = thumbnail,
+                ThumbnailHash = thumbnailHash,
+            };
         }
         catch (Exception ex)
         {
             _logger.LogDebug(ex, "Failed to refresh media properties for session {SessionId}.", SessionId);
+        }
+        finally
+        {
+            _mediaPropsRefreshLock.Release();
         }
     }
 

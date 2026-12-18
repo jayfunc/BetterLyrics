@@ -62,7 +62,7 @@ public class GsmtcService : GsmtcServiceBase,
 
     public void Receive(MediaSourceProviderEnabledChangedMessage message)
     {
-        OnDesiredSessionChanged();
+        OnDesiredSessionChanged(MediaPropsUpdateTrigger.MediaSourceEnabledChanged);
     }
 
     public void Receive(MediaSourceDiscordPresenceChangedMessage message)
@@ -72,7 +72,7 @@ public class GsmtcService : GsmtcServiceBase,
 
     public void Receive(LyricsWindowStateChangedMessage message)
     {
-        OnDesiredSessionChanged();
+        OnDesiredSessionChanged(MediaPropsUpdateTrigger.LyricsWindowStateChanged);
     }
 
     public void Receive(DiscordAlbumArtSourceChangedMessage message)
@@ -104,14 +104,14 @@ public class GsmtcService : GsmtcServiceBase,
         if (isLastFMEnabled)
         {
             _ = Task.Run(() => _lastFmService.UpdateNowPlayingAsync(CurrentSongInfo));
-            _logger.LogInformation("MediaManager_OnAnyMediaPropertyChanged: {Title} update now playing to last.fm", CurrentSongInfo.Title);
+            _logger.LogInformation("Updating now playing on Last.fm: {Title}", CurrentSongInfo.Title);
         }
 
         var isListenBrainzEnabled = CurrentMediaSourceProviderInfo?.IsListenBrainzTrackEnabled ?? false;
         if (isListenBrainzEnabled)
         {
             _ = Task.Run(() => _listenBrainzService.UpdateNowPlayingAsync(CurrentSongInfo));
-            _logger.LogInformation("MediaManager_OnAnyMediaPropertyChanged: {Title} update now playing to ListenBrainz", CurrentSongInfo.Title);
+            _logger.LogInformation("Updating now playing on ListenBrainz: {Title}", CurrentSongInfo.Title);
         }
     }
 
