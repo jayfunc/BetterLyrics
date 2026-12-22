@@ -151,7 +151,7 @@
   <data name="AppSettingsControlGeneral.Text" xml:space="preserve"><value>창</value></data>
   <data name="AppSettingsControlSystemTray.Text" xml:space="preserve"><value>시스템 트레이</value></data>
   <data name="AppSettingsControlSystemTrayCallbackLyricsCardWindow.Content" xml:space="preserve"><value>가사 카드</value></data>
-  <data name="AppSettingsControlSystemTrayCallbackLyricsSearchWindow.Content" xml:space="preserve"><value>가사 검색 창</value></data>
+  <data name="AppSettingsControlSystemTrayCallbackLyricsSearchWindow.Content" xml:space="preserve"><value>노래 및 가사 창</value></data>
   <data name="AppSettingsControlSystemTrayCallbackLyricsWindowSwitchWindow.Content" xml:space="preserve"><value>가사 창 전환기</value></data>
   <data name="AppSettingsControlSystemTrayCallbackMusicGalleryWindow.Content" xml:space="preserve"><value>뮤직 갤러리</value></data>
   <data name="AppSettingsControlSystemTrayCallbackNone.Content" xml:space="preserve"><value>없음</value></data>
@@ -318,7 +318,7 @@
   <data name="LyricsPageLanguageCode.Header" xml:space="preserve"><value>가사 언어</value></data>
   <data name="LyricsPageLyricsCard.Text" xml:space="preserve"><value>가사 카드</value></data>
   <data name="LyricsPageLyricsProviderPrefix.Header" xml:space="preserve"><value>가사 공급자</value></data>
-  <data name="LyricsPageLyricsSearch.Text" xml:space="preserve"><value>수동 가사 검색</value></data>
+  <data name="LyricsPageLyricsSearch.Text" xml:space="preserve"><value>노래 및 가사</value></data>
   <data name="LyricsPageMatchPercentage.Header" xml:space="preserve"><value>일치율</value></data>
   <data name="LyricsPagePositionOffsetHint.Header" xml:space="preserve"><value>곡을 전환하면 0으로 초기화됩니다</value></data>
   <data name="LyricsPageSettings.Text" xml:space="preserve"><value>설정</value></data>
@@ -338,18 +338,18 @@
   <data name="LyricsSearchControlConvertToKanji.Text" xml:space="preserve"><value>선택한 로마자를 한자로 변환</value></data>
   <data name="LyricsSearchControlCopySearchLink.Content" xml:space="preserve"><value>검색 링크 복사</value></data>
   <data name="LyricsSearchControlDuration.Header" xml:space="preserve"><value>재생 시간</value></data>
-  <data name="LyricsSearchControlHelp.Text" xml:space="preserve"><value>* 저장하면 즉시 적용되며, 이후 곡의 가사는 매핑 정보와 대상 가사를 사용하여 가져옵니다. 연주곡으로 표시하면 연주곡 자리 표시자 가사로 바로 되돌아갑니다. 초기화하면 원래 데이터 검색 방식으로 복원됩니다.</value></data>
+  <data name="LyricsSearchControlHelp.Text" xml:space="preserve"><value>* 저장하면 매핑된 곡 정보, 선택한 가사 소스, 연주곡 표시가 현재 곡에 적용되고 가사를 다시 불러옵니다. 가사 오프셋 변경은 자동으로 저장됩니다. 초기화하면 저장된 매핑이 삭제되고 자동 가사 검색으로 복원됩니다.</value></data>
   <data name="LyricsSearchControlIgnoreCache.Header" xml:space="preserve"><value>검색할 때 캐시 무시</value></data>
   <data name="LyricsSearchControlMappedAs.Text" xml:space="preserve"><value>매핑 대상</value></data>
   <data name="LyricsSearchControlMarkAsPureMusic.Header" xml:space="preserve"><value>연주곡으로 표시</value></data>
   <data name="LyricsSearchControlNotFound.Text" xml:space="preserve"><value>찾을 수 없음</value></data>
-  <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>초기화</value></data>
-  <data name="LyricsSearchControlSaveChanges.Content" xml:space="preserve"><value>변경 내용 저장</value></data>
-  <data name="LyricsSearchControlSearch.Content" xml:space="preserve"><value>검색</value></data>
-  <data name="LyricsSearchControlSongInfoMapping.Text" xml:space="preserve"><value>곡 정보 매핑</value></data>
+  <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>매핑 초기화</value></data>
+  <data name="LyricsSearchControlSaveChanges.Content" xml:space="preserve"><value>저장 및 적용</value></data>
+  <data name="LyricsSearchControlSearch.Content" xml:space="preserve"><value>가사 검색</value></data>
+  <data name="LyricsSearchControlSongInfoMapping.Text" xml:space="preserve"><value>곡 정보</value></data>
   <data name="LyricsSearchControlTitle.Header" xml:space="preserve"><value>제목</value></data>
   <data name="LyricsSearchControlWordByWord.Text" xml:space="preserve"><value>단어별</value></data>
-  <data name="LyricsSearchPageTitle" xml:space="preserve"><value>가사 검색 - BetterLyrics</value></data>
+  <data name="LyricsSearchPageTitle" xml:space="preserve"><value>노래 및 가사 - BetterLyrics</value></data>
   <data name="LyricsSearchProviderEslrcFile" xml:space="preserve"><value>로컬 .ESLRC 파일</value></data>
   <data name="LyricsSearchProviderLocalLrcFile" xml:space="preserve"><value>로컬 .LRC 파일</value></data>
   <data name="LyricsSearchProviderLocalMusicFile" xml:space="preserve"><value>로컬 음악 파일</value></data>
@@ -786,7 +786,6 @@
   <data name="SettingsPagePlaybackNotFound.Text" xml:space="preserve"><value>재생 원본을 캡처하지 못했습니다</value></data>
   <data name="SettingsPagePlaybackSource.Header" xml:space="preserve"><value>재생 원본</value></data>
   <data name="SettingsPagePlaybackSourceID.Header" xml:space="preserve"><value>재생 원본 ID</value></data>
-  <data name="SettingsPagePlaybackStatus.Header" xml:space="preserve"><value>현재 재생 원본</value></data>
   <data name="SettingsPagePlayedOriginalText.Header" xml:space="preserve"><value>원문(재생됨)</value></data>
   <data name="SettingsPagePlayedStrokeFontColor.Header" xml:space="preserve"><value>테두리(재생됨)</value></data>
   <data name="SettingsPagePlayOrPauseSongHotKey.Header" xml:space="preserve"><value>재생/일시 중지 바로 가기 키</value></data>
@@ -808,7 +807,6 @@
   <data name="SettingsPageScrollEasing.Header" xml:space="preserve"><value>가사 애니메이션 유형</value></data>
   <data name="SettingsPageScrollTopDelay.Header" xml:space="preserve"><value>첫 줄 지연</value></data>
   <data name="SettingsPageScrollTopDuration.Header" xml:space="preserve"><value>첫 줄 길이</value></data>
-  <data name="SettingsPageSearchResultStatus.Header" xml:space="preserve"><value>현재 가사 검색 결과</value></data>
   <data name="SettingsPageServerTestButton.Content" xml:space="preserve"><value>서버 테스트</value></data>
   <data name="SettingsPageServerTestFailedInfo" xml:space="preserve"><value>서버 테스트 실패</value></data>
   <data name="SettingsPageServerTestSuccessInfo" xml:space="preserve"><value>서버 테스트 성공</value></data>
@@ -829,7 +827,6 @@
   <data name="SettingsPageSongInfo.Text" xml:space="preserve"><value>곡 정보</value></data>
   <data name="SettingsPageSongInfoEffect.Text" xml:space="preserve"><value>곡 정보 효과</value></data>
   <data name="SettingsPageSongInfoShadowAmount.Header" xml:space="preserve"><value>곡 정보 그림자</value></data>
-  <data name="SettingsPageSongStatus.Header" xml:space="preserve"><value>현재 곡</value></data>
   <data name="SettingsPageSongTitle.Header" xml:space="preserve"><value>제목</value></data>
   <data name="SettingsPageSpectrumBreathingIntensity.Header" xml:space="preserve"><value>숨쉬기 강도</value></data>
   <data name="SettingsPageSpectrumBrethingEffect.Header" xml:space="preserve"><value>숨쉬기 효과</value></data>
@@ -901,7 +898,7 @@
   <data name="SystemTrayLyrics.Text" xml:space="preserve"><value>가사 창 열기</value></data>
   <data name="SystemTrayMusicGallery.Text" xml:space="preserve"><value>뮤직 갤러리 열기</value></data>
   <data name="SystemTrayRestart.Text" xml:space="preserve"><value>다시 시작</value></data>
-  <data name="SystemTraySearch.Text" xml:space="preserve"><value>가사 검색 창</value></data>
+  <data name="SystemTraySearch.Text" xml:space="preserve"><value>노래 및 가사</value></data>
   <data name="SystemTraySettings.Text" xml:space="preserve"><value>설정 열기</value></data>
   <data name="SystemTrayStats.Text" xml:space="preserve"><value>통계</value></data>
   <data name="SystemTraySwitch.Text" xml:space="preserve"><value>가사 창 전환기</value></data>
@@ -1271,4 +1268,21 @@
   <data name="EmptyQueueConfirmDescription" xml:space="preserve"><value>대기열의 모든 트랙이 제거되고 재생이 중지됩니다.</value></data>
   <data name="MediaFieldCorrectionResetConfirmTitle" xml:space="preserve"><value>기본 규칙을 복원하시겠습니까?</value></data>
   <data name="MediaFieldCorrectionResetConfirmDescription" xml:space="preserve"><value>사용자 지정 규칙이 기본 제공 기본값으로 대체됩니다.</value></data>
+  <data name="SettingsPageLyricsOffsetAdvanceHotKey.Header" xml:space="preserve"><value>가사 빠르게 단축키</value></data>
+  <data name="SettingsPageLyricsOffsetDelayHotKey.Header" xml:space="preserve"><value>가사 늦추기 단축키</value></data>
+  <data name="LyricsOffsetToastTitle" xml:space="preserve"><value>가사 오프셋</value></data>
+  <data name="LyricsOffsetToastAdvance" xml:space="preserve"><value>가사 빠르게: {0} ms</value></data>
+  <data name="LyricsOffsetToastDelay" xml:space="preserve"><value>가사 늦추기: {0} ms</value></data>
+  <data name="LyricsOffsetToastReset" xml:space="preserve"><value>가사 오프셋이 0으로 초기화되었습니다</value></data>
+  <data name="LyricsOffsetToastUnavailable" xml:space="preserve"><value>동기화된 가사가 있는 곡을 먼저 재생하세요.</value></data>
+  <data name="LyricsSearchControlSourcesHeader.Text" xml:space="preserve"><value>가사 소스</value></data>
+  <data name="LyricsSearchControlPreviewHeader.Text" xml:space="preserve"><value>가사 미리보기</value></data>
+  <data name="LyricsSearchControlOffset.Header" xml:space="preserve"><value>가사 오프셋</value></data>
+  <data name="LyricsSearchControlOffset.Description" xml:space="preserve"><value>현재 가사 소스를 따릅니다. 양수 값은 가사를 더 일찍, 음수 값은 더 늦게 표시합니다. 변경 사항은 자동으로 저장됩니다.</value></data>
+  <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>수동 지정</value></data>
+  <data name="LyricsSearchControlSourceAuto.Text" xml:space="preserve"><value>자동 가져오기</value></data>
+  <data name="LyricsSearchControlSourcePureMusic.Text" xml:space="preserve"><value>연주곡</value></data>
+  <data name="SettingsPageLyricsSaveConfig.Header" xml:space="preserve"><value>가사 저장</value></data>
+  <data name="LyricsSearchControlLyricsDetails.Text" xml:space="preserve"><value>가사 세부 정보</value></data>
+  <data name="LyricsSearchControlSaveLyrics.Text" xml:space="preserve"><value>가사 저장</value></data>
 </root>

@@ -151,7 +151,7 @@
   <data name="AppSettingsControlGeneral.Text" xml:space="preserve"><value>หน้าต่าง</value></data>
   <data name="AppSettingsControlSystemTray.Text" xml:space="preserve"><value>ถาดระบบ</value></data>
   <data name="AppSettingsControlSystemTrayCallbackLyricsCardWindow.Content" xml:space="preserve"><value>การ์ดเนื้อเพลง</value></data>
-  <data name="AppSettingsControlSystemTrayCallbackLyricsSearchWindow.Content" xml:space="preserve"><value>หน้าต่างค้นหาเนื้อเพลง</value></data>
+  <data name="AppSettingsControlSystemTrayCallbackLyricsSearchWindow.Content" xml:space="preserve"><value>หน้าต่างเพลงและเนื้อเพลง</value></data>
   <data name="AppSettingsControlSystemTrayCallbackLyricsWindowSwitchWindow.Content" xml:space="preserve"><value>ตัวสลับหน้าต่างเนื้อเพลง</value></data>
   <data name="AppSettingsControlSystemTrayCallbackMusicGalleryWindow.Content" xml:space="preserve"><value>แกลเลอรีเพลง</value></data>
   <data name="AppSettingsControlSystemTrayCallbackNone.Content" xml:space="preserve"><value>ไม่มี</value></data>
@@ -318,7 +318,7 @@
   <data name="LyricsPageLanguageCode.Header" xml:space="preserve"><value>ภาษาของเนื้อเพลง</value></data>
   <data name="LyricsPageLyricsCard.Text" xml:space="preserve"><value>การ์ดเนื้อเพลง</value></data>
   <data name="LyricsPageLyricsProviderPrefix.Header" xml:space="preserve"><value>แหล่งเนื้อเพลง</value></data>
-  <data name="LyricsPageLyricsSearch.Text" xml:space="preserve"><value>ค้นหาเนื้อเพลงด้วยตนเอง</value></data>
+  <data name="LyricsPageLyricsSearch.Text" xml:space="preserve"><value>เพลงและเนื้อเพลง</value></data>
   <data name="LyricsPageMatchPercentage.Header" xml:space="preserve"><value>เปอร์เซ็นต์การตรงกัน</value></data>
   <data name="LyricsPagePositionOffsetHint.Header" xml:space="preserve"><value>รีเซ็ตเป็น 0 เมื่อเปลี่ยนเพลง</value></data>
   <data name="LyricsPageSettings.Text" xml:space="preserve"><value>การตั้งค่า</value></data>
@@ -338,18 +338,18 @@
   <data name="LyricsSearchControlConvertToKanji.Text" xml:space="preserve"><value>แปลงโรมาจิที่เลือกเป็นคันจิ</value></data>
   <data name="LyricsSearchControlCopySearchLink.Content" xml:space="preserve"><value>คัดลอกลิงก์ค้นหา</value></data>
   <data name="LyricsSearchControlDuration.Header" xml:space="preserve"><value>ระยะเวลา</value></data>
-  <data name="LyricsSearchControlHelp.Text" xml:space="preserve"><value>* การเปลี่ยนแปลงมีผลทันทีหลังจากบันทึก และเนื้อเพลงของเพลงถัดไปจะถูกดึงโดยใช้ข้อมูลการแมปและเนื้อเพลงเป้าหมาย เมื่อทำเครื่องหมายเป็นเพลงบรรเลงจะย้อนกลับไปยังเนื้อเพลงตัวแทนสำหรับเพลงบรรเลงทันที การรีเซ็ตจะคืนค่าวิธีการดึงข้อมูลเดิม</value></data>
+  <data name="LyricsSearchControlHelp.Text" xml:space="preserve"><value>* การบันทึกจะใช้ข้อมูลเพลงที่แมป แหล่งเนื้อเพลงที่เลือก และเครื่องหมายเพลงบรรเลงกับเพลงปัจจุบัน แล้วโหลดเนื้อเพลงใหม่ การเปลี่ยนแปลงออฟเซตเนื้อเพลงจะบันทึกอัตโนมัติ การรีเซ็ตจะลบการแมปที่บันทึกไว้และคืนค่าการค้นหาเนื้อเพลงอัตโนมัติ</value></data>
   <data name="LyricsSearchControlIgnoreCache.Header" xml:space="preserve"><value>ละเว้นแคชเมื่อค้นหา</value></data>
   <data name="LyricsSearchControlMappedAs.Text" xml:space="preserve"><value>แมปเป็น</value></data>
   <data name="LyricsSearchControlMarkAsPureMusic.Header" xml:space="preserve"><value>ทำเครื่องหมายเป็นเพลงบรรเลง</value></data>
   <data name="LyricsSearchControlNotFound.Text" xml:space="preserve"><value>ไม่พบ</value></data>
-  <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>รีเซ็ต</value></data>
-  <data name="LyricsSearchControlSaveChanges.Content" xml:space="preserve"><value>บันทึกการเปลี่ยนแปลง</value></data>
-  <data name="LyricsSearchControlSearch.Content" xml:space="preserve"><value>ค้นหา</value></data>
-  <data name="LyricsSearchControlSongInfoMapping.Text" xml:space="preserve"><value>การแมปข้อมูลเพลง</value></data>
+  <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>รีเซ็ตการแมป</value></data>
+  <data name="LyricsSearchControlSaveChanges.Content" xml:space="preserve"><value>บันทึกและใช้</value></data>
+  <data name="LyricsSearchControlSearch.Content" xml:space="preserve"><value>ค้นหาเนื้อเพลง</value></data>
+  <data name="LyricsSearchControlSongInfoMapping.Text" xml:space="preserve"><value>ข้อมูลเพลง</value></data>
   <data name="LyricsSearchControlTitle.Header" xml:space="preserve"><value>ชื่อเพลง</value></data>
   <data name="LyricsSearchControlWordByWord.Text" xml:space="preserve"><value>ทีละคำ</value></data>
-  <data name="LyricsSearchPageTitle" xml:space="preserve"><value>ค้นหาเนื้อเพลง – BetterLyrics</value></data>
+  <data name="LyricsSearchPageTitle" xml:space="preserve"><value>เพลงและเนื้อเพลง – BetterLyrics</value></data>
   <data name="LyricsSearchProviderEslrcFile" xml:space="preserve"><value>ไฟล์ .ESLRC ในเครื่อง</value></data>
   <data name="LyricsSearchProviderLocalLrcFile" xml:space="preserve"><value>ไฟล์ .LRC ในเครื่อง</value></data>
   <data name="LyricsSearchProviderLocalMusicFile" xml:space="preserve"><value>ไฟล์เพลงในเครื่อง</value></data>
@@ -786,7 +786,6 @@
   <data name="SettingsPagePlaybackNotFound.Text" xml:space="preserve"><value>ไม่พบแหล่งเล่นที่ตรวจจับได้</value></data>
   <data name="SettingsPagePlaybackSource.Header" xml:space="preserve"><value>แหล่งเล่น</value></data>
   <data name="SettingsPagePlaybackSourceID.Header" xml:space="preserve"><value>ID แหล่งเล่น</value></data>
-  <data name="SettingsPagePlaybackStatus.Header" xml:space="preserve"><value>แหล่งเล่นปัจจุบัน</value></data>
   <data name="SettingsPagePlayedOriginalText.Header" xml:space="preserve"><value>ต้นฉบับ (เล่นแล้ว)</value></data>
   <data name="SettingsPagePlayedStrokeFontColor.Header" xml:space="preserve"><value>เส้นขอบ (เล่นแล้ว)</value></data>
   <data name="SettingsPagePlayOrPauseSongHotKey.Header" xml:space="preserve"><value>ทางลัดเล่น/หยุดชั่วคราว</value></data>
@@ -808,7 +807,6 @@
   <data name="SettingsPageScrollEasing.Header" xml:space="preserve"><value>ประเภทแอนิเมชันเนื้อเพลง</value></data>
   <data name="SettingsPageScrollTopDelay.Header" xml:space="preserve"><value>ความล่าช้าของบรรทัดบนสุด</value></data>
   <data name="SettingsPageScrollTopDuration.Header" xml:space="preserve"><value>ระยะเวลาของบรรทัดบนสุด</value></data>
-  <data name="SettingsPageSearchResultStatus.Header" xml:space="preserve"><value>ผลการค้นหาเนื้อเพลงปัจจุบัน</value></data>
   <data name="SettingsPageServerTestButton.Content" xml:space="preserve"><value>ทดสอบเซิร์ฟเวอร์</value></data>
   <data name="SettingsPageServerTestFailedInfo" xml:space="preserve"><value>การทดสอบเซิร์ฟเวอร์ไม่สำเร็จ</value></data>
   <data name="SettingsPageServerTestSuccessInfo" xml:space="preserve"><value>การทดสอบเซิร์ฟเวอร์สำเร็จ</value></data>
@@ -829,7 +827,6 @@
   <data name="SettingsPageSongInfo.Text" xml:space="preserve"><value>ข้อมูลเพลง</value></data>
   <data name="SettingsPageSongInfoEffect.Text" xml:space="preserve"><value>เอฟเฟกต์ข้อมูลเพลง</value></data>
   <data name="SettingsPageSongInfoShadowAmount.Header" xml:space="preserve"><value>เงาของข้อมูลเพลง</value></data>
-  <data name="SettingsPageSongStatus.Header" xml:space="preserve"><value>เพลงปัจจุบัน</value></data>
   <data name="SettingsPageSongTitle.Header" xml:space="preserve"><value>ชื่อเพลง</value></data>
   <data name="SettingsPageSpectrumBreathingIntensity.Header" xml:space="preserve"><value>ความเข้มของการหายใจ</value></data>
   <data name="SettingsPageSpectrumBrethingEffect.Header" xml:space="preserve"><value>เอฟเฟกต์การหายใจ</value></data>
@@ -901,7 +898,7 @@
   <data name="SystemTrayLyrics.Text" xml:space="preserve"><value>เปิดหน้าต่างเนื้อเพลง</value></data>
   <data name="SystemTrayMusicGallery.Text" xml:space="preserve"><value>เปิดแกลเลอรีเพลง</value></data>
   <data name="SystemTrayRestart.Text" xml:space="preserve"><value>รีสตาร์ท</value></data>
-  <data name="SystemTraySearch.Text" xml:space="preserve"><value>หน้าต่างค้นหาเนื้อเพลง</value></data>
+  <data name="SystemTraySearch.Text" xml:space="preserve"><value>เพลงและเนื้อเพลง</value></data>
   <data name="SystemTraySettings.Text" xml:space="preserve"><value>เปิดการตั้งค่า</value></data>
   <data name="SystemTrayStats.Text" xml:space="preserve"><value>สถิติ</value></data>
   <data name="SystemTraySwitch.Text" xml:space="preserve"><value>ตัวสลับหน้าต่างเนื้อเพลง</value></data>
@@ -1271,4 +1268,21 @@
   <data name="EmptyQueueConfirmDescription" xml:space="preserve"><value>แทร็กทั้งหมดในคิวจะถูกลบและการเล่นจะหยุดลง</value></data>
   <data name="MediaFieldCorrectionResetConfirmTitle" xml:space="preserve"><value>คืนค่ากฎเริ่มต้นหรือไม่</value></data>
   <data name="MediaFieldCorrectionResetConfirmDescription" xml:space="preserve"><value>กฎที่คุณกำหนดเองจะถูกแทนที่ด้วยค่าเริ่มต้นที่มีมาในตัว</value></data>
+  <data name="SettingsPageLyricsOffsetAdvanceHotKey.Header" xml:space="preserve"><value>ปุ่มลัดเลื่อนเนื้อเพลงเร็วขึ้น</value></data>
+  <data name="SettingsPageLyricsOffsetDelayHotKey.Header" xml:space="preserve"><value>ปุ่มลัดเลื่อนเนื้อเพลงช้าลง</value></data>
+  <data name="LyricsOffsetToastTitle" xml:space="preserve"><value>ออฟเซตเนื้อเพลง</value></data>
+  <data name="LyricsOffsetToastAdvance" xml:space="preserve"><value>เนื้อเพลงเร็วขึ้น: {0} ms</value></data>
+  <data name="LyricsOffsetToastDelay" xml:space="preserve"><value>เนื้อเพลงช้าลง: {0} ms</value></data>
+  <data name="LyricsOffsetToastReset" xml:space="preserve"><value>รีเซ็ตออฟเซตเนื้อเพลงเป็น 0 แล้ว</value></data>
+  <data name="LyricsOffsetToastUnavailable" xml:space="preserve"><value>โปรดเล่นเพลงที่มีเนื้อเพลงซิงก์ก่อน</value></data>
+  <data name="LyricsSearchControlSourcesHeader.Text" xml:space="preserve"><value>แหล่งเนื้อเพลง</value></data>
+  <data name="LyricsSearchControlPreviewHeader.Text" xml:space="preserve"><value>ตัวอย่างเนื้อเพลง</value></data>
+  <data name="LyricsSearchControlOffset.Header" xml:space="preserve"><value>ออฟเซตเนื้อเพลง</value></data>
+  <data name="LyricsSearchControlOffset.Description" xml:space="preserve"><value>เป็นไปตามแหล่งเนื้อเพลงปัจจุบัน ค่าบวกแสดงเนื้อเพลงเร็วขึ้น และค่าลบแสดงเนื้อเพลงช้าลง การเปลี่ยนแปลงจะบันทึกอัตโนมัติ</value></data>
+  <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>เลือกเอง</value></data>
+  <data name="LyricsSearchControlSourceAuto.Text" xml:space="preserve"><value>อัตโนมัติ</value></data>
+  <data name="LyricsSearchControlSourcePureMusic.Text" xml:space="preserve"><value>เพลงบรรเลง</value></data>
+  <data name="SettingsPageLyricsSaveConfig.Header" xml:space="preserve"><value>การบันทึกเนื้อเพลง</value></data>
+  <data name="LyricsSearchControlLyricsDetails.Text" xml:space="preserve"><value>รายละเอียดเนื้อเพลง</value></data>
+  <data name="LyricsSearchControlSaveLyrics.Text" xml:space="preserve"><value>บันทึกเนื้อเพลง</value></data>
 </root>

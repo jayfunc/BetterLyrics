@@ -273,6 +273,26 @@
                                     </StackPanel>
                                 </controls:SettingsCard>
 
+                                <controls:SettingsCard x:Uid="SettingsPageLyricsOffsetAdvanceHotKey" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE70E;}">
+                                    <StackPanel
+                                        VerticalAlignment="Center"
+                                        Orientation="Horizontal"
+                                        Spacing="12">
+                                        <local:ShortcutTextBox IsShortcutEnabled="{x:Bind ViewModel.AppSettings.GeneralSettings.EnableLyricsOffsetAdvanceShortcut, Mode=OneWay}" Shortcut="{x:Bind ViewModel.AppSettings.GeneralSettings.LyricsOffsetAdvanceShortcut, Mode=TwoWay}" />
+                                        <ToggleSwitch IsOn="{x:Bind ViewModel.AppSettings.GeneralSettings.EnableLyricsOffsetAdvanceShortcut, Mode=TwoWay}" />
+                                    </StackPanel>
+                                </controls:SettingsCard>
+
+                                <controls:SettingsCard x:Uid="SettingsPageLyricsOffsetDelayHotKey" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE70D;}">
+                                    <StackPanel
+                                        VerticalAlignment="Center"
+                                        Orientation="Horizontal"
+                                        Spacing="12">
+                                        <local:ShortcutTextBox IsShortcutEnabled="{x:Bind ViewModel.AppSettings.GeneralSettings.EnableLyricsOffsetDelayShortcut, Mode=OneWay}" Shortcut="{x:Bind ViewModel.AppSettings.GeneralSettings.LyricsOffsetDelayShortcut, Mode=TwoWay}" />
+                                        <ToggleSwitch IsOn="{x:Bind ViewModel.AppSettings.GeneralSettings.EnableLyricsOffsetDelayShortcut, Mode=TwoWay}" />
+                                    </StackPanel>
+                                </controls:SettingsCard>
+
 
                             </StackPanel>
                         </controls:Case>

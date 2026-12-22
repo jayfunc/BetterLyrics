@@ -1,9 +1,11 @@
 using BetterLyrics.Core.Extensions;
 using BetterLyrics.Core.Interfaces.Services;
+using BetterLyrics.Core.Messages.Playback;
 using BetterLyrics.Core.Models.Lyrics;
 using BetterLyrics.Core.Models.Settings;
 using BetterLyrics.WinUI3.Extensions;
 using CommunityToolkit.Mvvm.DependencyInjection;
+using CommunityToolkit.Mvvm.Messaging;
 using Microsoft.UI;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -101,6 +103,7 @@ public sealed partial class LyricsCard : Control
 
     private IGsmtcService _gsmtcService;
     private readonly ISettingsService _settingsService;
+    private readonly ILyricsOffsetService _lyricsOffsetService;
 
     public IGsmtcService GsmtcSource
     {
@@ -202,6 +205,30 @@ public sealed partial class LyricsCard : Control
         DefaultStyleKey = typeof(LyricsCard);
         _settingsService = Ioc.Default.GetRequiredService<ISettingsService>();
         _gsmtcService = Ioc.Default.GetRequiredService<IGsmtcService>();
+        _lyricsOffsetService = Ioc.Default.GetRequiredService<ILyricsOffsetService>();
+
+        Loaded += LyricsCard_Loaded;
+        Unloaded += LyricsCard_Unloaded;
+    }
+
+    private void LyricsCard_Loaded(object sender, RoutedEventArgs e)
+    {
+        WeakReferenceMessenger.Default.Register<LyricsCard, LyricsOffsetChangedMessage>(this,
+            static (recipient, _) => recipient.UpdateActiveLineForOffset());
+    }
+
+    private void LyricsCard_Unloaded(object sender, RoutedEventArgs e)
+    {
+        WeakReferenceMessenger.Default.Unregister<LyricsOffsetChangedMessage>(this);
+    }
+
+    private void UpdateActiveLineForOffset()
+    {
+        if (LyricsLines == null) return;
+
+        UpdateActiveLine(PlaybackPosition +
+                         TimeSpan.FromMilliseconds(
+                             _gsmtcService.GetEffectiveLyricsOffsetMs(_lyricsOffsetService)));
     }
 
     private static void OnDependencyPropertyChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
@@ -215,9 +242,7 @@ public sealed partial class LyricsCard : Control
             else if (e.Property == PlaybackPositionProperty || e.Property == LyricsLinesProperty)
             {
                 if (card.LyricsLines != null)
-                    card.UpdateActiveLine(card.PlaybackPosition +
-                                          TimeSpan.FromMilliseconds(card._gsmtcService.CurrentMediaSourceProviderInfo
-                                              ?.PositionOffset ?? 0));
+                    card.UpdateActiveLineForOffset();
             }
             else if (e.Property == CoverAccentColorProperty)
             {

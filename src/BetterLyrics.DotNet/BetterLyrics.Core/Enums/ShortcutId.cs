@@ -8,5 +8,7 @@ public enum ShortcutId
     NextSong,
     PreviousSong,
     LyricsWindowRecordingToggle,
-    LyricsWindowScreenshot
+    LyricsWindowScreenshot,
+    LyricsOffsetAdvance,
+    LyricsOffsetDelay
 }

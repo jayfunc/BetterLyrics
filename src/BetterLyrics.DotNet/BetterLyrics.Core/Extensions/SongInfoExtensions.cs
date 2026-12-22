@@ -74,5 +74,18 @@ public static class SongInfoExtensions
             var bytes = sha256.ComputeHash(Encoding.UTF8.GetBytes(rawKey));
             return Convert.ToHexString(bytes);
         }
+
+        public string GetLyricsOffsetKey()
+        {
+            return $"{NormalizeKeyPart(songInfo.Title)}|{NormalizeKeyPart(songInfo.Artist)}|{NormalizeKeyPart(songInfo.Album)}";
+        }
+    }
+
+    private static string NormalizeKeyPart(string? value)
+    {
+        if (string.IsNullOrWhiteSpace(value)) return string.Empty;
+
+        return string.Join(' ', value.Trim().Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries))
+            .ToLowerInvariant();
     }
 }

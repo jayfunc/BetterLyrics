@@ -17,6 +17,7 @@ public partial class DatabaseService : IDatabaseService, IDisposable
     private LiteDatabase? _lyricsCacheDb;
     private LiteDatabase? _songSearchMapDb;
     private LiteDatabase? _playbackStateDb;
+    private LiteDatabase? _lyricsOffsetDb;
 
     public DatabaseService(ILogger<DatabaseService> logger)
     {
@@ -28,6 +29,7 @@ public partial class DatabaseService : IDatabaseService, IDisposable
     public LiteDatabase LyricsCacheDb => GetOrCreate(ref _lyricsCacheDb, PathHelper.LyricsCacheLiteDbPath);
     public LiteDatabase SongSearchMapDb => GetOrCreate(ref _songSearchMapDb, PathHelper.SongSearchMapLiteDbPath);
     public LiteDatabase PlaybackStateDb => GetOrCreate(ref _playbackStateDb, PathHelper.PlaybackStateLiteDbPath);
+    public LiteDatabase LyricsOffsetDb => GetOrCreate(ref _lyricsOffsetDb, PathHelper.LyricsOffsetLiteDbPath);
 
     public void Dispose()
     {
@@ -37,6 +39,7 @@ public partial class DatabaseService : IDatabaseService, IDisposable
         DisposeDb(ref _lyricsCacheDb);
         DisposeDb(ref _songSearchMapDb);
         DisposeDb(ref _playbackStateDb);
+        DisposeDb(ref _lyricsOffsetDb);
     }
 
     private LiteDatabase GetOrCreate(ref LiteDatabase? database, string path)

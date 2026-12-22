@@ -151,7 +151,7 @@
   <data name="AppSettingsControlGeneral.Text" xml:space="preserve"><value>النافذة</value></data>
   <data name="AppSettingsControlSystemTray.Text" xml:space="preserve"><value>منطقة الإشعارات</value></data>
   <data name="AppSettingsControlSystemTrayCallbackLyricsCardWindow.Content" xml:space="preserve"><value>بطاقة الكلمات</value></data>
-  <data name="AppSettingsControlSystemTrayCallbackLyricsSearchWindow.Content" xml:space="preserve"><value>نافذة البحث عن الكلمات</value></data>
+  <data name="AppSettingsControlSystemTrayCallbackLyricsSearchWindow.Content" xml:space="preserve"><value>نافذة الأغنية والكلمات</value></data>
   <data name="AppSettingsControlSystemTrayCallbackLyricsWindowSwitchWindow.Content" xml:space="preserve"><value>مبدّل نوافذ الكلمات</value></data>
   <data name="AppSettingsControlSystemTrayCallbackMusicGalleryWindow.Content" xml:space="preserve"><value>معرض الموسيقى</value></data>
   <data name="AppSettingsControlSystemTrayCallbackNone.Content" xml:space="preserve"><value>بلا</value></data>
@@ -318,7 +318,7 @@
   <data name="LyricsPageLanguageCode.Header" xml:space="preserve"><value>لغة الكلمات</value></data>
   <data name="LyricsPageLyricsCard.Text" xml:space="preserve"><value>بطاقة الكلمات</value></data>
   <data name="LyricsPageLyricsProviderPrefix.Header" xml:space="preserve"><value>مصدر الكلمات</value></data>
-  <data name="LyricsPageLyricsSearch.Text" xml:space="preserve"><value>البحث اليدوي عن الكلمات</value></data>
+  <data name="LyricsPageLyricsSearch.Text" xml:space="preserve"><value>الأغنية والكلمات</value></data>
   <data name="LyricsPageMatchPercentage.Header" xml:space="preserve"><value>نسبة التطابق</value></data>
   <data name="LyricsPagePositionOffsetHint.Header" xml:space="preserve"><value>يُعاد تعيينه إلى 0 عند تغيير الأغنية</value></data>
   <data name="LyricsPageSettings.Text" xml:space="preserve"><value>الإعدادات</value></data>
@@ -338,18 +338,18 @@
   <data name="LyricsSearchControlConvertToKanji.Text" xml:space="preserve"><value>تحويل الروماجي المحدّد إلى كانجي</value></data>
   <data name="LyricsSearchControlCopySearchLink.Content" xml:space="preserve"><value>نسخ رابط البحث</value></data>
   <data name="LyricsSearchControlDuration.Header" xml:space="preserve"><value>المدة</value></data>
-  <data name="LyricsSearchControlHelp.Text" xml:space="preserve"><value>* تسري التغييرات فورًا بعد الحفظ، وستُجلب كلمات الأغاني اللاحقة باستخدام معلومات الربط والكلمات المستهدفة. عند الوسم كمقطوعة موسيقية، تُستعاد مباشرةً كلمات عنصر نائب المقطوعات الموسيقية. تؤدي إعادة التعيين إلى استعادة طريقة جلب البيانات الأصلية.</value></data>
+  <data name="LyricsSearchControlHelp.Text" xml:space="preserve"><value>* يؤدي الحفظ إلى تطبيق معلومات الأغنية المربوطة ومصدر الكلمات المحدد وعلامة المقطوعة الموسيقية على الأغنية الحالية وإعادة تحميل الكلمات؛ وتُحفظ تغييرات إزاحة الكلمات تلقائيًا. تؤدي إعادة التعيين إلى حذف الربط المحفوظ واستعادة البحث التلقائي عن الكلمات.</value></data>
   <data name="LyricsSearchControlIgnoreCache.Header" xml:space="preserve"><value>تجاهل ذاكرة التخزين المؤقت عند البحث</value></data>
   <data name="LyricsSearchControlMappedAs.Text" xml:space="preserve"><value>مربوط بوصفه</value></data>
   <data name="LyricsSearchControlMarkAsPureMusic.Header" xml:space="preserve"><value>الوسم كمقطوعة موسيقية</value></data>
   <data name="LyricsSearchControlNotFound.Text" xml:space="preserve"><value>لم يُعثر عليه</value></data>
-  <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>إعادة تعيين</value></data>
-  <data name="LyricsSearchControlSaveChanges.Content" xml:space="preserve"><value>حفظ التغييرات</value></data>
-  <data name="LyricsSearchControlSearch.Content" xml:space="preserve"><value>بحث</value></data>
-  <data name="LyricsSearchControlSongInfoMapping.Text" xml:space="preserve"><value>ربط معلومات الأغنية</value></data>
+  <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>إعادة تعيين الربط</value></data>
+  <data name="LyricsSearchControlSaveChanges.Content" xml:space="preserve"><value>حفظ وتطبيق</value></data>
+  <data name="LyricsSearchControlSearch.Content" xml:space="preserve"><value>البحث عن الكلمات</value></data>
+  <data name="LyricsSearchControlSongInfoMapping.Text" xml:space="preserve"><value>معلومات الأغنية</value></data>
   <data name="LyricsSearchControlTitle.Header" xml:space="preserve"><value>العنوان</value></data>
   <data name="LyricsSearchControlWordByWord.Text" xml:space="preserve"><value>كلمة بكلمة</value></data>
-  <data name="LyricsSearchPageTitle" xml:space="preserve"><value>البحث عن الكلمات – BetterLyrics</value></data>
+  <data name="LyricsSearchPageTitle" xml:space="preserve"><value>الأغنية والكلمات – BetterLyrics</value></data>
   <data name="LyricsSearchProviderEslrcFile" xml:space="preserve"><value>ملف .ESLRC محلي</value></data>
   <data name="LyricsSearchProviderLocalLrcFile" xml:space="preserve"><value>ملف .LRC محلي</value></data>
   <data name="LyricsSearchProviderLocalMusicFile" xml:space="preserve"><value>ملف موسيقى محلي</value></data>
@@ -786,7 +786,6 @@
   <data name="SettingsPagePlaybackNotFound.Text" xml:space="preserve"><value>لم يُلتقط أي مصدر تشغيل</value></data>
   <data name="SettingsPagePlaybackSource.Header" xml:space="preserve"><value>مصدر التشغيل</value></data>
   <data name="SettingsPagePlaybackSourceID.Header" xml:space="preserve"><value>معرّف مصدر التشغيل</value></data>
-  <data name="SettingsPagePlaybackStatus.Header" xml:space="preserve"><value>مصدر التشغيل الحالي</value></data>
   <data name="SettingsPagePlayedOriginalText.Header" xml:space="preserve"><value>النص الأصلي (المُشغّل)</value></data>
   <data name="SettingsPagePlayedStrokeFontColor.Header" xml:space="preserve"><value>الحدّ (المُشغّل)</value></data>
   <data name="SettingsPagePlayOrPauseSongHotKey.Header" xml:space="preserve"><value>اختصار التشغيل/الإيقاف المؤقت</value></data>
@@ -808,7 +807,6 @@
   <data name="SettingsPageScrollEasing.Header" xml:space="preserve"><value>نوع حركة الكلمات</value></data>
   <data name="SettingsPageScrollTopDelay.Header" xml:space="preserve"><value>تأخير السطر العلوي</value></data>
   <data name="SettingsPageScrollTopDuration.Header" xml:space="preserve"><value>مدة السطر العلوي</value></data>
-  <data name="SettingsPageSearchResultStatus.Header" xml:space="preserve"><value>نتيجة البحث الحالية عن الكلمات</value></data>
   <data name="SettingsPageServerTestButton.Content" xml:space="preserve"><value>اختبار الخادم</value></data>
   <data name="SettingsPageServerTestFailedInfo" xml:space="preserve"><value>فشل اختبار الخادم</value></data>
   <data name="SettingsPageServerTestSuccessInfo" xml:space="preserve"><value>نجح اختبار الخادم</value></data>
@@ -829,7 +827,6 @@
   <data name="SettingsPageSongInfo.Text" xml:space="preserve"><value>معلومات الأغنية</value></data>
   <data name="SettingsPageSongInfoEffect.Text" xml:space="preserve"><value>تأثير معلومات الأغنية</value></data>
   <data name="SettingsPageSongInfoShadowAmount.Header" xml:space="preserve"><value>ظل معلومات الأغنية</value></data>
-  <data name="SettingsPageSongStatus.Header" xml:space="preserve"><value>الأغنية الحالية</value></data>
   <data name="SettingsPageSongTitle.Header" xml:space="preserve"><value>العنوان</value></data>
   <data name="SettingsPageSpectrumBreathingIntensity.Header" xml:space="preserve"><value>شدة التنفّس</value></data>
   <data name="SettingsPageSpectrumBrethingEffect.Header" xml:space="preserve"><value>تأثير التنفّس</value></data>
@@ -901,7 +898,7 @@
   <data name="SystemTrayLyrics.Text" xml:space="preserve"><value>فتح نافذة الكلمات</value></data>
   <data name="SystemTrayMusicGallery.Text" xml:space="preserve"><value>فتح معرض الموسيقى</value></data>
   <data name="SystemTrayRestart.Text" xml:space="preserve"><value>إعادة التشغيل</value></data>
-  <data name="SystemTraySearch.Text" xml:space="preserve"><value>نافذة البحث عن الكلمات</value></data>
+  <data name="SystemTraySearch.Text" xml:space="preserve"><value>الأغنية والكلمات</value></data>
   <data name="SystemTraySettings.Text" xml:space="preserve"><value>فتح الإعدادات</value></data>
   <data name="SystemTrayStats.Text" xml:space="preserve"><value>الإحصاءات</value></data>
   <data name="SystemTraySwitch.Text" xml:space="preserve"><value>مبدّل نوافذ الكلمات</value></data>
@@ -1271,4 +1268,21 @@
   <data name="EmptyQueueConfirmDescription" xml:space="preserve"><value>ستتم إزالة جميع المقطوعات من قائمة الانتظار وسيتوقف التشغيل.</value></data>
   <data name="MediaFieldCorrectionResetConfirmTitle" xml:space="preserve"><value>استعادة القواعد الافتراضية؟</value></data>
   <data name="MediaFieldCorrectionResetConfirmDescription" xml:space="preserve"><value>سيتم استبدال قواعدك المخصصة بالقواعد الافتراضية المضمنة.</value></data>
+  <data name="SettingsPageLyricsOffsetAdvanceHotKey.Header" xml:space="preserve"><value>اختصار تقديم الكلمات</value></data>
+  <data name="SettingsPageLyricsOffsetDelayHotKey.Header" xml:space="preserve"><value>اختصار تأخير الكلمات</value></data>
+  <data name="LyricsOffsetToastTitle" xml:space="preserve"><value>إزاحة الكلمات</value></data>
+  <data name="LyricsOffsetToastAdvance" xml:space="preserve"><value>تقديم الكلمات: {0} مللي ثانية</value></data>
+  <data name="LyricsOffsetToastDelay" xml:space="preserve"><value>تأخير الكلمات: {0} مللي ثانية</value></data>
+  <data name="LyricsOffsetToastReset" xml:space="preserve"><value>تمت إعادة إزاحة الكلمات إلى 0</value></data>
+  <data name="LyricsOffsetToastUnavailable" xml:space="preserve"><value>شغّل أغنية تحتوي على كلمات متزامنة أولًا.</value></data>
+  <data name="LyricsSearchControlSourcesHeader.Text" xml:space="preserve"><value>مصادر الكلمات</value></data>
+  <data name="LyricsSearchControlPreviewHeader.Text" xml:space="preserve"><value>معاينة الكلمات</value></data>
+  <data name="LyricsSearchControlOffset.Header" xml:space="preserve"><value>إزاحة الكلمات</value></data>
+  <data name="LyricsSearchControlOffset.Description" xml:space="preserve"><value>يتبع مصدر الكلمات الحالي. تُظهر القيم الموجبة الكلمات أبكر، وتؤخرها القيم السالبة؛ وتُحفظ التغييرات تلقائيًا.</value></data>
+  <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>يدوي</value></data>
+  <data name="LyricsSearchControlSourceAuto.Text" xml:space="preserve"><value>تلقائي</value></data>
+  <data name="LyricsSearchControlSourcePureMusic.Text" xml:space="preserve"><value>مقطوعة موسيقية</value></data>
+  <data name="SettingsPageLyricsSaveConfig.Header" xml:space="preserve"><value>حفظ الكلمات</value></data>
+  <data name="LyricsSearchControlLyricsDetails.Text" xml:space="preserve"><value>تفاصيل الكلمات</value></data>
+  <data name="LyricsSearchControlSaveLyrics.Text" xml:space="preserve"><value>حفظ الكلمات</value></data>
 </root>

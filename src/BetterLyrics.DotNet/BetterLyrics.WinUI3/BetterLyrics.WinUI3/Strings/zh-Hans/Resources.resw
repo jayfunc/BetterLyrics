@@ -151,7 +151,7 @@
   <data name="AppSettingsControlGeneral.Text" xml:space="preserve"><value>窗口</value></data>
   <data name="AppSettingsControlSystemTray.Text" xml:space="preserve"><value>系统托盘</value></data>
   <data name="AppSettingsControlSystemTrayCallbackLyricsCardWindow.Content" xml:space="preserve"><value>歌词卡片</value></data>
-  <data name="AppSettingsControlSystemTrayCallbackLyricsSearchWindow.Content" xml:space="preserve"><value>歌词搜索窗口</value></data>
+  <data name="AppSettingsControlSystemTrayCallbackLyricsSearchWindow.Content" xml:space="preserve"><value>歌曲与歌词窗口</value></data>
   <data name="AppSettingsControlSystemTrayCallbackLyricsWindowSwitchWindow.Content" xml:space="preserve"><value>歌词窗口切换器</value></data>
   <data name="AppSettingsControlSystemTrayCallbackMusicGalleryWindow.Content" xml:space="preserve"><value>音乐库</value></data>
   <data name="AppSettingsControlSystemTrayCallbackNone.Content" xml:space="preserve"><value>无</value></data>
@@ -318,7 +318,7 @@
   <data name="LyricsPageLanguageCode.Header" xml:space="preserve"><value>歌词语言</value></data>
   <data name="LyricsPageLyricsCard.Text" xml:space="preserve"><value>歌词卡片</value></data>
   <data name="LyricsPageLyricsProviderPrefix.Header" xml:space="preserve"><value>歌词来源</value></data>
-  <data name="LyricsPageLyricsSearch.Text" xml:space="preserve"><value>手动搜索歌词</value></data>
+  <data name="LyricsPageLyricsSearch.Text" xml:space="preserve"><value>歌曲与歌词</value></data>
   <data name="LyricsPageMatchPercentage.Header" xml:space="preserve"><value>匹配度</value></data>
   <data name="LyricsPagePositionOffsetHint.Header" xml:space="preserve"><value>切换歌曲时重置为 0</value></data>
   <data name="LyricsPageSettings.Text" xml:space="preserve"><value>设置</value></data>
@@ -338,18 +338,18 @@
   <data name="LyricsSearchControlConvertToKanji.Text" xml:space="preserve"><value>将所选罗马字转换为汉字</value></data>
   <data name="LyricsSearchControlCopySearchLink.Content" xml:space="preserve"><value>复制搜索链接</value></data>
   <data name="LyricsSearchControlDuration.Header" xml:space="preserve"><value>时长</value></data>
-  <data name="LyricsSearchControlHelp.Text" xml:space="preserve"><value>* 保存后立即生效，后续歌曲将使用映射信息与目标歌词获取；标记为纯音乐后将直接回退为纯音乐占位歌词。重置将恢复原始数据获取方式。</value></data>
+  <data name="LyricsSearchControlHelp.Text" xml:space="preserve"><value>* 保存后会将映射后的歌曲信息、所选歌词来源与纯音乐标记应用到当前歌曲并重新加载歌词；歌词偏移会自动保存。重置将删除已保存的映射并恢复自动获取歌词。</value></data>
   <data name="LyricsSearchControlIgnoreCache.Header" xml:space="preserve"><value>搜索时忽略缓存</value></data>
   <data name="LyricsSearchControlMappedAs.Text" xml:space="preserve"><value>映射为</value></data>
   <data name="LyricsSearchControlMarkAsPureMusic.Header" xml:space="preserve"><value>标记为纯音乐</value></data>
   <data name="LyricsSearchControlNotFound.Text" xml:space="preserve"><value>未找到</value></data>
-  <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>重置</value></data>
-  <data name="LyricsSearchControlSaveChanges.Content" xml:space="preserve"><value>保存更改</value></data>
-  <data name="LyricsSearchControlSearch.Content" xml:space="preserve"><value>搜索</value></data>
-  <data name="LyricsSearchControlSongInfoMapping.Text" xml:space="preserve"><value>歌曲信息映射</value></data>
+  <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>重置映射</value></data>
+  <data name="LyricsSearchControlSaveChanges.Content" xml:space="preserve"><value>保存并应用</value></data>
+  <data name="LyricsSearchControlSearch.Content" xml:space="preserve"><value>搜索歌词</value></data>
+  <data name="LyricsSearchControlSongInfoMapping.Text" xml:space="preserve"><value>歌曲信息</value></data>
   <data name="LyricsSearchControlTitle.Header" xml:space="preserve"><value>标题</value></data>
   <data name="LyricsSearchControlWordByWord.Text" xml:space="preserve"><value>逐字</value></data>
-  <data name="LyricsSearchPageTitle" xml:space="preserve"><value>歌词搜索 - BetterLyrics</value></data>
+  <data name="LyricsSearchPageTitle" xml:space="preserve"><value>歌曲与歌词 - BetterLyrics</value></data>
   <data name="LyricsSearchProviderEslrcFile" xml:space="preserve"><value>本地 .ESLRC 文件</value></data>
   <data name="LyricsSearchProviderLocalLrcFile" xml:space="preserve"><value>本地 .LRC 文件</value></data>
   <data name="LyricsSearchProviderLocalMusicFile" xml:space="preserve"><value>本地音乐文件</value></data>
@@ -786,7 +786,6 @@
   <data name="SettingsPagePlaybackNotFound.Text" xml:space="preserve"><value>未捕获到播放源</value></data>
   <data name="SettingsPagePlaybackSource.Header" xml:space="preserve"><value>播放源</value></data>
   <data name="SettingsPagePlaybackSourceID.Header" xml:space="preserve"><value>播放源 ID</value></data>
-  <data name="SettingsPagePlaybackStatus.Header" xml:space="preserve"><value>当前播放源</value></data>
   <data name="SettingsPagePlayedOriginalText.Header" xml:space="preserve"><value>原文（已播放）</value></data>
   <data name="SettingsPagePlayedStrokeFontColor.Header" xml:space="preserve"><value>描边（已播放）</value></data>
   <data name="SettingsPagePlayOrPauseSongHotKey.Header" xml:space="preserve"><value>播放/暂停快捷键</value></data>
@@ -808,7 +807,6 @@
   <data name="SettingsPageScrollEasing.Header" xml:space="preserve"><value>歌词动画类型</value></data>
   <data name="SettingsPageScrollTopDelay.Header" xml:space="preserve"><value>首行延迟</value></data>
   <data name="SettingsPageScrollTopDuration.Header" xml:space="preserve"><value>首行时长</value></data>
-  <data name="SettingsPageSearchResultStatus.Header" xml:space="preserve"><value>当前歌词搜索结果</value></data>
   <data name="SettingsPageServerTestButton.Content" xml:space="preserve"><value>测试服务器</value></data>
   <data name="SettingsPageServerTestFailedInfo" xml:space="preserve"><value>服务器测试失败</value></data>
   <data name="SettingsPageServerTestSuccessInfo" xml:space="preserve"><value>服务器测试成功</value></data>
@@ -829,7 +827,6 @@
   <data name="SettingsPageSongInfo.Text" xml:space="preserve"><value>歌曲信息</value></data>
   <data name="SettingsPageSongInfoEffect.Text" xml:space="preserve"><value>歌曲信息效果</value></data>
   <data name="SettingsPageSongInfoShadowAmount.Header" xml:space="preserve"><value>歌曲信息阴影</value></data>
-  <data name="SettingsPageSongStatus.Header" xml:space="preserve"><value>当前歌曲</value></data>
   <data name="SettingsPageSongTitle.Header" xml:space="preserve"><value>标题</value></data>
   <data name="SettingsPageSpectrumBreathingIntensity.Header" xml:space="preserve"><value>呼吸强度</value></data>
   <data name="SettingsPageSpectrumBrethingEffect.Header" xml:space="preserve"><value>呼吸效果</value></data>
@@ -901,7 +898,7 @@
   <data name="SystemTrayLyrics.Text" xml:space="preserve"><value>打开歌词窗口</value></data>
   <data name="SystemTrayMusicGallery.Text" xml:space="preserve"><value>打开音乐库</value></data>
   <data name="SystemTrayRestart.Text" xml:space="preserve"><value>重启</value></data>
-  <data name="SystemTraySearch.Text" xml:space="preserve"><value>歌词搜索窗口</value></data>
+  <data name="SystemTraySearch.Text" xml:space="preserve"><value>歌曲与歌词</value></data>
   <data name="SystemTraySettings.Text" xml:space="preserve"><value>打开设置</value></data>
   <data name="SystemTrayStats.Text" xml:space="preserve"><value>统计</value></data>
   <data name="SystemTraySwitch.Text" xml:space="preserve"><value>歌词窗口切换器</value></data>
@@ -1271,4 +1268,21 @@
   <data name="EmptyQueueConfirmDescription" xml:space="preserve"><value>队列中的所有歌曲将被移除，当前播放将停止。</value></data>
   <data name="MediaFieldCorrectionResetConfirmTitle" xml:space="preserve"><value>恢复默认规则？</value></data>
   <data name="MediaFieldCorrectionResetConfirmDescription" xml:space="preserve"><value>现有自定义规则将被替换为内置默认规则。</value></data>
+  <data name="SettingsPageLyricsOffsetAdvanceHotKey.Header" xml:space="preserve"><value>歌词提前快捷键</value></data>
+  <data name="SettingsPageLyricsOffsetDelayHotKey.Header" xml:space="preserve"><value>歌词延后快捷键</value></data>
+  <data name="LyricsOffsetToastTitle" xml:space="preserve"><value>歌词偏移</value></data>
+  <data name="LyricsOffsetToastAdvance" xml:space="preserve"><value>歌词提前：{0} 毫秒</value></data>
+  <data name="LyricsOffsetToastDelay" xml:space="preserve"><value>歌词延后：{0} 毫秒</value></data>
+  <data name="LyricsOffsetToastReset" xml:space="preserve"><value>歌词偏移已重置为 0</value></data>
+  <data name="LyricsOffsetToastUnavailable" xml:space="preserve"><value>请先播放带有同步歌词的歌曲。</value></data>
+  <data name="LyricsSearchControlSourcesHeader.Text" xml:space="preserve"><value>歌词来源</value></data>
+  <data name="LyricsSearchControlPreviewHeader.Text" xml:space="preserve"><value>歌词预览</value></data>
+  <data name="LyricsSearchControlOffset.Header" xml:space="preserve"><value>歌词偏移</value></data>
+  <data name="LyricsSearchControlOffset.Description" xml:space="preserve"><value>跟随当前歌词来源。正值让歌词提前显示，负值让歌词延后显示；修改会自动保存。</value></data>
+  <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>手动指定</value></data>
+  <data name="LyricsSearchControlSourceAuto.Text" xml:space="preserve"><value>自动获取</value></data>
+  <data name="LyricsSearchControlSourcePureMusic.Text" xml:space="preserve"><value>纯音乐</value></data>
+  <data name="SettingsPageLyricsSaveConfig.Header" xml:space="preserve"><value>歌词保存</value></data>
+  <data name="LyricsSearchControlLyricsDetails.Text" xml:space="preserve"><value>歌词详情</value></data>
+  <data name="LyricsSearchControlSaveLyrics.Text" xml:space="preserve"><value>保存歌词</value></data>
 </root>

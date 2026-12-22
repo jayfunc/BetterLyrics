@@ -200,11 +200,6 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
             Label = _localizationService.GetLocalizedString("SettingsPageIntegration/Text"),
             Section = PlaybackLibSettingsSection.Integration
         });
-        NavItems.Add(new PlaybackLibSettingsNavMenuItem
-        {
-            Label = _localizationService.GetLocalizedString("SettingsPageRealtimeStatus/Text"),
-            Section = PlaybackLibSettingsSection.RealtimeStatus
-        });
         SelectedNavItem = NavItems[0];
 
         foreach (var snippet in MediaFieldCorrectionPresets.Snippets)
@@ -992,6 +987,6 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
             : null;
 
         ShowConfigPanel(target);
-        SelectedNavItem = NavItems.FirstOrDefault(x => x.Section == message.TargetSection);
+        SelectedNavItem = NavItems.FirstOrDefault(x => x.Section == message.TargetSection) ?? NavItems[0];
     }
 }

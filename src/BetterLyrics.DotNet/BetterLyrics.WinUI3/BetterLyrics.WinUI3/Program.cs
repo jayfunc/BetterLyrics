@@ -311,6 +311,7 @@ public class Program
             .AddSingleton<IPlayHistoryService, PlayHistoryService>()
             .AddSingleton<IFileSystemService, FileSystemService>()
             .AddSingleton<ISongSearchMapService, SongSearchMapService>()
+            .AddSingleton<ILyricsOffsetService, LyricsOffsetService>()
             .AddSingleton<IPlaybackStateService, PlaybackStateService>()
 
             // 日志

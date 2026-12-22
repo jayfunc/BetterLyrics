@@ -53,6 +53,7 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
     IRecipient<CurrentPositionChangedMessage>,
     IRecipient<CurrentLyricsDataChangedMessage>,
     IRecipient<CurrentSongInfoChangedMessage>,
+    IRecipient<LyricsOffsetChangedMessage>,
     IRecipient<AlbumArtBytesChangedMessage>,
     IRecipient<NoLyricsFoundHandlingChangedMessage>,
     IRecipient<LyricsWindowPaletteChangedMessage>,
@@ -204,6 +205,7 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
     private readonly SongInfoRenderer _songInfoRenderer = new();
 
     private IGsmtcService _gsmtcService = Ioc.Default.GetRequiredService<IGsmtcService>();
+    private readonly ILyricsOffsetService _lyricsOffsetService = Ioc.Default.GetRequiredService<ILyricsOffsetService>();
 
     public IGsmtcService GsmtcSource
     {
@@ -313,6 +315,7 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
     private TimeSpan _songPosition;
 
     private TimeSpan _songPositionWithOffset;
+    private int _songLyricsOffsetMs;
     private readonly ISpoutTextureProvider _spoutHook = Ioc.Default.GetRequiredService<ISpoutTextureProvider>();
     private readonly INdiOutputProvider _ndiHook = Ioc.Default.GetRequiredService<INdiOutputProvider>();
     private (int Start, int End) _visibleRange;
@@ -1362,6 +1365,8 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
     {
         _uiDispatcherQueue = DispatcherQueue;
         EffectiveViewportChanged += OnEffectiveViewportChanged;
+
+        RefreshSongLyricsOffset();
 
         _lyricsWindowStatus?.PropertyChanged -= LyricsWindowStatus_PropertyChanged;
         _lyricsWindowStatus?.PropertyChanged += LyricsWindowStatus_PropertyChanged;
@@ -2591,7 +2596,15 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
     {
         _songPosition = position;
         _songPositionWithOffset = position +
-            TimeSpan.FromMilliseconds(_gsmtcService.CurrentMediaSourceProviderInfo?.PositionOffset ?? 0);
+            TimeSpan.FromMilliseconds(
+                (_gsmtcService.CurrentMediaSourceProviderInfo?.PositionOffset ?? 0) + _songLyricsOffsetMs);
+    }
+
+    private void RefreshSongLyricsOffset()
+    {
+        _songLyricsOffsetMs = _lyricsOffsetService.GetOffset(
+            _gsmtcService.CurrentSongInfo,
+            _gsmtcService.GetCurrentLyricsProvider());
     }
 
     private void ResetPlaybackState()
@@ -2880,6 +2893,8 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
 
     public void Receive(CurrentLyricsDataChangedMessage message)
     {
+        RefreshSongLyricsOffset();
+
         // 只有译文显示变化（翻译 / 音译开关等）时原地更新，保留当前歌词行与滚动位置
         if (message.IsPresentationChange)
         {
@@ -2910,12 +2925,19 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
 
     public void Receive(CurrentSongInfoChangedMessage message)
     {
+        _songLyricsOffsetMs = 0;
         ResetPlaybackState();
 
         _isGapListChanged = true;
 
         // 切歌后画布基准完全变化，上一首残留的滚轮偏移不再有意义
         RequestResetMouseScrollOffset();
+    }
+
+    public void Receive(LyricsOffsetChangedMessage message)
+    {
+        RefreshSongLyricsOffset();
+        ApplySongPosition(_songPosition);
     }
 
     public void Receive(CurrentPositionChangedMessage message)

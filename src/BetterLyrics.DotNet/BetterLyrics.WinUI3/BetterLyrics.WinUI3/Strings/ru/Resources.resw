@@ -151,7 +151,7 @@
   <data name="AppSettingsControlGeneral.Text" xml:space="preserve"><value>Окно</value></data>
   <data name="AppSettingsControlSystemTray.Text" xml:space="preserve"><value>Область уведомлений</value></data>
   <data name="AppSettingsControlSystemTrayCallbackLyricsCardWindow.Content" xml:space="preserve"><value>Карточка текста</value></data>
-  <data name="AppSettingsControlSystemTrayCallbackLyricsSearchWindow.Content" xml:space="preserve"><value>Окно поиска текстов</value></data>
+  <data name="AppSettingsControlSystemTrayCallbackLyricsSearchWindow.Content" xml:space="preserve"><value>Окно «Песня и текст»</value></data>
   <data name="AppSettingsControlSystemTrayCallbackLyricsWindowSwitchWindow.Content" xml:space="preserve"><value>Переключатель окон текста</value></data>
   <data name="AppSettingsControlSystemTrayCallbackMusicGalleryWindow.Content" xml:space="preserve"><value>Музыкальная галерея</value></data>
   <data name="AppSettingsControlSystemTrayCallbackNone.Content" xml:space="preserve"><value>Нет</value></data>
@@ -318,7 +318,7 @@
   <data name="LyricsPageLanguageCode.Header" xml:space="preserve"><value>Язык текста песни</value></data>
   <data name="LyricsPageLyricsCard.Text" xml:space="preserve"><value>Карточка текста</value></data>
   <data name="LyricsPageLyricsProviderPrefix.Header" xml:space="preserve"><value>Источник текста</value></data>
-  <data name="LyricsPageLyricsSearch.Text" xml:space="preserve"><value>Ручной поиск текста</value></data>
+  <data name="LyricsPageLyricsSearch.Text" xml:space="preserve"><value>Песня и текст</value></data>
   <data name="LyricsPageMatchPercentage.Header" xml:space="preserve"><value>Процент совпадения</value></data>
   <data name="LyricsPagePositionOffsetHint.Header" xml:space="preserve"><value>Сбрасывается на 0 при смене песни</value></data>
   <data name="LyricsPageSettings.Text" xml:space="preserve"><value>Параметры</value></data>
@@ -338,18 +338,18 @@
   <data name="LyricsSearchControlConvertToKanji.Text" xml:space="preserve"><value>Преобразовать выбранное ромадзи в кандзи</value></data>
   <data name="LyricsSearchControlCopySearchLink.Content" xml:space="preserve"><value>Копировать ссылку поиска</value></data>
   <data name="LyricsSearchControlDuration.Header" xml:space="preserve"><value>Длительность</value></data>
-  <data name="LyricsSearchControlHelp.Text" xml:space="preserve"><value>* Изменения вступают в силу сразу после сохранения, а тексты последующих песен будут загружаться с использованием сведений о сопоставлении и целевого текста. При отметке как инструментальной композиции сразу восстанавливается замещающий текст для инструментальных композиций. Сброс восстанавливает исходный способ получения данных.</value></data>
+  <data name="LyricsSearchControlHelp.Text" xml:space="preserve"><value>* При сохранении к текущей песне применяются сопоставленные сведения, выбранный источник текста и отметка об инструментальной композиции, после чего текст загружается заново; изменения смещения текста сохраняются автоматически. Сброс удаляет сохранённое сопоставление и восстанавливает автоматический поиск текста.</value></data>
   <data name="LyricsSearchControlIgnoreCache.Header" xml:space="preserve"><value>Игнорировать кэш при поиске</value></data>
   <data name="LyricsSearchControlMappedAs.Text" xml:space="preserve"><value>Сопоставлено как</value></data>
   <data name="LyricsSearchControlMarkAsPureMusic.Header" xml:space="preserve"><value>Отметить как инструментальную композицию</value></data>
   <data name="LyricsSearchControlNotFound.Text" xml:space="preserve"><value>Не найдено</value></data>
-  <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>Сбросить</value></data>
-  <data name="LyricsSearchControlSaveChanges.Content" xml:space="preserve"><value>Сохранить изменения</value></data>
-  <data name="LyricsSearchControlSearch.Content" xml:space="preserve"><value>Найти</value></data>
-  <data name="LyricsSearchControlSongInfoMapping.Text" xml:space="preserve"><value>Сопоставление сведений о песне</value></data>
+  <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>Сбросить сопоставление</value></data>
+  <data name="LyricsSearchControlSaveChanges.Content" xml:space="preserve"><value>Сохранить и применить</value></data>
+  <data name="LyricsSearchControlSearch.Content" xml:space="preserve"><value>Найти текст</value></data>
+  <data name="LyricsSearchControlSongInfoMapping.Text" xml:space="preserve"><value>Сведения о песне</value></data>
   <data name="LyricsSearchControlTitle.Header" xml:space="preserve"><value>Название</value></data>
   <data name="LyricsSearchControlWordByWord.Text" xml:space="preserve"><value>Пословно</value></data>
-  <data name="LyricsSearchPageTitle" xml:space="preserve"><value>Поиск текстов – BetterLyrics</value></data>
+  <data name="LyricsSearchPageTitle" xml:space="preserve"><value>Песня и текст – BetterLyrics</value></data>
   <data name="LyricsSearchProviderEslrcFile" xml:space="preserve"><value>Локальный файл .ESLRC</value></data>
   <data name="LyricsSearchProviderLocalLrcFile" xml:space="preserve"><value>Локальный файл .LRC</value></data>
   <data name="LyricsSearchProviderLocalMusicFile" xml:space="preserve"><value>Локальный музыкальный файл</value></data>
@@ -786,7 +786,6 @@
   <data name="SettingsPagePlaybackNotFound.Text" xml:space="preserve"><value>Источник воспроизведения не обнаружен</value></data>
   <data name="SettingsPagePlaybackSource.Header" xml:space="preserve"><value>Источник воспроизведения</value></data>
   <data name="SettingsPagePlaybackSourceID.Header" xml:space="preserve"><value>Идентификатор источника воспроизведения</value></data>
-  <data name="SettingsPagePlaybackStatus.Header" xml:space="preserve"><value>Текущий источник воспроизведения</value></data>
   <data name="SettingsPagePlayedOriginalText.Header" xml:space="preserve"><value>Оригинал (воспроизведён)</value></data>
   <data name="SettingsPagePlayedStrokeFontColor.Header" xml:space="preserve"><value>Обводка (воспроизведена)</value></data>
   <data name="SettingsPagePlayOrPauseSongHotKey.Header" xml:space="preserve"><value>Сочетание клавиш воспроизведения/паузы</value></data>
@@ -808,7 +807,6 @@
   <data name="SettingsPageScrollEasing.Header" xml:space="preserve"><value>Тип анимации текста</value></data>
   <data name="SettingsPageScrollTopDelay.Header" xml:space="preserve"><value>Задержка верхней строки</value></data>
   <data name="SettingsPageScrollTopDuration.Header" xml:space="preserve"><value>Длительность верхней строки</value></data>
-  <data name="SettingsPageSearchResultStatus.Header" xml:space="preserve"><value>Текущий результат поиска текста</value></data>
   <data name="SettingsPageServerTestButton.Content" xml:space="preserve"><value>Проверить сервер</value></data>
   <data name="SettingsPageServerTestFailedInfo" xml:space="preserve"><value>Проверка сервера не удалась</value></data>
   <data name="SettingsPageServerTestSuccessInfo" xml:space="preserve"><value>Проверка сервера выполнена успешно</value></data>
@@ -829,7 +827,6 @@
   <data name="SettingsPageSongInfo.Text" xml:space="preserve"><value>Сведения о песне</value></data>
   <data name="SettingsPageSongInfoEffect.Text" xml:space="preserve"><value>Эффект сведений о песне</value></data>
   <data name="SettingsPageSongInfoShadowAmount.Header" xml:space="preserve"><value>Тень сведений о песне</value></data>
-  <data name="SettingsPageSongStatus.Header" xml:space="preserve"><value>Текущая песня</value></data>
   <data name="SettingsPageSongTitle.Header" xml:space="preserve"><value>Название</value></data>
   <data name="SettingsPageSpectrumBreathingIntensity.Header" xml:space="preserve"><value>Интенсивность дыхания</value></data>
   <data name="SettingsPageSpectrumBrethingEffect.Header" xml:space="preserve"><value>Эффект дыхания</value></data>
@@ -901,7 +898,7 @@
   <data name="SystemTrayLyrics.Text" xml:space="preserve"><value>Открыть окно текста</value></data>
   <data name="SystemTrayMusicGallery.Text" xml:space="preserve"><value>Открыть музыкальную галерею</value></data>
   <data name="SystemTrayRestart.Text" xml:space="preserve"><value>Перезапустить</value></data>
-  <data name="SystemTraySearch.Text" xml:space="preserve"><value>Окно поиска текстов</value></data>
+  <data name="SystemTraySearch.Text" xml:space="preserve"><value>Песня и текст</value></data>
   <data name="SystemTraySettings.Text" xml:space="preserve"><value>Открыть параметры</value></data>
   <data name="SystemTrayStats.Text" xml:space="preserve"><value>Статистика</value></data>
   <data name="SystemTraySwitch.Text" xml:space="preserve"><value>Переключатель окон текста</value></data>
@@ -1271,4 +1268,21 @@
   <data name="EmptyQueueConfirmDescription" xml:space="preserve"><value>Все треки в очереди будут удалены, воспроизведение остановится.</value></data>
   <data name="MediaFieldCorrectionResetConfirmTitle" xml:space="preserve"><value>Восстановить правила по умолчанию?</value></data>
   <data name="MediaFieldCorrectionResetConfirmDescription" xml:space="preserve"><value>Ваши настраиваемые правила будут заменены встроенными по умолчанию.</value></data>
+  <data name="SettingsPageLyricsOffsetAdvanceHotKey.Header" xml:space="preserve"><value>Горячая клавиша «Текст раньше»</value></data>
+  <data name="SettingsPageLyricsOffsetDelayHotKey.Header" xml:space="preserve"><value>Горячая клавиша «Текст позже»</value></data>
+  <data name="LyricsOffsetToastTitle" xml:space="preserve"><value>Смещение текста</value></data>
+  <data name="LyricsOffsetToastAdvance" xml:space="preserve"><value>Текст раньше: {0} мс</value></data>
+  <data name="LyricsOffsetToastDelay" xml:space="preserve"><value>Текст позже: {0} мс</value></data>
+  <data name="LyricsOffsetToastReset" xml:space="preserve"><value>Смещение текста сброшено на 0</value></data>
+  <data name="LyricsOffsetToastUnavailable" xml:space="preserve"><value>Сначала включите трек с синхронизированным текстом.</value></data>
+  <data name="LyricsSearchControlSourcesHeader.Text" xml:space="preserve"><value>Источники текста</value></data>
+  <data name="LyricsSearchControlPreviewHeader.Text" xml:space="preserve"><value>Предпросмотр текста</value></data>
+  <data name="LyricsSearchControlOffset.Header" xml:space="preserve"><value>Смещение текста</value></data>
+  <data name="LyricsSearchControlOffset.Description" xml:space="preserve"><value>Соответствует текущему источнику текста. Положительные значения показывают текст раньше, отрицательные — позже; изменения сохраняются автоматически.</value></data>
+  <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>Вручную</value></data>
+  <data name="LyricsSearchControlSourceAuto.Text" xml:space="preserve"><value>Автоматически</value></data>
+  <data name="LyricsSearchControlSourcePureMusic.Text" xml:space="preserve"><value>Инструментальная композиция</value></data>
+  <data name="SettingsPageLyricsSaveConfig.Header" xml:space="preserve"><value>Сохранение текста</value></data>
+  <data name="LyricsSearchControlLyricsDetails.Text" xml:space="preserve"><value>Сведения о тексте</value></data>
+  <data name="LyricsSearchControlSaveLyrics.Text" xml:space="preserve"><value>Сохранить текст</value></data>
 </root>

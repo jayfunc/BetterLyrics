@@ -92,9 +92,7 @@
                                         <ListView.ItemTemplate>
                                             <DataTemplate x:DataType="settings:MediaSourceProviderInfo">
                                                 <Grid>
-                                                    <Grid
-                                                        Padding="12"
-                                                        ColumnSpacing="12">
+                                                    <Grid Padding="12" ColumnSpacing="12">
                                                         <Grid.ColumnDefinitions>
                                                             <ColumnDefinition Width="Auto" />
                                                             <ColumnDefinition Width="Auto" />
@@ -376,9 +374,7 @@
                                                         <ListView.ItemTemplate>
                                                             <DataTemplate x:DataType="settings:AlbumArtSearchProviderInfo">
                                                                 <Grid>
-                                                                    <controls:SettingsCard
-                                                                        Header="{Binding Provider, Converter={StaticResource AlbumArtSearchProviderToDisplayNameConverter}, Mode=OneWay}"
-                                                                        IsEnabled="{Binding IsReadAvailable, Mode=OneWay}">
+                                                                    <controls:SettingsCard Header="{Binding Provider, Converter={StaticResource AlbumArtSearchProviderToDisplayNameConverter}, Mode=OneWay}" IsEnabled="{Binding IsReadAvailable, Mode=OneWay}">
                                                                         <controls:SettingsCard.HeaderIcon>
                                                                             <FontIcon FontFamily="Segoe UI Symbol" Glyph="&#x283F;" />
                                                                         </controls:SettingsCard.HeaderIcon>
@@ -601,6 +597,46 @@
                                         Value="{x:Bind ViewModel.AppSettings.GeneralSettings.MaxAutoRetryCount, Mode=TwoWay}" />
                                 </controls:SettingsCard>
 
+                                <controls:SettingsExpander x:Uid="SettingsPageLyricsSaveConfig">
+                                    <controls:SettingsExpander.Items>
+                                        <controls:SettingsCard x:Uid="LyricsSaveConfigInSyllablesFormat">
+                                            <ToggleSwitch IsOn="{x:Bind ViewModel.AppSettings.LyricsSaveConfig.InSyllablesFormat, Mode=TwoWay}" />
+                                        </controls:SettingsCard>
+                                        <controls:SettingsCard x:Uid="LyricsSaveConfigIncludeTranslation">
+                                            <ToggleSwitch IsOn="{x:Bind ViewModel.AppSettings.LyricsSaveConfig.IncludeTranslation, Mode=TwoWay}" />
+                                        </controls:SettingsCard>
+                                        <controls:SettingsCard x:Uid="LyricsSaveConfigIncludeTransliteration">
+                                            <ToggleSwitch IsOn="{x:Bind ViewModel.AppSettings.LyricsSaveConfig.IncludeTransliteration, Mode=TwoWay}" />
+                                        </controls:SettingsCard>
+                                        <controls:SettingsCard x:Uid="LyricsSaveConfigInOneLine">
+                                            <ToggleSwitch IsOn="{x:Bind ViewModel.AppSettings.LyricsSaveConfig.InOneLine, Mode=TwoWay}" />
+                                        </controls:SettingsCard>
+                                        <controls:SettingsCard
+                                            x:Uid="LyricsSaveConfigFileNamePattern"
+                                            ContentAlignment="Left"
+                                            Header="File Name Pattern">
+                                            <local:FileNamePatternControl PatternText="{x:Bind ViewModel.AppSettings.LyricsSaveConfig.FileNamePattern, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                        </controls:SettingsCard>
+                                        <controls:SettingsCard x:Uid="LyricsSaveConfigFolder">
+                                            <Grid ColumnSpacing="6">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="*" />
+                                                </Grid.ColumnDefinitions>
+                                                <TextBox
+                                                    Grid.Column="0"
+                                                    IsReadOnly="True"
+                                                    Text="{x:Bind ViewModel.AppSettings.LyricsSaveConfig.SaveLocation, Mode=OneWay}"
+                                                    TextWrapping="Wrap" />
+                                                <Button
+                                                    x:Uid="RemoteServerConfigControlBrowse"
+                                                    Grid.Column="1"
+                                                    Click="BrowseLyricsSaveLocationButton_Click" />
+                                            </Grid>
+                                        </controls:SettingsCard>
+                                    </controls:SettingsExpander.Items>
+                                </controls:SettingsExpander>
+
                             </StackPanel>
                         </Grid>
                     </ScrollViewer>
@@ -804,136 +840,6 @@
                                     Message="USE AT YOUR OWN RISK"
                                     Severity="Warning" />
 
-
-                            </StackPanel>
-                        </Grid>
-                    </ScrollViewer>
-                </controls:Case>
-
-                <controls:Case Value="{x:Bind enums:PlaybackLibSettingsSection.RealtimeStatus}">
-                    <ScrollViewer Style="{StaticResource SettingsScrollViewerStyle}">
-                        <Grid Style="{StaticResource SettingsGridStyle}">
-                            <StackPanel Spacing="{StaticResource SettingsCardSpacing}">
-
-                                <!--  Realtime info  -->
-                                <!--<TextBlock x:Uid="SettingsPageRealtimeStatus" Style="{StaticResource SettingsSectionHeaderTextBlockStyle}" />-->
-
-                                <!--  Playback source info  -->
-                                <Expander
-                                    x:Uid="SettingsPagePlaybackStatus"
-                                    HorizontalAlignment="Stretch"
-                                    HorizontalContentAlignment="Left"
-                                    IsExpanded="True">
-                                    <StackPanel Spacing="6">
-                                        <local:PropertyRow x:Uid="SettingsPagePlaybackSource" behaviors:AppProperties.Aumid="{x:Bind ViewModel.GsmtcService.CurrentMediaSourceProviderInfo.Provider, FallbackValue=N/A, TargetNullValue=N/A, Mode=OneWay}" />
-                                        <local:PropertyRow x:Uid="SettingsPagePlaybackSourceID" Value="{x:Bind ViewModel.GsmtcService.CurrentMediaSourceProviderInfo.Provider, FallbackValue=N/A, TargetNullValue=N/A, Mode=OneWay}" />
-                                    </StackPanel>
-                                </Expander>
-
-                                <!--  Song info  -->
-                                <Expander
-                                    x:Uid="SettingsPageSongStatus"
-                                    HorizontalAlignment="Stretch"
-                                    HorizontalContentAlignment="Left"
-                                    IsExpanded="True">
-                                    <StackPanel Spacing="6">
-                                        <local:PropertyRow x:Uid="SettingsPageSongTitle" Value="{x:Bind ViewModel.GsmtcService.CurrentSongInfo.Title, TargetNullValue=N/A, Mode=OneWay}" />
-                                        <local:PropertyRow x:Uid="SettingsPageArtist" Value="{x:Bind ViewModel.GsmtcService.CurrentSongInfo.Artist, TargetNullValue=N/A, Mode=OneWay}" />
-                                        <local:PropertyRow x:Uid="SettingsPageAlbum" Value="{x:Bind ViewModel.GsmtcService.CurrentSongInfo.Album, TargetNullValue=N/A, Mode=OneWay}" />
-                                        <local:PropertyRow x:Uid="LyricsSearchControlDuration" Value="{x:Bind ViewModel.GsmtcService.CurrentSongInfo.DurationMs, TargetNullValue=N/A, Converter={StaticResource MillisecondsToFormattedTimeConverter}, Mode=OneWay}" />
-                                    </StackPanel>
-                                </Expander>
-
-                                <!--  Search result info  -->
-                                <Expander
-                                    x:Uid="SettingsPageSearchResultStatus"
-                                    HorizontalAlignment="Stretch"
-                                    HorizontalContentAlignment="Stretch"
-                                    IsExpanded="True">
-                                    <StackPanel Spacing="6">
-                                        <local:PropertyRow x:Uid="SettingsPageSongTitle" Value="{x:Bind ViewModel.GsmtcService.CurrentLyricsSearchResult.Title, TargetNullValue=N/A, FallbackValue=N/A, Mode=OneWay}" />
-                                        <local:PropertyRow x:Uid="SettingsPageArtist" Value="{x:Bind ViewModel.GsmtcService.CurrentLyricsSearchResult.Artist, TargetNullValue=N/A, FallbackValue=N/A, Mode=OneWay}" />
-                                        <local:PropertyRow x:Uid="SettingsPageAlbum" Value="{x:Bind ViewModel.GsmtcService.CurrentLyricsSearchResult.Album, TargetNullValue=N/A, FallbackValue=N/A, Mode=OneWay}" />
-                                        <local:PropertyRow x:Uid="LyricsSearchControlDuration" Value="{x:Bind ViewModel.GsmtcService.CurrentLyricsSearchResult.Duration, Converter={StaticResource SecondsToFormattedTimeConverter}, TargetNullValue=N/A, FallbackValue=N/A, Mode=OneWay}" />
-                                        <local:PropertyRow x:Uid="LyricsPageLanguageCode" Value="{x:Bind ViewModel.GsmtcService.CurrentLyricsData.LanguageTag, TargetNullValue=N/A, FallbackValue=N/A, Mode=OneWay, Converter={StaticResource LanguageTagToDisplayedNameConverter}}" />
-                                        <local:PropertyRow
-                                            x:Uid="LyricsPageLyricsProviderPrefix"
-                                            Link="{x:Bind ViewModel.GsmtcService.CurrentLyricsSearchResult.Reference, Mode=OneWay, Converter={StaticResource UriStringToDecodedAbsoluteUri}}"
-                                            ToolTipService.ToolTip="{x:Bind ViewModel.GsmtcService.CurrentLyricsSearchResult.Reference, TargetNullValue=N/A, Mode=OneWay, Converter={StaticResource UriStringToDecodedAbsoluteUri}}"
-                                            Value="{x:Bind ViewModel.GsmtcService.CurrentLyricsSearchResult.ProviderIfFound, TargetNullValue=N/A, FallbackValue=N/A, Mode=OneWay, Converter={StaticResource LyricsProviderToDisplayNameConverter}}" />
-                                        <local:PropertyRow x:Uid="LyricsPageTransliterationProviderPrefix" Value="{x:Bind ViewModel.GsmtcService.CurrentLyricsSearchResult.TransliterationProvider, TargetNullValue=N/A, FallbackValue=N/A, Mode=OneWay, Converter={StaticResource LyricsProviderToDisplayNameConverter}}" />
-                                        <local:PropertyRow x:Uid="LyricsPageTranslationProviderPrefix" Value="{x:Bind ViewModel.GsmtcService.CurrentLyricsSearchResult.TranslationProvider, TargetNullValue=N/A, FallbackValue=N/A, Mode=OneWay, Converter={StaticResource LyricsProviderToDisplayNameConverter}}" />
-                                        <local:PropertyRow
-                                            x:Uid="LyricsPageMatchPercentage"
-                                            Unit="%"
-                                            Value="{x:Bind ViewModel.GsmtcService.CurrentLyricsSearchResult.MatchPercentage, TargetNullValue=-, FallbackValue=-, Mode=OneWay}" />
-                                    </StackPanel>
-                                </Expander>
-
-                                <Grid ColumnSpacing="4">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition Width="Auto" />
-                                    </Grid.ColumnDefinitions>
-                                    <Button Grid.Column="1" Content="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, FontSize=16, Glyph=&#xE713;}">
-                                        <Button.Flyout>
-                                            <Flyout ShouldConstrainToRootBounds="False">
-                                                <Flyout.FlyoutPresenterStyle>
-                                                    <Style BasedOn="{StaticResource DefaultFlyoutPresenterStyle}" TargetType="FlyoutPresenter">
-                                                        <Setter Property="MaxWidth" Value="500" />
-                                                    </Style>
-                                                </Flyout.FlyoutPresenterStyle>
-                                                <StackPanel MaxWidth="500">
-                                                    <controls:SettingsCard x:Uid="LyricsSaveConfigInSyllablesFormat">
-                                                        <ToggleSwitch IsOn="{x:Bind ViewModel.AppSettings.LyricsSaveConfig.InSyllablesFormat, Mode=TwoWay}" />
-                                                    </controls:SettingsCard>
-                                                    <controls:SettingsCard x:Uid="LyricsSaveConfigIncludeTranslation">
-                                                        <ToggleSwitch IsOn="{x:Bind ViewModel.AppSettings.LyricsSaveConfig.IncludeTranslation, Mode=TwoWay}" />
-                                                    </controls:SettingsCard>
-                                                    <controls:SettingsCard x:Uid="LyricsSaveConfigIncludeTransliteration">
-                                                        <ToggleSwitch IsOn="{x:Bind ViewModel.AppSettings.LyricsSaveConfig.IncludeTransliteration, Mode=TwoWay}" />
-                                                    </controls:SettingsCard>
-                                                    <controls:SettingsCard x:Uid="LyricsSaveConfigInOneLine">
-                                                        <ToggleSwitch IsOn="{x:Bind ViewModel.AppSettings.LyricsSaveConfig.InOneLine, Mode=TwoWay}" />
-                                                    </controls:SettingsCard>
-                                                    <controls:SettingsCard
-                                                        x:Uid="LyricsSaveConfigFileNamePattern"
-                                                        ContentAlignment="Left"
-                                                        Header="File Name Pattern">
-                                                        <local:FileNamePatternControl PatternText="{x:Bind ViewModel.AppSettings.LyricsSaveConfig.FileNamePattern, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-                                                    </controls:SettingsCard>
-                                                    <controls:SettingsCard x:Uid="LyricsSaveConfigFolder">
-                                                        <Grid ColumnSpacing="6">
-                                                            <Grid.ColumnDefinitions>
-                                                                <ColumnDefinition Width="Auto" />
-                                                                <ColumnDefinition Width="*" />
-                                                            </Grid.ColumnDefinitions>
-                                                            <TextBox
-                                                                Grid.Column="0"
-                                                                IsReadOnly="True"
-                                                                Text="{x:Bind ViewModel.AppSettings.LyricsSaveConfig.SaveLocation, Mode=OneWay}"
-                                                                TextWrapping="Wrap" />
-                                                            <Button
-                                                                x:Uid="RemoteServerConfigControlBrowse"
-                                                                Grid.Column="1"
-                                                                Click="BrowseLyricsSaveLocationButton_Click" />
-                                                        </Grid>
-                                                    </controls:SettingsCard>
-                                                </StackPanel>
-                                            </Flyout>
-                                        </Button.Flyout>
-                                    </Button>
-                                    <!--  SaveLyricsButton  -->
-                                    <DropDownButton Grid.Column="2" Content="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, FontSize=16, Glyph=&#xE74E;}">
-                                        <DropDownButton.Flyout>
-                                            <MenuFlyout>
-                                                <MenuFlyoutItem x:Uid="PlaybackSettingsControlSaveLyricsAsLrc" Click="SaveLyricsAsLrcMenuFlyoutItem_Click" />
-                                                <MenuFlyoutItem x:Uid="PlaybackSettingsControlSaveLyricsAsTtml" Click="SaveLyricsAsTtmlMenuFlyoutItem_Click" />
-                                            </MenuFlyout>
-                                        </DropDownButton.Flyout>
-                                    </DropDownButton>
-                                </Grid>
 
                             </StackPanel>
                         </Grid>

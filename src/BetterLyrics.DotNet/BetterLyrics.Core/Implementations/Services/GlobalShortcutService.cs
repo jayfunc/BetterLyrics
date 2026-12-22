@@ -1,4 +1,6 @@
-﻿using BetterLyrics.Core.Enums;
+﻿using BetterLyrics.Core.Constants;
+using BetterLyrics.Core.Enums;
+using BetterLyrics.Core.Extensions;
 using BetterLyrics.Core.Interfaces.Providers;
 using BetterLyrics.Core.Interfaces.Services;
 using BetterLyrics.Core.Messages.AppSettings;
@@ -19,6 +21,9 @@ public class GlobalShortcutService : IGlobalShortcutService,
     private readonly IGsmtcService _gsmtcService;
     private readonly ILyricsWindowRecordingService _recordingService;
     private readonly ILyricsWindowScreenshotService _screenshotService;
+    private readonly ILyricsOffsetService _lyricsOffsetService;
+    private readonly ILocalizationService _localizationService;
+    private readonly IGlobalToastProvider _globalToastProvider;
     private readonly ILogger<GlobalShortcutService> _logger;
 
     public GlobalShortcutService(
@@ -28,6 +33,9 @@ public class GlobalShortcutService : IGlobalShortcutService,
         IGsmtcService gsmtcService,
         ILyricsWindowRecordingService recordingService,
         ILyricsWindowScreenshotService screenshotService,
+        ILyricsOffsetService lyricsOffsetService,
+        ILocalizationService localizationService,
+        IGlobalToastProvider globalToastProvider,
         ILogger<GlobalShortcutService> logger)
     {
         _shortcutProvider = shortcutProvider;
@@ -36,6 +44,9 @@ public class GlobalShortcutService : IGlobalShortcutService,
         _gsmtcService = gsmtcService;
         _recordingService = recordingService;
         _screenshotService = screenshotService;
+        _lyricsOffsetService = lyricsOffsetService;
+        _localizationService = localizationService;
+        _globalToastProvider = globalToastProvider;
         _logger = logger;
 
         WeakReferenceMessenger.Default.RegisterAll(this);
@@ -56,6 +67,8 @@ public class GlobalShortcutService : IGlobalShortcutService,
         UpdateLyricsWindowShowHideShortcut();
         UpdateLyricsWindowRecordingShortcut();
         UpdateLyricsWindowScreenshotShortcut();
+        UpdateLyricsOffsetAdvanceShortcut();
+        UpdateLyricsOffsetDelayShortcut();
     }
 
     private void LogShortcutUpdate(ShortcutId shortcutId, List<string> keys)
@@ -164,6 +177,65 @@ public class GlobalShortcutService : IGlobalShortcutService,
             _screenshotService.Capture
         );
     }
+    private void UpdateLyricsOffsetAdvanceShortcut()
+    {
+        var settings = _settingsService.AppSettings.GeneralSettings;
+        UpdateShortcut(
+            ShortcutId.LyricsOffsetAdvance,
+            settings.LyricsOffsetAdvanceShortcut,
+            settings.EnableLyricsOffsetAdvanceShortcut,
+            () => AdjustCurrentSongLyricsOffset(LyricsOffset.StepMs)
+        );
+    }
+    private void UpdateLyricsOffsetDelayShortcut()
+    {
+        var settings = _settingsService.AppSettings.GeneralSettings;
+        UpdateShortcut(
+            ShortcutId.LyricsOffsetDelay,
+            settings.LyricsOffsetDelayShortcut,
+            settings.EnableLyricsOffsetDelayShortcut,
+            () => AdjustCurrentSongLyricsOffset(-LyricsOffset.StepMs)
+        );
+    }
+    private void AdjustCurrentSongLyricsOffset(int deltaMs)
+    {
+        var songInfo = _gsmtcService.CurrentSongInfo;
+        var provider = _gsmtcService.GetCurrentLyricsProvider();
+
+        if (ReferenceEquals(songInfo, SongInfoExtensions.Placeholder) || provider == null)
+        {
+            _globalToastProvider.Show(
+                "LyricsOffsetToastTitle",
+                _localizationService.GetLocalizedString("LyricsOffsetToastUnavailable"),
+                MessageSeverity.Informational,
+                TimeSpan.FromSeconds(2));
+            return;
+        }
+
+        var currentOffset = _lyricsOffsetService.GetOffset(songInfo, provider);
+        var updatedOffset = _lyricsOffsetService.SetOffset(songInfo, provider, currentOffset + deltaMs);
+
+        string message;
+        if (updatedOffset == 0)
+        {
+            message = _localizationService.GetLocalizedString("LyricsOffsetToastReset");
+        }
+        else if (updatedOffset > 0)
+        {
+            message = string.Format(
+                _localizationService.GetLocalizedString("LyricsOffsetToastAdvance"),
+                Math.Abs(updatedOffset));
+        }
+        else
+        {
+            message = string.Format(
+                _localizationService.GetLocalizedString("LyricsOffsetToastDelay"),
+                Math.Abs(updatedOffset));
+        }
+
+        _globalToastProvider.Show("LyricsOffsetToastTitle", message, MessageSeverity.Informational,
+            TimeSpan.FromSeconds(2));
+    }
 
     public void Receive(GlobalShortcutChangedMessage message)
     {
@@ -189,6 +261,12 @@ public class GlobalShortcutService : IGlobalShortcutService,
                 break;
             case ShortcutId.LyricsWindowScreenshot:
                 UpdateLyricsWindowScreenshotShortcut();
+                break;
+            case ShortcutId.LyricsOffsetAdvance:
+                UpdateLyricsOffsetAdvanceShortcut();
+                break;
+            case ShortcutId.LyricsOffsetDelay:
+                UpdateLyricsOffsetDelayShortcut();
                 break;
         }
     }

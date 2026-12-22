@@ -46,4 +46,24 @@
         <ProjectReference Include="..\BetterLyrics.Sdk\BetterLyrics.Sdk.csproj" />
     </ItemGroup>
 
+    <!-- 本地直接构建（VS / dotnet build）时缺少被 gitignore 的 LastFM.cs，回退到 obj 中的占位常量；打包脚本生成真实凭据时优先使用 Constants/LastFM.cs -->
+    <PropertyGroup>
+        <LastFmConstantsFile>$(MSBuildProjectDirectory)/Constants/LastFM.cs</LastFmConstantsFile>
+        <LastFmPlaceholderFile>$(MSBuildProjectDirectory)/obj/$(Configuration)/$(TargetFramework)/LastFM.Placeholder.g.cs</LastFmPlaceholderFile>
+    </PropertyGroup>
+
+    <ItemGroup Condition="!Exists('$(LastFmConstantsFile)')">
+        <Compile Include="$(LastFmPlaceholderFile)" />
+    </ItemGroup>
+
+    <Target Name="GenerateLastFmPlaceholder" BeforeTargets="BeforeCompile" Condition="!Exists('$(LastFmConstantsFile)')">
+        <MakeDir Directories="$(MSBuildProjectDirectory)/obj/$(Configuration)/$(TargetFramework)" />
+        <WriteLinesToFile
+            Encoding="UTF-8"
+            File="$(LastFmPlaceholderFile)"
+            Lines="namespace BetterLyrics.Core.Constants%3B;    public static class LastFM;    {;        public const string ApiKey = &quot;Your api key here&quot;%3B;        public const string SharedSecret = &quot;Your shared secret here&quot;%3B;        public const string UnAuthUrl = &quot;https://www.last.fm/settings/applications&quot;%3B;        public const string SessionKeyCredentialKey = &quot;LastFMSessionKey&quot;%3B;    }"
+            Overwrite="true"
+            WriteOnlyWhenDifferent="true" />
+    </Target>
+
 </Project>

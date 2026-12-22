@@ -9,4 +9,5 @@ public interface IDatabaseService
     LiteDatabase LyricsCacheDb { get; }
     LiteDatabase SongSearchMapDb { get; }
     LiteDatabase PlaybackStateDb { get; }
+    LiteDatabase LyricsOffsetDb { get; }
 }

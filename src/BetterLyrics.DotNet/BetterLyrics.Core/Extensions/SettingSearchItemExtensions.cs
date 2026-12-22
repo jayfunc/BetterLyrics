@@ -41,6 +41,8 @@ public static class SettingSearchItemExtensions
         new SettingSearchItem { Uid = "SettingsPageNextSongHotKey/Header", Section = SettingsSection.App, Subsection = AppSettingsSection.Shortcut },
         new SettingSearchItem { Uid = "SettingsPagePreviousSongHotKey/Header", Section = SettingsSection.App, Subsection = AppSettingsSection.Shortcut },
         new SettingSearchItem { Uid = "SettingsPageLyricsWindowScreenshotHotKey/Header", Section = SettingsSection.App, Subsection = AppSettingsSection.Shortcut },
+        new SettingSearchItem { Uid = "SettingsPageLyricsOffsetAdvanceHotKey/Header", Section = SettingsSection.App, Subsection = AppSettingsSection.Shortcut },
+        new SettingSearchItem { Uid = "SettingsPageLyricsOffsetDelayHotKey/Header", Section = SettingsSection.App, Subsection = AppSettingsSection.Shortcut },
 
         // App apperance and behavior settings - System tray settings
 
@@ -116,6 +118,14 @@ public static class SettingSearchItemExtensions
         new SettingSearchItem { Uid = "SettingsPageLyricsFilter/Header", Section = SettingsSection.PlaybackLib, Subsection = PlaybackLibSettingsSection.LyricsProcessing },
         new SettingSearchItem { Uid = "SettingsPageLyricsAutoRetryCount/Header", Section = SettingsSection.PlaybackLib, Subsection = PlaybackLibSettingsSection.LyricsProcessing },
 
+        new SettingSearchItem { Uid = "SettingsPageLyricsSaveConfig/Header", Section = SettingsSection.PlaybackLib, Subsection = PlaybackLibSettingsSection.LyricsProcessing },
+        new SettingSearchItem { Uid = "LyricsSaveConfigInSyllablesFormat/Header", Section = SettingsSection.PlaybackLib, Subsection = PlaybackLibSettingsSection.LyricsProcessing, ParentUid = "SettingsPageLyricsSaveConfig/Header" },
+        new SettingSearchItem { Uid = "LyricsSaveConfigIncludeTranslation/Header", Section = SettingsSection.PlaybackLib, Subsection = PlaybackLibSettingsSection.LyricsProcessing, ParentUid = "SettingsPageLyricsSaveConfig/Header" },
+        new SettingSearchItem { Uid = "LyricsSaveConfigIncludeTransliteration/Header", Section = SettingsSection.PlaybackLib, Subsection = PlaybackLibSettingsSection.LyricsProcessing, ParentUid = "SettingsPageLyricsSaveConfig/Header" },
+        new SettingSearchItem { Uid = "LyricsSaveConfigInOneLine/Header", Section = SettingsSection.PlaybackLib, Subsection = PlaybackLibSettingsSection.LyricsProcessing, ParentUid = "SettingsPageLyricsSaveConfig/Header" },
+        new SettingSearchItem { Uid = "LyricsSaveConfigFileNamePattern/Header", Section = SettingsSection.PlaybackLib, Subsection = PlaybackLibSettingsSection.LyricsProcessing, ParentUid = "SettingsPageLyricsSaveConfig/Header" },
+        new SettingSearchItem { Uid = "LyricsSaveConfigFolder/Header", Section = SettingsSection.PlaybackLib, Subsection = PlaybackLibSettingsSection.LyricsProcessing, ParentUid = "SettingsPageLyricsSaveConfig/Header" },
+
         // Playback source and lyrics processing settings - Integration settings
         
         new SettingSearchItem { Uid = "SettingsPageLastFMUsername/Header", Section = SettingsSection.PlaybackLib, Subsection = PlaybackLibSettingsSection.Integration },
@@ -129,15 +139,6 @@ public static class SettingSearchItemExtensions
         new SettingSearchItem { Uid = "SettingsPageDiscordAlbumArtSource/Header", Section = SettingsSection.PlaybackLib, Subsection = PlaybackLibSettingsSection.Integration },
 
         new SettingSearchItem { Uid = "SettingsPageAmllTtmlDbBaseUrl/Header", Section = SettingsSection.PlaybackLib, Subsection = PlaybackLibSettingsSection.Integration },
-
-        // Playback source and lyrics processing settings - Realtime status settings
-
-        new SettingSearchItem { Uid = "LyricsSaveConfigInSyllablesFormat/Header", Section = SettingsSection.PlaybackLib, Subsection = PlaybackLibSettingsSection.RealtimeStatus },
-        new SettingSearchItem { Uid = "LyricsSaveConfigIncludeTranslation/Header", Section = SettingsSection.PlaybackLib, Subsection = PlaybackLibSettingsSection.RealtimeStatus },
-        new SettingSearchItem { Uid = "LyricsSaveConfigIncludeTransliteration/Header", Section = SettingsSection.PlaybackLib, Subsection = PlaybackLibSettingsSection.RealtimeStatus },
-        new SettingSearchItem { Uid = "LyricsSaveConfigInOneLine/Header", Section = SettingsSection.PlaybackLib, Subsection = PlaybackLibSettingsSection.RealtimeStatus },
-        new SettingSearchItem { Uid = "LyricsSaveConfigFileNamePattern/Header", Section = SettingsSection.PlaybackLib, Subsection = PlaybackLibSettingsSection.RealtimeStatus },
-        new SettingSearchItem { Uid = "LyricsSaveConfigFolder/Header", Section = SettingsSection.PlaybackLib, Subsection = PlaybackLibSettingsSection.RealtimeStatus },
 
         // Lyrics window manager settings
 

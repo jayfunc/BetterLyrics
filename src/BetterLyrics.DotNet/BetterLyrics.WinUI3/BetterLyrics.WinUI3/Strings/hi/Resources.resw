@@ -151,7 +151,7 @@
   <data name="AppSettingsControlGeneral.Text" xml:space="preserve"><value>विंडो</value></data>
   <data name="AppSettingsControlSystemTray.Text" xml:space="preserve"><value>सिस्टम ट्रे</value></data>
   <data name="AppSettingsControlSystemTrayCallbackLyricsCardWindow.Content" xml:space="preserve"><value>बोल कार्ड</value></data>
-  <data name="AppSettingsControlSystemTrayCallbackLyricsSearchWindow.Content" xml:space="preserve"><value>बोल खोज विंडो</value></data>
+  <data name="AppSettingsControlSystemTrayCallbackLyricsSearchWindow.Content" xml:space="preserve"><value>गाना और बोल विंडो</value></data>
   <data name="AppSettingsControlSystemTrayCallbackLyricsWindowSwitchWindow.Content" xml:space="preserve"><value>बोल विंडो स्विचर</value></data>
   <data name="AppSettingsControlSystemTrayCallbackMusicGalleryWindow.Content" xml:space="preserve"><value>संगीत गैलरी</value></data>
   <data name="AppSettingsControlSystemTrayCallbackNone.Content" xml:space="preserve"><value>कोई नहीं</value></data>
@@ -318,7 +318,7 @@
   <data name="LyricsPageLanguageCode.Header" xml:space="preserve"><value>बोल की भाषा</value></data>
   <data name="LyricsPageLyricsCard.Text" xml:space="preserve"><value>बोल कार्ड</value></data>
   <data name="LyricsPageLyricsProviderPrefix.Header" xml:space="preserve"><value>बोल स्रोत</value></data>
-  <data name="LyricsPageLyricsSearch.Text" xml:space="preserve"><value>बोल मैन्युअल रूप से खोजें</value></data>
+  <data name="LyricsPageLyricsSearch.Text" xml:space="preserve"><value>गाना और बोल</value></data>
   <data name="LyricsPageMatchPercentage.Header" xml:space="preserve"><value>मिलान प्रतिशत</value></data>
   <data name="LyricsPagePositionOffsetHint.Header" xml:space="preserve"><value>गाना बदलने पर 0 पर रीसेट होता है</value></data>
   <data name="LyricsPageSettings.Text" xml:space="preserve"><value>सेटिंग्स</value></data>
@@ -338,18 +338,18 @@
   <data name="LyricsSearchControlConvertToKanji.Text" xml:space="preserve"><value>चयनित रोमाजी को कांजी में बदलें</value></data>
   <data name="LyricsSearchControlCopySearchLink.Content" xml:space="preserve"><value>खोज लिंक कॉपी करें</value></data>
   <data name="LyricsSearchControlDuration.Header" xml:space="preserve"><value>अवधि</value></data>
-  <data name="LyricsSearchControlHelp.Text" xml:space="preserve"><value>* सहेजने के तुरंत बाद परिवर्तन प्रभावी हो जाते हैं, और आगे के गानों के बोल मैपिंग जानकारी तथा लक्षित बोल के माध्यम से प्राप्त किए जाएँगे। वाद्य के रूप में चिह्नित करने पर सीधे वाद्य प्लेसहोल्डर बोल पर लौट आया जाएगा। रीसेट करने पर मूल डेटा प्राप्ति विधि बहाल हो जाएगी।</value></data>
+  <data name="LyricsSearchControlHelp.Text" xml:space="preserve"><value>* सहेजने पर मैप की गई गाने की जानकारी, चयनित बोल स्रोत और वाद्य चिह्न वर्तमान गाने पर लागू होते हैं और बोल फिर से लोड होते हैं; बोल ऑफ़सेट के बदलाव अपने-आप सहेजे जाते हैं। रीसेट करने पर सहेजी गई मैपिंग हट जाती है और स्वचालित बोल खोज बहाल हो जाती है।</value></data>
   <data name="LyricsSearchControlIgnoreCache.Header" xml:space="preserve"><value>खोजते समय कैश अनदेखा करें</value></data>
   <data name="LyricsSearchControlMappedAs.Text" xml:space="preserve"><value>इस रूप में मैप किया गया</value></data>
   <data name="LyricsSearchControlMarkAsPureMusic.Header" xml:space="preserve"><value>वाद्य के रूप में चिह्नित करें</value></data>
   <data name="LyricsSearchControlNotFound.Text" xml:space="preserve"><value>नहीं मिला</value></data>
-  <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>रीसेट करें</value></data>
-  <data name="LyricsSearchControlSaveChanges.Content" xml:space="preserve"><value>परिवर्तन सहेजें</value></data>
-  <data name="LyricsSearchControlSearch.Content" xml:space="preserve"><value>खोजें</value></data>
-  <data name="LyricsSearchControlSongInfoMapping.Text" xml:space="preserve"><value>गाने की जानकारी की मैपिंग</value></data>
+  <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>मैपिंग रीसेट करें</value></data>
+  <data name="LyricsSearchControlSaveChanges.Content" xml:space="preserve"><value>सहेजें और लागू करें</value></data>
+  <data name="LyricsSearchControlSearch.Content" xml:space="preserve"><value>बोल खोजें</value></data>
+  <data name="LyricsSearchControlSongInfoMapping.Text" xml:space="preserve"><value>गाने की जानकारी</value></data>
   <data name="LyricsSearchControlTitle.Header" xml:space="preserve"><value>शीर्षक</value></data>
   <data name="LyricsSearchControlWordByWord.Text" xml:space="preserve"><value>शब्द-दर-शब्द</value></data>
-  <data name="LyricsSearchPageTitle" xml:space="preserve"><value>बोल खोज – BetterLyrics</value></data>
+  <data name="LyricsSearchPageTitle" xml:space="preserve"><value>गाना और बोल – BetterLyrics</value></data>
   <data name="LyricsSearchProviderEslrcFile" xml:space="preserve"><value>स्थानीय .ESLRC फ़ाइल</value></data>
   <data name="LyricsSearchProviderLocalLrcFile" xml:space="preserve"><value>स्थानीय .LRC फ़ाइल</value></data>
   <data name="LyricsSearchProviderLocalMusicFile" xml:space="preserve"><value>स्थानीय संगीत फ़ाइल</value></data>
@@ -786,7 +786,6 @@
   <data name="SettingsPagePlaybackNotFound.Text" xml:space="preserve"><value>कोई प्लेबैक स्रोत कैप्चर नहीं हुआ</value></data>
   <data name="SettingsPagePlaybackSource.Header" xml:space="preserve"><value>प्लेबैक स्रोत</value></data>
   <data name="SettingsPagePlaybackSourceID.Header" xml:space="preserve"><value>प्लेबैक स्रोत ID</value></data>
-  <data name="SettingsPagePlaybackStatus.Header" xml:space="preserve"><value>वर्तमान प्लेबैक स्रोत</value></data>
   <data name="SettingsPagePlayedOriginalText.Header" xml:space="preserve"><value>मूल (चलाया गया)</value></data>
   <data name="SettingsPagePlayedStrokeFontColor.Header" xml:space="preserve"><value>रूपरेखा (चलाई गई)</value></data>
   <data name="SettingsPagePlayOrPauseSongHotKey.Header" xml:space="preserve"><value>चलाएँ/रोकें शॉर्टकट</value></data>
@@ -808,7 +807,6 @@
   <data name="SettingsPageScrollEasing.Header" xml:space="preserve"><value>बोल एनिमेशन प्रकार</value></data>
   <data name="SettingsPageScrollTopDelay.Header" xml:space="preserve"><value>ऊपरी पंक्ति का विलंब</value></data>
   <data name="SettingsPageScrollTopDuration.Header" xml:space="preserve"><value>ऊपरी पंक्ति की अवधि</value></data>
-  <data name="SettingsPageSearchResultStatus.Header" xml:space="preserve"><value>वर्तमान बोल खोज परिणाम</value></data>
   <data name="SettingsPageServerTestButton.Content" xml:space="preserve"><value>सर्वर जाँचें</value></data>
   <data name="SettingsPageServerTestFailedInfo" xml:space="preserve"><value>सर्वर जाँच विफल</value></data>
   <data name="SettingsPageServerTestSuccessInfo" xml:space="preserve"><value>सर्वर जाँच सफल</value></data>
@@ -829,7 +827,6 @@
   <data name="SettingsPageSongInfo.Text" xml:space="preserve"><value>गाने की जानकारी</value></data>
   <data name="SettingsPageSongInfoEffect.Text" xml:space="preserve"><value>गाने की जानकारी का प्रभाव</value></data>
   <data name="SettingsPageSongInfoShadowAmount.Header" xml:space="preserve"><value>गाने की जानकारी की छाया</value></data>
-  <data name="SettingsPageSongStatus.Header" xml:space="preserve"><value>वर्तमान गाना</value></data>
   <data name="SettingsPageSongTitle.Header" xml:space="preserve"><value>शीर्षक</value></data>
   <data name="SettingsPageSpectrumBreathingIntensity.Header" xml:space="preserve"><value>साँस लेने की तीव्रता</value></data>
   <data name="SettingsPageSpectrumBrethingEffect.Header" xml:space="preserve"><value>साँस लेने का प्रभाव</value></data>
@@ -901,7 +898,7 @@
   <data name="SystemTrayLyrics.Text" xml:space="preserve"><value>बोल विंडो खोलें</value></data>
   <data name="SystemTrayMusicGallery.Text" xml:space="preserve"><value>संगीत गैलरी खोलें</value></data>
   <data name="SystemTrayRestart.Text" xml:space="preserve"><value>पुनः आरंभ करें</value></data>
-  <data name="SystemTraySearch.Text" xml:space="preserve"><value>बोल खोज विंडो</value></data>
+  <data name="SystemTraySearch.Text" xml:space="preserve"><value>गाना और बोल</value></data>
   <data name="SystemTraySettings.Text" xml:space="preserve"><value>सेटिंग्स खोलें</value></data>
   <data name="SystemTrayStats.Text" xml:space="preserve"><value>आँकड़े</value></data>
   <data name="SystemTraySwitch.Text" xml:space="preserve"><value>बोल विंडो स्विचर</value></data>
@@ -1271,4 +1268,21 @@
   <data name="EmptyQueueConfirmDescription" xml:space="preserve"><value>क्यू की सभी ट्रैक हटा दी जाएँगी और प्लेबैक रुक जाएगा।</value></data>
   <data name="MediaFieldCorrectionResetConfirmTitle" xml:space="preserve"><value>डिफ़ॉल्ट नियम पुनर्स्थापित करें?</value></data>
   <data name="MediaFieldCorrectionResetConfirmDescription" xml:space="preserve"><value>आपके कस्टम नियम अंतर्निहित डिफ़ॉल्ट से बदल दिए जाएँगे।</value></data>
+  <data name="SettingsPageLyricsOffsetAdvanceHotKey.Header" xml:space="preserve"><value>बोल जल्दी करने की हॉटकी</value></data>
+  <data name="SettingsPageLyricsOffsetDelayHotKey.Header" xml:space="preserve"><value>बोल देर से करने की हॉटकी</value></data>
+  <data name="LyricsOffsetToastTitle" xml:space="preserve"><value>बोल ऑफ़सेट</value></data>
+  <data name="LyricsOffsetToastAdvance" xml:space="preserve"><value>बोल जल्दी: {0} ms</value></data>
+  <data name="LyricsOffsetToastDelay" xml:space="preserve"><value>बोल देर से: {0} ms</value></data>
+  <data name="LyricsOffsetToastReset" xml:space="preserve"><value>बोल ऑफ़सेट 0 पर रीसेट हो गया</value></data>
+  <data name="LyricsOffsetToastUnavailable" xml:space="preserve"><value>पहले सिंक किए गए बोल वाला गाना चलाएँ।</value></data>
+  <data name="LyricsSearchControlSourcesHeader.Text" xml:space="preserve"><value>बोल स्रोत</value></data>
+  <data name="LyricsSearchControlPreviewHeader.Text" xml:space="preserve"><value>बोल पूर्वावलोकन</value></data>
+  <data name="LyricsSearchControlOffset.Header" xml:space="preserve"><value>बोल ऑफ़सेट</value></data>
+  <data name="LyricsSearchControlOffset.Description" xml:space="preserve"><value>वर्तमान बोल स्रोत का अनुसरण करता है। धनात्मक मान बोल को पहले और ऋणात्मक मान बोल को बाद में दिखाते हैं; बदलाव अपने-आप सहेजे जाते हैं।</value></data>
+  <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>मैन्युअल</value></data>
+  <data name="LyricsSearchControlSourceAuto.Text" xml:space="preserve"><value>स्वचालित</value></data>
+  <data name="LyricsSearchControlSourcePureMusic.Text" xml:space="preserve"><value>वाद्य</value></data>
+  <data name="SettingsPageLyricsSaveConfig.Header" xml:space="preserve"><value>बोल सहेजना</value></data>
+  <data name="LyricsSearchControlLyricsDetails.Text" xml:space="preserve"><value>बोल विवरण</value></data>
+  <data name="LyricsSearchControlSaveLyrics.Text" xml:space="preserve"><value>बोल सहेजें</value></data>
 </root>

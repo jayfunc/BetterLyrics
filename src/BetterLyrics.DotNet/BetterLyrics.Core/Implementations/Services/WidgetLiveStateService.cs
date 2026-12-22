@@ -1,11 +1,14 @@
 using BetterLyrics.Core.Constants;
+using BetterLyrics.Core.Enums;
 using BetterLyrics.Core.Extensions;
 using BetterLyrics.Core.Helpers;
 using BetterLyrics.Core.Helpers.Widget;
 using BetterLyrics.Core.Interfaces.Services;
+using BetterLyrics.Core.Messages.Playback;
 using BetterLyrics.Core.Models;
 using BetterLyrics.Core.Models.Lyrics;
 using BetterLyrics.Core.Models.Widget;
+using CommunityToolkit.Mvvm.Messaging;
 using Microsoft.Extensions.Logging;
 using System.ComponentModel;
 using System.IO.Pipes;
@@ -16,11 +19,12 @@ namespace BetterLyrics.Core.Implementations.Services;
 /// <summary>
 /// Singleton Service
 /// </summary>
-public partial class WidgetLiveStateService : IWidgetLiveStateService, IDisposable
+public partial class WidgetLiveStateService : IWidgetLiveStateService, IDisposable, IRecipient<LyricsOffsetChangedMessage>
 {
     private readonly IGsmtcService _gsmtcService;
     private readonly ISettingsService _settingsService;
     private readonly ILocalizationService _localizationService;
+    private readonly ILyricsOffsetService _lyricsOffsetService;
     private readonly ILogger<WidgetLiveStateService> _logger;
     private readonly Debouncer _debouncer = new();
     private readonly SemaphoreSlim _albumArtGate = new(1, 1);
@@ -39,11 +43,13 @@ public partial class WidgetLiveStateService : IWidgetLiveStateService, IDisposab
         IGsmtcService gsmtcService,
         ISettingsService settingsService,
         ILocalizationService localizationService,
+        ILyricsOffsetService lyricsOffsetService,
         ILogger<WidgetLiveStateService> logger)
     {
         _gsmtcService = gsmtcService;
         _settingsService = settingsService;
         _localizationService = localizationService;
+        _lyricsOffsetService = lyricsOffsetService;
         _logger = logger;
     }
 
@@ -58,6 +64,7 @@ public partial class WidgetLiveStateService : IWidgetLiveStateService, IDisposab
 
         _gsmtcService.PropertyChanged += OnGsmtcServicePropertyChanged;
         _settingsService.AppSettings.WidgetSettings.PropertyChanged += OnWidgetSettingsPropertyChanged;
+        WeakReferenceMessenger.Default.RegisterAll(this);
 
         PublishSnapshot(force: true);
         _ = UpdateAlbumArtAsync();
@@ -127,7 +134,8 @@ public partial class WidgetLiveStateService : IWidgetLiveStateService, IDisposab
         var lyricsData = _gsmtcService.CurrentLyricsData;
         var lines = lyricsData?.LyricsLines;
         var hasLyrics = lines is { Count: > 0 } && !ReferenceEquals(lyricsData, LyricsDataExtensions.NotFoundPlaceholder);
-        var positionMs = _gsmtcService.CurrentPosition.TotalMilliseconds;
+        var positionMs = _gsmtcService.CurrentPosition.TotalMilliseconds +
+                         _gsmtcService.GetEffectiveLyricsOffsetMs(_lyricsOffsetService);
 
         var secondPreviousLyricLine = string.Empty;
         var previousLyricLine = string.Empty;
@@ -353,10 +361,16 @@ public partial class WidgetLiveStateService : IWidgetLiveStateService, IDisposab
         }
     }
 
+    public void Receive(LyricsOffsetChangedMessage message)
+    {
+        _ = _debouncer.RunAsync(() => PublishSnapshot(force: false), 100);
+    }
+
     public void Dispose()
     {
         _gsmtcService.PropertyChanged -= OnGsmtcServicePropertyChanged;
         _settingsService.AppSettings.WidgetSettings.PropertyChanged -= OnWidgetSettingsPropertyChanged;
+        WeakReferenceMessenger.Default.UnregisterAll(this);
 
         lock (_publishGate)
         {

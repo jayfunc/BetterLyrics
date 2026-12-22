@@ -81,6 +81,18 @@ public partial class GeneralSettings : ObservableObject
     public partial List<string> LyricsWindowScreenshotShortcut { get; set; } = new() { "Ctrl", "Alt", "C" };
 
     [ObservableProperty]
+    public partial bool EnableLyricsOffsetAdvanceShortcut { get; set; } = true;
+
+    [ObservableProperty]
+    public partial List<string> LyricsOffsetAdvanceShortcut { get; set; } = new() { "Ctrl", "Alt", "PageUp" };
+
+    [ObservableProperty]
+    public partial bool EnableLyricsOffsetDelayShortcut { get; set; } = true;
+
+    [ObservableProperty]
+    public partial List<string> LyricsOffsetDelayShortcut { get; set; } = new() { "Ctrl", "Alt", "PageDown" };
+
+    [ObservableProperty]
     public partial bool MultiNowPlayingWindowMode { get; set; } = false;
 
     [ObservableProperty]
@@ -146,6 +158,12 @@ public partial class GeneralSettings : ObservableObject
     partial void OnLyricsWindowScreenshotShortcutChanged(List<string> value) =>
         WeakReferenceMessenger.Default.Send(new GlobalShortcutChangedMessage(ShortcutId.LyricsWindowScreenshot, value));
 
+    partial void OnLyricsOffsetAdvanceShortcutChanged(List<string> value) =>
+        WeakReferenceMessenger.Default.Send(new GlobalShortcutChangedMessage(ShortcutId.LyricsOffsetAdvance, value));
+
+    partial void OnLyricsOffsetDelayShortcutChanged(List<string> value) =>
+        WeakReferenceMessenger.Default.Send(new GlobalShortcutChangedMessage(ShortcutId.LyricsOffsetDelay, value));
+
     partial void OnEnableShowOrHideLyricsWindowShortcutChanged(bool value) =>
         WeakReferenceMessenger.Default.Send(new GlobalShortcutChangedMessage(ShortcutId.LyricsWindowShowOrHide, []));
 
@@ -166,6 +184,12 @@ public partial class GeneralSettings : ObservableObject
 
     partial void OnEnableLyricsWindowScreenshotShortcutChanged(bool value) =>
         WeakReferenceMessenger.Default.Send(new GlobalShortcutChangedMessage(ShortcutId.LyricsWindowScreenshot, []));
+
+    partial void OnEnableLyricsOffsetAdvanceShortcutChanged(bool value) =>
+        WeakReferenceMessenger.Default.Send(new GlobalShortcutChangedMessage(ShortcutId.LyricsOffsetAdvance, []));
+
+    partial void OnEnableLyricsOffsetDelayShortcutChanged(bool value) =>
+        WeakReferenceMessenger.Default.Send(new GlobalShortcutChangedMessage(ShortcutId.LyricsOffsetDelay, []));
 
     partial void OnMultiNowPlayingWindowModeChanged(bool value) =>
         WeakReferenceMessenger.Default.Send(new MultiNowPlayingWindowModeChangedMessage(value));

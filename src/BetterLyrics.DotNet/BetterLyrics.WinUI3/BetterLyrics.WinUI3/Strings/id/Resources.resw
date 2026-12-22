@@ -151,7 +151,7 @@
   <data name="AppSettingsControlGeneral.Text" xml:space="preserve"><value>Jendela</value></data>
   <data name="AppSettingsControlSystemTray.Text" xml:space="preserve"><value>Baki sistem</value></data>
   <data name="AppSettingsControlSystemTrayCallbackLyricsCardWindow.Content" xml:space="preserve"><value>Kartu lirik</value></data>
-  <data name="AppSettingsControlSystemTrayCallbackLyricsSearchWindow.Content" xml:space="preserve"><value>Jendela pencarian lirik</value></data>
+  <data name="AppSettingsControlSystemTrayCallbackLyricsSearchWindow.Content" xml:space="preserve"><value>Jendela Lagu &amp; Lirik</value></data>
   <data name="AppSettingsControlSystemTrayCallbackLyricsWindowSwitchWindow.Content" xml:space="preserve"><value>Pengalih jendela lirik</value></data>
   <data name="AppSettingsControlSystemTrayCallbackMusicGalleryWindow.Content" xml:space="preserve"><value>Galeri musik</value></data>
   <data name="AppSettingsControlSystemTrayCallbackNone.Content" xml:space="preserve"><value>Tidak ada</value></data>
@@ -318,7 +318,7 @@
   <data name="LyricsPageLanguageCode.Header" xml:space="preserve"><value>Bahasa lirik</value></data>
   <data name="LyricsPageLyricsCard.Text" xml:space="preserve"><value>Kartu lirik</value></data>
   <data name="LyricsPageLyricsProviderPrefix.Header" xml:space="preserve"><value>Sumber lirik</value></data>
-  <data name="LyricsPageLyricsSearch.Text" xml:space="preserve"><value>Pencarian lirik manual</value></data>
+  <data name="LyricsPageLyricsSearch.Text" xml:space="preserve"><value>Lagu &amp; Lirik</value></data>
   <data name="LyricsPageMatchPercentage.Header" xml:space="preserve"><value>Persentase kecocokan</value></data>
   <data name="LyricsPagePositionOffsetHint.Header" xml:space="preserve"><value>Disesuaikan ke 0 saat berganti lagu</value></data>
   <data name="LyricsPageSettings.Text" xml:space="preserve"><value>Pengaturan</value></data>
@@ -338,18 +338,18 @@
   <data name="LyricsSearchControlConvertToKanji.Text" xml:space="preserve"><value>Ubah romaji yang dipilih menjadi kanji</value></data>
   <data name="LyricsSearchControlCopySearchLink.Content" xml:space="preserve"><value>Salin tautan pencarian</value></data>
   <data name="LyricsSearchControlDuration.Header" xml:space="preserve"><value>Durasi</value></data>
-  <data name="LyricsSearchControlHelp.Text" xml:space="preserve"><value>* Perubahan berlaku segera setelah disimpan, dan lirik lagu berikutnya akan diambil menggunakan informasi pemetaan serta lirik target. Jika ditandai sebagai instrumental, lirik pengganti instrumental akan langsung dipulihkan. Pengaturan ulang akan memulihkan cara pengambilan data semula.</value></data>
+  <data name="LyricsSearchControlHelp.Text" xml:space="preserve"><value>* Menyimpan akan menerapkan informasi lagu yang dipetakan, sumber lirik yang dipilih, dan tanda instrumental ke lagu saat ini lalu memuat ulang lirik; perubahan offset lirik disimpan otomatis. Atur ulang menghapus pemetaan tersimpan dan memulihkan pencarian lirik otomatis.</value></data>
   <data name="LyricsSearchControlIgnoreCache.Header" xml:space="preserve"><value>Abaikan cache saat mencari</value></data>
   <data name="LyricsSearchControlMappedAs.Text" xml:space="preserve"><value>Dipetakan sebagai</value></data>
   <data name="LyricsSearchControlMarkAsPureMusic.Header" xml:space="preserve"><value>Tandai sebagai instrumental</value></data>
   <data name="LyricsSearchControlNotFound.Text" xml:space="preserve"><value>Tidak ditemukan</value></data>
-  <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>Atur ulang</value></data>
-  <data name="LyricsSearchControlSaveChanges.Content" xml:space="preserve"><value>Simpan perubahan</value></data>
-  <data name="LyricsSearchControlSearch.Content" xml:space="preserve"><value>Cari</value></data>
-  <data name="LyricsSearchControlSongInfoMapping.Text" xml:space="preserve"><value>Pemetaan informasi lagu</value></data>
+  <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>Atur ulang pemetaan</value></data>
+  <data name="LyricsSearchControlSaveChanges.Content" xml:space="preserve"><value>Simpan &amp; terapkan</value></data>
+  <data name="LyricsSearchControlSearch.Content" xml:space="preserve"><value>Cari lirik</value></data>
+  <data name="LyricsSearchControlSongInfoMapping.Text" xml:space="preserve"><value>Informasi lagu</value></data>
   <data name="LyricsSearchControlTitle.Header" xml:space="preserve"><value>Judul</value></data>
   <data name="LyricsSearchControlWordByWord.Text" xml:space="preserve"><value>Per kata</value></data>
-  <data name="LyricsSearchPageTitle" xml:space="preserve"><value>Pencarian Lirik – BetterLyrics</value></data>
+  <data name="LyricsSearchPageTitle" xml:space="preserve"><value>Lagu &amp; Lirik – BetterLyrics</value></data>
   <data name="LyricsSearchProviderEslrcFile" xml:space="preserve"><value>File .ESLRC lokal</value></data>
   <data name="LyricsSearchProviderLocalLrcFile" xml:space="preserve"><value>File .LRC lokal</value></data>
   <data name="LyricsSearchProviderLocalMusicFile" xml:space="preserve"><value>File musik lokal</value></data>
@@ -786,7 +786,6 @@
   <data name="SettingsPagePlaybackNotFound.Text" xml:space="preserve"><value>Tidak ada sumber pemutaran yang terdeteksi</value></data>
   <data name="SettingsPagePlaybackSource.Header" xml:space="preserve"><value>Sumber pemutaran</value></data>
   <data name="SettingsPagePlaybackSourceID.Header" xml:space="preserve"><value>ID sumber pemutaran</value></data>
-  <data name="SettingsPagePlaybackStatus.Header" xml:space="preserve"><value>Sumber pemutaran saat ini</value></data>
   <data name="SettingsPagePlayedOriginalText.Header" xml:space="preserve"><value>Asli (sudah diputar)</value></data>
   <data name="SettingsPagePlayedStrokeFontColor.Header" xml:space="preserve"><value>Garis tepi (sudah diputar)</value></data>
   <data name="SettingsPagePlayOrPauseSongHotKey.Header" xml:space="preserve"><value>Pintasan putar/jeda</value></data>
@@ -808,7 +807,6 @@
   <data name="SettingsPageScrollEasing.Header" xml:space="preserve"><value>Jenis animasi lirik</value></data>
   <data name="SettingsPageScrollTopDelay.Header" xml:space="preserve"><value>Penundaan baris atas</value></data>
   <data name="SettingsPageScrollTopDuration.Header" xml:space="preserve"><value>Durasi baris atas</value></data>
-  <data name="SettingsPageSearchResultStatus.Header" xml:space="preserve"><value>Hasil pencarian lirik saat ini</value></data>
   <data name="SettingsPageServerTestButton.Content" xml:space="preserve"><value>Uji server</value></data>
   <data name="SettingsPageServerTestFailedInfo" xml:space="preserve"><value>Uji server gagal</value></data>
   <data name="SettingsPageServerTestSuccessInfo" xml:space="preserve"><value>Uji server berhasil</value></data>
@@ -829,7 +827,6 @@
   <data name="SettingsPageSongInfo.Text" xml:space="preserve"><value>Informasi lagu</value></data>
   <data name="SettingsPageSongInfoEffect.Text" xml:space="preserve"><value>Efek informasi lagu</value></data>
   <data name="SettingsPageSongInfoShadowAmount.Header" xml:space="preserve"><value>Bayangan info lagu</value></data>
-  <data name="SettingsPageSongStatus.Header" xml:space="preserve"><value>Lagu saat ini</value></data>
   <data name="SettingsPageSongTitle.Header" xml:space="preserve"><value>Judul</value></data>
   <data name="SettingsPageSpectrumBreathingIntensity.Header" xml:space="preserve"><value>Intensitas bernapas</value></data>
   <data name="SettingsPageSpectrumBrethingEffect.Header" xml:space="preserve"><value>Efek bernapas</value></data>
@@ -901,7 +898,7 @@
   <data name="SystemTrayLyrics.Text" xml:space="preserve"><value>Buka jendela lirik</value></data>
   <data name="SystemTrayMusicGallery.Text" xml:space="preserve"><value>Buka galeri musik</value></data>
   <data name="SystemTrayRestart.Text" xml:space="preserve"><value>Mulai ulang</value></data>
-  <data name="SystemTraySearch.Text" xml:space="preserve"><value>Jendela pencarian lirik</value></data>
+  <data name="SystemTraySearch.Text" xml:space="preserve"><value>Lagu &amp; Lirik</value></data>
   <data name="SystemTraySettings.Text" xml:space="preserve"><value>Buka pengaturan</value></data>
   <data name="SystemTrayStats.Text" xml:space="preserve"><value>Statistik</value></data>
   <data name="SystemTraySwitch.Text" xml:space="preserve"><value>Pengalih jendela lirik</value></data>
@@ -1271,4 +1268,21 @@
   <data name="EmptyQueueConfirmDescription" xml:space="preserve"><value>Semua trek dalam antrean akan dihapus dan pemutaran akan berhenti.</value></data>
   <data name="MediaFieldCorrectionResetConfirmTitle" xml:space="preserve"><value>Pulihkan aturan default?</value></data>
   <data name="MediaFieldCorrectionResetConfirmDescription" xml:space="preserve"><value>Aturan kustom Anda akan diganti dengan default bawaan.</value></data>
+  <data name="SettingsPageLyricsOffsetAdvanceHotKey.Header" xml:space="preserve"><value>Pintasan lirik lebih awal</value></data>
+  <data name="SettingsPageLyricsOffsetDelayHotKey.Header" xml:space="preserve"><value>Pintasan lirik lebih lambat</value></data>
+  <data name="LyricsOffsetToastTitle" xml:space="preserve"><value>Offset lirik</value></data>
+  <data name="LyricsOffsetToastAdvance" xml:space="preserve"><value>Lirik lebih awal: {0} ms</value></data>
+  <data name="LyricsOffsetToastDelay" xml:space="preserve"><value>Lirik lebih lambat: {0} ms</value></data>
+  <data name="LyricsOffsetToastReset" xml:space="preserve"><value>Offset lirik diatur ulang ke 0</value></data>
+  <data name="LyricsOffsetToastUnavailable" xml:space="preserve"><value>Putar lagu dengan lirik tersinkron terlebih dahulu.</value></data>
+  <data name="LyricsSearchControlSourcesHeader.Text" xml:space="preserve"><value>Sumber lirik</value></data>
+  <data name="LyricsSearchControlPreviewHeader.Text" xml:space="preserve"><value>Pratinjau lirik</value></data>
+  <data name="LyricsSearchControlOffset.Header" xml:space="preserve"><value>Offset lirik</value></data>
+  <data name="LyricsSearchControlOffset.Description" xml:space="preserve"><value>Mengikuti sumber lirik saat ini. Nilai positif menampilkan lirik lebih awal dan nilai negatif lebih lambat; perubahan disimpan otomatis.</value></data>
+  <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>Manual</value></data>
+  <data name="LyricsSearchControlSourceAuto.Text" xml:space="preserve"><value>Otomatis</value></data>
+  <data name="LyricsSearchControlSourcePureMusic.Text" xml:space="preserve"><value>Instrumental</value></data>
+  <data name="SettingsPageLyricsSaveConfig.Header" xml:space="preserve"><value>Penyimpanan lirik</value></data>
+  <data name="LyricsSearchControlLyricsDetails.Text" xml:space="preserve"><value>Detail lirik</value></data>
+  <data name="LyricsSearchControlSaveLyrics.Text" xml:space="preserve"><value>Simpan lirik</value></data>
 </root>

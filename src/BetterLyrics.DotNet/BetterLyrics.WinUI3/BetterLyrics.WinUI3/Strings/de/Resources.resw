@@ -151,7 +151,7 @@
   <data name="AppSettingsControlGeneral.Text" xml:space="preserve"><value>Fenster</value></data>
   <data name="AppSettingsControlSystemTray.Text" xml:space="preserve"><value>Infobereich</value></data>
   <data name="AppSettingsControlSystemTrayCallbackLyricsCardWindow.Content" xml:space="preserve"><value>Songtextkarte</value></data>
-  <data name="AppSettingsControlSystemTrayCallbackLyricsSearchWindow.Content" xml:space="preserve"><value>Songtextsuche</value></data>
+  <data name="AppSettingsControlSystemTrayCallbackLyricsSearchWindow.Content" xml:space="preserve"><value>Fenster für Titel und Songtext</value></data>
   <data name="AppSettingsControlSystemTrayCallbackLyricsWindowSwitchWindow.Content" xml:space="preserve"><value>Songtextfenster-Wechsler</value></data>
   <data name="AppSettingsControlSystemTrayCallbackMusicGalleryWindow.Content" xml:space="preserve"><value>Musikgalerie</value></data>
   <data name="AppSettingsControlSystemTrayCallbackNone.Content" xml:space="preserve"><value>Keine</value></data>
@@ -318,7 +318,7 @@
   <data name="LyricsPageLanguageCode.Header" xml:space="preserve"><value>Sprache des Songtexts</value></data>
   <data name="LyricsPageLyricsCard.Text" xml:space="preserve"><value>Songtextkarte</value></data>
   <data name="LyricsPageLyricsProviderPrefix.Header" xml:space="preserve"><value>Songtextquelle</value></data>
-  <data name="LyricsPageLyricsSearch.Text" xml:space="preserve"><value>Manuelle Songtextsuche</value></data>
+  <data name="LyricsPageLyricsSearch.Text" xml:space="preserve"><value>Titel und Songtext</value></data>
   <data name="LyricsPageMatchPercentage.Header" xml:space="preserve"><value>Übereinstimmung</value></data>
   <data name="LyricsPagePositionOffsetHint.Header" xml:space="preserve"><value>Wird beim Wechsel des Titels auf 0 zurückgesetzt</value></data>
   <data name="LyricsPageSettings.Text" xml:space="preserve"><value>Einstellungen</value></data>
@@ -338,18 +338,18 @@
   <data name="LyricsSearchControlConvertToKanji.Text" xml:space="preserve"><value>Ausgewählte Romaji in Kanji umwandeln</value></data>
   <data name="LyricsSearchControlCopySearchLink.Content" xml:space="preserve"><value>Suchlink kopieren</value></data>
   <data name="LyricsSearchControlDuration.Header" xml:space="preserve"><value>Dauer</value></data>
-  <data name="LyricsSearchControlHelp.Text" xml:space="preserve"><value>* Änderungen werden nach dem Speichern sofort wirksam; für nachfolgende Titel werden die Zuordnungsinformationen und der Ziel-Songtext verwendet. Bei der Markierung als Instrumental wird unmittelbar auf den Platzhalter-Songtext für Instrumentalstücke zurückgegriffen. Ein Zurücksetzen stellt die ursprüngliche Datenabfrage wieder her.</value></data>
+  <data name="LyricsSearchControlHelp.Text" xml:space="preserve"><value>* Nach dem Speichern werden die zugeordneten Titelinformationen, die ausgewählte Songtextquelle und die Instrumental-Markierung auf den aktuellen Titel angewendet und der Songtext neu geladen; Änderungen am Textoffset werden automatisch gespeichert. Zurücksetzen entfernt die gespeicherte Zuordnung und stellt die automatische Songtextsuche wieder her.</value></data>
   <data name="LyricsSearchControlIgnoreCache.Header" xml:space="preserve"><value>Cache bei der Suche ignorieren</value></data>
   <data name="LyricsSearchControlMappedAs.Text" xml:space="preserve"><value>Zugeordnet als</value></data>
   <data name="LyricsSearchControlMarkAsPureMusic.Header" xml:space="preserve"><value>Als Instrumental markieren</value></data>
   <data name="LyricsSearchControlNotFound.Text" xml:space="preserve"><value>Nicht gefunden</value></data>
-  <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>Zurücksetzen</value></data>
-  <data name="LyricsSearchControlSaveChanges.Content" xml:space="preserve"><value>Änderungen speichern</value></data>
-  <data name="LyricsSearchControlSearch.Content" xml:space="preserve"><value>Suchen</value></data>
-  <data name="LyricsSearchControlSongInfoMapping.Text" xml:space="preserve"><value>Zuordnung der Titelinformationen</value></data>
+  <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>Zuordnung zurücksetzen</value></data>
+  <data name="LyricsSearchControlSaveChanges.Content" xml:space="preserve"><value>Speichern und anwenden</value></data>
+  <data name="LyricsSearchControlSearch.Content" xml:space="preserve"><value>Songtext suchen</value></data>
+  <data name="LyricsSearchControlSongInfoMapping.Text" xml:space="preserve"><value>Titelinformationen</value></data>
   <data name="LyricsSearchControlTitle.Header" xml:space="preserve"><value>Titel</value></data>
   <data name="LyricsSearchControlWordByWord.Text" xml:space="preserve"><value>Wortweise</value></data>
-  <data name="LyricsSearchPageTitle" xml:space="preserve"><value>Songtextsuche – BetterLyrics</value></data>
+  <data name="LyricsSearchPageTitle" xml:space="preserve"><value>Titel und Songtext – BetterLyrics</value></data>
   <data name="LyricsSearchProviderEslrcFile" xml:space="preserve"><value>Lokale .ESLRC-Datei</value></data>
   <data name="LyricsSearchProviderLocalLrcFile" xml:space="preserve"><value>Lokale .LRC-Datei</value></data>
   <data name="LyricsSearchProviderLocalMusicFile" xml:space="preserve"><value>Lokale Musikdatei</value></data>
@@ -786,7 +786,6 @@
   <data name="SettingsPagePlaybackNotFound.Text" xml:space="preserve"><value>Keine erfasste Wiedergabequelle</value></data>
   <data name="SettingsPagePlaybackSource.Header" xml:space="preserve"><value>Wiedergabequelle</value></data>
   <data name="SettingsPagePlaybackSourceID.Header" xml:space="preserve"><value>ID der Wiedergabequelle</value></data>
-  <data name="SettingsPagePlaybackStatus.Header" xml:space="preserve"><value>Aktuelle Wiedergabequelle</value></data>
   <data name="SettingsPagePlayedOriginalText.Header" xml:space="preserve"><value>Original (wiedergegeben)</value></data>
   <data name="SettingsPagePlayedStrokeFontColor.Header" xml:space="preserve"><value>Kontur (wiedergegeben)</value></data>
   <data name="SettingsPagePlayOrPauseSongHotKey.Header" xml:space="preserve"><value>Tastenkombination für Wiedergabe/Pause</value></data>
@@ -808,7 +807,6 @@
   <data name="SettingsPageScrollEasing.Header" xml:space="preserve"><value>Typ der Songtextanimation</value></data>
   <data name="SettingsPageScrollTopDelay.Header" xml:space="preserve"><value>Verzögerung der oberen Zeile</value></data>
   <data name="SettingsPageScrollTopDuration.Header" xml:space="preserve"><value>Dauer der oberen Zeile</value></data>
-  <data name="SettingsPageSearchResultStatus.Header" xml:space="preserve"><value>Aktuelles Suchergebnis für Songtexte</value></data>
   <data name="SettingsPageServerTestButton.Content" xml:space="preserve"><value>Server testen</value></data>
   <data name="SettingsPageServerTestFailedInfo" xml:space="preserve"><value>Servertest fehlgeschlagen</value></data>
   <data name="SettingsPageServerTestSuccessInfo" xml:space="preserve"><value>Servertest erfolgreich</value></data>
@@ -829,7 +827,6 @@
   <data name="SettingsPageSongInfo.Text" xml:space="preserve"><value>Titelinformationen</value></data>
   <data name="SettingsPageSongInfoEffect.Text" xml:space="preserve"><value>Effekt für Titelinformationen</value></data>
   <data name="SettingsPageSongInfoShadowAmount.Header" xml:space="preserve"><value>Schatten der Titelinformationen</value></data>
-  <data name="SettingsPageSongStatus.Header" xml:space="preserve"><value>Aktueller Titel</value></data>
   <data name="SettingsPageSongTitle.Header" xml:space="preserve"><value>Titel</value></data>
   <data name="SettingsPageSpectrumBreathingIntensity.Header" xml:space="preserve"><value>Intensität des Atmens</value></data>
   <data name="SettingsPageSpectrumBrethingEffect.Header" xml:space="preserve"><value>Atmungseffekt</value></data>
@@ -901,7 +898,7 @@
   <data name="SystemTrayLyrics.Text" xml:space="preserve"><value>Songtextfenster öffnen</value></data>
   <data name="SystemTrayMusicGallery.Text" xml:space="preserve"><value>Musikgalerie öffnen</value></data>
   <data name="SystemTrayRestart.Text" xml:space="preserve"><value>Neu starten</value></data>
-  <data name="SystemTraySearch.Text" xml:space="preserve"><value>Songtextsuchfenster</value></data>
+  <data name="SystemTraySearch.Text" xml:space="preserve"><value>Titel und Songtext</value></data>
   <data name="SystemTraySettings.Text" xml:space="preserve"><value>Einstellungen öffnen</value></data>
   <data name="SystemTrayStats.Text" xml:space="preserve"><value>Statistiken</value></data>
   <data name="SystemTraySwitch.Text" xml:space="preserve"><value>Songtextfenster-Wechsler</value></data>
@@ -1271,4 +1268,21 @@
   <data name="EmptyQueueConfirmDescription" xml:space="preserve"><value>Alle Titel in der Warteschlange werden entfernt und die Wiedergabe wird beendet.</value></data>
   <data name="MediaFieldCorrectionResetConfirmTitle" xml:space="preserve"><value>Standardregeln wiederherstellen?</value></data>
   <data name="MediaFieldCorrectionResetConfirmDescription" xml:space="preserve"><value>Ihre benutzerdefinierten Regeln werden durch die integrierten Standardregeln ersetzt.</value></data>
+  <data name="SettingsPageLyricsOffsetAdvanceHotKey.Header" xml:space="preserve"><value>Hotkey „Liedtext früher“</value></data>
+  <data name="SettingsPageLyricsOffsetDelayHotKey.Header" xml:space="preserve"><value>Hotkey „Liedtext später“</value></data>
+  <data name="LyricsOffsetToastTitle" xml:space="preserve"><value>Textoffset</value></data>
+  <data name="LyricsOffsetToastAdvance" xml:space="preserve"><value>Liedtext früher: {0} ms</value></data>
+  <data name="LyricsOffsetToastDelay" xml:space="preserve"><value>Liedtext später: {0} ms</value></data>
+  <data name="LyricsOffsetToastReset" xml:space="preserve"><value>Textoffset auf 0 zurückgesetzt</value></data>
+  <data name="LyricsOffsetToastUnavailable" xml:space="preserve"><value>Spiele zuerst einen Titel mit synchronisiertem Text ab.</value></data>
+  <data name="LyricsSearchControlSourcesHeader.Text" xml:space="preserve"><value>Songtextquellen</value></data>
+  <data name="LyricsSearchControlPreviewHeader.Text" xml:space="preserve"><value>Songtextvorschau</value></data>
+  <data name="LyricsSearchControlOffset.Header" xml:space="preserve"><value>Textoffset</value></data>
+  <data name="LyricsSearchControlOffset.Description" xml:space="preserve"><value>Folgt der aktuellen Songtextquelle. Positive Werte zeigen den Text früher an, negative Werte später; Änderungen werden automatisch gespeichert.</value></data>
+  <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>Manuell</value></data>
+  <data name="LyricsSearchControlSourceAuto.Text" xml:space="preserve"><value>Automatisch</value></data>
+  <data name="LyricsSearchControlSourcePureMusic.Text" xml:space="preserve"><value>Instrumental</value></data>
+  <data name="SettingsPageLyricsSaveConfig.Header" xml:space="preserve"><value>Songtext speichern</value></data>
+  <data name="LyricsSearchControlLyricsDetails.Text" xml:space="preserve"><value>Songtextdetails</value></data>
+  <data name="LyricsSearchControlSaveLyrics.Text" xml:space="preserve"><value>Songtext speichern</value></data>
 </root>

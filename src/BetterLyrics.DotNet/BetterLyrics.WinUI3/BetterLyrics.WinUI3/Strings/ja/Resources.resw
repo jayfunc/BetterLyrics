@@ -151,7 +151,7 @@
   <data name="AppSettingsControlGeneral.Text" xml:space="preserve"><value>ウィンドウ</value></data>
   <data name="AppSettingsControlSystemTray.Text" xml:space="preserve"><value>システム トレイ</value></data>
   <data name="AppSettingsControlSystemTrayCallbackLyricsCardWindow.Content" xml:space="preserve"><value>歌詞カード</value></data>
-  <data name="AppSettingsControlSystemTrayCallbackLyricsSearchWindow.Content" xml:space="preserve"><value>歌詞検索ウィンドウ</value></data>
+  <data name="AppSettingsControlSystemTrayCallbackLyricsSearchWindow.Content" xml:space="preserve"><value>曲と歌詞ウィンドウ</value></data>
   <data name="AppSettingsControlSystemTrayCallbackLyricsWindowSwitchWindow.Content" xml:space="preserve"><value>歌詞ウィンドウ スイッチャー</value></data>
   <data name="AppSettingsControlSystemTrayCallbackMusicGalleryWindow.Content" xml:space="preserve"><value>ミュージック ギャラリー</value></data>
   <data name="AppSettingsControlSystemTrayCallbackNone.Content" xml:space="preserve"><value>なし</value></data>
@@ -318,7 +318,7 @@
   <data name="LyricsPageLanguageCode.Header" xml:space="preserve"><value>歌詞の言語</value></data>
   <data name="LyricsPageLyricsCard.Text" xml:space="preserve"><value>歌詞カード</value></data>
   <data name="LyricsPageLyricsProviderPrefix.Header" xml:space="preserve"><value>歌詞プロバイダー</value></data>
-  <data name="LyricsPageLyricsSearch.Text" xml:space="preserve"><value>歌詞の手動検索</value></data>
+  <data name="LyricsPageLyricsSearch.Text" xml:space="preserve"><value>曲と歌詞</value></data>
   <data name="LyricsPageMatchPercentage.Header" xml:space="preserve"><value>一致率</value></data>
   <data name="LyricsPagePositionOffsetHint.Header" xml:space="preserve"><value>曲を切り替えると 0 にリセットされます</value></data>
   <data name="LyricsPageSettings.Text" xml:space="preserve"><value>設定</value></data>
@@ -338,18 +338,18 @@
   <data name="LyricsSearchControlConvertToKanji.Text" xml:space="preserve"><value>選択したローマ字を漢字に変換</value></data>
   <data name="LyricsSearchControlCopySearchLink.Content" xml:space="preserve"><value>検索リンクをコピー</value></data>
   <data name="LyricsSearchControlDuration.Header" xml:space="preserve"><value>再生時間</value></data>
-  <data name="LyricsSearchControlHelp.Text" xml:space="preserve"><value>* 保存するとすぐに反映され、以降の曲の歌詞はマッピング情報と対象の歌詞を使用して取得されます。インストゥルメンタルとしてマークすると、インストゥルメンタル用のプレースホルダー歌詞に直接戻ります。リセットすると元のデータ取得方法に戻ります。</value></data>
+  <data name="LyricsSearchControlHelp.Text" xml:space="preserve"><value>* 保存すると、マッピングした曲情報、選択した歌詞ソース、インストゥルメンタル設定が現在の曲に適用され、歌詞が再読み込みされます。歌詞オフセットの変更は自動的に保存されます。リセットすると保存済みのマッピングが削除され、自動の歌詞取得に戻ります。</value></data>
   <data name="LyricsSearchControlIgnoreCache.Header" xml:space="preserve"><value>検索時にキャッシュを無視する</value></data>
   <data name="LyricsSearchControlMappedAs.Text" xml:space="preserve"><value>マッピング先</value></data>
   <data name="LyricsSearchControlMarkAsPureMusic.Header" xml:space="preserve"><value>インストゥルメンタルとしてマーク</value></data>
   <data name="LyricsSearchControlNotFound.Text" xml:space="preserve"><value>見つかりません</value></data>
-  <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>リセット</value></data>
-  <data name="LyricsSearchControlSaveChanges.Content" xml:space="preserve"><value>変更を保存</value></data>
-  <data name="LyricsSearchControlSearch.Content" xml:space="preserve"><value>検索</value></data>
-  <data name="LyricsSearchControlSongInfoMapping.Text" xml:space="preserve"><value>曲情報のマッピング</value></data>
+  <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>マッピングをリセット</value></data>
+  <data name="LyricsSearchControlSaveChanges.Content" xml:space="preserve"><value>保存して適用</value></data>
+  <data name="LyricsSearchControlSearch.Content" xml:space="preserve"><value>歌詞を検索</value></data>
+  <data name="LyricsSearchControlSongInfoMapping.Text" xml:space="preserve"><value>曲情報</value></data>
   <data name="LyricsSearchControlTitle.Header" xml:space="preserve"><value>タイトル</value></data>
   <data name="LyricsSearchControlWordByWord.Text" xml:space="preserve"><value>単語ごと</value></data>
-  <data name="LyricsSearchPageTitle" xml:space="preserve"><value>歌詞検索 - BetterLyrics</value></data>
+  <data name="LyricsSearchPageTitle" xml:space="preserve"><value>曲と歌詞 - BetterLyrics</value></data>
   <data name="LyricsSearchProviderEslrcFile" xml:space="preserve"><value>ローカルの .ESLRC ファイル</value></data>
   <data name="LyricsSearchProviderLocalLrcFile" xml:space="preserve"><value>ローカルの .LRC ファイル</value></data>
   <data name="LyricsSearchProviderLocalMusicFile" xml:space="preserve"><value>ローカルの音楽ファイル</value></data>
@@ -786,7 +786,6 @@
   <data name="SettingsPagePlaybackNotFound.Text" xml:space="preserve"><value>再生ソースが検出されませんでした</value></data>
   <data name="SettingsPagePlaybackSource.Header" xml:space="preserve"><value>再生ソース</value></data>
   <data name="SettingsPagePlaybackSourceID.Header" xml:space="preserve"><value>再生ソース ID</value></data>
-  <data name="SettingsPagePlaybackStatus.Header" xml:space="preserve"><value>現在の再生ソース</value></data>
   <data name="SettingsPagePlayedOriginalText.Header" xml:space="preserve"><value>原文（再生済み）</value></data>
   <data name="SettingsPagePlayedStrokeFontColor.Header" xml:space="preserve"><value>縁取り（再生済み）</value></data>
   <data name="SettingsPagePlayOrPauseSongHotKey.Header" xml:space="preserve"><value>再生/一時停止のショートカット</value></data>
@@ -808,7 +807,6 @@
   <data name="SettingsPageScrollEasing.Header" xml:space="preserve"><value>歌詞アニメーションの種類</value></data>
   <data name="SettingsPageScrollTopDelay.Header" xml:space="preserve"><value>先頭行の遅延</value></data>
   <data name="SettingsPageScrollTopDuration.Header" xml:space="preserve"><value>先頭行の長さ</value></data>
-  <data name="SettingsPageSearchResultStatus.Header" xml:space="preserve"><value>現在の歌詞検索結果</value></data>
   <data name="SettingsPageServerTestButton.Content" xml:space="preserve"><value>サーバーをテスト</value></data>
   <data name="SettingsPageServerTestFailedInfo" xml:space="preserve"><value>サーバー テストに失敗しました</value></data>
   <data name="SettingsPageServerTestSuccessInfo" xml:space="preserve"><value>サーバー テストに成功しました</value></data>
@@ -829,7 +827,6 @@
   <data name="SettingsPageSongInfo.Text" xml:space="preserve"><value>曲情報</value></data>
   <data name="SettingsPageSongInfoEffect.Text" xml:space="preserve"><value>曲情報の効果</value></data>
   <data name="SettingsPageSongInfoShadowAmount.Header" xml:space="preserve"><value>曲情報の影</value></data>
-  <data name="SettingsPageSongStatus.Header" xml:space="preserve"><value>現在の曲</value></data>
   <data name="SettingsPageSongTitle.Header" xml:space="preserve"><value>タイトル</value></data>
   <data name="SettingsPageSpectrumBreathingIntensity.Header" xml:space="preserve"><value>呼吸の強さ</value></data>
   <data name="SettingsPageSpectrumBrethingEffect.Header" xml:space="preserve"><value>呼吸効果</value></data>
@@ -901,7 +898,7 @@
   <data name="SystemTrayLyrics.Text" xml:space="preserve"><value>歌詞ウィンドウを開く</value></data>
   <data name="SystemTrayMusicGallery.Text" xml:space="preserve"><value>ミュージック ギャラリーを開く</value></data>
   <data name="SystemTrayRestart.Text" xml:space="preserve"><value>再起動</value></data>
-  <data name="SystemTraySearch.Text" xml:space="preserve"><value>歌詞検索ウィンドウ</value></data>
+  <data name="SystemTraySearch.Text" xml:space="preserve"><value>曲と歌詞</value></data>
   <data name="SystemTraySettings.Text" xml:space="preserve"><value>設定を開く</value></data>
   <data name="SystemTrayStats.Text" xml:space="preserve"><value>統計</value></data>
   <data name="SystemTraySwitch.Text" xml:space="preserve"><value>歌詞ウィンドウ スイッチャー</value></data>
@@ -1271,4 +1268,21 @@
   <data name="EmptyQueueConfirmDescription" xml:space="preserve"><value>キューのすべてのトラックが削除され、再生が停止します。</value></data>
   <data name="MediaFieldCorrectionResetConfirmTitle" xml:space="preserve"><value>既定のルールに戻しますか？</value></data>
   <data name="MediaFieldCorrectionResetConfirmDescription" xml:space="preserve"><value>カスタム ルールは組み込みの既定ルールに置き換えられます。</value></data>
+  <data name="SettingsPageLyricsOffsetAdvanceHotKey.Header" xml:space="preserve"><value>歌詞を早めるホットキー</value></data>
+  <data name="SettingsPageLyricsOffsetDelayHotKey.Header" xml:space="preserve"><value>歌詞を遅らせるホットキー</value></data>
+  <data name="LyricsOffsetToastTitle" xml:space="preserve"><value>歌詞オフセット</value></data>
+  <data name="LyricsOffsetToastAdvance" xml:space="preserve"><value>歌詞を早める：{0} ms</value></data>
+  <data name="LyricsOffsetToastDelay" xml:space="preserve"><value>歌詞を遅らせる：{0} ms</value></data>
+  <data name="LyricsOffsetToastReset" xml:space="preserve"><value>歌詞オフセットを 0 にリセットしました</value></data>
+  <data name="LyricsOffsetToastUnavailable" xml:space="preserve"><value>同期歌詞のある曲を先に再生してください。</value></data>
+  <data name="LyricsSearchControlSourcesHeader.Text" xml:space="preserve"><value>歌詞ソース</value></data>
+  <data name="LyricsSearchControlPreviewHeader.Text" xml:space="preserve"><value>歌詞プレビュー</value></data>
+  <data name="LyricsSearchControlOffset.Header" xml:space="preserve"><value>歌詞オフセット</value></data>
+  <data name="LyricsSearchControlOffset.Description" xml:space="preserve"><value>現在の歌詞ソースに追従します。正の値は歌詞を早く、負の値は歌詞を遅く表示します。変更は自動的に保存されます。</value></data>
+  <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>手動指定</value></data>
+  <data name="LyricsSearchControlSourceAuto.Text" xml:space="preserve"><value>自動取得</value></data>
+  <data name="LyricsSearchControlSourcePureMusic.Text" xml:space="preserve"><value>インストゥルメンタル</value></data>
+  <data name="SettingsPageLyricsSaveConfig.Header" xml:space="preserve"><value>歌詞の保存</value></data>
+  <data name="LyricsSearchControlLyricsDetails.Text" xml:space="preserve"><value>歌詞の詳細</value></data>
+  <data name="LyricsSearchControlSaveLyrics.Text" xml:space="preserve"><value>歌詞を保存</value></data>
 </root>

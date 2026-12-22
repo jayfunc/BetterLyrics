@@ -17,6 +17,7 @@ internal sealed partial class TestDatabaseService : IDatabaseService, IDisposabl
     public LiteDatabase LyricsCacheDb => _database;
     public LiteDatabase SongSearchMapDb => _database;
     public LiteDatabase PlaybackStateDb => _database;
+    public LiteDatabase LyricsOffsetDb => _database;
 
     public void Dispose() => _database.Dispose();
 }

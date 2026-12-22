@@ -220,7 +220,7 @@
     <value>Lyrics Card</value>
   </data>
   <data name="AppSettingsControlSystemTrayCallbackLyricsSearchWindow.Content" xml:space="preserve">
-    <value>Lyrics Search Window</value>
+    <value>Song &amp; Lyrics Window</value>
   </data>
   <data name="AppSettingsControlSystemTrayCallbackLyricsWindowSwitchWindow.Content" xml:space="preserve">
     <value>Lyrics Window Switcher</value>
@@ -721,7 +721,7 @@
     <value>Lyrics Provider</value>
   </data>
   <data name="LyricsPageLyricsSearch.Text" xml:space="preserve">
-    <value>Manual Lyrics Search</value>
+    <value>Song &amp; Lyrics</value>
   </data>
   <data name="LyricsPageMatchPercentage.Header" xml:space="preserve">
     <value>Match Percentage</value>
@@ -781,7 +781,7 @@
     <value>Duration</value>
   </data>
   <data name="LyricsSearchControlHelp.Text" xml:space="preserve">
-    <value>* Changes take effect immediately after saving, and subsequent song lyrics will be retrieved using mapping info and target lyrics; marking as Instrumental will directly revert to Instrumental placeholder lyrics. Resetting will restore original data retrieval.</value>
+    <value>* Saving applies the mapped song info, selected lyrics source and Instrumental flag to the current song and reloads lyrics; lyrics offset changes are saved automatically. Reset removes the saved mapping and restores automatic lyrics lookup.</value>
   </data>
   <data name="LyricsSearchControlIgnoreCache.Header" xml:space="preserve">
     <value>Ignore cache when searching</value>
@@ -796,16 +796,16 @@
     <value>Not found</value>
   </data>
   <data name="LyricsSearchControlReset.Content" xml:space="preserve">
-    <value>Reset</value>
+    <value>Reset Mapping</value>
   </data>
   <data name="LyricsSearchControlSaveChanges.Content" xml:space="preserve">
-    <value>Save Changes</value>
+    <value>Save &amp; Apply</value>
   </data>
   <data name="LyricsSearchControlSearch.Content" xml:space="preserve">
-    <value>Search</value>
+    <value>Search Lyrics</value>
   </data>
   <data name="LyricsSearchControlSongInfoMapping.Text" xml:space="preserve">
-    <value>Song Info Mapping</value>
+    <value>Song Info</value>
   </data>
   <data name="LyricsSearchControlTitle.Header" xml:space="preserve">
     <value>Title</value>
@@ -814,7 +814,7 @@
     <value>Word-by-word</value>
   </data>
   <data name="LyricsSearchPageTitle" xml:space="preserve">
-    <value>Lyrics Search - BetterLyrics</value>
+    <value>Song &amp; Lyrics - BetterLyrics</value>
   </data>
   <data name="LyricsSearchProviderEslrcFile" xml:space="preserve">
     <value>Local .ESLRC File</value>
@@ -2110,9 +2110,6 @@
   <data name="SettingsPagePlaybackSourceID.Header" xml:space="preserve">
     <value>Playback Source ID</value>
   </data>
-  <data name="SettingsPagePlaybackStatus.Header" xml:space="preserve">
-    <value>Current Playback Source</value>
-  </data>
   <data name="SettingsPagePlayedOriginalText.Header" xml:space="preserve">
     <value>Original (Played)</value>
   </data>
@@ -2176,9 +2173,6 @@
   <data name="SettingsPageScrollTopDuration.Header" xml:space="preserve">
     <value>Top Line Duration</value>
   </data>
-  <data name="SettingsPageSearchResultStatus.Header" xml:space="preserve">
-    <value>Current Lyrics Search Result</value>
-  </data>
   <data name="SettingsPageServerTestButton.Content" xml:space="preserve">
     <value>Test Server</value>
   </data>
@@ -2238,9 +2232,6 @@
   </data>
   <data name="SettingsPageSongInfoShadowAmount.Header" xml:space="preserve">
     <value>Song Info Shadow</value>
-  </data>
-  <data name="SettingsPageSongStatus.Header" xml:space="preserve">
-    <value>Current Song</value>
   </data>
   <data name="SettingsPageSongTitle.Header" xml:space="preserve">
     <value>Title</value>
@@ -2456,7 +2447,7 @@
     <value>Restart</value>
   </data>
   <data name="SystemTraySearch.Text" xml:space="preserve">
-    <value>Lyrics Search Window</value>
+    <value>Song &amp; Lyrics</value>
   </data>
   <data name="SystemTraySettings.Text" xml:space="preserve">
     <value>Open Settings</value>
@@ -3354,5 +3345,56 @@
   </data>
   <data name="MediaFieldCorrectionResetConfirmDescription" xml:space="preserve">
     <value>Your custom rules will be replaced with the built-in defaults.</value>
+  </data>
+  <data name="SettingsPageLyricsOffsetAdvanceHotKey.Header" xml:space="preserve">
+    <value>Lyrics earlier hotkey</value>
+  </data>
+  <data name="SettingsPageLyricsOffsetDelayHotKey.Header" xml:space="preserve">
+    <value>Lyrics later hotkey</value>
+  </data>
+  <data name="LyricsOffsetToastTitle" xml:space="preserve">
+    <value>Lyrics offset</value>
+  </data>
+  <data name="LyricsOffsetToastAdvance" xml:space="preserve">
+    <value>Lyrics earlier: {0} ms</value>
+  </data>
+  <data name="LyricsOffsetToastDelay" xml:space="preserve">
+    <value>Lyrics later: {0} ms</value>
+  </data>
+  <data name="LyricsOffsetToastReset" xml:space="preserve">
+    <value>Lyrics offset reset to 0</value>
+  </data>
+  <data name="LyricsOffsetToastUnavailable" xml:space="preserve">
+    <value>Play a song with synchronized lyrics first.</value>
+  </data>
+  <data name="LyricsSearchControlSourcesHeader.Text" xml:space="preserve">
+    <value>Lyrics Sources</value>
+  </data>
+  <data name="LyricsSearchControlPreviewHeader.Text" xml:space="preserve">
+    <value>Lyrics Preview</value>
+  </data>
+  <data name="LyricsSearchControlOffset.Header" xml:space="preserve">
+    <value>Lyrics offset</value>
+  </data>
+  <data name="LyricsSearchControlOffset.Description" xml:space="preserve">
+    <value>Follows the current lyrics source. Positive values show lyrics earlier, negative values show them later; changes are saved automatically.</value>
+  </data>
+  <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve">
+    <value>Manual</value>
+  </data>
+  <data name="LyricsSearchControlSourceAuto.Text" xml:space="preserve">
+    <value>Auto</value>
+  </data>
+  <data name="LyricsSearchControlSourcePureMusic.Text" xml:space="preserve">
+    <value>Instrumental</value>
+  </data>
+  <data name="SettingsPageLyricsSaveConfig.Header" xml:space="preserve">
+    <value>Lyrics Saving</value>
+  </data>
+  <data name="LyricsSearchControlLyricsDetails.Text" xml:space="preserve">
+    <value>Lyrics details</value>
+  </data>
+  <data name="LyricsSearchControlSaveLyrics.Text" xml:space="preserve">
+    <value>Save lyrics</value>
   </data>
 </root>
