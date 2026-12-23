@@ -1,3 +1,4 @@
+using BetterLyrics.Core.Collections;
 using BetterLyrics.Core.Enums;
 using BetterLyrics.Core.Extensions;
 using BetterLyrics.Core.Interfaces.Providers;
@@ -108,6 +109,7 @@ public partial class LyricsSearchControlViewModel : ObservableRecipient, ISingle
         AppSettings = _settingsService.AppSettings;
 
         GsmtcService.PropertyChanged += GsmtcService_PropertyChanged;
+        AppSettings.MediaSourceProvidersInfo.ItemPropertyChanged += MediaSourceProvidersInfo_ItemPropertyChanged;
         RefreshCurrentSongOffset();
 
         _initializationTask = InitMappedSongSearchQueryAsync();
@@ -146,6 +148,16 @@ public partial class LyricsSearchControlViewModel : ObservableRecipient, ISingle
         {
             _isSyncingCurrentSongOffset = false;
         }
+    }
+
+    private void MediaSourceProvidersInfo_ItemPropertyChanged(object? sender, ItemPropertyChangedEventArgs e)
+    {
+        if (e.PropertyName != nameof(MediaSourceProviderInfo.LyricsSearchType)) return;
+
+        var changed = AppSettings.MediaSourceProvidersInfo.ElementAtOrDefault(e.CollectionIndex);
+        if (changed == null || changed.Provider != GsmtcService.CurrentMediaSourceProviderInfo?.Provider) return;
+
+        _appUIThreadProvider.Execute(RefreshLyricsSourceMode);
     }
 
     private void GsmtcService_PropertyChanged(object? sender, PropertyChangedEventArgs e)
