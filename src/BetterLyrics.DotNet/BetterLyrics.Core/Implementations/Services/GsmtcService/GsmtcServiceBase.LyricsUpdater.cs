@@ -26,6 +26,9 @@ public abstract partial class GsmtcServiceBase : IGsmtcService
     [ObservableProperty]
     public partial LyricsData? CurrentLyricsData { get; private set; }
 
+    [ObservableProperty]
+    public partial List<LyricsData>? CurrentLyricsDataArr { get; private set; }
+
     partial void OnCurrentLyricsDataChanged(LyricsData? value) =>
         SendMessage(new CurrentLyricsDataChangedMessage(value, _isPresentationUpdate));
 
@@ -59,6 +62,7 @@ public abstract partial class GsmtcServiceBase : IGsmtcService
             _isPresentationUpdate = true;
             try
             {
+                CurrentLyricsDataArr = lyricsParser.LyricsDataArr;
                 CurrentLyricsData = lyricsData;
             }
             finally
@@ -86,6 +90,7 @@ public abstract partial class GsmtcServiceBase : IGsmtcService
 
             for (var attempt = 1; attempt <= maxRetries; attempt++)
             {
+                CurrentLyricsDataArr = null;
                 CurrentLyricsData = LyricsData.GetLoadingPlaceholder(attempt, maxRetries);
 
                 try
@@ -115,7 +120,9 @@ public abstract partial class GsmtcServiceBase : IGsmtcService
             {
                 var lyricsParser = new LyricsContentParser();
 
-                CurrentLyricsData = await Task.Run(async () => await lyricsParser.ParseAsync(CurrentLyricsSearchResult, token), token);
+                var lyricsData = await Task.Run(async () => await lyricsParser.ParseAsync(CurrentLyricsSearchResult, token), token);
+                CurrentLyricsDataArr = lyricsParser.LyricsDataArr;
+                CurrentLyricsData = lyricsData;
             }
         }
         else
@@ -123,6 +130,10 @@ public abstract partial class GsmtcServiceBase : IGsmtcService
             CurrentLyricsSearchResult = null;
         }
 
-        if (CurrentLyricsSearchResult == null) CurrentLyricsData = LyricsDataExtensions.NotFoundPlaceholder;
+        if (CurrentLyricsSearchResult == null)
+        {
+            CurrentLyricsDataArr = null;
+            CurrentLyricsData = LyricsDataExtensions.NotFoundPlaceholder;
+        }
     }
 }

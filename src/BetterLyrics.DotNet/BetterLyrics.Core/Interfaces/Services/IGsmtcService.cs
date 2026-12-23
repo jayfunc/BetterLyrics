@@ -33,6 +33,12 @@ public interface IGsmtcService : INotifyPropertyChanged
     TimeSpan CurrentPosition { get; }
     LyricsData? CurrentLyricsData { get; }
 
+    /// <summary>
+    /// 当前生效歌词解析得到的全部轨道（原文、翻译、音译等），与 <see cref="CurrentLyricsData"/> 同源；
+    /// 解析完成前或未找到歌词时为 null。
+    /// </summary>
+    List<LyricsData>? CurrentLyricsDataArr { get; }
+
     byte[]? AlbumArtBytes { get; }
 
     /// <summary>

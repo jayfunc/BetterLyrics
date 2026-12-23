@@ -154,6 +154,7 @@ public partial class LyricsSearchControlViewModel : ObservableRecipient, ISingle
     {
         if (e.PropertyName is nameof(IGsmtcService.CurrentSongInfo)
             or nameof(IGsmtcService.CurrentLyricsData)
+            or nameof(IGsmtcService.CurrentLyricsDataArr)
             or nameof(IGsmtcService.CurrentLyricsSearchResult))
         {
             _appUIThreadProvider.Execute(() =>
@@ -263,7 +264,12 @@ public partial class LyricsSearchControlViewModel : ObservableRecipient, ISingle
         // 解析完成前 Provider 为空（加载占位），此时不预览
         if (result?.IsFound == true && data?.Provider != null)
         {
-            LyricsDataArr = [data];
+            // 当前生效歌词使用与搜索结果一致的完整轨道（原文 + 翻译/音译等）；
+            // 轨道列表尚未就绪或与当前歌词不同源时退化为只预览原文
+            var tracks = GsmtcService.CurrentLyricsDataArr;
+            LyricsDataArr = tracks is { Count: > 0 } && ReferenceEquals(tracks[0], data)
+                ? [.. tracks]
+                : [data];
             SelectedTrackIndex = 0;
             IsShowingActiveLyricsPreview = true;
         }

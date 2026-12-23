@@ -642,6 +642,7 @@ public abstract partial class GsmtcServiceBase : ObservableObject, IGsmtcService
                 _appUIThreadProvider.Execute(() =>
                 {
                     if (!IsCurrentDesiredSession(mediaSession)) return;
+                    CurrentLyricsDataArr = null;
                     CurrentLyricsData = LyricsData.GetLoadingPlaceholder(showStatus: false);
                 });
             }
