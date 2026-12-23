@@ -276,7 +276,7 @@
                 </Grid.RowDefinitions>
                 <Grid
                     Grid.Row="0"
-                    Margin="1,30,12,6"
+                    Margin="1,30,10,6"
                     ColumnSpacing="6">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />

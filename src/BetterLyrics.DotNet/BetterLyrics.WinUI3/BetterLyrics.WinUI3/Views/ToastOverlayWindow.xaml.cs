@@ -6,6 +6,9 @@ using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using System;
 using System.Collections.Specialized;
+using Vanara.PInvoke;
+using Windows.Graphics;
+using WinRT.Interop;
 using WinUIEx;
 
 // To learn more about WinUI, the WinUI project structure,
@@ -34,11 +37,21 @@ public sealed partial class ToastOverlayWindow : BaseWindow
     public void Init(DisplayArea displayArea, int targetWidth = 592)
     {
         var targetRect = displayArea.OuterBounds;
-        var xMargin = (int)((targetRect.Width - targetWidth) / 2.0);
-        xMargin = Math.Max(xMargin, 0);
-        targetRect.X += xMargin;
-        targetRect.Width -= xMargin * 2;
-        AppWindow.MoveAndResize(targetRect);
+
+        // Move onto the target display first so GetDpiForWindow reports that display's DPI.
+        AppWindow.MoveAndResize(new RectInt32(targetRect.X, targetRect.Y, targetWidth, targetRect.Height));
+
+        // targetWidth is in DIPs; AppWindow works in physical pixels.
+        var dpi = User32.GetDpiForWindow(WindowNative.GetWindowHandle(this));
+        var targetWidthPx = (int)Math.Round(targetWidth * dpi / 96.0);
+        var xMargin = Math.Max((targetRect.Width - targetWidthPx) / 2, 0);
+
+        AppWindow.MoveAndResize(new RectInt32(
+            targetRect.X + xMargin,
+            targetRect.Y,
+            targetRect.Width - xMargin * 2,
+            targetRect.Height));
+
         this.SetIsAlwaysOnTop(true);
         this.Hide();
     }

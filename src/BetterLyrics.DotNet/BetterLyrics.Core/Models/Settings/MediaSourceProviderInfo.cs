@@ -139,6 +139,9 @@ public partial class MediaSourceProviderInfo : ObservableObject
     partial void OnTargetAlbumArtSizeChanged(int value) =>
         WeakReferenceMessenger.Default.Send(new MediaSourceTargetAlbumArtSizeChangedMessage(this, value));
 
+    partial void OnLyricsSearchTypeChanged(LyricsSearchType value) =>
+        WeakReferenceMessenger.Default.Send(new MediaSourceLyricsSearchTypeChangedMessage(this, value));
+
     partial void OnAlbumArtSearchProvidersInfoChanged(FullyObservableCollection<AlbumArtSearchProviderInfo> oldValue,
         FullyObservableCollection<AlbumArtSearchProviderInfo> newValue)
     {

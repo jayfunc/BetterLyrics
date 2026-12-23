@@ -1,9 +1,9 @@
-using BetterLyrics.Core.Collections;
 using BetterLyrics.Core.Enums;
 using BetterLyrics.Core.Extensions;
 using BetterLyrics.Core.Interfaces.Providers;
 using BetterLyrics.Core.Interfaces.Services;
 using BetterLyrics.Core.Interfaces.ViewModels;
+using BetterLyrics.Core.Messages.MediaLibrary;
 using BetterLyrics.Core.Messages.Playback;
 using BetterLyrics.Core.Models;
 using BetterLyrics.Core.Models.Entities;
@@ -26,7 +26,8 @@ namespace BetterLyrics.Core.ViewModels;
 /// </summary>
 public partial class LyricsSearchControlViewModel : ObservableRecipient, ISingletonViewModel,
     IRecipient<CurrentSongInfoChangedMessage>,
-    IRecipient<LyricsOffsetChangedMessage>
+    IRecipient<LyricsOffsetChangedMessage>,
+    IRecipient<MediaSourceLyricsSearchTypeChangedMessage>
 {
     private readonly IAppUIThreadProvider _appUIThreadProvider;
     private readonly IGlobalToastProvider _globalToastProvider;
@@ -109,7 +110,6 @@ public partial class LyricsSearchControlViewModel : ObservableRecipient, ISingle
         AppSettings = _settingsService.AppSettings;
 
         GsmtcService.PropertyChanged += GsmtcService_PropertyChanged;
-        AppSettings.MediaSourceProvidersInfo.ItemPropertyChanged += MediaSourceProvidersInfo_ItemPropertyChanged;
         RefreshCurrentSongOffset();
 
         _initializationTask = InitMappedSongSearchQueryAsync();
@@ -148,16 +148,6 @@ public partial class LyricsSearchControlViewModel : ObservableRecipient, ISingle
         {
             _isSyncingCurrentSongOffset = false;
         }
-    }
-
-    private void MediaSourceProvidersInfo_ItemPropertyChanged(object? sender, ItemPropertyChangedEventArgs e)
-    {
-        if (e.PropertyName != nameof(MediaSourceProviderInfo.LyricsSearchType)) return;
-
-        var changed = AppSettings.MediaSourceProvidersInfo.ElementAtOrDefault(e.CollectionIndex);
-        if (changed == null || changed.Provider != GsmtcService.CurrentMediaSourceProviderInfo?.Provider) return;
-
-        _appUIThreadProvider.Execute(RefreshLyricsSourceMode);
     }
 
     private void GsmtcService_PropertyChanged(object? sender, PropertyChangedEventArgs e)
@@ -551,5 +541,12 @@ public partial class LyricsSearchControlViewModel : ObservableRecipient, ISingle
     public void Receive(LyricsOffsetChangedMessage message)
     {
         _appUIThreadProvider.Execute(RefreshCurrentSongOffset);
+    }
+
+    public void Receive(MediaSourceLyricsSearchTypeChangedMessage message)
+    {
+        if (message.Provider.Provider != GsmtcService.CurrentMediaSourceProviderInfo?.Provider) return;
+
+        _appUIThreadProvider.Execute(RefreshLyricsSourceMode);
     }
 }
