@@ -128,8 +128,7 @@
   <data name="AboutControlOpenSourceView.Content" xml:space="preserve"><value>Просмотр</value></data>
   <data name="AboutControlLicensesPackages" xml:space="preserve"><value>Пакеты</value></data>
   <data name="AboutControlOpenSourceMissing" xml:space="preserve"><value>Файлы лицензий не найдены в папке приложения.</value></data>
-  <data name="Close" xml:space="preserve"><value>Закрыть</value></data>
-  <data name="ActionCompleted" xml:space="preserve"><value>Действие выполнено</value></data>
+  <data name="Close" xml:space="preserve"><value>Закрыть</value></data>
   <data name="Add" xml:space="preserve"><value>Добавить</value></data>
   <data name="AlbumArtAreaEffectSettingsControlSongInfoAutoScroll.Description" xml:space="preserve"><value>Автоматически прокручивает сведения о песне, если они слишком длинные, независимо от наведения указателя мыши</value></data>
   <data name="AlbumArtAreaEffectSettingsControlSongInfoAutoScroll.Header" xml:space="preserve"><value>Автопрокрутка сведений о песне</value></data>
@@ -175,8 +174,7 @@
   <data name="DeleteConfirmDescription" xml:space="preserve"><value>Вы действительно хотите удалить «{0}»? Это действие нельзя отменить.</value></data>
   <data name="DesktopMode" xml:space="preserve"><value>Режим рабочего стола (прозрачный)</value></data>
   <data name="DockedMode" xml:space="preserve"><value>Режим прикрепления</value></data>
-  <data name="Error" xml:space="preserve"><value>Ошибка</value></data>
-  <data name="ExportSettingsSuccess" xml:space="preserve"><value>Экспорт выполнен</value></data>
+  <data name="Error" xml:space="preserve"><value>Ошибка</value></data>
   <data name="FailToStartLXMusicServer" xml:space="preserve"><value>Не удалось подключиться к серверу LX Music. Проверьте в разделе «Параметры – Источник воспроизведения – LX Music – Сервер LX Music», правильно ли указана ссылка.</value></data>
   <data name="FileSystemServiceCleaningCache" xml:space="preserve"><value>Очистка кэша...</value></data>
   <data name="FileSystemServiceConnectFailed" xml:space="preserve"><value>Не удалось подключиться</value></data>
@@ -195,8 +193,7 @@
   <data name="HostWindowMusicGalleryButtonToolTip.Content" xml:space="preserve"><value>Музыкальная галерея</value></data>
   <data name="HostWindowSettingsButtonToolTip.Content" xml:space="preserve"><value>Параметры</value></data>
   <data name="ImportPlaylistSuccessfully" xml:space="preserve"><value>Плейлист импортирован</value></data>
-  <data name="ImportSettingsFailed" xml:space="preserve"><value>Не удалось импортировать данные приложения; текущие данные не изменены.</value></data>
-  <data name="ImportSettingsSuccess" xml:space="preserve"><value>Импорт выполнен</value></data>
+  <data name="ImportSettingsFailed" xml:space="preserve"><value>Не удалось импортировать данные приложения; текущие данные не изменены.</value></data>
   <data name="LastFMAuthFailed" xml:space="preserve"><value>Не удалось авторизоваться. Повторите попытку.</value></data>
   <data name="LastFMCredentialsRequired" xml:space="preserve"><value>Требуются ключ API и общий секрет Last.fm</value></data>
   <data name="LastFMRequestAuthConfirm" xml:space="preserve"><value>Авторизация завершена</value></data>
@@ -346,7 +343,7 @@
   <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>Сбросить сопоставление</value></data>
   <data name="LyricsSearchControlSaveChanges.Content" xml:space="preserve"><value>Сохранить и применить</value></data>
   <data name="LyricsSearchControlSearch.Content" xml:space="preserve"><value>Найти текст</value></data>
-  <data name="LyricsSearchControlSongInfoMapping.Text" xml:space="preserve"><value>Сведения о песне</value></data>
+  <data name="LyricsSearchControlSongInfoMapping.Text" xml:space="preserve"><value>Сопоставление сведений о песне</value></data>
   <data name="LyricsSearchControlTitle.Header" xml:space="preserve"><value>Название</value></data>
   <data name="LyricsSearchControlWordByWord.Text" xml:space="preserve"><value>Пословно</value></data>
   <data name="LyricsSearchPageTitle" xml:space="preserve"><value>Песня и текст – BetterLyrics</value></data>
@@ -423,7 +420,7 @@
   <data name="LyricsWindowSwitchWindowHelp.Text" xml:space="preserve"><value>Перейдите в «Параметры», чтобы добавить другие режимы.</value></data>
   <data name="LyricsWindowSwitchWindowTitle" xml:space="preserve"><value>Переключатель окон текста</value></data>
   <data name="MainPageNoLocalFilesMatched.Text" xml:space="preserve"><value>Подходящие локальные файлы не найдены</value></data>
-  <data name="MainPagePositionOffsetSlider.Header" xml:space="preserve"><value>Смещение временной шкалы текста</value></data>
+  <data name="MainPagePositionOffsetSlider.Header" xml:space="preserve"><value>Смещение шкалы времени источника воспроизведения</value></data>
   <data name="MediaSettingsControlAdvOpt.Text" xml:space="preserve"><value>Дополнительные параметры</value></data>
   <data name="MediaSettingsControlLastSyncTime.Header" xml:space="preserve"><value>Последняя синхронизация</value></data>
   <data name="MediaSettingsControlLocalFolder" xml:space="preserve"><value>Локальная папка</value></data>
@@ -683,10 +680,10 @@
   <data name="SettingsPageLXMusicServerInput.PlaceholderText" xml:space="preserve"><value>http://127.0.0.1:23330</value></data>
   <data name="SettingsPageLyricsAlignment.Header" xml:space="preserve"><value>Выравнивание</value></data>
   <data name="SettingsPageLyricsBgFontColor.Header" xml:space="preserve"><value>Неактивная строка</value></data>
-  <data name="SettingsPageLyricsBlack.Content" xml:space="preserve"><value>Чёрный</value></data>
+  <data name="SettingsPageLyricsBlack.Content" xml:space="preserve"><value>Сверхжирный</value></data>
   <data name="SettingsPageLyricsBlurEffect.Description" xml:space="preserve"><value>Включить размытие для неактивных строк</value></data>
   <data name="SettingsPageLyricsBlurEffect.Header" xml:space="preserve"><value>Эффект размытия</value></data>
-  <data name="SettingsPageLyricsBold.Content" xml:space="preserve"><value>Полужирный</value></data>
+  <data name="SettingsPageLyricsBold.Content" xml:space="preserve"><value>Жирный</value></data>
   <data name="SettingsPageLyricsCardStyle.Text" xml:space="preserve"><value>Стиль карточки текста</value></data>
   <data name="SettingsPageLyricsCenterTopOffset.Header" xml:space="preserve"><value>Положение активной строки</value></data>
   <data name="SettingsPageLyricsLayoutMode.Header" xml:space="preserve"><value>Режим компоновки</value></data>
@@ -703,8 +700,8 @@
   <data name="SettingsPageFixedRowPhoneticRatio.Header" xml:space="preserve"><value>Доля размера транслитерации</value></data>
   <data name="SettingsPageLyricsContentOrientation.Header" xml:space="preserve"><value>Расположение содержимого текста</value></data>
   <data name="SettingsPageLyricsEffect.Text" xml:space="preserve"><value>Эффект текста</value></data>
-  <data name="SettingsPageLyricsExtraBlack.Content" xml:space="preserve"><value>Очень жирный</value></data>
-  <data name="SettingsPageLyricsExtraBold.Content" xml:space="preserve"><value>Сверхжирный</value></data>
+  <data name="SettingsPageLyricsExtraBlack.Content" xml:space="preserve"><value>Ультражирный</value></data>
+  <data name="SettingsPageLyricsExtraBold.Content" xml:space="preserve"><value>Очень жирный</value></data>
   <data name="SettingsPageLyricsExtraLight.Content" xml:space="preserve"><value>Сверхтонкий</value></data>
   <data name="SettingsPageLyricsFadeOutEffect.Description" xml:space="preserve"><value>Включить затухание для неактивных строк</value></data>
   <data name="SettingsPageLyricsFadeOutEffect.Header" xml:space="preserve"><value>Эффект затухания</value></data>
@@ -755,7 +752,7 @@
   <data name="SettingsPageLyricsUnplayedFgFontColor.Header" xml:space="preserve"><value>Активная строка (не воспроизведена)</value></data>
   <data name="SettingsPageLyricsWindow.Text" xml:space="preserve"><value>Окно текста</value></data>
   <data name="SettingsPageLyricsWindowMgr" xml:space="preserve"><value>Управление окнами текста</value></data>
-  <data name="SettingsPageLyricsWindowSwitchHotKey.Header" xml:space="preserve"><value>Сочетание клавиш для переключения состояния окна текста</value></data>
+  <data name="SettingsPageLyricsWindowSwitchHotKey.Header" xml:space="preserve"><value>Сочетание клавиш для переключателя окон текста</value></data>
   <data name="SettingsPageLyricsWordByWordEffectMode.Header" xml:space="preserve"><value>Стратегия пословной анимации</value></data>
   <data name="SettingsPageLyricsWordByWordEffectModeAlways.Content" xml:space="preserve"><value>Всегда</value></data>
   <data name="SettingsPageLyricsWordByWordEffectModeAuto.Content" xml:space="preserve"><value>Автоматически</value></data>
@@ -1268,21 +1265,60 @@
   <data name="EmptyQueueConfirmDescription" xml:space="preserve"><value>Все треки в очереди будут удалены, воспроизведение остановится.</value></data>
   <data name="MediaFieldCorrectionResetConfirmTitle" xml:space="preserve"><value>Восстановить правила по умолчанию?</value></data>
   <data name="MediaFieldCorrectionResetConfirmDescription" xml:space="preserve"><value>Ваши настраиваемые правила будут заменены встроенными по умолчанию.</value></data>
-  <data name="SettingsPageLyricsOffsetAdvanceHotKey.Header" xml:space="preserve"><value>Горячая клавиша «Текст раньше»</value></data>
-  <data name="SettingsPageLyricsOffsetDelayHotKey.Header" xml:space="preserve"><value>Горячая клавиша «Текст позже»</value></data>
-  <data name="LyricsOffsetToastTitle" xml:space="preserve"><value>Смещение текста</value></data>
+  <data name="SettingsPageLyricsOffsetAdvanceHotKey.Header" xml:space="preserve"><value>Горячая клавиша: текст песни раньше</value></data>
+  <data name="SettingsPageLyricsOffsetDelayHotKey.Header" xml:space="preserve"><value>Горячая клавиша: текст песни позже</value></data>
+  <data name="LyricsOffsetToastTitle" xml:space="preserve"><value>Смещение текста отдельной песни</value></data>
   <data name="LyricsOffsetToastAdvance" xml:space="preserve"><value>Текст раньше: {0} мс</value></data>
   <data name="LyricsOffsetToastDelay" xml:space="preserve"><value>Текст позже: {0} мс</value></data>
   <data name="LyricsOffsetToastReset" xml:space="preserve"><value>Смещение текста сброшено на 0</value></data>
   <data name="LyricsOffsetToastUnavailable" xml:space="preserve"><value>Сначала включите трек с синхронизированным текстом.</value></data>
   <data name="LyricsSearchControlSourcesHeader.Text" xml:space="preserve"><value>Источники текста</value></data>
   <data name="LyricsSearchControlPreviewHeader.Text" xml:space="preserve"><value>Предпросмотр текста</value></data>
-  <data name="LyricsSearchControlOffset.Header" xml:space="preserve"><value>Смещение текста</value></data>
-  <data name="LyricsSearchControlOffset.Description" xml:space="preserve"><value>Соответствует текущему источнику текста. Положительные значения показывают текст раньше, отрицательные — позже; изменения сохраняются автоматически.</value></data>
+  <data name="LyricsSearchControlOffset.Header" xml:space="preserve"><value>Смещение текста отдельной песни</value></data>
+  <data name="LyricsSearchControlOffset.Description" xml:space="preserve"><value>Соответствует текущему источнику текста. Положительные значения показывают текст раньше, отрицательные — позже; изменения сохраняются автоматически. Доступно только при закреплённом источнике текста.</value></data>
   <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>Вручную</value></data>
   <data name="LyricsSearchControlSourceAuto.Text" xml:space="preserve"><value>Автоматически</value></data>
   <data name="LyricsSearchControlSourcePureMusic.Text" xml:space="preserve"><value>Инструментальная композиция</value></data>
-  <data name="SettingsPageLyricsSaveConfig.Header" xml:space="preserve"><value>Сохранение текста</value></data>
-  <data name="LyricsSearchControlLyricsDetails.Text" xml:space="preserve"><value>Сведения о тексте</value></data>
+  <data name="SettingsPageLyricsSaveConfig.Header" xml:space="preserve"><value>Сохранение текста</value></data>
   <data name="LyricsSearchControlSaveLyrics.Text" xml:space="preserve"><value>Сохранить текст</value></data>
+  <data name="LyricsSearchControlRedirectTo.Text" xml:space="preserve"><value>Перенаправить в</value></data>
+  <data name="LyricsSearchControlRedirectPending.Text" xml:space="preserve"><value>Не выбрано</value></data>
+  <data name="LyricsSearchControlActiveLyricsSummary.Text" xml:space="preserve"><value>Активный текст</value></data>
+  <data name="LyricsSaveToastTitle" xml:space="preserve"><value>Текст сохранён</value></data>
+  <data name="LyricsSaveToastMessage" xml:space="preserve"><value>Источник: {0}&#10;Путь: {1}</value></data>
+  <data name="ToastCopiedToClipboard" xml:space="preserve"><value>Скопировано в буфер обмена</value></data>
+  <data name="ToastShareImageSaved" xml:space="preserve"><value>Изображение для публикации сохранено</value></data>
+  <data name="ToastScreenshotSaved" xml:space="preserve"><value>Снимок экрана сохранён</value></data>
+  <data name="ToastAlbumArtSaved" xml:space="preserve"><value>Обложка альбома сохранена</value></data>
+  <data name="ToastSongInfoRulesExported" xml:space="preserve"><value>Правила исправления сведений о песне экспортированы</value></data>
+  <data name="ToastSongInfoRulesImported" xml:space="preserve"><value>Правила исправления сведений о песне импортированы</value></data>
+  <data name="ToastWindowConfigExported" xml:space="preserve"><value>Настройки окна текста экспортированы</value></data>
+  <data name="ToastWindowConfigImported" xml:space="preserve"><value>Настройки окна текста импортированы</value></data>
+  <data name="ToastLayoutProfileExported" xml:space="preserve"><value>Профиль макета экспортирован</value></data>
+  <data name="ToastLayoutProfileImported" xml:space="preserve"><value>Профиль макета импортирован</value></data>
+  <data name="ToastSettingsExported" xml:space="preserve"><value>Настройки экспортированы</value></data>
+  <data name="ToastMemoryReaderConfigImported" xml:space="preserve"><value>Конфигурация чтения памяти импортирована</value></data>
+  <data name="ToastLastFmCredentialsSaved" xml:space="preserve"><value>Учётные данные Last.fm сохранены</value></data>
+  <data name="ToastListenBrainzConnected" xml:space="preserve"><value>Подключено к ListenBrainz</value></data>
+  <data name="ToastListenBrainzDisconnected" xml:space="preserve"><value>Отключено от ListenBrainz</value></data>
+  <data name="ToastAmllTtmlDbBaseUrlSaved" xml:space="preserve"><value>Базовый URL amll-ttml-db сохранён</value></data>
+  <data name="ToastAppleMusicTokenSaved" xml:space="preserve"><value>Токен Apple Music сохранён</value></data>
+  <data name="ToastCacheCleared" xml:space="preserve"><value>Кэш очищен</value></data>
+  <data name="ToastAlbumArtProvidersSynced" xml:space="preserve"><value>Источники обложек альбомов синхронизированы со всеми источниками воспроизведения</value></data>
+  <data name="ToastLyricsProvidersSynced" xml:space="preserve"><value>Источники текстов синхронизированы со всеми источниками воспроизведения</value></data>
+  <data name="MediaFieldCorrectionImportInvalid" xml:space="preserve"><value>Импортированный файл правил недействителен</value></data>
+  <data name="ToastScreenshotFailed" xml:space="preserve"><value>Не удалось сделать снимок экрана. Убедитесь, что окно видимо и не свёрнуто.</value></data>
+  <data name="ToastRecordingStartFailed" xml:space="preserve"><value>Не удалось начать запись. Убедитесь, что окно видимо и не свёрнуто.</value></data>
+  <data name="LyricsSearchControlStopSearch.Content" xml:space="preserve"><value>Остановить поиск</value></data>
+  <data name="LyricsSearchControlStopItemSearch.Text" xml:space="preserve"><value>Остановить</value></data>
+  <data name="LyricsSearchControlRetrySearch.Text" xml:space="preserve"><value>Повторить</value></data>
+  <data name="LyricsSearchControlSearchStopped.Text" xml:space="preserve"><value>Поиск остановлен</value></data>
+  <data name="LyricsSearchControlMappingHint.Text" xml:space="preserve"><value>Сопоставление выполняется только по метаданным названия, исполнителя и альбома песни, независимо от источника воспроизведения.</value></data>
+  <data name="LyricsSearchControlPlaybackInfoHeader.Text" xml:space="preserve"><value>Текущее воспроизведение</value></data>
+  <data name="LyricsOffsetToastSourceNotPinned" xml:space="preserve"><value>Сначала закрепите источник текста в окне «Песня и текст»</value></data>
+  <data name="SettingsPageLyricsOffsetAdvanceHotKey.Description" xml:space="preserve"><value>Настраивает смещение текста текущей песни для закреплённого источника. Применяется только к текущему треку и не зависит от смещения шкалы времени источника воспроизведения.</value></data>
+  <data name="SettingsPageLyricsOffsetDelayHotKey.Description" xml:space="preserve"><value>Настраивает смещение текста текущей песни для закреплённого источника. Применяется только к текущему треку и не зависит от смещения шкалы времени источника воспроизведения.</value></data>
+  <data name="MainPagePositionOffsetSlider.Description" xml:space="preserve"><value>Применяется только к текущему источнику воспроизведения; независимо от смещения текста отдельной песни и суммируется с ним.</value></data>
+  <data name="SettingsPageLyricsWindowRecordingHotKey.Description" xml:space="preserve"><value>Применяется только к окну текста под курсором или единственному видимому окну; при нескольких окнах текста сначала переместите курсор на нужное окно.</value></data>
+  <data name="SettingsPageLyricsWindowScreenshotHotKey.Description" xml:space="preserve"><value>Применяется только к окну текста под курсором или единственному видимому окну; при нескольких окнах текста сначала переместите курсор на нужное окно.</value></data>
 </root>

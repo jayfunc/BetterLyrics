@@ -16,5 +16,11 @@ public interface ILyricsSearchService
         bool checkCache,
         CancellationToken cancellationToken = default);
 
+    Task<LyricsCacheItem> SearchSingleAsync(
+        SongInfo songInfo,
+        LyricsProvider provider,
+        bool checkCache,
+        CancellationToken token);
+
     List<LyricsProvider> GetActiveProviders();
 }

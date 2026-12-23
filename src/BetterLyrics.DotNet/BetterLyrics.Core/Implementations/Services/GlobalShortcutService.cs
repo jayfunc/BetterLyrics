@@ -19,6 +19,7 @@ public class GlobalShortcutService : IGlobalShortcutService,
     private readonly ISettingsService _settingsService;
     private readonly IWindowManagerProvider _windowManagerProvider;
     private readonly IGsmtcService _gsmtcService;
+    private readonly ISongSearchMapService _songSearchMapService;
     private readonly ILyricsWindowRecordingService _recordingService;
     private readonly ILyricsWindowScreenshotService _screenshotService;
     private readonly ILyricsOffsetService _lyricsOffsetService;
@@ -31,6 +32,7 @@ public class GlobalShortcutService : IGlobalShortcutService,
         ISettingsService settingsService,
         IWindowManagerProvider windowManagerProvider,
         IGsmtcService gsmtcService,
+        ISongSearchMapService songSearchMapService,
         ILyricsWindowRecordingService recordingService,
         ILyricsWindowScreenshotService screenshotService,
         ILyricsOffsetService lyricsOffsetService,
@@ -42,6 +44,7 @@ public class GlobalShortcutService : IGlobalShortcutService,
         _settingsService = settingsService;
         _windowManagerProvider = windowManagerProvider;
         _gsmtcService = gsmtcService;
+        _songSearchMapService = songSearchMapService;
         _recordingService = recordingService;
         _screenshotService = screenshotService;
         _lyricsOffsetService = lyricsOffsetService;
@@ -207,6 +210,17 @@ public class GlobalShortcutService : IGlobalShortcutService,
             _globalToastProvider.Show(
                 "LyricsOffsetToastTitle",
                 _localizationService.GetLocalizedString("LyricsOffsetToastUnavailable"),
+                MessageSeverity.Informational,
+                TimeSpan.FromSeconds(2));
+            return;
+        }
+
+        var mapping = _songSearchMapService.TryGetMapping(songInfo);
+        if (mapping?.LyricsSearchProvider != provider)
+        {
+            _globalToastProvider.Show(
+                "LyricsOffsetToastTitle",
+                _localizationService.GetLocalizedString("LyricsOffsetToastSourceNotPinned"),
                 MessageSeverity.Informational,
                 TimeSpan.FromSeconds(2));
             return;

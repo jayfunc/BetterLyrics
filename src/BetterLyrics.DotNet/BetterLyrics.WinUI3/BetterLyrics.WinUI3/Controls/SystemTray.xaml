@@ -42,7 +42,7 @@
                     x:Uid="SystemTraySearch"
                     Command="{x:Bind ViewModel.NavigationService.OpenLyricsSearchWindowCommand}"
                     Icon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons},
-                                       Glyph=&#xE721;}" />
+                                       Glyph=&#xED1E;}" />
                 <MenuFlyoutItem
                     x:Uid="SystemTrayMusicGallery"
                     Command="{x:Bind ViewModel.NavigationService.OpenMusicGalleryWindowCommand}"

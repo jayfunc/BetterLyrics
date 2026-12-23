@@ -57,7 +57,16 @@ public partial class LyricsCacheItem : ObservableObject, ICloneable
     [JsonIgnore][BsonIgnore] public bool IsFound => !string.IsNullOrEmpty(Raw);
     [JsonIgnore][BsonIgnore] public bool IsPlugin => Provider.IsPlugin();
     [JsonIgnore][BsonIgnore] public LyricsProvider? ProviderIfFound => IsFound ? Provider : null;
-    [JsonIgnore][BsonIgnore] public bool IsSearching { get; set; } = false;
+
+    [JsonIgnore]
+    [BsonIgnore]
+    [ObservableProperty]
+    public partial bool IsSearching { get; set; } = false;
+
+    [JsonIgnore]
+    [BsonIgnore]
+    [ObservableProperty]
+    public partial bool IsSearchStopped { get; set; } = false;
 
     [JsonIgnore]
     [BsonIgnore]

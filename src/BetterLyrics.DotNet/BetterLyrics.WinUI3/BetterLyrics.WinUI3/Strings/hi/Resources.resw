@@ -128,8 +128,7 @@
   <data name="AboutControlOpenSourceView.Content" xml:space="preserve"><value>देखें</value></data>
   <data name="AboutControlLicensesPackages" xml:space="preserve"><value>पैकेज</value></data>
   <data name="AboutControlOpenSourceMissing" xml:space="preserve"><value>ऐप फ़ोल्डर में लाइसेंस फ़ाइलें नहीं मिलीं।</value></data>
-  <data name="Close" xml:space="preserve"><value>बंद करें</value></data>
-  <data name="ActionCompleted" xml:space="preserve"><value>कार्रवाई पूरी हुई</value></data>
+  <data name="Close" xml:space="preserve"><value>बंद करें</value></data>
   <data name="Add" xml:space="preserve"><value>जोड़ें</value></data>
   <data name="AlbumArtAreaEffectSettingsControlSongInfoAutoScroll.Description" xml:space="preserve"><value>गाने की जानकारी अधिक लंबी होने पर, माउस होवर की स्थिति से स्वतंत्र रूप से उसे स्वतः स्क्रॉल करता है</value></data>
   <data name="AlbumArtAreaEffectSettingsControlSongInfoAutoScroll.Header" xml:space="preserve"><value>गाने की जानकारी स्वतः स्क्रॉल करें</value></data>
@@ -175,8 +174,7 @@
   <data name="DeleteConfirmDescription" xml:space="preserve"><value>क्या आप वाकई "{0}" को हटाना चाहते हैं? यह कार्रवाई पूर्ववत नहीं की जा सकती।</value></data>
   <data name="DesktopMode" xml:space="preserve"><value>डेस्कटॉप मोड (पारदर्शी)</value></data>
   <data name="DockedMode" xml:space="preserve"><value>डॉक मोड</value></data>
-  <data name="Error" xml:space="preserve"><value>त्रुटि</value></data>
-  <data name="ExportSettingsSuccess" xml:space="preserve"><value>निर्यात सफल</value></data>
+  <data name="Error" xml:space="preserve"><value>त्रुटि</value></data>
   <data name="FailToStartLXMusicServer" xml:space="preserve"><value>LX Music सर्वर से कनेक्ट नहीं हो सका। कृपया "सेटिंग्स – प्लेबैक स्रोत – LX Music – LX Music सर्वर" में जाकर जाँचें कि लिंक सही ढंग से दर्ज है।</value></data>
   <data name="FileSystemServiceCleaningCache" xml:space="preserve"><value>कैश साफ़ हो रहा है...</value></data>
   <data name="FileSystemServiceConnectFailed" xml:space="preserve"><value>कनेक्शन विफल</value></data>
@@ -195,8 +193,7 @@
   <data name="HostWindowMusicGalleryButtonToolTip.Content" xml:space="preserve"><value>संगीत गैलरी</value></data>
   <data name="HostWindowSettingsButtonToolTip.Content" xml:space="preserve"><value>सेटिंग्स</value></data>
   <data name="ImportPlaylistSuccessfully" xml:space="preserve"><value>प्लेलिस्ट आयात हो गई</value></data>
-  <data name="ImportSettingsFailed" xml:space="preserve"><value>ऐप डेटा आयात विफल रहा; वर्तमान डेटा अपरिवर्तित रहेगा।</value></data>
-  <data name="ImportSettingsSuccess" xml:space="preserve"><value>आयात सफल</value></data>
+  <data name="ImportSettingsFailed" xml:space="preserve"><value>ऐप डेटा आयात विफल रहा; वर्तमान डेटा अपरिवर्तित रहेगा।</value></data>
   <data name="LastFMAuthFailed" xml:space="preserve"><value>प्राधिकरण विफल रहा, कृपया पुनः प्रयास करें।</value></data>
   <data name="LastFMCredentialsRequired" xml:space="preserve"><value>Last.fm API कुंजी और साझा गोपनीय कोड आवश्यक हैं</value></data>
   <data name="LastFMRequestAuthConfirm" xml:space="preserve"><value>मैंने प्राधिकरण पूरा कर लिया है</value></data>
@@ -346,7 +343,7 @@
   <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>मैपिंग रीसेट करें</value></data>
   <data name="LyricsSearchControlSaveChanges.Content" xml:space="preserve"><value>सहेजें और लागू करें</value></data>
   <data name="LyricsSearchControlSearch.Content" xml:space="preserve"><value>बोल खोजें</value></data>
-  <data name="LyricsSearchControlSongInfoMapping.Text" xml:space="preserve"><value>गाने की जानकारी</value></data>
+  <data name="LyricsSearchControlSongInfoMapping.Text" xml:space="preserve"><value>गाने की जानकारी मैपिंग</value></data>
   <data name="LyricsSearchControlTitle.Header" xml:space="preserve"><value>शीर्षक</value></data>
   <data name="LyricsSearchControlWordByWord.Text" xml:space="preserve"><value>शब्द-दर-शब्द</value></data>
   <data name="LyricsSearchPageTitle" xml:space="preserve"><value>गाना और बोल – BetterLyrics</value></data>
@@ -423,7 +420,7 @@
   <data name="LyricsWindowSwitchWindowHelp.Text" xml:space="preserve"><value>अधिक मोड जोड़ने के लिए "सेटिंग्स" पर जाएँ</value></data>
   <data name="LyricsWindowSwitchWindowTitle" xml:space="preserve"><value>बोल विंडो स्विचर</value></data>
   <data name="MainPageNoLocalFilesMatched.Text" xml:space="preserve"><value>कोई मेल खाती स्थानीय फ़ाइल नहीं मिली</value></data>
-  <data name="MainPagePositionOffsetSlider.Header" xml:space="preserve"><value>बोल टाइमलाइन ऑफ़सेट</value></data>
+  <data name="MainPagePositionOffsetSlider.Header" xml:space="preserve"><value>प्लेबैक स्रोत टाइमलाइन ऑफ़सेट</value></data>
   <data name="MediaSettingsControlAdvOpt.Text" xml:space="preserve"><value>उन्नत विकल्प</value></data>
   <data name="MediaSettingsControlLastSyncTime.Header" xml:space="preserve"><value>पिछला सिंक समय</value></data>
   <data name="MediaSettingsControlLocalFolder" xml:space="preserve"><value>स्थानीय फ़ोल्डर</value></data>
@@ -683,7 +680,7 @@
   <data name="SettingsPageLXMusicServerInput.PlaceholderText" xml:space="preserve"><value>http://127.0.0.1:23330</value></data>
   <data name="SettingsPageLyricsAlignment.Header" xml:space="preserve"><value>संरेखण</value></data>
   <data name="SettingsPageLyricsBgFontColor.Header" xml:space="preserve"><value>वर्तमान के अतिरिक्त पंक्ति</value></data>
-  <data name="SettingsPageLyricsBlack.Content" xml:space="preserve"><value>काला</value></data>
+  <data name="SettingsPageLyricsBlack.Content" xml:space="preserve"><value>बहुत अधिक बोल्ड</value></data>
   <data name="SettingsPageLyricsBlurEffect.Description" xml:space="preserve"><value>गैर-वर्तमान पंक्तियों के लिए धुंधलापन प्रभाव सक्षम करें</value></data>
   <data name="SettingsPageLyricsBlurEffect.Header" xml:space="preserve"><value>धुंधलापन प्रभाव</value></data>
   <data name="SettingsPageLyricsBold.Content" xml:space="preserve"><value>बोल्ड</value></data>
@@ -703,9 +700,9 @@
   <data name="SettingsPageFixedRowPhoneticRatio.Header" xml:space="preserve"><value>लिप्यंतरण आकार अनुपात</value></data>
   <data name="SettingsPageLyricsContentOrientation.Header" xml:space="preserve"><value>बोल सामग्री लेआउट</value></data>
   <data name="SettingsPageLyricsEffect.Text" xml:space="preserve"><value>बोल प्रभाव</value></data>
-  <data name="SettingsPageLyricsExtraBlack.Content" xml:space="preserve"><value>अत्यधिक बोल्ड</value></data>
+  <data name="SettingsPageLyricsExtraBlack.Content" xml:space="preserve"><value>अत्यंत बोल्ड</value></data>
   <data name="SettingsPageLyricsExtraBold.Content" xml:space="preserve"><value>अति बोल्ड</value></data>
-  <data name="SettingsPageLyricsExtraLight.Content" xml:space="preserve"><value>अति पतला</value></data>
+  <data name="SettingsPageLyricsExtraLight.Content" xml:space="preserve"><value>अत्यंत पतला</value></data>
   <data name="SettingsPageLyricsFadeOutEffect.Description" xml:space="preserve"><value>गैर-वर्तमान पंक्तियों के लिए फ़ेड-आउट प्रभाव सक्षम करें</value></data>
   <data name="SettingsPageLyricsFadeOutEffect.Header" xml:space="preserve"><value>फ़ेड-आउट प्रभाव</value></data>
   <data name="SettingsPageLyricsFilter.Description" xml:space="preserve"><value>गीतकार और संगीतकार श्रेय जैसी गैर-पाठ्य जानकारी हटाता है</value></data>
@@ -755,7 +752,7 @@
   <data name="SettingsPageLyricsUnplayedFgFontColor.Header" xml:space="preserve"><value>वर्तमान पंक्ति (नहीं चलाई गई)</value></data>
   <data name="SettingsPageLyricsWindow.Text" xml:space="preserve"><value>बोल विंडो</value></data>
   <data name="SettingsPageLyricsWindowMgr" xml:space="preserve"><value>बोल विंडो प्रबंधक</value></data>
-  <data name="SettingsPageLyricsWindowSwitchHotKey.Header" xml:space="preserve"><value>बोल विंडो स्थिति बदलने का शॉर्टकट</value></data>
+  <data name="SettingsPageLyricsWindowSwitchHotKey.Header" xml:space="preserve"><value>बोल विंडो स्विचर शॉर्टकट</value></data>
   <data name="SettingsPageLyricsWordByWordEffectMode.Header" xml:space="preserve"><value>शब्द-दर-शब्द एनिमेशन रणनीति</value></data>
   <data name="SettingsPageLyricsWordByWordEffectModeAlways.Content" xml:space="preserve"><value>सदैव</value></data>
   <data name="SettingsPageLyricsWordByWordEffectModeAuto.Content" xml:space="preserve"><value>स्वतः</value></data>
@@ -1268,21 +1265,60 @@
   <data name="EmptyQueueConfirmDescription" xml:space="preserve"><value>क्यू की सभी ट्रैक हटा दी जाएँगी और प्लेबैक रुक जाएगा।</value></data>
   <data name="MediaFieldCorrectionResetConfirmTitle" xml:space="preserve"><value>डिफ़ॉल्ट नियम पुनर्स्थापित करें?</value></data>
   <data name="MediaFieldCorrectionResetConfirmDescription" xml:space="preserve"><value>आपके कस्टम नियम अंतर्निहित डिफ़ॉल्ट से बदल दिए जाएँगे।</value></data>
-  <data name="SettingsPageLyricsOffsetAdvanceHotKey.Header" xml:space="preserve"><value>बोल जल्दी करने की हॉटकी</value></data>
-  <data name="SettingsPageLyricsOffsetDelayHotKey.Header" xml:space="preserve"><value>बोल देर से करने की हॉटकी</value></data>
-  <data name="LyricsOffsetToastTitle" xml:space="preserve"><value>बोल ऑफ़सेट</value></data>
+  <data name="SettingsPageLyricsOffsetAdvanceHotKey.Header" xml:space="preserve"><value>प्रति-गीत बोल आगे करने का शॉर्टकट</value></data>
+  <data name="SettingsPageLyricsOffsetDelayHotKey.Header" xml:space="preserve"><value>प्रति-गीत बोल पीछे करने का शॉर्टकट</value></data>
+  <data name="LyricsOffsetToastTitle" xml:space="preserve"><value>प्रति-गीत बोल ऑफ़सेट</value></data>
   <data name="LyricsOffsetToastAdvance" xml:space="preserve"><value>बोल जल्दी: {0} ms</value></data>
   <data name="LyricsOffsetToastDelay" xml:space="preserve"><value>बोल देर से: {0} ms</value></data>
   <data name="LyricsOffsetToastReset" xml:space="preserve"><value>बोल ऑफ़सेट 0 पर रीसेट हो गया</value></data>
   <data name="LyricsOffsetToastUnavailable" xml:space="preserve"><value>पहले सिंक किए गए बोल वाला गाना चलाएँ।</value></data>
   <data name="LyricsSearchControlSourcesHeader.Text" xml:space="preserve"><value>बोल स्रोत</value></data>
   <data name="LyricsSearchControlPreviewHeader.Text" xml:space="preserve"><value>बोल पूर्वावलोकन</value></data>
-  <data name="LyricsSearchControlOffset.Header" xml:space="preserve"><value>बोल ऑफ़सेट</value></data>
-  <data name="LyricsSearchControlOffset.Description" xml:space="preserve"><value>वर्तमान बोल स्रोत का अनुसरण करता है। धनात्मक मान बोल को पहले और ऋणात्मक मान बोल को बाद में दिखाते हैं; बदलाव अपने-आप सहेजे जाते हैं।</value></data>
+  <data name="LyricsSearchControlOffset.Header" xml:space="preserve"><value>प्रति-गीत बोल ऑफ़सेट</value></data>
+  <data name="LyricsSearchControlOffset.Description" xml:space="preserve"><value>वर्तमान बोल स्रोत का अनुसरण करता है। धनात्मक मान बोल को पहले और ऋणात्मक मान बोल को बाद में दिखाते हैं; बदलाव अपने-आप सहेजे जाते हैं। केवल तब उपलब्ध जब गीत स्रोत स्थिर हो।</value></data>
   <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>मैन्युअल</value></data>
   <data name="LyricsSearchControlSourceAuto.Text" xml:space="preserve"><value>स्वचालित</value></data>
   <data name="LyricsSearchControlSourcePureMusic.Text" xml:space="preserve"><value>वाद्य</value></data>
-  <data name="SettingsPageLyricsSaveConfig.Header" xml:space="preserve"><value>बोल सहेजना</value></data>
-  <data name="LyricsSearchControlLyricsDetails.Text" xml:space="preserve"><value>बोल विवरण</value></data>
+  <data name="SettingsPageLyricsSaveConfig.Header" xml:space="preserve"><value>बोल सहेजना</value></data>
   <data name="LyricsSearchControlSaveLyrics.Text" xml:space="preserve"><value>बोल सहेजें</value></data>
+  <data name="LyricsSearchControlRedirectTo.Text" xml:space="preserve"><value>रीडायरेक्ट करें</value></data>
+  <data name="LyricsSearchControlRedirectPending.Text" xml:space="preserve"><value>चयनित नहीं</value></data>
+  <data name="LyricsSearchControlActiveLyricsSummary.Text" xml:space="preserve"><value>सक्रिय बोल</value></data>
+  <data name="LyricsSaveToastTitle" xml:space="preserve"><value>बोल सहेजे गए</value></data>
+  <data name="LyricsSaveToastMessage" xml:space="preserve"><value>स्रोत: {0}&#10;पथ: {1}</value></data>
+  <data name="ToastCopiedToClipboard" xml:space="preserve"><value>क्लिपबोर्ड पर कॉपी किया गया</value></data>
+  <data name="ToastShareImageSaved" xml:space="preserve"><value>शेयर छवि सहेजी गई</value></data>
+  <data name="ToastScreenshotSaved" xml:space="preserve"><value>स्क्रीनशॉट सहेजा गया</value></data>
+  <data name="ToastAlbumArtSaved" xml:space="preserve"><value>एल्बम कवर सहेजा गया</value></data>
+  <data name="ToastSongInfoRulesExported" xml:space="preserve"><value>गाने की जानकारी सुधार नियम निर्यात किए गए</value></data>
+  <data name="ToastSongInfoRulesImported" xml:space="preserve"><value>गाने की जानकारी सुधार नियम आयात किए गए</value></data>
+  <data name="ToastWindowConfigExported" xml:space="preserve"><value>लिरिक्स विंडो कॉन्फ़िग निर्यात की गई</value></data>
+  <data name="ToastWindowConfigImported" xml:space="preserve"><value>लिरिक्स विंडो कॉन्फ़िग आयात की गई</value></data>
+  <data name="ToastLayoutProfileExported" xml:space="preserve"><value>लेआउट प्रोफ़ाइल निर्यात की गई</value></data>
+  <data name="ToastLayoutProfileImported" xml:space="preserve"><value>लेआउट प्रोफ़ाइल आयात की गई</value></data>
+  <data name="ToastSettingsExported" xml:space="preserve"><value>सेटिंग्स निर्यात की गईं</value></data>
+  <data name="ToastMemoryReaderConfigImported" xml:space="preserve"><value>मेमोरी रीडर कॉन्फ़िग आयात की गई</value></data>
+  <data name="ToastLastFmCredentialsSaved" xml:space="preserve"><value>Last.fm क्रेडेंशियल सहेजे गए</value></data>
+  <data name="ToastListenBrainzConnected" xml:space="preserve"><value>ListenBrainz से कनेक्ट हो गया</value></data>
+  <data name="ToastListenBrainzDisconnected" xml:space="preserve"><value>ListenBrainz से डिस्कनेक्ट हो गया</value></data>
+  <data name="ToastAmllTtmlDbBaseUrlSaved" xml:space="preserve"><value>amll-ttml-db बेस URL सहेजा गया</value></data>
+  <data name="ToastAppleMusicTokenSaved" xml:space="preserve"><value>Apple Music टोकन सहेजा गया</value></data>
+  <data name="ToastCacheCleared" xml:space="preserve"><value>कैश साफ़ किया गया</value></data>
+  <data name="ToastAlbumArtProvidersSynced" xml:space="preserve"><value>एल्बम कवर स्रोत सभी प्लेबैक स्रोतों के साथ सिंक किए गए</value></data>
+  <data name="ToastLyricsProvidersSynced" xml:space="preserve"><value>बोल स्रोत सभी प्लेबैक स्रोतों के साथ सिंक किए गए</value></data>
+  <data name="MediaFieldCorrectionImportInvalid" xml:space="preserve"><value>आयातित नियम फ़ाइल अमान्य है</value></data>
+  <data name="ToastScreenshotFailed" xml:space="preserve"><value>स्क्रीनशॉट विफल रहा। सुनिश्चित करें कि विंडो दिखाई दे रही है और छोटी नहीं की गई है।</value></data>
+  <data name="ToastRecordingStartFailed" xml:space="preserve"><value>रिकॉर्डिंग शुरू नहीं हो सकी। सुनिश्चित करें कि विंडो दिखाई दे रही है और छोटी नहीं की गई है।</value></data>
+  <data name="LyricsSearchControlStopSearch.Content" xml:space="preserve"><value>खोज रोकें</value></data>
+  <data name="LyricsSearchControlStopItemSearch.Text" xml:space="preserve"><value>रोकें</value></data>
+  <data name="LyricsSearchControlRetrySearch.Text" xml:space="preserve"><value>पुनः प्रयास करें</value></data>
+  <data name="LyricsSearchControlSearchStopped.Text" xml:space="preserve"><value>खोज रोक दी गई</value></data>
+  <data name="LyricsSearchControlMappingHint.Text" xml:space="preserve"><value>मैपिंग केवल गाने के शीर्षक, कलाकार और एल्बम मेटाडेटा के आधार पर मिलान करती है, प्लेबैक स्रोत से स्वतंत्र।</value></data>
+  <data name="LyricsSearchControlPlaybackInfoHeader.Text" xml:space="preserve"><value>वर्तमान प्लेबैक</value></data>
+  <data name="LyricsOffsetToastSourceNotPinned" xml:space="preserve"><value>पहले गाना और बोल विंडो में गीत स्रोत स्थिर करें</value></data>
+  <data name="SettingsPageLyricsOffsetAdvanceHotKey.Description" xml:space="preserve"><value>वर्तमान गाने के लिए उसके स्थिर गीत स्रोत के अनुसार बोल ऑफ़सेट समायोजित करता है। केवल वर्तमान ट्रैक पर लागू होता है और प्लेबैक स्रोत के टाइमलाइन ऑफ़सेट से स्वतंत्र है।</value></data>
+  <data name="SettingsPageLyricsOffsetDelayHotKey.Description" xml:space="preserve"><value>वर्तमान गाने के लिए उसके स्थिर गीत स्रोत के अनुसार बोल ऑफ़सेट समायोजित करता है। केवल वर्तमान ट्रैक पर लागू होता है और प्लेबैक स्रोत के टाइमलाइन ऑफ़सेट से स्वतंत्र है।</value></data>
+  <data name="MainPagePositionOffsetSlider.Description" xml:space="preserve"><value>केवल वर्तमान प्लेबैक स्रोत पर लागू होता है; प्रति-गीत बोल ऑफ़सेट से स्वतंत्र है और उसमें जुड़ता है।</value></data>
+  <data name="SettingsPageLyricsWindowRecordingHotKey.Description" xml:space="preserve"><value>केवल कर्सर के नीचे वाली या एकमात्र दिखाई देने वाली लिरिक्स विंडो पर लागू होता है; कई लिरिक्स विंडो होने पर पहले कर्सर को लक्ष्य विंडो पर ले जाएँ।</value></data>
+  <data name="SettingsPageLyricsWindowScreenshotHotKey.Description" xml:space="preserve"><value>केवल कर्सर के नीचे वाली या एकमात्र दिखाई देने वाली लिरिक्स विंडो पर लागू होता है; कई लिरिक्स विंडो होने पर पहले कर्सर को लक्ष्य विंडो पर ले जाएँ।</value></data>
 </root>

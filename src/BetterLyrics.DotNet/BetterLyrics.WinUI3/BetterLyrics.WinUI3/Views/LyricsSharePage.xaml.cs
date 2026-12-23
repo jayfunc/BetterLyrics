@@ -81,7 +81,7 @@ public sealed partial class LyricsSharePage : BasePage
                     }
                 }
 
-                _globalToastProvider.Show("ActionCompleted", filePath, MessageSeverity.Success);
+                _globalToastProvider.Show("ToastShareImageSaved", filePath, MessageSeverity.Success);
             }
         }
         catch (Exception ex)
@@ -125,7 +125,7 @@ public sealed partial class LyricsSharePage : BasePage
 
             Clipboard.SetContent(dataPackage);
 
-            _globalToastProvider.Show("ActionCompleted", null, MessageSeverity.Success);
+            _globalToastProvider.Show("ToastCopiedToClipboard", null, MessageSeverity.Success);
         }
         catch (Exception ex)
         {

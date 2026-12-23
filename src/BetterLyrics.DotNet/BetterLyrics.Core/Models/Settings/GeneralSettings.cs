@@ -27,7 +27,7 @@ public partial class GeneralSettings : ObservableObject
     public partial string AmllTtmlDbBaseUrl { get; set; } = AmllTTmlDB.BaseUrl;
 
     [ObservableProperty]
-    public partial bool EnableShowOrHideLyricsWindowShortcut { get; set; } = true;
+    public partial bool EnableShowOrHideLyricsWindowShortcut { get; set; } = false;
 
     [ObservableProperty]
     public partial List<string> ShowOrHideLyricsWindowShortcut { get; set; } = new() { "Ctrl", "Alt", "H" };
@@ -51,43 +51,43 @@ public partial class GeneralSettings : ObservableObject
     public partial List<string> LyricsWindowSwitchShortcut { get; set; } = new() { "Ctrl", "Alt", "S" };
 
     [ObservableProperty]
-    public partial bool EnablePlayOrPauseShortcut { get; set; } = true;
+    public partial bool EnablePlayOrPauseShortcut { get; set; } = false;
 
     [ObservableProperty]
     public partial List<string> PlayOrPauseShortcut { get; set; } = new() { "Ctrl", "Alt", "P" };
 
     [ObservableProperty]
-    public partial bool EnableNextSongShortcut { get; set; } = true;
+    public partial bool EnableNextSongShortcut { get; set; } = false;
 
     [ObservableProperty]
     public partial List<string> NextSongShortcut { get; set; } = new() { "Ctrl", "Alt", "Right" };
 
     [ObservableProperty]
-    public partial bool EnablePreviousSongShortcut { get; set; } = true;
+    public partial bool EnablePreviousSongShortcut { get; set; } = false;
 
     [ObservableProperty]
     public partial List<string> PreviousSongShortcut { get; set; } = new() { "Ctrl", "Alt", "Left" };
 
     [ObservableProperty]
-    public partial bool EnableLyricsWindowRecordingShortcut { get; set; } = true;
+    public partial bool EnableLyricsWindowRecordingShortcut { get; set; } = false;
 
     [ObservableProperty]
     public partial List<string> LyricsWindowRecordingShortcut { get; set; } = new() { "Ctrl", "Alt", "R" };
 
     [ObservableProperty]
-    public partial bool EnableLyricsWindowScreenshotShortcut { get; set; } = true;
+    public partial bool EnableLyricsWindowScreenshotShortcut { get; set; } = false;
 
     [ObservableProperty]
     public partial List<string> LyricsWindowScreenshotShortcut { get; set; } = new() { "Ctrl", "Alt", "C" };
 
     [ObservableProperty]
-    public partial bool EnableLyricsOffsetAdvanceShortcut { get; set; } = true;
+    public partial bool EnableLyricsOffsetAdvanceShortcut { get; set; } = false;
 
     [ObservableProperty]
     public partial List<string> LyricsOffsetAdvanceShortcut { get; set; } = new() { "Ctrl", "Alt", "PageUp" };
 
     [ObservableProperty]
-    public partial bool EnableLyricsOffsetDelayShortcut { get; set; } = true;
+    public partial bool EnableLyricsOffsetDelayShortcut { get; set; } = false;
 
     [ObservableProperty]
     public partial List<string> LyricsOffsetDelayShortcut { get; set; } = new() { "Ctrl", "Alt", "PageDown" };

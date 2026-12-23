@@ -128,8 +128,7 @@
   <data name="AboutControlOpenSourceView.Content" xml:space="preserve"><value>Afficher</value></data>
   <data name="AboutControlLicensesPackages" xml:space="preserve"><value>Paquets</value></data>
   <data name="AboutControlOpenSourceMissing" xml:space="preserve"><value>Les fichiers de licence sont introuvables dans le dossier de l'application.</value></data>
-  <data name="Close" xml:space="preserve"><value>Fermer</value></data>
-  <data name="ActionCompleted" xml:space="preserve"><value>Action terminée</value></data>
+  <data name="Close" xml:space="preserve"><value>Fermer</value></data>
   <data name="Add" xml:space="preserve"><value>Ajouter</value></data>
   <data name="AlbumArtAreaEffectSettingsControlSongInfoAutoScroll.Description" xml:space="preserve"><value>Fait défiler automatiquement les informations sur le titre lorsqu’elles sont trop longues, indépendamment du survol de la souris</value></data>
   <data name="AlbumArtAreaEffectSettingsControlSongInfoAutoScroll.Header" xml:space="preserve"><value>Défilement automatique des informations</value></data>
@@ -175,8 +174,7 @@
   <data name="DeleteConfirmDescription" xml:space="preserve"><value>Voulez-vous vraiment supprimer « {0} » ? Cette action est irréversible.</value></data>
   <data name="DesktopMode" xml:space="preserve"><value>Mode bureau (transparent)</value></data>
   <data name="DockedMode" xml:space="preserve"><value>Mode ancré</value></data>
-  <data name="Error" xml:space="preserve"><value>Erreur</value></data>
-  <data name="ExportSettingsSuccess" xml:space="preserve"><value>Exportation réussie</value></data>
+  <data name="Error" xml:space="preserve"><value>Erreur</value></data>
   <data name="FailToStartLXMusicServer" xml:space="preserve"><value>Impossible de se connecter au serveur LX Music. Vérifiez, dans « Paramètres – Source de lecture – LX Music – Serveur LX Music », que le lien a été saisi correctement.</value></data>
   <data name="FileSystemServiceCleaningCache" xml:space="preserve"><value>Suppression du cache...</value></data>
   <data name="FileSystemServiceConnectFailed" xml:space="preserve"><value>Échec de la connexion</value></data>
@@ -195,8 +193,7 @@
   <data name="HostWindowMusicGalleryButtonToolTip.Content" xml:space="preserve"><value>Galerie musicale</value></data>
   <data name="HostWindowSettingsButtonToolTip.Content" xml:space="preserve"><value>Paramètres</value></data>
   <data name="ImportPlaylistSuccessfully" xml:space="preserve"><value>Liste de lecture importée avec succès</value></data>
-  <data name="ImportSettingsFailed" xml:space="preserve"><value>Échec de l’importation des données de l’application ; les données actuelles restent inchangées.</value></data>
-  <data name="ImportSettingsSuccess" xml:space="preserve"><value>Importation réussie</value></data>
+  <data name="ImportSettingsFailed" xml:space="preserve"><value>Échec de l’importation des données de l’application ; les données actuelles restent inchangées.</value></data>
   <data name="LastFMAuthFailed" xml:space="preserve"><value>L’autorisation a échoué. Veuillez réessayer.</value></data>
   <data name="LastFMCredentialsRequired" xml:space="preserve"><value>Une clé d’API et un secret partagé Last.fm sont requis</value></data>
   <data name="LastFMRequestAuthConfirm" xml:space="preserve"><value>J’ai terminé l’autorisation</value></data>
@@ -346,7 +343,7 @@
   <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>Réinitialiser le mappage</value></data>
   <data name="LyricsSearchControlSaveChanges.Content" xml:space="preserve"><value>Enregistrer et appliquer</value></data>
   <data name="LyricsSearchControlSearch.Content" xml:space="preserve"><value>Rechercher des paroles</value></data>
-  <data name="LyricsSearchControlSongInfoMapping.Text" xml:space="preserve"><value>Informations du titre</value></data>
+  <data name="LyricsSearchControlSongInfoMapping.Text" xml:space="preserve"><value>Mappage des infos du titre</value></data>
   <data name="LyricsSearchControlTitle.Header" xml:space="preserve"><value>Titre</value></data>
   <data name="LyricsSearchControlWordByWord.Text" xml:space="preserve"><value>Mot à mot</value></data>
   <data name="LyricsSearchPageTitle" xml:space="preserve"><value>Chanson et paroles – BetterLyrics</value></data>
@@ -423,7 +420,7 @@
   <data name="LyricsWindowSwitchWindowHelp.Text" xml:space="preserve"><value>Accédez à « Paramètres » pour ajouter d’autres modes</value></data>
   <data name="LyricsWindowSwitchWindowTitle" xml:space="preserve"><value>Commutateur de fenêtres de paroles</value></data>
   <data name="MainPageNoLocalFilesMatched.Text" xml:space="preserve"><value>Aucun fichier local correspondant trouvé</value></data>
-  <data name="MainPagePositionOffsetSlider.Header" xml:space="preserve"><value>Décalage de la chronologie des paroles</value></data>
+  <data name="MainPagePositionOffsetSlider.Header" xml:space="preserve"><value>Décalage de chronologie de la source de lecture</value></data>
   <data name="MediaSettingsControlAdvOpt.Text" xml:space="preserve"><value>Options avancées</value></data>
   <data name="MediaSettingsControlLastSyncTime.Header" xml:space="preserve"><value>Dernière synchronisation</value></data>
   <data name="MediaSettingsControlLocalFolder" xml:space="preserve"><value>Dossier local</value></data>
@@ -683,7 +680,7 @@
   <data name="SettingsPageLXMusicServerInput.PlaceholderText" xml:space="preserve"><value>http://127.0.0.1:23330</value></data>
   <data name="SettingsPageLyricsAlignment.Header" xml:space="preserve"><value>Alignement</value></data>
   <data name="SettingsPageLyricsBgFontColor.Header" xml:space="preserve"><value>Ligne inactive</value></data>
-  <data name="SettingsPageLyricsBlack.Content" xml:space="preserve"><value>Noir</value></data>
+  <data name="SettingsPageLyricsBlack.Content" xml:space="preserve"><value>Très gras</value></data>
   <data name="SettingsPageLyricsBlurEffect.Description" xml:space="preserve"><value>Activer l’effet de flou pour les lignes inactives</value></data>
   <data name="SettingsPageLyricsBlurEffect.Header" xml:space="preserve"><value>Effet de flou</value></data>
   <data name="SettingsPageLyricsBold.Content" xml:space="preserve"><value>Gras</value></data>
@@ -703,7 +700,7 @@
   <data name="SettingsPageFixedRowPhoneticRatio.Header" xml:space="preserve"><value>Ratio de taille de la translittération</value></data>
   <data name="SettingsPageLyricsContentOrientation.Header" xml:space="preserve"><value>Disposition du contenu des paroles</value></data>
   <data name="SettingsPageLyricsEffect.Text" xml:space="preserve"><value>Effet des paroles</value></data>
-  <data name="SettingsPageLyricsExtraBlack.Content" xml:space="preserve"><value>Très gras</value></data>
+  <data name="SettingsPageLyricsExtraBlack.Content" xml:space="preserve"><value>Ultra gras</value></data>
   <data name="SettingsPageLyricsExtraBold.Content" xml:space="preserve"><value>Extra gras</value></data>
   <data name="SettingsPageLyricsExtraLight.Content" xml:space="preserve"><value>Extra fin</value></data>
   <data name="SettingsPageLyricsFadeOutEffect.Description" xml:space="preserve"><value>Activer l’effet de fondu pour les lignes inactives</value></data>
@@ -755,7 +752,7 @@
   <data name="SettingsPageLyricsUnplayedFgFontColor.Header" xml:space="preserve"><value>Ligne active (non lue)</value></data>
   <data name="SettingsPageLyricsWindow.Text" xml:space="preserve"><value>Fenêtre de paroles</value></data>
   <data name="SettingsPageLyricsWindowMgr" xml:space="preserve"><value>Gestion des fenêtres de paroles</value></data>
-  <data name="SettingsPageLyricsWindowSwitchHotKey.Header" xml:space="preserve"><value>Raccourci de changement d’état de la fenêtre de paroles</value></data>
+  <data name="SettingsPageLyricsWindowSwitchHotKey.Header" xml:space="preserve"><value>Raccourci du commutateur de fenêtres de paroles</value></data>
   <data name="SettingsPageLyricsWordByWordEffectMode.Header" xml:space="preserve"><value>Stratégie d’animation mot à mot</value></data>
   <data name="SettingsPageLyricsWordByWordEffectModeAlways.Content" xml:space="preserve"><value>Toujours</value></data>
   <data name="SettingsPageLyricsWordByWordEffectModeAuto.Content" xml:space="preserve"><value>Automatique</value></data>
@@ -1268,21 +1265,60 @@
   <data name="EmptyQueueConfirmDescription" xml:space="preserve"><value>Toutes les pistes en file d’attente seront retirées et la lecture s’arrêtera.</value></data>
   <data name="MediaFieldCorrectionResetConfirmTitle" xml:space="preserve"><value>Restaurer les règles par défaut ?</value></data>
   <data name="MediaFieldCorrectionResetConfirmDescription" xml:space="preserve"><value>Vos règles personnalisées seront remplacées par les règles par défaut intégrées.</value></data>
-  <data name="SettingsPageLyricsOffsetAdvanceHotKey.Header" xml:space="preserve"><value>Raccourci pour avancer les paroles</value></data>
-  <data name="SettingsPageLyricsOffsetDelayHotKey.Header" xml:space="preserve"><value>Raccourci pour retarder les paroles</value></data>
-  <data name="LyricsOffsetToastTitle" xml:space="preserve"><value>Décalage des paroles</value></data>
+  <data name="SettingsPageLyricsOffsetAdvanceHotKey.Header" xml:space="preserve"><value>Raccourci d’avance des paroles par chanson</value></data>
+  <data name="SettingsPageLyricsOffsetDelayHotKey.Header" xml:space="preserve"><value>Raccourci de retard des paroles par chanson</value></data>
+  <data name="LyricsOffsetToastTitle" xml:space="preserve"><value>Décalage des paroles par chanson</value></data>
   <data name="LyricsOffsetToastAdvance" xml:space="preserve"><value>Paroles avancées : {0} ms</value></data>
   <data name="LyricsOffsetToastDelay" xml:space="preserve"><value>Paroles retardées : {0} ms</value></data>
   <data name="LyricsOffsetToastReset" xml:space="preserve"><value>Décalage des paroles réinitialisé à 0</value></data>
   <data name="LyricsOffsetToastUnavailable" xml:space="preserve"><value>Lisez d’abord une chanson avec des paroles synchronisées.</value></data>
   <data name="LyricsSearchControlSourcesHeader.Text" xml:space="preserve"><value>Sources de paroles</value></data>
   <data name="LyricsSearchControlPreviewHeader.Text" xml:space="preserve"><value>Aperçu des paroles</value></data>
-  <data name="LyricsSearchControlOffset.Header" xml:space="preserve"><value>Décalage des paroles</value></data>
-  <data name="LyricsSearchControlOffset.Description" xml:space="preserve"><value>Suit la source de paroles actuelle. Les valeurs positives affichent les paroles plus tôt, les valeurs négatives plus tard ; les modifications sont enregistrées automatiquement.</value></data>
+  <data name="LyricsSearchControlOffset.Header" xml:space="preserve"><value>Décalage des paroles par chanson</value></data>
+  <data name="LyricsSearchControlOffset.Description" xml:space="preserve"><value>Suit la source de paroles actuelle. Les valeurs positives affichent les paroles plus tôt, les valeurs négatives plus tard ; les modifications sont enregistrées automatiquement. Disponible uniquement lorsque la source des paroles est fixée.</value></data>
   <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>Manuelle</value></data>
   <data name="LyricsSearchControlSourceAuto.Text" xml:space="preserve"><value>Automatique</value></data>
   <data name="LyricsSearchControlSourcePureMusic.Text" xml:space="preserve"><value>Instrumental</value></data>
-  <data name="SettingsPageLyricsSaveConfig.Header" xml:space="preserve"><value>Enregistrement des paroles</value></data>
-  <data name="LyricsSearchControlLyricsDetails.Text" xml:space="preserve"><value>Détails des paroles</value></data>
+  <data name="SettingsPageLyricsSaveConfig.Header" xml:space="preserve"><value>Enregistrement des paroles</value></data>
   <data name="LyricsSearchControlSaveLyrics.Text" xml:space="preserve"><value>Enregistrer les paroles</value></data>
+  <data name="LyricsSearchControlRedirectTo.Text" xml:space="preserve"><value>Rediriger vers</value></data>
+  <data name="LyricsSearchControlRedirectPending.Text" xml:space="preserve"><value>Non sélectionné</value></data>
+  <data name="LyricsSearchControlActiveLyricsSummary.Text" xml:space="preserve"><value>Paroles actives</value></data>
+  <data name="LyricsSaveToastTitle" xml:space="preserve"><value>Paroles enregistrées</value></data>
+  <data name="LyricsSaveToastMessage" xml:space="preserve"><value>Source : {0}&#10;Chemin : {1}</value></data>
+  <data name="ToastCopiedToClipboard" xml:space="preserve"><value>Copié dans le presse-papiers</value></data>
+  <data name="ToastShareImageSaved" xml:space="preserve"><value>Image de partage enregistrée</value></data>
+  <data name="ToastScreenshotSaved" xml:space="preserve"><value>Capture d’écran enregistrée</value></data>
+  <data name="ToastAlbumArtSaved" xml:space="preserve"><value>Pochette d’album enregistrée</value></data>
+  <data name="ToastSongInfoRulesExported" xml:space="preserve"><value>Règles de correction des infos du titre exportées</value></data>
+  <data name="ToastSongInfoRulesImported" xml:space="preserve"><value>Règles de correction des infos du titre importées</value></data>
+  <data name="ToastWindowConfigExported" xml:space="preserve"><value>Configuration de la fenêtre des paroles exportée</value></data>
+  <data name="ToastWindowConfigImported" xml:space="preserve"><value>Configuration de la fenêtre des paroles importée</value></data>
+  <data name="ToastLayoutProfileExported" xml:space="preserve"><value>Profil de disposition exporté</value></data>
+  <data name="ToastLayoutProfileImported" xml:space="preserve"><value>Profil de disposition importé</value></data>
+  <data name="ToastSettingsExported" xml:space="preserve"><value>Paramètres exportés</value></data>
+  <data name="ToastMemoryReaderConfigImported" xml:space="preserve"><value>Configuration du lecteur de mémoire importée</value></data>
+  <data name="ToastLastFmCredentialsSaved" xml:space="preserve"><value>Identifiants Last.fm enregistrés</value></data>
+  <data name="ToastListenBrainzConnected" xml:space="preserve"><value>Connecté à ListenBrainz</value></data>
+  <data name="ToastListenBrainzDisconnected" xml:space="preserve"><value>Déconnecté de ListenBrainz</value></data>
+  <data name="ToastAmllTtmlDbBaseUrlSaved" xml:space="preserve"><value>URL de base d’amll-ttml-db enregistrée</value></data>
+  <data name="ToastAppleMusicTokenSaved" xml:space="preserve"><value>Jeton Apple Music enregistré</value></data>
+  <data name="ToastCacheCleared" xml:space="preserve"><value>Cache effacé</value></data>
+  <data name="ToastAlbumArtProvidersSynced" xml:space="preserve"><value>Sources de pochette d’album synchronisées avec toutes les sources de lecture</value></data>
+  <data name="ToastLyricsProvidersSynced" xml:space="preserve"><value>Sources de paroles synchronisées avec toutes les sources de lecture</value></data>
+  <data name="MediaFieldCorrectionImportInvalid" xml:space="preserve"><value>Le fichier de règles importé n’est pas valide</value></data>
+  <data name="ToastScreenshotFailed" xml:space="preserve"><value>Échec de la capture d’écran. Vérifiez que la fenêtre est visible et non réduite.</value></data>
+  <data name="ToastRecordingStartFailed" xml:space="preserve"><value>Impossible de démarrer l’enregistrement. Vérifiez que la fenêtre est visible et non réduite.</value></data>
+  <data name="LyricsSearchControlStopSearch.Content" xml:space="preserve"><value>Arrêter la recherche</value></data>
+  <data name="LyricsSearchControlStopItemSearch.Text" xml:space="preserve"><value>Arrêter</value></data>
+  <data name="LyricsSearchControlRetrySearch.Text" xml:space="preserve"><value>Réessayer</value></data>
+  <data name="LyricsSearchControlSearchStopped.Text" xml:space="preserve"><value>Recherche arrêtée</value></data>
+  <data name="LyricsSearchControlMappingHint.Text" xml:space="preserve"><value>Les mappages sont mis en correspondance uniquement selon les métadonnées de titre, d’artiste et d’album de la chanson, indépendamment de la source de lecture.</value></data>
+  <data name="LyricsSearchControlPlaybackInfoHeader.Text" xml:space="preserve"><value>Lecture en cours</value></data>
+  <data name="LyricsOffsetToastSourceNotPinned" xml:space="preserve"><value>Fixez d’abord une source de paroles dans la fenêtre « Chanson et paroles »</value></data>
+  <data name="SettingsPageLyricsOffsetAdvanceHotKey.Description" xml:space="preserve"><value>Ajuste le décalage des paroles de la chanson en cours selon sa source de paroles fixée. Ne s’applique qu’au morceau actuel et est indépendant du décalage de chronologie de la source de lecture.</value></data>
+  <data name="SettingsPageLyricsOffsetDelayHotKey.Description" xml:space="preserve"><value>Ajuste le décalage des paroles de la chanson en cours selon sa source de paroles fixée. Ne s’applique qu’au morceau actuel et est indépendant du décalage de chronologie de la source de lecture.</value></data>
+  <data name="MainPagePositionOffsetSlider.Description" xml:space="preserve"><value>S’applique uniquement à la source de lecture actuelle ; indépendant du décalage des paroles par chanson et s’y ajoute.</value></data>
+  <data name="SettingsPageLyricsWindowRecordingHotKey.Description" xml:space="preserve"><value>S’applique uniquement à la fenêtre de paroles sous le curseur ou à l’unique fenêtre visible ; avec plusieurs fenêtres de paroles, déplacez d’abord le curseur sur la fenêtre cible.</value></data>
+  <data name="SettingsPageLyricsWindowScreenshotHotKey.Description" xml:space="preserve"><value>S’applique uniquement à la fenêtre de paroles sous le curseur ou à l’unique fenêtre visible ; avec plusieurs fenêtres de paroles, déplacez d’abord le curseur sur la fenêtre cible.</value></data>
 </root>

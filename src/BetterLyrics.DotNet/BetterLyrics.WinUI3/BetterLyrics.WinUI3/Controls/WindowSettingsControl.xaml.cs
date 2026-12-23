@@ -159,6 +159,6 @@ public sealed partial class WindowSettingsControl : BaseUserControl
         dataPackage.SetText(text);
         Clipboard.SetContent(dataPackage);
 
-        _globalToastProvider.Show("ActionCompleted", null, MessageSeverity.Success);
+        _globalToastProvider.Show("ToastCopiedToClipboard", null, MessageSeverity.Success);
     }
 }

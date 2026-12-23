@@ -109,13 +109,13 @@ public partial class MusicGalleryPageViewModel
                         catch (Exception)
                         {
                             _middleTracks = [];
-                            _globalToastProvider.Show("PlaylistViewFailed", path, MessageSeverity.Success);
+                            _globalToastProvider.Show("PlaylistViewFailed", path, MessageSeverity.Error);
                         }
                     }
                     else
                     {
                         _middleTracks = [];
-                        _globalToastProvider.Show("PlaylistViewFailed", path, MessageSeverity.Success);
+                        _globalToastProvider.Show("PlaylistViewFailed", path, MessageSeverity.Error);
                     }
                 }
             }

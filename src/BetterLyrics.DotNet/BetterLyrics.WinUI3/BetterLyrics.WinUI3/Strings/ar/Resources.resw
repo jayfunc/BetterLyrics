@@ -128,8 +128,7 @@
   <data name="AboutControlOpenSourceView.Content" xml:space="preserve"><value>عرض</value></data>
   <data name="AboutControlLicensesPackages" xml:space="preserve"><value>الحزم</value></data>
   <data name="AboutControlOpenSourceMissing" xml:space="preserve"><value>لم يتم العثور على ملفات الترخيص في مجلد التطبيق.</value></data>
-  <data name="Close" xml:space="preserve"><value>إغلاق</value></data>
-  <data name="ActionCompleted" xml:space="preserve"><value>تم تنفيذ الإجراء</value></data>
+  <data name="Close" xml:space="preserve"><value>إغلاق</value></data>
   <data name="Add" xml:space="preserve"><value>إضافة</value></data>
   <data name="AlbumArtAreaEffectSettingsControlSongInfoAutoScroll.Description" xml:space="preserve"><value>يمرّر معلومات الأغنية تلقائيًا عند طولها، بغضّ النظر عن مرور مؤشر الفأرة فوقها</value></data>
   <data name="AlbumArtAreaEffectSettingsControlSongInfoAutoScroll.Header" xml:space="preserve"><value>التمرير التلقائي لمعلومات الأغنية</value></data>
@@ -175,8 +174,7 @@
   <data name="DeleteConfirmDescription" xml:space="preserve"><value>هل تريد حذف "{0}"؟ لا يمكن التراجع عن هذا الإجراء.</value></data>
   <data name="DesktopMode" xml:space="preserve"><value>وضع سطح المكتب (شفاف)</value></data>
   <data name="DockedMode" xml:space="preserve"><value>الوضع المثبّت</value></data>
-  <data name="Error" xml:space="preserve"><value>خطأ</value></data>
-  <data name="ExportSettingsSuccess" xml:space="preserve"><value>تم التصدير بنجاح</value></data>
+  <data name="Error" xml:space="preserve"><value>خطأ</value></data>
   <data name="FailToStartLXMusicServer" xml:space="preserve"><value>تعذّر الاتصال بخادم LX Music. تحقّق من «الإعدادات – مصدر التشغيل – LX Music – خادم LX Music» للتأكد من إدخال الرابط بشكل صحيح.</value></data>
   <data name="FileSystemServiceCleaningCache" xml:space="preserve"><value>جارٍ مسح ذاكرة التخزين المؤقت...</value></data>
   <data name="FileSystemServiceConnectFailed" xml:space="preserve"><value>فشل الاتصال</value></data>
@@ -195,8 +193,7 @@
   <data name="HostWindowMusicGalleryButtonToolTip.Content" xml:space="preserve"><value>معرض الموسيقى</value></data>
   <data name="HostWindowSettingsButtonToolTip.Content" xml:space="preserve"><value>الإعدادات</value></data>
   <data name="ImportPlaylistSuccessfully" xml:space="preserve"><value>تم استيراد قائمة التشغيل</value></data>
-  <data name="ImportSettingsFailed" xml:space="preserve"><value>فشل استيراد بيانات التطبيق؛ ستبقى البيانات الحالية دون تغيير.</value></data>
-  <data name="ImportSettingsSuccess" xml:space="preserve"><value>تم الاستيراد بنجاح</value></data>
+  <data name="ImportSettingsFailed" xml:space="preserve"><value>فشل استيراد بيانات التطبيق؛ ستبقى البيانات الحالية دون تغيير.</value></data>
   <data name="LastFMAuthFailed" xml:space="preserve"><value>فشلت عملية التفويض، يُرجى المحاولة مرة أخرى.</value></data>
   <data name="LastFMCredentialsRequired" xml:space="preserve"><value>يلزم توفّر مفتاح واجهة برمجة تطبيقات Last.fm وسرّ مشترك</value></data>
   <data name="LastFMRequestAuthConfirm" xml:space="preserve"><value>لقد أكملت التفويض</value></data>
@@ -346,7 +343,7 @@
   <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>إعادة تعيين الربط</value></data>
   <data name="LyricsSearchControlSaveChanges.Content" xml:space="preserve"><value>حفظ وتطبيق</value></data>
   <data name="LyricsSearchControlSearch.Content" xml:space="preserve"><value>البحث عن الكلمات</value></data>
-  <data name="LyricsSearchControlSongInfoMapping.Text" xml:space="preserve"><value>معلومات الأغنية</value></data>
+  <data name="LyricsSearchControlSongInfoMapping.Text" xml:space="preserve"><value>ربط معلومات الأغنية</value></data>
   <data name="LyricsSearchControlTitle.Header" xml:space="preserve"><value>العنوان</value></data>
   <data name="LyricsSearchControlWordByWord.Text" xml:space="preserve"><value>كلمة بكلمة</value></data>
   <data name="LyricsSearchPageTitle" xml:space="preserve"><value>الأغنية والكلمات – BetterLyrics</value></data>
@@ -423,7 +420,7 @@
   <data name="LyricsWindowSwitchWindowHelp.Text" xml:space="preserve"><value>انتقل إلى «الإعدادات» لإضافة مزيد من الأوضاع</value></data>
   <data name="LyricsWindowSwitchWindowTitle" xml:space="preserve"><value>مبدّل نوافذ الكلمات</value></data>
   <data name="MainPageNoLocalFilesMatched.Text" xml:space="preserve"><value>لم يُعثر على ملفات محلية مطابقة</value></data>
-  <data name="MainPagePositionOffsetSlider.Header" xml:space="preserve"><value>إزاحة المخطط الزمني للكلمات</value></data>
+  <data name="MainPagePositionOffsetSlider.Header" xml:space="preserve"><value>إزاحة الجدول الزمني لمصدر التشغيل</value></data>
   <data name="MediaSettingsControlAdvOpt.Text" xml:space="preserve"><value>خيارات متقدّمة</value></data>
   <data name="MediaSettingsControlLastSyncTime.Header" xml:space="preserve"><value>وقت آخر مزامنة</value></data>
   <data name="MediaSettingsControlLocalFolder" xml:space="preserve"><value>مجلد محلي</value></data>
@@ -683,7 +680,7 @@
   <data name="SettingsPageLXMusicServerInput.PlaceholderText" xml:space="preserve"><value>http://127.0.0.1:23330</value></data>
   <data name="SettingsPageLyricsAlignment.Header" xml:space="preserve"><value>المحاذاة</value></data>
   <data name="SettingsPageLyricsBgFontColor.Header" xml:space="preserve"><value>السطر غير الحالي</value></data>
-  <data name="SettingsPageLyricsBlack.Content" xml:space="preserve"><value>أسود</value></data>
+  <data name="SettingsPageLyricsBlack.Content" xml:space="preserve"><value>عريض جدًا</value></data>
   <data name="SettingsPageLyricsBlurEffect.Description" xml:space="preserve"><value>تفعيل تأثير التمويه للأسطر غير الحالية</value></data>
   <data name="SettingsPageLyricsBlurEffect.Header" xml:space="preserve"><value>تأثير التمويه</value></data>
   <data name="SettingsPageLyricsBold.Content" xml:space="preserve"><value>عريض</value></data>
@@ -703,9 +700,9 @@
   <data name="SettingsPageFixedRowPhoneticRatio.Header" xml:space="preserve"><value>نسبة حجم النقل الصوتي</value></data>
   <data name="SettingsPageLyricsContentOrientation.Header" xml:space="preserve"><value>تخطيط محتوى الكلمات</value></data>
   <data name="SettingsPageLyricsEffect.Text" xml:space="preserve"><value>تأثير الكلمات</value></data>
-  <data name="SettingsPageLyricsExtraBlack.Content" xml:space="preserve"><value>عريض جدًا</value></data>
+  <data name="SettingsPageLyricsExtraBlack.Content" xml:space="preserve"><value>شديد العرابة</value></data>
   <data name="SettingsPageLyricsExtraBold.Content" xml:space="preserve"><value>أعرض</value></data>
-  <data name="SettingsPageLyricsExtraLight.Content" xml:space="preserve"><value>رفيع جدًا</value></data>
+  <data name="SettingsPageLyricsExtraLight.Content" xml:space="preserve"><value>خفيف جدًا</value></data>
   <data name="SettingsPageLyricsFadeOutEffect.Description" xml:space="preserve"><value>تفعيل تأثير التلاشي للأسطر غير الحالية</value></data>
   <data name="SettingsPageLyricsFadeOutEffect.Header" xml:space="preserve"><value>تأثير التلاشي</value></data>
   <data name="SettingsPageLyricsFilter.Description" xml:space="preserve"><value>يزيل المعلومات غير النصية مثل بيانات كاتب الكلمات والملحّن</value></data>
@@ -755,7 +752,7 @@
   <data name="SettingsPageLyricsUnplayedFgFontColor.Header" xml:space="preserve"><value>السطر الحالي (غير المُشغّل)</value></data>
   <data name="SettingsPageLyricsWindow.Text" xml:space="preserve"><value>نافذة الكلمات</value></data>
   <data name="SettingsPageLyricsWindowMgr" xml:space="preserve"><value>إدارة نوافذ الكلمات</value></data>
-  <data name="SettingsPageLyricsWindowSwitchHotKey.Header" xml:space="preserve"><value>اختصار تبديل حالة نافذة الكلمات</value></data>
+  <data name="SettingsPageLyricsWindowSwitchHotKey.Header" xml:space="preserve"><value>اختصار مبدّل نوافذ الكلمات</value></data>
   <data name="SettingsPageLyricsWordByWordEffectMode.Header" xml:space="preserve"><value>استراتيجية الحركة كلمة بكلمة</value></data>
   <data name="SettingsPageLyricsWordByWordEffectModeAlways.Content" xml:space="preserve"><value>دائمًا</value></data>
   <data name="SettingsPageLyricsWordByWordEffectModeAuto.Content" xml:space="preserve"><value>تلقائي</value></data>
@@ -1268,21 +1265,60 @@
   <data name="EmptyQueueConfirmDescription" xml:space="preserve"><value>ستتم إزالة جميع المقطوعات من قائمة الانتظار وسيتوقف التشغيل.</value></data>
   <data name="MediaFieldCorrectionResetConfirmTitle" xml:space="preserve"><value>استعادة القواعد الافتراضية؟</value></data>
   <data name="MediaFieldCorrectionResetConfirmDescription" xml:space="preserve"><value>سيتم استبدال قواعدك المخصصة بالقواعد الافتراضية المضمنة.</value></data>
-  <data name="SettingsPageLyricsOffsetAdvanceHotKey.Header" xml:space="preserve"><value>اختصار تقديم الكلمات</value></data>
-  <data name="SettingsPageLyricsOffsetDelayHotKey.Header" xml:space="preserve"><value>اختصار تأخير الكلمات</value></data>
-  <data name="LyricsOffsetToastTitle" xml:space="preserve"><value>إزاحة الكلمات</value></data>
+  <data name="SettingsPageLyricsOffsetAdvanceHotKey.Header" xml:space="preserve"><value>اختصار تقديم كلمات الأغنية الحالية</value></data>
+  <data name="SettingsPageLyricsOffsetDelayHotKey.Header" xml:space="preserve"><value>اختصار تأخير كلمات الأغنية الحالية</value></data>
+  <data name="LyricsOffsetToastTitle" xml:space="preserve"><value>إزاحة كلمات الأغنية الخاصة بالأغنية</value></data>
   <data name="LyricsOffsetToastAdvance" xml:space="preserve"><value>تقديم الكلمات: {0} مللي ثانية</value></data>
   <data name="LyricsOffsetToastDelay" xml:space="preserve"><value>تأخير الكلمات: {0} مللي ثانية</value></data>
   <data name="LyricsOffsetToastReset" xml:space="preserve"><value>تمت إعادة إزاحة الكلمات إلى 0</value></data>
   <data name="LyricsOffsetToastUnavailable" xml:space="preserve"><value>شغّل أغنية تحتوي على كلمات متزامنة أولًا.</value></data>
   <data name="LyricsSearchControlSourcesHeader.Text" xml:space="preserve"><value>مصادر الكلمات</value></data>
   <data name="LyricsSearchControlPreviewHeader.Text" xml:space="preserve"><value>معاينة الكلمات</value></data>
-  <data name="LyricsSearchControlOffset.Header" xml:space="preserve"><value>إزاحة الكلمات</value></data>
-  <data name="LyricsSearchControlOffset.Description" xml:space="preserve"><value>يتبع مصدر الكلمات الحالي. تُظهر القيم الموجبة الكلمات أبكر، وتؤخرها القيم السالبة؛ وتُحفظ التغييرات تلقائيًا.</value></data>
+  <data name="LyricsSearchControlOffset.Header" xml:space="preserve"><value>إزاحة كلمات الأغنية الخاصة بالأغنية</value></data>
+  <data name="LyricsSearchControlOffset.Description" xml:space="preserve"><value>يتبع مصدر الكلمات الحالي. تُظهر القيم الموجبة الكلمات أبكر، وتؤخرها القيم السالبة؛ وتُحفظ التغييرات تلقائيًا. متاح فقط عند تثبيت مصدر الكلمات.</value></data>
   <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>يدوي</value></data>
   <data name="LyricsSearchControlSourceAuto.Text" xml:space="preserve"><value>تلقائي</value></data>
   <data name="LyricsSearchControlSourcePureMusic.Text" xml:space="preserve"><value>مقطوعة موسيقية</value></data>
-  <data name="SettingsPageLyricsSaveConfig.Header" xml:space="preserve"><value>حفظ الكلمات</value></data>
-  <data name="LyricsSearchControlLyricsDetails.Text" xml:space="preserve"><value>تفاصيل الكلمات</value></data>
+  <data name="SettingsPageLyricsSaveConfig.Header" xml:space="preserve"><value>حفظ الكلمات</value></data>
   <data name="LyricsSearchControlSaveLyrics.Text" xml:space="preserve"><value>حفظ الكلمات</value></data>
+  <data name="LyricsSearchControlRedirectTo.Text" xml:space="preserve"><value>إعادة التوجيه إلى</value></data>
+  <data name="LyricsSearchControlRedirectPending.Text" xml:space="preserve"><value>لم يتم الاختيار</value></data>
+  <data name="LyricsSearchControlActiveLyricsSummary.Text" xml:space="preserve"><value>الكلمات النشطة</value></data>
+  <data name="LyricsSaveToastTitle" xml:space="preserve"><value>تم حفظ الكلمات</value></data>
+  <data name="LyricsSaveToastMessage" xml:space="preserve"><value>المصدر: {0}&#10;المسار: {1}</value></data>
+  <data name="ToastCopiedToClipboard" xml:space="preserve"><value>تم النسخ إلى الحافظة</value></data>
+  <data name="ToastShareImageSaved" xml:space="preserve"><value>تم حفظ صورة المشاركة</value></data>
+  <data name="ToastScreenshotSaved" xml:space="preserve"><value>تم حفظ لقطة الشاشة</value></data>
+  <data name="ToastAlbumArtSaved" xml:space="preserve"><value>تم حفظ غلاف الألبوم</value></data>
+  <data name="ToastSongInfoRulesExported" xml:space="preserve"><value>تم تصدير قواعد تصحيح معلومات الأغنية</value></data>
+  <data name="ToastSongInfoRulesImported" xml:space="preserve"><value>تم استيراد قواعد تصحيح معلومات الأغنية</value></data>
+  <data name="ToastWindowConfigExported" xml:space="preserve"><value>تم تصدير إعدادات نافذة الكلمات</value></data>
+  <data name="ToastWindowConfigImported" xml:space="preserve"><value>تم استيراد إعدادات نافذة الكلمات</value></data>
+  <data name="ToastLayoutProfileExported" xml:space="preserve"><value>تم تصدير ملف تعريف التخطيط</value></data>
+  <data name="ToastLayoutProfileImported" xml:space="preserve"><value>تم استيراد ملف تعريف التخطيط</value></data>
+  <data name="ToastSettingsExported" xml:space="preserve"><value>تم تصدير الإعدادات</value></data>
+  <data name="ToastMemoryReaderConfigImported" xml:space="preserve"><value>تم استيراد إعدادات قارئ الذاكرة</value></data>
+  <data name="ToastLastFmCredentialsSaved" xml:space="preserve"><value>تم حفظ بيانات اعتماد Last.fm</value></data>
+  <data name="ToastListenBrainzConnected" xml:space="preserve"><value>تم الاتصال بـ ListenBrainz</value></data>
+  <data name="ToastListenBrainzDisconnected" xml:space="preserve"><value>تم قطع الاتصال بـ ListenBrainz</value></data>
+  <data name="ToastAmllTtmlDbBaseUrlSaved" xml:space="preserve"><value>تم حفظ عنوان URL الأساسي لـ amll-ttml-db</value></data>
+  <data name="ToastAppleMusicTokenSaved" xml:space="preserve"><value>تم حفظ رمز Apple Music</value></data>
+  <data name="ToastCacheCleared" xml:space="preserve"><value>تم مسح ذاكرة التخزين المؤقت</value></data>
+  <data name="ToastAlbumArtProvidersSynced" xml:space="preserve"><value>تمت مزامنة مصادر غلاف الألبوم مع جميع مصادر التشغيل</value></data>
+  <data name="ToastLyricsProvidersSynced" xml:space="preserve"><value>تمت مزامنة مصادر الكلمات مع جميع مصادر التشغيل</value></data>
+  <data name="MediaFieldCorrectionImportInvalid" xml:space="preserve"><value>ملف القواعد المستورد غير صالح</value></data>
+  <data name="ToastScreenshotFailed" xml:space="preserve"><value>فشلت لقطة الشاشة. تأكد من أن النافذة مرئية وليست مصغرة.</value></data>
+  <data name="ToastRecordingStartFailed" xml:space="preserve"><value>فشل بدء التسجيل. تأكد من أن النافذة مرئية وليست مصغرة.</value></data>
+  <data name="LyricsSearchControlStopSearch.Content" xml:space="preserve"><value>إيقاف البحث</value></data>
+  <data name="LyricsSearchControlStopItemSearch.Text" xml:space="preserve"><value>إيقاف</value></data>
+  <data name="LyricsSearchControlRetrySearch.Text" xml:space="preserve"><value>إعادة المحاولة</value></data>
+  <data name="LyricsSearchControlSearchStopped.Text" xml:space="preserve"><value>تم إيقاف البحث</value></data>
+  <data name="LyricsSearchControlMappingHint.Text" xml:space="preserve"><value>تتم مطابقة الروابط فقط وفق بيانات العنوان والفنان والألبوم الوصفية للأغنية، بغض النظر عن مصدر التشغيل.</value></data>
+  <data name="LyricsSearchControlPlaybackInfoHeader.Text" xml:space="preserve"><value>التشغيل الحالي</value></data>
+  <data name="LyricsOffsetToastSourceNotPinned" xml:space="preserve"><value>ثبّت مصدر الكلمات أولًا في نافذة الأغنية والكلمات</value></data>
+  <data name="SettingsPageLyricsOffsetAdvanceHotKey.Description" xml:space="preserve"><value>يضبط إزاحة الكلمات للأغنية الحالية وفق مصدر الكلمات المثبت. ينطبق على المقطع الحالي فقط ومستقل عن إزاحة الجدول الزمني لمصدر التشغيل.</value></data>
+  <data name="SettingsPageLyricsOffsetDelayHotKey.Description" xml:space="preserve"><value>يضبط إزاحة الكلمات للأغنية الحالية وفق مصدر الكلمات المثبت. ينطبق على المقطع الحالي فقط ومستقل عن إزاحة الجدول الزمني لمصدر التشغيل.</value></data>
+  <data name="MainPagePositionOffsetSlider.Description" xml:space="preserve"><value>ينطبق فقط على مصدر التشغيل الحالي؛ مستقل عن إزاحة الكلمات لكل أغنية ويُضاف إليها.</value></data>
+  <data name="SettingsPageLyricsWindowRecordingHotKey.Description" xml:space="preserve"><value>ينطبق فقط على نافذة الكلمات الموجودة تحت المؤشر أو النافذة المرئية الوحيدة؛ عند وجود عدة نوافذ كلمات، حرّك المؤشر إلى النافذة الهدف أولًا.</value></data>
+  <data name="SettingsPageLyricsWindowScreenshotHotKey.Description" xml:space="preserve"><value>ينطبق فقط على نافذة الكلمات الموجودة تحت المؤشر أو النافذة المرئية الوحيدة؛ عند وجود عدة نوافذ كلمات، حرّك المؤشر إلى النافذة الهدف أولًا.</value></data>
 </root>

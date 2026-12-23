@@ -217,7 +217,9 @@ public sealed partial class NowPlayingPage : BasePage,
             await NowPlayingCanvas.StopRecordingAsync();
             TryDeleteFile(tempPath);
             _recordingService.End(_lyricsWindowStatus);
-            _globalToastProvider.Show("Error", ex is TimeoutException ? null : ex.Message,
+            _globalToastProvider.Show(
+                ex is TimeoutException ? "ToastRecordingStartFailed" : "Error",
+                ex is TimeoutException ? null : ex.Message,
                 MessageSeverity.Error);
             return;
         }
@@ -316,18 +318,18 @@ public sealed partial class NowPlayingPage : BasePage,
             {
                 using var fileStream = File.Create(filePath);
                 await stream.AsStreamForRead().CopyToAsync(fileStream);
+                _globalToastProvider.Show("ToastScreenshotSaved", filePath, MessageSeverity.Success);
             }
             else
             {
                 await CopyScreenshotToClipboardAsync(stream);
+                _globalToastProvider.Show("ToastCopiedToClipboard", null, MessageSeverity.Success);
             }
-
-            _globalToastProvider.Show("ActionCompleted", filePath, MessageSeverity.Success);
         }
         catch (TimeoutException)
         {
             NowPlayingCanvas.CancelScreenshot();
-            _globalToastProvider.Show("Error", null, MessageSeverity.Error);
+            _globalToastProvider.Show("ToastScreenshotFailed", null, MessageSeverity.Error);
         }
         catch (Exception ex)
         {
@@ -1041,7 +1043,7 @@ public sealed partial class NowPlayingPage : BasePage,
                 baseName, FileHelper.GetImageFileExtension(imageBytes));
 
             await File.WriteAllBytesAsync(filePath, imageBytes);
-            _globalToastProvider.Show("ActionCompleted", filePath, MessageSeverity.Success);
+            _globalToastProvider.Show("ToastAlbumArtSaved", filePath, MessageSeverity.Success);
         }
         catch (Exception ex)
         {
@@ -1083,7 +1085,7 @@ public sealed partial class NowPlayingPage : BasePage,
             Clipboard.SetContent(dataPackage);
             Clipboard.Flush();
 
-            _globalToastProvider.Show("ActionCompleted", null, MessageSeverity.Success);
+            _globalToastProvider.Show("ToastCopiedToClipboard", null, MessageSeverity.Success);
         }
         catch (Exception ex)
         {

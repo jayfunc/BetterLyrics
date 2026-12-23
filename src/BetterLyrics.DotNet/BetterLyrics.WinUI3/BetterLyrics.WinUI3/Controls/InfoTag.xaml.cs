@@ -30,6 +30,10 @@ public sealed partial class InfoTag : UserControl
         DependencyProperty.Register(nameof(Theme), typeof(InfoTagTheme), typeof(InfoTag),
             new PropertyMetadata(InfoTagTheme.Default, OnDependencyPropertyChanged));
 
+    public static readonly DependencyProperty IsInactiveProperty =
+        DependencyProperty.Register(nameof(IsInactive), typeof(bool), typeof(InfoTag),
+            new PropertyMetadata(false, OnDependencyPropertyChanged));
+
     public InfoTag()
     {
         InitializeComponent();
@@ -46,10 +50,11 @@ public sealed partial class InfoTag : UserControl
 
     private void UpdateDisabledVisuals()
     {
-        Opacity = IsEnabled ? 1.0 : 0.6;
+        var isInactive = !IsEnabled || IsInactive;
+        Opacity = isInactive ? 0.6 : 1.0;
         if (DisabledStrikethrough != null)
         {
-            DisabledStrikethrough.Visibility = IsEnabled ? Visibility.Collapsed : Visibility.Visible;
+            DisabledStrikethrough.Visibility = isInactive ? Visibility.Visible : Visibility.Collapsed;
         }
     }
 
@@ -75,6 +80,12 @@ public sealed partial class InfoTag : UserControl
     {
         get => (InfoTagTheme)GetValue(ThemeProperty);
         set => SetValue(ThemeProperty, value);
+    }
+
+    public bool IsInactive
+    {
+        get => (bool)GetValue(IsInactiveProperty);
+        set => SetValue(IsInactiveProperty, value);
     }
 
     public Visibility HasIcon => string.IsNullOrEmpty(Glyph) ? Visibility.Collapsed : Visibility.Visible;
@@ -157,6 +168,10 @@ public sealed partial class InfoTag : UserControl
             if (e.Property == ThemeProperty)
             {
                 tag.UpdateThemeColors();
+            }
+            else if (e.Property == IsInactiveProperty)
+            {
+                tag.UpdateDisabledVisuals();
             }
 
             tag.Bindings.Update();

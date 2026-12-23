@@ -351,7 +351,7 @@ public partial class SettingsPageViewModel : ObservableRecipient, ISingletonView
             try
             {
                 await TextCopy.ClipboardService.SetTextAsync(CurrentDeepLink);
-                _globalToastProvider.Show("ActionCompleted", null, MessageSeverity.Success);
+                _globalToastProvider.Show("ToastCopiedToClipboard", null, MessageSeverity.Success);
             }
             catch (Exception ex)
             {

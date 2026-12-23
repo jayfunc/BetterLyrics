@@ -71,16 +71,19 @@ public class SongSearchMapService : ISongSearchMapService
         return Task.CompletedTask;
     }
 
-    public async Task<MappedSongSearchQuery?> TryGetMappingAsync(SongInfo songInfo, CancellationToken token = default)
+    public MappedSongSearchQuery? TryGetMapping(SongInfo songInfo)
     {
         var col = GetCollection();
 
-        var mapped = col.FindOne(x =>
+        return col.FindOne(x =>
                 x.OriginalTitle == songInfo.Title &&
                 x.OriginalArtist == songInfo.Artist &&
                 x.OriginalAlbum == songInfo.Album);
+    }
 
-        return await Task.FromResult(mapped);
+    public async Task<MappedSongSearchQuery?> TryGetMappingAsync(SongInfo songInfo, CancellationToken token = default)
+    {
+        return await Task.FromResult(TryGetMapping(songInfo));
     }
 
     public async Task<(string Title, string Artist, string Album)> GetMappingAsync(SongInfo songInfo,

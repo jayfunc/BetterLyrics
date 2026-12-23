@@ -264,7 +264,7 @@ public sealed partial class LayoutSettingsControl : UserControl
             {
                 data.Id = Guid.NewGuid(); // Ensure the imported profile has a unique ID
                 _settingsService.AppSettings.LayoutProfiles.Add(data);
-                _globalToastProvider.Show("ImportSettingsSuccess", null, MessageSeverity.Success);
+                _globalToastProvider.Show("ToastLayoutProfileImported", null, MessageSeverity.Success);
             }
         }
     }
@@ -305,7 +305,7 @@ public sealed partial class LayoutSettingsControl : UserControl
                     var json = JsonSerializer.Serialize(clonedData,
                         SourceGenerationContext.Default.LayoutProfile);
                     await File.WriteAllTextAsync(filePath, json);
-                    _globalToastProvider.Show("ExportSettingsSuccess", null, MessageSeverity.Success);
+                    _globalToastProvider.Show("ToastLayoutProfileExported", null, MessageSeverity.Success);
                 }
             }
     }

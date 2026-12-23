@@ -439,7 +439,7 @@
                                         x:Uid="LyricsPageLyricsSearch"
                                         Command="{x:Bind ViewModel.NavigationService.OpenLyricsSearchWindowCommand}"
                                         Icon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons},
-                                                           Glyph=&#xE721;}" />
+                                                           Glyph=&#xED1E;}" />
                                     <!--  Config current lyrics window shortcut settings  -->
                                     <MenuFlyoutItem
                                         x:Uid="NowPlayingBarConfigCurrentLyricsWindow"

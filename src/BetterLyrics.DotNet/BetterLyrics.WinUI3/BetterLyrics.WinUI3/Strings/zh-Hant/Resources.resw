@@ -128,8 +128,7 @@
   <data name="AboutControlOpenSourceView.Content" xml:space="preserve"><value>檢視</value></data>
   <data name="AboutControlLicensesPackages" xml:space="preserve"><value>元件</value></data>
   <data name="AboutControlOpenSourceMissing" xml:space="preserve"><value>未在應用程式目錄中找到授權檔案。</value></data>
-  <data name="Close" xml:space="preserve"><value>關閉</value></data>
-  <data name="ActionCompleted" xml:space="preserve"><value>操作已完成</value></data>
+  <data name="Close" xml:space="preserve"><value>關閉</value></data>
   <data name="Add" xml:space="preserve"><value>新增</value></data>
   <data name="AlbumArtAreaEffectSettingsControlSongInfoAutoScroll.Description" xml:space="preserve"><value>歌曲資訊過長時自動捲動顯示，不受滑鼠游標停留影響</value></data>
   <data name="AlbumArtAreaEffectSettingsControlSongInfoAutoScroll.Header" xml:space="preserve"><value>自動捲動歌曲資訊</value></data>
@@ -175,8 +174,7 @@
   <data name="DeleteConfirmDescription" xml:space="preserve"><value>確定要刪除「{0}」嗎？此操作無法復原。</value></data>
   <data name="DesktopMode" xml:space="preserve"><value>桌面模式（透明）</value></data>
   <data name="DockedMode" xml:space="preserve"><value>停駐模式</value></data>
-  <data name="Error" xml:space="preserve"><value>錯誤</value></data>
-  <data name="ExportSettingsSuccess" xml:space="preserve"><value>匯出成功</value></data>
+  <data name="Error" xml:space="preserve"><value>錯誤</value></data>
   <data name="FailToStartLXMusicServer" xml:space="preserve"><value>無法連線至 LX Music 伺服器。請前往「設定 - 播放來源 - LX Music - LX Music 伺服器」檢查連結是否輸入正確。</value></data>
   <data name="FileSystemServiceCleaningCache" xml:space="preserve"><value>正在清除快取……</value></data>
   <data name="FileSystemServiceConnectFailed" xml:space="preserve"><value>連線失敗</value></data>
@@ -195,8 +193,7 @@
   <data name="HostWindowMusicGalleryButtonToolTip.Content" xml:space="preserve"><value>音樂庫</value></data>
   <data name="HostWindowSettingsButtonToolTip.Content" xml:space="preserve"><value>設定</value></data>
   <data name="ImportPlaylistSuccessfully" xml:space="preserve"><value>已成功匯入播放清單</value></data>
-  <data name="ImportSettingsFailed" xml:space="preserve"><value>應用程式資料匯入失敗，目前資料維持不變。</value></data>
-  <data name="ImportSettingsSuccess" xml:space="preserve"><value>匯入成功</value></data>
+  <data name="ImportSettingsFailed" xml:space="preserve"><value>應用程式資料匯入失敗，目前資料維持不變。</value></data>
   <data name="LastFMAuthFailed" xml:space="preserve"><value>授權失敗，請再試一次。</value></data>
   <data name="LastFMCredentialsRequired" xml:space="preserve"><value>需要填寫 Last.fm API Key 與 Shared Secret</value></data>
   <data name="LastFMRequestAuthConfirm" xml:space="preserve"><value>我已完成授權</value></data>
@@ -346,7 +343,7 @@
   <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>重設對應</value></data>
   <data name="LyricsSearchControlSaveChanges.Content" xml:space="preserve"><value>儲存並套用</value></data>
   <data name="LyricsSearchControlSearch.Content" xml:space="preserve"><value>搜尋歌詞</value></data>
-  <data name="LyricsSearchControlSongInfoMapping.Text" xml:space="preserve"><value>歌曲資訊</value></data>
+  <data name="LyricsSearchControlSongInfoMapping.Text" xml:space="preserve"><value>歌曲資訊對應</value></data>
   <data name="LyricsSearchControlTitle.Header" xml:space="preserve"><value>標題</value></data>
   <data name="LyricsSearchControlWordByWord.Text" xml:space="preserve"><value>逐字</value></data>
   <data name="LyricsSearchPageTitle" xml:space="preserve"><value>歌曲與歌詞 - BetterLyrics</value></data>
@@ -423,7 +420,7 @@
   <data name="LyricsWindowSwitchWindowHelp.Text" xml:space="preserve"><value>前往「設定」新增更多模式</value></data>
   <data name="LyricsWindowSwitchWindowTitle" xml:space="preserve"><value>歌詞視窗切換器</value></data>
   <data name="MainPageNoLocalFilesMatched.Text" xml:space="preserve"><value>找不到符合的本機檔案</value></data>
-  <data name="MainPagePositionOffsetSlider.Header" xml:space="preserve"><value>歌詞時間軸位移</value></data>
+  <data name="MainPagePositionOffsetSlider.Header" xml:space="preserve"><value>播放來源時間軸偏移</value></data>
   <data name="MediaSettingsControlAdvOpt.Text" xml:space="preserve"><value>進階選項</value></data>
   <data name="MediaSettingsControlLastSyncTime.Header" xml:space="preserve"><value>上次同步時間</value></data>
   <data name="MediaSettingsControlLocalFolder" xml:space="preserve"><value>本機資料夾</value></data>
@@ -683,7 +680,7 @@
   <data name="SettingsPageLXMusicServerInput.PlaceholderText" xml:space="preserve"><value>http://127.0.0.1:23330</value></data>
   <data name="SettingsPageLyricsAlignment.Header" xml:space="preserve"><value>對齊方式</value></data>
   <data name="SettingsPageLyricsBgFontColor.Header" xml:space="preserve"><value>非目前行</value></data>
-  <data name="SettingsPageLyricsBlack.Content" xml:space="preserve"><value>黑色</value></data>
+  <data name="SettingsPageLyricsBlack.Content" xml:space="preserve"><value>特粗</value></data>
   <data name="SettingsPageLyricsBlurEffect.Description" xml:space="preserve"><value>為非目前行啟用模糊效果</value></data>
   <data name="SettingsPageLyricsBlurEffect.Header" xml:space="preserve"><value>模糊效果</value></data>
   <data name="SettingsPageLyricsBold.Content" xml:space="preserve"><value>粗體</value></data>
@@ -703,7 +700,7 @@
   <data name="SettingsPageFixedRowPhoneticRatio.Header" xml:space="preserve"><value>音譯字號比例</value></data>
   <data name="SettingsPageLyricsContentOrientation.Header" xml:space="preserve"><value>歌詞內容版面</value></data>
   <data name="SettingsPageLyricsEffect.Text" xml:space="preserve"><value>歌詞效果</value></data>
-  <data name="SettingsPageLyricsExtraBlack.Content" xml:space="preserve"><value>特粗</value></data>
+  <data name="SettingsPageLyricsExtraBlack.Content" xml:space="preserve"><value>極粗</value></data>
   <data name="SettingsPageLyricsExtraBold.Content" xml:space="preserve"><value>超粗</value></data>
   <data name="SettingsPageLyricsExtraLight.Content" xml:space="preserve"><value>特細</value></data>
   <data name="SettingsPageLyricsFadeOutEffect.Description" xml:space="preserve"><value>為非目前行啟用淡出效果</value></data>
@@ -755,7 +752,7 @@
   <data name="SettingsPageLyricsUnplayedFgFontColor.Header" xml:space="preserve"><value>目前行（未播放）</value></data>
   <data name="SettingsPageLyricsWindow.Text" xml:space="preserve"><value>歌詞視窗</value></data>
   <data name="SettingsPageLyricsWindowMgr" xml:space="preserve"><value>歌詞視窗管理</value></data>
-  <data name="SettingsPageLyricsWindowSwitchHotKey.Header" xml:space="preserve"><value>歌詞視窗狀態切換快速鍵</value></data>
+  <data name="SettingsPageLyricsWindowSwitchHotKey.Header" xml:space="preserve"><value>歌詞視窗切換器快速鍵</value></data>
   <data name="SettingsPageLyricsWordByWordEffectMode.Header" xml:space="preserve"><value>逐字動畫策略</value></data>
   <data name="SettingsPageLyricsWordByWordEffectModeAlways.Content" xml:space="preserve"><value>一律</value></data>
   <data name="SettingsPageLyricsWordByWordEffectModeAuto.Content" xml:space="preserve"><value>自動</value></data>
@@ -1268,21 +1265,60 @@
   <data name="EmptyQueueConfirmDescription" xml:space="preserve"><value>佇列中的所有歌曲將被移除，目前播放將停止。</value></data>
   <data name="MediaFieldCorrectionResetConfirmTitle" xml:space="preserve"><value>還原預設規則？</value></data>
   <data name="MediaFieldCorrectionResetConfirmDescription" xml:space="preserve"><value>現有自訂規則將被替換為內建預設規則。</value></data>
-  <data name="SettingsPageLyricsOffsetAdvanceHotKey.Header" xml:space="preserve"><value>歌詞提前快速鍵</value></data>
-  <data name="SettingsPageLyricsOffsetDelayHotKey.Header" xml:space="preserve"><value>歌詞延後快速鍵</value></data>
-  <data name="LyricsOffsetToastTitle" xml:space="preserve"><value>歌詞偏移</value></data>
+  <data name="SettingsPageLyricsOffsetAdvanceHotKey.Header" xml:space="preserve"><value>單曲歌詞提前快捷鍵</value></data>
+  <data name="SettingsPageLyricsOffsetDelayHotKey.Header" xml:space="preserve"><value>單曲歌詞延後快捷鍵</value></data>
+  <data name="LyricsOffsetToastTitle" xml:space="preserve"><value>單曲歌詞偏移</value></data>
   <data name="LyricsOffsetToastAdvance" xml:space="preserve"><value>歌詞提前：{0} 毫秒</value></data>
   <data name="LyricsOffsetToastDelay" xml:space="preserve"><value>歌詞延後：{0} 毫秒</value></data>
   <data name="LyricsOffsetToastReset" xml:space="preserve"><value>歌詞偏移已重設為 0</value></data>
   <data name="LyricsOffsetToastUnavailable" xml:space="preserve"><value>請先播放帶有同步歌詞的歌曲。</value></data>
   <data name="LyricsSearchControlSourcesHeader.Text" xml:space="preserve"><value>歌詞來源</value></data>
   <data name="LyricsSearchControlPreviewHeader.Text" xml:space="preserve"><value>歌詞預覽</value></data>
-  <data name="LyricsSearchControlOffset.Header" xml:space="preserve"><value>歌詞偏移</value></data>
-  <data name="LyricsSearchControlOffset.Description" xml:space="preserve"><value>跟隨目前歌詞來源。正值讓歌詞提前顯示，負值讓歌詞延後顯示；修改會自動儲存。</value></data>
+  <data name="LyricsSearchControlOffset.Header" xml:space="preserve"><value>單曲歌詞偏移</value></data>
+  <data name="LyricsSearchControlOffset.Description" xml:space="preserve"><value>跟隨目前歌詞來源。正值讓歌詞提前顯示，負值讓歌詞延後顯示；修改會自動儲存。 僅在歌詞來源已固定時可調整。</value></data>
   <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>手動指定</value></data>
   <data name="LyricsSearchControlSourceAuto.Text" xml:space="preserve"><value>自動取得</value></data>
   <data name="LyricsSearchControlSourcePureMusic.Text" xml:space="preserve"><value>純音樂</value></data>
-  <data name="SettingsPageLyricsSaveConfig.Header" xml:space="preserve"><value>歌詞儲存</value></data>
-  <data name="LyricsSearchControlLyricsDetails.Text" xml:space="preserve"><value>歌詞詳情</value></data>
+  <data name="SettingsPageLyricsSaveConfig.Header" xml:space="preserve"><value>歌詞儲存</value></data>
   <data name="LyricsSearchControlSaveLyrics.Text" xml:space="preserve"><value>儲存歌詞</value></data>
+  <data name="LyricsSearchControlRedirectTo.Text" xml:space="preserve"><value>重新導向為</value></data>
+  <data name="LyricsSearchControlRedirectPending.Text" xml:space="preserve"><value>待選擇</value></data>
+  <data name="LyricsSearchControlActiveLyricsSummary.Text" xml:space="preserve"><value>當前生效歌詞</value></data>
+  <data name="LyricsSaveToastTitle" xml:space="preserve"><value>歌詞已儲存</value></data>
+  <data name="LyricsSaveToastMessage" xml:space="preserve"><value>來源：{0}&#10;路徑：{1}</value></data>
+  <data name="ToastCopiedToClipboard" xml:space="preserve"><value>已複製到剪貼簿</value></data>
+  <data name="ToastShareImageSaved" xml:space="preserve"><value>分享圖已儲存</value></data>
+  <data name="ToastScreenshotSaved" xml:space="preserve"><value>截圖已儲存</value></data>
+  <data name="ToastAlbumArtSaved" xml:space="preserve"><value>專輯封面已儲存</value></data>
+  <data name="ToastSongInfoRulesExported" xml:space="preserve"><value>歌曲資訊修正規則已匯出</value></data>
+  <data name="ToastSongInfoRulesImported" xml:space="preserve"><value>歌曲資訊修正規則已匯入</value></data>
+  <data name="ToastWindowConfigExported" xml:space="preserve"><value>歌詞視窗設定已匯出</value></data>
+  <data name="ToastWindowConfigImported" xml:space="preserve"><value>歌詞視窗設定已匯入</value></data>
+  <data name="ToastLayoutProfileExported" xml:space="preserve"><value>佈局設定已匯出</value></data>
+  <data name="ToastLayoutProfileImported" xml:space="preserve"><value>佈局設定已匯入</value></data>
+  <data name="ToastSettingsExported" xml:space="preserve"><value>設定已匯出</value></data>
+  <data name="ToastMemoryReaderConfigImported" xml:space="preserve"><value>記憶體讀取設定已匯入</value></data>
+  <data name="ToastLastFmCredentialsSaved" xml:space="preserve"><value>Last.fm 憑證已儲存</value></data>
+  <data name="ToastListenBrainzConnected" xml:space="preserve"><value>ListenBrainz 已連線</value></data>
+  <data name="ToastListenBrainzDisconnected" xml:space="preserve"><value>ListenBrainz 已斷開</value></data>
+  <data name="ToastAmllTtmlDbBaseUrlSaved" xml:space="preserve"><value>amll-ttml-db 基礎 URL 已儲存</value></data>
+  <data name="ToastAppleMusicTokenSaved" xml:space="preserve"><value>Apple Music 權杖已儲存</value></data>
+  <data name="ToastCacheCleared" xml:space="preserve"><value>快取已清除</value></data>
+  <data name="ToastAlbumArtProvidersSynced" xml:space="preserve"><value>專輯封面來源已同步到全部播放來源</value></data>
+  <data name="ToastLyricsProvidersSynced" xml:space="preserve"><value>歌詞來源已同步到全部播放來源</value></data>
+  <data name="MediaFieldCorrectionImportInvalid" xml:space="preserve"><value>匯入的規則檔案無效</value></data>
+  <data name="ToastScreenshotFailed" xml:space="preserve"><value>截圖失敗，請確認視窗可見且未最小化</value></data>
+  <data name="ToastRecordingStartFailed" xml:space="preserve"><value>開始錄影失敗，請確認視窗可見且未最小化</value></data>
+  <data name="LyricsSearchControlStopSearch.Content" xml:space="preserve"><value>停止搜尋</value></data>
+  <data name="LyricsSearchControlStopItemSearch.Text" xml:space="preserve"><value>停止</value></data>
+  <data name="LyricsSearchControlRetrySearch.Text" xml:space="preserve"><value>重試</value></data>
+  <data name="LyricsSearchControlSearchStopped.Text" xml:space="preserve"><value>已停止搜尋</value></data>
+  <data name="LyricsSearchControlMappingHint.Text" xml:space="preserve"><value>對應只依據歌曲的標題、藝術家與專輯資訊比對，與播放來源無關。</value></data>
+  <data name="LyricsSearchControlPlaybackInfoHeader.Text" xml:space="preserve"><value>目前播放</value></data>
+  <data name="LyricsOffsetToastSourceNotPinned" xml:space="preserve"><value>請先在歌曲與歌詞視窗中固定歌詞來源</value></data>
+  <data name="SettingsPageLyricsOffsetAdvanceHotKey.Description" xml:space="preserve"><value>調整目前歌曲在其固定歌詞來源下的偏移，僅影響目前曲目；與播放來源的時間軸偏移相互獨立。</value></data>
+  <data name="SettingsPageLyricsOffsetDelayHotKey.Description" xml:space="preserve"><value>調整目前歌曲在其固定歌詞來源下的偏移，僅影響目前曲目；與播放來源的時間軸偏移相互獨立。</value></data>
+  <data name="MainPagePositionOffsetSlider.Description" xml:space="preserve"><value>僅對目前播放來源生效，與單曲歌詞偏移相互獨立並疊加。</value></data>
+  <data name="SettingsPageLyricsWindowRecordingHotKey.Description" xml:space="preserve"><value>僅對滑鼠所在或唯一可見的歌詞視窗生效；有多個歌詞視窗時請先將滑鼠移到目標視窗上。</value></data>
+  <data name="SettingsPageLyricsWindowScreenshotHotKey.Description" xml:space="preserve"><value>僅對滑鼠所在或唯一可見的歌詞視窗生效；有多個歌詞視窗時請先將滑鼠移到目標視窗上。</value></data>
 </root>

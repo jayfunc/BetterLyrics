@@ -94,7 +94,7 @@ public sealed partial class LyricsWindowManagerControl : BaseUserControl
                     var json = JsonSerializer.Serialize(clonedData,
                         SourceGenerationContext.Default.LyricsWindowStatus);
                     await File.WriteAllTextAsync(filePath, json);
-                    _globalToastProvider.Show("ExportSettingsSuccess", null, MessageSeverity.Success);
+                    _globalToastProvider.Show("ToastWindowConfigExported", null, MessageSeverity.Success);
                 }
             }
     }
@@ -220,7 +220,7 @@ public sealed partial class LyricsWindowManagerControl : BaseUserControl
                 // Resolve a possibly legacy monitor binding from the imported file.
                 ViewModel.NormalizeMonitorBinding(data);
                 ViewModel.AppSettings.WindowBoundsRecords.Add(data);
-                _globalToastProvider.Show("ImportSettingsSuccess", null, MessageSeverity.Success);
+                _globalToastProvider.Show("ToastWindowConfigImported", null, MessageSeverity.Success);
             }
         }
     }

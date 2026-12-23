@@ -604,7 +604,7 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
             var json = await File.ReadAllTextAsync(filePath);
             SelectedMediaSourceProvider?.MemoryReaderConfig = JsonSerializer.Deserialize(json,
                 SourceGenerationContext.Default.MemoryReaderConfig);
-            _globalToastProvider.Show("ImportSettingsSuccess", null, MessageSeverity.Success);
+            _globalToastProvider.Show("ToastMemoryReaderConfigImported", null, MessageSeverity.Success);
         }
     }
 
@@ -642,7 +642,7 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
             };
 
             await File.WriteAllTextAsync(filePath, JsonSerializer.Serialize(package, _fieldRulePackageJsonOptions));
-            _globalToastProvider.Show("ActionCompleted", null, MessageSeverity.Success);
+            _globalToastProvider.Show("ToastSongInfoRulesExported", null, MessageSeverity.Success);
         }
         catch (Exception ex)
         {
@@ -676,7 +676,7 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
 
             if (imported == null)
             {
-                _globalToastProvider.Show("Error", null, MessageSeverity.Error);
+                _globalToastProvider.Show("MediaFieldCorrectionImportInvalid", null, MessageSeverity.Error);
                 return;
             }
 
@@ -686,7 +686,7 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
             // 后台预热图案缓存，避免第一次切歌时才集中解析大量正则
             _ = Task.Run(() => MediaFieldCorrectionEngine.WarmUp(imported));
 
-            _globalToastProvider.Show("ActionCompleted", null, MessageSeverity.Success);
+            _globalToastProvider.Show("ToastSongInfoRulesImported", null, MessageSeverity.Success);
         }
         catch (Exception ex)
         {
@@ -754,7 +754,7 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
         // Reflect the normalized values (trimmed / cleared) and the mode switch back to the UI.
         SyncLastFmState();
 
-        _globalToastProvider.Show("ActionCompleted", null, MessageSeverity.Success);
+        _globalToastProvider.Show("ToastLastFmCredentialsSaved", null, MessageSeverity.Success);
     }
 
     private void SyncLastFmState()
@@ -828,7 +828,7 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
             {
                 // Keep the stored token in the field so it is visible (masked) while connected.
                 ListenBrainzToken = _listenBrainzService.UserToken ?? string.Empty;
-                _globalToastProvider.Show("ActionCompleted", null, MessageSeverity.Success);
+                _globalToastProvider.Show("ToastListenBrainzConnected", null, MessageSeverity.Success);
             }
         }
         finally
@@ -844,7 +844,7 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
         await _listenBrainzService.ClearTokenAsync();
         ListenBrainzToken = string.Empty;
         SyncListenBrainzState();
-        _globalToastProvider.Show("ActionCompleted", null, MessageSeverity.Success);
+        _globalToastProvider.Show("ToastListenBrainzDisconnected", null, MessageSeverity.Success);
     }
 
     [RelayCommand]
@@ -870,7 +870,7 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
     [RelayCommand]
     private void SaveAmllTtmlDbBaseUrl()
     {
-        _globalToastProvider.Show("ActionCompleted", null, MessageSeverity.Success);
+        _globalToastProvider.Show("ToastAmllTtmlDbBaseUrlSaved", null, MessageSeverity.Success);
         GsmtcService.UpdateLyrics();
     }
 
@@ -881,7 +881,7 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
         _passwordVaultProvider.Save(App.AppName, AppleMusic.MediaUserTokenKey,
             AppleMusicMediaUserToken);
         GsmtcService.UpdateLyrics();
-        _globalToastProvider.Show("ActionCompleted", null, MessageSeverity.Success);
+        _globalToastProvider.Show("ToastAppleMusicTokenSaved", null, MessageSeverity.Success);
     }
 
     [RelayCommand]

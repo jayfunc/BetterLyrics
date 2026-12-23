@@ -3,12 +3,16 @@ using BetterLyrics.Core.Extensions;
 using BetterLyrics.Core.Helpers;
 using BetterLyrics.Core.Helpers.Lyrics;
 using BetterLyrics.Core.Interfaces.Providers;
+using BetterLyrics.Core.Interfaces.Services;
+using BetterLyrics.Core.Models.Entities;
 using BetterLyrics.Core.Models.Lyrics;
 using BetterLyrics.Core.ViewModels;
+using BetterLyrics.WinUI3.Converters;
 using CommunityToolkit.Mvvm.DependencyInjection;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using System;
+using System.Linq;
 using System.Threading.Tasks;
 using Windows.Storage;
 
@@ -20,6 +24,7 @@ namespace BetterLyrics.WinUI3.Controls;
 public sealed partial class LyricsSearchControl : BaseUserControl
 {
     private readonly IGlobalToastProvider _globalToastProvider = Ioc.Default.GetRequiredService<IGlobalToastProvider>();
+    private readonly ILocalizationService _localizationService = Ioc.Default.GetRequiredService<ILocalizationService>();
 
     public LyricsSearchControlViewModel ViewModel => (LyricsSearchControlViewModel)DataContext;
 
@@ -33,6 +38,7 @@ public sealed partial class LyricsSearchControl : BaseUserControl
     {
         base.OnLoaded();
         ViewModel.RefreshLyricsSourceMode();
+        ViewModel.RefreshActiveLyricsPreview();
     }
 
     protected override void BindGeneratedControls()
@@ -64,6 +70,18 @@ public sealed partial class LyricsSearchControl : BaseUserControl
         ViewModel.PlayLyricsLine(lyricsLine);
     }
 
+    private void RetrySearchButton_Click(object sender, RoutedEventArgs e)
+    {
+        if ((sender as FrameworkElement)?.DataContext is LyricsCacheItem item)
+            ViewModel.RetrySearchForProvider(item.Provider);
+    }
+
+    private void StopProviderSearchButton_Click(object sender, RoutedEventArgs e)
+    {
+        if ((sender as FrameworkElement)?.DataContext is LyricsCacheItem item)
+            ViewModel.StopSearchForProvider(item.Provider);
+    }
+
     private void ConvertMappedAlbumToKanjiButton_Click(object sender, RoutedEventArgs e)
     {
         ConvertRomajiToKanji(MappedAlbumTextBox);
@@ -86,17 +104,26 @@ public sealed partial class LyricsSearchControl : BaseUserControl
 
     private async Task SaveLyricsAsync(LyricsFormat lyricsFormat)
     {
-        var lyricsSearchResult = ViewModel.GsmtcService.CurrentLyricsSearchResult;
+        var selectedResult = ViewModel.SelectedLyricsSearchResult;
+        var lyricsSearchResult = selectedResult ?? ViewModel.GsmtcService.CurrentLyricsSearchResult;
         if (lyricsSearchResult == null) return;
 
+        var lyricsData = selectedResult != null
+            ? (selectedResult.IsFound ? selectedResult.LyricsDataArr?.FirstOrDefault() : null)
+            : ViewModel.GsmtcService.CurrentLyricsData;
+        if (lyricsData == null) return;
+
+        var sourceName = LyricsProviderToDisplayNameConverter.GetDisplayName(lyricsSearchResult.Provider);
+
         var contentToWrite = LyricsConverter.Convert(
-            ViewModel.GsmtcService.CurrentLyricsData,
+            lyricsData,
             lyricsSearchResult.Title,
             lyricsSearchResult.Artist,
             lyricsSearchResult.Album,
             lyricsSearchResult.Duration,
             ViewModel.AppSettings.LyricsSaveConfig,
-            lyricsFormat);
+            lyricsFormat,
+            sourceName);
 
         if (contentToWrite == null) return;
 
@@ -121,7 +148,13 @@ public sealed partial class LyricsSearchControl : BaseUserControl
             var storageFile = await folder.CreateFileAsync(fileName, CreationCollisionOption.GenerateUniqueName);
             await FileIO.WriteTextAsync(storageFile, contentToWrite);
 
-            _globalToastProvider.Show("ActionCompleted", storageFile.Path, MessageSeverity.Success);
+            _globalToastProvider.Show(
+                "LyricsSaveToastTitle",
+                string.Format(
+                    _localizationService.GetLocalizedString("LyricsSaveToastMessage"),
+                    sourceName,
+                    storageFile.Path),
+                MessageSeverity.Success);
         }
         catch (Exception ex)
         {

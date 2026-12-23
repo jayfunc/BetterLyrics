@@ -34,13 +34,14 @@ public sealed class LyricsConverterTests
             new LyricsLine { StartMs = 1_000, EndMs = 3_000, PrimaryText = "Hello" }
         ]);
 
-        var lrc = LyricsConverter.Convert(lyrics, "Song", "Artist", "Album", 195.5, config, LyricsFormat.Lrc);
+        var lrc = LyricsConverter.Convert(lyrics, "Song", "Artist", "Album", 195.5, config, LyricsFormat.Lrc, "酷狗音乐");
 
         Assert.IsNotNull(lrc);
         StringAssert.Contains(lrc, "[ti:Song]");
         StringAssert.Contains(lrc, "[ar:Artist]");
         StringAssert.Contains(lrc, "[al:Album]");
         StringAssert.Contains(lrc, "[length:03:15]");
+        StringAssert.Contains(lrc, "[source:酷狗音乐]");
         StringAssert.Contains(lrc, "[00:01.000]Hello");
     }
 
@@ -62,6 +63,26 @@ public sealed class LyricsConverterTests
 
         Assert.IsNotNull(lrc);
         StringAssert.Contains(lrc, "[00:01.000]<00:01.000>Hel<00:01.500>lo<00:02.000>");
+    }
+
+    [TestMethod]
+    public void ConvertLrc_EmptySyllablesFallsBackToPlainText()
+    {
+        var config = new LyricsSaveConfig
+        {
+            InSyllablesFormat = true,
+            IncludeTranslation = false,
+            IncludeTransliteration = false
+        };
+        var lyrics = new LyricsData(
+        [
+            new LyricsLine { StartMs = 1_000, EndMs = 2_000, PrimaryText = "Hello" }
+        ]);
+
+        var lrc = LyricsConverter.Convert(lyrics, "Song", null, null, null, config, LyricsFormat.Lrc);
+
+        Assert.IsNotNull(lrc);
+        StringAssert.Contains(lrc, "[00:01.000]Hello");
     }
 
     [TestMethod]
@@ -133,10 +154,11 @@ public sealed class LyricsConverterTests
 
         var ttml = LyricsConverter.Convert(
             new LyricsData([line]), "Song & Title", "Artist", "Album", 195.5,
-            config, LyricsFormat.Ttml);
+            config, LyricsFormat.Ttml, "酷狗音乐");
 
         Assert.IsNotNull(ttml);
         StringAssert.Contains(ttml, "itunes:timing=\"Line\"");
+        StringAssert.Contains(ttml, "<betterlyrics:meta key=\"source\" value=\"酷狗音乐\" />");
         StringAssert.Contains(ttml, "<span ttm:role=\"x-translation\">你好</span>");
 
         var metadata = LyricsMetadataParser.Parse(ttml, ".ttml");

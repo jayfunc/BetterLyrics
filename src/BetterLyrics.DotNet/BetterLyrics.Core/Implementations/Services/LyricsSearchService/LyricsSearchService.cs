@@ -346,7 +346,7 @@ public class LyricsSearchService : ILyricsSearchService
         }
     }
 
-    private async Task<LyricsCacheItem> SearchSingleAsync(SongInfo songInfo, LyricsProvider provider,
+    public async Task<LyricsCacheItem> SearchSingleAsync(SongInfo songInfo, LyricsProvider provider,
         bool checkCache, CancellationToken token)
     {
         var lyricsSearchResult = new LyricsCacheItem

@@ -6,6 +6,7 @@ namespace BetterLyrics.Core.Interfaces.Services;
 public interface ISongSearchMapService
 {
     Task SaveMappingAsync(MappedSongSearchQuery mapping);
+    MappedSongSearchQuery? TryGetMapping(SongInfo songInfo);
     Task<MappedSongSearchQuery?> TryGetMappingAsync(SongInfo songInfo, CancellationToken token = default);
 
     Task<(string Title, string Artist, string Album)> GetMappingAsync(SongInfo songInfo,

@@ -152,10 +152,7 @@
   </data>
   <data name="Close" xml:space="preserve">
     <value>Close</value>
-  </data>
-  <data name="ActionCompleted" xml:space="preserve">
-    <value>Action completed</value>
-  </data>
+  </data>
   <data name="Add" xml:space="preserve">
     <value>Add</value>
   </data>
@@ -293,10 +290,7 @@
   </data>
   <data name="Error" xml:space="preserve">
     <value>Error</value>
-  </data>
-  <data name="ExportSettingsSuccess" xml:space="preserve">
-    <value>Export successful</value>
-  </data>
+  </data>
   <data name="FailToStartLXMusicServer" xml:space="preserve">
     <value>Unable to connect to LX Music Server. Please go to Settings - Playback Source - LX Music - LX Music Server to check if the link is entered correctly.</value>
   </data>
@@ -353,10 +347,7 @@
   </data>
   <data name="ImportSettingsFailed" xml:space="preserve">
     <value>App data import failed; current data remains unchanged.</value>
-  </data>
-  <data name="ImportSettingsSuccess" xml:space="preserve">
-    <value>Import successful</value>
-  </data>
+  </data>
   <data name="LastFMAuthFailed" xml:space="preserve">
     <value>Authorization failed, please try again.</value>
   </data>
@@ -1030,7 +1021,7 @@
     <value>No matched local files found</value>
   </data>
   <data name="MainPagePositionOffsetSlider.Header" xml:space="preserve">
-    <value>Lyrics Timeline Offset</value>
+    <value>Playback source timeline offset</value>
   </data>
   <data name="MediaSettingsControlAdvOpt.Text" xml:space="preserve">
     <value>Advanced Options</value>
@@ -2018,7 +2009,7 @@
     <value>Lyrics Window Manager</value>
   </data>
   <data name="SettingsPageLyricsWindowSwitchHotKey.Header" xml:space="preserve">
-    <value>Lyrics Window Status Switch Shortcut</value>
+    <value>Lyrics Window Switcher Shortcut</value>
   </data>
   <data name="SettingsPageLyricsWordByWordEffectMode.Header" xml:space="preserve">
     <value>Word-by-word Animation Strategy</value>
@@ -3347,13 +3338,13 @@
     <value>Your custom rules will be replaced with the built-in defaults.</value>
   </data>
   <data name="SettingsPageLyricsOffsetAdvanceHotKey.Header" xml:space="preserve">
-    <value>Lyrics earlier hotkey</value>
+    <value>Per-song lyrics advance shortcut</value>
   </data>
   <data name="SettingsPageLyricsOffsetDelayHotKey.Header" xml:space="preserve">
-    <value>Lyrics later hotkey</value>
+    <value>Per-song lyrics delay shortcut</value>
   </data>
   <data name="LyricsOffsetToastTitle" xml:space="preserve">
-    <value>Lyrics offset</value>
+    <value>Per-song lyrics offset</value>
   </data>
   <data name="LyricsOffsetToastAdvance" xml:space="preserve">
     <value>Lyrics earlier: {0} ms</value>
@@ -3374,10 +3365,10 @@
     <value>Lyrics Preview</value>
   </data>
   <data name="LyricsSearchControlOffset.Header" xml:space="preserve">
-    <value>Lyrics offset</value>
+    <value>Per-song lyrics offset</value>
   </data>
   <data name="LyricsSearchControlOffset.Description" xml:space="preserve">
-    <value>Follows the current lyrics source. Positive values show lyrics earlier, negative values show them later; changes are saved automatically.</value>
+    <value>Follows the current lyrics source. Positive values show lyrics earlier, negative values show them later; changes are saved automatically. Only available when the lyrics source is pinned.</value>
   </data>
   <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve">
     <value>Manual</value>
@@ -3390,11 +3381,128 @@
   </data>
   <data name="SettingsPageLyricsSaveConfig.Header" xml:space="preserve">
     <value>Lyrics Saving</value>
-  </data>
-  <data name="LyricsSearchControlLyricsDetails.Text" xml:space="preserve">
-    <value>Lyrics details</value>
-  </data>
+  </data>
   <data name="LyricsSearchControlSaveLyrics.Text" xml:space="preserve">
     <value>Save lyrics</value>
+  </data>
+  <data name="LyricsSearchControlRedirectTo.Text" xml:space="preserve">
+    <value>Redirect to</value>
+  </data>
+  <data name="LyricsSearchControlRedirectPending.Text" xml:space="preserve">
+    <value>Not selected</value>
+  </data>
+  <data name="LyricsSearchControlActiveLyricsSummary.Text" xml:space="preserve">
+    <value>Active lyrics</value>
+  </data>
+  <data name="LyricsSaveToastTitle" xml:space="preserve">
+    <value>Lyrics saved</value>
+  </data>
+  <data name="LyricsSaveToastMessage" xml:space="preserve">
+    <value>Source: {0}&#10;Path: {1}</value>
+  </data>
+  <data name="ToastCopiedToClipboard" xml:space="preserve">
+    <value>Copied to clipboard</value>
+  </data>
+  <data name="ToastShareImageSaved" xml:space="preserve">
+    <value>Share image saved</value>
+  </data>
+  <data name="ToastScreenshotSaved" xml:space="preserve">
+    <value>Screenshot saved</value>
+  </data>
+  <data name="ToastAlbumArtSaved" xml:space="preserve">
+    <value>Album art saved</value>
+  </data>
+  <data name="ToastSongInfoRulesExported" xml:space="preserve">
+    <value>Song info correction rules exported</value>
+  </data>
+  <data name="ToastSongInfoRulesImported" xml:space="preserve">
+    <value>Song info correction rules imported</value>
+  </data>
+  <data name="ToastWindowConfigExported" xml:space="preserve">
+    <value>Lyrics window config exported</value>
+  </data>
+  <data name="ToastWindowConfigImported" xml:space="preserve">
+    <value>Lyrics window config imported</value>
+  </data>
+  <data name="ToastLayoutProfileExported" xml:space="preserve">
+    <value>Layout profile exported</value>
+  </data>
+  <data name="ToastLayoutProfileImported" xml:space="preserve">
+    <value>Layout profile imported</value>
+  </data>
+  <data name="ToastSettingsExported" xml:space="preserve">
+    <value>Settings exported</value>
+  </data>
+  <data name="ToastMemoryReaderConfigImported" xml:space="preserve">
+    <value>Memory reader config imported</value>
+  </data>
+  <data name="ToastLastFmCredentialsSaved" xml:space="preserve">
+    <value>Last.fm credentials saved</value>
+  </data>
+  <data name="ToastListenBrainzConnected" xml:space="preserve">
+    <value>ListenBrainz connected</value>
+  </data>
+  <data name="ToastListenBrainzDisconnected" xml:space="preserve">
+    <value>ListenBrainz disconnected</value>
+  </data>
+  <data name="ToastAmllTtmlDbBaseUrlSaved" xml:space="preserve">
+    <value>amll-ttml-db base URL saved</value>
+  </data>
+  <data name="ToastAppleMusicTokenSaved" xml:space="preserve">
+    <value>Apple Music token saved</value>
+  </data>
+  <data name="ToastCacheCleared" xml:space="preserve">
+    <value>Cache cleared</value>
+  </data>
+  <data name="ToastAlbumArtProvidersSynced" xml:space="preserve">
+    <value>Album art sources synced to all playback sources</value>
+  </data>
+  <data name="ToastLyricsProvidersSynced" xml:space="preserve">
+    <value>Lyrics sources synced to all playback sources</value>
+  </data>
+  <data name="MediaFieldCorrectionImportInvalid" xml:space="preserve">
+    <value>The imported rules file is invalid</value>
+  </data>
+  <data name="ToastScreenshotFailed" xml:space="preserve">
+    <value>Screenshot failed. Make sure the window is visible and not minimized.</value>
+  </data>
+  <data name="ToastRecordingStartFailed" xml:space="preserve">
+    <value>Failed to start recording. Make sure the window is visible and not minimized.</value>
+  </data>
+  <data name="LyricsSearchControlStopSearch.Content" xml:space="preserve">
+    <value>Stop search</value>
+  </data>
+  <data name="LyricsSearchControlStopItemSearch.Text" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="LyricsSearchControlRetrySearch.Text" xml:space="preserve">
+    <value>Retry</value>
+  </data>
+  <data name="LyricsSearchControlSearchStopped.Text" xml:space="preserve">
+    <value>Search stopped</value>
+  </data>
+  <data name="LyricsSearchControlMappingHint.Text" xml:space="preserve">
+    <value>Mappings match only by the song's title, artist, and album metadata, and are independent of the playback source.</value>
+  </data>
+  <data name="LyricsSearchControlPlaybackInfoHeader.Text" xml:space="preserve">
+    <value>Current playback</value>
+  </data>
+  <data name="LyricsOffsetToastSourceNotPinned" xml:space="preserve">
+    <value>Pin a lyrics source in the Song &amp; Lyrics window first</value>
+  </data>
+  <data name="SettingsPageLyricsOffsetAdvanceHotKey.Description" xml:space="preserve">
+    <value>Adjusts the lyrics offset for the current song under its pinned lyrics source. Applies only to the current track and is independent of the playback source's timeline offset.</value>
+  </data>
+  <data name="SettingsPageLyricsOffsetDelayHotKey.Description" xml:space="preserve">
+    <value>Adjusts the lyrics offset for the current song under its pinned lyrics source. Applies only to the current track and is independent of the playback source's timeline offset.</value>
+  </data>
+  <data name="MainPagePositionOffsetSlider.Description" xml:space="preserve">
+    <value>Applies only to the current playback source; independent of and stacked with the per-song lyrics offset.</value>
+  </data>
+  <data name="SettingsPageLyricsWindowRecordingHotKey.Description" xml:space="preserve">
+    <value>Applies only to the lyrics window under the cursor or the only visible one; with multiple lyrics windows, move the cursor to the target window first.</value>
+  </data>
+  <data name="SettingsPageLyricsWindowScreenshotHotKey.Description" xml:space="preserve">
+    <value>Applies only to the lyrics window under the cursor or the only visible one; with multiple lyrics windows, move the cursor to the target window first.</value>
   </data>
 </root>

@@ -10,7 +10,7 @@ namespace BetterLyrics.Core.Helpers.Lyrics;
 public class LyricsConverter
 {
     public static string? Convert(LyricsData? lyricsData, string? title, string? artist, string? album,
-        double? duration, LyricsSaveConfig lyricsSaveConfig, LyricsFormat lyricsFormat)
+        double? duration, LyricsSaveConfig lyricsSaveConfig, LyricsFormat lyricsFormat, string? source = null)
     {
         if (lyricsData == null) return null;
 
@@ -23,6 +23,7 @@ public class LyricsConverter
             if (artist != null) stringBuilder.AppendLine($"[ar:{artist}]");
             if (album != null) stringBuilder.AppendLine($"[al:{album}]");
             if (duration != null) stringBuilder.AppendLine($"[length:{FormatToMetadataTimestamp(duration.Value)}]");
+            if (!string.IsNullOrWhiteSpace(source)) stringBuilder.AppendLine($"[source:{source}]");
             stringBuilder.AppendLine($"[re:{App.AppName}]");
             stringBuilder.AppendLine($"[ve:{MetadataHelper.AppVersion}]");
             stringBuilder.AppendLine($"[#:{Link.BetterLyricsGitHub}]");
@@ -36,7 +37,7 @@ public class LyricsConverter
 
                 // 构建原文
                 stringBuilder.Append(lineTimestamp);
-                if (lyricsSaveConfig.InSyllablesFormat && line.PrimarySyllables != null)
+                if (lyricsSaveConfig.InSyllablesFormat && line.PrimarySyllables is { Count: > 0 })
                 {
                     foreach (var syllable in line.PrimarySyllables)
                     {
@@ -109,6 +110,8 @@ public class LyricsConverter
             stringBuilder.AppendLine($"      <betterlyrics:meta key=\"generator\" value=\"{App.AppName}\" />");
             stringBuilder.AppendLine(
                 $"      <betterlyrics:meta key=\"version\" value=\"{MetadataHelper.AppVersion}\" />");
+            if (!string.IsNullOrWhiteSpace(source))
+                stringBuilder.AppendLine($"      <betterlyrics:meta key=\"source\" value=\"{WebUtility.HtmlEncode(source)}\" />");
 
             // 规范 4.1：使用 ttm:title 定义歌曲名
             if (!string.IsNullOrWhiteSpace(title))

@@ -197,7 +197,7 @@ public partial class AboutControlViewModel : ObservableObject, ITransientViewMod
             Directory.Delete(tempDir, true);
             File.Delete(tempZipPath);
 
-            _globalToastProvider.Show("ExportSettingsSuccess", null, MessageSeverity.Success);
+            _globalToastProvider.Show("ToastSettingsExported", null, MessageSeverity.Success);
         }
         catch (Exception ex)
         {
@@ -228,7 +228,7 @@ public partial class AboutControlViewModel : ObservableObject, ITransientViewMod
         }
 
         _logger.LogInformation("Application cache files cleared.");
-        _globalToastProvider.Show("ActionCompleted", null, MessageSeverity.Success);
+        _globalToastProvider.Show("ToastCacheCleared", null, MessageSeverity.Success);
     }
 
     [RelayCommand]

@@ -97,7 +97,7 @@ public sealed partial class PlaybackSettingsControl : BaseUserControl
         if (!confirmed) return;
 
         ViewModel.SyncAlbumArtSearchProvidersToAllCommand.Execute(null);
-        _globalToastProvider.Show("ActionCompleted", null, MessageSeverity.Success);
+        _globalToastProvider.Show("ToastAlbumArtProvidersSynced", null, MessageSeverity.Success);
     }
 
     private async void SyncLyricsSearchProvidersToAllButton_Click(object sender, RoutedEventArgs e)
@@ -112,7 +112,7 @@ public sealed partial class PlaybackSettingsControl : BaseUserControl
         if (!confirmed) return;
 
         ViewModel.SyncLyricsSearchProvidersToAllCommand.Execute(null);
-        _globalToastProvider.Show("ActionCompleted", null, MessageSeverity.Success);
+        _globalToastProvider.Show("ToastLyricsProvidersSynced", null, MessageSeverity.Success);
     }
 
     private async void DeleteButton_Click(object sender, RoutedEventArgs e)

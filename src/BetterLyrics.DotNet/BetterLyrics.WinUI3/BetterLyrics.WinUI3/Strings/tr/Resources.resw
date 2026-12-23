@@ -128,8 +128,7 @@
   <data name="AboutControlOpenSourceView.Content" xml:space="preserve"><value>Görüntüle</value></data>
   <data name="AboutControlLicensesPackages" xml:space="preserve"><value>Paketler</value></data>
   <data name="AboutControlOpenSourceMissing" xml:space="preserve"><value>Lisans dosyaları uygulama klasöründe bulunamadı.</value></data>
-  <data name="Close" xml:space="preserve"><value>Kapat</value></data>
-  <data name="ActionCompleted" xml:space="preserve"><value>İşlem tamamlandı</value></data>
+  <data name="Close" xml:space="preserve"><value>Kapat</value></data>
   <data name="Add" xml:space="preserve"><value>Ekle</value></data>
   <data name="AlbumArtAreaEffectSettingsControlSongInfoAutoScroll.Description" xml:space="preserve"><value>Fare üzerine gelmese bile şarkı bilgileri çok uzun olduğunda otomatik olarak kaydırır</value></data>
   <data name="AlbumArtAreaEffectSettingsControlSongInfoAutoScroll.Header" xml:space="preserve"><value>Şarkı bilgilerini otomatik kaydır</value></data>
@@ -175,8 +174,7 @@
   <data name="DeleteConfirmDescription" xml:space="preserve"><value>"{0}" öğesini silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.</value></data>
   <data name="DesktopMode" xml:space="preserve"><value>Masaüstü modu (saydam)</value></data>
   <data name="DockedMode" xml:space="preserve"><value>Kenetlenmiş mod</value></data>
-  <data name="Error" xml:space="preserve"><value>Hata</value></data>
-  <data name="ExportSettingsSuccess" xml:space="preserve"><value>Dışarı aktarma başarılı</value></data>
+  <data name="Error" xml:space="preserve"><value>Hata</value></data>
   <data name="FailToStartLXMusicServer" xml:space="preserve"><value>LX Music sunucusuna bağlanılamadı. "Ayarlar – Çalma kaynağı – LX Music – LX Music sunucusu" bölümünde bağlantının doğru girildiğini denetleyin.</value></data>
   <data name="FileSystemServiceCleaningCache" xml:space="preserve"><value>Önbellek temizleniyor...</value></data>
   <data name="FileSystemServiceConnectFailed" xml:space="preserve"><value>Bağlantı başarısız</value></data>
@@ -195,8 +193,7 @@
   <data name="HostWindowMusicGalleryButtonToolTip.Content" xml:space="preserve"><value>Müzik galerisi</value></data>
   <data name="HostWindowSettingsButtonToolTip.Content" xml:space="preserve"><value>Ayarlar</value></data>
   <data name="ImportPlaylistSuccessfully" xml:space="preserve"><value>Çalma listesi içe aktarıldı</value></data>
-  <data name="ImportSettingsFailed" xml:space="preserve"><value>Uygulama verileri içe aktarılamadı; mevcut veriler değişmedi.</value></data>
-  <data name="ImportSettingsSuccess" xml:space="preserve"><value>İçe aktarma başarılı</value></data>
+  <data name="ImportSettingsFailed" xml:space="preserve"><value>Uygulama verileri içe aktarılamadı; mevcut veriler değişmedi.</value></data>
   <data name="LastFMAuthFailed" xml:space="preserve"><value>Yetkilendirme başarısız oldu, lütfen yeniden deneyin.</value></data>
   <data name="LastFMCredentialsRequired" xml:space="preserve"><value>Last.fm API anahtarı ve ortak gizli anahtar gereklidir</value></data>
   <data name="LastFMRequestAuthConfirm" xml:space="preserve"><value>Yetkilendirmeyi tamamladım</value></data>
@@ -346,7 +343,7 @@
   <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>Eşlemeyi sıfırla</value></data>
   <data name="LyricsSearchControlSaveChanges.Content" xml:space="preserve"><value>Kaydet ve uygula</value></data>
   <data name="LyricsSearchControlSearch.Content" xml:space="preserve"><value>Şarkı sözü ara</value></data>
-  <data name="LyricsSearchControlSongInfoMapping.Text" xml:space="preserve"><value>Şarkı bilgileri</value></data>
+  <data name="LyricsSearchControlSongInfoMapping.Text" xml:space="preserve"><value>Şarkı bilgisi eşleme</value></data>
   <data name="LyricsSearchControlTitle.Header" xml:space="preserve"><value>Başlık</value></data>
   <data name="LyricsSearchControlWordByWord.Text" xml:space="preserve"><value>Sözcük sözcük</value></data>
   <data name="LyricsSearchPageTitle" xml:space="preserve"><value>Şarkı ve Sözler – BetterLyrics</value></data>
@@ -423,7 +420,7 @@
   <data name="LyricsWindowSwitchWindowHelp.Text" xml:space="preserve"><value>Daha fazla mod eklemek için "Ayarlar" bölümüne gidin</value></data>
   <data name="LyricsWindowSwitchWindowTitle" xml:space="preserve"><value>Şarkı sözü penceresi değiştirici</value></data>
   <data name="MainPageNoLocalFilesMatched.Text" xml:space="preserve"><value>Eşleşen yerel dosya bulunamadı</value></data>
-  <data name="MainPagePositionOffsetSlider.Header" xml:space="preserve"><value>Şarkı sözü zaman çizelgesi kayması</value></data>
+  <data name="MainPagePositionOffsetSlider.Header" xml:space="preserve"><value>Oynatma kaynağı zaman çizelgesi kayması</value></data>
   <data name="MediaSettingsControlAdvOpt.Text" xml:space="preserve"><value>Gelişmiş seçenekler</value></data>
   <data name="MediaSettingsControlLastSyncTime.Header" xml:space="preserve"><value>Son eşitleme</value></data>
   <data name="MediaSettingsControlLocalFolder" xml:space="preserve"><value>Yerel klasör</value></data>
@@ -683,7 +680,7 @@
   <data name="SettingsPageLXMusicServerInput.PlaceholderText" xml:space="preserve"><value>http://127.0.0.1:23330</value></data>
   <data name="SettingsPageLyricsAlignment.Header" xml:space="preserve"><value>Hizalama</value></data>
   <data name="SettingsPageLyricsBgFontColor.Header" xml:space="preserve"><value>Geçerli olmayan satır</value></data>
-  <data name="SettingsPageLyricsBlack.Content" xml:space="preserve"><value>Siyah</value></data>
+  <data name="SettingsPageLyricsBlack.Content" xml:space="preserve"><value>Çok kalın</value></data>
   <data name="SettingsPageLyricsBlurEffect.Description" xml:space="preserve"><value>Geçerli olmayan satırlar için bulanıklık efektini etkinleştir</value></data>
   <data name="SettingsPageLyricsBlurEffect.Header" xml:space="preserve"><value>Bulanıklık efekti</value></data>
   <data name="SettingsPageLyricsBold.Content" xml:space="preserve"><value>Kalın</value></data>
@@ -703,7 +700,7 @@
   <data name="SettingsPageFixedRowPhoneticRatio.Header" xml:space="preserve"><value>Harf çevirisi boyut oranı</value></data>
   <data name="SettingsPageLyricsContentOrientation.Header" xml:space="preserve"><value>Şarkı sözü içerik düzeni</value></data>
   <data name="SettingsPageLyricsEffect.Text" xml:space="preserve"><value>Şarkı sözü efekti</value></data>
-  <data name="SettingsPageLyricsExtraBlack.Content" xml:space="preserve"><value>Çok kalın</value></data>
+  <data name="SettingsPageLyricsExtraBlack.Content" xml:space="preserve"><value>Ultra kalın</value></data>
   <data name="SettingsPageLyricsExtraBold.Content" xml:space="preserve"><value>Ekstra kalın</value></data>
   <data name="SettingsPageLyricsExtraLight.Content" xml:space="preserve"><value>Ekstra ince</value></data>
   <data name="SettingsPageLyricsFadeOutEffect.Description" xml:space="preserve"><value>Geçerli olmayan satırlar için solma efektini etkinleştir</value></data>
@@ -755,7 +752,7 @@
   <data name="SettingsPageLyricsUnplayedFgFontColor.Header" xml:space="preserve"><value>Geçerli satır (çalınmadı)</value></data>
   <data name="SettingsPageLyricsWindow.Text" xml:space="preserve"><value>Şarkı sözü penceresi</value></data>
   <data name="SettingsPageLyricsWindowMgr" xml:space="preserve"><value>Şarkı sözü penceresi yöneticisi</value></data>
-  <data name="SettingsPageLyricsWindowSwitchHotKey.Header" xml:space="preserve"><value>Şarkı sözü penceresi durumu değiştirme kısayolu</value></data>
+  <data name="SettingsPageLyricsWindowSwitchHotKey.Header" xml:space="preserve"><value>Şarkı sözü penceresi değiştirici kısayolu</value></data>
   <data name="SettingsPageLyricsWordByWordEffectMode.Header" xml:space="preserve"><value>Sözcük sözcük animasyon stratejisi</value></data>
   <data name="SettingsPageLyricsWordByWordEffectModeAlways.Content" xml:space="preserve"><value>Her zaman</value></data>
   <data name="SettingsPageLyricsWordByWordEffectModeAuto.Content" xml:space="preserve"><value>Otomatik</value></data>
@@ -1268,21 +1265,60 @@
   <data name="EmptyQueueConfirmDescription" xml:space="preserve"><value>Kuyruktaki tüm parçalar kaldırılacak ve oynatma duracak.</value></data>
   <data name="MediaFieldCorrectionResetConfirmTitle" xml:space="preserve"><value>Varsayılan kurallar geri yüklensin mi?</value></data>
   <data name="MediaFieldCorrectionResetConfirmDescription" xml:space="preserve"><value>Özel kurallarınız yerleşik varsayılanlarla değiştirilecek.</value></data>
-  <data name="SettingsPageLyricsOffsetAdvanceHotKey.Header" xml:space="preserve"><value>Şarkı sözlerini öne alma kısayolu</value></data>
-  <data name="SettingsPageLyricsOffsetDelayHotKey.Header" xml:space="preserve"><value>Şarkı sözlerini geciktirme kısayolu</value></data>
-  <data name="LyricsOffsetToastTitle" xml:space="preserve"><value>Şarkı sözü kayması</value></data>
+  <data name="SettingsPageLyricsOffsetAdvanceHotKey.Header" xml:space="preserve"><value>Şarkıya özel şarkı sözünü öne alma kısayolu</value></data>
+  <data name="SettingsPageLyricsOffsetDelayHotKey.Header" xml:space="preserve"><value>Şarkıya özel şarkı sözünü geri alma kısayolu</value></data>
+  <data name="LyricsOffsetToastTitle" xml:space="preserve"><value>Şarkıya özel şarkı sözü kayması</value></data>
   <data name="LyricsOffsetToastAdvance" xml:space="preserve"><value>Şarkı sözleri önde: {0} ms</value></data>
   <data name="LyricsOffsetToastDelay" xml:space="preserve"><value>Şarkı sözleri geride: {0} ms</value></data>
   <data name="LyricsOffsetToastReset" xml:space="preserve"><value>Şarkı sözü kayması 0 olarak sıfırlandı</value></data>
   <data name="LyricsOffsetToastUnavailable" xml:space="preserve"><value>Önce eşzamanlı şarkı sözleri olan bir şarkı çalın.</value></data>
   <data name="LyricsSearchControlSourcesHeader.Text" xml:space="preserve"><value>Şarkı sözü kaynakları</value></data>
   <data name="LyricsSearchControlPreviewHeader.Text" xml:space="preserve"><value>Şarkı sözü önizlemesi</value></data>
-  <data name="LyricsSearchControlOffset.Header" xml:space="preserve"><value>Şarkı sözü kayması</value></data>
-  <data name="LyricsSearchControlOffset.Description" xml:space="preserve"><value>Geçerli şarkı sözü kaynağını takip eder. Pozitif değerler sözleri daha erken, negatif değerler daha geç gösterir; değişiklikler otomatik kaydedilir.</value></data>
+  <data name="LyricsSearchControlOffset.Header" xml:space="preserve"><value>Şarkıya özel şarkı sözü kayması</value></data>
+  <data name="LyricsSearchControlOffset.Description" xml:space="preserve"><value>Geçerli şarkı sözü kaynağını takip eder. Pozitif değerler sözleri daha erken, negatif değerler daha geç gösterir; değişiklikler otomatik kaydedilir. Yalnızca şarkı sözü kaynağı sabitlendiğinde kullanılabilir.</value></data>
   <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>Elle</value></data>
   <data name="LyricsSearchControlSourceAuto.Text" xml:space="preserve"><value>Otomatik</value></data>
   <data name="LyricsSearchControlSourcePureMusic.Text" xml:space="preserve"><value>Enstrümantal</value></data>
-  <data name="SettingsPageLyricsSaveConfig.Header" xml:space="preserve"><value>Şarkı sözü kaydetme</value></data>
-  <data name="LyricsSearchControlLyricsDetails.Text" xml:space="preserve"><value>Şarkı sözü ayrıntıları</value></data>
+  <data name="SettingsPageLyricsSaveConfig.Header" xml:space="preserve"><value>Şarkı sözü kaydetme</value></data>
   <data name="LyricsSearchControlSaveLyrics.Text" xml:space="preserve"><value>Şarkı sözünü kaydet</value></data>
+  <data name="LyricsSearchControlRedirectTo.Text" xml:space="preserve"><value>Yönlendirilecek kaynak</value></data>
+  <data name="LyricsSearchControlRedirectPending.Text" xml:space="preserve"><value>Seçilmedi</value></data>
+  <data name="LyricsSearchControlActiveLyricsSummary.Text" xml:space="preserve"><value>Etkin şarkı sözleri</value></data>
+  <data name="LyricsSaveToastTitle" xml:space="preserve"><value>Şarkı sözleri kaydedildi</value></data>
+  <data name="LyricsSaveToastMessage" xml:space="preserve"><value>Kaynak: {0}&#10;Yol: {1}</value></data>
+  <data name="ToastCopiedToClipboard" xml:space="preserve"><value>Panoya kopyalandı</value></data>
+  <data name="ToastShareImageSaved" xml:space="preserve"><value>Paylaşım görseli kaydedildi</value></data>
+  <data name="ToastScreenshotSaved" xml:space="preserve"><value>Ekran görüntüsü kaydedildi</value></data>
+  <data name="ToastAlbumArtSaved" xml:space="preserve"><value>Albüm kapağı kaydedildi</value></data>
+  <data name="ToastSongInfoRulesExported" xml:space="preserve"><value>Şarkı bilgisi düzeltme kuralları dışa aktarıldı</value></data>
+  <data name="ToastSongInfoRulesImported" xml:space="preserve"><value>Şarkı bilgisi düzeltme kuralları içe aktarıldı</value></data>
+  <data name="ToastWindowConfigExported" xml:space="preserve"><value>Şarkı sözü penceresi yapılandırması dışa aktarıldı</value></data>
+  <data name="ToastWindowConfigImported" xml:space="preserve"><value>Şarkı sözü penceresi yapılandırması içe aktarıldı</value></data>
+  <data name="ToastLayoutProfileExported" xml:space="preserve"><value>Düzen profili dışa aktarıldı</value></data>
+  <data name="ToastLayoutProfileImported" xml:space="preserve"><value>Düzen profili içe aktarıldı</value></data>
+  <data name="ToastSettingsExported" xml:space="preserve"><value>Ayarlar dışa aktarıldı</value></data>
+  <data name="ToastMemoryReaderConfigImported" xml:space="preserve"><value>Bellek okuyucu yapılandırması içe aktarıldı</value></data>
+  <data name="ToastLastFmCredentialsSaved" xml:space="preserve"><value>Last.fm kimlik bilgileri kaydedildi</value></data>
+  <data name="ToastListenBrainzConnected" xml:space="preserve"><value>ListenBrainz'e bağlanıldı</value></data>
+  <data name="ToastListenBrainzDisconnected" xml:space="preserve"><value>ListenBrainz bağlantısı kesildi</value></data>
+  <data name="ToastAmllTtmlDbBaseUrlSaved" xml:space="preserve"><value>amll-ttml-db temel URL'si kaydedildi</value></data>
+  <data name="ToastAppleMusicTokenSaved" xml:space="preserve"><value>Apple Music belirteci kaydedildi</value></data>
+  <data name="ToastCacheCleared" xml:space="preserve"><value>Önbellek temizlendi</value></data>
+  <data name="ToastAlbumArtProvidersSynced" xml:space="preserve"><value>Albüm kapağı kaynakları tüm oynatma kaynaklarıyla eşitlendi</value></data>
+  <data name="ToastLyricsProvidersSynced" xml:space="preserve"><value>Şarkı sözü kaynakları tüm oynatma kaynaklarıyla eşitlendi</value></data>
+  <data name="MediaFieldCorrectionImportInvalid" xml:space="preserve"><value>İçe aktarılan kurallar dosyası geçersiz</value></data>
+  <data name="ToastScreenshotFailed" xml:space="preserve"><value>Ekran görüntüsü alınamadı. Pencerenin görünür ve simge durumuna küçültülmemiş olduğundan emin olun.</value></data>
+  <data name="ToastRecordingStartFailed" xml:space="preserve"><value>Kayıt başlatılamadı. Pencerenin görünür ve simge durumuna küçültülmemiş olduğundan emin olun.</value></data>
+  <data name="LyricsSearchControlStopSearch.Content" xml:space="preserve"><value>Aramayı durdur</value></data>
+  <data name="LyricsSearchControlStopItemSearch.Text" xml:space="preserve"><value>Durdur</value></data>
+  <data name="LyricsSearchControlRetrySearch.Text" xml:space="preserve"><value>Yeniden dene</value></data>
+  <data name="LyricsSearchControlSearchStopped.Text" xml:space="preserve"><value>Arama durduruldu</value></data>
+  <data name="LyricsSearchControlMappingHint.Text" xml:space="preserve"><value>Eşlemeler yalnızca şarkının başlık, sanatçı ve albüm meta verileriyle eşleştirilir; oynatma kaynağından bağımsızdır.</value></data>
+  <data name="LyricsSearchControlPlaybackInfoHeader.Text" xml:space="preserve"><value>Geçerli oynatma</value></data>
+  <data name="LyricsOffsetToastSourceNotPinned" xml:space="preserve"><value>Önce Şarkı ve Şarkı Sözleri penceresinde bir şarkı sözü kaynağı sabitleyin</value></data>
+  <data name="SettingsPageLyricsOffsetAdvanceHotKey.Description" xml:space="preserve"><value>Geçerli şarkının şarkı sözü kaymasını sabitlenmiş kaynağına göre ayarlar. Yalnızca geçerli parçaya uygulanır ve oynatma kaynağının zaman çizelgesi kaymasından bağımsızdır.</value></data>
+  <data name="SettingsPageLyricsOffsetDelayHotKey.Description" xml:space="preserve"><value>Geçerli şarkının şarkı sözü kaymasını sabitlenmiş kaynağına göre ayarlar. Yalnızca geçerli parçaya uygulanır ve oynatma kaynağının zaman çizelgesi kaymasından bağımsızdır.</value></data>
+  <data name="MainPagePositionOffsetSlider.Description" xml:space="preserve"><value>Yalnızca geçerli oynatma kaynağına uygulanır; şarkıya özel şarkı sözü kaymasından bağımsızdır ve onunla toplanır.</value></data>
+  <data name="SettingsPageLyricsWindowRecordingHotKey.Description" xml:space="preserve"><value>Yalnızca imlecin altındaki şarkı sözü penceresine veya tek görünür pencereye uygulanır; birden fazla şarkı sözü penceresi varsa önce imleci hedef pencereye taşıyın.</value></data>
+  <data name="SettingsPageLyricsWindowScreenshotHotKey.Description" xml:space="preserve"><value>Yalnızca imlecin altındaki şarkı sözü penceresine veya tek görünür pencereye uygulanır; birden fazla şarkı sözü penceresi varsa önce imleci hedef pencereye taşıyın.</value></data>
 </root>
