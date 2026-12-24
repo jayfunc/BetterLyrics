@@ -485,14 +485,14 @@ public sealed partial class NowPlayingBar : BaseUserControl
             try
             {
                 var ok = await Launcher.LaunchUriAsync(new Uri(path));
-                if (!ok) _globalToastProvider.Show("Error", $"Fail to launch {path}", MessageSeverity.Warning);
+                if (!ok) _globalToastProvider.Show("OpenPlaybackSourceFailed", null, MessageSeverity.Warning);
             }
             catch (Exception)
             {
-                _globalToastProvider.Show("Error", $"Could't launch {path}", MessageSeverity.Error);
+                _globalToastProvider.Show("OpenPlaybackSourceFailed", null, MessageSeverity.Error);
             }
         else
-            _globalToastProvider.Show("Error", $"Could't get the path for {amuid}", MessageSeverity.Warning);
+            _globalToastProvider.Show("PlaybackSourceNotFound", null, MessageSeverity.Warning);
     }
 
     private void UserControl_SizeChanged(object sender, SizeChangedEventArgs e)

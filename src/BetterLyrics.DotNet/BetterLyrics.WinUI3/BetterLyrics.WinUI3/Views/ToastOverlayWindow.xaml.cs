@@ -78,15 +78,33 @@ public sealed partial class ToastOverlayWindow : BaseWindow
         {
             OnInteractiveAreaMoved = args =>
             {
-                _windowManagerProvider.SetIsClickThrough(this, !args.Elements.Contains(NotificationStack));
+                var isOverStack = args.Elements.Contains(NotificationStack);
+                SetClickThrough(!isOverStack);
+                NotificationStack.SetPointerOver(isOverStack);
+            },
+            OnInteractiveAreaExited = () =>
+            {
+                SetClickThrough(true);
+                NotificationStack.SetPointerOver(false);
             }
         };
         _overlayInputHelper.Register(RootGrid);
         _overlayInputHelper.Register(NotificationStack);
     }
 
+    private bool _isClickThrough = true;
+
+    private void SetClickThrough(bool enabled)
+    {
+        if (_isClickThrough == enabled) return;
+
+        _isClickThrough = enabled;
+        _windowManagerProvider.SetIsClickThrough(this, enabled);
+    }
+
     private void NotificationStack_Unloaded(object sender, RoutedEventArgs e)
     {
+        _overlayInputHelper?.Stop();
         _overlayInputHelper = null;
     }
 }

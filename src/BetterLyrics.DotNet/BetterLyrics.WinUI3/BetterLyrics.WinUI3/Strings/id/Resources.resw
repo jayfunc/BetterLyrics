@@ -164,7 +164,7 @@
   <data name="AppUpdateServiceUpdateAvailable" xml:space="preserve"><value>Pembaruan tersedia</value></data>
   <data name="Cancel" xml:space="preserve"><value>Batal</value></data>
   <data name="ClearCacheConfirmTitle" xml:space="preserve"><value>Hapus file cache?</value></data>
-  <data name="ClearCacheConfirmDescription" xml:space="preserve"><value>Semua cache lirik, cache sampul album, dan file log akan dihapus. Tindakan ini tidak dapat dibatalkan.</value></data>
+  <data name="ClearCacheConfirmDescription" xml:space="preserve"><value>Semua cache lirik dan sampul album akan dihapus. Berkas log dipertahankan. Tindakan ini tidak dapat dibatalkan.</value></data>
   <data name="Column" xml:space="preserve"><value>Kolom</value></data>
   <data name="Confirm" xml:space="preserve"><value>Konfirmasi</value></data>
   <data name="Copy.Content" xml:space="preserve"><value>Salin</value></data>
@@ -175,6 +175,43 @@
   <data name="DesktopMode" xml:space="preserve"><value>Mode desktop (transparan)</value></data>
   <data name="DockedMode" xml:space="preserve"><value>Mode tertambat</value></data>
   <data name="Error" xml:space="preserve"><value>Kesalahan</value></data>
+  <data name="SearchLinkCopied" xml:space="preserve"><value>Tautan pencarian disalin</value></data>
+  <data name="SettingsLinkCopied" xml:space="preserve"><value>Tautan pengaturan disalin</value></data>
+  <data name="WallpaperNameCopied" xml:space="preserve"><value>Nama wallpaper disalin</value></data>
+  <data name="ShareImageCopied" xml:space="preserve"><value>Gambar berbagi disalin</value></data>
+  <data name="ScreenshotCopied" xml:space="preserve"><value>Tangkapan layar disalin</value></data>
+  <data name="AlbumArtCopied" xml:space="preserve"><value>Sampul album disalin</value></data>
+  <data name="LibreTranslateTestSuccess" xml:space="preserve"><value>Uji server LibreTranslate berhasil</value></data>
+  <data name="LibreTranslateTestFailed" xml:space="preserve"><value>Uji server LibreTranslate gagal</value></data>
+  <data name="LxMusicServerTestSuccess" xml:space="preserve"><value>Uji server LX Music berhasil</value></data>
+  <data name="LxMusicServerTestFailed" xml:space="preserve"><value>Uji server LX Music gagal</value></data>
+  <data name="MediaManagerInitFailed" xml:space="preserve"><value>Gagal menginisialisasi pemantauan sesi media</value></data>
+  <data name="MediaFileOpenFailed" xml:space="preserve"><value>Gagal membuka berkas media</value></data>
+  <data name="LastFmScrobbleFailed" xml:space="preserve"><value>Scrobble Last.fm gagal</value></data>
+  <data name="LastFmScrobbleIgnored" xml:space="preserve"><value>Last.fm mengabaikan scrobble ini</value></data>
+  <data name="LastFmNowPlayingFailed" xml:space="preserve"><value>Gagal memperbarui “Sedang diputar” di Last.fm</value></data>
+  <data name="LastFmUserInfoFailed" xml:space="preserve"><value>Gagal memuat profil Last.fm</value></data>
+  <data name="ListenBrainzValidationFailed" xml:space="preserve"><value>Validasi token ListenBrainz gagal</value></data>
+  <data name="ListenBrainzSubmissionFailed" xml:space="preserve"><value>Pengiriman dengaran ke ListenBrainz gagal</value></data>
+  <data name="ListenBrainzRateLimited" xml:space="preserve"><value>Batas laju ListenBrainz tercapai. Coba lagi nanti.</value></data>
+  <data name="RestoreSettingsFailed" xml:space="preserve"><value>Gagal memulihkan data sebelumnya</value></data>
+  <data name="ExportSettingsFailed" xml:space="preserve"><value>Gagal mengekspor data aplikasi</value></data>
+  <data name="ExportDiagnosticsFailed" xml:space="preserve"><value>Gagal mengekspor diagnostik</value></data>
+  <data name="ExportFieldRulesFailed" xml:space="preserve"><value>Gagal mengekspor aturan koreksi bidang</value></data>
+  <data name="ImportFieldRulesFailed" xml:space="preserve"><value>Gagal mengimpor aturan koreksi bidang</value></data>
+  <data name="PluginInstallFailed" xml:space="preserve"><value>Gagal memasang plugin</value></data>
+  <data name="PluginUninstallFailed" xml:space="preserve"><value>Gagal mencopot plugin</value></data>
+  <data name="PluginActionFailed" xml:space="preserve"><value>Tindakan plugin gagal</value></data>
+  <data name="PluginSettingSaveFailed" xml:space="preserve"><value>Gagal menyimpan pengaturan plugin</value></data>
+  <data name="CopyToClipboardFailed" xml:space="preserve"><value>Gagal menyalin ke papan klip</value></data>
+  <data name="LyricsSaveFailed" xml:space="preserve"><value>Gagal menyimpan lirik</value></data>
+  <data name="OpenFolderFailed" xml:space="preserve"><value>Gagal membuka folder</value></data>
+  <data name="OpenPlaybackSourceFailed" xml:space="preserve"><value>Gagal membuka sumber pemutaran</value></data>
+  <data name="PlaybackSourceNotFound" xml:space="preserve"><value>Aplikasi sumber pemutaran tidak ditemukan</value></data>
+  <data name="ScreenshotFailed" xml:space="preserve"><value>Gagal mengambil tangkapan layar</value></data>
+  <data name="ShareImageSaveFailed" xml:space="preserve"><value>Gagal menyimpan gambar berbagi</value></data>
+  <data name="RecordingFailed" xml:space="preserve"><value>Perekaman gagal</value></data>
+  <data name="AlbumArtSaveFailed" xml:space="preserve"><value>Gagal menyimpan sampul album</value></data>
   <data name="FailToStartLXMusicServer" xml:space="preserve"><value>Tidak dapat terhubung ke Server LX Music. Periksa di "Pengaturan – Sumber pemutaran – LX Music – Server LX Music" apakah tautan sudah dimasukkan dengan benar.</value></data>
   <data name="FileSystemServiceCleaningCache" xml:space="preserve"><value>Menghapus cache...</value></data>
   <data name="FileSystemServiceConnectFailed" xml:space="preserve"><value>Koneksi gagal</value></data>
@@ -194,6 +231,7 @@
   <data name="HostWindowSettingsButtonToolTip.Content" xml:space="preserve"><value>Pengaturan</value></data>
   <data name="ImportPlaylistSuccessfully" xml:space="preserve"><value>Daftar putar berhasil diimpor</value></data>
   <data name="ImportSettingsFailed" xml:space="preserve"><value>Impor data aplikasi gagal; data saat ini tidak berubah.</value></data>
+  <data name="ImportSettingsInvalidBackup" xml:space="preserve"><value>Berkas yang dipilih bukan cadangan data aplikasi BetterLyrics yang valid.</value></data>
   <data name="LastFMAuthFailed" xml:space="preserve"><value>Otorisasi gagal, silakan coba lagi.</value></data>
   <data name="LastFMCredentialsRequired" xml:space="preserve"><value>Kunci API dan Shared Secret Last.fm diperlukan</value></data>
   <data name="LastFMRequestAuthConfirm" xml:space="preserve"><value>Saya telah menyelesaikan otorisasi</value></data>
@@ -400,7 +438,10 @@
   <data name="LyricsWindowSettingsControlCopyScreenshot.Text" xml:space="preserve"><value>Salin tangkapan layar</value></data>
   <data name="LyricsWindowSettingsControlOpenScreenshotFolder.Text" xml:space="preserve"><value>Buka folder tangkapan layar</value></data>
   <data name="LyricsWindowSettingsControlOpenRecordingsFolder.Text" xml:space="preserve"><value>Buka folder rekaman</value></data>
-  <data name="NowPlayingPageOpenAlbumArtFolder.Content" xml:space="preserve"><value>Buka folder sampul album</value></data>
+  
+  <data name="NowPlayingPageSaveAlbumArt.Text" xml:space="preserve"><value>Simpan sampul album</value></data>
+  <data name="NowPlayingPageCopyAlbumArt.Text" xml:space="preserve"><value>Salin sampul album</value></data>
+  <data name="NowPlayingPageOpenAlbumArtFolder.Text" xml:space="preserve"><value>Buka folder sampul album</value></data>
   <data name="LyricsWindowSettingsControlRecord.Text" xml:space="preserve"><value>Rekaman</value></data>
   <data name="LyricsWindowSettingsControlStartRecording.Text" xml:space="preserve"><value>Mulai merekam</value></data>
   <data name="LyricsWindowSettingsControlStopRecording.Text" xml:space="preserve"><value>Hentikan perekaman</value></data>
@@ -562,7 +603,7 @@
   <data name="SettingsPageLyricsLayer.Header" xml:space="preserve"><value>Lirik</value></data>
   <data name="SettingsPageBlurAmount.Header" xml:space="preserve"><value>Besaran keburaman</value></data>
   <data name="SettingsPageBottom.Content" xml:space="preserve"><value>Bawah</value></data>
-  <data name="SettingsPageCache.Description" xml:space="preserve"><value>Mencakup log, cache lirik, dan cache sampul album</value></data>
+  <data name="SettingsPageCache.Description" xml:space="preserve"><value>Mencakup cache lirik, cache sampul album, dan log; membersihkan cache akan menghapus cache lirik dan sampul album serta mempertahankan log.</value></data>
   <data name="SettingsPageCache.Header" xml:space="preserve"><value>Cache</value></data>
   <data name="SettingsPageCenter.Content" xml:space="preserve"><value>Tengah</value></data>
   <data name="SettingsPageCheckShortcut.Content" xml:space="preserve"><value>Periksa pintasan</value></data>
@@ -806,7 +847,6 @@
   <data name="SettingsPageScrollTopDuration.Header" xml:space="preserve"><value>Durasi baris atas</value></data>
   <data name="SettingsPageServerTestButton.Content" xml:space="preserve"><value>Uji server</value></data>
   <data name="SettingsPageServerTestFailedInfo" xml:space="preserve"><value>Uji server gagal</value></data>
-  <data name="SettingsPageServerTestSuccessInfo" xml:space="preserve"><value>Uji server berhasil</value></data>
   <data name="SettingsPageSettings.Header" xml:space="preserve"><value>Data aplikasi</value></data>
   <data name="SettingsPageSettings.Description" xml:space="preserve"><value>Pengaturan, basis data, plugin, dan tangkapan yang disimpan</value></data>
   <data name="SettingsPageSettingsManager.Header" xml:space="preserve"><value>Cadangkan &amp; pulihkan</value></data>
@@ -950,6 +990,9 @@
   <data name="WindowSettingsControlNdiOutput.Description" xml:space="preserve"><value>Bagikan jendela lirik di jaringan untuk kontrol layar dan pengaturan multi-PC. Memerlukan runtime NDI® (NDI Tools).</value></data>
   <data name="WindowSettingsControlNdiOutputUnavailable" xml:space="preserve"><value>Runtime NDI® tidak ditemukan. Instal NDI Tools, atau letakkan Processing.NDI.Lib.x64.dll di samping aplikasi.</value></data>
   <data name="AboutControlNdiTrademark.Text" xml:space="preserve"><value>NDI® adalah merek dagang terdaftar milik Vizrt NDI AB.</value></data>
+  <data name="AboutControlDiagnostics.Header" xml:space="preserve"><value>Diagnostik</value></data>
+  <data name="AboutControlDiagnostics.Description" xml:space="preserve"><value>Ekspor log, info lingkungan, dan info pemutaran untuk membantu melaporkan masalah. Paket dapat berisi judul lagu dan jalur berkas.</value></data>
+  <data name="AboutControlExportDiagnostics.Content" xml:space="preserve"><value>Ekspor diagnostik</value></data>
   <data name="WindowSettingsControlTheme.Header" xml:space="preserve"><value>Tema jendela</value></data>
   <data name="MusicGalleryPageSongsTab.Content" xml:space="preserve"><value>Lagu</value></data>
   <data name="MusicGalleryPageAlbumsTab.Content" xml:space="preserve"><value>Album</value></data>
@@ -1252,7 +1295,7 @@
   <data name="SettingsPageFilmDust.Header" xml:space="preserve"><value>Debu dan goresan</value></data>
   <data name="SettingsPageFilmGateWeave.Header" xml:space="preserve"><value>Goyangan bingkai</value></data>
   <data name="ImportSettingsConfirmTitle" xml:space="preserve"><value>Impor data aplikasi?</value></data>
-  <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>Berkas yang diimpor akan menimpa data aplikasi Anda saat ini (pengaturan, basis data, plugin, dan tangkapan yang disimpan), lalu aplikasi akan dimulai ulang. Lanjutkan?</value></data>
+  <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>Berkas yang diimpor akan menimpa data aplikasi Anda saat ini (pengaturan, basis data, plugin, dan tangkapan yang disimpan), lalu aplikasi akan dimulai ulang. Data saat ini dicadangkan terlebih dahulu dan dipulihkan otomatis jika impor gagal. Kredensial masuk (Last.fm, ListenBrainz, dll.) disimpan terpisah dan tidak disertakan dalam cadangan. Lanjutkan?</value></data>
   <data name="PluginNonStandardNameConfirmTitle" xml:space="preserve"><value>Nama plugin nonstandar</value></data>
   <data name="PluginNonStandardNameConfirmDescription" xml:space="preserve"><value>ID plugin "{0}" tidak mengikuti konvensyen penamaan yang diwajibkan "BetterLyrics.Plugins.&lt;Capability&gt;.&lt;Name&gt;". Capability harus salah satu dari Source, Translation, Transliteration, PostProcessor, atau AI. Tetap instal?</value></data>
   <data name="PluginUninstallConfirmTitle" xml:space="preserve"><value>Uninstal plugin "{0}"?</value></data>
@@ -1279,6 +1322,7 @@
   <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>Manual</value></data>
   <data name="LyricsSearchControlSourceAuto.Text" xml:space="preserve"><value>Otomatis</value></data>
   <data name="LyricsSearchControlSourcePureMusic.Text" xml:space="preserve"><value>Instrumental</value></data>
+  <data name="LyricsSearchControlSortByMatch.Header" xml:space="preserve"><value>Urutkan berdasarkan kecocokan</value></data>
   <data name="SettingsPageLyricsSaveConfig.Header" xml:space="preserve"><value>Penyimpanan lirik</value></data>
   <data name="LyricsSearchControlSaveLyrics.Text" xml:space="preserve"><value>Simpan lirik</value></data>
   <data name="LyricsSearchControlRedirectTo.Text" xml:space="preserve"><value>Alihkan ke</value></data>
@@ -1286,7 +1330,6 @@
   <data name="LyricsSearchControlActiveLyricsSummary.Text" xml:space="preserve"><value>Lirik aktif</value></data>
   <data name="LyricsSaveToastTitle" xml:space="preserve"><value>Lirik disimpan</value></data>
   <data name="LyricsSaveToastMessage" xml:space="preserve"><value>Sumber: {0}&#10;Jalur: {1}</value></data>
-  <data name="ToastCopiedToClipboard" xml:space="preserve"><value>Disalin ke papan klip</value></data>
   <data name="ToastShareImageSaved" xml:space="preserve"><value>Gambar berbagi disimpan</value></data>
   <data name="ToastScreenshotSaved" xml:space="preserve"><value>Tangkapan layar disimpan</value></data>
   <data name="ToastAlbumArtSaved" xml:space="preserve"><value>Sampul album disimpan</value></data>
@@ -1296,14 +1339,17 @@
   <data name="ToastWindowConfigImported" xml:space="preserve"><value>Konfigurasi jendela lirik diimpor</value></data>
   <data name="ToastLayoutProfileExported" xml:space="preserve"><value>Profil tata letak diekspor</value></data>
   <data name="ToastLayoutProfileImported" xml:space="preserve"><value>Profil tata letak diimpor</value></data>
-  <data name="ToastSettingsExported" xml:space="preserve"><value>Pengaturan diekspor</value></data>
+  <data name="ToastSettingsExported" xml:space="preserve"><value>Data aplikasi diekspor</value></data>
   <data name="ToastMemoryReaderConfigImported" xml:space="preserve"><value>Konfigurasi pembaca memori diimpor</value></data>
   <data name="ToastLastFmCredentialsSaved" xml:space="preserve"><value>Kredensial Last.fm disimpan</value></data>
   <data name="ToastListenBrainzConnected" xml:space="preserve"><value>Terhubung ke ListenBrainz</value></data>
   <data name="ToastListenBrainzDisconnected" xml:space="preserve"><value>Terputus dari ListenBrainz</value></data>
   <data name="ToastAmllTtmlDbBaseUrlSaved" xml:space="preserve"><value>URL dasar amll-ttml-db disimpan</value></data>
   <data name="ToastAppleMusicTokenSaved" xml:space="preserve"><value>Token Apple Music disimpan</value></data>
-  <data name="ToastCacheCleared" xml:space="preserve"><value>Cache dibersihkan</value></data>
+  <data name="ToastCacheCleared" xml:space="preserve"><value>Cache lirik dan sampul album dibersihkan</value></data>
+  <data name="ToastDiagnosticsExported" xml:space="preserve"><value>Diagnostik diekspor</value></data>
+  <data name="UnhandledExceptionToastTitle" xml:space="preserve"><value>Kesalahan tak tertangani di thread UI</value></data>
+  <data name="UnhandledExceptionToastMessage" xml:space="preserve"><value>Detailnya telah dicatat. Anda dapat mengekspor diagnostik dari Pengaturan → Tentang untuk melaporkannya.</value></data>
   <data name="ToastAlbumArtProvidersSynced" xml:space="preserve"><value>Sumber sampul album disinkronkan ke semua sumber pemutaran</value></data>
   <data name="ToastLyricsProvidersSynced" xml:space="preserve"><value>Sumber lirik disinkronkan ke semua sumber pemutaran</value></data>
   <data name="MediaFieldCorrectionImportInvalid" xml:space="preserve"><value>File aturan yang diimpor tidak valid</value></data>

@@ -164,7 +164,7 @@
   <data name="AppUpdateServiceUpdateAvailable" xml:space="preserve"><value>يتوفر تحديث</value></data>
   <data name="Cancel" xml:space="preserve"><value>إلغاء</value></data>
   <data name="ClearCacheConfirmTitle" xml:space="preserve"><value>مسح ملفات التخزين المؤقت؟</value></data>
-  <data name="ClearCacheConfirmDescription" xml:space="preserve"><value>سيتم حذف جميع ملفات التخزين المؤقت لكلمات الأغاني وصور الألبومات وملفات السجل. لا يمكن التراجع عن هذا الإجراء.</value></data>
+  <data name="ClearCacheConfirmDescription" xml:space="preserve"><value>سيتم حذف كل ذاكرة تخزين كلمات الأغاني وصور الألبومات. تُحفظ ملفات السجل. لا يمكن التراجع عن هذا الإجراء.</value></data>
   <data name="Column" xml:space="preserve"><value>عمود</value></data>
   <data name="Confirm" xml:space="preserve"><value>تأكيد</value></data>
   <data name="Copy.Content" xml:space="preserve"><value>نسخ</value></data>
@@ -175,6 +175,43 @@
   <data name="DesktopMode" xml:space="preserve"><value>وضع سطح المكتب (شفاف)</value></data>
   <data name="DockedMode" xml:space="preserve"><value>الوضع المثبّت</value></data>
   <data name="Error" xml:space="preserve"><value>خطأ</value></data>
+  <data name="SearchLinkCopied" xml:space="preserve"><value>تم نسخ رابط البحث</value></data>
+  <data name="SettingsLinkCopied" xml:space="preserve"><value>تم نسخ رابط الإعدادات</value></data>
+  <data name="WallpaperNameCopied" xml:space="preserve"><value>تم نسخ اسم الخلفية</value></data>
+  <data name="ShareImageCopied" xml:space="preserve"><value>تم نسخ صورة المشاركة</value></data>
+  <data name="ScreenshotCopied" xml:space="preserve"><value>تم نسخ لقطة الشاشة</value></data>
+  <data name="AlbumArtCopied" xml:space="preserve"><value>تم نسخ صورة الألبوم</value></data>
+  <data name="LibreTranslateTestSuccess" xml:space="preserve"><value>نجح اختبار خادم LibreTranslate</value></data>
+  <data name="LibreTranslateTestFailed" xml:space="preserve"><value>فشل اختبار خادم LibreTranslate</value></data>
+  <data name="LxMusicServerTestSuccess" xml:space="preserve"><value>نجح اختبار خادم LX Music</value></data>
+  <data name="LxMusicServerTestFailed" xml:space="preserve"><value>فشل اختبار خادم LX Music</value></data>
+  <data name="MediaManagerInitFailed" xml:space="preserve"><value>تعذّر تهيئة مراقبة جلسات الوسائط</value></data>
+  <data name="MediaFileOpenFailed" xml:space="preserve"><value>تعذّر فتح ملف الوسائط</value></data>
+  <data name="LastFmScrobbleFailed" xml:space="preserve"><value>فشل تسجيل التشغيل في Last.fm</value></data>
+  <data name="LastFmScrobbleIgnored" xml:space="preserve"><value>تجاهل Last.fm عملية التسجيل هذه</value></data>
+  <data name="LastFmNowPlayingFailed" xml:space="preserve"><value>تعذّر تحديث "قيد التشغيل الآن" في Last.fm</value></data>
+  <data name="LastFmUserInfoFailed" xml:space="preserve"><value>تعذّر تحميل ملف Last.fm الشخصي</value></data>
+  <data name="ListenBrainzValidationFailed" xml:space="preserve"><value>فشل التحقق من رمز ListenBrainz</value></data>
+  <data name="ListenBrainzSubmissionFailed" xml:space="preserve"><value>فشل إرسال الاستماع إلى ListenBrainz</value></data>
+  <data name="ListenBrainzRateLimited" xml:space="preserve"><value>تم بلوغ حد المعدل في ListenBrainz. حاول مرة أخرى لاحقًا.</value></data>
+  <data name="RestoreSettingsFailed" xml:space="preserve"><value>تعذّر استعادة بيانات التطبيق السابقة</value></data>
+  <data name="ExportSettingsFailed" xml:space="preserve"><value>تعذّر تصدير بيانات التطبيق</value></data>
+  <data name="ExportDiagnosticsFailed" xml:space="preserve"><value>تعذّر تصدير التشخيص</value></data>
+  <data name="ExportFieldRulesFailed" xml:space="preserve"><value>تعذّر تصدير قواعد تصحيح الحقول</value></data>
+  <data name="ImportFieldRulesFailed" xml:space="preserve"><value>تعذّر استيراد قواعد تصحيح الحقول</value></data>
+  <data name="PluginInstallFailed" xml:space="preserve"><value>فشل تثبيت الإضافة</value></data>
+  <data name="PluginUninstallFailed" xml:space="preserve"><value>فشل إلغاء تثبيت الإضافة</value></data>
+  <data name="PluginActionFailed" xml:space="preserve"><value>فشل إجراء الإضافة</value></data>
+  <data name="PluginSettingSaveFailed" xml:space="preserve"><value>تعذّر حفظ إعداد الإضافة</value></data>
+  <data name="CopyToClipboardFailed" xml:space="preserve"><value>تعذّر النسخ إلى الحافظة</value></data>
+  <data name="LyricsSaveFailed" xml:space="preserve"><value>تعذّر حفظ كلمات الأغنية</value></data>
+  <data name="OpenFolderFailed" xml:space="preserve"><value>تعذّر فتح المجلد</value></data>
+  <data name="OpenPlaybackSourceFailed" xml:space="preserve"><value>تعذّر فتح مصدر التشغيل</value></data>
+  <data name="PlaybackSourceNotFound" xml:space="preserve"><value>تعذّر العثور على تطبيق مصدر التشغيل</value></data>
+  <data name="ScreenshotFailed" xml:space="preserve"><value>فشل التقاط لقطة الشاشة</value></data>
+  <data name="ShareImageSaveFailed" xml:space="preserve"><value>تعذّر حفظ صورة المشاركة</value></data>
+  <data name="RecordingFailed" xml:space="preserve"><value>فشل التسجيل</value></data>
+  <data name="AlbumArtSaveFailed" xml:space="preserve"><value>تعذّر حفظ صورة الألبوم</value></data>
   <data name="FailToStartLXMusicServer" xml:space="preserve"><value>تعذّر الاتصال بخادم LX Music. تحقّق من «الإعدادات – مصدر التشغيل – LX Music – خادم LX Music» للتأكد من إدخال الرابط بشكل صحيح.</value></data>
   <data name="FileSystemServiceCleaningCache" xml:space="preserve"><value>جارٍ مسح ذاكرة التخزين المؤقت...</value></data>
   <data name="FileSystemServiceConnectFailed" xml:space="preserve"><value>فشل الاتصال</value></data>
@@ -194,6 +231,7 @@
   <data name="HostWindowSettingsButtonToolTip.Content" xml:space="preserve"><value>الإعدادات</value></data>
   <data name="ImportPlaylistSuccessfully" xml:space="preserve"><value>تم استيراد قائمة التشغيل</value></data>
   <data name="ImportSettingsFailed" xml:space="preserve"><value>فشل استيراد بيانات التطبيق؛ ستبقى البيانات الحالية دون تغيير.</value></data>
+  <data name="ImportSettingsInvalidBackup" xml:space="preserve"><value>الملف المحدد ليس نسخة احتياطية صالحة لبيانات تطبيق BetterLyrics.</value></data>
   <data name="LastFMAuthFailed" xml:space="preserve"><value>فشلت عملية التفويض، يُرجى المحاولة مرة أخرى.</value></data>
   <data name="LastFMCredentialsRequired" xml:space="preserve"><value>يلزم توفّر مفتاح واجهة برمجة تطبيقات Last.fm وسرّ مشترك</value></data>
   <data name="LastFMRequestAuthConfirm" xml:space="preserve"><value>لقد أكملت التفويض</value></data>
@@ -400,7 +438,10 @@
   <data name="LyricsWindowSettingsControlCopyScreenshot.Text" xml:space="preserve"><value>نسخ لقطة الشاشة</value></data>
   <data name="LyricsWindowSettingsControlOpenScreenshotFolder.Text" xml:space="preserve"><value>فتح مجلد لقطات الشاشة</value></data>
   <data name="LyricsWindowSettingsControlOpenRecordingsFolder.Text" xml:space="preserve"><value>فتح مجلد التسجيلات</value></data>
-  <data name="NowPlayingPageOpenAlbumArtFolder.Content" xml:space="preserve"><value>فتح مجلد أغلفة الألبومات</value></data>
+  
+  <data name="NowPlayingPageSaveAlbumArt.Text" xml:space="preserve"><value>حفظ صورة الألبوم</value></data>
+  <data name="NowPlayingPageCopyAlbumArt.Text" xml:space="preserve"><value>نسخ صورة الألبوم</value></data>
+  <data name="NowPlayingPageOpenAlbumArtFolder.Text" xml:space="preserve"><value>فتح مجلد أغلفة الألبومات</value></data>
   <data name="LyricsWindowSettingsControlRecord.Text" xml:space="preserve"><value>تسجيل</value></data>
   <data name="LyricsWindowSettingsControlStartRecording.Text" xml:space="preserve"><value>بدء التسجيل</value></data>
   <data name="LyricsWindowSettingsControlStopRecording.Text" xml:space="preserve"><value>إيقاف التسجيل</value></data>
@@ -562,7 +603,7 @@
   <data name="SettingsPageLyricsLayer.Header" xml:space="preserve"><value>كلمات الأغنية</value></data>
   <data name="SettingsPageBlurAmount.Header" xml:space="preserve"><value>مقدار التمويه</value></data>
   <data name="SettingsPageBottom.Content" xml:space="preserve"><value>أسفل</value></data>
-  <data name="SettingsPageCache.Description" xml:space="preserve"><value>يشمل السجلات وذاكرة الكلمات المؤقتة وذاكرة أغلفة الألبومات المؤقتة</value></data>
+  <data name="SettingsPageCache.Description" xml:space="preserve"><value>يتضمن ذاكرة تخزين كلمات الأغاني وذاكرة تخزين صور الألبومات والسجلات؛ سيؤدي مسح الذاكرة إلى حذف ذاكرتي الكلمات والصور مع الإبقاء على السجلات.</value></data>
   <data name="SettingsPageCache.Header" xml:space="preserve"><value>ذاكرة التخزين المؤقت</value></data>
   <data name="SettingsPageCenter.Content" xml:space="preserve"><value>وسط</value></data>
   <data name="SettingsPageCheckShortcut.Content" xml:space="preserve"><value>التحقق من الاختصار</value></data>
@@ -806,7 +847,6 @@
   <data name="SettingsPageScrollTopDuration.Header" xml:space="preserve"><value>مدة السطر العلوي</value></data>
   <data name="SettingsPageServerTestButton.Content" xml:space="preserve"><value>اختبار الخادم</value></data>
   <data name="SettingsPageServerTestFailedInfo" xml:space="preserve"><value>فشل اختبار الخادم</value></data>
-  <data name="SettingsPageServerTestSuccessInfo" xml:space="preserve"><value>نجح اختبار الخادم</value></data>
   <data name="SettingsPageSettings.Header" xml:space="preserve"><value>بيانات التطبيق</value></data>
   <data name="SettingsPageSettings.Description" xml:space="preserve"><value>الإعدادات وقواعد البيانات والإضافات واللقطات المحفوظة</value></data>
   <data name="SettingsPageSettingsManager.Header" xml:space="preserve"><value>النسخ الاحتياطي والاستعادة</value></data>
@@ -950,6 +990,9 @@
   <data name="WindowSettingsControlNdiOutput.Description" xml:space="preserve"><value>شارك نافذة الكلمات على الشبكة للتحكم في الشاشة وإعدادات متعددة الحواسيب. يتطلب وقت تشغيل NDI® ‏(NDI Tools).</value></data>
   <data name="WindowSettingsControlNdiOutputUnavailable" xml:space="preserve"><value>لم يتم العثور على وقت تشغيل NDI®. ثبّت NDI Tools، أو ضع Processing.NDI.Lib.x64.dll بجوار التطبيق.</value></data>
   <data name="AboutControlNdiTrademark.Text" xml:space="preserve"><value>NDI® علامة تجارية مسجلة لشركة Vizrt NDI AB.</value></data>
+  <data name="AboutControlDiagnostics.Header" xml:space="preserve"><value>التشخيص</value></data>
+  <data name="AboutControlDiagnostics.Description" xml:space="preserve"><value>يصدّر السجلات ومعلومات البيئة والتشغيل للمساعدة في الإبلاغ عن المشكلات. قد تحتوي الحزمة على أسماء الأغاني ومسارات الملفات.</value></data>
+  <data name="AboutControlExportDiagnostics.Content" xml:space="preserve"><value>تصدير التشخيص</value></data>
   <data name="WindowSettingsControlTheme.Header" xml:space="preserve"><value>مظهر النافذة</value></data>
   <data name="MusicGalleryPageSongsTab.Content" xml:space="preserve"><value>الأغاني</value></data>
   <data name="MusicGalleryPageAlbumsTab.Content" xml:space="preserve"><value>الألبومات</value></data>
@@ -1252,7 +1295,7 @@
   <data name="SettingsPageFilmDust.Header" xml:space="preserve"><value>الغبار والخدوش</value></data>
   <data name="SettingsPageFilmGateWeave.Header" xml:space="preserve"><value>اهتزاز الإطار</value></data>
   <data name="ImportSettingsConfirmTitle" xml:space="preserve"><value>استيراد بيانات التطبيق؟</value></data>
-  <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>سيستبدل الملف المستورد بيانات التطبيق الحالية (الإعدادات وقواعد البيانات والإضافات واللقطات المحفوظة) وسيعيد التطبيق التشغيل. هل تريد المتابعة؟</value></data>
+  <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>سيستبدل الملف المستورد بيانات التطبيق الحالية (الإعدادات وقواعد البيانات والإضافات واللقطات المحفوظة) وسيعيد التطبيق التشغيل. سيتم نسخ البيانات الحالية احتياطيًا أولًا واستعادتها تلقائيًا إذا فشل الاستيراد. تُحفظ بيانات تسجيل الدخول (Last.fm وListenBrainz وغيرها) بشكل منفصل ولا تُضمَّن في النسخ الاحتياطية. هل تريد المتابعة؟</value></data>
   <data name="PluginNonStandardNameConfirmTitle" xml:space="preserve"><value>اسم إضافة غير قياسي</value></data>
   <data name="PluginNonStandardNameConfirmDescription" xml:space="preserve"><value>معرف الإضافة "{0}" لا يتبع اصطلاح التسمية المطلوب "BetterLyrics.Plugins.&lt;Capability&gt;.&lt;Name&gt;"، حيث يجب أن تكون Capability واحدة من Source أو Translation أو Transliteration أو PostProcessor أو AI. هل تريد تثبيتها على أي حال؟</value></data>
   <data name="PluginUninstallConfirmTitle" xml:space="preserve"><value>إلغاء تثبيت الإضافة "{0}"؟</value></data>
@@ -1279,6 +1322,7 @@
   <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>يدوي</value></data>
   <data name="LyricsSearchControlSourceAuto.Text" xml:space="preserve"><value>تلقائي</value></data>
   <data name="LyricsSearchControlSourcePureMusic.Text" xml:space="preserve"><value>مقطوعة موسيقية</value></data>
+  <data name="LyricsSearchControlSortByMatch.Header" xml:space="preserve"><value>الترتيب حسب المطابقة</value></data>
   <data name="SettingsPageLyricsSaveConfig.Header" xml:space="preserve"><value>حفظ الكلمات</value></data>
   <data name="LyricsSearchControlSaveLyrics.Text" xml:space="preserve"><value>حفظ الكلمات</value></data>
   <data name="LyricsSearchControlRedirectTo.Text" xml:space="preserve"><value>إعادة التوجيه إلى</value></data>
@@ -1286,7 +1330,6 @@
   <data name="LyricsSearchControlActiveLyricsSummary.Text" xml:space="preserve"><value>الكلمات النشطة</value></data>
   <data name="LyricsSaveToastTitle" xml:space="preserve"><value>تم حفظ الكلمات</value></data>
   <data name="LyricsSaveToastMessage" xml:space="preserve"><value>المصدر: {0}&#10;المسار: {1}</value></data>
-  <data name="ToastCopiedToClipboard" xml:space="preserve"><value>تم النسخ إلى الحافظة</value></data>
   <data name="ToastShareImageSaved" xml:space="preserve"><value>تم حفظ صورة المشاركة</value></data>
   <data name="ToastScreenshotSaved" xml:space="preserve"><value>تم حفظ لقطة الشاشة</value></data>
   <data name="ToastAlbumArtSaved" xml:space="preserve"><value>تم حفظ غلاف الألبوم</value></data>
@@ -1296,14 +1339,17 @@
   <data name="ToastWindowConfigImported" xml:space="preserve"><value>تم استيراد إعدادات نافذة الكلمات</value></data>
   <data name="ToastLayoutProfileExported" xml:space="preserve"><value>تم تصدير ملف تعريف التخطيط</value></data>
   <data name="ToastLayoutProfileImported" xml:space="preserve"><value>تم استيراد ملف تعريف التخطيط</value></data>
-  <data name="ToastSettingsExported" xml:space="preserve"><value>تم تصدير الإعدادات</value></data>
+  <data name="ToastSettingsExported" xml:space="preserve"><value>تم تصدير بيانات التطبيق</value></data>
   <data name="ToastMemoryReaderConfigImported" xml:space="preserve"><value>تم استيراد إعدادات قارئ الذاكرة</value></data>
   <data name="ToastLastFmCredentialsSaved" xml:space="preserve"><value>تم حفظ بيانات اعتماد Last.fm</value></data>
   <data name="ToastListenBrainzConnected" xml:space="preserve"><value>تم الاتصال بـ ListenBrainz</value></data>
   <data name="ToastListenBrainzDisconnected" xml:space="preserve"><value>تم قطع الاتصال بـ ListenBrainz</value></data>
   <data name="ToastAmllTtmlDbBaseUrlSaved" xml:space="preserve"><value>تم حفظ عنوان URL الأساسي لـ amll-ttml-db</value></data>
   <data name="ToastAppleMusicTokenSaved" xml:space="preserve"><value>تم حفظ رمز Apple Music</value></data>
-  <data name="ToastCacheCleared" xml:space="preserve"><value>تم مسح ذاكرة التخزين المؤقت</value></data>
+  <data name="ToastCacheCleared" xml:space="preserve"><value>تم مسح ذاكرة تخزين كلمات الأغاني وصور الألبومات</value></data>
+  <data name="ToastDiagnosticsExported" xml:space="preserve"><value>تم تصدير التشخيص</value></data>
+  <data name="UnhandledExceptionToastTitle" xml:space="preserve"><value>خطأ غير مُعالَج في خيط واجهة المستخدم</value></data>
+  <data name="UnhandledExceptionToastMessage" xml:space="preserve"><value>تم تسجيل التفاصيل في السجل. يمكنك تصدير التشخيص من الإعدادات ← حول للإبلاغ عنه.</value></data>
   <data name="ToastAlbumArtProvidersSynced" xml:space="preserve"><value>تمت مزامنة مصادر غلاف الألبوم مع جميع مصادر التشغيل</value></data>
   <data name="ToastLyricsProvidersSynced" xml:space="preserve"><value>تمت مزامنة مصادر الكلمات مع جميع مصادر التشغيل</value></data>
   <data name="MediaFieldCorrectionImportInvalid" xml:space="preserve"><value>ملف القواعد المستورد غير صالح</value></data>

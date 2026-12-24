@@ -8,12 +8,12 @@ namespace BetterLyrics.Core.Helpers.Lyrics.ContentParser;
 
 public partial class LyricsContentParser
 {
-    private void ParseTtml(string raw, LyricsProvider? provider, LyricsParseRule rule)
+    private int ParseTtml(string raw, LyricsProvider? provider, LyricsParseRule rule)
     {
         try
         {
             var document = TtmlParser.Parse(raw);
-            if (document.Metadata.TimingMode == "None") return;
+            if (document.Metadata.TimingMode == "None") return 0;
 
             List<LyricsLine> originalLines = [];
             Dictionary<string, List<LyricsLine>> translations = [];
@@ -65,10 +65,15 @@ public partial class LyricsContentParser
                     if (allowed) tracks.Add(new LyricsData(lines) { Provider = provider, TrackType = type, LanguageTag = tag });
                 }
             }
+
+            // Apple Music 导出的 lyricOffset 正数表示歌词相对音频整体延后（数值上接近音频开头静音），
+            // 换算为内部“提前量”需要取反
+            return ClampAdvanceOffset(-(long)(document.Metadata.Audio?.LyricOffset ?? 0));
         }
         catch (Exception ex) when (ex is XmlException or FormatException or OverflowException)
         {
             System.Diagnostics.Debug.WriteLine($"TTML parsing failed: {ex.Message}");
+            return 0;
         }
     }
 

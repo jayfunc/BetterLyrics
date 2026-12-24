@@ -1217,7 +1217,7 @@ public partial class SmtcService : ObservableObject, ISmtcService
 
             _appUIThreadProvider.Execute(() =>
             {
-                _globalToastProvider.Show("Error", ex.Message, MessageSeverity.Error);
+                _globalToastProvider.Show("MediaFileOpenFailed", ex.Message, MessageSeverity.Error);
             });
         }
         finally

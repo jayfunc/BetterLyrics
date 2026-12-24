@@ -269,6 +269,10 @@
                         </controls:SettingsExpander.Items>
                     </controls:SettingsExpander>
 
+                    <controls:SettingsCard x:Uid="AboutControlDiagnostics" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE9D9;}">
+                        <Button x:Uid="AboutControlExportDiagnostics" Command="{x:Bind ViewModel.ExportDiagnosticsCommand}" />
+                    </controls:SettingsCard>
+
                     <controls:SettingsCard x:Uid="SettingsPageSettings" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE713;}">
                         <Button x:Uid="SettingsPageOpenFolderButton" Command="{x:Bind ViewModel.OpenSettingsFolderCommand}" />
                     </controls:SettingsCard>

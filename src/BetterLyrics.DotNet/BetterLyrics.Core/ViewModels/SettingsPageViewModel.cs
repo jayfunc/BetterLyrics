@@ -351,12 +351,12 @@ public partial class SettingsPageViewModel : ObservableRecipient, ISingletonView
             try
             {
                 await TextCopy.ClipboardService.SetTextAsync(CurrentDeepLink);
-                _globalToastProvider.Show("ToastCopiedToClipboard", null, MessageSeverity.Success);
+                _globalToastProvider.Show("SettingsLinkCopied", null, MessageSeverity.Success);
             }
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Failed to copy the settings deep link to the clipboard.");
-                _globalToastProvider.Show("Error", ex.Message, MessageSeverity.Error);
+                _globalToastProvider.Show("CopyToClipboardFailed", ex.Message, MessageSeverity.Error);
             }
         }
     }

@@ -30,6 +30,7 @@ public static class AppLogging
             .WriteTo.File(
                 PathHelper.LogFilePattern,
                 rollingInterval: RollingInterval.Day,
+                retainedFileCountLimit: 14,
                 flushToDiskInterval: TimeSpan.FromSeconds(1),
                 shared: true,
                 outputTemplate: OutputTemplate)

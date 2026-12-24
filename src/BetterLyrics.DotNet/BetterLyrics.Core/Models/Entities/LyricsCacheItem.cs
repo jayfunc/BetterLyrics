@@ -13,6 +13,8 @@ public partial class LyricsCacheItem : ObservableObject, ICloneable
 
     public string CacheKey { get; set; }
 
+    public DateTime UpdatedAt { get; set; }
+
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsTranslationIntrinsic))]
     [NotifyPropertyChangedFor(nameof(IsTranslationGenerated))]

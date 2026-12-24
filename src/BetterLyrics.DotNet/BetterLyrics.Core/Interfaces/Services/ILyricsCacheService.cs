@@ -26,4 +26,9 @@ public interface ILyricsCacheService
     Task SaveLyricsAsync(SongInfo songInfo, LyricsCacheItem result, CancellationToken token);
 
     Task ClearCacheAsync();
+
+    /// <summary>
+    /// 清理过期与超出数量上限的缓存条目
+    /// </summary>
+    Task PruneAsync();
 }

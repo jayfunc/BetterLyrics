@@ -95,7 +95,7 @@ public class ListenBrainzService : IListenBrainzService
 
             default:
                 _logger.LogWarning("ListenBrainz token could not be validated: {Error}.", error);
-                _globalToastProvider.Show("Error", error, MessageSeverity.Error);
+                _globalToastProvider.Show("ListenBrainzValidationFailed", error, MessageSeverity.Error);
                 return false;
         }
     }
@@ -263,7 +263,7 @@ public class ListenBrainzService : IListenBrainzService
                         listenType, (int)response.StatusCode, detail);
                     if (!isPlayingNow)
                     {
-                        _globalToastProvider.Show("Error", "ListenBrainz did not accept the listen.",
+                        _globalToastProvider.Show("ListenBrainzSubmissionFailed", null,
                             MessageSeverity.Error);
                     }
                     return;
@@ -307,7 +307,7 @@ public class ListenBrainzService : IListenBrainzService
                     listenType, rateLimitError, resetIn ?? "unknown");
                 if (!isPlayingNow)
                 {
-                    _globalToastProvider.Show("Error", "ListenBrainz rate limit reached. Try again later.",
+                    _globalToastProvider.Show("ListenBrainzRateLimited", null,
                         MessageSeverity.Error);
                 }
                 return;
@@ -317,7 +317,7 @@ public class ListenBrainzService : IListenBrainzService
             _logger.LogWarning("ListenBrainz {ListenType} request failed: {Error}.", listenType, error);
             if (!isPlayingNow)
             {
-                _globalToastProvider.Show("Error", error, MessageSeverity.Error);
+                _globalToastProvider.Show("ListenBrainzSubmissionFailed", error, MessageSeverity.Error);
             }
         }
         catch (Exception ex)
@@ -326,7 +326,7 @@ public class ListenBrainzService : IListenBrainzService
                 listenType, songInfo.Title, songInfo.Artist);
             if (!isPlayingNow)
             {
-                _globalToastProvider.Show("Error", ex.Message, MessageSeverity.Error);
+                _globalToastProvider.Show("ListenBrainzSubmissionFailed", ex.Message, MessageSeverity.Error);
             }
         }
     }

@@ -10,13 +10,26 @@ public static class LyricsOffsetExtensions
         return gsmtcService.CurrentLyricsSearchResult?.ProviderIfFound ?? gsmtcService.CurrentLyricsData?.Provider;
     }
 
+    public static int GetProviderOffsetMs(this IGsmtcService gsmtcService)
+    {
+        return gsmtcService.CurrentMediaSourceProviderInfo?.PositionOffset ?? 0;
+    }
+
+    public static int GetSongLyricsOffsetMs(this IGsmtcService gsmtcService,
+        ILyricsOffsetService lyricsOffsetService)
+    {
+        return lyricsOffsetService.GetOffset(gsmtcService.CurrentSongInfo,
+            gsmtcService.GetCurrentLyricsProvider());
+    }
+
+    public static int GetEffectiveLyricsOffsetMs(this IGsmtcService gsmtcService, int songOffsetMs)
+    {
+        return gsmtcService.GetProviderOffsetMs() + songOffsetMs;
+    }
+
     public static int GetEffectiveLyricsOffsetMs(this IGsmtcService gsmtcService,
         ILyricsOffsetService lyricsOffsetService)
     {
-        var providerOffset = gsmtcService.CurrentMediaSourceProviderInfo?.PositionOffset ?? 0;
-        var songOffset = lyricsOffsetService.GetOffset(gsmtcService.CurrentSongInfo,
-            gsmtcService.GetCurrentLyricsProvider());
-
-        return providerOffset + songOffset;
+        return gsmtcService.GetEffectiveLyricsOffsetMs(gsmtcService.GetSongLyricsOffsetMs(lyricsOffsetService));
     }
 }

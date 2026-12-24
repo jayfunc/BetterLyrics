@@ -164,7 +164,7 @@ public sealed partial class PluginItemControl : UserControl
                     catch (Exception ex)
                     {
                         _logger.LogWarning(ex, "Plugin setting action {Key} failed.", act.Key);
-                        _globalToastProvider.Show("Error", ex.Message, MessageSeverity.Error);
+                        _globalToastProvider.Show("PluginActionFailed", ex.Message, MessageSeverity.Error);
                     }
                     finally
                     {
@@ -194,7 +194,7 @@ public sealed partial class PluginItemControl : UserControl
         catch (Exception ex)
         {
             _logger.LogWarning(ex, "Failed to persist plugin setting {Key}.", key);
-            _globalToastProvider.Show("Error", ex.Message, MessageSeverity.Error);
+            _globalToastProvider.Show("PluginSettingSaveFailed", ex.Message, MessageSeverity.Error);
         }
     }
 

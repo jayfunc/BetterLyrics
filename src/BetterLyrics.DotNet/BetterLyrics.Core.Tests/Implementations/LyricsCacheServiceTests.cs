@@ -95,6 +95,61 @@ public sealed class LyricsCacheServiceTests
         Assert.IsNull(await _service.GetLyricsAsync(Song(), LyricsProvider.QQ, CancellationToken.None));
     }
 
+    [TestMethod]
+    public async Task SaveLyricsAsync_SetsUpdatedAt()
+    {
+        var before = DateTime.UtcNow.AddSeconds(-1);
+
+        await _service.SaveLyricsAsync(Song(), Item(LyricsProvider.QQ, "raw"), CancellationToken.None);
+
+        var found = await _service.GetLyricsAsync(Song(), LyricsProvider.QQ, CancellationToken.None);
+        Assert.IsNotNull(found);
+        Assert.IsTrue(found.UpdatedAt >= before);
+    }
+
+    [TestMethod]
+    public async Task PruneAsync_RemovesExpiredEntriesAndKeepsFreshOnes()
+    {
+        var col = _database.LyricsCacheDb.GetCollection<LyricsCacheItem>("lyricsCache");
+        col.Insert(new LyricsCacheItem
+        {
+            CacheKey = "expired-key",
+            Provider = LyricsProvider.QQ,
+            Raw = "old",
+            UpdatedAt = DateTime.UtcNow - LyricsCacheService.MaxAge - TimeSpan.FromDays(1)
+        });
+        await _service.SaveLyricsAsync(Song(), Item(LyricsProvider.QQ, "fresh"), CancellationToken.None);
+
+        await _service.PruneAsync();
+
+        Assert.IsNull(col.FindOne(x => x.CacheKey == "expired-key"));
+        Assert.IsNotNull(await _service.GetLyricsAsync(Song(), LyricsProvider.QQ, CancellationToken.None));
+    }
+
+    [TestMethod]
+    public async Task PruneAsync_TrimsToMaxEntriesKeepingNewest()
+    {
+        var col = _database.LyricsCacheDb.GetCollection<LyricsCacheItem>("lyricsCache");
+        var now = DateTime.UtcNow;
+        var items = Enumerable.Range(0, LyricsCacheService.MaxEntries + 3)
+            .Select(i => new LyricsCacheItem
+            {
+                CacheKey = $"key-{i}",
+                Provider = LyricsProvider.QQ,
+                Raw = "raw",
+                UpdatedAt = now.AddMinutes(-i)
+            })
+            .ToList();
+        col.InsertBulk(items);
+
+        await _service.PruneAsync();
+
+        Assert.AreEqual(LyricsCacheService.MaxEntries, col.Count());
+        var oldestKey = $"key-{LyricsCacheService.MaxEntries + 2}";
+        Assert.IsNotNull(col.FindOne(x => x.CacheKey == "key-0"));
+        Assert.IsNull(col.FindOne(x => x.CacheKey == oldestKey));
+    }
+
     private static SongInfo Song()
     {
         return new SongInfo

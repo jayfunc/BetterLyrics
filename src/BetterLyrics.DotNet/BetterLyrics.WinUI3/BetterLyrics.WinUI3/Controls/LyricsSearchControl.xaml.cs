@@ -158,7 +158,7 @@ public sealed partial class LyricsSearchControl : BaseUserControl
         }
         catch (Exception ex)
         {
-            _globalToastProvider.Show("Error", ex.Message, MessageSeverity.Error);
+            _globalToastProvider.Show("LyricsSaveFailed", ex.Message, MessageSeverity.Error);
         }
     }
 

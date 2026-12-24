@@ -9,6 +9,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Numerics;
+using System.Threading;
 using System.Threading.Tasks;
 using Windows.Foundation;
 
@@ -19,7 +20,20 @@ namespace BetterLyrics.WinUI3.Controls;
 
 public sealed partial class InAppNotificationStack : UserControl
 {
+    private const double HoverLift = 2;
+    private const double HoverScale = 1.015;
+
+    private sealed class NotificationVisuals
+    {
+        public required Border HoverBorder { get; init; }
+        public required ScaleTransform ProgressScale { get; init; }
+        public Storyboard? ProgressStoryboard { get; set; }
+        public bool IsProgressPaused { get; set; }
+    }
+
     private readonly Dictionary<NotificationItem, FrameworkElement> _itemContainerMap = new();
+    private readonly Dictionary<NotificationItem, CancellationTokenSource> _autoCloseCts = new();
+    private readonly Dictionary<NotificationItem, NotificationVisuals> _itemVisuals = new();
     private bool _isHovered;
 
     public InAppNotificationStack()
@@ -43,28 +57,60 @@ public sealed partial class InAppNotificationStack : UserControl
         item.OnCloseRequest = i => RemoveItem(i);
         Notifications.Add(item);
 
-        if (duration > TimeSpan.Zero)
-        {
-            _ = HandleAutoCloseAsync(item, duration.Value);
-        }
+        // 悬停期间不启动倒计时，等指针离开后统一重新计时
+        if (!_isHovered) StartAutoCloseCountdown(item);
     }
 
-    private async Task HandleAutoCloseAsync(NotificationItem item, TimeSpan duration)
+    private void StartAutoCloseCountdown(NotificationItem item)
+    {
+        if (item.Duration is not { } duration || duration <= TimeSpan.Zero) return;
+
+        CancelAutoCloseCountdown(item);
+
+        var cts = new CancellationTokenSource();
+        _autoCloseCts[item] = cts;
+        _ = AutoCloseAsync(item, duration, cts);
+    }
+
+    private void CancelAutoCloseCountdown(NotificationItem item)
+    {
+        if (!_autoCloseCts.Remove(item, out var cts)) return;
+
+        cts.Cancel();
+        cts.Dispose();
+    }
+
+    private void CancelAllAutoCloseCountdowns()
+    {
+        foreach (var item in _autoCloseCts.Keys.ToList()) CancelAutoCloseCountdown(item);
+    }
+
+    private void RestartAllAutoCloseCountdowns()
+    {
+        foreach (var item in Notifications.Where(x => !x.IsRemoving).ToList())
+            StartAutoCloseCountdown(item);
+    }
+
+    private async Task AutoCloseAsync(NotificationItem item, TimeSpan duration, CancellationTokenSource cts)
     {
         try
         {
-            await Task.Delay(duration);
-            DispatcherQueue.TryEnqueue(() =>
-            {
-                if (Notifications.Contains(item))
-                {
-                    RemoveItem(item);
-                }
-            });
+            await Task.Delay(duration, cts.Token);
         }
-        catch
+        catch (OperationCanceledException)
         {
+            return;
         }
+
+        DispatcherQueue.TryEnqueue(() =>
+        {
+            // 倒计时期间可能因悬停/手动关闭被取消或重启，只处理当前仍是同一轮倒计时的条目
+            if (!_autoCloseCts.TryGetValue(item, out var current) || !ReferenceEquals(current, cts)) return;
+            if (Notifications.Contains(item))
+            {
+                RemoveItem(item);
+            }
+        });
     }
 
     private async void RemoveItem(NotificationItem item)
@@ -72,6 +118,7 @@ public sealed partial class InAppNotificationStack : UserControl
         if (!Notifications.Contains(item) || item.IsRemoving) return;
 
         item.IsRemoving = true;
+        CancelAutoCloseCountdown(item);
 
         if (_itemContainerMap.TryGetValue(item, out var container))
         {
@@ -83,6 +130,11 @@ public sealed partial class InAppNotificationStack : UserControl
             Notifications.Remove(item);
             _itemContainerMap.Remove(item);
         }
+
+        StopProgressAnimation(item);
+        _itemVisuals.Remove(item);
+
+        if (Notifications.Count == 0) _isHovered = false;
     }
 
     private Task PlayExitAnimationAsync(FrameworkElement element)
@@ -139,15 +191,77 @@ public sealed partial class InAppNotificationStack : UserControl
         }
     }
 
-    private void OnPointerEntered(object sender, PointerRoutedEventArgs e)
+    private void StartProgressAnimation(NotificationItem item)
     {
-        _isHovered = true;
-        UpdateLayoutPositions();
+        if (item.Duration is not { } duration || duration <= TimeSpan.Zero) return;
+        if (!_itemVisuals.TryGetValue(item, out var visuals)) return;
+
+        visuals.ProgressStoryboard?.Stop();
+        visuals.IsProgressPaused = false;
+        visuals.ProgressScale.ScaleX = 1;
+
+        var animation = new DoubleAnimation
+        {
+            From = 1,
+            To = 0,
+            Duration = duration
+        };
+        Storyboard.SetTarget(animation, visuals.ProgressScale);
+        Storyboard.SetTargetProperty(animation, "ScaleX");
+
+        var storyboard = new Storyboard();
+        storyboard.Children.Add(animation);
+        visuals.ProgressStoryboard = storyboard;
+        storyboard.Begin();
     }
 
-    private void OnPointerExited(object sender, PointerRoutedEventArgs e)
+    private void StopProgressAnimation(NotificationItem item)
     {
-        _isHovered = false;
+        if (!_itemVisuals.TryGetValue(item, out var visuals)) return;
+
+        visuals.ProgressStoryboard?.Stop();
+        visuals.ProgressStoryboard = null;
+        visuals.IsProgressPaused = false;
+    }
+
+    private void PauseAllProgressAnimations()
+    {
+        foreach (var visuals in _itemVisuals.Values)
+        {
+            if (visuals.ProgressStoryboard is not { } storyboard || visuals.IsProgressPaused) continue;
+
+            storyboard.Pause();
+            visuals.IsProgressPaused = true;
+        }
+    }
+
+    private void RestartAllProgressAnimations()
+    {
+        foreach (var item in Notifications.Where(x => !x.IsRemoving).ToList())
+            StartProgressAnimation(item);
+    }
+
+    /// <summary>
+    /// 由覆盖层窗口的输入轮询驱动，避免在鼠标穿透与可交互状态切换时丢失 XAML 悬停事件
+    /// </summary>
+    public void SetPointerOver(bool isHovered)
+    {
+        if (_isHovered == isHovered) return;
+
+        _isHovered = isHovered;
+        if (_isHovered)
+        {
+            // 悬停期间暂停自动关闭与进度展示，避免用户查看细节时被收起
+            CancelAllAutoCloseCountdowns();
+            PauseAllProgressAnimations();
+        }
+        else
+        {
+            // 指针离开后完整重新计时并重置进度
+            RestartAllAutoCloseCountdowns();
+            RestartAllProgressAnimations();
+        }
+
         UpdateLayoutPositions();
     }
 
@@ -174,9 +288,9 @@ public sealed partial class InAppNotificationStack : UserControl
 
                     if (_isHovered)
                     {
-                        targetY = currentY;
+                        targetY = currentY - HoverLift;
                         targetZ = 32;
-                        targetScale = 1.0;
+                        targetScale = HoverScale;
 
                         currentY -= itemHeight + 10;
                     }
@@ -193,14 +307,16 @@ public sealed partial class InAppNotificationStack : UserControl
                         targetScale = 1.0 - visualIndex * 0.04;
                     }
 
-                    AnimateTo(translateTransform, scaleTransform, element, targetY, targetZ, targetScale);
+                    _itemVisuals.TryGetValue(item, out var visuals);
+                    AnimateTo(translateTransform, scaleTransform, element, targetY, targetZ, targetScale,
+                        visuals?.HoverBorder, _isHovered ? 1.0 : 0.0);
                 }
             }
         }
     }
 
     private void AnimateTo(TranslateTransform trans, ScaleTransform scale, FrameworkElement element, double targetY,
-        double targetZ, double targetScale)
+        double targetZ, double targetScale, Border? hoverBorder, double hoverBorderOpacity)
     {
         var sb = new Storyboard();
         var duration = new Duration(TimeSpan.FromMilliseconds(300));
@@ -220,6 +336,17 @@ public sealed partial class InAppNotificationStack : UserControl
         Storyboard.SetTarget(animScaleY, scale);
         Storyboard.SetTargetProperty(animScaleY, "ScaleY");
         sb.Children.Add(animScaleY);
+
+        if (hoverBorder != null)
+        {
+            var animHoverBorder = new DoubleAnimation
+            {
+                To = hoverBorderOpacity, Duration = duration, EasingFunction = ease
+            };
+            Storyboard.SetTarget(animHoverBorder, hoverBorder);
+            Storyboard.SetTargetProperty(animHoverBorder, "Opacity");
+            sb.Children.Add(animHoverBorder);
+        }
 
         var receiver = (element as Grid).Children[1] as Grid;
         var currentTrans = receiver.Translation;
@@ -242,7 +369,48 @@ public sealed partial class InAppNotificationStack : UserControl
 
             rootGrid.RenderTransformOrigin = new Point(0.5, 1.0);
             _itemContainerMap[item] = rootGrid;
+
+            var hoverBorder = rootGrid.Children.OfType<Border>().FirstOrDefault(x => x.Name == "HoverBorder");
+            var progressRoot = rootGrid.Children.OfType<Grid>().FirstOrDefault(x => x.Name == "ProgressRoot");
+            var progressFill = progressRoot?.Children.OfType<Border>().FirstOrDefault(x => x.Name == "ProgressFill");
+            var progressTrack = progressRoot?.Children.OfType<Border>().FirstOrDefault(x => x.Name == "ProgressTrack");
+            var progressScale = progressFill?.RenderTransform as ScaleTransform;
+
+            if (hoverBorder != null && progressRoot != null && progressScale != null)
+            {
+                if (GetSeverityBrush(item.Severity) is { } brush)
+                {
+                    hoverBorder.BorderBrush = brush;
+                    progressFill!.Background = brush;
+                    if (progressTrack != null) progressTrack.Background = brush;
+                }
+
+                if (item.Duration is not { } duration || duration <= TimeSpan.Zero)
+                {
+                    progressRoot.Visibility = Visibility.Collapsed;
+                }
+
+                _itemVisuals[item] = new NotificationVisuals
+                {
+                    HoverBorder = hoverBorder,
+                    ProgressScale = progressScale
+                };
+            }
+
             UpdateLayoutPositions();
+            if (!_isHovered) StartProgressAnimation(item);
         }
+    }
+
+    private static Brush? GetSeverityBrush(InfoBarSeverity severity)
+    {
+        var key = severity switch
+        {
+            InfoBarSeverity.Success => "SystemFillColorSuccessBrush",
+            InfoBarSeverity.Warning => "SystemFillColorCautionBrush",
+            InfoBarSeverity.Error => "SystemFillColorCriticalBrush",
+            _ => "AccentFillColorDefaultBrush"
+        };
+        return Application.Current.Resources.TryGetValue(key, out var value) ? value as Brush : null;
     }
 }

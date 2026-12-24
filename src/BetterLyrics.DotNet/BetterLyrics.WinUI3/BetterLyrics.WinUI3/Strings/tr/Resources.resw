@@ -164,7 +164,7 @@
   <data name="AppUpdateServiceUpdateAvailable" xml:space="preserve"><value>Güncelleme kullanılabilir</value></data>
   <data name="Cancel" xml:space="preserve"><value>İptal</value></data>
   <data name="ClearCacheConfirmTitle" xml:space="preserve"><value>Önbellek dosyaları temizlensin mi?</value></data>
-  <data name="ClearCacheConfirmDescription" xml:space="preserve"><value>Tüm şarkı sözü önbelleği, albüm kapağı önbelleği ve günlük dosyaları silinecek. Bu işlem geri alınamaz.</value></data>
+  <data name="ClearCacheConfirmDescription" xml:space="preserve"><value>Tüm şarkı sözü ve albüm kapağı önbellekleri silinecek. Günlük dosyaları korunur. Bu işlem geri alınamaz.</value></data>
   <data name="Column" xml:space="preserve"><value>Sütun</value></data>
   <data name="Confirm" xml:space="preserve"><value>Onayla</value></data>
   <data name="Copy.Content" xml:space="preserve"><value>Kopyala</value></data>
@@ -175,6 +175,43 @@
   <data name="DesktopMode" xml:space="preserve"><value>Masaüstü modu (saydam)</value></data>
   <data name="DockedMode" xml:space="preserve"><value>Kenetlenmiş mod</value></data>
   <data name="Error" xml:space="preserve"><value>Hata</value></data>
+  <data name="SearchLinkCopied" xml:space="preserve"><value>Arama bağlantısı kopyalandı</value></data>
+  <data name="SettingsLinkCopied" xml:space="preserve"><value>Ayarlar bağlantısı kopyalandı</value></data>
+  <data name="WallpaperNameCopied" xml:space="preserve"><value>Duvar kağıdı adı kopyalandı</value></data>
+  <data name="ShareImageCopied" xml:space="preserve"><value>Paylaşım görseli kopyalandı</value></data>
+  <data name="ScreenshotCopied" xml:space="preserve"><value>Ekran görüntüsü kopyalandı</value></data>
+  <data name="AlbumArtCopied" xml:space="preserve"><value>Albüm kapağı kopyalandı</value></data>
+  <data name="LibreTranslateTestSuccess" xml:space="preserve"><value>LibreTranslate sunucu testi başarılı</value></data>
+  <data name="LibreTranslateTestFailed" xml:space="preserve"><value>LibreTranslate sunucu testi başarısız</value></data>
+  <data name="LxMusicServerTestSuccess" xml:space="preserve"><value>LX Music sunucu testi başarılı</value></data>
+  <data name="LxMusicServerTestFailed" xml:space="preserve"><value>LX Music sunucu testi başarısız</value></data>
+  <data name="MediaManagerInitFailed" xml:space="preserve"><value>Medya oturumu izleme başlatılamadı</value></data>
+  <data name="MediaFileOpenFailed" xml:space="preserve"><value>Medya dosyası açılamadı</value></data>
+  <data name="LastFmScrobbleFailed" xml:space="preserve"><value>Last.fm scrobble işlemi başarısız</value></data>
+  <data name="LastFmScrobbleIgnored" xml:space="preserve"><value>Last.fm bu scrobble'ı yok saydı</value></data>
+  <data name="LastFmNowPlayingFailed" xml:space="preserve"><value>Last.fm "Şimdi çalıyor" güncellenemedi</value></data>
+  <data name="LastFmUserInfoFailed" xml:space="preserve"><value>Last.fm profili yüklenemedi</value></data>
+  <data name="ListenBrainzValidationFailed" xml:space="preserve"><value>ListenBrainz jeton doğrulaması başarısız</value></data>
+  <data name="ListenBrainzSubmissionFailed" xml:space="preserve"><value>ListenBrainz dinleme gönderimi başarısız</value></data>
+  <data name="ListenBrainzRateLimited" xml:space="preserve"><value>ListenBrainz hız sınırına ulaşıldı. Daha sonra tekrar deneyin.</value></data>
+  <data name="RestoreSettingsFailed" xml:space="preserve"><value>Önceki uygulama verileri geri yüklenemedi</value></data>
+  <data name="ExportSettingsFailed" xml:space="preserve"><value>Uygulama verileri dışa aktarılamadı</value></data>
+  <data name="ExportDiagnosticsFailed" xml:space="preserve"><value>Tanılama dışa aktarılamadı</value></data>
+  <data name="ExportFieldRulesFailed" xml:space="preserve"><value>Alan düzeltme kuralları dışa aktarılamadı</value></data>
+  <data name="ImportFieldRulesFailed" xml:space="preserve"><value>Alan düzeltme kuralları içe aktarılamadı</value></data>
+  <data name="PluginInstallFailed" xml:space="preserve"><value>Eklenti yüklenemedi</value></data>
+  <data name="PluginUninstallFailed" xml:space="preserve"><value>Eklenti kaldırılamadı</value></data>
+  <data name="PluginActionFailed" xml:space="preserve"><value>Eklenti işlemi başarısız</value></data>
+  <data name="PluginSettingSaveFailed" xml:space="preserve"><value>Eklenti ayarı kaydedilemedi</value></data>
+  <data name="CopyToClipboardFailed" xml:space="preserve"><value>Panoya kopyalanamadı</value></data>
+  <data name="LyricsSaveFailed" xml:space="preserve"><value>Şarkı sözleri kaydedilemedi</value></data>
+  <data name="OpenFolderFailed" xml:space="preserve"><value>Klasör açılamadı</value></data>
+  <data name="OpenPlaybackSourceFailed" xml:space="preserve"><value>Oynatma kaynağı açılamadı</value></data>
+  <data name="PlaybackSourceNotFound" xml:space="preserve"><value>Oynatma kaynağı uygulaması bulunamadı</value></data>
+  <data name="ScreenshotFailed" xml:space="preserve"><value>Ekran görüntüsü alınamadı</value></data>
+  <data name="ShareImageSaveFailed" xml:space="preserve"><value>Paylaşım görseli kaydedilemedi</value></data>
+  <data name="RecordingFailed" xml:space="preserve"><value>Kayıt başarısız</value></data>
+  <data name="AlbumArtSaveFailed" xml:space="preserve"><value>Albüm kapağı kaydedilemedi</value></data>
   <data name="FailToStartLXMusicServer" xml:space="preserve"><value>LX Music sunucusuna bağlanılamadı. "Ayarlar – Çalma kaynağı – LX Music – LX Music sunucusu" bölümünde bağlantının doğru girildiğini denetleyin.</value></data>
   <data name="FileSystemServiceCleaningCache" xml:space="preserve"><value>Önbellek temizleniyor...</value></data>
   <data name="FileSystemServiceConnectFailed" xml:space="preserve"><value>Bağlantı başarısız</value></data>
@@ -194,6 +231,7 @@
   <data name="HostWindowSettingsButtonToolTip.Content" xml:space="preserve"><value>Ayarlar</value></data>
   <data name="ImportPlaylistSuccessfully" xml:space="preserve"><value>Çalma listesi içe aktarıldı</value></data>
   <data name="ImportSettingsFailed" xml:space="preserve"><value>Uygulama verileri içe aktarılamadı; mevcut veriler değişmedi.</value></data>
+  <data name="ImportSettingsInvalidBackup" xml:space="preserve"><value>Seçilen dosya geçerli bir BetterLyrics uygulama verisi yedeği değil.</value></data>
   <data name="LastFMAuthFailed" xml:space="preserve"><value>Yetkilendirme başarısız oldu, lütfen yeniden deneyin.</value></data>
   <data name="LastFMCredentialsRequired" xml:space="preserve"><value>Last.fm API anahtarı ve ortak gizli anahtar gereklidir</value></data>
   <data name="LastFMRequestAuthConfirm" xml:space="preserve"><value>Yetkilendirmeyi tamamladım</value></data>
@@ -400,7 +438,10 @@
   <data name="LyricsWindowSettingsControlCopyScreenshot.Text" xml:space="preserve"><value>Ekran görüntüsünü kopyala</value></data>
   <data name="LyricsWindowSettingsControlOpenScreenshotFolder.Text" xml:space="preserve"><value>Ekran görüntüleri klasörünü aç</value></data>
   <data name="LyricsWindowSettingsControlOpenRecordingsFolder.Text" xml:space="preserve"><value>Kayıtlar klasörünü aç</value></data>
-  <data name="NowPlayingPageOpenAlbumArtFolder.Content" xml:space="preserve"><value>Albüm kapağı klasörünü aç</value></data>
+  
+  <data name="NowPlayingPageSaveAlbumArt.Text" xml:space="preserve"><value>Albüm kapağını kaydet</value></data>
+  <data name="NowPlayingPageCopyAlbumArt.Text" xml:space="preserve"><value>Albüm kapağını kopyala</value></data>
+  <data name="NowPlayingPageOpenAlbumArtFolder.Text" xml:space="preserve"><value>Albüm kapağı klasörünü aç</value></data>
   <data name="LyricsWindowSettingsControlRecord.Text" xml:space="preserve"><value>Kayıt</value></data>
   <data name="LyricsWindowSettingsControlStartRecording.Text" xml:space="preserve"><value>Kaydı başlat</value></data>
   <data name="LyricsWindowSettingsControlStopRecording.Text" xml:space="preserve"><value>Kaydı durdur</value></data>
@@ -562,7 +603,7 @@
   <data name="SettingsPageLyricsLayer.Header" xml:space="preserve"><value>Şarkı sözleri</value></data>
   <data name="SettingsPageBlurAmount.Header" xml:space="preserve"><value>Bulanıklık miktarı</value></data>
   <data name="SettingsPageBottom.Content" xml:space="preserve"><value>Alt</value></data>
-  <data name="SettingsPageCache.Description" xml:space="preserve"><value>Günlükler, şarkı sözü önbelleği ve albüm kapağı önbelleğini içerir</value></data>
+  <data name="SettingsPageCache.Description" xml:space="preserve"><value>Şarkı sözü önbelleği, albüm kapağı önbelleği ve günlükleri içerir; önbelleği temizlemek şarkı sözü ve albüm kapağı önbelleklerini siler, günlükleri korur.</value></data>
   <data name="SettingsPageCache.Header" xml:space="preserve"><value>Önbellek</value></data>
   <data name="SettingsPageCenter.Content" xml:space="preserve"><value>Orta</value></data>
   <data name="SettingsPageCheckShortcut.Content" xml:space="preserve"><value>Kısayolu denetle</value></data>
@@ -806,7 +847,6 @@
   <data name="SettingsPageScrollTopDuration.Header" xml:space="preserve"><value>Üst satır süresi</value></data>
   <data name="SettingsPageServerTestButton.Content" xml:space="preserve"><value>Sunucuyu sına</value></data>
   <data name="SettingsPageServerTestFailedInfo" xml:space="preserve"><value>Sunucu sınaması başarısız</value></data>
-  <data name="SettingsPageServerTestSuccessInfo" xml:space="preserve"><value>Sunucu sınaması başarılı</value></data>
   <data name="SettingsPageSettings.Header" xml:space="preserve"><value>Uygulama verileri</value></data>
   <data name="SettingsPageSettings.Description" xml:space="preserve"><value>Ayarlar, veritabanları, eklentiler ve kaydedilen görüntüler</value></data>
   <data name="SettingsPageSettingsManager.Header" xml:space="preserve"><value>Yedekle ve geri yükle</value></data>
@@ -950,6 +990,9 @@
   <data name="WindowSettingsControlNdiOutput.Description" xml:space="preserve"><value>Şarkı sözü penceresini ekran denetimi ve çoklu bilgisayar kurulumları için ağ üzerinden paylaşın. NDI® çalışma zamanı (NDI Tools) gerekir.</value></data>
   <data name="WindowSettingsControlNdiOutputUnavailable" xml:space="preserve"><value>NDI® çalışma zamanı bulunamadı. NDI Tools'u yükleyin veya Processing.NDI.Lib.x64.dll dosyasını uygulamanın yanına koyun.</value></data>
   <data name="AboutControlNdiTrademark.Text" xml:space="preserve"><value>NDI® Vizrt NDI AB'nin tescilli ticari markasıdır.</value></data>
+  <data name="AboutControlDiagnostics.Header" xml:space="preserve"><value>Tanılama</value></data>
+  <data name="AboutControlDiagnostics.Description" xml:space="preserve"><value>Sorun bildirmeye yardımcı olmak için günlükleri, ortam ve oynatma bilgilerini dışa aktarır. Paket şarkı adları ve dosya yolları içerebilir.</value></data>
+  <data name="AboutControlExportDiagnostics.Content" xml:space="preserve"><value>Tanılamayı dışa aktar</value></data>
   <data name="WindowSettingsControlTheme.Header" xml:space="preserve"><value>Pencere teması</value></data>
   <data name="MusicGalleryPageSongsTab.Content" xml:space="preserve"><value>Şarkılar</value></data>
   <data name="MusicGalleryPageAlbumsTab.Content" xml:space="preserve"><value>Albümler</value></data>
@@ -1252,7 +1295,7 @@
   <data name="SettingsPageFilmDust.Header" xml:space="preserve"><value>Toz ve çizikler</value></data>
   <data name="SettingsPageFilmGateWeave.Header" xml:space="preserve"><value>Kare titremesi</value></data>
   <data name="ImportSettingsConfirmTitle" xml:space="preserve"><value>Uygulama verileri içe aktarılsın mı?</value></data>
-  <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>İçe aktarılan dosya mevcut uygulama verilerinizin (ayarlar, veritabanları, eklentiler ve kaydedilen görüntüler) üzerine yazacak ve uygulama yeniden başlayacak. Devam edilsin mi?</value></data>
+  <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>İçe aktarılan dosya mevcut uygulama verilerinizin (ayarlar, veritabanları, eklentiler ve kaydedilen görüntüler) üzerine yazacak ve uygulama yeniden başlayacak. Mevcut veriler önce yedeklenir ve içe aktarma başarısız olursa otomatik olarak geri yüklenir. Oturum açma kimlik bilgileri (Last.fm, ListenBrainz vb.) ayrı olarak saklanır ve yedeklere dahil edilmez. Devam edilsin mi?</value></data>
   <data name="PluginNonStandardNameConfirmTitle" xml:space="preserve"><value>Standart dışı eklenti adı</value></data>
   <data name="PluginNonStandardNameConfirmDescription" xml:space="preserve"><value>"{0}" eklenti kimliği gerekli adlandırma kuralına uymuyor: "BetterLyrics.Plugins.&lt;Capability&gt;.&lt;Name&gt;". Capability şunlardan biri olmalıdır: Source, Translation, Transliteration, PostProcessor veya AI. Yine de yüklensin mi?</value></data>
   <data name="PluginUninstallConfirmTitle" xml:space="preserve"><value>"{0}" eklentisi kaldırılsın mı?</value></data>
@@ -1279,6 +1322,7 @@
   <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>Elle</value></data>
   <data name="LyricsSearchControlSourceAuto.Text" xml:space="preserve"><value>Otomatik</value></data>
   <data name="LyricsSearchControlSourcePureMusic.Text" xml:space="preserve"><value>Enstrümantal</value></data>
+  <data name="LyricsSearchControlSortByMatch.Header" xml:space="preserve"><value>Eşleşmeye göre sırala</value></data>
   <data name="SettingsPageLyricsSaveConfig.Header" xml:space="preserve"><value>Şarkı sözü kaydetme</value></data>
   <data name="LyricsSearchControlSaveLyrics.Text" xml:space="preserve"><value>Şarkı sözünü kaydet</value></data>
   <data name="LyricsSearchControlRedirectTo.Text" xml:space="preserve"><value>Yönlendirilecek kaynak</value></data>
@@ -1286,7 +1330,6 @@
   <data name="LyricsSearchControlActiveLyricsSummary.Text" xml:space="preserve"><value>Etkin şarkı sözleri</value></data>
   <data name="LyricsSaveToastTitle" xml:space="preserve"><value>Şarkı sözleri kaydedildi</value></data>
   <data name="LyricsSaveToastMessage" xml:space="preserve"><value>Kaynak: {0}&#10;Yol: {1}</value></data>
-  <data name="ToastCopiedToClipboard" xml:space="preserve"><value>Panoya kopyalandı</value></data>
   <data name="ToastShareImageSaved" xml:space="preserve"><value>Paylaşım görseli kaydedildi</value></data>
   <data name="ToastScreenshotSaved" xml:space="preserve"><value>Ekran görüntüsü kaydedildi</value></data>
   <data name="ToastAlbumArtSaved" xml:space="preserve"><value>Albüm kapağı kaydedildi</value></data>
@@ -1296,14 +1339,17 @@
   <data name="ToastWindowConfigImported" xml:space="preserve"><value>Şarkı sözü penceresi yapılandırması içe aktarıldı</value></data>
   <data name="ToastLayoutProfileExported" xml:space="preserve"><value>Düzen profili dışa aktarıldı</value></data>
   <data name="ToastLayoutProfileImported" xml:space="preserve"><value>Düzen profili içe aktarıldı</value></data>
-  <data name="ToastSettingsExported" xml:space="preserve"><value>Ayarlar dışa aktarıldı</value></data>
+  <data name="ToastSettingsExported" xml:space="preserve"><value>Uygulama verileri dışa aktarıldı</value></data>
   <data name="ToastMemoryReaderConfigImported" xml:space="preserve"><value>Bellek okuyucu yapılandırması içe aktarıldı</value></data>
   <data name="ToastLastFmCredentialsSaved" xml:space="preserve"><value>Last.fm kimlik bilgileri kaydedildi</value></data>
   <data name="ToastListenBrainzConnected" xml:space="preserve"><value>ListenBrainz'e bağlanıldı</value></data>
   <data name="ToastListenBrainzDisconnected" xml:space="preserve"><value>ListenBrainz bağlantısı kesildi</value></data>
   <data name="ToastAmllTtmlDbBaseUrlSaved" xml:space="preserve"><value>amll-ttml-db temel URL'si kaydedildi</value></data>
   <data name="ToastAppleMusicTokenSaved" xml:space="preserve"><value>Apple Music belirteci kaydedildi</value></data>
-  <data name="ToastCacheCleared" xml:space="preserve"><value>Önbellek temizlendi</value></data>
+  <data name="ToastCacheCleared" xml:space="preserve"><value>Şarkı sözü ve albüm kapağı önbelleği temizlendi</value></data>
+  <data name="ToastDiagnosticsExported" xml:space="preserve"><value>Tanılama dışa aktarıldı</value></data>
+  <data name="UnhandledExceptionToastTitle" xml:space="preserve"><value>UI iş parçacığında işlenmeyen hata</value></data>
+  <data name="UnhandledExceptionToastMessage" xml:space="preserve"><value>Ayrıntılar günlüğe kaydedildi. Bildirmek için Ayarlar → Hakkında bölümünden tanılamayı dışa aktarabilirsiniz.</value></data>
   <data name="ToastAlbumArtProvidersSynced" xml:space="preserve"><value>Albüm kapağı kaynakları tüm oynatma kaynaklarıyla eşitlendi</value></data>
   <data name="ToastLyricsProvidersSynced" xml:space="preserve"><value>Şarkı sözü kaynakları tüm oynatma kaynaklarıyla eşitlendi</value></data>
   <data name="MediaFieldCorrectionImportInvalid" xml:space="preserve"><value>İçe aktarılan kurallar dosyası geçersiz</value></data>

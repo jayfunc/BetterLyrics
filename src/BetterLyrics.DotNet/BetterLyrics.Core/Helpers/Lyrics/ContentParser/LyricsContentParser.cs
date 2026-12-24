@@ -4,6 +4,7 @@ using BetterLyrics.Core.Enums;
 using BetterLyrics.Core.Extensions;
 using BetterLyrics.Core.Interfaces.Providers;
 using BetterLyrics.Core.Interfaces.Services;
+using BetterLyrics.Core.Helpers.Lyrics.MetadataParser;
 using BetterLyrics.Core.Models.Entities;
 using BetterLyrics.Core.Models.Lyrics;
 using CommunityToolkit.Mvvm.DependencyInjection;
@@ -41,6 +42,7 @@ public partial class LyricsContentParser
     private async Task<List<LyricsData>> PreParseAsync(LyricsCacheItem? lyricsSearchResult, LyricsParseRule rule, CancellationToken token)
     {
         LyricsDataArr = [];
+        var embeddedOffsetMs = 0;
         if (string.IsNullOrWhiteSpace(lyricsSearchResult?.Raw))
         {
             AddLyricsData(LyricsDataExtensions.NotFoundPlaceholder);
@@ -51,6 +53,9 @@ public partial class LyricsContentParser
             {
                 case LyricsFormat.Lrc:
                 case LyricsFormat.Eslrc:
+                    // LRC [offset] 正数表示歌词整体提前，与内部“提前量”同向
+                    embeddedOffsetMs = ClampAdvanceOffset(
+                        LyricsMetadataParser.Parse(lyricsSearchResult.Raw, ".lrc").Offset);
                     ParseLrc(lyricsSearchResult.Raw, lyricsSearchResult?.Provider, rule);
                     break;
                 case LyricsFormat.Qrc:
@@ -60,7 +65,7 @@ public partial class LyricsContentParser
                     ParseQrcKrc(KrcParser.Parse(lyricsSearchResult.Raw).Lines, lyricsSearchResult?.Provider);
                     break;
                 case LyricsFormat.Ttml:
-                    ParseTtml(lyricsSearchResult.Raw, lyricsSearchResult?.Provider, rule);
+                    embeddedOffsetMs = ParseTtml(lyricsSearchResult.Raw, lyricsSearchResult?.Provider, rule);
                     break;
             }
 
@@ -75,6 +80,8 @@ public partial class LyricsContentParser
 
         EnsureSyllables(lyricsSearchResult?.Duration);
         EnsureEndMs(lyricsSearchResult?.Duration);
+
+        if (embeddedOffsetMs != 0) ApplyEmbeddedOffset(embeddedOffsetMs);
 
         return LyricsDataArr;
     }

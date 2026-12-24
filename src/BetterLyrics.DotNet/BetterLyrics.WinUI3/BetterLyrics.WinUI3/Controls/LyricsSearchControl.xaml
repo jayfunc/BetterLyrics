@@ -277,6 +277,7 @@
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
                 <Grid
                     Grid.Row="0"
@@ -524,9 +525,15 @@
                         </interactivity:DataTriggerBehavior>
                     </interactivity:Interaction.Behaviors>
                 </StackPanel>
+                <controls:SettingsCard
+                    x:Uid="LyricsSearchControlSortByMatch"
+                    Grid.Row="2"
+                    Margin="0,0,10,0">
+                    <CheckBox MinWidth="20" IsChecked="{x:Bind ViewModel.SortByMatchPercentage, Mode=TwoWay}" />
+                </controls:SettingsCard>
                 <ProgressBar
                     Grid.Row="0"
-                    Margin="0,24,10,0"
+                    Margin="0,-4,10,0"
                     VerticalAlignment="Top"
                     IsIndeterminate="True"
                     Visibility="{x:Bind ViewModel.IsSearching, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}" />

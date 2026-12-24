@@ -470,7 +470,7 @@ public abstract partial class GsmtcServiceBase : ObservableObject, IGsmtcService
         catch (Exception ex)
         {
             _logger.LogError(ex, "Failed to initialize the Windows media manager.");
-            _globalToastProvider.Show("Error", ex.Message, MessageSeverity.Error);
+            _globalToastProvider.Show("MediaManagerInitFailed", ex.Message, MessageSeverity.Error);
             return;
         }
     }

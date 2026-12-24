@@ -55,11 +55,7 @@ public class OverlayInputHelper
     public void Stop()
     {
         _timer.Stop();
-        _timer.Tick -= Timer_Tick;
-
-        // 断开对窗口内元素与回调闭包的引用，
-        // 否则 DispatcherTimer 可能通过处理器间接持有整个视觉树
-        _tracker.Clear();
+        _tracker.Reset();
     }
 
     private void Timer_Tick(object? sender, object e)

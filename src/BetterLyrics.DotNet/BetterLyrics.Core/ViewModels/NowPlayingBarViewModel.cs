@@ -25,6 +25,7 @@ public partial class NowPlayingBarViewModel : ObservableRecipient, ITransientVie
     private readonly ISettingsService _settingsService;
     private readonly IAudioMixerService _audioMixerService;
     private readonly ISmtcService _smtcService;
+    private readonly ILyricsOffsetService _lyricsOffsetService;
     private readonly IAppUIThreadProvider _appUIThreadProvider;
 
     [ObservableProperty] public partial double SimulatedPositionSeconds { get; set; } = 0.0;
@@ -86,12 +87,13 @@ public partial class NowPlayingBarViewModel : ObservableRecipient, ITransientVie
 
     public NowPlayingBarViewModel(IGsmtcService mediaSessionsService, ISettingsService settingsService,
     INavigationService navigationService, IAudioMixerService audioMixerService,
-    ISmtcService smtcService, IAppUIThreadProvider appUIThreadProvider)
+    ISmtcService smtcService, ILyricsOffsetService lyricsOffsetService, IAppUIThreadProvider appUIThreadProvider)
     {
         _gsmtcService = mediaSessionsService;
         _settingsService = settingsService;
         _audioMixerService = audioMixerService;
         _smtcService = smtcService;
+        _lyricsOffsetService = lyricsOffsetService;
         _appUIThreadProvider = appUIThreadProvider;
 
         NavigationService = navigationService;
@@ -339,7 +341,9 @@ public partial class NowPlayingBarViewModel : ObservableRecipient, ITransientVie
 
     partial void OnTimelineSliderThumbSecondsChanged(double value)
     {
-        TimelineSliderThumbLyricsLine = _gsmtcService.CurrentLyricsData?.GetLyricsLine(value);
+        // 预览行需要结合实际生效的偏移（内嵌偏移已在解析时折入歌词时间轴，这里只需叠加播放器与逐曲偏移）
+        var effectiveSeconds = value + _gsmtcService.GetEffectiveLyricsOffsetMs(_lyricsOffsetService) / 1000.0;
+        TimelineSliderThumbLyricsLine = _gsmtcService.CurrentLyricsData?.GetLyricsLine(effectiveSeconds);
     }
 
 

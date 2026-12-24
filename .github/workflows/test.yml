@@ -1,0 +1,62 @@
+name: Core tests
+
+on:
+  push:
+    branches: [ "dev" ]
+    paths:
+      - "src/BetterLyrics.DotNet/BetterLyrics.Core/**"
+      - "src/BetterLyrics.DotNet/BetterLyrics.Core.Tests/**"
+      - "src/BetterLyrics.DotNet/BetterLyrics.Sdk/**"
+      - "src/BetterLyrics.DotNet/BetterLyrics.slnx"
+      - "Directory.Build.props"
+      - "Directory.Build.targets"
+      - "Directory.Packages.props"
+      - "global.json"
+      - "nuget.config"
+      - "NuGet.config"
+      - ".github/workflows/test.yml"
+  pull_request:
+    paths:
+      - "src/BetterLyrics.DotNet/BetterLyrics.Core/**"
+      - "src/BetterLyrics.DotNet/BetterLyrics.Core.Tests/**"
+      - "src/BetterLyrics.DotNet/BetterLyrics.Sdk/**"
+      - "src/BetterLyrics.DotNet/BetterLyrics.slnx"
+      - "Directory.Build.props"
+      - "Directory.Build.targets"
+      - "Directory.Packages.props"
+      - "global.json"
+      - "nuget.config"
+      - "NuGet.config"
+      - ".github/workflows/test.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.x"
+
+      - name: Add CommunityToolkit Labs source
+        run: dotnet nuget add source "https://pkgs.dev.azure.com/dotnet/CommunityToolkit/_packaging/CommunityToolkit-Labs/nuget/v3/index.json" -n CommunityToolkit-Labs
+
+      - name: Run core tests
+        run: dotnet test src/BetterLyrics.DotNet/BetterLyrics.Core.Tests/BetterLyrics.Core.Tests.csproj -c Release --nologo --logger "trx;LogFileName=core-tests.trx" --results-directory artifacts/test-results
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: core-test-results
+          path: artifacts/test-results/**
+          retention-days: 14
+          if-no-files-found: ignore

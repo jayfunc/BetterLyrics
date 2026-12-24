@@ -647,7 +647,7 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
         catch (Exception ex)
         {
             _logger.LogWarning(ex, "Failed to export field correction rules.");
-            _globalToastProvider.Show("Error", ex.Message, MessageSeverity.Error);
+            _globalToastProvider.Show("ExportFieldRulesFailed", ex.Message, MessageSeverity.Error);
         }
     }
 
@@ -691,7 +691,7 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
         catch (Exception ex)
         {
             _logger.LogWarning(ex, "Failed to import field correction rules.");
-            _globalToastProvider.Show("Error", ex.Message, MessageSeverity.Error);
+            _globalToastProvider.Show("ImportFieldRulesFailed", ex.Message, MessageSeverity.Error);
         }
     }
 
@@ -708,7 +708,7 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
                     CancellationToken.None);
                 _appUiThreadProvider.Execute(() =>
                 {
-                    _globalToastProvider.Show("SettingsPageServerTestSuccessInfo", null,
+                    _globalToastProvider.Show("LibreTranslateTestSuccess", null,
                         MessageSeverity.Success);
                 });
             }
@@ -717,7 +717,7 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
                 _logger.LogWarning(ex, "LibreTranslate server connectivity test failed.");
                 _appUiThreadProvider.Execute(() =>
                 {
-                    _globalToastProvider.Show("SettingsPageServerTestFailedInfo", null, MessageSeverity.Error);
+                    _globalToastProvider.Show("LibreTranslateTestFailed", null, MessageSeverity.Error);
                 });
             }
 
@@ -858,9 +858,9 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
             _appUiThreadProvider.Execute(() =>
             {
                 if (testResult)
-                    _globalToastProvider.Show("SettingsPageServerTestSuccessInfo", null, MessageSeverity.Success);
+                    _globalToastProvider.Show("LxMusicServerTestSuccess", null, MessageSeverity.Success);
                 else
-                    _globalToastProvider.Show("SettingsPageServerTestFailedInfo", null, MessageSeverity.Error);
+                    _globalToastProvider.Show("LxMusicServerTestFailed", null, MessageSeverity.Error);
 
                 IsLxMusicServerTesting = false;
             });

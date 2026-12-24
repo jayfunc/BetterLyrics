@@ -164,7 +164,7 @@
   <data name="AppUpdateServiceUpdateAvailable" xml:space="preserve"><value>มีอัปเดตให้ใช้งาน</value></data>
   <data name="Cancel" xml:space="preserve"><value>ยกเลิก</value></data>
   <data name="ClearCacheConfirmTitle" xml:space="preserve"><value>ล้างไฟล์แคชหรือไม่</value></data>
-  <data name="ClearCacheConfirmDescription" xml:space="preserve"><value>แคชเนื้อเพลง แคชภาพปกอัลบั้ม และไฟล์บันทึกทั้งหมดจะถูกลบ การดำเนินการนี้ไม่สามารถย้อนกลับได้</value></data>
+  <data name="ClearCacheConfirmDescription" xml:space="preserve"><value>แคชเนื้อเพลงและแคชภาพปกอัลบั้มทั้งหมดจะถูกลบ ไฟล์บันทึกจะถูกเก็บไว้ การดำเนินการนี้ไม่สามารถย้อนกลับได้</value></data>
   <data name="Column" xml:space="preserve"><value>คอลัมน์</value></data>
   <data name="Confirm" xml:space="preserve"><value>ยืนยัน</value></data>
   <data name="Copy.Content" xml:space="preserve"><value>คัดลอก</value></data>
@@ -175,6 +175,43 @@
   <data name="DesktopMode" xml:space="preserve"><value>โหมดเดสก์ท็อป (โปร่งใส)</value></data>
   <data name="DockedMode" xml:space="preserve"><value>โหมดตรึงหน้าจอ</value></data>
   <data name="Error" xml:space="preserve"><value>ข้อผิดพลาด</value></data>
+  <data name="SearchLinkCopied" xml:space="preserve"><value>คัดลอกลิงก์ค้นหาแล้ว</value></data>
+  <data name="SettingsLinkCopied" xml:space="preserve"><value>คัดลอกลิงก์การตั้งค่าแล้ว</value></data>
+  <data name="WallpaperNameCopied" xml:space="preserve"><value>คัดลอกชื่อวอลเปเปอร์แล้ว</value></data>
+  <data name="ShareImageCopied" xml:space="preserve"><value>คัดลอกภาพแชร์แล้ว</value></data>
+  <data name="ScreenshotCopied" xml:space="preserve"><value>คัดลอกภาพหน้าจอแล้ว</value></data>
+  <data name="AlbumArtCopied" xml:space="preserve"><value>คัดลอกภาพปกอัลบั้มแล้ว</value></data>
+  <data name="LibreTranslateTestSuccess" xml:space="preserve"><value>ทดสอบเซิร์ฟเวอร์ LibreTranslate สำเร็จ</value></data>
+  <data name="LibreTranslateTestFailed" xml:space="preserve"><value>ทดสอบเซิร์ฟเวอร์ LibreTranslate ล้มเหลว</value></data>
+  <data name="LxMusicServerTestSuccess" xml:space="preserve"><value>ทดสอบเซิร์ฟเวอร์ LX Music สำเร็จ</value></data>
+  <data name="LxMusicServerTestFailed" xml:space="preserve"><value>ทดสอบเซิร์ฟเวอร์ LX Music ล้มเหลว</value></data>
+  <data name="MediaManagerInitFailed" xml:space="preserve"><value>เริ่มการตรวจสอบเซสชันสื่อไม่สำเร็จ</value></data>
+  <data name="MediaFileOpenFailed" xml:space="preserve"><value>เปิดไฟล์สื่อไม่สำเร็จ</value></data>
+  <data name="LastFmScrobbleFailed" xml:space="preserve"><value>ส่งบันทึกการเล่นไปยัง Last.fm ไม่สำเร็จ</value></data>
+  <data name="LastFmScrobbleIgnored" xml:space="preserve"><value>Last.fm ไม่สนใจบันทึกการเล่นนี้</value></data>
+  <data name="LastFmNowPlayingFailed" xml:space="preserve"><value>อัปเดต "กำลังเล่น" บน Last.fm ไม่สำเร็จ</value></data>
+  <data name="LastFmUserInfoFailed" xml:space="preserve"><value>โหลดโปรไฟล์ Last.fm ไม่สำเร็จ</value></data>
+  <data name="ListenBrainzValidationFailed" xml:space="preserve"><value>ตรวจสอบโทเค็น ListenBrainz ไม่สำเร็จ</value></data>
+  <data name="ListenBrainzSubmissionFailed" xml:space="preserve"><value>ส่งบันทึกการฟังไปยัง ListenBrainz ไม่สำเร็จ</value></data>
+  <data name="ListenBrainzRateLimited" xml:space="preserve"><value>ถึงขีดจำกัดอัตราของ ListenBrainz แล้ว โปรดลองอีกครั้งภายหลัง</value></data>
+  <data name="RestoreSettingsFailed" xml:space="preserve"><value>กู้คืนข้อมูลแอปก่อนหน้าไม่สำเร็จ</value></data>
+  <data name="ExportSettingsFailed" xml:space="preserve"><value>ส่งออกข้อมูลแอปไม่สำเร็จ</value></data>
+  <data name="ExportDiagnosticsFailed" xml:space="preserve"><value>ส่งออกข้อมูลวินิจฉัยไม่สำเร็จ</value></data>
+  <data name="ExportFieldRulesFailed" xml:space="preserve"><value>ส่งออกกฎแก้ไขฟิลด์ไม่สำเร็จ</value></data>
+  <data name="ImportFieldRulesFailed" xml:space="preserve"><value>นำเข้ากฎแก้ไขฟิลด์ไม่สำเร็จ</value></data>
+  <data name="PluginInstallFailed" xml:space="preserve"><value>ติดตั้งปลั๊กอินไม่สำเร็จ</value></data>
+  <data name="PluginUninstallFailed" xml:space="preserve"><value>ถอนการติดตั้งปลั๊กอินไม่สำเร็จ</value></data>
+  <data name="PluginActionFailed" xml:space="preserve"><value>การดำเนินการปลั๊กอินไม่สำเร็จ</value></data>
+  <data name="PluginSettingSaveFailed" xml:space="preserve"><value>บันทึกการตั้งค่าปลั๊กอินไม่สำเร็จ</value></data>
+  <data name="CopyToClipboardFailed" xml:space="preserve"><value>คัดลอกไปยังคลิปบอร์ดไม่สำเร็จ</value></data>
+  <data name="LyricsSaveFailed" xml:space="preserve"><value>บันทึกเนื้อเพลงไม่สำเร็จ</value></data>
+  <data name="OpenFolderFailed" xml:space="preserve"><value>เปิดโฟลเดอร์ไม่สำเร็จ</value></data>
+  <data name="OpenPlaybackSourceFailed" xml:space="preserve"><value>เปิดแหล่งเล่นไม่สำเร็จ</value></data>
+  <data name="PlaybackSourceNotFound" xml:space="preserve"><value>ไม่พบแอปแหล่งเล่น</value></data>
+  <data name="ScreenshotFailed" xml:space="preserve"><value>จับภาพหน้าจอไม่สำเร็จ</value></data>
+  <data name="ShareImageSaveFailed" xml:space="preserve"><value>บันทึกภาพแชร์ไม่สำเร็จ</value></data>
+  <data name="RecordingFailed" xml:space="preserve"><value>บันทึกวิดีโอไม่สำเร็จ</value></data>
+  <data name="AlbumArtSaveFailed" xml:space="preserve"><value>บันทึกภาพปกอัลบั้มไม่สำเร็จ</value></data>
   <data name="FailToStartLXMusicServer" xml:space="preserve"><value>ไม่สามารถเชื่อมต่อกับเซิร์ฟเวอร์ LX Music ได้ โปรดตรวจสอบที่ "การตั้งค่า – แหล่งเล่น – LX Music – เซิร์ฟเวอร์ LX Music" ว่ากรอกลิงก์ถูกต้องหรือไม่</value></data>
   <data name="FileSystemServiceCleaningCache" xml:space="preserve"><value>กำลังล้างแคช...</value></data>
   <data name="FileSystemServiceConnectFailed" xml:space="preserve"><value>เชื่อมต่อไม่สำเร็จ</value></data>
@@ -194,6 +231,7 @@
   <data name="HostWindowSettingsButtonToolTip.Content" xml:space="preserve"><value>การตั้งค่า</value></data>
   <data name="ImportPlaylistSuccessfully" xml:space="preserve"><value>นำเข้าเพลย์ลิสต์เรียบร้อยแล้ว</value></data>
   <data name="ImportSettingsFailed" xml:space="preserve"><value>นำเข้าข้อมูลแอปไม่สำเร็จ ข้อมูลปัจจุบันยังไม่เปลี่ยนแปลง</value></data>
+  <data name="ImportSettingsInvalidBackup" xml:space="preserve"><value>ไฟล์ที่เลือกไม่ใช่ข้อมูลสำรองของแอป BetterLyrics ที่ถูกต้อง</value></data>
   <data name="LastFMAuthFailed" xml:space="preserve"><value>การอนุญาตไม่สำเร็จ โปรดลองอีกครั้ง</value></data>
   <data name="LastFMCredentialsRequired" xml:space="preserve"><value>จำเป็นต้องมี API Key และ Shared Secret ของ Last.fm</value></data>
   <data name="LastFMRequestAuthConfirm" xml:space="preserve"><value>ฉันอนุญาตเสร็จแล้ว</value></data>
@@ -400,7 +438,10 @@
   <data name="LyricsWindowSettingsControlCopyScreenshot.Text" xml:space="preserve"><value>คัดลอกภาพหน้าจอ</value></data>
   <data name="LyricsWindowSettingsControlOpenScreenshotFolder.Text" xml:space="preserve"><value>เปิดโฟลเดอร์ภาพหน้าจอ</value></data>
   <data name="LyricsWindowSettingsControlOpenRecordingsFolder.Text" xml:space="preserve"><value>เปิดโฟลเดอร์วิดีโอที่บันทึก</value></data>
-  <data name="NowPlayingPageOpenAlbumArtFolder.Content" xml:space="preserve"><value>เปิดโฟลเดอร์ปกอัลบั้ม</value></data>
+  
+  <data name="NowPlayingPageSaveAlbumArt.Text" xml:space="preserve"><value>บันทึกภาพปกอัลบั้ม</value></data>
+  <data name="NowPlayingPageCopyAlbumArt.Text" xml:space="preserve"><value>คัดลอกภาพปกอัลบั้ม</value></data>
+  <data name="NowPlayingPageOpenAlbumArtFolder.Text" xml:space="preserve"><value>เปิดโฟลเดอร์ปกอัลบั้ม</value></data>
   <data name="LyricsWindowSettingsControlRecord.Text" xml:space="preserve"><value>การบันทึก</value></data>
   <data name="LyricsWindowSettingsControlStartRecording.Text" xml:space="preserve"><value>เริ่มบันทึก</value></data>
   <data name="LyricsWindowSettingsControlStopRecording.Text" xml:space="preserve"><value>หยุดบันทึก</value></data>
@@ -562,7 +603,7 @@
   <data name="SettingsPageLyricsLayer.Header" xml:space="preserve"><value>เนื้อเพลง</value></data>
   <data name="SettingsPageBlurAmount.Header" xml:space="preserve"><value>ระดับความเบลอ</value></data>
   <data name="SettingsPageBottom.Content" xml:space="preserve"><value>ด้านล่าง</value></data>
-  <data name="SettingsPageCache.Description" xml:space="preserve"><value>รวมบันทึก แคชเนื้อเพลง และแคชปกอัลบั้ม</value></data>
+  <data name="SettingsPageCache.Description" xml:space="preserve"><value>รวมแคชเนื้อเพลง แคชภาพปกอัลบั้ม และบันทึก การล้างแคชจะลบแคชเนื้อเพลงและภาพปกอัลบั้มแต่ยังเก็บบันทึกไว้</value></data>
   <data name="SettingsPageCache.Header" xml:space="preserve"><value>แคช</value></data>
   <data name="SettingsPageCenter.Content" xml:space="preserve"><value>กึ่งกลาง</value></data>
   <data name="SettingsPageCheckShortcut.Content" xml:space="preserve"><value>ตรวจสอบทางลัด</value></data>
@@ -806,7 +847,6 @@
   <data name="SettingsPageScrollTopDuration.Header" xml:space="preserve"><value>ระยะเวลาของบรรทัดบนสุด</value></data>
   <data name="SettingsPageServerTestButton.Content" xml:space="preserve"><value>ทดสอบเซิร์ฟเวอร์</value></data>
   <data name="SettingsPageServerTestFailedInfo" xml:space="preserve"><value>การทดสอบเซิร์ฟเวอร์ไม่สำเร็จ</value></data>
-  <data name="SettingsPageServerTestSuccessInfo" xml:space="preserve"><value>การทดสอบเซิร์ฟเวอร์สำเร็จ</value></data>
   <data name="SettingsPageSettings.Header" xml:space="preserve"><value>ข้อมูลแอป</value></data>
   <data name="SettingsPageSettings.Description" xml:space="preserve"><value>การตั้งค่า ฐานข้อมูล ปลั๊กอิน และภาพที่บันทึกไว้</value></data>
   <data name="SettingsPageSettingsManager.Header" xml:space="preserve"><value>สำรองและกู้คืน</value></data>
@@ -950,6 +990,9 @@
   <data name="WindowSettingsControlNdiOutput.Description" xml:space="preserve"><value>แชร์หน้าต่างเนื้อเพลงผ่านเครือข่ายสำหรับควบคุมหน้าจอและการแสดงผลหลายเครื่อง ต้องใช้รันไทม์ NDI® (NDI Tools)</value></data>
   <data name="WindowSettingsControlNdiOutputUnavailable" xml:space="preserve"><value>ไม่พบรันไทม์ NDI® โปรดติดตั้ง NDI Tools หรือวาง Processing.NDI.Lib.x64.dll ไว้ข้างแอป</value></data>
   <data name="AboutControlNdiTrademark.Text" xml:space="preserve"><value>NDI® เป็นเครื่องหมายการค้าจดทะเบียนของ Vizrt NDI AB</value></data>
+  <data name="AboutControlDiagnostics.Header" xml:space="preserve"><value>การวินิจฉัย</value></data>
+  <data name="AboutControlDiagnostics.Description" xml:space="preserve"><value>ส่งออกบันทึก ข้อมูลสภาพแวดล้อม และข้อมูลการเล่นเพื่อช่วยรายงานปัญหา แพ็กเกจอาจมีชื่อเพลงและพาธไฟล์</value></data>
+  <data name="AboutControlExportDiagnostics.Content" xml:space="preserve"><value>ส่งออกข้อมูลวินิจฉัย</value></data>
   <data name="WindowSettingsControlTheme.Header" xml:space="preserve"><value>ธีมหน้าต่าง</value></data>
   <data name="MusicGalleryPageSongsTab.Content" xml:space="preserve"><value>เพลง</value></data>
   <data name="MusicGalleryPageAlbumsTab.Content" xml:space="preserve"><value>อัลบั้ม</value></data>
@@ -1252,7 +1295,7 @@
   <data name="SettingsPageFilmDust.Header" xml:space="preserve"><value>ฝุ่นและรอยขีดข่วน</value></data>
   <data name="SettingsPageFilmGateWeave.Header" xml:space="preserve"><value>การสั่นของเฟรม</value></data>
   <data name="ImportSettingsConfirmTitle" xml:space="preserve"><value>นำเข้าข้อมูลแอปหรือไม่</value></data>
-  <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>ไฟล์ที่นำเข้าจะเขียนทับข้อมูลแอปปัจจุบัน (การตั้งค่า ฐานข้อมูล ปลั๊กอิน และภาพที่บันทึกไว้) และแอปจะรีสตาร์ท ดำเนินการต่อหรือไม่</value></data>
+  <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>ไฟล์ที่นำเข้าจะเขียนทับข้อมูลแอปปัจจุบัน (การตั้งค่า ฐานข้อมูล ปลั๊กอิน และภาพที่บันทึกไว้) และแอปจะรีสตาร์ท ข้อมูลปัจจุบันจะถูกสำรองไว้ก่อนและกู้คืนอัตโนมัติหากการนำเข้าล้มเหลว ข้อมูลรับรองการลงชื่อเข้าใช้ (Last.fm, ListenBrainz ฯลฯ) เก็บแยกต่างหากและไม่รวมอยู่ในข้อมูลสำรอง ดำเนินการต่อหรือไม่</value></data>
   <data name="PluginNonStandardNameConfirmTitle" xml:space="preserve"><value>ชื่อปลั๊กอินที่ไม่เป็นไปตามมาตรฐาน</value></data>
   <data name="PluginNonStandardNameConfirmDescription" xml:space="preserve"><value>ID ปลั๊กอิน "{0}" ไม่เป็นไปตามกฎการตั้งชื่อที่กำหนด "BetterLyrics.Plugins.&lt;Capability&gt;.&lt;Name&gt;" โดย Capability ต้องเป็นหนึ่งใน Source, Translation, Transliteration, PostProcessor หรือ AI ติดตั้งต่อไปหรือไม่</value></data>
   <data name="PluginUninstallConfirmTitle" xml:space="preserve"><value>ถอนการติดตั้งปลั๊กอิน "{0}" หรือไม่</value></data>
@@ -1279,6 +1322,7 @@
   <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>เลือกเอง</value></data>
   <data name="LyricsSearchControlSourceAuto.Text" xml:space="preserve"><value>อัตโนมัติ</value></data>
   <data name="LyricsSearchControlSourcePureMusic.Text" xml:space="preserve"><value>เพลงบรรเลง</value></data>
+  <data name="LyricsSearchControlSortByMatch.Header" xml:space="preserve"><value>เรียงตามความตรงกัน</value></data>
   <data name="SettingsPageLyricsSaveConfig.Header" xml:space="preserve"><value>การบันทึกเนื้อเพลง</value></data>
   <data name="LyricsSearchControlSaveLyrics.Text" xml:space="preserve"><value>บันทึกเนื้อเพลง</value></data>
   <data name="LyricsSearchControlRedirectTo.Text" xml:space="preserve"><value>เปลี่ยนเส้นทางไปยัง</value></data>
@@ -1286,7 +1330,6 @@
   <data name="LyricsSearchControlActiveLyricsSummary.Text" xml:space="preserve"><value>เนื้อเพลงที่ใช้งานอยู่</value></data>
   <data name="LyricsSaveToastTitle" xml:space="preserve"><value>บันทึกเนื้อเพลงแล้ว</value></data>
   <data name="LyricsSaveToastMessage" xml:space="preserve"><value>แหล่งที่มา: {0}&#10;พาธ: {1}</value></data>
-  <data name="ToastCopiedToClipboard" xml:space="preserve"><value>คัดลอกไปยังคลิปบอร์ดแล้ว</value></data>
   <data name="ToastShareImageSaved" xml:space="preserve"><value>บันทึกภาพแชร์แล้ว</value></data>
   <data name="ToastScreenshotSaved" xml:space="preserve"><value>บันทึกภาพหน้าจอแล้ว</value></data>
   <data name="ToastAlbumArtSaved" xml:space="preserve"><value>บันทึกปกอัลบั้มแล้ว</value></data>
@@ -1296,14 +1339,17 @@
   <data name="ToastWindowConfigImported" xml:space="preserve"><value>นำเข้าการตั้งค่าหน้าต่างเนื้อเพลงแล้ว</value></data>
   <data name="ToastLayoutProfileExported" xml:space="preserve"><value>ส่งออกโปรไฟล์เลย์เอาต์แล้ว</value></data>
   <data name="ToastLayoutProfileImported" xml:space="preserve"><value>นำเข้าโปรไฟล์เลย์เอาต์แล้ว</value></data>
-  <data name="ToastSettingsExported" xml:space="preserve"><value>ส่งออกการตั้งค่าแล้ว</value></data>
+  <data name="ToastSettingsExported" xml:space="preserve"><value>ส่งออกข้อมูลแอปแล้ว</value></data>
   <data name="ToastMemoryReaderConfigImported" xml:space="preserve"><value>นำเข้าการตั้งค่าตัวอ่านหน่วยความจำแล้ว</value></data>
   <data name="ToastLastFmCredentialsSaved" xml:space="preserve"><value>บันทึกข้อมูลรับรอง Last.fm แล้ว</value></data>
   <data name="ToastListenBrainzConnected" xml:space="preserve"><value>เชื่อมต่อกับ ListenBrainz แล้ว</value></data>
   <data name="ToastListenBrainzDisconnected" xml:space="preserve"><value>ยกเลิกการเชื่อมต่อ ListenBrainz แล้ว</value></data>
   <data name="ToastAmllTtmlDbBaseUrlSaved" xml:space="preserve"><value>บันทึก URL ฐานของ amll-ttml-db แล้ว</value></data>
   <data name="ToastAppleMusicTokenSaved" xml:space="preserve"><value>บันทึกโทเค็น Apple Music แล้ว</value></data>
-  <data name="ToastCacheCleared" xml:space="preserve"><value>ล้างแคชแล้ว</value></data>
+  <data name="ToastCacheCleared" xml:space="preserve"><value>ล้างแคชเนื้อเพลงและภาพปกอัลบั้มแล้ว</value></data>
+  <data name="ToastDiagnosticsExported" xml:space="preserve"><value>ส่งออกข้อมูลวินิจฉัยแล้ว</value></data>
+  <data name="UnhandledExceptionToastTitle" xml:space="preserve"><value>ข้อผิดพลาดที่ไม่ได้จัดการในเธรด UI</value></data>
+  <data name="UnhandledExceptionToastMessage" xml:space="preserve"><value>บันทึกรายละเอียดแล้ว คุณสามารถส่งออกข้อมูลวินิจฉัยได้ที่ การตั้งค่า → เกี่ยวกับ เพื่อรายงาน</value></data>
   <data name="ToastAlbumArtProvidersSynced" xml:space="preserve"><value>ซิงก์แหล่งปกอัลบั้มกับแหล่งเล่นทั้งหมดแล้ว</value></data>
   <data name="ToastLyricsProvidersSynced" xml:space="preserve"><value>ซิงก์แหล่งเนื้อเพลงกับแหล่งเล่นทั้งหมดแล้ว</value></data>
   <data name="MediaFieldCorrectionImportInvalid" xml:space="preserve"><value>ไฟล์กฎที่นำเข้าไม่ถูกต้อง</value></data>

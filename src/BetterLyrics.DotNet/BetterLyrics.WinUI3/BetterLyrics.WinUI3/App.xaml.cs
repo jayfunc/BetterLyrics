@@ -1,4 +1,5 @@
 using BetterLyrics.Core.Enums;
+using BetterLyrics.Core.Helpers;
 using BetterLyrics.Core.Interfaces.Providers;
 using BetterLyrics.Core.Interfaces.Services;
 using BetterLyrics.Core.Models.Settings;
@@ -26,6 +27,7 @@ public partial class App : Application
     private readonly ILogger<App> _logger;
     private SimpleSplashScreen? _splashScreen;
     private Window? m_window;
+    private static int _unhandledExceptionToastShown;
 
     public App()
     {
@@ -210,6 +212,23 @@ public partial class App : Application
         var migrationService = Ioc.Default.GetRequiredService<IDatabaseMigrationService>();
         await migrationService.MigrateAllAsync();
 
+        // 后台清理过期缓存
+        _ = Task.Run(async () =>
+        {
+            try
+            {
+                await Ioc.Default.GetRequiredService<ILyricsCacheService>().PruneAsync();
+                var prunedAlbumArt = CacheMaintenanceHelper.PruneAlbumArtCaches();
+                if (prunedAlbumArt > 0)
+                    Ioc.Default.GetRequiredService<ILogger<App>>().LogInformation(
+                        "Pruned {Count} expired album art cache files.", prunedAlbumArt);
+            }
+            catch (Exception ex)
+            {
+                Ioc.Default.GetRequiredService<ILogger<App>>().LogWarning(ex, "Failed to prune caches.");
+            }
+        });
+
         var songSearchMapService = Ioc.Default.GetRequiredService<ISongSearchMapService>();
         var obsoleteSongSearchMap = settingsService.AppSettings.MappedSongSearchQueries;
         if (obsoleteSongSearchMap.Count > 0)
@@ -346,6 +365,27 @@ public partial class App : Application
     {
         _logger.LogError(e.Exception, "App_UnhandledException");
         e.Handled = true;
+        ShowUnhandledExceptionToast();
+    }
+
+    private static void ShowUnhandledExceptionToast()
+    {
+        if (Interlocked.Exchange(ref _unhandledExceptionToastShown, 1) == 1) return;
+
+        try
+        {
+            var localizationService = Ioc.Default.GetService<ILocalizationService>();
+            var toastProvider = Ioc.Default.GetService<IGlobalToastProvider>();
+            if (localizationService == null || toastProvider == null) return;
+
+            toastProvider.Show("UnhandledExceptionToastTitle",
+                localizationService.GetLocalizedString("UnhandledExceptionToastMessage"),
+                MessageSeverity.Warning, TimeSpan.FromSeconds(6));
+        }
+        catch
+        {
+            // 诊断提示失败不应影响应用继续运行
+        }
     }
 
     private void CurrentDomain_FirstChanceException(object? sender,

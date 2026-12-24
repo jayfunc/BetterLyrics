@@ -82,7 +82,7 @@ public partial class PluginManagerControlViewModel : ObservableObject, ITransien
         catch (Exception ex)
         {
             _logger.LogError(ex, "Failed to install plugin from {Path}.", filePath);
-            _globalToastProvider.Show("Error", ex.Message, MessageSeverity.Error);
+            _globalToastProvider.Show("PluginInstallFailed", ex.Message, MessageSeverity.Error);
         }
     }
 
@@ -101,7 +101,7 @@ public partial class PluginManagerControlViewModel : ObservableObject, ITransien
         catch (Exception ex)
         {
             _logger.LogError(ex, "Failed to uninstall plugin {PluginId}.", plugin.Id);
-            _globalToastProvider.Show("Error", ex.Message, MessageSeverity.Error);
+            _globalToastProvider.Show("PluginUninstallFailed", ex.Message, MessageSeverity.Error);
         }
     }
 }

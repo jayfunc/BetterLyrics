@@ -50,6 +50,7 @@ public partial class DatabaseService : IDatabaseService, IDisposable
         try
         {
             database = new LiteDatabase(path);
+            DatabaseSchemaHelper.EnsureVersion(database, _logger);
             return database;
         }
         catch (Exception ex)

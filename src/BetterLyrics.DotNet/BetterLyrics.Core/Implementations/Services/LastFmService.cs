@@ -196,7 +196,7 @@ public class LastFmService : ILastFmService
                 if (resp != null && resp.Accepted == 0)
                 {
                     _logger.LogWarning("Last.fm scrobble was not accepted. Ignored: {Ignored}.", resp.Ignored);
-                    _globalToastProvider.Show("Error", resp.Ignored > 0 ? "Scrobble ignored" : "Scrobble failed", MessageSeverity.Error);
+                    _globalToastProvider.Show(resp.Ignored > 0 ? "LastFmScrobbleIgnored" : "LastFmScrobbleFailed", null, MessageSeverity.Error);
                 }
                 else
                 {
@@ -207,7 +207,7 @@ public class LastFmService : ILastFmService
             {
                 _logger.LogError(ex, "Failed to scrobble to Last.fm: {Title} - {Artist}.", mappedTitle,
                     mappedArtist);
-                _globalToastProvider.Show("Error", ex.Message, MessageSeverity.Error);
+                _globalToastProvider.Show("LastFmScrobbleFailed", ex.Message, MessageSeverity.Error);
             }
         }
         else
@@ -230,7 +230,7 @@ public class LastFmService : ILastFmService
                 {
                     _logger.LogWarning("Failed to update Last.fm now playing: {Title} - {Artist}.", mappedTitle,
                         mappedArtist);
-                    _globalToastProvider.Show("Error", "Update now playing failed", MessageSeverity.Error);
+                    _globalToastProvider.Show("LastFmNowPlayingFailed", null, MessageSeverity.Error);
                 }
                 else
                 {
@@ -241,7 +241,7 @@ public class LastFmService : ILastFmService
             {
                 _logger.LogError(ex, "Failed to update Last.fm now playing: {Title} - {Artist}.", mappedTitle,
                     mappedArtist);
-                _globalToastProvider.Show("Error", ex.Message, MessageSeverity.Error);
+                _globalToastProvider.Show("LastFmNowPlayingFailed", ex.Message, MessageSeverity.Error);
             }
         }
     }
@@ -321,7 +321,7 @@ public class LastFmService : ILastFmService
             catch (Exception ex)
             {
                 _logger.LogWarning(ex, "Failed to load Last.fm user information; treating the session as unavailable.");
-                _globalToastProvider.Show("Error", ex.Message, MessageSeverity.Error);
+                _globalToastProvider.Show("LastFmUserInfoFailed", ex.Message, MessageSeverity.Error);
                 User = null;
             }
         }

@@ -81,6 +81,8 @@ public static class PathHelper
     public static string PlaybackStateLiteDbPath => Path.Combine(LocalFolderPath, "playback-state.litedb");
     public static string LyricsOffsetLiteDbPath => Path.Combine(LocalFolderPath, "lyrics-offset.litedb");
 
+    public static string ImportBackupDirectory => Path.Combine(CacheFolderPath, "import-backup");
+
     public static string PluginsDirectory => Path.Combine(LocalFolderPath, "plugins");
     public static string PendingPluginsDirectory => Path.Combine(LocalFolderPath, "plugins-pending");
 

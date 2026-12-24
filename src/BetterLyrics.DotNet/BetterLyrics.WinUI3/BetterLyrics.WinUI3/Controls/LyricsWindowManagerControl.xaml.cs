@@ -160,7 +160,7 @@ public sealed partial class LyricsWindowManagerControl : BaseUserControl
         }
         catch (Exception ex)
         {
-            _globalToastProvider.Show("Error", ex.Message, MessageSeverity.Error);
+            _globalToastProvider.Show("OpenFolderFailed", ex.Message, MessageSeverity.Error);
         }
     }
 

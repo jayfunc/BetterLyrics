@@ -42,6 +42,15 @@ public class OverlayInputTracker
         OnInteractiveAreaExited?.Invoke();
     }
 
+    /// <summary>
+    /// 停止检测时复位悬停状态，保留已注册的控件与回调，便于下次 Start 后继续工作
+    /// </summary>
+    public void Reset()
+    {
+        _wasOverControl = false;
+        OnInteractiveAreaExited?.Invoke();
+    }
+
     public void Poll(POINT mousePoint)
     {
         var isOverAnyControl = false;

@@ -164,7 +164,7 @@
   <data name="AppUpdateServiceUpdateAvailable" xml:space="preserve"><value>Có bản cập nhật</value></data>
   <data name="Cancel" xml:space="preserve"><value>Hủy</value></data>
   <data name="ClearCacheConfirmTitle" xml:space="preserve"><value>Xóa tệp bộ nhớ đệm?</value></data>
-  <data name="ClearCacheConfirmDescription" xml:space="preserve"><value>Toàn bộ bộ nhớ đệm lời bài hát, ảnh bìa album và tệp nhật ký sẽ bị xóa. Hành động này không thể hoàn tác.</value></data>
+  <data name="ClearCacheConfirmDescription" xml:space="preserve"><value>Tất cả bộ nhớ đệm lời bài hát và ảnh bìa sẽ bị xóa. Các tệp nhật ký được giữ lại. Hành động này không thể hoàn tác.</value></data>
   <data name="Column" xml:space="preserve"><value>Cột</value></data>
   <data name="Confirm" xml:space="preserve"><value>Xác nhận</value></data>
   <data name="Copy.Content" xml:space="preserve"><value>Sao chép</value></data>
@@ -175,6 +175,43 @@
   <data name="DesktopMode" xml:space="preserve"><value>Chế độ màn hình nền (trong suốt)</value></data>
   <data name="DockedMode" xml:space="preserve"><value>Chế độ neo</value></data>
   <data name="Error" xml:space="preserve"><value>Lỗi</value></data>
+  <data name="SearchLinkCopied" xml:space="preserve"><value>Đã sao chép liên kết tìm kiếm</value></data>
+  <data name="SettingsLinkCopied" xml:space="preserve"><value>Đã sao chép liên kết cài đặt</value></data>
+  <data name="WallpaperNameCopied" xml:space="preserve"><value>Đã sao chép tên hình nền</value></data>
+  <data name="ShareImageCopied" xml:space="preserve"><value>Đã sao chép ảnh chia sẻ</value></data>
+  <data name="ScreenshotCopied" xml:space="preserve"><value>Đã sao chép ảnh chụp màn hình</value></data>
+  <data name="AlbumArtCopied" xml:space="preserve"><value>Đã sao chép ảnh bìa album</value></data>
+  <data name="LibreTranslateTestSuccess" xml:space="preserve"><value>Kiểm tra máy chủ LibreTranslate thành công</value></data>
+  <data name="LibreTranslateTestFailed" xml:space="preserve"><value>Kiểm tra máy chủ LibreTranslate thất bại</value></data>
+  <data name="LxMusicServerTestSuccess" xml:space="preserve"><value>Kiểm tra máy chủ LX Music thành công</value></data>
+  <data name="LxMusicServerTestFailed" xml:space="preserve"><value>Kiểm tra máy chủ LX Music thất bại</value></data>
+  <data name="MediaManagerInitFailed" xml:space="preserve"><value>Không thể khởi tạo giám sát phiên phương tiện</value></data>
+  <data name="MediaFileOpenFailed" xml:space="preserve"><value>Không thể mở tệp phương tiện</value></data>
+  <data name="LastFmScrobbleFailed" xml:space="preserve"><value>Ghi nhận phát Last.fm thất bại</value></data>
+  <data name="LastFmScrobbleIgnored" xml:space="preserve"><value>Last.fm đã bỏ qua lần ghi nhận này</value></data>
+  <data name="LastFmNowPlayingFailed" xml:space="preserve"><value>Không thể cập nhật "Đang phát" trên Last.fm</value></data>
+  <data name="LastFmUserInfoFailed" xml:space="preserve"><value>Không thể tải hồ sơ Last.fm</value></data>
+  <data name="ListenBrainzValidationFailed" xml:space="preserve"><value>Xác thực mã thông báo ListenBrainz thất bại</value></data>
+  <data name="ListenBrainzSubmissionFailed" xml:space="preserve"><value>Không thể gửi lượt nghe lên ListenBrainz</value></data>
+  <data name="ListenBrainzRateLimited" xml:space="preserve"><value>Đã đạt giới hạn tốc độ ListenBrainz. Hãy thử lại sau.</value></data>
+  <data name="RestoreSettingsFailed" xml:space="preserve"><value>Không thể khôi phục dữ liệu ứng dụng trước đó</value></data>
+  <data name="ExportSettingsFailed" xml:space="preserve"><value>Không thể xuất dữ liệu ứng dụng</value></data>
+  <data name="ExportDiagnosticsFailed" xml:space="preserve"><value>Không thể xuất chẩn đoán</value></data>
+  <data name="ExportFieldRulesFailed" xml:space="preserve"><value>Không thể xuất quy tắc sửa trường</value></data>
+  <data name="ImportFieldRulesFailed" xml:space="preserve"><value>Không thể nhập quy tắc sửa trường</value></data>
+  <data name="PluginInstallFailed" xml:space="preserve"><value>Không thể cài đặt tiện ích</value></data>
+  <data name="PluginUninstallFailed" xml:space="preserve"><value>Không thể gỡ cài đặt tiện ích</value></data>
+  <data name="PluginActionFailed" xml:space="preserve"><value>Thao tác tiện ích thất bại</value></data>
+  <data name="PluginSettingSaveFailed" xml:space="preserve"><value>Không thể lưu cài đặt tiện ích</value></data>
+  <data name="CopyToClipboardFailed" xml:space="preserve"><value>Không thể sao chép vào bộ nhớ tạm</value></data>
+  <data name="LyricsSaveFailed" xml:space="preserve"><value>Không thể lưu lời bài hát</value></data>
+  <data name="OpenFolderFailed" xml:space="preserve"><value>Không thể mở thư mục</value></data>
+  <data name="OpenPlaybackSourceFailed" xml:space="preserve"><value>Không thể mở nguồn phát</value></data>
+  <data name="PlaybackSourceNotFound" xml:space="preserve"><value>Không tìm thấy ứng dụng nguồn phát</value></data>
+  <data name="ScreenshotFailed" xml:space="preserve"><value>Chụp ảnh màn hình thất bại</value></data>
+  <data name="ShareImageSaveFailed" xml:space="preserve"><value>Không thể lưu ảnh chia sẻ</value></data>
+  <data name="RecordingFailed" xml:space="preserve"><value>Ghi hình thất bại</value></data>
+  <data name="AlbumArtSaveFailed" xml:space="preserve"><value>Không thể lưu ảnh bìa album</value></data>
   <data name="FailToStartLXMusicServer" xml:space="preserve"><value>Không thể kết nối với máy chủ LX Music. Vui lòng vào "Cài đặt – Nguồn phát – LX Music – Máy chủ LX Music" để kiểm tra xem liên kết đã được nhập đúng chưa.</value></data>
   <data name="FileSystemServiceCleaningCache" xml:space="preserve"><value>Đang xóa bộ nhớ đệm...</value></data>
   <data name="FileSystemServiceConnectFailed" xml:space="preserve"><value>Kết nối thất bại</value></data>
@@ -194,6 +231,7 @@
   <data name="HostWindowSettingsButtonToolTip.Content" xml:space="preserve"><value>Cài đặt</value></data>
   <data name="ImportPlaylistSuccessfully" xml:space="preserve"><value>Đã nhập danh sách phát</value></data>
   <data name="ImportSettingsFailed" xml:space="preserve"><value>Nhập dữ liệu ứng dụng thất bại; dữ liệu hiện tại không thay đổi.</value></data>
+  <data name="ImportSettingsInvalidBackup" xml:space="preserve"><value>Tệp đã chọn không phải là bản sao lưu dữ liệu ứng dụng BetterLyrics hợp lệ.</value></data>
   <data name="LastFMAuthFailed" xml:space="preserve"><value>Ủy quyền thất bại, vui lòng thử lại.</value></data>
   <data name="LastFMCredentialsRequired" xml:space="preserve"><value>Cần có API Key và Shared Secret của Last.fm</value></data>
   <data name="LastFMRequestAuthConfirm" xml:space="preserve"><value>Tôi đã hoàn tất ủy quyền</value></data>
@@ -400,7 +438,10 @@
   <data name="LyricsWindowSettingsControlCopyScreenshot.Text" xml:space="preserve"><value>Sao chép ảnh chụp màn hình</value></data>
   <data name="LyricsWindowSettingsControlOpenScreenshotFolder.Text" xml:space="preserve"><value>Mở thư mục ảnh chụp màn hình</value></data>
   <data name="LyricsWindowSettingsControlOpenRecordingsFolder.Text" xml:space="preserve"><value>Mở thư mục bản ghi hình</value></data>
-  <data name="NowPlayingPageOpenAlbumArtFolder.Content" xml:space="preserve"><value>Mở thư mục ảnh bìa album</value></data>
+  
+  <data name="NowPlayingPageSaveAlbumArt.Text" xml:space="preserve"><value>Lưu ảnh bìa album</value></data>
+  <data name="NowPlayingPageCopyAlbumArt.Text" xml:space="preserve"><value>Sao chép ảnh bìa album</value></data>
+  <data name="NowPlayingPageOpenAlbumArtFolder.Text" xml:space="preserve"><value>Mở thư mục ảnh bìa album</value></data>
   <data name="LyricsWindowSettingsControlRecord.Text" xml:space="preserve"><value>Ghi hình</value></data>
   <data name="LyricsWindowSettingsControlStartRecording.Text" xml:space="preserve"><value>Bắt đầu ghi hình</value></data>
   <data name="LyricsWindowSettingsControlStopRecording.Text" xml:space="preserve"><value>Dừng ghi hình</value></data>
@@ -562,7 +603,7 @@
   <data name="SettingsPageLyricsLayer.Header" xml:space="preserve"><value>Lời bài hát</value></data>
   <data name="SettingsPageBlurAmount.Header" xml:space="preserve"><value>Mức độ nhòe</value></data>
   <data name="SettingsPageBottom.Content" xml:space="preserve"><value>Dưới</value></data>
-  <data name="SettingsPageCache.Description" xml:space="preserve"><value>Bao gồm nhật ký, bộ nhớ đệm lời bài hát và bộ nhớ đệm ảnh bìa</value></data>
+  <data name="SettingsPageCache.Description" xml:space="preserve"><value>Bao gồm bộ nhớ đệm lời bài hát, bộ nhớ đệm ảnh bìa và nhật ký; xóa bộ nhớ đệm sẽ xóa bộ nhớ đệm lời bài hát và ảnh bìa nhưng giữ lại nhật ký.</value></data>
   <data name="SettingsPageCache.Header" xml:space="preserve"><value>Bộ nhớ đệm</value></data>
   <data name="SettingsPageCenter.Content" xml:space="preserve"><value>Giữa</value></data>
   <data name="SettingsPageCheckShortcut.Content" xml:space="preserve"><value>Kiểm tra phím tắt</value></data>
@@ -806,7 +847,6 @@
   <data name="SettingsPageScrollTopDuration.Header" xml:space="preserve"><value>Thời lượng dòng trên</value></data>
   <data name="SettingsPageServerTestButton.Content" xml:space="preserve"><value>Kiểm tra máy chủ</value></data>
   <data name="SettingsPageServerTestFailedInfo" xml:space="preserve"><value>Kiểm tra máy chủ thất bại</value></data>
-  <data name="SettingsPageServerTestSuccessInfo" xml:space="preserve"><value>Kiểm tra máy chủ thành công</value></data>
   <data name="SettingsPageSettings.Header" xml:space="preserve"><value>Dữ liệu ứng dụng</value></data>
   <data name="SettingsPageSettings.Description" xml:space="preserve"><value>Cài đặt, cơ sở dữ liệu, plugin và ảnh đã lưu</value></data>
   <data name="SettingsPageSettingsManager.Header" xml:space="preserve"><value>Sao lưu và khôi phục</value></data>
@@ -950,6 +990,9 @@
   <data name="WindowSettingsControlNdiOutput.Description" xml:space="preserve"><value>Chia sẻ cửa sổ lời bài hát qua mạng để điều khiển màn hình và hiển thị trên nhiều máy tính. Cần có runtime NDI® (NDI Tools).</value></data>
   <data name="WindowSettingsControlNdiOutputUnavailable" xml:space="preserve"><value>Không tìm thấy runtime NDI®. Hãy cài NDI Tools hoặc đặt Processing.NDI.Lib.x64.dll cạnh ứng dụng.</value></data>
   <data name="AboutControlNdiTrademark.Text" xml:space="preserve"><value>NDI® là nhãn hiệu đã đăng ký của Vizrt NDI AB.</value></data>
+  <data name="AboutControlDiagnostics.Header" xml:space="preserve"><value>Chẩn đoán</value></data>
+  <data name="AboutControlDiagnostics.Description" xml:space="preserve"><value>Xuất nhật ký, thông tin môi trường và phát lại để giúp báo cáo sự cố. Gói có thể chứa tên bài hát và đường dẫn tệp.</value></data>
+  <data name="AboutControlExportDiagnostics.Content" xml:space="preserve"><value>Xuất chẩn đoán</value></data>
   <data name="WindowSettingsControlTheme.Header" xml:space="preserve"><value>Giao diện cửa sổ</value></data>
   <data name="MusicGalleryPageSongsTab.Content" xml:space="preserve"><value>Bài hát</value></data>
   <data name="MusicGalleryPageAlbumsTab.Content" xml:space="preserve"><value>Album</value></data>
@@ -1252,7 +1295,7 @@
   <data name="SettingsPageFilmDust.Header" xml:space="preserve"><value>Bụi và vết xước</value></data>
   <data name="SettingsPageFilmGateWeave.Header" xml:space="preserve"><value>Rung khung hình</value></data>
   <data name="ImportSettingsConfirmTitle" xml:space="preserve"><value>Nhập dữ liệu ứng dụng?</value></data>
-  <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>Tệp được nhập sẽ ghi đè dữ liệu ứng dụng hiện tại (cài đặt, cơ sở dữ liệu, plugin và ảnh đã lưu) và ứng dụng sẽ khởi động lại. Tiếp tục?</value></data>
+  <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>Tệp được nhập sẽ ghi đè dữ liệu ứng dụng hiện tại (cài đặt, cơ sở dữ liệu, plugin và ảnh đã lưu) và ứng dụng sẽ khởi động lại. Dữ liệu hiện tại được sao lưu trước và tự động khôi phục nếu nhập thất bại. Thông tin đăng nhập (Last.fm, ListenBrainz, v.v.) được lưu riêng và không có trong bản sao lưu. Tiếp tục?</value></data>
   <data name="PluginNonStandardNameConfirmTitle" xml:space="preserve"><value>Tên tiện ích không chuẩn</value></data>
   <data name="PluginNonStandardNameConfirmDescription" xml:space="preserve"><value>ID tiện ích "{0}" không tuân theo quy ước đặt tên bắt buộc "BetterLyrics.Plugins.&lt;Capability&gt;.&lt;Name&gt;". Capability phải là một trong Source, Translation, Transliteration, PostProcessor hoặc AI. Vẫn cài đặt?</value></data>
   <data name="PluginUninstallConfirmTitle" xml:space="preserve"><value>Gỡ cài đặt tiện ích "{0}"?</value></data>
@@ -1279,6 +1322,7 @@
   <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>Thủ công</value></data>
   <data name="LyricsSearchControlSourceAuto.Text" xml:space="preserve"><value>Tự động</value></data>
   <data name="LyricsSearchControlSourcePureMusic.Text" xml:space="preserve"><value>Nhạc không lời</value></data>
+  <data name="LyricsSearchControlSortByMatch.Header" xml:space="preserve"><value>Sắp xếp theo độ khớp</value></data>
   <data name="SettingsPageLyricsSaveConfig.Header" xml:space="preserve"><value>Lưu lời bài hát</value></data>
   <data name="LyricsSearchControlSaveLyrics.Text" xml:space="preserve"><value>Lưu lời bài hát</value></data>
   <data name="LyricsSearchControlRedirectTo.Text" xml:space="preserve"><value>Chuyển hướng đến</value></data>
@@ -1286,7 +1330,6 @@
   <data name="LyricsSearchControlActiveLyricsSummary.Text" xml:space="preserve"><value>Lời bài hát đang áp dụng</value></data>
   <data name="LyricsSaveToastTitle" xml:space="preserve"><value>Đã lưu lời bài hát</value></data>
   <data name="LyricsSaveToastMessage" xml:space="preserve"><value>Nguồn: {0}&#10;Đường dẫn: {1}</value></data>
-  <data name="ToastCopiedToClipboard" xml:space="preserve"><value>Đã sao chép vào bộ nhớ tạm</value></data>
   <data name="ToastShareImageSaved" xml:space="preserve"><value>Đã lưu ảnh chia sẻ</value></data>
   <data name="ToastScreenshotSaved" xml:space="preserve"><value>Đã lưu ảnh chụp màn hình</value></data>
   <data name="ToastAlbumArtSaved" xml:space="preserve"><value>Đã lưu ảnh bìa album</value></data>
@@ -1296,14 +1339,17 @@
   <data name="ToastWindowConfigImported" xml:space="preserve"><value>Đã nhập cấu hình cửa sổ lời bài hát</value></data>
   <data name="ToastLayoutProfileExported" xml:space="preserve"><value>Đã xuất hồ sơ bố cục</value></data>
   <data name="ToastLayoutProfileImported" xml:space="preserve"><value>Đã nhập hồ sơ bố cục</value></data>
-  <data name="ToastSettingsExported" xml:space="preserve"><value>Đã xuất cài đặt</value></data>
+  <data name="ToastSettingsExported" xml:space="preserve"><value>Đã xuất dữ liệu ứng dụng</value></data>
   <data name="ToastMemoryReaderConfigImported" xml:space="preserve"><value>Đã nhập cấu hình trình đọc bộ nhớ</value></data>
   <data name="ToastLastFmCredentialsSaved" xml:space="preserve"><value>Đã lưu thông tin xác thực Last.fm</value></data>
   <data name="ToastListenBrainzConnected" xml:space="preserve"><value>Đã kết nối ListenBrainz</value></data>
   <data name="ToastListenBrainzDisconnected" xml:space="preserve"><value>Đã ngắt kết nối ListenBrainz</value></data>
   <data name="ToastAmllTtmlDbBaseUrlSaved" xml:space="preserve"><value>Đã lưu URL cơ sở amll-ttml-db</value></data>
   <data name="ToastAppleMusicTokenSaved" xml:space="preserve"><value>Đã lưu mã thông báo Apple Music</value></data>
-  <data name="ToastCacheCleared" xml:space="preserve"><value>Đã xóa bộ nhớ đệm</value></data>
+  <data name="ToastCacheCleared" xml:space="preserve"><value>Đã xóa bộ nhớ đệm lời bài hát và ảnh bìa</value></data>
+  <data name="ToastDiagnosticsExported" xml:space="preserve"><value>Đã xuất chẩn đoán</value></data>
+  <data name="UnhandledExceptionToastTitle" xml:space="preserve"><value>Lỗi chưa được xử lý trên luồng UI</value></data>
+  <data name="UnhandledExceptionToastMessage" xml:space="preserve"><value>Chi tiết đã được ghi vào nhật ký. Bạn có thể xuất chẩn đoán từ Cài đặt → Giới thiệu để báo cáo.</value></data>
   <data name="ToastAlbumArtProvidersSynced" xml:space="preserve"><value>Đã đồng bộ nguồn ảnh bìa album với tất cả nguồn phát</value></data>
   <data name="ToastLyricsProvidersSynced" xml:space="preserve"><value>Đã đồng bộ nguồn lời bài hát với tất cả nguồn phát</value></data>
   <data name="MediaFieldCorrectionImportInvalid" xml:space="preserve"><value>Tệp quy tắc đã nhập không hợp lệ</value></data>

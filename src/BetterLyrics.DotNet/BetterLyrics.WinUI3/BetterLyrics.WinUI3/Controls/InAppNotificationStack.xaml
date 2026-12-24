@@ -10,11 +10,7 @@
     x:Name="RootControl"
     mc:Ignorable="d">
 
-    <Grid
-        Width="400"
-        Margin="24"
-        PointerEntered="OnPointerEntered"
-        PointerExited="OnPointerExited">
+    <Grid Width="400" Margin="24">
 
         <ItemsControl ItemsSource="{x:Bind Notifications}">
             <ItemsControl.ItemsPanel>
@@ -53,6 +49,36 @@
                             <Grid.Shadow>
                                 <ThemeShadow />
                             </Grid.Shadow>
+                        </Grid>
+
+                        <Border
+                            x:Name="HoverBorder"
+                            BorderBrush="{ThemeResource AccentFillColorDefaultBrush}"
+                            BorderThickness="1"
+                            CornerRadius="{StaticResource ControlCornerRadius}"
+                            IsHitTestVisible="False"
+                            Opacity="0" />
+
+                        <Grid
+                            x:Name="ProgressRoot"
+                            Height="2"
+                            Margin="2,0"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Bottom"
+                            CornerRadius="{StaticResource ControlCornerRadius}"
+                            IsHitTestVisible="False">
+                            <Border
+                                x:Name="ProgressTrack"
+                                Background="{ThemeResource AccentFillColorDefaultBrush}"
+                                Opacity="0.28" />
+                            <Border
+                                x:Name="ProgressFill"
+                                Background="{ThemeResource AccentFillColorDefaultBrush}"
+                                RenderTransformOrigin="0,0.5">
+                                <Border.RenderTransform>
+                                    <ScaleTransform x:Name="ProgressScale" />
+                                </Border.RenderTransform>
+                            </Border>
                         </Grid>
 
                     </Grid>

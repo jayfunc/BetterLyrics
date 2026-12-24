@@ -41,7 +41,7 @@ public sealed class LyricsWindowScreenshotService : ILyricsWindowScreenshotServi
         }
         catch (Exception ex)
         {
-            _toastProvider.Show("Error", ex.Message, MessageSeverity.Error);
+            _toastProvider.Show("ScreenshotFailed", ex.Message, MessageSeverity.Error);
             return;
         }
 

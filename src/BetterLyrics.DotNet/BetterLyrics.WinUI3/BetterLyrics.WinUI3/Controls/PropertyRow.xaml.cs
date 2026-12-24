@@ -94,7 +94,7 @@ public sealed partial class PropertyRow : UserControl
         }
         catch (Exception ex)
         {
-            _globalToastProvider.Show("Error", ex.Message, MessageSeverity.Error);
+            _globalToastProvider.Show("CopyToClipboardFailed", ex.Message, MessageSeverity.Error);
             return;
         }
 

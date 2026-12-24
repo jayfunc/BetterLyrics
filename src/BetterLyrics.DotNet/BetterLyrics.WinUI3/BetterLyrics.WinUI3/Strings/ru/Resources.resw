@@ -164,7 +164,7 @@
   <data name="AppUpdateServiceUpdateAvailable" xml:space="preserve"><value>Доступно обновление</value></data>
   <data name="Cancel" xml:space="preserve"><value>Отмена</value></data>
   <data name="ClearCacheConfirmTitle" xml:space="preserve"><value>Очистить файлы кэша?</value></data>
-  <data name="ClearCacheConfirmDescription" xml:space="preserve"><value>Будут удалены кэш текстов песен, кэш обложек альбомов и файлы журналов. Это действие нельзя отменить.</value></data>
+  <data name="ClearCacheConfirmDescription" xml:space="preserve"><value>Будут удалены кэш текстов песен и кэш обложек альбомов. Файлы журналов сохраняются. Это действие нельзя отменить.</value></data>
   <data name="Column" xml:space="preserve"><value>Столбец</value></data>
   <data name="Confirm" xml:space="preserve"><value>Подтвердить</value></data>
   <data name="Copy.Content" xml:space="preserve"><value>Копировать</value></data>
@@ -175,6 +175,43 @@
   <data name="DesktopMode" xml:space="preserve"><value>Режим рабочего стола (прозрачный)</value></data>
   <data name="DockedMode" xml:space="preserve"><value>Режим прикрепления</value></data>
   <data name="Error" xml:space="preserve"><value>Ошибка</value></data>
+  <data name="SearchLinkCopied" xml:space="preserve"><value>Ссылка на поиск скопирована</value></data>
+  <data name="SettingsLinkCopied" xml:space="preserve"><value>Ссылка на настройки скопирована</value></data>
+  <data name="WallpaperNameCopied" xml:space="preserve"><value>Название обоев скопировано</value></data>
+  <data name="ShareImageCopied" xml:space="preserve"><value>Изображение для публикации скопировано</value></data>
+  <data name="ScreenshotCopied" xml:space="preserve"><value>Снимок экрана скопирован</value></data>
+  <data name="AlbumArtCopied" xml:space="preserve"><value>Обложка альбома скопирована</value></data>
+  <data name="LibreTranslateTestSuccess" xml:space="preserve"><value>Проверка сервера LibreTranslate пройдена</value></data>
+  <data name="LibreTranslateTestFailed" xml:space="preserve"><value>Проверка сервера LibreTranslate не пройдена</value></data>
+  <data name="LxMusicServerTestSuccess" xml:space="preserve"><value>Проверка сервера LX Music пройдена</value></data>
+  <data name="LxMusicServerTestFailed" xml:space="preserve"><value>Проверка сервера LX Music не пройдена</value></data>
+  <data name="MediaManagerInitFailed" xml:space="preserve"><value>Не удалось инициализировать отслеживание медиасеансов</value></data>
+  <data name="MediaFileOpenFailed" xml:space="preserve"><value>Не удалось открыть медиафайл</value></data>
+  <data name="LastFmScrobbleFailed" xml:space="preserve"><value>Не удалось отправить скроббл в Last.fm</value></data>
+  <data name="LastFmScrobbleIgnored" xml:space="preserve"><value>Last.fm проигнорировал этот скроббл</value></data>
+  <data name="LastFmNowPlayingFailed" xml:space="preserve"><value>Не удалось обновить «Сейчас играет» в Last.fm</value></data>
+  <data name="LastFmUserInfoFailed" xml:space="preserve"><value>Не удалось загрузить профиль Last.fm</value></data>
+  <data name="ListenBrainzValidationFailed" xml:space="preserve"><value>Не удалось проверить токен ListenBrainz</value></data>
+  <data name="ListenBrainzSubmissionFailed" xml:space="preserve"><value>Не удалось отправить прослушивание в ListenBrainz</value></data>
+  <data name="ListenBrainzRateLimited" xml:space="preserve"><value>Достигнут лимит запросов ListenBrainz. Повторите позже.</value></data>
+  <data name="RestoreSettingsFailed" xml:space="preserve"><value>Не удалось восстановить предыдущие данные приложения</value></data>
+  <data name="ExportSettingsFailed" xml:space="preserve"><value>Не удалось экспортировать данные приложения</value></data>
+  <data name="ExportDiagnosticsFailed" xml:space="preserve"><value>Не удалось экспортировать диагностику</value></data>
+  <data name="ExportFieldRulesFailed" xml:space="preserve"><value>Не удалось экспортировать правила исправления полей</value></data>
+  <data name="ImportFieldRulesFailed" xml:space="preserve"><value>Не удалось импортировать правила исправления полей</value></data>
+  <data name="PluginInstallFailed" xml:space="preserve"><value>Не удалось установить плагин</value></data>
+  <data name="PluginUninstallFailed" xml:space="preserve"><value>Не удалось удалить плагин</value></data>
+  <data name="PluginActionFailed" xml:space="preserve"><value>Ошибка действия плагина</value></data>
+  <data name="PluginSettingSaveFailed" xml:space="preserve"><value>Не удалось сохранить настройку плагина</value></data>
+  <data name="CopyToClipboardFailed" xml:space="preserve"><value>Не удалось скопировать в буфер обмена</value></data>
+  <data name="LyricsSaveFailed" xml:space="preserve"><value>Не удалось сохранить текст песни</value></data>
+  <data name="OpenFolderFailed" xml:space="preserve"><value>Не удалось открыть папку</value></data>
+  <data name="OpenPlaybackSourceFailed" xml:space="preserve"><value>Не удалось открыть источник воспроизведения</value></data>
+  <data name="PlaybackSourceNotFound" xml:space="preserve"><value>Не найдено приложение-источник воспроизведения</value></data>
+  <data name="ScreenshotFailed" xml:space="preserve"><value>Не удалось сделать снимок экрана</value></data>
+  <data name="ShareImageSaveFailed" xml:space="preserve"><value>Не удалось сохранить изображение для публикации</value></data>
+  <data name="RecordingFailed" xml:space="preserve"><value>Ошибка записи</value></data>
+  <data name="AlbumArtSaveFailed" xml:space="preserve"><value>Не удалось сохранить обложку альбома</value></data>
   <data name="FailToStartLXMusicServer" xml:space="preserve"><value>Не удалось подключиться к серверу LX Music. Проверьте в разделе «Параметры – Источник воспроизведения – LX Music – Сервер LX Music», правильно ли указана ссылка.</value></data>
   <data name="FileSystemServiceCleaningCache" xml:space="preserve"><value>Очистка кэша...</value></data>
   <data name="FileSystemServiceConnectFailed" xml:space="preserve"><value>Не удалось подключиться</value></data>
@@ -194,6 +231,7 @@
   <data name="HostWindowSettingsButtonToolTip.Content" xml:space="preserve"><value>Параметры</value></data>
   <data name="ImportPlaylistSuccessfully" xml:space="preserve"><value>Плейлист импортирован</value></data>
   <data name="ImportSettingsFailed" xml:space="preserve"><value>Не удалось импортировать данные приложения; текущие данные не изменены.</value></data>
+  <data name="ImportSettingsInvalidBackup" xml:space="preserve"><value>Выбранный файл не является корректной резервной копией данных приложения BetterLyrics.</value></data>
   <data name="LastFMAuthFailed" xml:space="preserve"><value>Не удалось авторизоваться. Повторите попытку.</value></data>
   <data name="LastFMCredentialsRequired" xml:space="preserve"><value>Требуются ключ API и общий секрет Last.fm</value></data>
   <data name="LastFMRequestAuthConfirm" xml:space="preserve"><value>Авторизация завершена</value></data>
@@ -400,7 +438,10 @@
   <data name="LyricsWindowSettingsControlCopyScreenshot.Text" xml:space="preserve"><value>Копировать снимок экрана</value></data>
   <data name="LyricsWindowSettingsControlOpenScreenshotFolder.Text" xml:space="preserve"><value>Открыть папку снимков экрана</value></data>
   <data name="LyricsWindowSettingsControlOpenRecordingsFolder.Text" xml:space="preserve"><value>Открыть папку записей</value></data>
-  <data name="NowPlayingPageOpenAlbumArtFolder.Content" xml:space="preserve"><value>Открыть папку обложек</value></data>
+  
+  <data name="NowPlayingPageSaveAlbumArt.Text" xml:space="preserve"><value>Сохранить обложку альбома</value></data>
+  <data name="NowPlayingPageCopyAlbumArt.Text" xml:space="preserve"><value>Скопировать обложку альбома</value></data>
+  <data name="NowPlayingPageOpenAlbumArtFolder.Text" xml:space="preserve"><value>Открыть папку обложек</value></data>
   <data name="LyricsWindowSettingsControlRecord.Text" xml:space="preserve"><value>Запись</value></data>
   <data name="LyricsWindowSettingsControlStartRecording.Text" xml:space="preserve"><value>Начать запись</value></data>
   <data name="LyricsWindowSettingsControlStopRecording.Text" xml:space="preserve"><value>Остановить запись</value></data>
@@ -562,7 +603,7 @@
   <data name="SettingsPageLyricsLayer.Header" xml:space="preserve"><value>Текст песни</value></data>
   <data name="SettingsPageBlurAmount.Header" xml:space="preserve"><value>Интенсивность размытия</value></data>
   <data name="SettingsPageBottom.Content" xml:space="preserve"><value>Снизу</value></data>
-  <data name="SettingsPageCache.Description" xml:space="preserve"><value>Включает журналы, кэш текстов и кэш обложек</value></data>
+  <data name="SettingsPageCache.Description" xml:space="preserve"><value>Включает кэш текстов, кэш обложек и журналы; очистка кэша удаляет кэш текстов и обложек, сохраняя журналы.</value></data>
   <data name="SettingsPageCache.Header" xml:space="preserve"><value>Кэш</value></data>
   <data name="SettingsPageCenter.Content" xml:space="preserve"><value>По центру</value></data>
   <data name="SettingsPageCheckShortcut.Content" xml:space="preserve"><value>Проверить сочетание клавиш</value></data>
@@ -806,7 +847,6 @@
   <data name="SettingsPageScrollTopDuration.Header" xml:space="preserve"><value>Длительность верхней строки</value></data>
   <data name="SettingsPageServerTestButton.Content" xml:space="preserve"><value>Проверить сервер</value></data>
   <data name="SettingsPageServerTestFailedInfo" xml:space="preserve"><value>Проверка сервера не удалась</value></data>
-  <data name="SettingsPageServerTestSuccessInfo" xml:space="preserve"><value>Проверка сервера выполнена успешно</value></data>
   <data name="SettingsPageSettings.Header" xml:space="preserve"><value>Данные приложения</value></data>
   <data name="SettingsPageSettings.Description" xml:space="preserve"><value>Параметры, базы данных, плагины и сохранённые записи</value></data>
   <data name="SettingsPageSettingsManager.Header" xml:space="preserve"><value>Резервное копирование и восстановление</value></data>
@@ -950,6 +990,9 @@
   <data name="WindowSettingsControlNdiOutput.Description" xml:space="preserve"><value>Транслируйте окно текста по сети для управления экранами и работы с несколькими ПК. Требуется среда выполнения NDI® (NDI Tools).</value></data>
   <data name="WindowSettingsControlNdiOutputUnavailable" xml:space="preserve"><value>Среда выполнения NDI® не найдена. Установите NDI Tools или поместите Processing.NDI.Lib.x64.dll рядом с приложением.</value></data>
   <data name="AboutControlNdiTrademark.Text" xml:space="preserve"><value>NDI® — зарегистрированный товарный знак Vizrt NDI AB.</value></data>
+  <data name="AboutControlDiagnostics.Header" xml:space="preserve"><value>Диагностика</value></data>
+  <data name="AboutControlDiagnostics.Description" xml:space="preserve"><value>Экспортирует журналы, сведения о среде и воспроизведении для помощи в сообщении о проблемах. Пакет может содержать названия песен и пути к файлам.</value></data>
+  <data name="AboutControlExportDiagnostics.Content" xml:space="preserve"><value>Экспортировать диагностику</value></data>
   <data name="WindowSettingsControlTheme.Header" xml:space="preserve"><value>Тема окна</value></data>
   <data name="MusicGalleryPageSongsTab.Content" xml:space="preserve"><value>Песни</value></data>
   <data name="MusicGalleryPageAlbumsTab.Content" xml:space="preserve"><value>Альбомы</value></data>
@@ -1252,7 +1295,7 @@
   <data name="SettingsPageFilmDust.Header" xml:space="preserve"><value>Пыль и царапины</value></data>
   <data name="SettingsPageFilmGateWeave.Header" xml:space="preserve"><value>Дрожание кадра</value></data>
   <data name="ImportSettingsConfirmTitle" xml:space="preserve"><value>Импортировать данные приложения?</value></data>
-  <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>Импортированный файл заменит текущие данные приложения (параметры, базы данных, плагины и сохранённые записи), после чего приложение перезапустится. Продолжить?</value></data>
+  <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>Импортированный файл заменит текущие данные приложения (параметры, базы данных, плагины и сохранённые записи), после чего приложение перезапустится. Текущие данные сначала резервируются и автоматически восстанавливаются, если импорт не удался. Учётные данные (Last.fm, ListenBrainz и т. д.) хранятся отдельно и в резервные копии не входят. Продолжить?</value></data>
   <data name="PluginNonStandardNameConfirmTitle" xml:space="preserve"><value>Нестандартное имя плагина</value></data>
   <data name="PluginNonStandardNameConfirmDescription" xml:space="preserve"><value>Идентификатор плагина «{0}» не соответствует обязательному соглашению об именовании «BetterLyrics.Plugins.&lt;Capability&gt;.&lt;Name&gt;». Capability должен быть одним из: Source, Translation, Transliteration, PostProcessor или AI. Всё равно установить?</value></data>
   <data name="PluginUninstallConfirmTitle" xml:space="preserve"><value>Удалить плагин «{0}»?</value></data>
@@ -1279,6 +1322,7 @@
   <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>Вручную</value></data>
   <data name="LyricsSearchControlSourceAuto.Text" xml:space="preserve"><value>Автоматически</value></data>
   <data name="LyricsSearchControlSourcePureMusic.Text" xml:space="preserve"><value>Инструментальная композиция</value></data>
+  <data name="LyricsSearchControlSortByMatch.Header" xml:space="preserve"><value>Сортировать по совпадению</value></data>
   <data name="SettingsPageLyricsSaveConfig.Header" xml:space="preserve"><value>Сохранение текста</value></data>
   <data name="LyricsSearchControlSaveLyrics.Text" xml:space="preserve"><value>Сохранить текст</value></data>
   <data name="LyricsSearchControlRedirectTo.Text" xml:space="preserve"><value>Перенаправить в</value></data>
@@ -1286,7 +1330,6 @@
   <data name="LyricsSearchControlActiveLyricsSummary.Text" xml:space="preserve"><value>Активный текст</value></data>
   <data name="LyricsSaveToastTitle" xml:space="preserve"><value>Текст сохранён</value></data>
   <data name="LyricsSaveToastMessage" xml:space="preserve"><value>Источник: {0}&#10;Путь: {1}</value></data>
-  <data name="ToastCopiedToClipboard" xml:space="preserve"><value>Скопировано в буфер обмена</value></data>
   <data name="ToastShareImageSaved" xml:space="preserve"><value>Изображение для публикации сохранено</value></data>
   <data name="ToastScreenshotSaved" xml:space="preserve"><value>Снимок экрана сохранён</value></data>
   <data name="ToastAlbumArtSaved" xml:space="preserve"><value>Обложка альбома сохранена</value></data>
@@ -1296,14 +1339,17 @@
   <data name="ToastWindowConfigImported" xml:space="preserve"><value>Настройки окна текста импортированы</value></data>
   <data name="ToastLayoutProfileExported" xml:space="preserve"><value>Профиль макета экспортирован</value></data>
   <data name="ToastLayoutProfileImported" xml:space="preserve"><value>Профиль макета импортирован</value></data>
-  <data name="ToastSettingsExported" xml:space="preserve"><value>Настройки экспортированы</value></data>
+  <data name="ToastSettingsExported" xml:space="preserve"><value>Данные приложения экспортированы</value></data>
   <data name="ToastMemoryReaderConfigImported" xml:space="preserve"><value>Конфигурация чтения памяти импортирована</value></data>
   <data name="ToastLastFmCredentialsSaved" xml:space="preserve"><value>Учётные данные Last.fm сохранены</value></data>
   <data name="ToastListenBrainzConnected" xml:space="preserve"><value>Подключено к ListenBrainz</value></data>
   <data name="ToastListenBrainzDisconnected" xml:space="preserve"><value>Отключено от ListenBrainz</value></data>
   <data name="ToastAmllTtmlDbBaseUrlSaved" xml:space="preserve"><value>Базовый URL amll-ttml-db сохранён</value></data>
   <data name="ToastAppleMusicTokenSaved" xml:space="preserve"><value>Токен Apple Music сохранён</value></data>
-  <data name="ToastCacheCleared" xml:space="preserve"><value>Кэш очищен</value></data>
+  <data name="ToastCacheCleared" xml:space="preserve"><value>Кэш текстов и обложек очищен</value></data>
+  <data name="ToastDiagnosticsExported" xml:space="preserve"><value>Диагностика экспортирована</value></data>
+  <data name="UnhandledExceptionToastTitle" xml:space="preserve"><value>Необработанная ошибка в потоке UI</value></data>
+  <data name="UnhandledExceptionToastMessage" xml:space="preserve"><value>Подробности записаны в журнал. Экспортируйте диагностику в разделе Параметры → О программе, чтобы сообщить о ней.</value></data>
   <data name="ToastAlbumArtProvidersSynced" xml:space="preserve"><value>Источники обложек альбомов синхронизированы со всеми источниками воспроизведения</value></data>
   <data name="ToastLyricsProvidersSynced" xml:space="preserve"><value>Источники текстов синхронизированы со всеми источниками воспроизведения</value></data>
   <data name="MediaFieldCorrectionImportInvalid" xml:space="preserve"><value>Импортированный файл правил недействителен</value></data>

@@ -1,5 +1,6 @@
 using BetterLyrics.Core.Enums;
 using BetterLyrics.Core.Extensions;
+using BetterLyrics.Core.Helpers;
 using BetterLyrics.Core.Interfaces.Providers;
 using BetterLyrics.Core.Interfaces.Services;
 using BetterLyrics.Core.Interfaces.ViewModels;
@@ -43,6 +44,7 @@ public partial class LyricsSearchControlViewModel : ObservableRecipient, ISingle
     private LyricsProvider? _savedLyricsProvider;
     private CancellationTokenSource? _sessionSearchCts;
     private readonly Dictionary<LyricsProvider, CancellationTokenSource> _providerSearchCts = [];
+    private readonly List<LyricsProvider> _providerOrder = [];
     private int _searchVersion;
 
     public IGsmtcService GsmtcService { get; set; }
@@ -61,6 +63,8 @@ public partial class LyricsSearchControlViewModel : ObservableRecipient, ISingle
     public partial MappedSongSearchQuery? MappedSongSearchQuery { get; set; }
 
     [ObservableProperty] public partial bool IsSearching { get; set; } = false;
+
+    [ObservableProperty] public partial bool SortByMatchPercentage { get; set; } = false;
 
     [ObservableProperty] public partial int CurrentSongOffsetMs { get; set; }
 
@@ -324,6 +328,8 @@ public partial class LyricsSearchControlViewModel : ObservableRecipient, ISingle
         MappedSongSearchQuery.LyricsSearchProvider = null;
 
         var activeProviders = _lyricsSearchService.GetActiveProviders();
+        _providerOrder.Clear();
+        _providerOrder.AddRange(activeProviders);
         foreach (var provider in activeProviders)
             LyricsSearchResults.Add(new LyricsCacheItem
             {
@@ -461,6 +467,7 @@ public partial class LyricsSearchControlViewModel : ObservableRecipient, ISingle
                 }
 
                 IsSearching = _providerSearchCts.Count > 0;
+                SortLyricsSearchResults();
             });
         });
     }
@@ -530,11 +537,11 @@ public partial class LyricsSearchControlViewModel : ObservableRecipient, ISingle
         {
             await TextCopy.ClipboardService.SetTextAsync(uriString);
 
-            _globalToastProvider.Show("ToastCopiedToClipboard", null, MessageSeverity.Success);
+            _globalToastProvider.Show("SearchLinkCopied", null, MessageSeverity.Success);
         }
         catch (Exception ex)
         {
-            _globalToastProvider.Show("Error", ex.Message, MessageSeverity.Error);
+            _globalToastProvider.Show("CopyToClipboardFailed", ex.Message, MessageSeverity.Error);
         }
     }
 
@@ -554,5 +561,23 @@ public partial class LyricsSearchControlViewModel : ObservableRecipient, ISingle
         if (message.Provider.Provider != GsmtcService.CurrentMediaSourceProviderInfo?.Provider) return;
 
         _appUIThreadProvider.Execute(RefreshLyricsSourceMode);
+    }
+
+    partial void OnSortByMatchPercentageChanged(bool value) => SortLyricsSearchResults();
+
+    private void SortLyricsSearchResults()
+    {
+        if (LyricsSearchResults.Count < 2) return;
+
+        var ordered = SortByMatchPercentage
+            ? LyricsSearchResultSorter.SortByMatch(LyricsSearchResults)
+            : LyricsSearchResultSorter.SortByProviderOrder(LyricsSearchResults, _providerOrder);
+
+        for (var targetIndex = 0; targetIndex < ordered.Count; targetIndex++)
+        {
+            var item = ordered[targetIndex];
+            var currentIndex = LyricsSearchResults.IndexOf(item);
+            if (currentIndex != targetIndex) LyricsSearchResults.Move(currentIndex, targetIndex);
+        }
     }
 }

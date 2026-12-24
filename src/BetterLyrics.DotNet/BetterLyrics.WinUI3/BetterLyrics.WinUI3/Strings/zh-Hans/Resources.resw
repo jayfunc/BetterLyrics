@@ -164,7 +164,7 @@
   <data name="AppUpdateServiceUpdateAvailable" xml:space="preserve"><value>有可用更新</value></data>
   <data name="Cancel" xml:space="preserve"><value>取消</value></data>
   <data name="ClearCacheConfirmTitle" xml:space="preserve"><value>清理缓存文件？</value></data>
-  <data name="ClearCacheConfirmDescription" xml:space="preserve"><value>将删除所有歌词缓存、专辑封面缓存和日志文件，此操作无法撤销。</value></data>
+  <data name="ClearCacheConfirmDescription" xml:space="preserve"><value>将删除所有歌词缓存与专辑封面缓存，日志文件会保留。此操作无法撤销。</value></data>
   <data name="Column" xml:space="preserve"><value>列</value></data>
   <data name="Confirm" xml:space="preserve"><value>确认</value></data>
   <data name="Copy.Content" xml:space="preserve"><value>复制</value></data>
@@ -175,6 +175,43 @@
   <data name="DesktopMode" xml:space="preserve"><value>桌面模式（透明）</value></data>
   <data name="DockedMode" xml:space="preserve"><value>停靠模式</value></data>
   <data name="Error" xml:space="preserve"><value>错误</value></data>
+  <data name="SearchLinkCopied" xml:space="preserve"><value>搜索链接已复制</value></data>
+  <data name="SettingsLinkCopied" xml:space="preserve"><value>设置链接已复制</value></data>
+  <data name="WallpaperNameCopied" xml:space="preserve"><value>壁纸名称已复制</value></data>
+  <data name="ShareImageCopied" xml:space="preserve"><value>分享图已复制</value></data>
+  <data name="ScreenshotCopied" xml:space="preserve"><value>截图已复制</value></data>
+  <data name="AlbumArtCopied" xml:space="preserve"><value>专辑封面已复制</value></data>
+  <data name="LibreTranslateTestSuccess" xml:space="preserve"><value>LibreTranslate 服务器测试成功</value></data>
+  <data name="LibreTranslateTestFailed" xml:space="preserve"><value>LibreTranslate 服务器测试失败</value></data>
+  <data name="LxMusicServerTestSuccess" xml:space="preserve"><value>LX Music 服务器测试成功</value></data>
+  <data name="LxMusicServerTestFailed" xml:space="preserve"><value>LX Music 服务器测试失败</value></data>
+  <data name="MediaManagerInitFailed" xml:space="preserve"><value>媒体会话监听初始化失败</value></data>
+  <data name="MediaFileOpenFailed" xml:space="preserve"><value>打开媒体文件失败</value></data>
+  <data name="LastFmScrobbleFailed" xml:space="preserve"><value>Last.fm 记录播放失败</value></data>
+  <data name="LastFmScrobbleIgnored" xml:space="preserve"><value>Last.fm 忽略了本次播放记录</value></data>
+  <data name="LastFmNowPlayingFailed" xml:space="preserve"><value>更新 Last.fm 正在播放失败</value></data>
+  <data name="LastFmUserInfoFailed" xml:space="preserve"><value>加载 Last.fm 用户信息失败</value></data>
+  <data name="ListenBrainzValidationFailed" xml:space="preserve"><value>ListenBrainz 令牌验证失败</value></data>
+  <data name="ListenBrainzSubmissionFailed" xml:space="preserve"><value>ListenBrainz 播放记录提交失败</value></data>
+  <data name="ListenBrainzRateLimited" xml:space="preserve"><value>ListenBrainz 请求过于频繁，请稍后再试</value></data>
+  <data name="RestoreSettingsFailed" xml:space="preserve"><value>恢复应用数据失败</value></data>
+  <data name="ExportSettingsFailed" xml:space="preserve"><value>导出应用数据失败</value></data>
+  <data name="ExportDiagnosticsFailed" xml:space="preserve"><value>导出诊断包失败</value></data>
+  <data name="ExportFieldRulesFailed" xml:space="preserve"><value>导出字段纠正规则失败</value></data>
+  <data name="ImportFieldRulesFailed" xml:space="preserve"><value>导入字段纠正规则失败</value></data>
+  <data name="PluginInstallFailed" xml:space="preserve"><value>安装插件失败</value></data>
+  <data name="PluginUninstallFailed" xml:space="preserve"><value>卸载插件失败</value></data>
+  <data name="PluginActionFailed" xml:space="preserve"><value>插件操作失败</value></data>
+  <data name="PluginSettingSaveFailed" xml:space="preserve"><value>保存插件设置失败</value></data>
+  <data name="CopyToClipboardFailed" xml:space="preserve"><value>复制到剪贴板失败</value></data>
+  <data name="LyricsSaveFailed" xml:space="preserve"><value>保存歌词失败</value></data>
+  <data name="OpenFolderFailed" xml:space="preserve"><value>打开文件夹失败</value></data>
+  <data name="OpenPlaybackSourceFailed" xml:space="preserve"><value>打开播放源失败</value></data>
+  <data name="PlaybackSourceNotFound" xml:space="preserve"><value>未找到播放源应用</value></data>
+  <data name="ScreenshotFailed" xml:space="preserve"><value>截图失败</value></data>
+  <data name="ShareImageSaveFailed" xml:space="preserve"><value>保存分享图失败</value></data>
+  <data name="RecordingFailed" xml:space="preserve"><value>录制失败</value></data>
+  <data name="AlbumArtSaveFailed" xml:space="preserve"><value>保存专辑封面失败</value></data>
   <data name="FailToStartLXMusicServer" xml:space="preserve"><value>无法连接至 LX Music 服务器。请前往“设置 - 播放源 - LX Music - LX Music 服务器”检查链接是否填写正确。</value></data>
   <data name="FileSystemServiceCleaningCache" xml:space="preserve"><value>正在清理缓存……</value></data>
   <data name="FileSystemServiceConnectFailed" xml:space="preserve"><value>连接失败</value></data>
@@ -194,6 +231,7 @@
   <data name="HostWindowSettingsButtonToolTip.Content" xml:space="preserve"><value>设置</value></data>
   <data name="ImportPlaylistSuccessfully" xml:space="preserve"><value>播放列表导入成功</value></data>
   <data name="ImportSettingsFailed" xml:space="preserve"><value>应用数据导入失败，当前数据保持不变。</value></data>
+  <data name="ImportSettingsInvalidBackup" xml:space="preserve"><value>所选文件不是有效的 BetterLyrics 应用数据备份。</value></data>
   <data name="LastFMAuthFailed" xml:space="preserve"><value>授权失败，请重试。</value></data>
   <data name="LastFMCredentialsRequired" xml:space="preserve"><value>需要填写 Last.fm API Key 与 Shared Secret</value></data>
   <data name="LastFMRequestAuthConfirm" xml:space="preserve"><value>我已完成授权</value></data>
@@ -400,7 +438,10 @@
   <data name="LyricsWindowSettingsControlCopyScreenshot.Text" xml:space="preserve"><value>复制截图</value></data>
   <data name="LyricsWindowSettingsControlOpenScreenshotFolder.Text" xml:space="preserve"><value>打开截图文件夹</value></data>
   <data name="LyricsWindowSettingsControlOpenRecordingsFolder.Text" xml:space="preserve"><value>打开录屏文件夹</value></data>
-  <data name="NowPlayingPageOpenAlbumArtFolder.Content" xml:space="preserve"><value>打开封面文件夹</value></data>
+  
+  <data name="NowPlayingPageSaveAlbumArt.Text" xml:space="preserve"><value>保存专辑封面</value></data>
+  <data name="NowPlayingPageCopyAlbumArt.Text" xml:space="preserve"><value>复制专辑封面</value></data>
+  <data name="NowPlayingPageOpenAlbumArtFolder.Text" xml:space="preserve"><value>打开封面文件夹</value></data>
   <data name="LyricsWindowSettingsControlRecord.Text" xml:space="preserve"><value>录屏</value></data>
   <data name="LyricsWindowSettingsControlStartRecording.Text" xml:space="preserve"><value>开始录制</value></data>
   <data name="LyricsWindowSettingsControlStopRecording.Text" xml:space="preserve"><value>停止录制</value></data>
@@ -562,7 +603,7 @@
   <data name="SettingsPageLyricsLayer.Header" xml:space="preserve"><value>歌词</value></data>
   <data name="SettingsPageBlurAmount.Header" xml:space="preserve"><value>模糊强度</value></data>
   <data name="SettingsPageBottom.Content" xml:space="preserve"><value>底部</value></data>
-  <data name="SettingsPageCache.Description" xml:space="preserve"><value>包含日志、歌词缓存与专辑封面缓存</value></data>
+  <data name="SettingsPageCache.Description" xml:space="preserve"><value>包含歌词缓存、专辑封面缓存与日志；清理缓存会删除歌词缓存与专辑封面缓存，日志会保留。</value></data>
   <data name="SettingsPageCache.Header" xml:space="preserve"><value>缓存</value></data>
   <data name="SettingsPageCenter.Content" xml:space="preserve"><value>居中</value></data>
   <data name="SettingsPageCheckShortcut.Content" xml:space="preserve"><value>检查快捷键</value></data>
@@ -806,7 +847,6 @@
   <data name="SettingsPageScrollTopDuration.Header" xml:space="preserve"><value>首行时长</value></data>
   <data name="SettingsPageServerTestButton.Content" xml:space="preserve"><value>测试服务器</value></data>
   <data name="SettingsPageServerTestFailedInfo" xml:space="preserve"><value>服务器测试失败</value></data>
-  <data name="SettingsPageServerTestSuccessInfo" xml:space="preserve"><value>服务器测试成功</value></data>
   <data name="SettingsPageSettings.Header" xml:space="preserve"><value>应用数据</value></data>
   <data name="SettingsPageSettings.Description" xml:space="preserve"><value>包含设置、数据库、插件与保存的截图/录屏</value></data>
   <data name="SettingsPageSettingsManager.Header" xml:space="preserve"><value>备份与恢复</value></data>
@@ -950,6 +990,9 @@
   <data name="WindowSettingsControlNdiOutput.Description" xml:space="preserve"><value>通过网络输出歌词窗口画面，可用于导播软件和多机协同显示。需要安装 NDI® 运行时（NDI Tools）。</value></data>
   <data name="WindowSettingsControlNdiOutputUnavailable" xml:space="preserve"><value>未找到 NDI® 运行时。请安装 NDI Tools，或将 Processing.NDI.Lib.x64.dll 放到应用目录。</value></data>
   <data name="AboutControlNdiTrademark.Text" xml:space="preserve"><value>NDI® 是 Vizrt NDI AB 的注册商标。</value></data>
+  <data name="AboutControlDiagnostics.Header" xml:space="preserve"><value>诊断</value></data>
+  <data name="AboutControlDiagnostics.Description" xml:space="preserve"><value>导出日志、环境与播放信息以帮助反馈问题。诊断包可能包含歌曲名与文件路径。</value></data>
+  <data name="AboutControlExportDiagnostics.Content" xml:space="preserve"><value>导出诊断包</value></data>
   <data name="WindowSettingsControlTheme.Header" xml:space="preserve"><value>窗口主题</value></data>
   <data name="MusicGalleryPageSongsTab.Content" xml:space="preserve"><value>歌曲</value></data>
   <data name="MusicGalleryPageAlbumsTab.Content" xml:space="preserve"><value>专辑</value></data>
@@ -1252,7 +1295,7 @@
   <data name="SettingsPageFilmDust.Header" xml:space="preserve"><value>灰尘与划痕</value></data>
   <data name="SettingsPageFilmGateWeave.Header" xml:space="preserve"><value>片门晃动</value></data>
   <data name="ImportSettingsConfirmTitle" xml:space="preserve"><value>导入应用数据？</value></data>
-  <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>导入的文件将覆盖当前的应用数据（设置、数据库、插件与已保存的截图/录屏），应用会自动重启。是否继续？</value></data>
+  <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>导入的文件将覆盖当前的应用数据（设置、数据库、插件与已保存的截图/录屏），应用会自动重启。导入前会先备份当前数据，导入失败时自动恢复。登录凭据（Last.fm、ListenBrainz 等）单独保存，不包含在备份中。是否继续？</value></data>
   <data name="PluginNonStandardNameConfirmTitle" xml:space="preserve"><value>非标准插件名称</value></data>
   <data name="PluginNonStandardNameConfirmDescription" xml:space="preserve"><value>插件 ID“{0}”不符合命名规范“BetterLyrics.Plugins.&lt;Capability&gt;.&lt;Name&gt;”。Capability 必须是 Source、Translation、Transliteration、PostProcessor、AI 之一。仍要安装吗？</value></data>
   <data name="PluginUninstallConfirmTitle" xml:space="preserve"><value>卸载插件“{0}”？</value></data>
@@ -1279,6 +1322,7 @@
   <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>手动指定</value></data>
   <data name="LyricsSearchControlSourceAuto.Text" xml:space="preserve"><value>自动获取</value></data>
   <data name="LyricsSearchControlSourcePureMusic.Text" xml:space="preserve"><value>纯音乐</value></data>
+  <data name="LyricsSearchControlSortByMatch.Header" xml:space="preserve"><value>按匹配度排序</value></data>
   <data name="SettingsPageLyricsSaveConfig.Header" xml:space="preserve"><value>歌词保存</value></data>
   <data name="LyricsSearchControlSaveLyrics.Text" xml:space="preserve"><value>保存歌词</value></data>
   <data name="LyricsSearchControlRedirectTo.Text" xml:space="preserve"><value>重定向为</value></data>
@@ -1286,7 +1330,6 @@
   <data name="LyricsSearchControlActiveLyricsSummary.Text" xml:space="preserve"><value>当前生效歌词</value></data>
   <data name="LyricsSaveToastTitle" xml:space="preserve"><value>歌词已保存</value></data>
   <data name="LyricsSaveToastMessage" xml:space="preserve"><value>来源：{0}&#10;路径：{1}</value></data>
-  <data name="ToastCopiedToClipboard" xml:space="preserve"><value>已复制到剪贴板</value></data>
   <data name="ToastShareImageSaved" xml:space="preserve"><value>分享图已保存</value></data>
   <data name="ToastScreenshotSaved" xml:space="preserve"><value>截图已保存</value></data>
   <data name="ToastAlbumArtSaved" xml:space="preserve"><value>专辑封面已保存</value></data>
@@ -1296,14 +1339,17 @@
   <data name="ToastWindowConfigImported" xml:space="preserve"><value>歌词窗口配置已导入</value></data>
   <data name="ToastLayoutProfileExported" xml:space="preserve"><value>布局配置已导出</value></data>
   <data name="ToastLayoutProfileImported" xml:space="preserve"><value>布局配置已导入</value></data>
-  <data name="ToastSettingsExported" xml:space="preserve"><value>设置已导出</value></data>
+  <data name="ToastSettingsExported" xml:space="preserve"><value>应用数据已导出</value></data>
   <data name="ToastMemoryReaderConfigImported" xml:space="preserve"><value>内存读取配置已导入</value></data>
   <data name="ToastLastFmCredentialsSaved" xml:space="preserve"><value>Last.fm 凭据已保存</value></data>
   <data name="ToastListenBrainzConnected" xml:space="preserve"><value>ListenBrainz 已连接</value></data>
   <data name="ToastListenBrainzDisconnected" xml:space="preserve"><value>ListenBrainz 已断开</value></data>
   <data name="ToastAmllTtmlDbBaseUrlSaved" xml:space="preserve"><value>amll-ttml-db 基础 URL 已保存</value></data>
   <data name="ToastAppleMusicTokenSaved" xml:space="preserve"><value>Apple Music 令牌已保存</value></data>
-  <data name="ToastCacheCleared" xml:space="preserve"><value>缓存已清理</value></data>
+  <data name="ToastCacheCleared" xml:space="preserve"><value>歌词与封面缓存已清理</value></data>
+  <data name="ToastDiagnosticsExported" xml:space="preserve"><value>诊断包已导出</value></data>
+  <data name="UnhandledExceptionToastTitle" xml:space="preserve"><value>UI 线程出现未处理错误</value></data>
+  <data name="UnhandledExceptionToastMessage" xml:space="preserve"><value>错误详情已记录到日志，可在 设置 → 关于 中导出诊断包反馈问题。</value></data>
   <data name="ToastAlbumArtProvidersSynced" xml:space="preserve"><value>专辑封面来源已同步到全部播放源</value></data>
   <data name="ToastLyricsProvidersSynced" xml:space="preserve"><value>歌词来源已同步到全部播放源</value></data>
   <data name="MediaFieldCorrectionImportInvalid" xml:space="preserve"><value>导入的规则文件无效</value></data>

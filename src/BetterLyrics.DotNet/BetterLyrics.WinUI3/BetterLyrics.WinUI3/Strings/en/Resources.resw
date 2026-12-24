@@ -259,7 +259,7 @@
     <value>Clear cache files?</value>
   </data>
   <data name="ClearCacheConfirmDescription" xml:space="preserve">
-    <value>All lyrics cache, album art cache and log files will be deleted. This action cannot be undone.</value>
+    <value>All lyrics cache and album art cache will be deleted. Log files are kept. This action cannot be undone.</value>
   </data>
   <data name="Column" xml:space="preserve">
     <value>Column</value>
@@ -290,6 +290,117 @@
   </data>
   <data name="Error" xml:space="preserve">
     <value>Error</value>
+  </data>
+  <data name="SearchLinkCopied" xml:space="preserve">
+    <value>Search link copied</value>
+  </data>
+  <data name="SettingsLinkCopied" xml:space="preserve">
+    <value>Settings link copied</value>
+  </data>
+  <data name="WallpaperNameCopied" xml:space="preserve">
+    <value>Wallpaper name copied</value>
+  </data>
+  <data name="ShareImageCopied" xml:space="preserve">
+    <value>Share image copied</value>
+  </data>
+  <data name="ScreenshotCopied" xml:space="preserve">
+    <value>Screenshot copied</value>
+  </data>
+  <data name="AlbumArtCopied" xml:space="preserve">
+    <value>Album art copied</value>
+  </data>
+  <data name="LibreTranslateTestSuccess" xml:space="preserve">
+    <value>LibreTranslate server test successful</value>
+  </data>
+  <data name="LibreTranslateTestFailed" xml:space="preserve">
+    <value>LibreTranslate server test failed</value>
+  </data>
+  <data name="LxMusicServerTestSuccess" xml:space="preserve">
+    <value>LX Music server test successful</value>
+  </data>
+  <data name="LxMusicServerTestFailed" xml:space="preserve">
+    <value>LX Music server test failed</value>
+  </data>
+  <data name="MediaManagerInitFailed" xml:space="preserve">
+    <value>Failed to initialize media session monitoring</value>
+  </data>
+  <data name="MediaFileOpenFailed" xml:space="preserve">
+    <value>Failed to open media file</value>
+  </data>
+  <data name="LastFmScrobbleFailed" xml:space="preserve">
+    <value>Last.fm scrobble failed</value>
+  </data>
+  <data name="LastFmScrobbleIgnored" xml:space="preserve">
+    <value>Last.fm ignored this scrobble</value>
+  </data>
+  <data name="LastFmNowPlayingFailed" xml:space="preserve">
+    <value>Failed to update Last.fm now playing</value>
+  </data>
+  <data name="LastFmUserInfoFailed" xml:space="preserve">
+    <value>Failed to load Last.fm profile</value>
+  </data>
+  <data name="ListenBrainzValidationFailed" xml:space="preserve">
+    <value>ListenBrainz token validation failed</value>
+  </data>
+  <data name="ListenBrainzSubmissionFailed" xml:space="preserve">
+    <value>ListenBrainz listen submission failed</value>
+  </data>
+  <data name="ListenBrainzRateLimited" xml:space="preserve">
+    <value>ListenBrainz rate limit reached. Try again later.</value>
+  </data>
+  <data name="RestoreSettingsFailed" xml:space="preserve">
+    <value>Failed to restore previous app data</value>
+  </data>
+  <data name="ExportSettingsFailed" xml:space="preserve">
+    <value>Failed to export app data</value>
+  </data>
+  <data name="ExportDiagnosticsFailed" xml:space="preserve">
+    <value>Failed to export diagnostics</value>
+  </data>
+  <data name="ExportFieldRulesFailed" xml:space="preserve">
+    <value>Failed to export field correction rules</value>
+  </data>
+  <data name="ImportFieldRulesFailed" xml:space="preserve">
+    <value>Failed to import field correction rules</value>
+  </data>
+  <data name="PluginInstallFailed" xml:space="preserve">
+    <value>Failed to install plugin</value>
+  </data>
+  <data name="PluginUninstallFailed" xml:space="preserve">
+    <value>Failed to uninstall plugin</value>
+  </data>
+  <data name="PluginActionFailed" xml:space="preserve">
+    <value>Plugin action failed</value>
+  </data>
+  <data name="PluginSettingSaveFailed" xml:space="preserve">
+    <value>Failed to save plugin setting</value>
+  </data>
+  <data name="CopyToClipboardFailed" xml:space="preserve">
+    <value>Failed to copy to clipboard</value>
+  </data>
+  <data name="LyricsSaveFailed" xml:space="preserve">
+    <value>Failed to save lyrics</value>
+  </data>
+  <data name="OpenFolderFailed" xml:space="preserve">
+    <value>Failed to open folder</value>
+  </data>
+  <data name="OpenPlaybackSourceFailed" xml:space="preserve">
+    <value>Failed to open playback source</value>
+  </data>
+  <data name="PlaybackSourceNotFound" xml:space="preserve">
+    <value>Couldn't locate playback source app</value>
+  </data>
+  <data name="ScreenshotFailed" xml:space="preserve">
+    <value>Failed to take screenshot</value>
+  </data>
+  <data name="ShareImageSaveFailed" xml:space="preserve">
+    <value>Failed to save share image</value>
+  </data>
+  <data name="RecordingFailed" xml:space="preserve">
+    <value>Recording failed</value>
+  </data>
+  <data name="AlbumArtSaveFailed" xml:space="preserve">
+    <value>Failed to save album art</value>
   </data>
   <data name="FailToStartLXMusicServer" xml:space="preserve">
     <value>Unable to connect to LX Music Server. Please go to Settings - Playback Source - LX Music - LX Music Server to check if the link is entered correctly.</value>
@@ -347,6 +458,9 @@
   </data>
   <data name="ImportSettingsFailed" xml:space="preserve">
     <value>App data import failed; current data remains unchanged.</value>
+  </data>
+  <data name="ImportSettingsInvalidBackup" xml:space="preserve">
+    <value>The selected file is not a valid BetterLyrics app data backup.</value>
   </data>
   <data name="LastFMAuthFailed" xml:space="preserve">
     <value>Authorization failed, please try again.</value>
@@ -966,7 +1080,14 @@
   <data name="LyricsWindowSettingsControlOpenRecordingsFolder.Text" xml:space="preserve">
     <value>Open recordings folder</value>
   </data>
-  <data name="NowPlayingPageOpenAlbumArtFolder.Content" xml:space="preserve">
+  
+  <data name="NowPlayingPageSaveAlbumArt.Text" xml:space="preserve">
+    <value>Save album art</value>
+  </data>
+  <data name="NowPlayingPageCopyAlbumArt.Text" xml:space="preserve">
+    <value>Copy album art</value>
+  </data>
+  <data name="NowPlayingPageOpenAlbumArtFolder.Text" xml:space="preserve">
     <value>Open album art folder</value>
   </data>
   <data name="LyricsWindowSettingsControlRecord.Text" xml:space="preserve">
@@ -1439,7 +1560,7 @@
     <value>Bottom</value>
   </data>
   <data name="SettingsPageCache.Description" xml:space="preserve">
-    <value>Includes logs, lyrics cache and album art cache</value>
+    <value>Includes lyrics cache, album art cache and logs; clearing the cache removes lyrics and album art caches and keeps logs.</value>
   </data>
   <data name="SettingsPageCache.Header" xml:space="preserve">
     <value>Cache</value>
@@ -2170,9 +2291,6 @@
   <data name="SettingsPageServerTestFailedInfo" xml:space="preserve">
     <value>Server test failed</value>
   </data>
-  <data name="SettingsPageServerTestSuccessInfo" xml:space="preserve">
-    <value>Server test successful</value>
-  </data>
   <data name="SettingsPageSettings.Header" xml:space="preserve">
     <value>App data</value>
   </data>
@@ -2601,6 +2719,15 @@
   </data>
   <data name="AboutControlNdiTrademark.Text" xml:space="preserve">
     <value>NDI® is a registered trademark of Vizrt NDI AB.</value>
+  </data>
+  <data name="AboutControlDiagnostics.Header" xml:space="preserve">
+    <value>Diagnostics</value>
+  </data>
+  <data name="AboutControlDiagnostics.Description" xml:space="preserve">
+    <value>Export logs, environment and playback info to help report issues. The package may contain song titles and file paths.</value>
+  </data>
+  <data name="AboutControlExportDiagnostics.Content" xml:space="preserve">
+    <value>Export diagnostics</value>
   </data>
   <data name="WindowSettingsControlTheme.Header" xml:space="preserve">
     <value>Window Theme</value>
@@ -3299,7 +3426,7 @@
     <value>Import app data?</value>
   </data>
   <data name="ImportSettingsConfirmDescription" xml:space="preserve">
-    <value>The imported file will overwrite your current app data (settings, databases, plugins and saved captures), and the app will restart. Continue?</value>
+    <value>The imported file will overwrite your current app data (settings, databases, plugins and saved captures), and the app will restart. Current data is backed up first and restored automatically if the import fails. Sign-in credentials (Last.fm, ListenBrainz, etc.) are stored separately and are not included in backups. Continue?</value>
   </data>
   <data name="PluginNonStandardNameConfirmTitle" xml:space="preserve">
     <value>Non-standard plugin name</value>
@@ -3379,6 +3506,9 @@
   <data name="LyricsSearchControlSourcePureMusic.Text" xml:space="preserve">
     <value>Instrumental</value>
   </data>
+  <data name="LyricsSearchControlSortByMatch.Header" xml:space="preserve">
+    <value>Sort by match</value>
+  </data>
   <data name="SettingsPageLyricsSaveConfig.Header" xml:space="preserve">
     <value>Lyrics Saving</value>
   </data>
@@ -3399,9 +3529,6 @@
   </data>
   <data name="LyricsSaveToastMessage" xml:space="preserve">
     <value>Source: {0}&#10;Path: {1}</value>
-  </data>
-  <data name="ToastCopiedToClipboard" xml:space="preserve">
-    <value>Copied to clipboard</value>
   </data>
   <data name="ToastShareImageSaved" xml:space="preserve">
     <value>Share image saved</value>
@@ -3431,7 +3558,7 @@
     <value>Layout profile imported</value>
   </data>
   <data name="ToastSettingsExported" xml:space="preserve">
-    <value>Settings exported</value>
+    <value>App data exported</value>
   </data>
   <data name="ToastMemoryReaderConfigImported" xml:space="preserve">
     <value>Memory reader config imported</value>
@@ -3452,7 +3579,16 @@
     <value>Apple Music token saved</value>
   </data>
   <data name="ToastCacheCleared" xml:space="preserve">
-    <value>Cache cleared</value>
+    <value>Lyrics and album art cache cleared</value>
+  </data>
+  <data name="ToastDiagnosticsExported" xml:space="preserve">
+    <value>Diagnostics exported</value>
+  </data>
+  <data name="UnhandledExceptionToastTitle" xml:space="preserve">
+    <value>Unhandled UI thread error</value>
+  </data>
+  <data name="UnhandledExceptionToastMessage" xml:space="preserve">
+    <value>Details were logged. You can export diagnostics from Settings → About to report it.</value>
   </data>
   <data name="ToastAlbumArtProvidersSynced" xml:space="preserve">
     <value>Album art sources synced to all playback sources</value>

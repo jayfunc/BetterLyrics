@@ -13,6 +13,9 @@ namespace BetterLyrics.Core.Implementations.Services;
 /// </summary>
 public class LyricsCacheService : ILyricsCacheService
 {
+    public const int MaxEntries = 1000;
+    public static readonly TimeSpan MaxAge = TimeSpan.FromDays(90);
+
     private readonly IDatabaseService _databaseService;
     private readonly ILogger<LyricsCacheService> _logger;
 
@@ -55,6 +58,7 @@ public class LyricsCacheService : ILyricsCacheService
         {
             var newItem = (LyricsCacheItem)result.Clone();
             newItem.CacheKey = key;
+            newItem.UpdatedAt = DateTime.UtcNow;
             col.Insert(newItem);
         }
         else
@@ -72,6 +76,7 @@ public class LyricsCacheService : ILyricsCacheService
 
             existingItem.MatchPercentage = result.MatchPercentage;
             existingItem.Reference = result.Reference;
+            existingItem.UpdatedAt = DateTime.UtcNow;
 
             col.Update(existingItem);
         }
@@ -88,6 +93,36 @@ public class LyricsCacheService : ILyricsCacheService
         col.DeleteAll();
         _databaseService.LyricsCacheDb.Rebuild();
         _logger.LogInformation("Lyrics cache cleared and rebuilt.");
+        return Task.CompletedTask;
+    }
+
+    public Task PruneAsync()
+    {
+        try
+        {
+            var col = GetCollection();
+            col.EnsureIndex(x => x.UpdatedAt);
+
+            var cutoff = DateTime.UtcNow - MaxAge;
+            var removed = col.DeleteMany(x => x.UpdatedAt < cutoff);
+
+            var count = col.Count();
+            if (count > MaxEntries)
+            {
+                var excess = count - MaxEntries;
+                var expired = col.Find(Query.All("UpdatedAt", Query.Ascending)).Take(excess).ToList();
+                foreach (var item in expired) col.Delete(item.Id);
+                removed += expired.Count;
+            }
+
+            if (removed > 0)
+                _logger.LogInformation("Pruned {Count} expired lyrics cache entries.", removed);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "Failed to prune lyrics cache.");
+        }
+
         return Task.CompletedTask;
     }
 }

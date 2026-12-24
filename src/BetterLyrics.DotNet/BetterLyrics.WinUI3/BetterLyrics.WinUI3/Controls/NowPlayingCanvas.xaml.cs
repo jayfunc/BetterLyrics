@@ -2596,15 +2596,12 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
     {
         _songPosition = position;
         _songPositionWithOffset = position +
-            TimeSpan.FromMilliseconds(
-                (_gsmtcService.CurrentMediaSourceProviderInfo?.PositionOffset ?? 0) + _songLyricsOffsetMs);
+            TimeSpan.FromMilliseconds(_gsmtcService.GetEffectiveLyricsOffsetMs(_songLyricsOffsetMs));
     }
 
     private void RefreshSongLyricsOffset()
     {
-        _songLyricsOffsetMs = _lyricsOffsetService.GetOffset(
-            _gsmtcService.CurrentSongInfo,
-            _gsmtcService.GetCurrentLyricsProvider());
+        _songLyricsOffsetMs = _gsmtcService.GetSongLyricsOffsetMs(_lyricsOffsetService);
     }
 
     private void ResetPlaybackState()

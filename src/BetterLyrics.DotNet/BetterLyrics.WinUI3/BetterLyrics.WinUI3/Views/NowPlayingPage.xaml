@@ -56,48 +56,26 @@
                 SizeChanged="AlbumArtContainer_SizeChanged"
                 Visibility="Collapsed">
                 <Grid.ContextFlyout>
-                    <CommandBarFlyout>
-                        <CommandBarFlyout.PrimaryCommands>
-                            <AppBarElementContainer Padding="12,0,2,0" VerticalContentAlignment="Center">
-                                <StackPanel Orientation="Horizontal" Spacing="16">
-                                    <uc:PropertyRow
-                                        x:Uid="SettingsPageWidth"
-                                        VerticalAlignment="Center"
-                                        Unit="px"
-                                        Value="{x:Bind ViewModel.MediaSessionsService.OriginalAlbumArtBytes, Mode=OneWay, Converter={StaticResource ByteArrayToImageSizeConverter}, ConverterParameter=Width}" />
-                                    <uc:PropertyRow
-                                        x:Uid="SettingsPageHeight"
-                                        VerticalAlignment="Center"
-                                        Unit="px"
-                                        Value="{x:Bind ViewModel.MediaSessionsService.OriginalAlbumArtBytes, Mode=OneWay, Converter={StaticResource ByteArrayToImageSizeConverter}, ConverterParameter=Height}" />
-                                </StackPanel>
-                            </AppBarElementContainer>
-                            <AppBarButton Click="SaveAlbumArtButton_Click">
-                                <ToolTipService.ToolTip>
-                                    <ToolTip x:Uid="LyricsSharePageSaveImage" />
-                                </ToolTipService.ToolTip>
-                                <AppBarButton.Icon>
-                                    <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" Glyph="&#xE74E;" />
-                                </AppBarButton.Icon>
-                            </AppBarButton>
-                            <AppBarButton Click="CopyAlbumArtButton_Click">
-                                <ToolTipService.ToolTip>
-                                    <ToolTip x:Uid="Copy" />
-                                </ToolTipService.ToolTip>
-                                <AppBarButton.Icon>
-                                    <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" Glyph="&#xE8C8;" />
-                                </AppBarButton.Icon>
-                            </AppBarButton>
-                            <AppBarButton Click="OpenAlbumArtFolderButton_Click">
-                                <ToolTipService.ToolTip>
-                                    <ToolTip x:Uid="NowPlayingPageOpenAlbumArtFolder" />
-                                </ToolTipService.ToolTip>
-                                <AppBarButton.Icon>
-                                    <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" Glyph="&#xE838;" />
-                                </AppBarButton.Icon>
-                            </AppBarButton>
-                        </CommandBarFlyout.PrimaryCommands>
-                    </CommandBarFlyout>
+                    <MenuFlyout x:Name="AlbumArtMenuFlyout" Opening="AlbumArtMenuFlyout_Opening">
+                        <MenuFlyoutItem x:Name="AlbumArtWidthMenuItem" IsEnabled="False" />
+                        <MenuFlyoutItem x:Name="AlbumArtHeightMenuItem" IsEnabled="False" />
+                        <MenuFlyoutSeparator />
+                        <MenuFlyoutItem x:Uid="NowPlayingPageSaveAlbumArt" Click="SaveAlbumArtButton_Click">
+                            <MenuFlyoutItem.Icon>
+                                <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" Glyph="&#xE74E;" />
+                            </MenuFlyoutItem.Icon>
+                        </MenuFlyoutItem>
+                        <MenuFlyoutItem x:Uid="NowPlayingPageCopyAlbumArt" Click="CopyAlbumArtButton_Click">
+                            <MenuFlyoutItem.Icon>
+                                <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" Glyph="&#xE8C8;" />
+                            </MenuFlyoutItem.Icon>
+                        </MenuFlyoutItem>
+                        <MenuFlyoutItem x:Uid="NowPlayingPageOpenAlbumArtFolder" Click="OpenAlbumArtFolderButton_Click">
+                            <MenuFlyoutItem.Icon>
+                                <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" Glyph="&#xE838;" />
+                            </MenuFlyoutItem.Icon>
+                        </MenuFlyoutItem>
+                    </MenuFlyout>
                 </Grid.ContextFlyout>
                 <!--  Auto 行 / 列需要内容尺寸，按封面原始尺寸报告等比缩放后的期望大小  -->
                 <uc:AlbumArtMeasurePlaceholder
@@ -161,6 +139,28 @@
                     LyricsWindowStatus="{x:Bind LyricsWindowStatus, Mode=OneWay}" />
             </Grid>
 
+        </Grid>
+
+        <!--  截屏反馈：仅 XAML 图层，不参与 Win2D 场景绘制，因此不会被截入画面  -->
+        <Grid x:Name="ScreenshotFlashOverlay" IsHitTestVisible="False">
+            <Grid.Resources>
+                <Storyboard x:Name="ScreenshotFlashStoryboard">
+                    <DoubleAnimationUsingKeyFrames Storyboard.TargetName="ScreenshotFlashFill" Storyboard.TargetProperty="Opacity">
+                        <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="0.0" />
+                        <EasingDoubleKeyFrame KeyTime="0:0:0.06" Value="0.42">
+                            <EasingDoubleKeyFrame.EasingFunction>
+                                <QuadraticEase EasingMode="EaseOut" />
+                            </EasingDoubleKeyFrame.EasingFunction>
+                        </EasingDoubleKeyFrame>
+                        <EasingDoubleKeyFrame KeyTime="0:0:0.32" Value="0.0">
+                            <EasingDoubleKeyFrame.EasingFunction>
+                                <CubicEase EasingMode="EaseOut" />
+                            </EasingDoubleKeyFrame.EasingFunction>
+                        </EasingDoubleKeyFrame>
+                    </DoubleAnimationUsingKeyFrames>
+                </Storyboard>
+            </Grid.Resources>
+            <Border x:Name="ScreenshotFlashFill" Background="White" Opacity="0" />
         </Grid>
 
         <Border

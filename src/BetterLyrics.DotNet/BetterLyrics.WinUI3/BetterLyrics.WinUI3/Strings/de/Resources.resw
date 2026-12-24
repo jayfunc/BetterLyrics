@@ -164,7 +164,7 @@
   <data name="AppUpdateServiceUpdateAvailable" xml:space="preserve"><value>Update verfügbar</value></data>
   <data name="Cancel" xml:space="preserve"><value>Abbrechen</value></data>
   <data name="ClearCacheConfirmTitle" xml:space="preserve"><value>Cache-Dateien löschen?</value></data>
-  <data name="ClearCacheConfirmDescription" xml:space="preserve"><value>Alle Songtext-, Albumcover- und Protokolldateien im Cache werden gelöscht. Dieser Vorgang kann nicht rückgängig gemacht werden.</value></data>
+  <data name="ClearCacheConfirmDescription" xml:space="preserve"><value>Alle Liedtext- und Cover-Caches werden gelöscht. Protokolldateien bleiben erhalten. Dieser Vorgang kann nicht rückgängig gemacht werden.</value></data>
   <data name="Column" xml:space="preserve"><value>Spalte</value></data>
   <data name="Confirm" xml:space="preserve"><value>Bestätigen</value></data>
   <data name="Copy.Content" xml:space="preserve"><value>Kopieren</value></data>
@@ -175,6 +175,43 @@
   <data name="DesktopMode" xml:space="preserve"><value>Desktopmodus (transparent)</value></data>
   <data name="DockedMode" xml:space="preserve"><value>Andockmodus</value></data>
   <data name="Error" xml:space="preserve"><value>Fehler</value></data>
+  <data name="SearchLinkCopied" xml:space="preserve"><value>Suchlink kopiert</value></data>
+  <data name="SettingsLinkCopied" xml:space="preserve"><value>Einstellungslink kopiert</value></data>
+  <data name="WallpaperNameCopied" xml:space="preserve"><value>Name des Hintergrundbilds kopiert</value></data>
+  <data name="ShareImageCopied" xml:space="preserve"><value>Share-Bild kopiert</value></data>
+  <data name="ScreenshotCopied" xml:space="preserve"><value>Screenshot kopiert</value></data>
+  <data name="AlbumArtCopied" xml:space="preserve"><value>Albumcover kopiert</value></data>
+  <data name="LibreTranslateTestSuccess" xml:space="preserve"><value>LibreTranslate-Servertest erfolgreich</value></data>
+  <data name="LibreTranslateTestFailed" xml:space="preserve"><value>LibreTranslate-Servertest fehlgeschlagen</value></data>
+  <data name="LxMusicServerTestSuccess" xml:space="preserve"><value>LX Music-Servertest erfolgreich</value></data>
+  <data name="LxMusicServerTestFailed" xml:space="preserve"><value>LX Music-Servertest fehlgeschlagen</value></data>
+  <data name="MediaManagerInitFailed" xml:space="preserve"><value>Initialisierung der Mediensitzungsüberwachung fehlgeschlagen</value></data>
+  <data name="MediaFileOpenFailed" xml:space="preserve"><value>Mediendatei konnte nicht geöffnet werden</value></data>
+  <data name="LastFmScrobbleFailed" xml:space="preserve"><value>Last.fm-Scrobble fehlgeschlagen</value></data>
+  <data name="LastFmScrobbleIgnored" xml:space="preserve"><value>Last.fm hat dieses Scrobble ignoriert</value></data>
+  <data name="LastFmNowPlayingFailed" xml:space="preserve"><value>Aktualisierung von „Now Playing“ auf Last.fm fehlgeschlagen</value></data>
+  <data name="LastFmUserInfoFailed" xml:space="preserve"><value>Last.fm-Profil konnte nicht geladen werden</value></data>
+  <data name="ListenBrainzValidationFailed" xml:space="preserve"><value>ListenBrainz-Token-Überprüfung fehlgeschlagen</value></data>
+  <data name="ListenBrainzSubmissionFailed" xml:space="preserve"><value>ListenBrainz-Übermittlung fehlgeschlagen</value></data>
+  <data name="ListenBrainzRateLimited" xml:space="preserve"><value>ListenBrainz-Ratenlimit erreicht. Versuchen Sie es später erneut.</value></data>
+  <data name="RestoreSettingsFailed" xml:space="preserve"><value>Wiederherstellung der vorherigen App-Daten fehlgeschlagen</value></data>
+  <data name="ExportSettingsFailed" xml:space="preserve"><value>Export der App-Daten fehlgeschlagen</value></data>
+  <data name="ExportDiagnosticsFailed" xml:space="preserve"><value>Export der Diagnose fehlgeschlagen</value></data>
+  <data name="ExportFieldRulesFailed" xml:space="preserve"><value>Export der Feldkorrekturregeln fehlgeschlagen</value></data>
+  <data name="ImportFieldRulesFailed" xml:space="preserve"><value>Import der Feldkorrekturregeln fehlgeschlagen</value></data>
+  <data name="PluginInstallFailed" xml:space="preserve"><value>Plugin-Installation fehlgeschlagen</value></data>
+  <data name="PluginUninstallFailed" xml:space="preserve"><value>Plugin-Deinstallation fehlgeschlagen</value></data>
+  <data name="PluginActionFailed" xml:space="preserve"><value>Plugin-Aktion fehlgeschlagen</value></data>
+  <data name="PluginSettingSaveFailed" xml:space="preserve"><value>Plugin-Einstellung konnte nicht gespeichert werden</value></data>
+  <data name="CopyToClipboardFailed" xml:space="preserve"><value>Kopieren in die Zwischenablage fehlgeschlagen</value></data>
+  <data name="LyricsSaveFailed" xml:space="preserve"><value>Speichern der Liedtexte fehlgeschlagen</value></data>
+  <data name="OpenFolderFailed" xml:space="preserve"><value>Ordner konnte nicht geöffnet werden</value></data>
+  <data name="OpenPlaybackSourceFailed" xml:space="preserve"><value>Wiedergabequelle konnte nicht geöffnet werden</value></data>
+  <data name="PlaybackSourceNotFound" xml:space="preserve"><value>Wiedergabequellen-App nicht gefunden</value></data>
+  <data name="ScreenshotFailed" xml:space="preserve"><value>Screenshot fehlgeschlagen</value></data>
+  <data name="ShareImageSaveFailed" xml:space="preserve"><value>Speichern des Share-Bilds fehlgeschlagen</value></data>
+  <data name="RecordingFailed" xml:space="preserve"><value>Aufnahme fehlgeschlagen</value></data>
+  <data name="AlbumArtSaveFailed" xml:space="preserve"><value>Speichern des Albumcovers fehlgeschlagen</value></data>
   <data name="FailToStartLXMusicServer" xml:space="preserve"><value>Es konnte keine Verbindung zum LX Music-Server hergestellt werden. Prüfen Sie unter „Einstellungen – Wiedergabequelle – LX Music – LX Music-Server“, ob der Link korrekt eingegeben wurde.</value></data>
   <data name="FileSystemServiceCleaningCache" xml:space="preserve"><value>Cache wird geleert...</value></data>
   <data name="FileSystemServiceConnectFailed" xml:space="preserve"><value>Verbindung fehlgeschlagen</value></data>
@@ -194,6 +231,7 @@
   <data name="HostWindowSettingsButtonToolTip.Content" xml:space="preserve"><value>Einstellungen</value></data>
   <data name="ImportPlaylistSuccessfully" xml:space="preserve"><value>Wiedergabeliste wurde importiert</value></data>
   <data name="ImportSettingsFailed" xml:space="preserve"><value>Import der App-Daten fehlgeschlagen; aktuelle Daten bleiben unverändert.</value></data>
+  <data name="ImportSettingsInvalidBackup" xml:space="preserve"><value>Die ausgewählte Datei ist keine gültige BetterLyrics-Datensicherung.</value></data>
   <data name="LastFMAuthFailed" xml:space="preserve"><value>Die Autorisierung ist fehlgeschlagen. Bitte versuchen Sie es erneut.</value></data>
   <data name="LastFMCredentialsRequired" xml:space="preserve"><value>Ein Last.fm-API-Schlüssel und ein gemeinsames Geheimnis sind erforderlich</value></data>
   <data name="LastFMRequestAuthConfirm" xml:space="preserve"><value>Ich habe die Autorisierung abgeschlossen</value></data>
@@ -400,7 +438,10 @@
   <data name="LyricsWindowSettingsControlCopyScreenshot.Text" xml:space="preserve"><value>Screenshot kopieren</value></data>
   <data name="LyricsWindowSettingsControlOpenScreenshotFolder.Text" xml:space="preserve"><value>Screenshot-Ordner öffnen</value></data>
   <data name="LyricsWindowSettingsControlOpenRecordingsFolder.Text" xml:space="preserve"><value>Aufnahmeordner öffnen</value></data>
-  <data name="NowPlayingPageOpenAlbumArtFolder.Content" xml:space="preserve"><value>Cover-Ordner öffnen</value></data>
+  
+  <data name="NowPlayingPageSaveAlbumArt.Text" xml:space="preserve"><value>Albumcover speichern</value></data>
+  <data name="NowPlayingPageCopyAlbumArt.Text" xml:space="preserve"><value>Albumcover kopieren</value></data>
+  <data name="NowPlayingPageOpenAlbumArtFolder.Text" xml:space="preserve"><value>Cover-Ordner öffnen</value></data>
   <data name="LyricsWindowSettingsControlRecord.Text" xml:space="preserve"><value>Aufnahme</value></data>
   <data name="LyricsWindowSettingsControlStartRecording.Text" xml:space="preserve"><value>Aufnahme starten</value></data>
   <data name="LyricsWindowSettingsControlStopRecording.Text" xml:space="preserve"><value>Aufnahme beenden</value></data>
@@ -562,7 +603,7 @@
   <data name="SettingsPageLyricsLayer.Header" xml:space="preserve"><value>Liedtext</value></data>
   <data name="SettingsPageBlurAmount.Header" xml:space="preserve"><value>Unschärfe</value></data>
   <data name="SettingsPageBottom.Content" xml:space="preserve"><value>Unten</value></data>
-  <data name="SettingsPageCache.Description" xml:space="preserve"><value>Enthält Protokolle, Liedtext-Cache und Cover-Cache</value></data>
+  <data name="SettingsPageCache.Description" xml:space="preserve"><value>Enthält Liedtext-Cache, Cover-Cache und Protokolle; beim Leeren des Caches werden Liedtext- und Cover-Cache entfernt, Protokolle bleiben erhalten.</value></data>
   <data name="SettingsPageCache.Header" xml:space="preserve"><value>Cache</value></data>
   <data name="SettingsPageCenter.Content" xml:space="preserve"><value>Mitte</value></data>
   <data name="SettingsPageCheckShortcut.Content" xml:space="preserve"><value>Tastenkombination prüfen</value></data>
@@ -806,7 +847,6 @@
   <data name="SettingsPageScrollTopDuration.Header" xml:space="preserve"><value>Dauer der oberen Zeile</value></data>
   <data name="SettingsPageServerTestButton.Content" xml:space="preserve"><value>Server testen</value></data>
   <data name="SettingsPageServerTestFailedInfo" xml:space="preserve"><value>Servertest fehlgeschlagen</value></data>
-  <data name="SettingsPageServerTestSuccessInfo" xml:space="preserve"><value>Servertest erfolgreich</value></data>
   <data name="SettingsPageSettings.Header" xml:space="preserve"><value>App-Daten</value></data>
   <data name="SettingsPageSettings.Description" xml:space="preserve"><value>Einstellungen, Datenbanken, Plugins und gespeicherte Aufnahmen</value></data>
   <data name="SettingsPageSettingsManager.Header" xml:space="preserve"><value>Sichern &amp; Wiederherstellen</value></data>
@@ -950,6 +990,9 @@
   <data name="WindowSettingsControlNdiOutput.Description" xml:space="preserve"><value>Übertrage das Textfenster über das Netzwerk für Bildschirmsteuerung und Setups mit mehreren PCs. Erfordert die NDI®-Laufzeit (NDI Tools).</value></data>
   <data name="WindowSettingsControlNdiOutputUnavailable" xml:space="preserve"><value>Die NDI®-Laufzeit wurde nicht gefunden. Installiere NDI Tools oder lege Processing.NDI.Lib.x64.dll neben die Anwendung.</value></data>
   <data name="AboutControlNdiTrademark.Text" xml:space="preserve"><value>NDI® ist eine eingetragene Marke von Vizrt NDI AB.</value></data>
+  <data name="AboutControlDiagnostics.Header" xml:space="preserve"><value>Diagnose</value></data>
+  <data name="AboutControlDiagnostics.Description" xml:space="preserve"><value>Exportiert Protokolle, Umgebungs- und Wiedergabeinformationen zur Fehlermeldung. Das Paket kann Songtitel und Dateipfade enthalten.</value></data>
+  <data name="AboutControlExportDiagnostics.Content" xml:space="preserve"><value>Diagnose exportieren</value></data>
   <data name="WindowSettingsControlTheme.Header" xml:space="preserve"><value>Fensterdesign</value></data>
   <data name="MusicGalleryPageSongsTab.Content" xml:space="preserve"><value>Titel</value></data>
   <data name="MusicGalleryPageAlbumsTab.Content" xml:space="preserve"><value>Alben</value></data>
@@ -1252,7 +1295,7 @@
   <data name="SettingsPageFilmDust.Header" xml:space="preserve"><value>Staub und Kratzer</value></data>
   <data name="SettingsPageFilmGateWeave.Header" xml:space="preserve"><value>Gate-Weave</value></data>
   <data name="ImportSettingsConfirmTitle" xml:space="preserve"><value>App-Daten importieren?</value></data>
-  <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>Die importierte Datei überschreibt Ihre aktuellen App-Daten (Einstellungen, Datenbanken, Plugins und gespeicherte Aufnahmen); die App wird neu gestartet. Fortfahren?</value></data>
+  <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>Die importierte Datei überschreibt Ihre aktuellen App-Daten (Einstellungen, Datenbanken, Plugins und gespeicherte Aufnahmen); die App wird neu gestartet. Die aktuellen Daten werden vorher gesichert und bei einem fehlgeschlagenen Import automatisch wiederhergestellt. Anmeldedaten (Last.fm, ListenBrainz usw.) werden separat gespeichert und sind nicht in Backups enthalten. Fortfahren?</value></data>
   <data name="PluginNonStandardNameConfirmTitle" xml:space="preserve"><value>Nicht standardmäßiger Plugin-Name</value></data>
   <data name="PluginNonStandardNameConfirmDescription" xml:space="preserve"><value>Die Plugin-ID „{0}“ folgt nicht der erforderlichen Namenskonvention „BetterLyrics.Plugins.&lt;Capability&gt;.&lt;Name&gt;“. Capability muss eine der folgenden sein: Source, Translation, Transliteration, PostProcessor oder AI. Trotzdem installieren?</value></data>
   <data name="PluginUninstallConfirmTitle" xml:space="preserve"><value>Plugin „{0}“ deinstallieren?</value></data>
@@ -1279,6 +1322,7 @@
   <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>Manuell</value></data>
   <data name="LyricsSearchControlSourceAuto.Text" xml:space="preserve"><value>Automatisch</value></data>
   <data name="LyricsSearchControlSourcePureMusic.Text" xml:space="preserve"><value>Instrumental</value></data>
+  <data name="LyricsSearchControlSortByMatch.Header" xml:space="preserve"><value>Nach Übereinstimmung sortieren</value></data>
   <data name="SettingsPageLyricsSaveConfig.Header" xml:space="preserve"><value>Songtext speichern</value></data>
   <data name="LyricsSearchControlSaveLyrics.Text" xml:space="preserve"><value>Songtext speichern</value></data>
   <data name="LyricsSearchControlRedirectTo.Text" xml:space="preserve"><value>Weiterleiten an</value></data>
@@ -1286,7 +1330,6 @@
   <data name="LyricsSearchControlActiveLyricsSummary.Text" xml:space="preserve"><value>Aktiver Songtext</value></data>
   <data name="LyricsSaveToastTitle" xml:space="preserve"><value>Songtext gespeichert</value></data>
   <data name="LyricsSaveToastMessage" xml:space="preserve"><value>Quelle: {0}&#10;Pfad: {1}</value></data>
-  <data name="ToastCopiedToClipboard" xml:space="preserve"><value>In die Zwischenablage kopiert</value></data>
   <data name="ToastShareImageSaved" xml:space="preserve"><value>Freigabebild gespeichert</value></data>
   <data name="ToastScreenshotSaved" xml:space="preserve"><value>Screenshot gespeichert</value></data>
   <data name="ToastAlbumArtSaved" xml:space="preserve"><value>Albumcover gespeichert</value></data>
@@ -1296,14 +1339,17 @@
   <data name="ToastWindowConfigImported" xml:space="preserve"><value>Fensterkonfiguration für Songtexte importiert</value></data>
   <data name="ToastLayoutProfileExported" xml:space="preserve"><value>Layoutprofil exportiert</value></data>
   <data name="ToastLayoutProfileImported" xml:space="preserve"><value>Layoutprofil importiert</value></data>
-  <data name="ToastSettingsExported" xml:space="preserve"><value>Einstellungen exportiert</value></data>
+  <data name="ToastSettingsExported" xml:space="preserve"><value>App-Daten exportiert</value></data>
   <data name="ToastMemoryReaderConfigImported" xml:space="preserve"><value>Speicherleser-Konfiguration importiert</value></data>
   <data name="ToastLastFmCredentialsSaved" xml:space="preserve"><value>Last.fm-Zugangsdaten gespeichert</value></data>
   <data name="ToastListenBrainzConnected" xml:space="preserve"><value>Mit ListenBrainz verbunden</value></data>
   <data name="ToastListenBrainzDisconnected" xml:space="preserve"><value>Von ListenBrainz getrennt</value></data>
   <data name="ToastAmllTtmlDbBaseUrlSaved" xml:space="preserve"><value>amll-ttml-db-Basis-URL gespeichert</value></data>
   <data name="ToastAppleMusicTokenSaved" xml:space="preserve"><value>Apple-Music-Token gespeichert</value></data>
-  <data name="ToastCacheCleared" xml:space="preserve"><value>Cache geleert</value></data>
+  <data name="ToastCacheCleared" xml:space="preserve"><value>Liedtext- und Cover-Cache geleert</value></data>
+  <data name="ToastDiagnosticsExported" xml:space="preserve"><value>Diagnose exportiert</value></data>
+  <data name="UnhandledExceptionToastTitle" xml:space="preserve"><value>Unbehandelter Fehler im UI-Thread</value></data>
+  <data name="UnhandledExceptionToastMessage" xml:space="preserve"><value>Die Details wurden protokolliert. Unter Einstellungen → Info können Sie eine Diagnose exportieren, um ihn zu melden.</value></data>
   <data name="ToastAlbumArtProvidersSynced" xml:space="preserve"><value>Albumcover-Quellen mit allen Wiedergabequellen synchronisiert</value></data>
   <data name="ToastLyricsProvidersSynced" xml:space="preserve"><value>Songtextquellen mit allen Wiedergabequellen synchronisiert</value></data>
   <data name="MediaFieldCorrectionImportInvalid" xml:space="preserve"><value>Die importierte Regeldatei ist ungültig</value></data>

@@ -88,6 +88,9 @@ public sealed partial class NowPlayingPage : BasePage,
 
     private readonly ILauncherProvider _launcherProvider = Ioc.Default.GetRequiredService<ILauncherProvider>();
 
+    private readonly ILocalizationService _localizationService =
+        Ioc.Default.GetRequiredService<ILocalizationService>();
+
     private bool _isStoppingRecording;
 
     private readonly ISongSearchMapService _songSearchMapService = Ioc.Default.GetRequiredService<ISongSearchMapService>();
@@ -192,7 +195,7 @@ public sealed partial class NowPlayingPage : BasePage,
         }
         catch (Exception ex)
         {
-            _globalToastProvider.Show("Error", ex.Message, MessageSeverity.Error);
+            _globalToastProvider.Show("RecordingFailed", ex.Message, MessageSeverity.Error);
             return;
         }
 
@@ -218,7 +221,7 @@ public sealed partial class NowPlayingPage : BasePage,
             TryDeleteFile(tempPath);
             _recordingService.End(_lyricsWindowStatus);
             _globalToastProvider.Show(
-                ex is TimeoutException ? "ToastRecordingStartFailed" : "Error",
+                ex is TimeoutException ? "ToastRecordingStartFailed" : "RecordingFailed",
                 ex is TimeoutException ? null : ex.Message,
                 MessageSeverity.Error);
             return;
@@ -265,7 +268,7 @@ public sealed partial class NowPlayingPage : BasePage,
             if (tempPath == null || finalPath == null)
             {
                 if (showToast && tempPath == null)
-                    _globalToastProvider.Show("Error", NowPlayingCanvas.RecordingError,
+                    _globalToastProvider.Show("RecordingFailed", NowPlayingCanvas.RecordingError,
                         MessageSeverity.Error);
                 return;
             }
@@ -290,7 +293,7 @@ public sealed partial class NowPlayingPage : BasePage,
         }
         catch (Exception ex)
         {
-            _globalToastProvider.Show("Error", ex.Message, MessageSeverity.Error);
+            _globalToastProvider.Show("RecordingFailed", ex.Message, MessageSeverity.Error);
         }
     }
 
@@ -323,8 +326,10 @@ public sealed partial class NowPlayingPage : BasePage,
             else
             {
                 await CopyScreenshotToClipboardAsync(stream);
-                _globalToastProvider.Show("ToastCopiedToClipboard", null, MessageSeverity.Success);
+                _globalToastProvider.Show("ScreenshotCopied", null, MessageSeverity.Success);
             }
+
+            PlayScreenshotFlash();
         }
         catch (TimeoutException)
         {
@@ -333,7 +338,7 @@ public sealed partial class NowPlayingPage : BasePage,
         }
         catch (Exception ex)
         {
-            _globalToastProvider.Show("Error", ex.Message, MessageSeverity.Error);
+            _globalToastProvider.Show("ScreenshotFailed", ex.Message, MessageSeverity.Error);
         }
     }
 
@@ -1024,6 +1029,33 @@ public sealed partial class NowPlayingPage : BasePage,
         NowPlayingCanvas.HandlePointerPressed(e);
     }
 
+    private void AlbumArtMenuFlyout_Opening(object sender, object e)
+    {
+        var bytes = ViewModel.MediaSessionsService.OriginalAlbumArtBytes;
+        string? width = null;
+        string? height = null;
+        if (bytes != null && AlbumArtImageHelper.TryGetPixelSize(bytes, out var w, out var h))
+        {
+            width = w.ToString();
+            height = h.ToString();
+        }
+
+        AlbumArtWidthMenuItem.Text = FormatAlbumArtDimension("SettingsPageWidth/Header", width);
+        AlbumArtHeightMenuItem.Text = FormatAlbumArtDimension("SettingsPageHeight/Header", height);
+    }
+
+    private string FormatAlbumArtDimension(string labelKey, string? value)
+    {
+        var label = _localizationService.GetLocalizedString(labelKey);
+        return string.IsNullOrEmpty(value) ? $"{label} -" : $"{label} {value} px";
+    }
+
+    private void PlayScreenshotFlash()
+    {
+        ScreenshotFlashStoryboard.Stop();
+        ScreenshotFlashStoryboard.Begin();
+    }
+
     private async void SaveAlbumArtButton_Click(object sender, RoutedEventArgs e)
     {
         var imageBytes = await GetOriginalAlbumArtBytesAsync();
@@ -1047,7 +1079,7 @@ public sealed partial class NowPlayingPage : BasePage,
         }
         catch (Exception ex)
         {
-            _globalToastProvider.Show("Error", ex.Message, MessageSeverity.Error);
+            _globalToastProvider.Show("AlbumArtSaveFailed", ex.Message, MessageSeverity.Error);
         }
     }
 
@@ -1060,7 +1092,7 @@ public sealed partial class NowPlayingPage : BasePage,
         }
         catch (Exception ex)
         {
-            _globalToastProvider.Show("Error", ex.Message, MessageSeverity.Error);
+            _globalToastProvider.Show("OpenFolderFailed", ex.Message, MessageSeverity.Error);
         }
     }
 
@@ -1085,11 +1117,11 @@ public sealed partial class NowPlayingPage : BasePage,
             Clipboard.SetContent(dataPackage);
             Clipboard.Flush();
 
-            _globalToastProvider.Show("ToastCopiedToClipboard", null, MessageSeverity.Success);
+            _globalToastProvider.Show("AlbumArtCopied", null, MessageSeverity.Success);
         }
         catch (Exception ex)
         {
-            _globalToastProvider.Show("Error", ex.Message, MessageSeverity.Error);
+            _globalToastProvider.Show("CopyToClipboardFailed", ex.Message, MessageSeverity.Error);
         }
     }
 
