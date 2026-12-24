@@ -59,6 +59,37 @@ public sealed class LyricsContentParserTests
     }
 
     [TestMethod]
+    public async Task ParseLrc_AcceptsTimesWithoutFraction()
+    {
+        var result = await _parser.ParseAsync(new LyricsCacheItem
+        {
+            Provider = LyricsProvider.LocalLrcFile,
+            Duration = 70,
+            Raw = "[ti:Title]\n[length:01:10]\n[00:01]First line\n[0:03] Second line\n[01:05]Third line"
+        }, CancellationToken.None);
+
+        CollectionAssert.AreEqual(new[] { 1_000, 3_000, 65_000 }, result.LyricsLines.Select(x => x.StartMs).ToArray());
+        CollectionAssert.AreEqual(new[] { "First line", "Second line", "Third line" },
+            result.LyricsLines.Select(x => x.PrimaryText).ToArray());
+        Assert.AreEqual(3_000, result.LyricsLines[0].EndMs);
+        Assert.IsFalse(result.LyricsLines[0].IsPrimaryHasRealSyllableInfo);
+    }
+
+    [TestMethod]
+    public async Task ParseLrc_KeepsBracketedNumbersInsideTheText()
+    {
+        var result = await _parser.ParseAsync(new LyricsCacheItem
+        {
+            Provider = LyricsProvider.LocalLrcFile,
+            Duration = 10,
+            Raw = "[00:01.00]John [3:16]\n[00:03]Psalm [23:01]"
+        }, CancellationToken.None);
+
+        Assert.AreEqual("John [3:16]", result.LyricsLines[0].PrimaryText);
+        Assert.AreEqual("Psalm [23:01]", result.LyricsLines[1].PrimaryText);
+    }
+
+    [TestMethod]
     public async Task ParseLrc_KeepsRealSyllableTimings()
     {
         var result = await _parser.ParseAsync(new LyricsCacheItem

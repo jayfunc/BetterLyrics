@@ -6,7 +6,8 @@ namespace BetterLyrics.Core.Helpers.Lyrics.ContentParser;
 
 public partial class LyricsContentParser
 {
-    [GeneratedRegex(@"\[(\d*):(\d*)(\.|\:)(\d*)\]")]
+    // [mm:ss] without a fraction only counts at the start of a line, so that "[3:16]" inside the text is kept
+    [GeneratedRegex(@"\[(?<min>\d*):(?<sec>\d*)[.:](?<ms>\d*)\]|(?:^\s*|\G)\[(?<min>\d{1,3}):(?<sec>\d{2})\]")]
     private static partial Regex LrcRegex();
 
     [GeneratedRegex(@"(\[|\<)(\d*):(\d*)\.(\d*)(\]|\>)([^\[\]\<\>]*)")]
@@ -60,9 +61,9 @@ public partial class LyricsContentParser
                 if (bracketMatches.Count > 0)
                 {
                     var match = bracketMatches[0];
-                    var min = int.Parse(match.Groups[1].Value);
-                    var sec = int.Parse(match.Groups[2].Value);
-                    var ms = int.Parse(match.Groups[4].Value.PadRight(3, '0'));
+                    var min = int.Parse(match.Groups["min"].Value);
+                    var sec = int.Parse(match.Groups["sec"].Value);
+                    var ms = int.Parse(match.Groups["ms"].Value.PadRight(3, '0'));
                     lineStartMs = min * 60_000 + sec * 1000 + ms;
 
                     content = bracketRegex!.Replace(line, "").Trim();
