@@ -41,7 +41,11 @@
             SongInfoTapped="NowPlayingBar_SongInfoTapped"
             TimeTapped="NowPlayingBar_TimeTapped">
             <uc:NowPlayingBar.ContextFlyout>
-                <Flyout x:Name="PlayQueueFlyout" ShouldConstrainToRootBounds="False">
+                <Flyout
+                    x:Name="PlayQueueFlyout"
+                    Closed="PlayQueueFlyout_Closed"
+                    Opened="PlayQueueFlyout_Opened"
+                    ShouldConstrainToRootBounds="False">
                     <Flyout.FlyoutPresenterStyle>
                         <Style BasedOn="{StaticResource FlyoutGhostStyle}" TargetType="FlyoutPresenter">
                             <Setter Property="MaxHeight" Value="600" />

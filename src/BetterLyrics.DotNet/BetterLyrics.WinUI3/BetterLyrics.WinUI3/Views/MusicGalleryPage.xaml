@@ -951,7 +951,7 @@
                     </Grid>
                 </Grid>
             </Grid>
-            <Grid Grid.Column="2">
+            <Grid x:Name="RightPanelGrid" Grid.Column="2">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="*" />
                     <RowDefinition Height="*" />

@@ -53,7 +53,7 @@ public sealed partial class PlayQueue : BaseUserControl
         Bindings?.StopTracking();
     }
 
-    private void ScrollToPlayingItem()
+    public void ScrollToPlayingItem()
     {
         if (PlayingQueueListView == null) return;
 

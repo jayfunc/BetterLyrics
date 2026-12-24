@@ -37,6 +37,10 @@ public sealed partial class NowPlayingBar : BaseUserControl
         DependencyProperty.Register(nameof(ShowPlayingQueueButton), typeof(bool), typeof(NowPlayingBar),
             new PropertyMetadata(false));
 
+    public static readonly DependencyProperty IsPlayingQueueButtonCheckedProperty =
+        DependencyProperty.Register(nameof(IsPlayingQueueButtonChecked), typeof(bool), typeof(NowPlayingBar),
+            new PropertyMetadata(true, OnDependencyPropertyChanged));
+
     public static readonly DependencyProperty ShowStopButtonProperty =
         DependencyProperty.Register(nameof(ShowStopButton), typeof(bool), typeof(NowPlayingBar),
             new PropertyMetadata(false));
@@ -102,6 +106,12 @@ public sealed partial class NowPlayingBar : BaseUserControl
     {
         get => (bool)GetValue(ShowPlayingQueueButtonProperty);
         set => SetValue(ShowPlayingQueueButtonProperty, value);
+    }
+
+    public bool IsPlayingQueueButtonChecked
+    {
+        get => (bool)GetValue(IsPlayingQueueButtonCheckedProperty);
+        set => SetValue(IsPlayingQueueButtonCheckedProperty, value);
     }
 
     public bool ShowPlaybackOrderButton
@@ -188,6 +198,8 @@ public sealed partial class NowPlayingBar : BaseUserControl
         GSMTCService = Ioc.Default.GetRequiredService<IGsmtcService>();
 
         _simulationTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(1000) };
+
+        UpdatePlayingQueueButtonChecked();
     }
 
     protected override void BindGeneratedControls()
@@ -251,7 +263,17 @@ public sealed partial class NowPlayingBar : BaseUserControl
             {
                 self.OnIsAutoHideEnabledChanged();
             }
+            else if (e.Property == IsPlayingQueueButtonCheckedProperty)
+            {
+                self.UpdatePlayingQueueButtonChecked();
+            }
         }
+    }
+
+    private void UpdatePlayingQueueButtonChecked()
+    {
+        if (PlayingQueueButton is not null)
+            PlayingQueueButton.IsChecked = IsPlayingQueueButtonChecked;
     }
 
     private void OnIsAutoHideEnabledChanged()

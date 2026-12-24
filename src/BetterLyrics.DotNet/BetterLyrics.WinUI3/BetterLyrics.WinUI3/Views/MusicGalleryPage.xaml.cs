@@ -36,6 +36,22 @@ public sealed partial class MusicGalleryPage : BasePage
 
     public MusicGalleryPageViewModel ViewModel => (MusicGalleryPageViewModel)DataContext;
 
+    public bool IsPlayQueueVisible
+    {
+        get => PlayQueue.Visibility == Visibility.Visible;
+        set
+        {
+            if (IsPlayQueueVisible == value) return;
+
+            PlayQueue.Visibility = value ? Visibility.Visible : Visibility.Collapsed;
+            RightPanelGrid.RowDefinitions[1].Height = value
+                ? new GridLength(1, GridUnitType.Star)
+                : new GridLength(0);
+
+            if (value) DispatcherQueue.TryEnqueue(PlayQueue.ScrollToPlayingItem);
+        }
+    }
+
     public MusicGalleryPage()
     {
         InitializeComponent();

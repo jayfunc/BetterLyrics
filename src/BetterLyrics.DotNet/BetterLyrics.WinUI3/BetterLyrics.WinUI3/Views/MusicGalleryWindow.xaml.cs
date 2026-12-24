@@ -109,6 +109,7 @@ public sealed partial class MusicGalleryWindow : BaseWindow,
         NowPlayingPage.Visibility = Visibility.Visible;
         NowPlayingPage.Opacity = 1;
         UpdateTheme();
+        UpdatePlayingQueueButtonChecked();
     }
 
     private async void NowPlayingBar_TimeTapped(object sender, EventArgs e)
@@ -120,11 +121,13 @@ public sealed partial class MusicGalleryWindow : BaseWindow,
         await Task.Delay(Time.AnimationDuration);
         NowPlayingPage.Visibility = Visibility.Collapsed;
         UpdateTheme();
+        UpdatePlayingQueueButtonChecked();
     }
 
     private void RootGrid_Loaded(object sender, RoutedEventArgs e)
     {
         ViewModel.AppSettings.MusicGallerySettings.LyricsWindowStatus.WindowState = LyricsWindowState.Opened;
+        UpdatePlayingQueueButtonChecked();
     }
 
     private void RootGrid_Unloaded(object sender, RoutedEventArgs e)
@@ -145,6 +148,30 @@ public sealed partial class MusicGalleryWindow : BaseWindow,
                 PlayQueueFlyout.ShowAt(NowPlayingBar);
             }
         }
+        else
+        {
+            MusicGalleryPage.IsPlayQueueVisible = !MusicGalleryPage.IsPlayQueueVisible;
+        }
+
+        UpdatePlayingQueueButtonChecked();
+    }
+
+    private void PlayQueueFlyout_Opened(object? sender, object e)
+    {
+        UpdatePlayingQueueButtonChecked();
+    }
+
+    private void PlayQueueFlyout_Closed(object? sender, object e)
+    {
+        UpdatePlayingQueueButtonChecked();
+    }
+
+    private void UpdatePlayingQueueButtonChecked()
+    {
+        NowPlayingBar.IsPlayingQueueButtonChecked =
+            NowPlayingPage.Visibility == Visibility.Visible
+                ? PlayQueueFlyout.IsOpen
+                : MusicGalleryPage.IsPlayQueueVisible;
     }
 
     public void Receive(AlbumArtBytesChangedMessage message)

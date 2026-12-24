@@ -232,16 +232,16 @@
                                                   Glyph=&#xE623;}"
                             Style="{ThemeResource GhostButtonStyle}" />
                         <!--  播放队列按钮  -->
-                        <Button
+                        <ToggleButton
+                            x:Name="PlayingQueueButton"
                             Click="PlayingQueueButton_Click"
-                            Content="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons},
-                                                  Glyph=&#xE8FD;}"
-                            Style="{ThemeResource GhostButtonStyle}"
+                            Style="{ThemeResource GhostToggleButtonStyle}"
                             Visibility="{x:Bind ShowPlayingQueueButton, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}">
+                            <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" Glyph="&#xE8FD;" />
                             <ToolTipService.ToolTip>
                                 <TextBlock x:Uid="MusicGalleryPagePlayingQueue" />
                             </ToolTipService.ToolTip>
-                        </Button>
+                        </ToggleButton>
                     </StackPanel>
                 </Grid>
 
