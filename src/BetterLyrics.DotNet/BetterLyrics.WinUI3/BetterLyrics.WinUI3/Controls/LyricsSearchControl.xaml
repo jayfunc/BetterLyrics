@@ -21,7 +21,7 @@
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
-        <Grid Grid.Row="0">
+        <Grid Grid.Row="0" ColumnSpacing="6">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="*" />
@@ -32,13 +32,16 @@
                 <ScrollViewer Padding="0,0,10,0">
                     <StackPanel Spacing="{StaticResource SettingsCardSpacing}">
 
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock x:Uid="LyricsSearchControlSongInfoMapping" Style="{StaticResource SettingsSectionHeaderTextBlockStyle}" />
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <TextBlock
+                                x:Uid="LyricsSearchControlSongInfoMapping"
+                                Margin="0,-2,0,0"
+                                VerticalAlignment="Center"
+                                Style="{StaticResource BodyStrongTextBlockStyle}" />
                             <Button
-                                Margin="6,26,0,0"
                                 Command="{x:Bind ViewModel.CopySearchLinkCommand}"
                                 Content="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons},
-                                                      FontSize=16,
+                                                      FontSize=14,
                                                       Glyph=&#xE71B;}"
                                 Style="{ThemeResource GhostButtonStyle}">
                                 <ToolTipService.ToolTip>
@@ -49,6 +52,7 @@
 
                         <TextBlock
                             x:Uid="LyricsSearchControlMappingHint"
+                            Margin="0,-2,0,4"
                             Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                             Style="{StaticResource CaptionTextBlockStyle}"
                             TextWrapping="Wrap" />
@@ -269,20 +273,20 @@
                 </ScrollViewer>
             </Grid>
             <!--  词源一览  -->
-            <Grid Grid.Column="1">
+            <Grid Grid.Column="1" RowSpacing="6">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="*" />
                 </Grid.RowDefinitions>
                 <Grid
                     Grid.Row="0"
-                    Margin="1,30,10,6"
+                    Margin="0,0,10,0"
                     ColumnSpacing="6">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
-                    <StackPanel Grid.Column="0" Spacing="4">
+                    <StackPanel Grid.Column="0" Spacing="{StaticResource SettingsCardSpacing}">
                         <TextBlock x:Uid="LyricsSearchControlSourcesHeader" Style="{StaticResource BodyStrongTextBlockStyle}" />
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <StackPanel
@@ -528,50 +532,39 @@
                     Visibility="{x:Bind ViewModel.IsSearching, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}" />
             </Grid>
             <!--  歌词内容  -->
-            <Grid Grid.Column="2">
+            <Grid Grid.Column="2" RowSpacing="6">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="*" />
                 </Grid.RowDefinitions>
-                <Grid Margin="1,30,0,6" ColumnSpacing="6">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
-                    <StackPanel
+                <StackPanel
+                    Margin="0,-6,0,0"
+                    VerticalAlignment="Center"
+                    Orientation="Horizontal"
+                    Spacing="6">
+                    <TextBlock
+                        x:Uid="LyricsSearchControlPreviewHeader"
                         VerticalAlignment="Center"
-                        Orientation="Horizontal"
-                        Spacing="6">
-                        <TextBlock
-                            x:Uid="LyricsSearchControlPreviewHeader"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource BodyStrongTextBlockStyle}" />
-                        <local:InfoTag x:Uid="LyricsSearchControlActiveLyricsSummary" Visibility="{x:Bind ViewModel.IsShowingActiveLyricsPreview, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
-                    </StackPanel>
-                    <StackPanel
-                        Grid.Column="1"
-                        VerticalAlignment="Center"
-                        Orientation="Horizontal"
-                        Spacing="4">
-                        <DropDownButton Padding="6">
-                            <ToolTipService.ToolTip>
-                                <TextBlock x:Uid="LyricsSearchControlSaveLyrics" />
-                            </ToolTipService.ToolTip>
-                            <DropDownButton.Content>
-                                <FontIcon
-                                    FontFamily="{StaticResource SegoeFluentIcons}"
-                                    FontSize="16"
-                                    Glyph="&#xE74E;" />
-                            </DropDownButton.Content>
-                            <DropDownButton.Flyout>
-                                <MenuFlyout>
-                                    <MenuFlyoutItem x:Uid="PlaybackSettingsControlSaveLyricsAsLrc" Click="SaveLyricsAsLrcMenuFlyoutItem_Click" />
-                                    <MenuFlyoutItem x:Uid="PlaybackSettingsControlSaveLyricsAsTtml" Click="SaveLyricsAsTtmlMenuFlyoutItem_Click" />
-                                </MenuFlyout>
-                            </DropDownButton.Flyout>
-                        </DropDownButton>
-                    </StackPanel>
-                </Grid>
+                        Style="{StaticResource BodyStrongTextBlockStyle}" />
+                    <local:InfoTag x:Uid="LyricsSearchControlActiveLyricsSummary" Visibility="{x:Bind ViewModel.IsShowingActiveLyricsPreview, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
+                    <DropDownButton Padding="6">
+                        <ToolTipService.ToolTip>
+                            <TextBlock x:Uid="LyricsSearchControlSaveLyrics" />
+                        </ToolTipService.ToolTip>
+                        <DropDownButton.Content>
+                            <FontIcon
+                                FontFamily="{StaticResource SegoeFluentIcons}"
+                                FontSize="16"
+                                Glyph="&#xE74E;" />
+                        </DropDownButton.Content>
+                        <DropDownButton.Flyout>
+                            <MenuFlyout>
+                                <MenuFlyoutItem x:Uid="PlaybackSettingsControlSaveLyricsAsLrc" Click="SaveLyricsAsLrcMenuFlyoutItem_Click" />
+                                <MenuFlyoutItem x:Uid="PlaybackSettingsControlSaveLyricsAsTtml" Click="SaveLyricsAsTtmlMenuFlyoutItem_Click" />
+                            </MenuFlyout>
+                        </DropDownButton.Flyout>
+                    </DropDownButton>
+                </StackPanel>
                 <Grid Grid.Row="1">
                     <interactivity:Interaction.Behaviors>
                         <interactivity:DataTriggerBehavior
