@@ -8,5 +8,6 @@ public enum WindowType
     LyricsShareWindow,
     LyricsWindowSwitchWindow,
     LyricsSearchWindow,
-    StatsDashboardWindow
+    StatsDashboardWindow,
+    GuideWindow
 }

@@ -191,6 +191,7 @@ public class WindowManagerProvider : IWindowManagerProvider
         WindowType.LyricsSearchWindow => GetWindow<LyricsSearchWindow>(),
         WindowType.LyricsWindowSwitchWindow => GetWindow<LyricsWindowSwitchWindow>(),
         WindowType.StatsDashboardWindow => GetWindow<StatsDashboardWindow>(),
+        WindowType.GuideWindow => GetWindow<GuideWindow>(),
         WindowType.SettingsWindow => GetWindow<SettingsWindow>(),
         WindowType.NowPlayingWindow => windowParameter is LyricsWindowStatus lyricsWindowStatus
             ? GetNowPlayingWindow(lyricsWindowStatus)
@@ -239,6 +240,7 @@ public class WindowManagerProvider : IWindowManagerProvider
         WindowType.LyricsSearchWindow => GetWindows<LyricsSearchWindow>().Select(x => (object)x).ToList(),
         WindowType.LyricsWindowSwitchWindow => GetWindows<LyricsWindowSwitchWindow>().Select(x => (object)x).ToList(),
         WindowType.StatsDashboardWindow => GetWindows<StatsDashboardWindow>().Select(x => (object)x).ToList(),
+        WindowType.GuideWindow => GetWindows<GuideWindow>().Select(x => (object)x).ToList(),
         _ => []
     };
 
@@ -335,6 +337,10 @@ public class WindowManagerProvider : IWindowManagerProvider
             {
                 window = new StatsDashboardWindow();
             }
+            else if (typeof(T) == typeof(GuideWindow))
+            {
+                window = new GuideWindow();
+            }
             else if (typeof(T) == typeof(SystemTrayWindow))
             {
                 window = new SystemTrayWindow();
@@ -402,6 +408,7 @@ public class WindowManagerProvider : IWindowManagerProvider
         WindowType.LyricsWindowSwitchWindow => OpenOrShowWindow<LyricsWindowSwitchWindow>(),
         WindowType.LyricsSearchWindow => OpenOrShowWindow<LyricsSearchWindow>(),
         WindowType.StatsDashboardWindow => OpenOrShowWindow<StatsDashboardWindow>(),
+        WindowType.GuideWindow => OpenOrShowWindow<GuideWindow>(),
         _ => null
     };
 

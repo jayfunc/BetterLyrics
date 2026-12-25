@@ -458,6 +458,12 @@ public partial class AboutControlViewModel : ObservableObject, ITransientViewMod
     }
 
     [RelayCommand]
+    private void ReplayGuide()
+    {
+        _windowManagerProvider.OpenOrShowWindow(WindowType.GuideWindow);
+    }
+
+    [RelayCommand]
     private async Task OpenAppStorePageAsync()
     {
         await _launcherProvider.LaunchUriAsync(new Uri(Link.StorePage));

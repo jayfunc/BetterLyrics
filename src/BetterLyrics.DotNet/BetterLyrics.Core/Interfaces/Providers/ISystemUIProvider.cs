@@ -7,7 +7,7 @@ public interface ISystemUIProvider
 {
     AppColor GetAccentColor(IntPtr myHwnd, WindowPixelSampleMode mode);
 
-    string GetWallpaperPath(AppRect monitorBounds);
+    string GetWallpaperPath(AppRect monitorBounds, bool fallbackToWindowsDefault = false);
 
     AppTheme GetAppTheme();
     AppTheme GetSystemTheme();

@@ -173,6 +173,10 @@
                         </controls:SettingsExpander.ItemsHeader>
                     </controls:SettingsExpander>
 
+                    <controls:SettingsCard x:Uid="AboutControlGuide" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE897;}">
+                        <Button x:Uid="AboutControlReplayGuideButton" Command="{x:Bind ViewModel.ReplayGuideCommand}" />
+                    </controls:SettingsCard>
+
                     <Grid Margin="0,-4,0,0" Style="{StaticResource CardGridStyle}">
                         <Grid.Resources>
                             <Style TargetType="controls:WrapPanel">

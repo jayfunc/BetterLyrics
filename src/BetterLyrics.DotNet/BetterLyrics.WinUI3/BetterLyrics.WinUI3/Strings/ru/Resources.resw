@@ -1372,4 +1372,50 @@
   <data name="MainPagePositionOffsetSlider.Description" xml:space="preserve"><value>Применяется только к текущему источнику воспроизведения; независимо от смещения текста отдельной песни и суммируется с ним.</value></data>
   <data name="SettingsPageLyricsWindowRecordingHotKey.Description" xml:space="preserve"><value>Применяется только к окну текста под курсором или единственному видимому окну; при нескольких окнах текста сначала переместите курсор на нужное окно.</value></data>
   <data name="SettingsPageLyricsWindowScreenshotHotKey.Description" xml:space="preserve"><value>Применяется только к окну текста под курсором или единственному видимому окну; при нескольких окнах текста сначала переместите курсор на нужное окно.</value></data>
+  <data name="GuideWindowTitle" xml:space="preserve"><value>Первые шаги</value></data>
+  <data name="GuideSkipButton.Content" xml:space="preserve"><value>Пропустить</value></data>
+  <data name="GuideBackButton.Content" xml:space="preserve"><value>Назад</value></data>
+  <data name="GuideNextButton.Content" xml:space="preserve"><value>Далее</value></data>
+  <data name="GuideStartButton.Content" xml:space="preserve"><value>Начать</value></data>
+  <data name="GuideStep1Title.Text" xml:space="preserve"><value>Добро пожаловать в BetterLyrics</value></data>
+  <data name="GuideStep1Description.Text" xml:space="preserve"><value>BetterLyrics — это визуализатор текстов песен для рабочего стола. Он показывает текст текущей песни прямо на рабочем столе.</value></data>
+  <data name="GuideStep1Bullet1.Text" xml:space="preserve"><value>Не нужно включать музыку здесь — просто пользуйтесь привычным плеером, а BetterLyrics сам определит играющую песню.</value></data>
+  <data name="GuideStep1Bullet2.Text" xml:space="preserve"><value>Как только песня распознана, приложение находит текст и показывает его в отдельном окне текста.</value></data>
+  <data name="GuideStep2Title.Text" xml:space="preserve"><value>Всё начинается в системном трее</value></data>
+  <data name="GuideStep2Description.Text" xml:space="preserve"><value>BetterLyrics работает в системном трее. Щёлкните правой кнопкой мыши по значку в трее, чтобы открыть Переключатель окон текста, Песня и текст, Музыкальную галерею, Статистику, Карточку текста и Параметры.</value></data>
+  <data name="GuideStep2Bullet1.Text" xml:space="preserve"><value>При первом запуске автоматически создаётся окно текста по умолчанию. После этого окнами можно переключаться, создавать их и управлять ими в Переключателе окон текста.</value></data>
+  <data name="GuideStep2Bullet2.Text" xml:space="preserve"><value>Нажмите на значок в трее или сочетание Ctrl+Alt+S, чтобы в любой момент открыть Переключатель окон текста (сочетание можно изменить в Параметрах).</value></data>
+  <data name="GuideOpenSwitcherButton.Content" xml:space="preserve"><value>Открыть Переключатель окон текста</value></data>
+  <data name="GuideStep3Title.Text" xml:space="preserve"><value>Окна текста под ваш рабочий стол</value></data>
+  <data name="GuideStep3Description.Text" xml:space="preserve"><value>Окна текста можно свободно расположить на рабочем столе.</value></data>
+  <data name="GuideStep3Bullet1.Text" xml:space="preserve"><value>Создавайте несколько окон текста и привязывайте каждое к отдельному монитору.</value></data>
+  <data name="GuideStep3Bullet2.Text" xml:space="preserve"><value>Доступно несколько режимов окна, включая режим обоев с поддержкой Wallpaper Engine.</value></data>
+  <data name="GuideStep3Bullet3.Text" xml:space="preserve"><value>Наведите курсор на окно текста, чтобы показать панель инструментов с блокировкой, закреплением поверх окон и полноэкранным режимом. Макет, фон, эффекты и шрифты настраиваются для каждого окна в разделе Параметры &gt; Управление окнами текста.</value></data>
+  <data name="GuideStep4Title.Text" xml:space="preserve"><value>Подключите музыку и тексты</value></data>
+  <data name="GuideStep4Description.Text" xml:space="preserve"><value>BetterLyrics распознаёт популярные плееры через системные элементы управления мультимедиа (SMTC), а также поддерживает локальные и сетевые медиатеки.</value></data>
+  <data name="GuideStep4Bullet1.Text" xml:space="preserve"><value>Песни, играющие в NetEase Cloud Music, QQ Music, Spotify и других плеерах, определяются автоматически.</value></data>
+  <data name="GuideStep4Bullet2.Text" xml:space="preserve"><value>Добавляйте локальные, SMB- или FTP-папки в медиатеку или воспроизводите музыку прямо во встроенной Музыкальной галерее.</value></data>
+  <data name="GuideStep4Bullet3.Text" xml:space="preserve"><value>Источники текстов можно переключать. Если совпадение кажется неверным, найдите текст вручную, закрепите источник текста или настройте смещение текста. Плагины добавляют ещё больше источников.</value></data>
+  <data name="GuideStep5Title.Text" xml:space="preserve"><value>Настройте под себя</value></data>
+  <data name="GuideStep5Description.Text" xml:space="preserve"><value>Оформление, перевод и сочетания клавиш настраиваются в Параметрах, а строка поиска там сразу переходит к нужному пункту.</value></data>
+  <data name="GuideStep5Bullet1.Text" xml:space="preserve"><value>Темы, шрифты текста, перевод, глобальные сочетания клавиш, карточки текста и статистика прослушивания.</value></data>
+  <data name="GuideStep5Bullet2.Text" xml:space="preserve"><value>Визуализация спектра, запись экрана и снимки, вывод Spout / NDI и плагины.</value></data>
+  <data name="GuideStep5Bullet3.Text" xml:space="preserve"><value>Эту подсказку можно снова открыть в любой момент в разделе Параметры &gt; О программе &gt; Первые шаги.</value></data>
+  <data name="GuideIllustrationPlaybackSources.Text" xml:space="preserve"><value>Источники воспроизведения</value></data>
+  <data name="GuideIllustrationMediaLibrary.Text" xml:space="preserve"><value>Медиатека</value></data>
+  <data name="GuideFeatureLyricsCard.Text" xml:space="preserve"><value>Карточка текста</value></data>
+  <data name="GuideFeatureStats.Text" xml:space="preserve"><value>Статистика</value></data>
+  <data name="GuideFeatureTranslation.Text" xml:space="preserve"><value>Перевод текста</value></data>
+  <data name="GuideFeatureShortcut.Text" xml:space="preserve"><value>Сочетания клавиш</value></data>
+  <data name="GuideFeatureSpectrum.Text" xml:space="preserve"><value>Спектр</value></data>
+  <data name="GuideFeaturePlugins.Text" xml:space="preserve"><value>Плагины</value></data>
+  <data name="AboutControlGuide.Header" xml:space="preserve"><value>Первые шаги</value></data>
+  <data name="AboutControlGuide.Description" xml:space="preserve"><value>Узнайте основные возможности и принципы работы BetterLyrics</value></data>
+  <data name="AboutControlReplayGuideButton.Content" xml:space="preserve"><value>Показать подсказку снова</value></data>
+  <data name="GuideSourceExampleNetEase.Text" xml:space="preserve"><value>NetEase Cloud Music</value></data>
+  <data name="GuideSourceExampleQQMusic.Text" xml:space="preserve"><value>QQ Music</value></data>
+  <data name="GuideSourceExampleSpotify.Text" xml:space="preserve"><value>Spotify</value></data>
+  <data name="GuideSourceExampleAppleMusic.Text" xml:space="preserve"><value>Apple Music</value></data>
+  <data name="GuideSourceExampleLocal.Text" xml:space="preserve"><value>Локальные треки</value></data>
+  <data name="GuideSourceExamplePlugins.Text" xml:space="preserve"><value>Плагины</value></data>
 </root>

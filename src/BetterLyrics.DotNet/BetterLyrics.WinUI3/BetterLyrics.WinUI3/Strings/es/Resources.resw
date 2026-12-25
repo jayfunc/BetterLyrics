@@ -1372,4 +1372,50 @@
   <data name="MainPagePositionOffsetSlider.Description" xml:space="preserve"><value>Solo se aplica al origen de reproducción actual; es independiente del desfase de letras por canción y se suma a él.</value></data>
   <data name="SettingsPageLyricsWindowRecordingHotKey.Description" xml:space="preserve"><value>Solo se aplica a la ventana de letras bajo el cursor o a la única ventana visible; con varias ventanas de letras, mueve primero el cursor a la ventana de destino.</value></data>
   <data name="SettingsPageLyricsWindowScreenshotHotKey.Description" xml:space="preserve"><value>Solo se aplica a la ventana de letras bajo el cursor o a la única ventana visible; con varias ventanas de letras, mueve primero el cursor a la ventana de destino.</value></data>
+  <data name="GuideWindowTitle" xml:space="preserve"><value>Primeros pasos</value></data>
+  <data name="GuideSkipButton.Content" xml:space="preserve"><value>Omitir</value></data>
+  <data name="GuideBackButton.Content" xml:space="preserve"><value>Atrás</value></data>
+  <data name="GuideNextButton.Content" xml:space="preserve"><value>Siguiente</value></data>
+  <data name="GuideStartButton.Content" xml:space="preserve"><value>Empezar</value></data>
+  <data name="GuideStep1Title.Text" xml:space="preserve"><value>Te damos la bienvenida a BetterLyrics</value></data>
+  <data name="GuideStep1Description.Text" xml:space="preserve"><value>BetterLyrics es un visualizador de letras para el escritorio. Muestra la letra de la canción que estás escuchando directamente en tu escritorio.</value></data>
+  <data name="GuideStep1Bullet1.Text" xml:space="preserve"><value>No hace falta reproducir música aquí: sigue usando tu reproductor habitual y BetterLyrics detectará automáticamente la canción que suena.</value></data>
+  <data name="GuideStep1Bullet2.Text" xml:space="preserve"><value>Cuando se detecta una canción, busca la letra y la muestra en una ventana de letras independiente.</value></data>
+  <data name="GuideStep2Title.Text" xml:space="preserve"><value>Empieza desde la bandeja del sistema</value></data>
+  <data name="GuideStep2Description.Text" xml:space="preserve"><value>BetterLyrics se queda en la bandeja del sistema. Haz clic derecho en su icono para abrir el Selector de ventanas de letras, Canción y letras, Galería de música, Estadísticas, Tarjeta de letras y Configuración.</value></data>
+  <data name="GuideStep2Bullet1.Text" xml:space="preserve"><value>En el primer inicio se crea automáticamente una ventana de letras predeterminada. Después, puedes cambiar, crear y administrar ventanas desde el Selector de ventanas de letras.</value></data>
+  <data name="GuideStep2Bullet2.Text" xml:space="preserve"><value>Haz clic en el icono de la bandeja o pulsa Ctrl+Alt+S para abrir el Selector de ventanas de letras en cualquier momento (el atajo se puede cambiar en Configuración).</value></data>
+  <data name="GuideOpenSwitcherButton.Content" xml:space="preserve"><value>Abrir el Selector de ventanas de letras</value></data>
+  <data name="GuideStep3Title.Text" xml:space="preserve"><value>Ventanas de letras a tu medida</value></data>
+  <data name="GuideStep3Description.Text" xml:space="preserve"><value>Las ventanas de letras se pueden colocar libremente por el escritorio.</value></data>
+  <data name="GuideStep3Bullet1.Text" xml:space="preserve"><value>Crea varias ventanas de letras y asigna cada una a un monitor distinto.</value></data>
+  <data name="GuideStep3Bullet2.Text" xml:space="preserve"><value>Hay varios modos de ventana disponibles, incluido el modo fondo de pantalla con compatibilidad con Wallpaper Engine.</value></data>
+  <data name="GuideStep3Bullet3.Text" xml:space="preserve"><value>Pasa el cursor sobre una ventana de letras para mostrar su barra de herramientas con bloqueo, siempre visible y pantalla completa. El diseño, el fondo, los efectos y las fuentes se configuran por ventana en Configuración &gt; Administración de ventanas de letras.</value></data>
+  <data name="GuideStep4Title.Text" xml:space="preserve"><value>Conecta tu música y tus letras</value></data>
+  <data name="GuideStep4Description.Text" xml:space="preserve"><value>BetterLyrics reconoce los reproductores más populares mediante los controles multimedia del sistema (SMTC) y también admite bibliotecas multimedia locales y de red.</value></data>
+  <data name="GuideStep4Bullet1.Text" xml:space="preserve"><value>Las canciones que suenan en NetEase Cloud Music, QQ Music, Spotify y otros reproductores se detectan automáticamente.</value></data>
+  <data name="GuideStep4Bullet2.Text" xml:space="preserve"><value>Añade carpetas locales, SMB o FTP a la biblioteca multimedia, o reproduce directamente en la Galería de música integrada.</value></data>
+  <data name="GuideStep4Bullet3.Text" xml:space="preserve"><value>Las fuentes de letras se pueden cambiar. Si una coincidencia no encaja, busca la letra manualmente, fija una fuente de letras o ajusta el desfase de la letra. Los complementos añaden aún más fuentes de letras.</value></data>
+  <data name="GuideStep5Title.Text" xml:space="preserve"><value>Hazlo tuyo</value></data>
+  <data name="GuideStep5Description.Text" xml:space="preserve"><value>La apariencia, la traducción y los atajos se ajustan en Configuración, y el cuadro de búsqueda de allí te lleva directamente a cualquier opción.</value></data>
+  <data name="GuideStep5Bullet1.Text" xml:space="preserve"><value>Temas, fuentes de letras, traducción, atajos globales, tarjetas de letras y estadísticas de escucha.</value></data>
+  <data name="GuideStep5Bullet2.Text" xml:space="preserve"><value>Visualización de espectro, grabación de pantalla y capturas, salida Spout / NDI y complementos.</value></data>
+  <data name="GuideStep5Bullet3.Text" xml:space="preserve"><value>Puedes volver a ver esta guía en cualquier momento desde Configuración &gt; Acerca de &gt; Primeros pasos.</value></data>
+  <data name="GuideIllustrationPlaybackSources.Text" xml:space="preserve"><value>Orígenes de reproducción</value></data>
+  <data name="GuideIllustrationMediaLibrary.Text" xml:space="preserve"><value>Biblioteca multimedia</value></data>
+  <data name="GuideFeatureLyricsCard.Text" xml:space="preserve"><value>Tarjeta de letras</value></data>
+  <data name="GuideFeatureStats.Text" xml:space="preserve"><value>Estadísticas</value></data>
+  <data name="GuideFeatureTranslation.Text" xml:space="preserve"><value>Traducción de la letra</value></data>
+  <data name="GuideFeatureShortcut.Text" xml:space="preserve"><value>Atajos</value></data>
+  <data name="GuideFeatureSpectrum.Text" xml:space="preserve"><value>Espectro</value></data>
+  <data name="GuideFeaturePlugins.Text" xml:space="preserve"><value>Complementos</value></data>
+  <data name="AboutControlGuide.Header" xml:space="preserve"><value>Primeros pasos</value></data>
+  <data name="AboutControlGuide.Description" xml:space="preserve"><value>Conoce las funciones principales y lo básico de BetterLyrics</value></data>
+  <data name="AboutControlReplayGuideButton.Content" xml:space="preserve"><value>Ver la guía de nuevo</value></data>
+  <data name="GuideSourceExampleNetEase.Text" xml:space="preserve"><value>NetEase Cloud Music</value></data>
+  <data name="GuideSourceExampleQQMusic.Text" xml:space="preserve"><value>QQ Music</value></data>
+  <data name="GuideSourceExampleSpotify.Text" xml:space="preserve"><value>Spotify</value></data>
+  <data name="GuideSourceExampleAppleMusic.Text" xml:space="preserve"><value>Apple Music</value></data>
+  <data name="GuideSourceExampleLocal.Text" xml:space="preserve"><value>Pistas locales</value></data>
+  <data name="GuideSourceExamplePlugins.Text" xml:space="preserve"><value>Complementos</value></data>
 </root>

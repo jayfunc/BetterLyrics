@@ -1372,4 +1372,50 @@
   <data name="MainPagePositionOffsetSlider.Description" xml:space="preserve"><value>Yalnızca geçerli oynatma kaynağına uygulanır; şarkıya özel şarkı sözü kaymasından bağımsızdır ve onunla toplanır.</value></data>
   <data name="SettingsPageLyricsWindowRecordingHotKey.Description" xml:space="preserve"><value>Yalnızca imlecin altındaki şarkı sözü penceresine veya tek görünür pencereye uygulanır; birden fazla şarkı sözü penceresi varsa önce imleci hedef pencereye taşıyın.</value></data>
   <data name="SettingsPageLyricsWindowScreenshotHotKey.Description" xml:space="preserve"><value>Yalnızca imlecin altındaki şarkı sözü penceresine veya tek görünür pencereye uygulanır; birden fazla şarkı sözü penceresi varsa önce imleci hedef pencereye taşıyın.</value></data>
+  <data name="GuideWindowTitle" xml:space="preserve"><value>Başlarken</value></data>
+  <data name="GuideSkipButton.Content" xml:space="preserve"><value>Atla</value></data>
+  <data name="GuideBackButton.Content" xml:space="preserve"><value>Geri</value></data>
+  <data name="GuideNextButton.Content" xml:space="preserve"><value>İleri</value></data>
+  <data name="GuideStartButton.Content" xml:space="preserve"><value>Başla</value></data>
+  <data name="GuideStep1Title.Text" xml:space="preserve"><value>BetterLyrics'e hoş geldiniz</value></data>
+  <data name="GuideStep1Description.Text" xml:space="preserve"><value>BetterLyrics bir masaüstü şarkı sözü görselleştiricisidir. Çalan şarkının sözlerini doğrudan masaüstünüzde gösterir.</value></data>
+  <data name="GuideStep1Bullet1.Text" xml:space="preserve"><value>Burada müzik çalmanız gerekmez — her zamanki gibi tercih ettiğiniz oynatıcıyı kullanın, BetterLyrics çalan şarkıyı otomatik olarak algılar.</value></data>
+  <data name="GuideStep1Bullet2.Text" xml:space="preserve"><value>Bir şarkı algılandığında sözlerini bulur ve ayrı bir şarkı sözü penceresinde gösterir.</value></data>
+  <data name="GuideStep2Title.Text" xml:space="preserve"><value>Sistem tepsisinden başlayın</value></data>
+  <data name="GuideStep2Description.Text" xml:space="preserve"><value>BetterLyrics sistem tepsisinde çalışır. Şarkı sözü penceresi değiştirici, Şarkı ve Sözler, Müzik galerisi, İstatistikler, Şarkı sözü kartı ve Ayarlar'ı açmak için tepsi simgesine sağ tıklayın.</value></data>
+  <data name="GuideStep2Bullet1.Text" xml:space="preserve"><value>İlk başlatmada varsayılan bir şarkı sözü penceresi otomatik olarak oluşturulur. Sonrasında şarkı sözü penceresi değiştiricide pencereleri değiştirebilir, oluşturabilir ve yönetebilirsiniz.</value></data>
+  <data name="GuideStep2Bullet2.Text" xml:space="preserve"><value>Şarkı sözü penceresi değiştiriciyi istediğiniz zaman açmak için tepsi simgesine tıklayın veya Ctrl+Alt+S tuşlarına basın (kısayol Ayarlar'dan değiştirilebilir).</value></data>
+  <data name="GuideOpenSwitcherButton.Content" xml:space="preserve"><value>Şarkı sözü penceresi değiştiriciyi aç</value></data>
+  <data name="GuideStep3Title.Text" xml:space="preserve"><value>Masaüstünüze uyan şarkı sözü pencereleri</value></data>
+  <data name="GuideStep3Description.Text" xml:space="preserve"><value>Şarkı sözü pencereleri masaüstünüzde serbestçe düzenlenebilir.</value></data>
+  <data name="GuideStep3Bullet1.Text" xml:space="preserve"><value>Birden fazla şarkı sözü penceresi oluşturun ve her birini farklı bir monitöre bağlayın.</value></data>
+  <data name="GuideStep3Bullet2.Text" xml:space="preserve"><value>Wallpaper Engine destekli duvar kağıdı modu dahil olmak üzere birçok pencere modu sunulur.</value></data>
+  <data name="GuideStep3Bullet3.Text" xml:space="preserve"><value>Kilitleme, her zaman üstte ve tam ekran araç çubuğunu görmek için fareyi bir şarkı sözü penceresinin üzerine getirin. Düzen, arka plan, efektler ve yazı tipleri her pencere için Ayarlar &gt; Şarkı sözü penceresi yöneticisi bölümünde yapılandırılır.</value></data>
+  <data name="GuideStep4Title.Text" xml:space="preserve"><value>Müziğinizi ve sözlerinizi bağlayın</value></data>
+  <data name="GuideStep4Description.Text" xml:space="preserve"><value>BetterLyrics, popüler oynatıcıları sistem medya denetimleri (SMTC) aracılığıyla tanır; yerel ve ağ medya kitaplıklarını da destekler.</value></data>
+  <data name="GuideStep4Bullet1.Text" xml:space="preserve"><value>NetEase Cloud Music, QQ Music, Spotify ve diğer oynatıcılarda çalan şarkılar otomatik olarak algılanır.</value></data>
+  <data name="GuideStep4Bullet2.Text" xml:space="preserve"><value>Yerel, SMB veya FTP klasörlerini medya kitaplığına ekleyin ya da doğrudan yerleşik Müzik galerisinde çalın.</value></data>
+  <data name="GuideStep4Bullet3.Text" xml:space="preserve"><value>Şarkı sözü kaynakları değiştirilebilir. Eşleşme yanlış görünüyorsa sözleri el ile arayın, bir şarkı sözü kaynağını sabitleyin veya şarkı sözü kaymasını ayarlayın. Eklentiler daha fazla şarkı sözü kaynağı ekler.</value></data>
+  <data name="GuideStep5Title.Text" xml:space="preserve"><value>Kendinize göre özelleştirin</value></data>
+  <data name="GuideStep5Description.Text" xml:space="preserve"><value>Görünüm, çeviri ve kısayollar Ayarlar'dan düzenlenebilir; oradaki arama kutusu herhangi bir seçeneğe doğrudan götürür.</value></data>
+  <data name="GuideStep5Bullet1.Text" xml:space="preserve"><value>Temalar, şarkı sözü yazı tipleri, çeviri, genel kısayollar, şarkı sözü kartları ve dinleme istatistikleri.</value></data>
+  <data name="GuideStep5Bullet2.Text" xml:space="preserve"><value>Spektrum görselleştirmesi, ekran kaydı ve ekran görüntüleri, Spout / NDI çıkışı ve eklentiler.</value></data>
+  <data name="GuideStep5Bullet3.Text" xml:space="preserve"><value>Bu rehberi istediğiniz zaman Ayarlar &gt; Hakkında &gt; Başlarken bölümünden yeniden görüntüleyebilirsiniz.</value></data>
+  <data name="GuideIllustrationPlaybackSources.Text" xml:space="preserve"><value>Çalma kaynakları</value></data>
+  <data name="GuideIllustrationMediaLibrary.Text" xml:space="preserve"><value>Medya kitaplığı</value></data>
+  <data name="GuideFeatureLyricsCard.Text" xml:space="preserve"><value>Şarkı sözü kartı</value></data>
+  <data name="GuideFeatureStats.Text" xml:space="preserve"><value>İstatistikler</value></data>
+  <data name="GuideFeatureTranslation.Text" xml:space="preserve"><value>Şarkı sözü çevirisi</value></data>
+  <data name="GuideFeatureShortcut.Text" xml:space="preserve"><value>Kısayollar</value></data>
+  <data name="GuideFeatureSpectrum.Text" xml:space="preserve"><value>Spektrum</value></data>
+  <data name="GuideFeaturePlugins.Text" xml:space="preserve"><value>Eklentiler</value></data>
+  <data name="AboutControlGuide.Header" xml:space="preserve"><value>Başlarken</value></data>
+  <data name="AboutControlGuide.Description" xml:space="preserve"><value>BetterLyrics'in temel özelliklerini ve esaslarını öğrenin</value></data>
+  <data name="AboutControlReplayGuideButton.Content" xml:space="preserve"><value>Rehberi yeniden oynat</value></data>
+  <data name="GuideSourceExampleNetEase.Text" xml:space="preserve"><value>NetEase Cloud Music</value></data>
+  <data name="GuideSourceExampleQQMusic.Text" xml:space="preserve"><value>QQ Music</value></data>
+  <data name="GuideSourceExampleSpotify.Text" xml:space="preserve"><value>Spotify</value></data>
+  <data name="GuideSourceExampleAppleMusic.Text" xml:space="preserve"><value>Apple Music</value></data>
+  <data name="GuideSourceExampleLocal.Text" xml:space="preserve"><value>Yerel parçalar</value></data>
+  <data name="GuideSourceExamplePlugins.Text" xml:space="preserve"><value>Eklentiler</value></data>
 </root>

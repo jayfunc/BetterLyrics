@@ -111,9 +111,9 @@ public class SystemUIProvider : ISystemUIProvider
         }
     }
 
-    public string GetWallpaperPath(AppRect monitorBounds)
+    public string GetWallpaperPath(AppRect monitorBounds, bool fallbackToWindowsDefault = false)
     {
-        return GetCurrentWallpaper(monitorBounds);
+        return GetCurrentWallpaper(monitorBounds, fallbackToWindowsDefault);
     }
 
     public AppTheme GetAppTheme()
@@ -150,7 +150,7 @@ public class SystemUIProvider : ISystemUIProvider
         ApplicationLanguages.PrimaryLanguageOverride = languageCode;
     }
 
-    private static string GetCurrentWallpaper(AppRect? monitorBounds = null)
+    private static string GetCurrentWallpaper(AppRect? monitorBounds = null, bool fallbackToWindowsDefault = false)
     {
         string? firstWallpaperPath = null;
 
@@ -182,7 +182,27 @@ public class SystemUIProvider : ISystemUIProvider
             Debug.WriteLine($"获取壁纸失败: {ex.Message}");
         }
 
-        return firstWallpaperPath ?? GetTranscodedWallpaperPath();
+        if (firstWallpaperPath != null) return firstWallpaperPath;
+
+        var transcodedWallpaperPath = GetTranscodedWallpaperPath();
+        if (!string.IsNullOrEmpty(transcodedWallpaperPath)) return transcodedWallpaperPath;
+
+        return fallbackToWindowsDefault ? GetWindowsDefaultWallpaperPath() : string.Empty;
+    }
+
+    private static string GetWindowsDefaultWallpaperPath()
+    {
+        var windowsDir = Environment.GetFolderPath(Environment.SpecialFolder.Windows);
+        if (string.IsNullOrEmpty(windowsDir)) return string.Empty;
+
+        var folder = Path.Combine(windowsDir, "Web", "Wallpaper", "Windows");
+        foreach (var fileName in new[] { "img19.jpg", "img0.jpg" })
+        {
+            var path = Path.Combine(folder, fileName);
+            if (File.Exists(path)) return path;
+        }
+
+        return string.Empty;
     }
 
     private static bool IsSameMonitor(RECT monitorRect, AppRect monitorBounds)

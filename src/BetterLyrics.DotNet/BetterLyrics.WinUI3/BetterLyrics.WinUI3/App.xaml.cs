@@ -183,6 +183,12 @@ public partial class App : Application
             {
                 windowManagerProvider.OpenOrShowWindow<MusicGalleryWindow>();
             }
+
+            // 首次启动时显示使用引导
+            if (!settingsService.AppSettings.GeneralSettings.HasCompletedOnboarding)
+            {
+                windowManagerProvider.OpenOrShowWindow(WindowType.GuideWindow);
+            }
         }
         catch (Exception ex)
         {

@@ -1372,4 +1372,50 @@
   <data name="MainPagePositionOffsetSlider.Description" xml:space="preserve"><value>僅對目前播放來源生效，與單曲歌詞偏移相互獨立並疊加。</value></data>
   <data name="SettingsPageLyricsWindowRecordingHotKey.Description" xml:space="preserve"><value>僅對滑鼠所在或唯一可見的歌詞視窗生效；有多個歌詞視窗時請先將滑鼠移到目標視窗上。</value></data>
   <data name="SettingsPageLyricsWindowScreenshotHotKey.Description" xml:space="preserve"><value>僅對滑鼠所在或唯一可見的歌詞視窗生效；有多個歌詞視窗時請先將滑鼠移到目標視窗上。</value></data>
+  <data name="GuideWindowTitle" xml:space="preserve"><value>使用引導</value></data>
+  <data name="GuideSkipButton.Content" xml:space="preserve"><value>略過</value></data>
+  <data name="GuideBackButton.Content" xml:space="preserve"><value>上一步</value></data>
+  <data name="GuideNextButton.Content" xml:space="preserve"><value>下一步</value></data>
+  <data name="GuideStartButton.Content" xml:space="preserve"><value>開始使用</value></data>
+  <data name="GuideStep1Title.Text" xml:space="preserve"><value>歡迎使用 BetterLyrics</value></data>
+  <data name="GuideStep1Description.Text" xml:space="preserve"><value>BetterLyrics 是一個桌面歌詞視覺化工具，會把正在播放的歌曲歌詞直接顯示在桌面上。</value></data>
+  <data name="GuideStep1Bullet1.Text" xml:space="preserve"><value>不需要在這裡重新播放音樂——照常使用你喜歡的播放器，BetterLyrics 會自動辨識正在播放的歌曲。</value></data>
+  <data name="GuideStep1Bullet2.Text" xml:space="preserve"><value>辨識到歌曲後，它會自動比對歌詞並顯示在獨立的歌詞視窗中。</value></data>
+  <data name="GuideStep2Title.Text" xml:space="preserve"><value>從系統匣開始</value></data>
+  <data name="GuideStep2Description.Text" xml:space="preserve"><value>BetterLyrics 常駐系統匣。以滑鼠右鍵點擊圖示，可以開啟歌詞視窗切換器、歌曲與歌詞、音樂庫、統計資料、歌詞卡片和設定。</value></data>
+  <data name="GuideStep2Bullet1.Text" xml:space="preserve"><value>首次啟動時會自動建立一個預設歌詞視窗；之後可以在歌詞視窗切換器中切換、新增和管理視窗。</value></data>
+  <data name="GuideStep2Bullet2.Text" xml:space="preserve"><value>點擊系統匣圖示或按 Ctrl+Alt+S 可以隨時開啟歌詞視窗切換器（快速鍵可在設定中修改）。</value></data>
+  <data name="GuideOpenSwitcherButton.Content" xml:space="preserve"><value>開啟歌詞視窗切換器</value></data>
+  <data name="GuideStep3Title.Text" xml:space="preserve"><value>隨心安排歌詞視窗</value></data>
+  <data name="GuideStep3Description.Text" xml:space="preserve"><value>歌詞視窗可以依你的桌面配置自由安排。</value></data>
+  <data name="GuideStep3Bullet1.Text" xml:space="preserve"><value>可以建立多個歌詞視窗，並分別綁定到不同顯示器。</value></data>
+  <data name="GuideStep3Bullet2.Text" xml:space="preserve"><value>提供多種視窗模式，包括相容於 Wallpaper Engine 的桌布模式。</value></data>
+  <data name="GuideStep3Bullet3.Text" xml:space="preserve"><value>將滑鼠移到歌詞視窗上會顯示工具列，可鎖定、置頂或全螢幕；版面、背景、效果和字型可在 設定 → 歌詞視窗管理 中依視窗調整。</value></data>
+  <data name="GuideStep4Title.Text" xml:space="preserve"><value>連結你的音樂與歌詞</value></data>
+  <data name="GuideStep4Description.Text" xml:space="preserve"><value>BetterLyrics 透過系統媒體控制（SMTC）辨識主流播放器，也支援本機與網路媒體庫。</value></data>
+  <data name="GuideStep4Bullet1.Text" xml:space="preserve"><value>網易雲音樂、QQ 音樂、Spotify 等播放器中正在播放的歌曲會被自動辨識。</value></data>
+  <data name="GuideStep4Bullet2.Text" xml:space="preserve"><value>可以將本機、SMB 或 FTP 資料夾加入媒體庫，也可以直接在音樂庫中播放。</value></data>
+  <data name="GuideStep4Bullet3.Text" xml:space="preserve"><value>歌詞來源可以切換；比對不準確時，可以手動搜尋歌詞、固定歌詞來源或調整歌詞偏移。安裝外掛還能擴充更多歌詞來源。</value></data>
+  <data name="GuideStep5Title.Text" xml:space="preserve"><value>個人化與進階</value></data>
+  <data name="GuideStep5Description.Text" xml:space="preserve"><value>外觀、翻譯和快速鍵都可以在設定中調整，設定裡的搜尋方塊能直接帶你到任何選項。</value></data>
+  <data name="GuideStep5Bullet1.Text" xml:space="preserve"><value>主題、歌詞字型、翻譯、全域快速鍵、歌詞卡片和聆聽統計。</value></data>
+  <data name="GuideStep5Bullet2.Text" xml:space="preserve"><value>頻譜視覺化、螢幕錄製與截圖、Spout / NDI 輸出以及外掛。</value></data>
+  <data name="GuideStep5Bullet3.Text" xml:space="preserve"><value>之後可以隨時從 設定 → 關於 → 使用引導 重新開啟本引導。</value></data>
+  <data name="GuideIllustrationPlaybackSources.Text" xml:space="preserve"><value>播放來源</value></data>
+  <data name="GuideIllustrationMediaLibrary.Text" xml:space="preserve"><value>媒體庫</value></data>
+  <data name="GuideFeatureLyricsCard.Text" xml:space="preserve"><value>歌詞卡片</value></data>
+  <data name="GuideFeatureStats.Text" xml:space="preserve"><value>統計資料</value></data>
+  <data name="GuideFeatureTranslation.Text" xml:space="preserve"><value>歌詞翻譯</value></data>
+  <data name="GuideFeatureShortcut.Text" xml:space="preserve"><value>快速鍵</value></data>
+  <data name="GuideFeatureSpectrum.Text" xml:space="preserve"><value>頻譜</value></data>
+  <data name="GuideFeaturePlugins.Text" xml:space="preserve"><value>外掛</value></data>
+  <data name="AboutControlGuide.Header" xml:space="preserve"><value>使用引導</value></data>
+  <data name="AboutControlGuide.Description" xml:space="preserve"><value>了解 BetterLyrics 的主要功能與基本用法</value></data>
+  <data name="AboutControlReplayGuideButton.Content" xml:space="preserve"><value>重新播放引導</value></data>
+  <data name="GuideSourceExampleNetEase.Text" xml:space="preserve"><value>網易雲音樂</value></data>
+  <data name="GuideSourceExampleQQMusic.Text" xml:space="preserve"><value>QQ 音樂</value></data>
+  <data name="GuideSourceExampleSpotify.Text" xml:space="preserve"><value>Spotify</value></data>
+  <data name="GuideSourceExampleAppleMusic.Text" xml:space="preserve"><value>Apple Music</value></data>
+  <data name="GuideSourceExampleLocal.Text" xml:space="preserve"><value>本機曲目</value></data>
+  <data name="GuideSourceExamplePlugins.Text" xml:space="preserve"><value>外掛</value></data>
 </root>

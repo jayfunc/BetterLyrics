@@ -1373,4 +1373,50 @@
   <data name="MainPagePositionOffsetSlider.Description" xml:space="preserve"><value>Gilt nur für die aktuelle Wiedergabequelle; unabhängig vom Songtext-Versatz pro Titel und dazu addiert.</value></data>
   <data name="SettingsPageLyricsWindowRecordingHotKey.Description" xml:space="preserve"><value>Gilt nur für das Songtextfenster unter dem Mauszeiger oder das einzige sichtbare Fenster; bei mehreren Songtextfenstern den Mauszeiger zuerst auf das Zielfenster bewegen.</value></data>
   <data name="SettingsPageLyricsWindowScreenshotHotKey.Description" xml:space="preserve"><value>Gilt nur für das Songtextfenster unter dem Mauszeiger oder das einzige sichtbare Fenster; bei mehreren Songtextfenstern den Mauszeiger zuerst auf das Zielfenster bewegen.</value></data>
+  <data name="GuideWindowTitle" xml:space="preserve"><value>Erste Schritte</value></data>
+  <data name="GuideSkipButton.Content" xml:space="preserve"><value>Überspringen</value></data>
+  <data name="GuideBackButton.Content" xml:space="preserve"><value>Zurück</value></data>
+  <data name="GuideNextButton.Content" xml:space="preserve"><value>Weiter</value></data>
+  <data name="GuideStartButton.Content" xml:space="preserve"><value>Loslegen</value></data>
+  <data name="GuideStep1Title.Text" xml:space="preserve"><value>Willkommen bei BetterLyrics</value></data>
+  <data name="GuideStep1Description.Text" xml:space="preserve"><value>BetterLyrics ist ein Desktop-Visualisierer für Songtexte. Er zeigt den Songtext des gerade laufenden Titels direkt auf deinem Desktop an.</value></data>
+  <data name="GuideStep1Bullet1.Text" xml:space="preserve"><value>Du musst hier keine Musik abspielen — nutze einfach wie gewohnt deinen Lieblingsplayer, und BetterLyrics erkennt den laufenden Titel automatisch.</value></data>
+  <data name="GuideStep1Bullet2.Text" xml:space="preserve"><value>Sobald ein Titel erkannt wurde, sucht BetterLyrics den passenden Songtext und zeigt ihn in einem eigenen Songtextfenster an.</value></data>
+  <data name="GuideStep2Title.Text" xml:space="preserve"><value>Alles beginnt im Systemtray</value></data>
+  <data name="GuideStep2Description.Text" xml:space="preserve"><value>BetterLyrics läuft im Systemtray. Klicke mit der rechten Maustaste auf das Traysymbol, um Songtextfenster-Wechsler, Titel und Songtext, Musikgalerie, Statistiken, Songtextkarte und Einstellungen zu öffnen.</value></data>
+  <data name="GuideStep2Bullet1.Text" xml:space="preserve"><value>Beim ersten Start wird automatisch ein Standardsongtextfenster erstellt. Danach kannst du Fenster im Songtextfenster-Wechsler wechseln, neu anlegen und verwalten.</value></data>
+  <data name="GuideStep2Bullet2.Text" xml:space="preserve"><value>Klicke auf das Traysymbol oder drücke jederzeit Ctrl+Alt+S, um den Songtextfenster-Wechsler zu öffnen (das Tastenkürzel lässt sich in den Einstellungen ändern).</value></data>
+  <data name="GuideOpenSwitcherButton.Content" xml:space="preserve"><value>Songtextfenster-Wechsler öffnen</value></data>
+  <data name="GuideStep3Title.Text" xml:space="preserve"><value>Songtextfenster für deinen Desktop</value></data>
+  <data name="GuideStep3Description.Text" xml:space="preserve"><value>Songtextfenster lassen sich frei auf deinem Desktop anordnen.</value></data>
+  <data name="GuideStep3Bullet1.Text" xml:space="preserve"><value>Erstelle mehrere Songtextfenster und ordne jedes einem anderen Monitor zu.</value></data>
+  <data name="GuideStep3Bullet2.Text" xml:space="preserve"><value>Es stehen mehrere Fenstermodi zur Verfügung, darunter der Hintergrundbildmodus mit Unterstützung für Wallpaper Engine.</value></data>
+  <data name="GuideStep3Bullet3.Text" xml:space="preserve"><value>Fahre mit der Maus über ein Songtextfenster, um die Symbolleiste zum Sperren, Immer-im-Vordergrund und Vollbild anzuzeigen. Layout, Hintergrund, Effekte und Schriftarten werden pro Fenster unter Einstellungen &gt; Songtextfensterverwaltung angepasst.</value></data>
+  <data name="GuideStep4Title.Text" xml:space="preserve"><value>Musik und Songtexte verbinden</value></data>
+  <data name="GuideStep4Description.Text" xml:space="preserve"><value>BetterLyrics erkennt gängige Player über die System-Mediensteuerung (SMTC) und unterstützt außerdem lokale und Netzwerk-Mediatheken.</value></data>
+  <data name="GuideStep4Bullet1.Text" xml:space="preserve"><value>Titel, die in NetEase Cloud Music, QQ Music, Spotify und anderen Playern laufen, werden automatisch erkannt.</value></data>
+  <data name="GuideStep4Bullet2.Text" xml:space="preserve"><value>Füge lokale, SMB- oder FTP-Ordner zur Mediathek hinzu oder spiele direkt in der integrierten Musikgalerie ab.</value></data>
+  <data name="GuideStep4Bullet3.Text" xml:space="preserve"><value>Songtextquellen lassen sich wechseln. Passt eine Zuordnung nicht, kannst du den Songtext manuell suchen, eine Quelle festlegen oder den Songtext-Offset anpassen. Plug-Ins erweitern die Songtextquellen zusätzlich.</value></data>
+  <data name="GuideStep5Title.Text" xml:space="preserve"><value>Mach es zu deinem</value></data>
+  <data name="GuideStep5Description.Text" xml:space="preserve"><value>Darstellung, Übersetzung und Tastenkürzel lassen sich in den Einstellungen anpassen; das Suchfeld dort springt direkt zur gewünschten Option.</value></data>
+  <data name="GuideStep5Bullet1.Text" xml:space="preserve"><value>Designs, Songtextschriftarten, Übersetzung, globale Tastenkürzel, Songtextkarten und Hörstatistiken.</value></data>
+  <data name="GuideStep5Bullet2.Text" xml:space="preserve"><value>Spektrum-Visualisierung, Bildschirmaufnahme und Screenshots, Spout-/NDI-Ausgabe sowie Plug-Ins.</value></data>
+  <data name="GuideStep5Bullet3.Text" xml:space="preserve"><value>Du kannst diese Tour jederzeit unter Einstellungen &gt; Info &gt; Erste Schritte erneut starten.</value></data>
+  <data name="GuideIllustrationPlaybackSources.Text" xml:space="preserve"><value>Wiedergabequellen</value></data>
+  <data name="GuideIllustrationMediaLibrary.Text" xml:space="preserve"><value>Mediathek</value></data>
+  <data name="GuideFeatureLyricsCard.Text" xml:space="preserve"><value>Songtextkarte</value></data>
+  <data name="GuideFeatureStats.Text" xml:space="preserve"><value>Statistiken</value></data>
+  <data name="GuideFeatureTranslation.Text" xml:space="preserve"><value>Songtextübersetzung</value></data>
+  <data name="GuideFeatureShortcut.Text" xml:space="preserve"><value>Tastenkürzel</value></data>
+  <data name="GuideFeatureSpectrum.Text" xml:space="preserve"><value>Spektrum</value></data>
+  <data name="GuideFeaturePlugins.Text" xml:space="preserve"><value>Plug-Ins</value></data>
+  <data name="AboutControlGuide.Header" xml:space="preserve"><value>Erste Schritte</value></data>
+  <data name="AboutControlGuide.Description" xml:space="preserve"><value>Die wichtigsten Funktionen und Grundlagen von BetterLyrics kennenlernen</value></data>
+  <data name="AboutControlReplayGuideButton.Content" xml:space="preserve"><value>Tour erneut starten</value></data>
+  <data name="GuideSourceExampleNetEase.Text" xml:space="preserve"><value>NetEase Cloud Music</value></data>
+  <data name="GuideSourceExampleQQMusic.Text" xml:space="preserve"><value>QQ Music</value></data>
+  <data name="GuideSourceExampleSpotify.Text" xml:space="preserve"><value>Spotify</value></data>
+  <data name="GuideSourceExampleAppleMusic.Text" xml:space="preserve"><value>Apple Music</value></data>
+  <data name="GuideSourceExampleLocal.Text" xml:space="preserve"><value>Lokale Titel</value></data>
+  <data name="GuideSourceExamplePlugins.Text" xml:space="preserve"><value>Plug-Ins</value></data>
 </root>

@@ -125,6 +125,9 @@ public partial class GeneralSettings : ObservableObject
     [ObservableProperty]
     public partial double NowPlayingNotificationDuration { get; set; } = 3500;
 
+    [ObservableProperty]
+    public partial bool HasCompletedOnboarding { get; set; } = false;
+
     partial void OnNoLyricsFoundHandlingTypeChanged(NoLyricsFoundHandlingType value) =>
         WeakReferenceMessenger.Default.Send(new NoLyricsFoundHandlingChangedMessage());
 

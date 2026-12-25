@@ -3656,4 +3656,142 @@
   <data name="SettingsPageLyricsWindowScreenshotHotKey.Description" xml:space="preserve">
     <value>Applies only to the lyrics window under the cursor or the only visible one; with multiple lyrics windows, move the cursor to the target window first.</value>
   </data>
+  <data name="GuideWindowTitle" xml:space="preserve">
+    <value>Getting Started</value>
+  </data>
+  <data name="GuideSkipButton.Content" xml:space="preserve">
+    <value>Skip</value>
+  </data>
+  <data name="GuideBackButton.Content" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="GuideNextButton.Content" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="GuideStartButton.Content" xml:space="preserve">
+    <value>Get Started</value>
+  </data>
+  <data name="GuideStep1Title.Text" xml:space="preserve">
+    <value>Welcome to BetterLyrics</value>
+  </data>
+  <data name="GuideStep1Description.Text" xml:space="preserve">
+    <value>BetterLyrics is a desktop lyrics visualizer. It shows the lyrics of the song you are playing right on your desktop.</value>
+  </data>
+  <data name="GuideStep1Bullet1.Text" xml:space="preserve">
+    <value>No need to play music here — keep using your favorite player as usual, and BetterLyrics will detect the song that's playing.</value>
+  </data>
+  <data name="GuideStep1Bullet2.Text" xml:space="preserve">
+    <value>Once a song is detected, it finds the lyrics and displays them in a separate lyrics window.</value>
+  </data>
+  <data name="GuideStep2Title.Text" xml:space="preserve">
+    <value>Start from the system tray</value>
+  </data>
+  <data name="GuideStep2Description.Text" xml:space="preserve">
+    <value>BetterLyrics lives in the system tray. Right-click the tray icon to open the Lyrics Window Switcher, Song &amp; Lyrics, Music Gallery, Statistics, Lyrics Card and Settings.</value>
+  </data>
+  <data name="GuideStep2Bullet1.Text" xml:space="preserve">
+    <value>A default lyrics window is created on first launch. After that, you can switch, create and manage windows in the Lyrics Window Switcher.</value>
+  </data>
+  <data name="GuideStep2Bullet2.Text" xml:space="preserve">
+    <value>Click the tray icon or press Ctrl+Alt+S to open the Lyrics Window Switcher at any time (the shortcut can be changed in Settings).</value>
+  </data>
+  <data name="GuideOpenSwitcherButton.Content" xml:space="preserve">
+    <value>Open Lyrics Window Switcher</value>
+  </data>
+  <data name="GuideStep3Title.Text" xml:space="preserve">
+    <value>Lyrics windows that fit your desktop</value>
+  </data>
+  <data name="GuideStep3Description.Text" xml:space="preserve">
+    <value>Lyrics windows can be arranged freely around your desktop.</value>
+  </data>
+  <data name="GuideStep3Bullet1.Text" xml:space="preserve">
+    <value>Create multiple lyrics windows and bind each one to a different monitor.</value>
+  </data>
+  <data name="GuideStep3Bullet2.Text" xml:space="preserve">
+    <value>Multiple window modes are available, including Wallpaper mode with Wallpaper Engine support.</value>
+  </data>
+  <data name="GuideStep3Bullet3.Text" xml:space="preserve">
+    <value>Hover over a lyrics window to show its toolbar for locking, always-on-top and fullscreen. Layout, background, effects and fonts are configured per window in Settings &gt; Lyrics Window Manager.</value>
+  </data>
+  <data name="GuideStep4Title.Text" xml:space="preserve">
+    <value>Connect your music and lyrics</value>
+  </data>
+  <data name="GuideStep4Description.Text" xml:space="preserve">
+    <value>BetterLyrics recognizes mainstream players through system media controls (SMTC) and also supports local and network media libraries.</value>
+  </data>
+  <data name="GuideStep4Bullet1.Text" xml:space="preserve">
+    <value>Songs playing in NetEase Cloud Music, QQ Music, Spotify and other players are detected automatically.</value>
+  </data>
+  <data name="GuideStep4Bullet2.Text" xml:space="preserve">
+    <value>Add local, SMB or FTP folders to your media library, or play directly in the built-in Music Gallery.</value>
+  </data>
+  <data name="GuideStep4Bullet3.Text" xml:space="preserve">
+    <value>Lyrics sources can be switched. If a match looks off, search for lyrics manually, pin a lyrics source or adjust the lyrics offset. Plugins add even more lyrics sources.</value>
+  </data>
+  <data name="GuideStep5Title.Text" xml:space="preserve">
+    <value>Make it yours</value>
+  </data>
+  <data name="GuideStep5Description.Text" xml:space="preserve">
+    <value>Appearance, translation and shortcuts can all be adjusted in Settings, and the search box in Settings jumps straight to any option.</value>
+  </data>
+  <data name="GuideStep5Bullet1.Text" xml:space="preserve">
+    <value>Themes, lyrics fonts, translation, global shortcuts, lyrics cards and listening statistics.</value>
+  </data>
+  <data name="GuideStep5Bullet2.Text" xml:space="preserve">
+    <value>Spectrum visuals, screen recording and screenshots, Spout / NDI output and plugins.</value>
+  </data>
+  <data name="GuideStep5Bullet3.Text" xml:space="preserve">
+    <value>You can replay this guide at any time from Settings &gt; About &gt; Getting Started.</value>
+  </data>
+  <data name="GuideIllustrationPlaybackSources.Text" xml:space="preserve">
+    <value>Playback Sources</value>
+  </data>
+  <data name="GuideIllustrationMediaLibrary.Text" xml:space="preserve">
+    <value>Media Library</value>
+  </data>
+  <data name="GuideFeatureLyricsCard.Text" xml:space="preserve">
+    <value>Lyrics Card</value>
+  </data>
+  <data name="GuideFeatureStats.Text" xml:space="preserve">
+    <value>Statistics</value>
+  </data>
+  <data name="GuideFeatureTranslation.Text" xml:space="preserve">
+    <value>Lyrics Translation</value>
+  </data>
+  <data name="GuideFeatureShortcut.Text" xml:space="preserve">
+    <value>Shortcuts</value>
+  </data>
+  <data name="GuideFeatureSpectrum.Text" xml:space="preserve">
+    <value>Spectrum</value>
+  </data>
+  <data name="GuideFeaturePlugins.Text" xml:space="preserve">
+    <value>Plugins</value>
+  </data>
+  <data name="AboutControlGuide.Header" xml:space="preserve">
+    <value>Getting Started</value>
+  </data>
+  <data name="AboutControlGuide.Description" xml:space="preserve">
+    <value>Learn the main features and basics of BetterLyrics</value>
+  </data>
+  <data name="AboutControlReplayGuideButton.Content" xml:space="preserve">
+    <value>Replay Guide</value>
+  </data>
+  <data name="GuideSourceExampleNetEase.Text" xml:space="preserve">
+    <value>NetEase Cloud Music</value>
+  </data>
+  <data name="GuideSourceExampleQQMusic.Text" xml:space="preserve">
+    <value>QQ Music</value>
+  </data>
+  <data name="GuideSourceExampleSpotify.Text" xml:space="preserve">
+    <value>Spotify</value>
+  </data>
+  <data name="GuideSourceExampleAppleMusic.Text" xml:space="preserve">
+    <value>Apple Music</value>
+  </data>
+  <data name="GuideSourceExampleLocal.Text" xml:space="preserve">
+    <value>Local tracks</value>
+  </data>
+  <data name="GuideSourceExamplePlugins.Text" xml:space="preserve">
+    <value>Plugins</value>
+  </data>
 </root>

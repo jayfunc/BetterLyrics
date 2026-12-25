@@ -1373,4 +1373,50 @@
   <data name="MainPagePositionOffsetSlider.Description" xml:space="preserve"><value>Hanya berlaku untuk sumber pemutaran saat ini; tidak bergantung pada dan ditambahkan ke offset lirik per lagu.</value></data>
   <data name="SettingsPageLyricsWindowRecordingHotKey.Description" xml:space="preserve"><value>Hanya berlaku untuk jendela lirik di bawah kursor atau satu-satunya jendela yang terlihat; jika ada beberapa jendela lirik, arahkan kursor ke jendela tujuan terlebih dahulu.</value></data>
   <data name="SettingsPageLyricsWindowScreenshotHotKey.Description" xml:space="preserve"><value>Hanya berlaku untuk jendela lirik di bawah kursor atau satu-satunya jendela yang terlihat; jika ada beberapa jendela lirik, arahkan kursor ke jendela tujuan terlebih dahulu.</value></data>
+  <data name="GuideWindowTitle" xml:space="preserve"><value>Mulai</value></data>
+  <data name="GuideSkipButton.Content" xml:space="preserve"><value>Lewati</value></data>
+  <data name="GuideBackButton.Content" xml:space="preserve"><value>Kembali</value></data>
+  <data name="GuideNextButton.Content" xml:space="preserve"><value>Berikutnya</value></data>
+  <data name="GuideStartButton.Content" xml:space="preserve"><value>Mulai Sekarang</value></data>
+  <data name="GuideStep1Title.Text" xml:space="preserve"><value>Selamat datang di BetterLyrics</value></data>
+  <data name="GuideStep1Description.Text" xml:space="preserve"><value>BetterLyrics adalah visualisator lirik desktop. Aplikasi ini menampilkan lirik lagu yang sedang diputar langsung di desktop Anda.</value></data>
+  <data name="GuideStep1Bullet1.Text" xml:space="preserve"><value>Tidak perlu memutar musik di sini — terus gunakan pemutar favorit Anda seperti biasa, BetterLyrics akan mendeteksi lagu yang sedang diputar secara otomatis.</value></data>
+  <data name="GuideStep1Bullet2.Text" xml:space="preserve"><value>Setelah lagu terdeteksi, BetterLyrics mencari liriknya dan menampilkannya di jendela lirik terpisah.</value></data>
+  <data name="GuideStep2Title.Text" xml:space="preserve"><value>Mulai dari baki sistem</value></data>
+  <data name="GuideStep2Description.Text" xml:space="preserve"><value>BetterLyrics tetap berjalan di baki sistem. Klik kanan ikonnya untuk membuka Pengalih jendela lirik, Lagu &amp; Lirik, Galeri musik, Statistik, Kartu lirik, dan Pengaturan.</value></data>
+  <data name="GuideStep2Bullet1.Text" xml:space="preserve"><value>Jendela lirik bawaan dibuat otomatis saat pertama kali diluncurkan. Setelah itu, Anda dapat beralih, membuat, dan mengelola jendela di Pengalih jendela lirik.</value></data>
+  <data name="GuideStep2Bullet2.Text" xml:space="preserve"><value>Klik ikon baki atau tekan Ctrl+Alt+S untuk membuka Pengalih jendela lirik kapan saja (pintasannya dapat diubah di Pengaturan).</value></data>
+  <data name="GuideOpenSwitcherButton.Content" xml:space="preserve"><value>Buka Pengalih jendela lirik</value></data>
+  <data name="GuideStep3Title.Text" xml:space="preserve"><value>Jendela lirik yang pas untuk desktop Anda</value></data>
+  <data name="GuideStep3Description.Text" xml:space="preserve"><value>Jendela lirik dapat ditata dengan bebas di desktop.</value></data>
+  <data name="GuideStep3Bullet1.Text" xml:space="preserve"><value>Buat beberapa jendela lirik dan kaitkan masing-masing ke monitor yang berbeda.</value></data>
+  <data name="GuideStep3Bullet2.Text" xml:space="preserve"><value>Tersedia berbagai mode jendela, termasuk mode wallpaper yang kompatibel dengan Wallpaper Engine.</value></data>
+  <data name="GuideStep3Bullet3.Text" xml:space="preserve"><value>Arahkan kursor ke jendela lirik untuk menampilkan bilah alat guna mengunci, selalu di atas, dan layar penuh. Tata letak, latar belakang, efek, dan font diatur per jendela di Pengaturan &gt; Pengelola jendela lirik.</value></data>
+  <data name="GuideStep4Title.Text" xml:space="preserve"><value>Hubungkan musik dan lirik Anda</value></data>
+  <data name="GuideStep4Description.Text" xml:space="preserve"><value>BetterLyrics mengenali pemutar populer melalui kontrol media sistem (SMTC) dan juga mendukung pustaka media lokal serta jaringan.</value></data>
+  <data name="GuideStep4Bullet1.Text" xml:space="preserve"><value>Lagu yang diputar di NetEase Cloud Music, QQ Music, Spotify, dan pemutar lain dideteksi secara otomatis.</value></data>
+  <data name="GuideStep4Bullet2.Text" xml:space="preserve"><value>Tambahkan folder lokal, SMB, atau FTP ke pustaka media, atau putar langsung di Galeri musik bawaan.</value></data>
+  <data name="GuideStep4Bullet3.Text" xml:space="preserve"><value>Sumber lirik dapat diganti. Jika hasil pencocokan kurang tepat, cari lirik secara manual, kunci sumber lirik, atau sesuaikan offset lirik. Plugin menambah lebih banyak sumber lirik.</value></data>
+  <data name="GuideStep5Title.Text" xml:space="preserve"><value>Jadikan milik Anda</value></data>
+  <data name="GuideStep5Description.Text" xml:space="preserve"><value>Tampilan, terjemahan, dan pintasan dapat diatur di Pengaturan, dan kotak pencarian di sana langsung menuju opsi mana pun.</value></data>
+  <data name="GuideStep5Bullet1.Text" xml:space="preserve"><value>Tema, font lirik, terjemahan, pintasan global, kartu lirik, dan statistik mendengarkan.</value></data>
+  <data name="GuideStep5Bullet2.Text" xml:space="preserve"><value>Visualisasi spektrum, rekaman layar dan tangkapan layar, keluaran Spout / NDI, serta plugin.</value></data>
+  <data name="GuideStep5Bullet3.Text" xml:space="preserve"><value>Anda dapat menampilkan kembali panduan ini kapan saja dari Pengaturan &gt; Tentang &gt; Mulai.</value></data>
+  <data name="GuideIllustrationPlaybackSources.Text" xml:space="preserve"><value>Sumber pemutaran</value></data>
+  <data name="GuideIllustrationMediaLibrary.Text" xml:space="preserve"><value>Pustaka media</value></data>
+  <data name="GuideFeatureLyricsCard.Text" xml:space="preserve"><value>Kartu lirik</value></data>
+  <data name="GuideFeatureStats.Text" xml:space="preserve"><value>Statistik</value></data>
+  <data name="GuideFeatureTranslation.Text" xml:space="preserve"><value>Terjemahan lirik</value></data>
+  <data name="GuideFeatureShortcut.Text" xml:space="preserve"><value>Pintasan</value></data>
+  <data name="GuideFeatureSpectrum.Text" xml:space="preserve"><value>Spektrum</value></data>
+  <data name="GuideFeaturePlugins.Text" xml:space="preserve"><value>Plugin</value></data>
+  <data name="AboutControlGuide.Header" xml:space="preserve"><value>Mulai</value></data>
+  <data name="AboutControlGuide.Description" xml:space="preserve"><value>Pelajari fitur utama dan dasar-dasar BetterLyrics</value></data>
+  <data name="AboutControlReplayGuideButton.Content" xml:space="preserve"><value>Tampilkan ulang panduan</value></data>
+  <data name="GuideSourceExampleNetEase.Text" xml:space="preserve"><value>NetEase Cloud Music</value></data>
+  <data name="GuideSourceExampleQQMusic.Text" xml:space="preserve"><value>QQ Music</value></data>
+  <data name="GuideSourceExampleSpotify.Text" xml:space="preserve"><value>Spotify</value></data>
+  <data name="GuideSourceExampleAppleMusic.Text" xml:space="preserve"><value>Apple Music</value></data>
+  <data name="GuideSourceExampleLocal.Text" xml:space="preserve"><value>Trek lokal</value></data>
+  <data name="GuideSourceExamplePlugins.Text" xml:space="preserve"><value>Plugin</value></data>
 </root>
