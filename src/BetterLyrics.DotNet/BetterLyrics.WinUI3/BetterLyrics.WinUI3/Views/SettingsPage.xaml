@@ -93,7 +93,10 @@
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
 
-                <controls:SwitchPresenter Grid.Row="0" Value="{x:Bind ViewModel.SelectedNavItem.Section, Mode=OneWay}">
+                <controls:SwitchPresenter
+                    x:Name="ContentSwitch"
+                    Grid.Row="0"
+                    Value="{x:Bind ViewModel.SelectedNavItem.Section, Mode=OneWay}">
                     <controls:SwitchPresenter.ContentTransitions>
                         <TransitionCollection>
                             <PopupThemeTransition />

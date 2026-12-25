@@ -1384,23 +1384,23 @@
   <data name="GuideStep2Title.Text" xml:space="preserve"><value>เริ่มจากถาดระบบ</value></data>
   <data name="GuideStep2Description.Text" xml:space="preserve"><value>BetterLyrics ทำงานอยู่ในถาดระบบ คลิกขวาที่ไอคอนในถาดเพื่อเปิดตัวสลับหน้าต่างเนื้อเพลง เพลงและเนื้อเพลง แกลเลอรีเพลง สถิติ การ์ดเนื้อเพลง และการตั้งค่า</value></data>
   <data name="GuideStep2Bullet1.Text" xml:space="preserve"><value>หน้าต่างเนื้อเพลงเริ่มต้นจะถูกสร้างขึ้นอัตโนมัติเมื่อเปิดใช้งานครั้งแรก หลังจากนั้นคุณสามารถสลับ สร้าง และจัดการหน้าต่างได้ในตัวสลับหน้าต่างเนื้อเพลง</value></data>
-  <data name="GuideStep2Bullet2.Text" xml:space="preserve"><value>คลิกที่ไอคอนในถาดหรือกด Ctrl+Alt+S เพื่อเปิดตัวสลับหน้าต่างเนื้อเพลงได้ทุกเมื่อ (เปลี่ยนปุ่มลัดได้ในการตั้งค่า)</value></data>
+  <data name="GuideStep2Bullet2.Text" xml:space="preserve"><value>คลิกที่ไอคอนในถาดหรือกด Ctrl+Alt+S เพื่อเปิดตัวสลับหน้าต่างเนื้อเพลงได้ทุกเมื่อ (เปลี่ยนปุ่มลัดได้ใน{0})</value></data>
   <data name="GuideOpenSwitcherButton.Content" xml:space="preserve"><value>เปิดตัวสลับหน้าต่างเนื้อเพลง</value></data>
   <data name="GuideStep3Title.Text" xml:space="preserve"><value>หน้าต่างเนื้อเพลงที่เหมาะกับเดสก์ท็อปของคุณ</value></data>
   <data name="GuideStep3Description.Text" xml:space="preserve"><value>จัดวางหน้าต่างเนื้อเพลงบนเดสก์ท็อปได้อย่างอิสระ</value></data>
   <data name="GuideStep3Bullet1.Text" xml:space="preserve"><value>สร้างหน้าต่างเนื้อเพลงหลายหน้าต่างและผูกแต่ละหน้าต่างกับจอภาพที่ต่างกัน</value></data>
   <data name="GuideStep3Bullet2.Text" xml:space="preserve"><value>มีโหมดหน้าต่างให้เลือกหลายแบบ รวมถึงโหมดวอลเปเปอร์ที่รองรับ Wallpaper Engine</value></data>
-  <data name="GuideStep3Bullet3.Text" xml:space="preserve"><value>วางเมาส์เหนือหน้าต่างเนื้อเพลงเพื่อแสดงแถบเครื่องมือสำหรับล็อก ปักหมุดไว้ด้านบน และเต็มหน้าจอ เลย์เอาต์ พื้นหลัง เอฟเฟกต์ และแบบอักษรตั้งค่าแยกตามหน้าต่างได้ในการตั้งค่า &gt; ตัวจัดการหน้าต่างเนื้อเพลง</value></data>
+  <data name="GuideStep3Bullet3.Text" xml:space="preserve"><value>วางเมาส์เหนือหน้าต่างเนื้อเพลงเพื่อแสดงแถบเครื่องมือสำหรับล็อก ปักหมุดไว้ด้านบน และเต็มหน้าจอ เลย์เอาต์ พื้นหลัง เอฟเฟกต์ และแบบอักษรตั้งค่าแยกตามหน้าต่างได้ใน{0}</value></data>
   <data name="GuideStep4Title.Text" xml:space="preserve"><value>เชื่อมต่อเพลงและเนื้อเพลงของคุณ</value></data>
   <data name="GuideStep4Description.Text" xml:space="preserve"><value>BetterLyrics รู้จักโปรแกรมเล่นเพลงยอดนิยมผ่านการควบคุมสื่อของระบบ (SMTC) และยังรองรับคลังสื่อทั้งในเครื่องและบนเครือข่าย</value></data>
-  <data name="GuideStep4Bullet1.Text" xml:space="preserve"><value>เพลงที่เล่นใน NetEase Cloud Music, QQ Music, Spotify และโปรแกรมอื่นจะถูกตรวจจับโดยอัตโนมัติ</value></data>
-  <data name="GuideStep4Bullet2.Text" xml:space="preserve"><value>เพิ่มโฟลเดอร์ในเครื่อง SMB หรือ FTP ลงในคลังสื่อ หรือเล่นโดยตรงในแกลเลอรีเพลงที่มีมาให้</value></data>
-  <data name="GuideStep4Bullet3.Text" xml:space="preserve"><value>สลับแหล่งเนื้อเพลงได้ หากจับคู่ไม่ตรง คุณสามารถค้นหาเนื้อเพลงด้วยตนเอง ตรึงแหล่งเนื้อเพลง หรือปรับออฟเซตเนื้อเพลงได้ ปลั๊กอินช่วยเพิ่มแหล่งเนื้อเพลงได้อีก</value></data>
+  <data name="GuideStep4Bullet1.Text" xml:space="preserve"><value>เพลงที่เล่นใน NetEase Cloud Music, QQ Music, Spotify และโปรแกรมอื่นจะถูกตรวจจับโดยอัตโนมัติ คุณจัดการแหล่งเล่นได้ใน{0}</value></data>
+  <data name="GuideStep4Bullet2.Text" xml:space="preserve"><value>เพิ่มโฟลเดอร์ในเครื่อง SMB หรือ FTP ใน{0} หรือเล่นโดยตรงในแกลเลอรีเพลงที่มีมาให้</value></data>
+  <data name="GuideStep4Bullet3.Text" xml:space="preserve"><value>สลับแหล่งเนื้อเพลงแยกตามแหล่งเล่นได้ใน{0} หากจับคู่ไม่ตรง คุณสามารถค้นหาเนื้อเพลงด้วยตนเอง ตรึงแหล่งเนื้อเพลง หรือปรับออฟเซตเนื้อเพลงได้ คุณยังเพิ่มแหล่งเนื้อเพลงได้อีกด้วยการติดตั้งปลั๊กอินใน{1}</value></data>
   <data name="GuideStep5Title.Text" xml:space="preserve"><value>ปรับให้เป็นของคุณ</value></data>
-  <data name="GuideStep5Description.Text" xml:space="preserve"><value>ปรับรูปลักษณ์ การแปล และปุ่มลัดได้ในการตั้งค่า และช่องค้นหาในนั้นพาไปยังตัวเลือกใดก็ได้ทันที</value></data>
+  <data name="GuideStep5Description.Text" xml:space="preserve"><value>ปรับรูปลักษณ์ การแปล และปุ่มลัดได้ใน{0} และช่องค้นหาในนั้นพาไปยังตัวเลือกใดก็ได้ทันที</value></data>
   <data name="GuideStep5Bullet1.Text" xml:space="preserve"><value>ธีม แบบอักษรเนื้อเพลง การแปล ปุ่มลัดทั่วระบบ การ์ดเนื้อเพลง และสถิติการฟัง</value></data>
   <data name="GuideStep5Bullet2.Text" xml:space="preserve"><value>การแสดงผลสเปกตรัม การบันทึกหน้าจอและภาพหน้าจอ เอาต์พุต Spout / NDI และปลั๊กอิน</value></data>
-  <data name="GuideStep5Bullet3.Text" xml:space="preserve"><value>คุณสามารถเปิดคู่มือนี้ซ้ำได้ทุกเมื่อจากการตั้งค่า &gt; เกี่ยวกับ &gt; เริ่มต้นใช้งาน</value></data>
+  <data name="GuideStep5Bullet3.Text" xml:space="preserve"><value>คุณสามารถเปิดคู่มือนี้ซ้ำได้ทุกเมื่อจาก{0}</value></data>
   <data name="GuideIllustrationPlaybackSources.Text" xml:space="preserve"><value>แหล่งเล่น</value></data>
   <data name="GuideIllustrationMediaLibrary.Text" xml:space="preserve"><value>คลังสื่อ</value></data>
   <data name="GuideFeatureLyricsCard.Text" xml:space="preserve"><value>การ์ดเนื้อเพลง</value></data>

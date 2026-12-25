@@ -1384,23 +1384,23 @@
   <data name="GuideStep2Title.Text" xml:space="preserve"><value>시스템 트레이에서 시작하기</value></data>
   <data name="GuideStep2Description.Text" xml:space="preserve"><value>BetterLyrics는 시스템 트레이에 상주합니다. 트레이 아이콘을 마우스 오른쪽 버튼으로 클릭하면 가사 창 전환기, 노래 및 가사, 뮤직 갤러리, 통계, 가사 카드, 설정을 열 수 있습니다.</value></data>
   <data name="GuideStep2Bullet1.Text" xml:space="preserve"><value>첫 실행 시 기본 가사 창이 자동으로 만들어집니다. 이후에는 가사 창 전환기에서 창을 전환하고 새로 만들고 관리할 수 있습니다.</value></data>
-  <data name="GuideStep2Bullet2.Text" xml:space="preserve"><value>트레이 아이콘을 클릭하거나 Ctrl+Alt+S를 누르면 언제든지 가사 창 전환기를 열 수 있습니다(단축키는 설정에서 변경 가능).</value></data>
+  <data name="GuideStep2Bullet2.Text" xml:space="preserve"><value>트레이 아이콘을 클릭하거나 Ctrl+Alt+S를 누르면 언제든지 가사 창 전환기를 열 수 있습니다(단축키는 {0}에서 변경 가능).</value></data>
   <data name="GuideOpenSwitcherButton.Content" xml:space="preserve"><value>가사 창 전환기 열기</value></data>
   <data name="GuideStep3Title.Text" xml:space="preserve"><value>데스크톱에 맞는 가사 창</value></data>
   <data name="GuideStep3Description.Text" xml:space="preserve"><value>가사 창은 데스크톱에 자유롭게 배치할 수 있습니다.</value></data>
   <data name="GuideStep3Bullet1.Text" xml:space="preserve"><value>여러 가사 창을 만들고 각각 다른 모니터에 연결할 수 있습니다.</value></data>
   <data name="GuideStep3Bullet2.Text" xml:space="preserve"><value>Wallpaper Engine을 지원하는 배경 화면 모드를 포함해 다양한 창 모드를 제공합니다.</value></data>
-  <data name="GuideStep3Bullet3.Text" xml:space="preserve"><value>가사 창에 마우스를 올리면 잠금, 항상 위, 전체 화면을 위한 도구 모음이 나타납니다. 레이아웃, 배경, 효과, 글꼴은 설정 &gt; 가사 창 관리자에서 창마다 조정합니다.</value></data>
+  <data name="GuideStep3Bullet3.Text" xml:space="preserve"><value>가사 창에 마우스를 올리면 잠금, 항상 위, 전체 화면을 위한 도구 모음이 나타납니다. 레이아웃, 배경, 효과, 글꼴은 {0}에서 창마다 조정합니다.</value></data>
   <data name="GuideStep4Title.Text" xml:space="preserve"><value>음악과 가사 연결하기</value></data>
   <data name="GuideStep4Description.Text" xml:space="preserve"><value>BetterLyrics는 시스템 미디어 컨트롤(SMTC)로 주요 플레이어를 인식하며, 로컬 및 네트워크 미디어 라이브러리도 지원합니다.</value></data>
-  <data name="GuideStep4Bullet1.Text" xml:space="preserve"><value>NetEase Cloud Music, QQ Music, Spotify 등 여러 플레이어에서 재생 중인 노래를 자동으로 인식합니다.</value></data>
-  <data name="GuideStep4Bullet2.Text" xml:space="preserve"><value>로컬, SMB 또는 FTP 폴더를 미디어 라이브러리에 추가하거나 내장 뮤직 갤러리에서 바로 재생할 수 있습니다.</value></data>
-  <data name="GuideStep4Bullet3.Text" xml:space="preserve"><value>가사 소스를 바꿀 수 있습니다. 매칭이 맞지 않으면 가사를 직접 검색하거나 가사 소스를 고정하거나 가사 오프셋을 조정하세요. 플러그인으로 가사 소스를 더 늘릴 수 있습니다.</value></data>
+  <data name="GuideStep4Bullet1.Text" xml:space="preserve"><value>NetEase Cloud Music, QQ Music, Spotify 등 여러 플레이어에서 재생 중인 노래를 자동으로 인식합니다. 재생 원본은 {0}에서 관리할 수 있습니다.</value></data>
+  <data name="GuideStep4Bullet2.Text" xml:space="preserve"><value>로컬, SMB 또는 FTP 폴더를 {0}에서 추가하거나 내장 뮤직 갤러리에서 바로 재생할 수 있습니다.</value></data>
+  <data name="GuideStep4Bullet3.Text" xml:space="preserve"><value>가사 소스는 재생 원본별로 {0}에서 바꿀 수 있습니다. 매칭이 맞지 않으면 가사를 직접 검색하거나 가사 소스를 고정하거나 가사 오프셋을 조정하세요. 플러그인을 설치해 가사 소스를 더 늘릴 수도 있습니다({1}).</value></data>
   <data name="GuideStep5Title.Text" xml:space="preserve"><value>내 취향대로</value></data>
-  <data name="GuideStep5Description.Text" xml:space="preserve"><value>모양, 번역, 단축키는 설정에서 조정할 수 있으며, 설정의 검색 상자로 원하는 항목을 바로 찾을 수 있습니다.</value></data>
+  <data name="GuideStep5Description.Text" xml:space="preserve"><value>모양, 번역, 단축키는 {0}에서 조정할 수 있으며, 설정의 검색 상자로 원하는 항목을 바로 찾을 수 있습니다.</value></data>
   <data name="GuideStep5Bullet1.Text" xml:space="preserve"><value>테마, 가사 글꼴, 번역, 전역 단축키, 가사 카드, 청취 통계.</value></data>
   <data name="GuideStep5Bullet2.Text" xml:space="preserve"><value>스펙트럼 시각화, 화면 녹화 및 스크린샷, Spout / NDI 출력, 플러그인.</value></data>
-  <data name="GuideStep5Bullet3.Text" xml:space="preserve"><value>이 가이드는 설정 &gt; 정보 &gt; 시작하기에서 언제든지 다시 볼 수 있습니다.</value></data>
+  <data name="GuideStep5Bullet3.Text" xml:space="preserve"><value>이 가이드는 {0}에서 언제든지 다시 볼 수 있습니다.</value></data>
   <data name="GuideIllustrationPlaybackSources.Text" xml:space="preserve"><value>재생 원본</value></data>
   <data name="GuideIllustrationMediaLibrary.Text" xml:space="preserve"><value>미디어 라이브러리</value></data>
   <data name="GuideFeatureLyricsCard.Text" xml:space="preserve"><value>가사 카드</value></data>

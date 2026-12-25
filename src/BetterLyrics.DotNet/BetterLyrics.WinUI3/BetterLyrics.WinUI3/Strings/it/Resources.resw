@@ -1384,23 +1384,23 @@
   <data name="GuideStep2Title.Text" xml:space="preserve"><value>Si parte dall’area di notifica</value></data>
   <data name="GuideStep2Description.Text" xml:space="preserve"><value>BetterLyrics resta nell’area di notifica. Fai clic con il pulsante destro sull’icona per aprire Selettore finestre dei testi, Brano e testi, Galleria musicale, Statistiche, Scheda testi e Impostazioni.</value></data>
   <data name="GuideStep2Bullet1.Text" xml:space="preserve"><value>Al primo avvio viene creata automaticamente una finestra dei testi predefinita. Dopo puoi cambiare, creare e gestire le finestre dal Selettore finestre dei testi.</value></data>
-  <data name="GuideStep2Bullet2.Text" xml:space="preserve"><value>Fai clic sull’icona nell’area di notifica o premi Ctrl+Alt+S per aprire il Selettore finestre dei testi in qualsiasi momento (la scorciatoia si può modificare nelle Impostazioni).</value></data>
+  <data name="GuideStep2Bullet2.Text" xml:space="preserve"><value>Fai clic sull’icona nell’area di notifica o premi Ctrl+Alt+S per aprire il Selettore finestre dei testi in qualsiasi momento (la scorciatoia si può modificare nelle {0}).</value></data>
   <data name="GuideOpenSwitcherButton.Content" xml:space="preserve"><value>Apri il Selettore finestre dei testi</value></data>
   <data name="GuideStep3Title.Text" xml:space="preserve"><value>Finestre dei testi su misura</value></data>
   <data name="GuideStep3Description.Text" xml:space="preserve"><value>Le finestre dei testi si dispongono liberamente sul desktop.</value></data>
   <data name="GuideStep3Bullet1.Text" xml:space="preserve"><value>Crea più finestre dei testi e assegna ciascuna a un monitor diverso.</value></data>
   <data name="GuideStep3Bullet2.Text" xml:space="preserve"><value>Sono disponibili diverse modalità finestra, tra cui la modalità sfondo compatibile con Wallpaper Engine.</value></data>
-  <data name="GuideStep3Bullet3.Text" xml:space="preserve"><value>Passa il cursore su una finestra dei testi per mostrare la barra degli strumenti con blocco, sempre in primo piano e schermo intero. Layout, sfondo, effetti e caratteri si configurano per finestra in Impostazioni &gt; Gestione finestre dei testi.</value></data>
+  <data name="GuideStep3Bullet3.Text" xml:space="preserve"><value>Passa il cursore su una finestra dei testi per mostrare la barra degli strumenti con blocco, sempre in primo piano e schermo intero. Layout, sfondo, effetti e caratteri si configurano per finestra in {0}.</value></data>
   <data name="GuideStep4Title.Text" xml:space="preserve"><value>Collega la tua musica ai testi</value></data>
   <data name="GuideStep4Description.Text" xml:space="preserve"><value>BetterLyrics riconosce i lettori più diffusi tramite i controlli multimediali di sistema (SMTC) e supporta anche librerie multimediali locali e di rete.</value></data>
-  <data name="GuideStep4Bullet1.Text" xml:space="preserve"><value>I brani in riproduzione in NetEase Cloud Music, QQ Music, Spotify e altri lettori vengono rilevati automaticamente.</value></data>
-  <data name="GuideStep4Bullet2.Text" xml:space="preserve"><value>Aggiungi cartelle locali, SMB o FTP alla libreria multimediale, oppure riproduci direttamente nella Galleria musicale integrata.</value></data>
-  <data name="GuideStep4Bullet3.Text" xml:space="preserve"><value>Le sorgenti dei testi si possono cambiare. Se un abbinamento non convince, cerca i testi manualmente, fissa una sorgente di testi o regola l’offset dei testi. Le estensioni aggiungono altre sorgenti.</value></data>
+  <data name="GuideStep4Bullet1.Text" xml:space="preserve"><value>I brani in riproduzione in NetEase Cloud Music, QQ Music, Spotify e altri lettori vengono rilevati automaticamente. Puoi gestire le origini di riproduzione in {0}.</value></data>
+  <data name="GuideStep4Bullet2.Text" xml:space="preserve"><value>Aggiungi cartelle locali, SMB o FTP in {0}, oppure riproduci direttamente nella Galleria musicale integrata.</value></data>
+  <data name="GuideStep4Bullet3.Text" xml:space="preserve"><value>Le sorgenti dei testi si possono cambiare per origine di riproduzione in {0}. Se un abbinamento non convince, cerca i testi manualmente, fissa una sorgente di testi o regola l’offset dei testi. Puoi anche aggiungere altre sorgenti di testi installando estensioni in {1}.</value></data>
   <data name="GuideStep5Title.Text" xml:space="preserve"><value>Rendilo tuo</value></data>
-  <data name="GuideStep5Description.Text" xml:space="preserve"><value>Aspetto, traduzione e scorciatoie si regolano nelle Impostazioni, e la casella di ricerca lì porta subito a qualsiasi opzione.</value></data>
+  <data name="GuideStep5Description.Text" xml:space="preserve"><value>Aspetto, traduzione e scorciatoie si regolano nelle {0}, e la casella di ricerca lì porta subito a qualsiasi opzione.</value></data>
   <data name="GuideStep5Bullet1.Text" xml:space="preserve"><value>Temi, caratteri dei testi, traduzione, scorciatoie globali, schede testi e statistiche di ascolto.</value></data>
   <data name="GuideStep5Bullet2.Text" xml:space="preserve"><value>Visualizzazione dello spettro, registrazione dello schermo e schermate, uscita Spout / NDI ed estensioni.</value></data>
-  <data name="GuideStep5Bullet3.Text" xml:space="preserve"><value>Puoi rivedere questa guida in qualsiasi momento da Impostazioni &gt; Informazioni &gt; Per iniziare.</value></data>
+  <data name="GuideStep5Bullet3.Text" xml:space="preserve"><value>Puoi rivedere questa guida in qualsiasi momento da {0}.</value></data>
   <data name="GuideIllustrationPlaybackSources.Text" xml:space="preserve"><value>Sorgenti di riproduzione</value></data>
   <data name="GuideIllustrationMediaLibrary.Text" xml:space="preserve"><value>Libreria multimediale</value></data>
   <data name="GuideFeatureLyricsCard.Text" xml:space="preserve"><value>Scheda testi</value></data>

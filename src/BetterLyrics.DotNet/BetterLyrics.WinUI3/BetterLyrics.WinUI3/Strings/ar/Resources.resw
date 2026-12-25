@@ -1384,23 +1384,23 @@
   <data name="GuideStep2Title.Text" xml:space="preserve"><value>ابدأ من شريط النظام</value></data>
   <data name="GuideStep2Description.Text" xml:space="preserve"><value>يبقى BetterLyrics في شريط النظام. انقر بزر الفأرة الأيمن على أيقونته لفتح مبدّل نوافذ الكلمات، والأغنية والكلمات، ومعرض الموسيقى، والإحصاءات، وبطاقة الكلمات، والإعدادات.</value></data>
   <data name="GuideStep2Bullet1.Text" xml:space="preserve"><value>يتم إنشاء نافذة كلمات افتراضية تلقائيًا عند أول تشغيل. بعد ذلك يمكنك تبديل النوافذ وإنشاءها وإدارتها من مبدّل نوافذ الكلمات.</value></data>
-  <data name="GuideStep2Bullet2.Text" xml:space="preserve"><value>انقر على أيقونة شريط النظام أو اضغط Ctrl+Alt+S لفتح مبدّل نوافذ الكلمات في أي وقت (يمكن تغيير الاختصار من الإعدادات).</value></data>
+  <data name="GuideStep2Bullet2.Text" xml:space="preserve"><value>انقر على أيقونة شريط النظام أو اضغط Ctrl+Alt+S لفتح مبدّل نوافذ الكلمات في أي وقت (يمكن تغيير الاختصار من {0}).</value></data>
   <data name="GuideOpenSwitcherButton.Content" xml:space="preserve"><value>فتح مبدّل نوافذ الكلمات</value></data>
   <data name="GuideStep3Title.Text" xml:space="preserve"><value>نوافذ كلمات تناسب سطح مكتبك</value></data>
   <data name="GuideStep3Description.Text" xml:space="preserve"><value>يمكن ترتيب نوافذ الكلمات بحرية على سطح المكتب.</value></data>
   <data name="GuideStep3Bullet1.Text" xml:space="preserve"><value>أنشئ عدة نوافذ كلمات واربط كل واحدة بشاشة مختلفة.</value></data>
   <data name="GuideStep3Bullet2.Text" xml:space="preserve"><value>تتوفر أوضاع متعددة للنوافذ، منها وضع خلفية سطح المكتب المتوافق مع Wallpaper Engine.</value></data>
-  <data name="GuideStep3Bullet3.Text" xml:space="preserve"><value>مرّر المؤشر فوق نافذة الكلمات لإظهار شريط الأدوات للقفل والبقاء في المقدمة وملء الشاشة. يتم ضبط التخطيط والخلفية والتأثيرات والخطوط لكل نافذة من الإعدادات &gt; إدارة نوافذ الكلمات.</value></data>
+  <data name="GuideStep3Bullet3.Text" xml:space="preserve"><value>مرّر المؤشر فوق نافذة الكلمات لإظهار شريط الأدوات للقفل والبقاء في المقدمة وملء الشاشة. يتم ضبط التخطيط والخلفية والتأثيرات والخطوط لكل نافذة من {0}.</value></data>
   <data name="GuideStep4Title.Text" xml:space="preserve"><value>اربط موسيقاك بالكلمات</value></data>
   <data name="GuideStep4Description.Text" xml:space="preserve"><value>يتعرّف BetterLyrics على المشغّلات الشائعة عبر عناصر التحكم بالوسائط في النظام (SMTC)، ويدعم أيضًا مكتبات الوسائط المحلية والشبكية.</value></data>
-  <data name="GuideStep4Bullet1.Text" xml:space="preserve"><value>يتم التعرّف تلقائيًا على الأغاني التي تُشغّل في NetEase Cloud Music وQQ Music وSpotify ومشغّلات أخرى.</value></data>
-  <data name="GuideStep4Bullet2.Text" xml:space="preserve"><value>أضف مجلدات محلية أو SMB أو FTP إلى مكتبة الوسائط، أو شغّل الموسيقى مباشرةً في معرض الموسيقى المدمج.</value></data>
-  <data name="GuideStep4Bullet3.Text" xml:space="preserve"><value>يمكن تبديل مصادر الكلمات. إذا لم تكن المطابقة مناسبة، فابحث عن الكلمات يدويًا أو ثبّت مصدر الكلمات أو اضبط إزاحة الكلمات. تضيف الإضافات المزيد من مصادر الكلمات.</value></data>
+  <data name="GuideStep4Bullet1.Text" xml:space="preserve"><value>يتم التعرّف تلقائيًا على الأغاني التي تُشغّل في NetEase Cloud Music وQQ Music وSpotify ومشغّلات أخرى. يمكنك إدارة مصادر التشغيل في {0}.</value></data>
+  <data name="GuideStep4Bullet2.Text" xml:space="preserve"><value>أضف مجلدات محلية أو SMB أو FTP في {0}، أو شغّل الموسيقى مباشرةً في معرض الموسيقى المدمج.</value></data>
+  <data name="GuideStep4Bullet3.Text" xml:space="preserve"><value>يمكن تبديل مصادر الكلمات لكل مصدر تشغيل في {0}. إذا لم تكن المطابقة مناسبة، فابحث عن الكلمات يدويًا أو ثبّت مصدر الكلمات أو اضبط إزاحة الكلمات. يمكنك أيضًا إضافة مزيد من مصادر الكلمات بتثبيت الإضافات في {1}.</value></data>
   <data name="GuideStep5Title.Text" xml:space="preserve"><value>خصّصه كما تحب</value></data>
-  <data name="GuideStep5Description.Text" xml:space="preserve"><value>يمكن ضبط المظهر والترجمة والاختصارات من الإعدادات، كما ينقلك مربع البحث هناك مباشرةً إلى أي خيار.</value></data>
+  <data name="GuideStep5Description.Text" xml:space="preserve"><value>يمكن ضبط المظهر والترجمة والاختصارات من {0}، كما ينقلك مربع البحث هناك مباشرةً إلى أي خيار.</value></data>
   <data name="GuideStep5Bullet1.Text" xml:space="preserve"><value>السمات وخطوط الكلمات والترجمة والاختصارات العامة وبطاقات الكلمات وإحصاءات الاستماع.</value></data>
   <data name="GuideStep5Bullet2.Text" xml:space="preserve"><value>عرض الطيف وتسجيل الشاشة ولقطات الشاشة وإخراج Spout / NDI والإضافات.</value></data>
-  <data name="GuideStep5Bullet3.Text" xml:space="preserve"><value>يمكنك إعادة عرض هذا الدليل في أي وقت من الإعدادات &gt; حول &gt; بدء الاستخدام.</value></data>
+  <data name="GuideStep5Bullet3.Text" xml:space="preserve"><value>يمكنك إعادة عرض هذا الدليل في أي وقت من {0}.</value></data>
   <data name="GuideIllustrationPlaybackSources.Text" xml:space="preserve"><value>مصادر التشغيل</value></data>
   <data name="GuideIllustrationMediaLibrary.Text" xml:space="preserve"><value>مكتبة الوسائط</value></data>
   <data name="GuideFeatureLyricsCard.Text" xml:space="preserve"><value>بطاقة الكلمات</value></data>

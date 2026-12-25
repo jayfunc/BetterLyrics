@@ -320,24 +320,23 @@ public partial class SettingsPageViewModel : ObservableRecipient, ISingletonView
     {
         NavigateToSection(item.Section);
 
+        if (item.Subsection == null) return;
+
         if (item.Section == SettingsSection.App)
         {
-            if (item.Subsection != null)
-            {
-                WeakReferenceMessenger.Default.Send(new AppSettingsNavigationRequestedMessage((AppSettingsSection)item.Subsection));
-            }
+            WeakReferenceMessenger.Default.Send(new AppSettingsNavigationRequestedMessage((AppSettingsSection)item.Subsection));
         }
         else if (item.Section == SettingsSection.PlaybackLib)
         {
             WeakReferenceMessenger.Default.Send(new PlaybackLibSettingsNavigationRequestedMessage(
-                (PlaybackLibSettingsSection)(item.Subsection ?? PlaybackLibSettingsSection.General),
+                (PlaybackLibSettingsSection)item.Subsection,
                 item.TargetParameter as string
             ));
         }
         else if (item.Section == SettingsSection.LyricsWindowMgr)
         {
             WeakReferenceMessenger.Default.Send(new LyricsWindowNavigationRequestedMessage(
-                (LyricsWindowManagerSettingsSection)(item.Subsection ?? LyricsWindowManagerSettingsSection.Window),
+                (LyricsWindowManagerSettingsSection)item.Subsection,
                 item.TargetParameter as Guid?
             ));
         }

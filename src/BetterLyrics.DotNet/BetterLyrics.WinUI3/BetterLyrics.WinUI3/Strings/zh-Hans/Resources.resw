@@ -1384,23 +1384,23 @@
   <data name="GuideStep2Title.Text" xml:space="preserve"><value>从系统托盘开始</value></data>
   <data name="GuideStep2Description.Text" xml:space="preserve"><value>BetterLyrics 常驻系统托盘。右键单击托盘图标，可以打开歌词窗口切换器、歌曲与歌词、音乐库、统计、歌词卡片和设置。</value></data>
   <data name="GuideStep2Bullet1.Text" xml:space="preserve"><value>首次启动会自动创建一个默认歌词窗口；之后可以在歌词窗口切换器中切换、新建和管理窗口。</value></data>
-  <data name="GuideStep2Bullet2.Text" xml:space="preserve"><value>单击托盘图标或按 Ctrl+Alt+S 可以随时打开歌词窗口切换器（快捷键可在设置中修改）。</value></data>
+  <data name="GuideStep2Bullet2.Text" xml:space="preserve"><value>单击托盘图标或按 Ctrl+Alt+S 可以随时打开歌词窗口切换器（快捷键可在{0}中修改）。</value></data>
   <data name="GuideOpenSwitcherButton.Content" xml:space="preserve"><value>打开歌词窗口切换器</value></data>
   <data name="GuideStep3Title.Text" xml:space="preserve"><value>自由的歌词窗口</value></data>
   <data name="GuideStep3Description.Text" xml:space="preserve"><value>歌词窗口可以按你的桌面布局自由安排。</value></data>
   <data name="GuideStep3Bullet1.Text" xml:space="preserve"><value>可以创建多个歌词窗口，并分别绑定到不同显示器。</value></data>
   <data name="GuideStep3Bullet2.Text" xml:space="preserve"><value>提供多种窗口模式，包括兼容 Wallpaper Engine 的壁纸模式。</value></data>
-  <data name="GuideStep3Bullet3.Text" xml:space="preserve"><value>鼠标移到歌词窗口上会显示工具栏，可锁定、置顶或全屏；布局、背景、动效和字体在 设置 → 歌词窗口管理 中按窗口调整。</value></data>
+  <data name="GuideStep3Bullet3.Text" xml:space="preserve"><value>鼠标移到歌词窗口上会显示工具栏，可锁定、置顶或全屏；布局、背景、动效和字体在 {0} 中按窗口调整。</value></data>
   <data name="GuideStep4Title.Text" xml:space="preserve"><value>连接你的音乐与歌词</value></data>
   <data name="GuideStep4Description.Text" xml:space="preserve"><value>BetterLyrics 通过系统媒体控制（SMTC）识别主流播放器，也支持本地和网络媒体库。</value></data>
-  <data name="GuideStep4Bullet1.Text" xml:space="preserve"><value>网易云音乐、QQ 音乐、Spotify 等播放器中正在播放的歌曲会被自动识别。</value></data>
-  <data name="GuideStep4Bullet2.Text" xml:space="preserve"><value>可以把本地、SMB 或 FTP 文件夹添加到媒体库，也可以直接在音乐库中播放。</value></data>
-  <data name="GuideStep4Bullet3.Text" xml:space="preserve"><value>歌词源可以切换；匹配不准确时，可以手动搜索歌词、固定歌词源或调整歌词偏移。安装插件还能扩展更多歌词源。</value></data>
+  <data name="GuideStep4Bullet1.Text" xml:space="preserve"><value>网易云音乐、QQ 音乐、Spotify 等播放器中正在播放的歌曲会被自动识别。你可以在 {0} 中管理播放源。</value></data>
+  <data name="GuideStep4Bullet2.Text" xml:space="preserve"><value>可以在 {0} 中添加本地、SMB 或 FTP 文件夹，也可以直接在音乐库中播放。</value></data>
+  <data name="GuideStep4Bullet3.Text" xml:space="preserve"><value>歌词源可以按播放源在 {0} 中切换；匹配不准确时，可以手动搜索歌词、固定歌词源或调整歌词偏移。安装插件还能扩展更多歌词源（{1}）。</value></data>
   <data name="GuideStep5Title.Text" xml:space="preserve"><value>个性化与进阶</value></data>
-  <data name="GuideStep5Description.Text" xml:space="preserve"><value>外观、翻译和快捷键都可以在设置里调整，设置中的搜索框能直接定位到任意选项。</value></data>
+  <data name="GuideStep5Description.Text" xml:space="preserve"><value>外观、翻译和快捷键都可以在{0}里调整，设置中的搜索框能直接定位到任意选项。</value></data>
   <data name="GuideStep5Bullet1.Text" xml:space="preserve"><value>主题、歌词字体、翻译、全局快捷键、歌词卡片和听歌统计。</value></data>
   <data name="GuideStep5Bullet2.Text" xml:space="preserve"><value>频谱可视化、录屏与截屏、Spout / NDI 输出以及插件。</value></data>
-  <data name="GuideStep5Bullet3.Text" xml:space="preserve"><value>之后可以随时从 设置 → 关于 → 使用引导 重新打开本引导。</value></data>
+  <data name="GuideStep5Bullet3.Text" xml:space="preserve"><value>之后可以随时从 {0} 重新打开本引导。</value></data>
   <data name="GuideIllustrationPlaybackSources.Text" xml:space="preserve"><value>播放源</value></data>
   <data name="GuideIllustrationMediaLibrary.Text" xml:space="preserve"><value>媒体库</value></data>
   <data name="GuideFeatureLyricsCard.Text" xml:space="preserve"><value>歌词卡片</value></data>

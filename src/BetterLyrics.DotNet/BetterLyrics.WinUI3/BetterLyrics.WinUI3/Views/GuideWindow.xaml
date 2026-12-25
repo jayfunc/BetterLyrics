@@ -1105,53 +1105,105 @@
                                                 VerticalAlignment="Center"
                                                 Orientation="Horizontal"
                                                 Spacing="5">
-                                                <Ellipse
-                                                    Width="3"
-                                                    Height="3"
-                                                    VerticalAlignment="Center"
-                                                    Fill="#55FFFFFF" />
                                                 <Border
-                                                    Width="6"
-                                                    Height="6"
+                                                    Width="18"
+                                                    Height="18"
                                                     VerticalAlignment="Center"
-                                                    Background="#44FFFFFF"
-                                                    CornerRadius="1.5" />
+                                                    Background="#14FFFFFF"
+                                                    CornerRadius="4">
+                                                    <Path
+                                                        Width="8"
+                                                        Height="5"
+                                                        HorizontalAlignment="Center"
+                                                        VerticalAlignment="Center"
+                                                        Data="M0,4.5 L4,0.5 L8,4.5"
+                                                        Stroke="#CCFFFFFF"
+                                                        StrokeEndLineCap="Round"
+                                                        StrokeLineJoin="Round"
+                                                        StrokeStartLineCap="Round"
+                                                        StrokeThickness="1.3" />
+                                                </Border>
                                                 <Grid
                                                     Width="18"
-                                                    Height="18">
-                                                    <Border
-                                                        x:Name="S2Ping"
-                                                        Width="14"
-                                                        Height="14"
+                                                    Height="18"
+                                                    VerticalAlignment="Center">
+                                                    <FontIcon
                                                         HorizontalAlignment="Center"
                                                         VerticalAlignment="Center"
-                                                        BorderBrush="{ThemeResource AccentFillColorDefaultBrush}"
-                                                        BorderThickness="1"
-                                                        CornerRadius="4"
-                                                        Opacity="0"
-                                                        RenderTransformOrigin="0.5,0.5">
-                                                        <Border.RenderTransform>
-                                                            <ScaleTransform x:Name="S2PingScale" ScaleX="1" ScaleY="1" />
-                                                        </Border.RenderTransform>
-                                                    </Border>
-                                                    <Border
-                                                        Width="14"
-                                                        Height="14"
+                                                        FontFamily="{StaticResource SegoeFluentIcons}"
+                                                        FontSize="14"
+                                                        Foreground="#CCFFFFFF"
+                                                        Glyph="&#xE701;" />
+                                                </Grid>
+                                                <Grid
+                                                    Width="18"
+                                                    Height="18"
+                                                    VerticalAlignment="Center">
+                                                    <FontIcon
                                                         HorizontalAlignment="Center"
                                                         VerticalAlignment="Center"
-                                                        Background="#33FFFFFF"
-                                                        CornerRadius="4">
-                                                        <Grid>
-                                                            <Image
-                                                                Width="10"
-                                                                Height="10"
-                                                                Source="{x:Bind AppLogoSource}" />
-                                                        </Grid>
-                                                    </Border>
+                                                        FontFamily="{StaticResource SegoeFluentIcons}"
+                                                        FontSize="14"
+                                                        Foreground="#CCFFFFFF"
+                                                        Glyph="&#xE767;" />
                                                 </Grid>
                                             </StackPanel>
                                         </Grid>
                                     </Border>
+
+                                    <!--  Hidden icons flyout: only BetterLyrics sits here by default  -->
+                                    <StackPanel
+                                        Grid.RowSpan="2"
+                                        Margin="0,0,49,20"
+                                        HorizontalAlignment="Right"
+                                        VerticalAlignment="Bottom"
+                                        IsHitTestVisible="False">
+                                        <Border
+                                            Padding="6,4"
+                                            Background="#FF1A2230"
+                                            BorderBrush="#40FFFFFF"
+                                            BorderThickness="1"
+                                            CornerRadius="8">
+                                            <Grid Width="18" Height="18">
+                                                <Border
+                                                    x:Name="S2Ping"
+                                                    Width="18"
+                                                    Height="18"
+                                                    HorizontalAlignment="Center"
+                                                    VerticalAlignment="Center"
+                                                    BorderBrush="{ThemeResource AccentFillColorDefaultBrush}"
+                                                    BorderThickness="1"
+                                                    CornerRadius="5"
+                                                    Opacity="0"
+                                                    RenderTransformOrigin="0.5,0.5">
+                                                    <Border.RenderTransform>
+                                                        <ScaleTransform x:Name="S2PingScale" ScaleX="1" ScaleY="1" />
+                                                    </Border.RenderTransform>
+                                                </Border>
+                                                <Border
+                                                    Width="18"
+                                                    Height="18"
+                                                    HorizontalAlignment="Center"
+                                                    VerticalAlignment="Center"
+                                                    Background="#33FFFFFF"
+                                                    CornerRadius="5">
+                                                    <Image
+                                                        Width="12"
+                                                        Height="12"
+                                                        HorizontalAlignment="Center"
+                                                        VerticalAlignment="Center"
+                                                        Source="{x:Bind AppLogoSource}" />
+                                                </Border>
+                                            </Grid>
+                                        </Border>
+                                        <Path
+                                            Width="10"
+                                            Height="5"
+                                            Margin="0,-1,11,0"
+                                            HorizontalAlignment="Right"
+                                            Data="M0,0 L5,5 L10,0 Z"
+                                            Fill="#FF1A2230" />
+                                    </StackPanel>
                                 </Grid>
                             </Border>
                         </Grid>
@@ -1205,7 +1257,7 @@
                                     Background="{ThemeResource AccentFillColorDefaultBrush}"
                                     CornerRadius="3" />
                                 <TextBlock
-                                    x:Uid="GuideStep2Bullet2"
+                                    x:Name="Step2ShortcutText"
                                     Grid.Column="1"
                                     FontSize="14"
                                     LineHeight="21"
@@ -1791,7 +1843,7 @@
                                     Background="{ThemeResource AccentFillColorDefaultBrush}"
                                     CornerRadius="3" />
                                 <TextBlock
-                                    x:Uid="GuideStep3Bullet3"
+                                    x:Name="Step3ManagerText"
                                     Grid.Column="1"
                                     FontSize="14"
                                     LineHeight="21"
@@ -2129,7 +2181,7 @@
                                     Background="{ThemeResource AccentFillColorDefaultBrush}"
                                     CornerRadius="3" />
                                 <TextBlock
-                                    x:Uid="GuideStep4Bullet1"
+                                    x:Name="Step4PlaybackSourcesText"
                                     Grid.Column="1"
                                     FontSize="14"
                                     LineHeight="21"
@@ -2148,7 +2200,7 @@
                                     Background="{ThemeResource AccentFillColorDefaultBrush}"
                                     CornerRadius="3" />
                                 <TextBlock
-                                    x:Uid="GuideStep4Bullet2"
+                                    x:Name="Step4MediaLibraryText"
                                     Grid.Column="1"
                                     FontSize="14"
                                     LineHeight="21"
@@ -2167,7 +2219,7 @@
                                     Background="{ThemeResource AccentFillColorDefaultBrush}"
                                     CornerRadius="3" />
                                 <TextBlock
-                                    x:Uid="GuideStep4Bullet3"
+                                    x:Name="Step4LyricsSourcesText"
                                     Grid.Column="1"
                                     FontSize="14"
                                     LineHeight="21"
@@ -2604,7 +2656,7 @@
                             FontWeight="SemiBold"
                             TextWrapping="Wrap" />
                         <TextBlock
-                            x:Uid="GuideStep5Description"
+                            x:Name="Step5SettingsText"
                             FontSize="15"
                             Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                             LineHeight="22"
@@ -2661,7 +2713,7 @@
                                     Background="{ThemeResource AccentFillColorDefaultBrush}"
                                     CornerRadius="3" />
                                 <TextBlock
-                                    x:Uid="GuideStep5Bullet3"
+                                    x:Name="Step5ReplayGuideText"
                                     Grid.Column="1"
                                     FontSize="14"
                                     LineHeight="21"

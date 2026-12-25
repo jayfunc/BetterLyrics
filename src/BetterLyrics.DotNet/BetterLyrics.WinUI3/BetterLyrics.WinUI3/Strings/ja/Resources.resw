@@ -1384,23 +1384,23 @@
   <data name="GuideStep2Title.Text" xml:space="preserve"><value>システム トレイから始める</value></data>
   <data name="GuideStep2Description.Text" xml:space="preserve"><value>BetterLyrics はシステム トレイに常駐します。トレイのアイコンを右クリックすると、歌詞ウィンドウ スイッチャー、曲と歌詞、ミュージック ギャラリー、統計、歌詞カード、設定を開けます。</value></data>
   <data name="GuideStep2Bullet1.Text" xml:space="preserve"><value>初回起動時には既定の歌詞ウィンドウが自動で作成されます。その後は歌詞ウィンドウ スイッチャーでウィンドウの切り替え、作成、管理ができます。</value></data>
-  <data name="GuideStep2Bullet2.Text" xml:space="preserve"><value>トレイのアイコンをクリックするか Ctrl+Alt+S を押すと、いつでも歌詞ウィンドウ スイッチャーを開けます（ショートカットは設定で変更できます）。</value></data>
+  <data name="GuideStep2Bullet2.Text" xml:space="preserve"><value>トレイのアイコンをクリックするか Ctrl+Alt+S を押すと、いつでも歌詞ウィンドウ スイッチャーを開けます（ショートカットは{0}で変更できます）。</value></data>
   <data name="GuideOpenSwitcherButton.Content" xml:space="preserve"><value>歌詞ウィンドウ スイッチャーを開く</value></data>
   <data name="GuideStep3Title.Text" xml:space="preserve"><value>デスクトップに合わせた歌詞ウィンドウ</value></data>
   <data name="GuideStep3Description.Text" xml:space="preserve"><value>歌詞ウィンドウはデスクトップ上に自由に配置できます。</value></data>
   <data name="GuideStep3Bullet1.Text" xml:space="preserve"><value>複数の歌詞ウィンドウを作成し、それぞれ別のモニターに割り当てられます。</value></data>
   <data name="GuideStep3Bullet2.Text" xml:space="preserve"><value>壁紙モード（Wallpaper Engine 対応）を含む、複数のウィンドウ モードを用意しています。</value></data>
-  <data name="GuideStep3Bullet3.Text" xml:space="preserve"><value>歌詞ウィンドウにカーソルを合わせるとツールバーが表示され、ロック、最前面表示、全画面表示を切り替えられます。レイアウト、背景、エフェクト、フォントは設定 &gt; 歌詞ウィンドウ マネージャーでウィンドウごとに調整できます。</value></data>
+  <data name="GuideStep3Bullet3.Text" xml:space="preserve"><value>歌詞ウィンドウにカーソルを合わせるとツールバーが表示され、ロック、最前面表示、全画面表示を切り替えられます。レイアウト、背景、エフェクト、フォントは{0}でウィンドウごとに調整できます。</value></data>
   <data name="GuideStep4Title.Text" xml:space="preserve"><value>音楽と歌詞をつなぐ</value></data>
   <data name="GuideStep4Description.Text" xml:space="preserve"><value>BetterLyrics はシステムのメディア コントロール（SMTC）で主要なプレーヤーを認識し、ローカルおよびネットワークのメディア ライブラリにも対応します。</value></data>
-  <data name="GuideStep4Bullet1.Text" xml:space="preserve"><value>NetEase Cloud Music、QQ Music、Spotify などのプレーヤーで再生中の曲を自動で認識します。</value></data>
-  <data name="GuideStep4Bullet2.Text" xml:space="preserve"><value>ローカル、SMB、FTP のフォルダーをメディア ライブラリに追加したり、内蔵のミュージック ギャラリーで直接再生したりできます。</value></data>
-  <data name="GuideStep4Bullet3.Text" xml:space="preserve"><value>歌詞ソースは切り替えられます。一致しない場合は、歌詞を手動で検索したり、歌詞ソースを固定したり、歌詞のオフセットを調整したりできます。プラグインで歌詞ソースをさらに増やせます。</value></data>
+  <data name="GuideStep4Bullet1.Text" xml:space="preserve"><value>NetEase Cloud Music、QQ Music、Spotify などのプレーヤーで再生中の曲を自動で認識します。再生ソースは{0}で管理できます。</value></data>
+  <data name="GuideStep4Bullet2.Text" xml:space="preserve"><value>ローカル、SMB、FTP のフォルダーは{0}で追加でき、内蔵のミュージック ギャラリーで直接再生することもできます。</value></data>
+  <data name="GuideStep4Bullet3.Text" xml:space="preserve"><value>歌詞ソースは再生ソースごとに{0}で切り替えられます。一致しない場合は、歌詞を手動で検索したり、歌詞ソースを固定したり、歌詞のオフセットを調整したりできます。プラグインを追加して歌詞ソースをさらに増やすこともできます（{1}）。</value></data>
   <data name="GuideStep5Title.Text" xml:space="preserve"><value>自分好みにカスタマイズ</value></data>
-  <data name="GuideStep5Description.Text" xml:space="preserve"><value>外観、翻訳、ショートカットは設定で調整でき、設定内の検索ボックスから任意の項目へすぐ移動できます。</value></data>
+  <data name="GuideStep5Description.Text" xml:space="preserve"><value>外観、翻訳、ショートカットは{0}で調整でき、設定内の検索ボックスから任意の項目へすぐ移動できます。</value></data>
   <data name="GuideStep5Bullet1.Text" xml:space="preserve"><value>テーマ、歌詞フォント、翻訳、グローバル ショートカット、歌詞カード、視聴統計。</value></data>
   <data name="GuideStep5Bullet2.Text" xml:space="preserve"><value>スペクトラム表示、画面録画とスクリーンショット、Spout / NDI 出力、プラグイン。</value></data>
-  <data name="GuideStep5Bullet3.Text" xml:space="preserve"><value>このガイドは設定 &gt; バージョン情報 &gt; はじめに からいつでも再表示できます。</value></data>
+  <data name="GuideStep5Bullet3.Text" xml:space="preserve"><value>このガイドは{0} からいつでも再表示できます。</value></data>
   <data name="GuideIllustrationPlaybackSources.Text" xml:space="preserve"><value>再生ソース</value></data>
   <data name="GuideIllustrationMediaLibrary.Text" xml:space="preserve"><value>メディア ライブラリ</value></data>
   <data name="GuideFeatureLyricsCard.Text" xml:space="preserve"><value>歌詞カード</value></data>

@@ -1385,23 +1385,23 @@
   <data name="GuideStep2Title.Text" xml:space="preserve"><value>Bắt đầu từ khay hệ thống</value></data>
   <data name="GuideStep2Description.Text" xml:space="preserve"><value>BetterLyrics thường trú trong khay hệ thống. Nhấp chuột phải vào biểu tượng để mở Bộ chuyển cửa sổ lời bài hát, Bài hát &amp; Lời bài hát, Thư viện nhạc, Thống kê, Thẻ lời bài hát và Cài đặt.</value></data>
   <data name="GuideStep2Bullet1.Text" xml:space="preserve"><value>Một cửa sổ lời bài hát mặc định được tạo tự động trong lần khởi động đầu tiên. Sau đó, bạn có thể chuyển, tạo và quản lý cửa sổ trong Bộ chuyển cửa sổ lời bài hát.</value></data>
-  <data name="GuideStep2Bullet2.Text" xml:space="preserve"><value>Nhấp vào biểu tượng khay hoặc nhấn Ctrl+Alt+S để mở Bộ chuyển cửa sổ lời bài hát bất cứ lúc nào (có thể đổi phím tắt trong Cài đặt).</value></data>
+  <data name="GuideStep2Bullet2.Text" xml:space="preserve"><value>Nhấp vào biểu tượng khay hoặc nhấn Ctrl+Alt+S để mở Bộ chuyển cửa sổ lời bài hát bất cứ lúc nào (có thể đổi phím tắt trong {0}).</value></data>
   <data name="GuideOpenSwitcherButton.Content" xml:space="preserve"><value>Mở Bộ chuyển cửa sổ lời bài hát</value></data>
   <data name="GuideStep3Title.Text" xml:space="preserve"><value>Cửa sổ lời bài hát hợp với màn hình của bạn</value></data>
   <data name="GuideStep3Description.Text" xml:space="preserve"><value>Có thể sắp xếp cửa sổ lời bài hát tự do trên màn hình.</value></data>
   <data name="GuideStep3Bullet1.Text" xml:space="preserve"><value>Tạo nhiều cửa sổ lời bài hát và gán mỗi cửa sổ cho một màn hình khác nhau.</value></data>
   <data name="GuideStep3Bullet2.Text" xml:space="preserve"><value>Có nhiều chế độ cửa sổ, bao gồm chế độ hình nền tương thích với Wallpaper Engine.</value></data>
-  <data name="GuideStep3Bullet3.Text" xml:space="preserve"><value>Di chuột qua cửa sổ lời bài hát để hiện thanh công cụ khóa, luôn ở trên cùng và toàn màn hình. Bố cục, nền, hiệu ứng và phông chữ được cấu hình riêng cho từng cửa sổ trong Cài đặt &gt; Trình quản lý cửa sổ lời bài hát.</value></data>
+  <data name="GuideStep3Bullet3.Text" xml:space="preserve"><value>Di chuột qua cửa sổ lời bài hát để hiện thanh công cụ khóa, luôn ở trên cùng và toàn màn hình. Bố cục, nền, hiệu ứng và phông chữ được cấu hình riêng cho từng cửa sổ trong {0}.</value></data>
   <data name="GuideStep4Title.Text" xml:space="preserve"><value>Kết nối nhạc và lời bài hát</value></data>
   <data name="GuideStep4Description.Text" xml:space="preserve"><value>BetterLyrics nhận diện các trình phát phổ biến qua điều khiển phương tiện hệ thống (SMTC) và cũng hỗ trợ thư viện phương tiện cục bộ và mạng.</value></data>
-  <data name="GuideStep4Bullet1.Text" xml:space="preserve"><value>Các bài hát đang phát trong NetEase Cloud Music, QQ Music, Spotify và các trình phát khác được nhận diện tự động.</value></data>
-  <data name="GuideStep4Bullet2.Text" xml:space="preserve"><value>Thêm thư mục cục bộ, SMB hoặc FTP vào thư viện phương tiện, hoặc phát trực tiếp trong Thư viện nhạc tích hợp.</value></data>
-  <data name="GuideStep4Bullet3.Text" xml:space="preserve"><value>Có thể chuyển nguồn lời bài hát. Nếu kết quả khớp không đúng, hãy tìm lời thủ công, ghim nguồn lời hoặc điều chỉnh độ lệch lời. Tiện ích giúp thêm nhiều nguồn lời hơn.</value></data>
+  <data name="GuideStep4Bullet1.Text" xml:space="preserve"><value>Các bài hát đang phát trong NetEase Cloud Music, QQ Music, Spotify và các trình phát khác được nhận diện tự động. Bạn có thể quản lý nguồn phát trong {0}.</value></data>
+  <data name="GuideStep4Bullet2.Text" xml:space="preserve"><value>Thêm thư mục cục bộ, SMB hoặc FTP trong {0}, hoặc phát trực tiếp trong Thư viện nhạc tích hợp.</value></data>
+  <data name="GuideStep4Bullet3.Text" xml:space="preserve"><value>Có thể chuyển nguồn lời bài hát theo từng nguồn phát trong {0}. Nếu kết quả khớp không đúng, hãy tìm lời thủ công, ghim nguồn lời hoặc điều chỉnh độ lệch lời. Bạn cũng có thể thêm nguồn lời bằng cách cài đặt tiện ích trong {1}.</value></data>
   <data name="GuideStep5Title.Text" xml:space="preserve"><value>Biến nó thành của bạn</value></data>
-  <data name="GuideStep5Description.Text" xml:space="preserve"><value>Giao diện, bản dịch và phím tắt đều có thể điều chỉnh trong Cài đặt, và ô tìm kiếm ở đó đưa bạn đến bất kỳ mục nào.</value></data>
+  <data name="GuideStep5Description.Text" xml:space="preserve"><value>Giao diện, bản dịch và phím tắt đều có thể điều chỉnh trong {0}, và ô tìm kiếm ở đó đưa bạn đến bất kỳ mục nào.</value></data>
   <data name="GuideStep5Bullet1.Text" xml:space="preserve"><value>Chủ đề, phông chữ lời bài hát, bản dịch, phím tắt toàn cục, thẻ lời bài hát và thống kê nghe nhạc.</value></data>
   <data name="GuideStep5Bullet2.Text" xml:space="preserve"><value>Trực quan hóa phổ tần, ghi màn hình và chụp ảnh, xuất Spout / NDI và tiện ích.</value></data>
-  <data name="GuideStep5Bullet3.Text" xml:space="preserve"><value>Bạn có thể xem lại hướng dẫn này bất cứ lúc nào từ Cài đặt &gt; Giới thiệu &gt; Bắt đầu.</value></data>
+  <data name="GuideStep5Bullet3.Text" xml:space="preserve"><value>Bạn có thể xem lại hướng dẫn này bất cứ lúc nào từ {0}.</value></data>
   <data name="GuideIllustrationPlaybackSources.Text" xml:space="preserve"><value>Nguồn phát</value></data>
   <data name="GuideIllustrationMediaLibrary.Text" xml:space="preserve"><value>Thư viện phương tiện</value></data>
   <data name="GuideFeatureLyricsCard.Text" xml:space="preserve"><value>Thẻ lời bài hát</value></data>

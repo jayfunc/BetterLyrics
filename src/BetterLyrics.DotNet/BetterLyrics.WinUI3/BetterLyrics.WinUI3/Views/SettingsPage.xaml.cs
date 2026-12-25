@@ -1,8 +1,10 @@
 // 2025/6/23 by Zhe Fang
 
+using BetterLyrics.Core.Enums;
 using BetterLyrics.Core.Extensions;
 using BetterLyrics.Core.Models;
 using BetterLyrics.Core.ViewModels;
+using BetterLyrics.WinUI3.Controls;
 using CommunityToolkit.Mvvm.DependencyInjection;
 using CommunityToolkit.WinUI.Controls;
 using Microsoft.UI.Composition;
@@ -59,51 +61,79 @@ public sealed partial class SettingsPage : BasePage
 
     private async void AutoSuggestBox_SuggestionChosen(AutoSuggestBox sender, AutoSuggestBoxSuggestionChosenEventArgs args)
     {
-        if (args.SelectedItem is SettingSearchItem item)
+        if (args.SelectedItem is not SettingSearchItem item) return;
+        if (item == SettingSearchItemExtensions.LoadingPlaceholder || item == SettingSearchItemExtensions.NoResultsPlaceholder)
         {
-            if (item == SettingSearchItemExtensions.LoadingPlaceholder || item == SettingSearchItemExtensions.NoResultsPlaceholder)
+            return;
+        }
+
+        await NavigateToSettingAsync(item);
+    }
+
+    public async Task NavigateToSettingAsync(SettingSearchItem item)
+    {
+        ViewModel.NavigateToSection(item.Section);
+        await WaitForSectionLoadedAsync(item.Section);
+        ViewModel.NavigateToSettingSearchItem(item);
+
+        if (string.IsNullOrEmpty(item.Title)) return;
+
+        // Show loading bar and wait for panels to become visible and layout to update
+        LoadingOverlay.Visibility = Visibility.Visible;
+        LoadingBar.IsIndeterminate = true;
+
+        try
+        {
+            await Task.Delay(500);
+
+            bool wasHiddenExpanded = ExpandHiddenExpanders(this, item.Title);
+            if (wasHiddenExpanded)
             {
-                return;
+                // Wait for the expander to generate its visual tree and animate
+                await Task.Delay(300);
             }
 
-            ViewModel.NavigateToSettingSearchItem(item);
-
-            // Show loading bar and wait for panels to become visible and layout to update
-            LoadingOverlay.Visibility = Visibility.Visible;
-            LoadingBar.IsIndeterminate = true;
-
-            try
+            var element = FindChildByHeader(this, item.Title);
+            if (element != null)
             {
-                await Task.Delay(500);
-
-                bool wasHiddenExpanded = ExpandHiddenExpanders(this, item.Title);
-                if (wasHiddenExpanded)
+                bool wasExpanded = ExpandParentExpanders(element);
+                if (wasExpanded)
                 {
-                    // Wait for the expander to generate its visual tree and animate
+                    // Wait for the expander's layout and animation to finish so scrolling is accurate
                     await Task.Delay(300);
                 }
 
-                var element = FindChildByHeader(this, item.Title);
-                if (element != null)
-                {
-                    bool wasExpanded = ExpandParentExpanders(element);
-                    if (wasExpanded)
-                    {
-                        // Wait for the expander's layout and animation to finish so scrolling is accurate
-                        await Task.Delay(300);
-                    }
-
-                    element.StartBringIntoView();
-                    HighlightControl(element);
-                }
-            }
-            finally
-            {
-                LoadingOverlay.Visibility = Visibility.Collapsed;
-                LoadingBar.IsIndeterminate = false;
+                element.StartBringIntoView();
+                HighlightControl(element);
             }
         }
+        finally
+        {
+            LoadingOverlay.Visibility = Visibility.Collapsed;
+            LoadingBar.IsIndeterminate = false;
+        }
     }
+
+    private async Task WaitForSectionLoadedAsync(SettingsSection section)
+    {
+        // Subsection navigation is delivered to the section control's ViewModel,
+        // which only listens while the control is loaded into the visual tree.
+        for (var attempt = 0; attempt < 60 && !IsSectionLoaded(section); attempt++)
+        {
+            await Task.Delay(16);
+        }
+    }
+
+    private bool IsSectionLoaded(SettingsSection section) => (section, ContentSwitch.Content) switch
+    {
+        (SettingsSection.App, AppSettingsControl { IsLoaded: true }) => true,
+        (SettingsSection.LyricsWindowMgr, LyricsWindowManagerControl { IsLoaded: true }) => true,
+        (SettingsSection.MediaLib, MediaSettingsControl { IsLoaded: true }) => true,
+        (SettingsSection.PlaybackLib, PlaybackSettingsControl { IsLoaded: true }) => true,
+        (SettingsSection.Plugins, PluginManagerControl { IsLoaded: true }) => true,
+        (SettingsSection.About, AboutControl { IsLoaded: true }) => true,
+        _ => false
+    };
 
     private bool ExpandHiddenExpanders(DependencyObject parent, string header)
     {

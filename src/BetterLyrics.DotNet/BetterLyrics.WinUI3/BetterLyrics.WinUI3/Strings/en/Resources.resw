@@ -3693,7 +3693,7 @@
     <value>A default lyrics window is created on first launch. After that, you can switch, create and manage windows in the Lyrics Window Switcher.</value>
   </data>
   <data name="GuideStep2Bullet2.Text" xml:space="preserve">
-    <value>Click the tray icon or press Ctrl+Alt+S to open the Lyrics Window Switcher at any time (the shortcut can be changed in Settings).</value>
+    <value>Click the tray icon or press Ctrl+Alt+S to open the Lyrics Window Switcher at any time (the shortcut can be changed in {0}).</value>
   </data>
   <data name="GuideOpenSwitcherButton.Content" xml:space="preserve">
     <value>Open Lyrics Window Switcher</value>
@@ -3711,7 +3711,7 @@
     <value>Multiple window modes are available, including Wallpaper mode with Wallpaper Engine support.</value>
   </data>
   <data name="GuideStep3Bullet3.Text" xml:space="preserve">
-    <value>Hover over a lyrics window to show its toolbar for locking, always-on-top and fullscreen. Layout, background, effects and fonts are configured per window in Settings &gt; Lyrics Window Manager.</value>
+    <value>Hover over a lyrics window to show its toolbar for locking, always-on-top and fullscreen. Layout, background, effects and fonts are configured per window in {0}.</value>
   </data>
   <data name="GuideStep4Title.Text" xml:space="preserve">
     <value>Connect your music and lyrics</value>
@@ -3720,19 +3720,19 @@
     <value>BetterLyrics recognizes mainstream players through system media controls (SMTC) and also supports local and network media libraries.</value>
   </data>
   <data name="GuideStep4Bullet1.Text" xml:space="preserve">
-    <value>Songs playing in NetEase Cloud Music, QQ Music, Spotify and other players are detected automatically.</value>
+    <value>Songs playing in NetEase Cloud Music, QQ Music, Spotify and other players are detected automatically. You can manage playback sources in {0}.</value>
   </data>
   <data name="GuideStep4Bullet2.Text" xml:space="preserve">
-    <value>Add local, SMB or FTP folders to your media library, or play directly in the built-in Music Gallery.</value>
+    <value>Add local, SMB or FTP folders in {0}, or play directly in the built-in Music Gallery.</value>
   </data>
   <data name="GuideStep4Bullet3.Text" xml:space="preserve">
-    <value>Lyrics sources can be switched. If a match looks off, search for lyrics manually, pin a lyrics source or adjust the lyrics offset. Plugins add even more lyrics sources.</value>
+    <value>Lyrics sources can be switched per playback source in {0}. If a match looks off, search for lyrics manually, pin a lyrics source or adjust the lyrics offset. You can also add more lyrics sources by installing plugins in {1}.</value>
   </data>
   <data name="GuideStep5Title.Text" xml:space="preserve">
     <value>Make it yours</value>
   </data>
   <data name="GuideStep5Description.Text" xml:space="preserve">
-    <value>Appearance, translation and shortcuts can all be adjusted in Settings, and the search box in Settings jumps straight to any option.</value>
+    <value>Appearance, translation and shortcuts can all be adjusted in {0}, and the search box in Settings jumps straight to any option.</value>
   </data>
   <data name="GuideStep5Bullet1.Text" xml:space="preserve">
     <value>Themes, lyrics fonts, translation, global shortcuts, lyrics cards and listening statistics.</value>
@@ -3741,7 +3741,7 @@
     <value>Spectrum visuals, screen recording and screenshots, Spout / NDI output and plugins.</value>
   </data>
   <data name="GuideStep5Bullet3.Text" xml:space="preserve">
-    <value>You can replay this guide at any time from Settings &gt; About &gt; Getting Started.</value>
+    <value>You can replay this guide at any time from {0}.</value>
   </data>
   <data name="GuideIllustrationPlaybackSources.Text" xml:space="preserve">
     <value>Playback Sources</value>

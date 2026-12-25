@@ -205,8 +205,8 @@ public class Program
                 var segments = protocolArgs.Uri.Segments.Select(s => s.Trim('/')).Where(s => !string.IsNullOrEmpty(s)).ToArray();
                 if (segments.Length > 0 && Enum.TryParse<SettingsSection>(segments[0], true, out var section))
                 {
-                    windowManagerProvider.OpenOrShowWindow<SettingsWindow>();
-                    var settingsPageViewModel = Ioc.Default.GetRequiredService<SettingsPageViewModel>();
+                    var settingsWindow = windowManagerProvider.OpenOrShowWindow<SettingsWindow>();
+                    var searchItem = new SettingSearchItem { Section = section };
 
                     string? subsectionString = segments.Length > 1 ? segments[1] : null;
                     string? param = segments.Length > 2 ? segments[2] : null;
@@ -219,25 +219,17 @@ public class Program
 
                     if (!string.IsNullOrEmpty(subsectionString) && TryParseSettingsSubsection(subsectionString, out var subsection))
                     {
-                        var searchItem = new SettingSearchItem
-                        {
-                            Section = section,
-                            Subsection = subsection,
-                            TargetParameter = param
-                        };
+                        searchItem.Subsection = subsection;
+                        searchItem.TargetParameter = param;
 
                         // Parse guid if possible
                         if (!string.IsNullOrEmpty(param) && Guid.TryParse(param, out var guidParam))
                         {
                             searchItem.TargetParameter = guidParam;
                         }
+                    }
 
-                        settingsPageViewModel.NavigateToSettingSearchItem(searchItem);
-                    }
-                    else
-                    {
-                        settingsPageViewModel.NavigateToSection(section);
-                    }
+                    await settingsWindow.NavigateToSettingAsync(searchItem);
                 }
             }
             else if (protocolArgs.Uri.Host == "lyrics")
