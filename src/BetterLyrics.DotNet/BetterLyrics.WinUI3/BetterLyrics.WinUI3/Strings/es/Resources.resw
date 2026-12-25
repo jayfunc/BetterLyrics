@@ -206,6 +206,7 @@
   <data name="CopyToClipboardFailed" xml:space="preserve"><value>Error al copiar al portapapeles</value></data>
   <data name="LyricsSaveFailed" xml:space="preserve"><value>Error al guardar la letra</value></data>
   <data name="OpenFolderFailed" xml:space="preserve"><value>Error al abrir la carpeta</value></data>
+  <data name="OpenAlbumArtFailed" xml:space="preserve"><value>Error al abrir la carátula del álbum</value></data>
   <data name="OpenPlaybackSourceFailed" xml:space="preserve"><value>Error al abrir la fuente de reproducción</value></data>
   <data name="PlaybackSourceNotFound" xml:space="preserve"><value>No se encontró la aplicación de reproducción</value></data>
   <data name="ScreenshotFailed" xml:space="preserve"><value>Error al capturar la pantalla</value></data>
@@ -442,6 +443,7 @@
   <data name="NowPlayingPageSaveAlbumArt.Text" xml:space="preserve"><value>Guardar carátula del álbum</value></data>
   <data name="NowPlayingPageCopyAlbumArt.Text" xml:space="preserve"><value>Copiar carátula del álbum</value></data>
   <data name="NowPlayingPageOpenAlbumArtFolder.Text" xml:space="preserve"><value>Abrir carpeta de carátulas</value></data>
+  <data name="NowPlayingPageOpenAlbumArt.Text" xml:space="preserve"><value>Abrir en la aplicación de imágenes predeterminada</value></data>
   <data name="LyricsWindowSettingsControlRecord.Text" xml:space="preserve"><value>Grabación</value></data>
   <data name="LyricsWindowSettingsControlStartRecording.Text" xml:space="preserve"><value>Iniciar grabación</value></data>
   <data name="LyricsWindowSettingsControlStopRecording.Text" xml:space="preserve"><value>Detener grabación</value></data>

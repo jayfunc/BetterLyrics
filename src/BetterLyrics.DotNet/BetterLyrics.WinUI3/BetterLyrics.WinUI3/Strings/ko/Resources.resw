@@ -206,6 +206,7 @@
   <data name="CopyToClipboardFailed" xml:space="preserve"><value>클립보드에 복사 실패</value></data>
   <data name="LyricsSaveFailed" xml:space="preserve"><value>가사 저장 실패</value></data>
   <data name="OpenFolderFailed" xml:space="preserve"><value>폴더 열기 실패</value></data>
+  <data name="OpenAlbumArtFailed" xml:space="preserve"><value>앨범 아트 열기 실패</value></data>
   <data name="OpenPlaybackSourceFailed" xml:space="preserve"><value>재생 소스 열기 실패</value></data>
   <data name="PlaybackSourceNotFound" xml:space="preserve"><value>재생 소스 앱을 찾을 수 없음</value></data>
   <data name="ScreenshotFailed" xml:space="preserve"><value>스크린샷 실패</value></data>
@@ -442,6 +443,7 @@
   <data name="NowPlayingPageSaveAlbumArt.Text" xml:space="preserve"><value>앨범 아트 저장</value></data>
   <data name="NowPlayingPageCopyAlbumArt.Text" xml:space="preserve"><value>앨범 아트 복사</value></data>
   <data name="NowPlayingPageOpenAlbumArtFolder.Text" xml:space="preserve"><value>앨범 아트 폴더 열기</value></data>
+  <data name="NowPlayingPageOpenAlbumArt.Text" xml:space="preserve"><value>기본 이미지 앱에서 열기</value></data>
   <data name="LyricsWindowSettingsControlRecord.Text" xml:space="preserve"><value>녹화</value></data>
   <data name="LyricsWindowSettingsControlStartRecording.Text" xml:space="preserve"><value>녹화 시작</value></data>
   <data name="LyricsWindowSettingsControlStopRecording.Text" xml:space="preserve"><value>녹화 중지</value></data>

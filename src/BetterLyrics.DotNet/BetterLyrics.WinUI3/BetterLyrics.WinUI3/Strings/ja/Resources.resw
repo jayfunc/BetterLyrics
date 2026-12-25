@@ -206,6 +206,7 @@
   <data name="CopyToClipboardFailed" xml:space="preserve"><value>クリップボードへのコピーに失敗しました</value></data>
   <data name="LyricsSaveFailed" xml:space="preserve"><value>歌詞の保存に失敗しました</value></data>
   <data name="OpenFolderFailed" xml:space="preserve"><value>フォルダーを開けませんでした</value></data>
+  <data name="OpenAlbumArtFailed" xml:space="preserve"><value>ジャケットを開けませんでした</value></data>
   <data name="OpenPlaybackSourceFailed" xml:space="preserve"><value>再生ソースを開けませんでした</value></data>
   <data name="PlaybackSourceNotFound" xml:space="preserve"><value>再生ソースのアプリが見つかりませんでした</value></data>
   <data name="ScreenshotFailed" xml:space="preserve"><value>スクリーンショットの撮影に失敗しました</value></data>
@@ -442,6 +443,7 @@
   <data name="NowPlayingPageSaveAlbumArt.Text" xml:space="preserve"><value>ジャケットを保存</value></data>
   <data name="NowPlayingPageCopyAlbumArt.Text" xml:space="preserve"><value>ジャケットをコピー</value></data>
   <data name="NowPlayingPageOpenAlbumArtFolder.Text" xml:space="preserve"><value>ジャケットフォルダーを開く</value></data>
+  <data name="NowPlayingPageOpenAlbumArt.Text" xml:space="preserve"><value>既定の画像アプリで開く</value></data>
   <data name="LyricsWindowSettingsControlRecord.Text" xml:space="preserve"><value>録画</value></data>
   <data name="LyricsWindowSettingsControlStartRecording.Text" xml:space="preserve"><value>録画を開始</value></data>
   <data name="LyricsWindowSettingsControlStopRecording.Text" xml:space="preserve"><value>録画を停止</value></data>

@@ -206,6 +206,7 @@
   <data name="CopyToClipboardFailed" xml:space="preserve"><value>Kopieren in die Zwischenablage fehlgeschlagen</value></data>
   <data name="LyricsSaveFailed" xml:space="preserve"><value>Speichern der Liedtexte fehlgeschlagen</value></data>
   <data name="OpenFolderFailed" xml:space="preserve"><value>Ordner konnte nicht geöffnet werden</value></data>
+  <data name="OpenAlbumArtFailed" xml:space="preserve"><value>Albumcover konnte nicht geöffnet werden</value></data>
   <data name="OpenPlaybackSourceFailed" xml:space="preserve"><value>Wiedergabequelle konnte nicht geöffnet werden</value></data>
   <data name="PlaybackSourceNotFound" xml:space="preserve"><value>Wiedergabequellen-App nicht gefunden</value></data>
   <data name="ScreenshotFailed" xml:space="preserve"><value>Screenshot fehlgeschlagen</value></data>
@@ -442,6 +443,7 @@
   <data name="NowPlayingPageSaveAlbumArt.Text" xml:space="preserve"><value>Albumcover speichern</value></data>
   <data name="NowPlayingPageCopyAlbumArt.Text" xml:space="preserve"><value>Albumcover kopieren</value></data>
   <data name="NowPlayingPageOpenAlbumArtFolder.Text" xml:space="preserve"><value>Cover-Ordner öffnen</value></data>
+  <data name="NowPlayingPageOpenAlbumArt.Text" xml:space="preserve"><value>In der Standard-Bild-App öffnen</value></data>
   <data name="LyricsWindowSettingsControlRecord.Text" xml:space="preserve"><value>Aufnahme</value></data>
   <data name="LyricsWindowSettingsControlStartRecording.Text" xml:space="preserve"><value>Aufnahme starten</value></data>
   <data name="LyricsWindowSettingsControlStopRecording.Text" xml:space="preserve"><value>Aufnahme beenden</value></data>

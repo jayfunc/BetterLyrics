@@ -206,6 +206,7 @@
   <data name="CopyToClipboardFailed" xml:space="preserve"><value>تعذّر النسخ إلى الحافظة</value></data>
   <data name="LyricsSaveFailed" xml:space="preserve"><value>تعذّر حفظ كلمات الأغنية</value></data>
   <data name="OpenFolderFailed" xml:space="preserve"><value>تعذّر فتح المجلد</value></data>
+  <data name="OpenAlbumArtFailed" xml:space="preserve"><value>تعذّر فتح صورة الألبوم</value></data>
   <data name="OpenPlaybackSourceFailed" xml:space="preserve"><value>تعذّر فتح مصدر التشغيل</value></data>
   <data name="PlaybackSourceNotFound" xml:space="preserve"><value>تعذّر العثور على تطبيق مصدر التشغيل</value></data>
   <data name="ScreenshotFailed" xml:space="preserve"><value>فشل التقاط لقطة الشاشة</value></data>
@@ -442,6 +443,7 @@
   <data name="NowPlayingPageSaveAlbumArt.Text" xml:space="preserve"><value>حفظ صورة الألبوم</value></data>
   <data name="NowPlayingPageCopyAlbumArt.Text" xml:space="preserve"><value>نسخ صورة الألبوم</value></data>
   <data name="NowPlayingPageOpenAlbumArtFolder.Text" xml:space="preserve"><value>فتح مجلد أغلفة الألبومات</value></data>
+  <data name="NowPlayingPageOpenAlbumArt.Text" xml:space="preserve"><value>فتح في تطبيق الصور الافتراضي</value></data>
   <data name="LyricsWindowSettingsControlRecord.Text" xml:space="preserve"><value>تسجيل</value></data>
   <data name="LyricsWindowSettingsControlStartRecording.Text" xml:space="preserve"><value>بدء التسجيل</value></data>
   <data name="LyricsWindowSettingsControlStopRecording.Text" xml:space="preserve"><value>إيقاف التسجيل</value></data>

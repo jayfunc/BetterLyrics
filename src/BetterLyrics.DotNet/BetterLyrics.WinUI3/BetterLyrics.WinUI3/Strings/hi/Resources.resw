@@ -206,6 +206,7 @@
   <data name="CopyToClipboardFailed" xml:space="preserve"><value>क्लिपबोर्ड पर कॉपी करने में विफल</value></data>
   <data name="LyricsSaveFailed" xml:space="preserve"><value>गीत सहेजने में विफल</value></data>
   <data name="OpenFolderFailed" xml:space="preserve"><value>फ़ोल्डर खोलने में विफल</value></data>
+  <data name="OpenAlbumArtFailed" xml:space="preserve"><value>एल्बम आर्ट खोलने में विफल</value></data>
   <data name="OpenPlaybackSourceFailed" xml:space="preserve"><value>प्लेबैक स्रोत खोलने में विफल</value></data>
   <data name="PlaybackSourceNotFound" xml:space="preserve"><value>प्लेबैक स्रोत ऐप नहीं मिला</value></data>
   <data name="ScreenshotFailed" xml:space="preserve"><value>स्क्रीनशॉट लेने में विफल</value></data>
@@ -442,6 +443,7 @@
   <data name="NowPlayingPageSaveAlbumArt.Text" xml:space="preserve"><value>एल्बम आर्ट सहेजें</value></data>
   <data name="NowPlayingPageCopyAlbumArt.Text" xml:space="preserve"><value>एल्बम आर्ट कॉपी करें</value></data>
   <data name="NowPlayingPageOpenAlbumArtFolder.Text" xml:space="preserve"><value>आल्बम आर्ट फ़ोल्डर खोलें</value></data>
+  <data name="NowPlayingPageOpenAlbumArt.Text" xml:space="preserve"><value>डिफ़ॉल्ट इमेज ऐप में खोलें</value></data>
   <data name="LyricsWindowSettingsControlRecord.Text" xml:space="preserve"><value>रिकॉर्डिंग</value></data>
   <data name="LyricsWindowSettingsControlStartRecording.Text" xml:space="preserve"><value>रिकॉर्डिंग शुरू करें</value></data>
   <data name="LyricsWindowSettingsControlStopRecording.Text" xml:space="preserve"><value>रिकॉर्डिंग रोकें</value></data>

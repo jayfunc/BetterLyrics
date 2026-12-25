@@ -206,6 +206,7 @@
   <data name="CopyToClipboardFailed" xml:space="preserve"><value>复制到剪贴板失败</value></data>
   <data name="LyricsSaveFailed" xml:space="preserve"><value>保存歌词失败</value></data>
   <data name="OpenFolderFailed" xml:space="preserve"><value>打开文件夹失败</value></data>
+  <data name="OpenAlbumArtFailed" xml:space="preserve"><value>打开专辑封面失败</value></data>
   <data name="OpenPlaybackSourceFailed" xml:space="preserve"><value>打开播放源失败</value></data>
   <data name="PlaybackSourceNotFound" xml:space="preserve"><value>未找到播放源应用</value></data>
   <data name="ScreenshotFailed" xml:space="preserve"><value>截图失败</value></data>
@@ -442,6 +443,7 @@
   <data name="NowPlayingPageSaveAlbumArt.Text" xml:space="preserve"><value>保存专辑封面</value></data>
   <data name="NowPlayingPageCopyAlbumArt.Text" xml:space="preserve"><value>复制专辑封面</value></data>
   <data name="NowPlayingPageOpenAlbumArtFolder.Text" xml:space="preserve"><value>打开封面文件夹</value></data>
+  <data name="NowPlayingPageOpenAlbumArt.Text" xml:space="preserve"><value>用默认图片应用打开</value></data>
   <data name="LyricsWindowSettingsControlRecord.Text" xml:space="preserve"><value>录屏</value></data>
   <data name="LyricsWindowSettingsControlStartRecording.Text" xml:space="preserve"><value>开始录制</value></data>
   <data name="LyricsWindowSettingsControlStopRecording.Text" xml:space="preserve"><value>停止录制</value></data>

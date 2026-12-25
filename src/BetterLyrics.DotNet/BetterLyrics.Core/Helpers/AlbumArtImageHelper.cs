@@ -3,6 +3,7 @@ using SixLabors.ImageSharp.Formats;
 using SixLabors.ImageSharp.Formats.Jpeg;
 using SixLabors.ImageSharp.PixelFormats;
 using SixLabors.ImageSharp.Processing;
+using System.Security.Cryptography;
 
 namespace BetterLyrics.Core.Helpers;
 
@@ -68,6 +69,31 @@ public static class AlbumArtImageHelper
         {
             SidecarGate.Release();
         }
+    }
+
+    /// <summary>
+    /// 把原图按内容哈希写入查看缓存目录，返回交给系统图片查看器打开的文件路径。
+    /// 同一张封面重复打开复用同一文件，清理由 <see cref="CacheMaintenanceHelper"/> 统一负责。
+    /// </summary>
+    public static async Task<string> GetOrCreateViewFilePathAsync(byte[] data, CancellationToken token = default)
+    {
+        var hash = Convert.ToHexString(MD5.HashData(data)).ToLowerInvariant();
+        var directory = PathHelper.AlbumArtViewCacheDirectory;
+        var path = Path.Combine(directory, hash + FileHelper.GetImageFileExtension(data));
+
+        if (File.Exists(path)) return path;
+
+        Directory.CreateDirectory(directory);
+        try
+        {
+            await File.WriteAllBytesAsync(path, data, token);
+        }
+        catch (IOException) when (File.Exists(path))
+        {
+            // 同一张封面的并发请求已先写入
+        }
+
+        return path;
     }
 
     /// <summary>

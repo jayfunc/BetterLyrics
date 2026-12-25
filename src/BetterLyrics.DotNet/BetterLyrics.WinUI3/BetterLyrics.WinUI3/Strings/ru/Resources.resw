@@ -206,6 +206,7 @@
   <data name="CopyToClipboardFailed" xml:space="preserve"><value>Не удалось скопировать в буфер обмена</value></data>
   <data name="LyricsSaveFailed" xml:space="preserve"><value>Не удалось сохранить текст песни</value></data>
   <data name="OpenFolderFailed" xml:space="preserve"><value>Не удалось открыть папку</value></data>
+  <data name="OpenAlbumArtFailed" xml:space="preserve"><value>Не удалось открыть обложку альбома</value></data>
   <data name="OpenPlaybackSourceFailed" xml:space="preserve"><value>Не удалось открыть источник воспроизведения</value></data>
   <data name="PlaybackSourceNotFound" xml:space="preserve"><value>Не найдено приложение-источник воспроизведения</value></data>
   <data name="ScreenshotFailed" xml:space="preserve"><value>Не удалось сделать снимок экрана</value></data>
@@ -442,6 +443,7 @@
   <data name="NowPlayingPageSaveAlbumArt.Text" xml:space="preserve"><value>Сохранить обложку альбома</value></data>
   <data name="NowPlayingPageCopyAlbumArt.Text" xml:space="preserve"><value>Скопировать обложку альбома</value></data>
   <data name="NowPlayingPageOpenAlbumArtFolder.Text" xml:space="preserve"><value>Открыть папку обложек</value></data>
+  <data name="NowPlayingPageOpenAlbumArt.Text" xml:space="preserve"><value>Открыть в приложении изображений по умолчанию</value></data>
   <data name="LyricsWindowSettingsControlRecord.Text" xml:space="preserve"><value>Запись</value></data>
   <data name="LyricsWindowSettingsControlStartRecording.Text" xml:space="preserve"><value>Начать запись</value></data>
   <data name="LyricsWindowSettingsControlStopRecording.Text" xml:space="preserve"><value>Остановить запись</value></data>

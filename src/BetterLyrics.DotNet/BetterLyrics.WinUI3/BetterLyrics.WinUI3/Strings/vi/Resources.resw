@@ -206,6 +206,7 @@
   <data name="CopyToClipboardFailed" xml:space="preserve"><value>Không thể sao chép vào bộ nhớ tạm</value></data>
   <data name="LyricsSaveFailed" xml:space="preserve"><value>Không thể lưu lời bài hát</value></data>
   <data name="OpenFolderFailed" xml:space="preserve"><value>Không thể mở thư mục</value></data>
+  <data name="OpenAlbumArtFailed" xml:space="preserve"><value>Không thể mở ảnh bìa album</value></data>
   <data name="OpenPlaybackSourceFailed" xml:space="preserve"><value>Không thể mở nguồn phát</value></data>
   <data name="PlaybackSourceNotFound" xml:space="preserve"><value>Không tìm thấy ứng dụng nguồn phát</value></data>
   <data name="ScreenshotFailed" xml:space="preserve"><value>Chụp ảnh màn hình thất bại</value></data>
@@ -442,6 +443,7 @@
   <data name="NowPlayingPageSaveAlbumArt.Text" xml:space="preserve"><value>Lưu ảnh bìa album</value></data>
   <data name="NowPlayingPageCopyAlbumArt.Text" xml:space="preserve"><value>Sao chép ảnh bìa album</value></data>
   <data name="NowPlayingPageOpenAlbumArtFolder.Text" xml:space="preserve"><value>Mở thư mục ảnh bìa album</value></data>
+  <data name="NowPlayingPageOpenAlbumArt.Text" xml:space="preserve"><value>Mở trong ứng dụng ảnh mặc định</value></data>
   <data name="LyricsWindowSettingsControlRecord.Text" xml:space="preserve"><value>Ghi hình</value></data>
   <data name="LyricsWindowSettingsControlStartRecording.Text" xml:space="preserve"><value>Bắt đầu ghi hình</value></data>
   <data name="LyricsWindowSettingsControlStopRecording.Text" xml:space="preserve"><value>Dừng ghi hình</value></data>

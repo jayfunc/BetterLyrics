@@ -58,6 +58,7 @@ public static class PathHelper
         Path.Combine(LyricsCacheDirectory, "amll-ttml-db-last-updated.txt");
 
     public static string AlbumArtCacheDirectory => Path.Combine(CacheFolderPath, "album-art");
+    public static string AlbumArtViewCacheDirectory => Path.Combine(AlbumArtCacheDirectory, "view");
     public static string LocalAlbumArtCacheDirectory => Path.Combine(AlbumArtCacheDirectory, "local");
     public static string iTunesAlbumArtCacheDirectory => Path.Combine(AlbumArtCacheDirectory, "itunes");
     public static string KugouAlbumArtCacheDirectory => Path.Combine(AlbumArtCacheDirectory, "kugou");
@@ -135,6 +136,7 @@ public static class PathHelper
         Directory.CreateDirectory(LyricsCacheDirectory);
 
         Directory.CreateDirectory(LocalAlbumArtCacheDirectory);
+        Directory.CreateDirectory(AlbumArtViewCacheDirectory);
         Directory.CreateDirectory(iTunesAlbumArtCacheDirectory);
         Directory.CreateDirectory(KugouAlbumArtCacheDirectory);
         Directory.CreateDirectory(NeteaseAlbumArtCacheDirectory);

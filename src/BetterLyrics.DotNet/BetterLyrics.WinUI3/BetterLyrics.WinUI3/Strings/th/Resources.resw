@@ -206,6 +206,7 @@
   <data name="CopyToClipboardFailed" xml:space="preserve"><value>คัดลอกไปยังคลิปบอร์ดไม่สำเร็จ</value></data>
   <data name="LyricsSaveFailed" xml:space="preserve"><value>บันทึกเนื้อเพลงไม่สำเร็จ</value></data>
   <data name="OpenFolderFailed" xml:space="preserve"><value>เปิดโฟลเดอร์ไม่สำเร็จ</value></data>
+  <data name="OpenAlbumArtFailed" xml:space="preserve"><value>เปิดภาพปกอัลบั้มไม่สำเร็จ</value></data>
   <data name="OpenPlaybackSourceFailed" xml:space="preserve"><value>เปิดแหล่งเล่นไม่สำเร็จ</value></data>
   <data name="PlaybackSourceNotFound" xml:space="preserve"><value>ไม่พบแอปแหล่งเล่น</value></data>
   <data name="ScreenshotFailed" xml:space="preserve"><value>จับภาพหน้าจอไม่สำเร็จ</value></data>
@@ -442,6 +443,7 @@
   <data name="NowPlayingPageSaveAlbumArt.Text" xml:space="preserve"><value>บันทึกภาพปกอัลบั้ม</value></data>
   <data name="NowPlayingPageCopyAlbumArt.Text" xml:space="preserve"><value>คัดลอกภาพปกอัลบั้ม</value></data>
   <data name="NowPlayingPageOpenAlbumArtFolder.Text" xml:space="preserve"><value>เปิดโฟลเดอร์ปกอัลบั้ม</value></data>
+  <data name="NowPlayingPageOpenAlbumArt.Text" xml:space="preserve"><value>เปิดในแอปดูภาพค่าเริ่มต้น</value></data>
   <data name="LyricsWindowSettingsControlRecord.Text" xml:space="preserve"><value>การบันทึก</value></data>
   <data name="LyricsWindowSettingsControlStartRecording.Text" xml:space="preserve"><value>เริ่มบันทึก</value></data>
   <data name="LyricsWindowSettingsControlStopRecording.Text" xml:space="preserve"><value>หยุดบันทึก</value></data>

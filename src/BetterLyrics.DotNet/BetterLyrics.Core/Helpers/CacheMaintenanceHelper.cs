@@ -10,6 +10,7 @@ public static class CacheMaintenanceHelper
         var directories = new[]
         {
             PathHelper.LocalAlbumArtCacheDirectory,
+            PathHelper.AlbumArtViewCacheDirectory,
             PathHelper.iTunesAlbumArtCacheDirectory,
             PathHelper.KugouAlbumArtCacheDirectory,
             PathHelper.NeteaseAlbumArtCacheDirectory,

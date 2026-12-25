@@ -1032,6 +1032,12 @@ public sealed partial class NowPlayingPage : BasePage,
     private void AlbumArtMenuFlyout_Opening(object sender, object e)
     {
         var bytes = ViewModel.MediaSessionsService.OriginalAlbumArtBytes;
+        var hasAlbumArt = HasOriginalAlbumArt();
+
+        OpenAlbumArtMenuItem.IsEnabled = hasAlbumArt;
+        SaveAlbumArtMenuItem.IsEnabled = hasAlbumArt;
+        CopyAlbumArtMenuItem.IsEnabled = hasAlbumArt;
+
         string? width = null;
         string? height = null;
         if (bytes != null && AlbumArtImageHelper.TryGetPixelSize(bytes, out var w, out var h))
@@ -1044,6 +1050,18 @@ public sealed partial class NowPlayingPage : BasePage,
         AlbumArtHeightMenuItem.Text = FormatAlbumArtDimension("SettingsPageHeight/Header", height);
     }
 
+    private bool HasOriginalAlbumArt()
+    {
+        if (_gsmtcService is IBuiltInGsmtcService)
+        {
+            var localPath = _smtcService.PlayingTrack?.LocalAlbumArtPath;
+            if (!string.IsNullOrEmpty(localPath) && File.Exists(localPath)) return true;
+        }
+
+        return ViewModel.MediaSessionsService.OriginalAlbumArtBytes is { Length: > 0 } ||
+               ViewModel.MediaSessionsService.AlbumArtBytes is { Length: > 0 };
+    }
+
     private string FormatAlbumArtDimension(string labelKey, string? value)
     {
         var label = _localizationService.GetLocalizedString(labelKey);
@@ -1054,6 +1072,23 @@ public sealed partial class NowPlayingPage : BasePage,
     {
         ScreenshotFlashStoryboard.Stop();
         ScreenshotFlashStoryboard.Begin();
+    }
+
+    private async void OpenAlbumArtButton_Click(object sender, RoutedEventArgs e)
+    {
+        var imageBytes = await GetOriginalAlbumArtBytesAsync();
+        if (imageBytes == null || imageBytes.Length == 0) return;
+
+        try
+        {
+            var filePath = await AlbumArtImageHelper.GetOrCreateViewFilePathAsync(imageBytes);
+            if (!await _launcherProvider.LaunchFilePathAsync(filePath))
+                _globalToastProvider.Show("OpenAlbumArtFailed", null, MessageSeverity.Warning);
+        }
+        catch (Exception ex)
+        {
+            _globalToastProvider.Show("OpenAlbumArtFailed", ex.Message, MessageSeverity.Error);
+        }
     }
 
     private async void SaveAlbumArtButton_Click(object sender, RoutedEventArgs e)

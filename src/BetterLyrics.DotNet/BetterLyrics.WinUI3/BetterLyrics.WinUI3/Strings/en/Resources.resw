@@ -384,6 +384,9 @@
   <data name="OpenFolderFailed" xml:space="preserve">
     <value>Failed to open folder</value>
   </data>
+  <data name="OpenAlbumArtFailed" xml:space="preserve">
+    <value>Failed to open album art</value>
+  </data>
   <data name="OpenPlaybackSourceFailed" xml:space="preserve">
     <value>Failed to open playback source</value>
   </data>
@@ -1089,6 +1092,9 @@
   </data>
   <data name="NowPlayingPageOpenAlbumArtFolder.Text" xml:space="preserve">
     <value>Open album art folder</value>
+  </data>
+  <data name="NowPlayingPageOpenAlbumArt.Text" xml:space="preserve">
+    <value>Open in default image app</value>
   </data>
   <data name="LyricsWindowSettingsControlRecord.Text" xml:space="preserve">
     <value>Record</value>

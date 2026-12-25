@@ -206,6 +206,7 @@
   <data name="CopyToClipboardFailed" xml:space="preserve"><value>Panoya kopyalanamadı</value></data>
   <data name="LyricsSaveFailed" xml:space="preserve"><value>Şarkı sözleri kaydedilemedi</value></data>
   <data name="OpenFolderFailed" xml:space="preserve"><value>Klasör açılamadı</value></data>
+  <data name="OpenAlbumArtFailed" xml:space="preserve"><value>Albüm kapağı açılamadı</value></data>
   <data name="OpenPlaybackSourceFailed" xml:space="preserve"><value>Oynatma kaynağı açılamadı</value></data>
   <data name="PlaybackSourceNotFound" xml:space="preserve"><value>Oynatma kaynağı uygulaması bulunamadı</value></data>
   <data name="ScreenshotFailed" xml:space="preserve"><value>Ekran görüntüsü alınamadı</value></data>
@@ -442,6 +443,7 @@
   <data name="NowPlayingPageSaveAlbumArt.Text" xml:space="preserve"><value>Albüm kapağını kaydet</value></data>
   <data name="NowPlayingPageCopyAlbumArt.Text" xml:space="preserve"><value>Albüm kapağını kopyala</value></data>
   <data name="NowPlayingPageOpenAlbumArtFolder.Text" xml:space="preserve"><value>Albüm kapağı klasörünü aç</value></data>
+  <data name="NowPlayingPageOpenAlbumArt.Text" xml:space="preserve"><value>Varsayılan görüntü uygulamasında aç</value></data>
   <data name="LyricsWindowSettingsControlRecord.Text" xml:space="preserve"><value>Kayıt</value></data>
   <data name="LyricsWindowSettingsControlStartRecording.Text" xml:space="preserve"><value>Kaydı başlat</value></data>
   <data name="LyricsWindowSettingsControlStopRecording.Text" xml:space="preserve"><value>Kaydı durdur</value></data>

@@ -60,12 +60,17 @@
                         <MenuFlyoutItem x:Name="AlbumArtWidthMenuItem" IsEnabled="False" />
                         <MenuFlyoutItem x:Name="AlbumArtHeightMenuItem" IsEnabled="False" />
                         <MenuFlyoutSeparator />
-                        <MenuFlyoutItem x:Uid="NowPlayingPageSaveAlbumArt" Click="SaveAlbumArtButton_Click">
+                        <MenuFlyoutItem x:Name="OpenAlbumArtMenuItem" x:Uid="NowPlayingPageOpenAlbumArt" Click="OpenAlbumArtButton_Click">
+                            <MenuFlyoutItem.Icon>
+                                <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" Glyph="&#xE8A7;" />
+                            </MenuFlyoutItem.Icon>
+                        </MenuFlyoutItem>
+                        <MenuFlyoutItem x:Name="SaveAlbumArtMenuItem" x:Uid="NowPlayingPageSaveAlbumArt" Click="SaveAlbumArtButton_Click">
                             <MenuFlyoutItem.Icon>
                                 <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" Glyph="&#xE74E;" />
                             </MenuFlyoutItem.Icon>
                         </MenuFlyoutItem>
-                        <MenuFlyoutItem x:Uid="NowPlayingPageCopyAlbumArt" Click="CopyAlbumArtButton_Click">
+                        <MenuFlyoutItem x:Name="CopyAlbumArtMenuItem" x:Uid="NowPlayingPageCopyAlbumArt" Click="CopyAlbumArtButton_Click">
                             <MenuFlyoutItem.Icon>
                                 <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" Glyph="&#xE8C8;" />
                             </MenuFlyoutItem.Icon>
