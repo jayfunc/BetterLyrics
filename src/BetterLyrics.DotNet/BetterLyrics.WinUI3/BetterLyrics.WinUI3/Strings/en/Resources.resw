@@ -2363,6 +2363,15 @@
   <data name="SettingsPageSpectrumLayerStyle.Header" xml:space="preserve">
     <value>Spectrum Style</value>
   </data>
+  <data name="SettingsPageSpectrumAudioSource.Header" xml:space="preserve">
+    <value>Spectrum Source</value>
+  </data>
+  <data name="SettingsPageSpectrumAudioSourcePlaybackSource.Content" xml:space="preserve">
+    <value>Current playback source</value>
+  </data>
+  <data name="SettingsPageSpectrumAudioSourceSystem.Content" xml:space="preserve">
+    <value>System audio</value>
+  </data>
   <data name="SettingsPageSpectrumPlacementAroundAlbumArt.Content" xml:space="preserve">
     <value>Around the album art</value>
   </data>

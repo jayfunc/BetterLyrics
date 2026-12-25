@@ -871,6 +871,9 @@
   <data name="SettingsPageSpectrumLayer.Header" xml:space="preserve"><value>เลเยอร์สเปกตรัม</value></data>
   <data name="SettingsPageSpectrumLayerPlacement.Header" xml:space="preserve"><value>ตำแหน่งสเปกตรัม</value></data>
   <data name="SettingsPageSpectrumLayerStyle.Header" xml:space="preserve"><value>สไตล์สเปกตรัม</value></data>
+  <data name="SettingsPageSpectrumAudioSource.Header" xml:space="preserve"><value>แหล่งที่มาของสเปกตรัม</value></data>
+  <data name="SettingsPageSpectrumAudioSourcePlaybackSource.Content" xml:space="preserve"><value>แหล่งเล่นปัจจุบัน</value></data>
+  <data name="SettingsPageSpectrumAudioSourceSystem.Content" xml:space="preserve"><value>เสียงระบบ</value></data>
   <data name="SettingsPageSpectrumPlacementAroundAlbumArt.Content" xml:space="preserve"><value>รอบ ๆ ปกอัลบั้ม</value></data>
   <data name="SettingsPageSpectrumPlacementBottom.Content" xml:space="preserve"><value>ด้านล่าง</value></data>
   <data name="SettingsPageSpectrumPlacementTop.Content" xml:space="preserve"><value>ด้านบน</value></data>

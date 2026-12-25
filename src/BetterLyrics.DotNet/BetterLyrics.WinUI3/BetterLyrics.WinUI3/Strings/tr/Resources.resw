@@ -871,6 +871,9 @@
   <data name="SettingsPageSpectrumLayer.Header" xml:space="preserve"><value>Spektrum katmanı</value></data>
   <data name="SettingsPageSpectrumLayerPlacement.Header" xml:space="preserve"><value>Spektrum konumu</value></data>
   <data name="SettingsPageSpectrumLayerStyle.Header" xml:space="preserve"><value>Spektrum stili</value></data>
+  <data name="SettingsPageSpectrumAudioSource.Header" xml:space="preserve"><value>Spektrum kaynağı</value></data>
+  <data name="SettingsPageSpectrumAudioSourcePlaybackSource.Content" xml:space="preserve"><value>Geçerli oynatma kaynağı</value></data>
+  <data name="SettingsPageSpectrumAudioSourceSystem.Content" xml:space="preserve"><value>Sistem sesi</value></data>
   <data name="SettingsPageSpectrumPlacementAroundAlbumArt.Content" xml:space="preserve"><value>Albüm kapağının çevresi</value></data>
   <data name="SettingsPageSpectrumPlacementBottom.Content" xml:space="preserve"><value>Alt</value></data>
   <data name="SettingsPageSpectrumPlacementTop.Content" xml:space="preserve"><value>Üst</value></data>

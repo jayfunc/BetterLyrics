@@ -871,6 +871,9 @@
   <data name="SettingsPageSpectrumLayer.Header" xml:space="preserve"><value>Слой спектра</value></data>
   <data name="SettingsPageSpectrumLayerPlacement.Header" xml:space="preserve"><value>Положение спектра</value></data>
   <data name="SettingsPageSpectrumLayerStyle.Header" xml:space="preserve"><value>Стиль спектра</value></data>
+  <data name="SettingsPageSpectrumAudioSource.Header" xml:space="preserve"><value>Источник спектра</value></data>
+  <data name="SettingsPageSpectrumAudioSourcePlaybackSource.Content" xml:space="preserve"><value>Текущий источник воспроизведения</value></data>
+  <data name="SettingsPageSpectrumAudioSourceSystem.Content" xml:space="preserve"><value>Системный звук</value></data>
   <data name="SettingsPageSpectrumPlacementAroundAlbumArt.Content" xml:space="preserve"><value>Вокруг обложки</value></data>
   <data name="SettingsPageSpectrumPlacementBottom.Content" xml:space="preserve"><value>Снизу</value></data>
   <data name="SettingsPageSpectrumPlacementTop.Content" xml:space="preserve"><value>Сверху</value></data>

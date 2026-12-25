@@ -1,3 +1,4 @@
+using BetterLyrics.Core.Enums;
 using BetterLyrics.Core.Helpers;
 using BetterLyrics.Core.Interfaces.Providers;
 using BetterLyrics.WinUI3.Helpers;
@@ -36,10 +37,14 @@ public partial class SpectrumAnalyzerProvider : ISpectrumAnalyzerProvider
     private readonly object _captureLock = new();
     private readonly ILogger<SpectrumAnalyzerProvider> _logger;
     private readonly int _m; // FFT Log2 n
-    private SafeWasapiLoopbackCapture? _capture;
+    private IWaveIn? _capture;
     //private WasapiLoopbackCapture? _capture;
     private float[]? _compensationMap; // 预计算的补偿表
     private float[]? _currentSpectrum;
+    private bool _captureDesired;
+    private int _captureGeneration;
+    private SpectrumAudioSource _audioSource = SpectrumAudioSource.CurrentPlaybackSource;
+    private string? _playbackSourceId;
 
     private bool _disposed;
 
@@ -109,6 +114,30 @@ public partial class SpectrumAnalyzerProvider : ISpectrumAnalyzerProvider
     public int DelayMs { get; set; } = 0;
     public float SmoothingFactor { get; set; } = 0.92f; // 稍微降低一点，响应更快
     public bool IsCapturing { get; private set; } = false;
+
+    public SpectrumAudioSource AudioSource
+    {
+        get => _audioSource;
+        set
+        {
+            if (_audioSource == value) return;
+            _audioSource = value;
+            RestartCaptureIfDesired();
+        }
+    }
+
+    public string? PlaybackSourceId
+    {
+        get => _playbackSourceId;
+        set
+        {
+            var normalized = string.IsNullOrWhiteSpace(value) ? null : value.Trim();
+            if (string.Equals(_playbackSourceId, normalized, StringComparison.Ordinal)) return;
+            _playbackSourceId = normalized;
+            if (_audioSource == SpectrumAudioSource.CurrentPlaybackSource)
+                RestartCaptureIfDesired();
+        }
+    }
 
     public void Dispose()
     {
@@ -187,35 +216,8 @@ public partial class SpectrumAnalyzerProvider : ISpectrumAnalyzerProvider
         {
             if (IsCapturing || _disposed) return;
 
-            try
-            {
-                _capture = new SafeWasapiLoopbackCapture();
-                //_capture = new WasapiLoopbackCapture();
-                _sampleRate = _capture.WaveFormat.SampleRate;
-
-                lock (_lock)
-                {
-                    _currentSpectrum = new float[BarCount];
-                    SmoothSpectrum = new float[BarCount];
-
-                    var effectiveLength = _fftLength / 2;
-
-                    _fullSpectrumData = new float[effectiveLength * 2];
-
-                    PrecomputeCompensation(effectiveLength);
-                }
-
-                _capture.DataAvailable += OnDataAvailable;
-                _capture.RecordingStopped += OnRecordingStopped;
-                _capture.StartRecording();
-
-                IsCapturing = true;
-            }
-            catch (Exception ex)
-            {
-                // 建议记录日志
-                _logger.LogError(ex, "StartCapture");
-            }
+            _captureDesired = true;
+            BeginCaptureLocked();
         }
     }
 
@@ -223,27 +225,174 @@ public partial class SpectrumAnalyzerProvider : ISpectrumAnalyzerProvider
     {
         lock (_captureLock)
         {
-            if (_capture != null)
+            _captureDesired = false;
+            _captureGeneration++;
+            StopCaptureCoreLocked();
+        }
+    }
+
+    private void RestartCaptureIfDesired()
+    {
+        lock (_captureLock)
+        {
+            if (_disposed || !_captureDesired) return;
+
+            BeginCaptureLocked();
+        }
+    }
+
+    private void BeginCaptureLocked()
+    {
+        var generation = ++_captureGeneration;
+        StopCaptureCoreLocked();
+
+        if (_audioSource == SpectrumAudioSource.CurrentPlaybackSource &&
+            !string.IsNullOrWhiteSpace(_playbackSourceId))
+        {
+            _ = StartFromPlaybackSourceAsync(_playbackSourceId, generation);
+            return;
+        }
+
+        StartSystemLoopbackCaptureLocked();
+    }
+
+    private async Task StartFromPlaybackSourceAsync(string playbackSourceId, int generation)
+    {
+        try
+        {
+            var processId = await Task.Run(() => AudioSourceProcessResolver.TryResolveProcessId(playbackSourceId))
+                .ConfigureAwait(false);
+
+            if (processId is not int pid)
             {
-                try
-                {
-                    _capture.DataAvailable -= OnDataAvailable;
-                    _capture.RecordingStopped -= OnRecordingStopped;
-                    _capture.StopRecording();
-                    _capture.Dispose();
-                }
-                catch (Exception ex)
-                {
-                    _logger.LogError(ex, "Error occurred while stopping NAudio capture");
-                }
-                finally
-                {
-                    _capture = null;
-                }
+                _logger.LogDebug(
+                    "Unable to resolve playback source {PlaybackSourceId} to a process, falling back to system loopback.",
+                    playbackSourceId);
+                StartSystemLoopbackIfCurrent(generation);
+                return;
             }
 
-            IsCapturing = false;
+            ProcessLoopbackCapture capture;
+            try
+            {
+                capture = await ProcessLoopbackCapture.CreateAsync(pid).ConfigureAwait(false);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogWarning(ex,
+                    "Failed to activate process loopback capture for process {ProcessId}, falling back to system loopback.",
+                    pid);
+                StartSystemLoopbackIfCurrent(generation);
+                return;
+            }
+
+            lock (_captureLock)
+            {
+                if (!IsCurrentCaptureGeneration(generation))
+                {
+                    capture.Dispose();
+                    return;
+                }
+
+                if (TryStartCaptureLocked(capture))
+                {
+                    _logger.LogDebug(
+                        "Capturing spectrum from process {ProcessId} for playback source {PlaybackSourceId}.",
+                        pid, playbackSourceId);
+                    return;
+                }
+
+                capture.Dispose();
+                StartSystemLoopbackCaptureLocked();
+            }
         }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Unexpected error while starting process loopback capture.");
+            StartSystemLoopbackIfCurrent(generation);
+        }
+    }
+
+    private void StartSystemLoopbackIfCurrent(int generation)
+    {
+        lock (_captureLock)
+        {
+            if (!IsCurrentCaptureGeneration(generation)) return;
+
+            StartSystemLoopbackCaptureLocked();
+        }
+    }
+
+    private bool IsCurrentCaptureGeneration(int generation) =>
+        generation == _captureGeneration && !_disposed && _captureDesired;
+
+    private void StartSystemLoopbackCaptureLocked()
+    {
+        var capture = new SafeWasapiLoopbackCapture();
+        if (TryStartCaptureLocked(capture)) return;
+
+        capture.Dispose();
+    }
+
+    private bool TryStartCaptureLocked(IWaveIn capture)
+    {
+        try
+        {
+            _sampleRate = capture.WaveFormat.SampleRate;
+
+            lock (_lock)
+            {
+                _currentSpectrum = new float[BarCount];
+                SmoothSpectrum = new float[BarCount];
+
+                var effectiveLength = _fftLength / 2;
+
+                _fullSpectrumData = new float[effectiveLength * 2];
+                _delayQueue.Clear();
+
+                PrecomputeCompensation(effectiveLength);
+            }
+
+            _maxDetectedVolume = 0.1f;
+
+            capture.DataAvailable += OnDataAvailable;
+            capture.RecordingStopped += OnRecordingStopped;
+            capture.StartRecording();
+            _capture = capture;
+            IsCapturing = true;
+            return true;
+        }
+        catch (Exception ex)
+        {
+            capture.DataAvailable -= OnDataAvailable;
+            capture.RecordingStopped -= OnRecordingStopped;
+            _logger.LogWarning(ex, "Failed to start spectrum capture.");
+            return false;
+        }
+    }
+
+    private void StopCaptureCoreLocked()
+    {
+        if (_capture != null)
+        {
+            try
+            {
+                _capture.DataAvailable -= OnDataAvailable;
+                _capture.RecordingStopped -= OnRecordingStopped;
+                _capture.StopRecording();
+                _capture.Dispose();
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error occurred while stopping NAudio capture");
+            }
+            finally
+            {
+                _capture = null;
+            }
+        }
+
+        IsCapturing = false;
     }
 
     private static float CalculateCompensationFactor(float freq)
@@ -455,6 +604,9 @@ public partial class SpectrumAnalyzerProvider : ISpectrumAnalyzerProvider
 
     private void OnRecordingStopped(object? sender, StoppedEventArgs e)
     {
-        IsCapturing = false;
+        if (ReferenceEquals(sender, _capture))
+        {
+            IsCapturing = false;
+        }
     }
 }

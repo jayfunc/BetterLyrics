@@ -1880,6 +1880,8 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
         _spectrumAnalyzer.BarCount = lyricsBg.SpectrumCount;
         _spectrumAnalyzer.Sensitivity = lyricsBg.SpectrumSensitivity;
         _spectrumAnalyzer.DelayMs = lyricsBg.SpectrumDelayMs;
+        _spectrumAnalyzer.AudioSource = lyricsBg.SpectrumAudioSource;
+        _spectrumAnalyzer.PlaybackSourceId = _gsmtcService.CurrentSongInfo.PlayerId;
 
         _spectrumAnalyzer.StartCapture();
     }
@@ -2880,6 +2882,7 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
             _spectrumAnalyzer.BarCount = message.Sender.SpectrumCount;
             _spectrumAnalyzer.Sensitivity = message.Sender.SpectrumSensitivity;
             _spectrumAnalyzer.DelayMs = message.Sender.SpectrumDelayMs;
+            _spectrumAnalyzer.AudioSource = message.Sender.SpectrumAudioSource;
         }
     }
 
@@ -2922,6 +2925,8 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
 
     public void Receive(CurrentSongInfoChangedMessage message)
     {
+        _spectrumAnalyzer.PlaybackSourceId = message.Value.PlayerId;
+
         _songLyricsOffsetMs = 0;
         ResetPlaybackState();
 

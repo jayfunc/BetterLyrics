@@ -110,6 +110,9 @@ public partial class LyricsBackgroundSettings : ObservableObject, ICloneable
     public partial SpectrumStyle SpectrumStyle { get; set; } = SpectrumStyle.Curve;
 
     [ObservableProperty]
+    public partial SpectrumAudioSource SpectrumAudioSource { get; set; } = SpectrumAudioSource.CurrentPlaybackSource;
+
+    [ObservableProperty]
     public partial int SpectrumCount { get; set; } = 32;
 
     [ObservableProperty]
@@ -214,6 +217,9 @@ public partial class LyricsBackgroundSettings : ObservableObject, ICloneable
     partial void OnSpectrumDelayMsChanged(int value) =>
         WeakReferenceMessenger.Default.Send(new SpectrumConfigChangedMessage(this));
 
+    partial void OnSpectrumAudioSourceChanged(SpectrumAudioSource value) =>
+        WeakReferenceMessenger.Default.Send(new SpectrumConfigChangedMessage(this));
+
     public object Clone()
     {
         return new LyricsBackgroundSettings
@@ -251,6 +257,7 @@ public partial class LyricsBackgroundSettings : ObservableObject, ICloneable
             IsSpectrumOverlayEnabled = IsSpectrumOverlayEnabled,
             SpectrumPlacement = SpectrumPlacement,
             SpectrumStyle = SpectrumStyle,
+            SpectrumAudioSource = SpectrumAudioSource,
             SpectrumCount = SpectrumCount,
             SpectrumSensitivity = SpectrumSensitivity,
             IsSpectrumGlowEffectEnabled = IsSpectrumGlowEffectEnabled,

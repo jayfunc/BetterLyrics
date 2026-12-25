@@ -267,6 +267,13 @@
                                 </ComboBox>
                             </controls:SettingsCard>
 
+                            <controls:SettingsCard x:Uid="SettingsPageSpectrumAudioSource" IsEnabled="{x:Bind LyricsBackgroundSettings.IsSpectrumOverlayEnabled, Mode=OneWay}">
+                                <ComboBox SelectedIndex="{x:Bind LyricsBackgroundSettings.SpectrumAudioSource, Mode=TwoWay, Converter={StaticResource EnumToIntConverter}}">
+                                    <ComboBoxItem x:Uid="SettingsPageSpectrumAudioSourcePlaybackSource" />
+                                    <ComboBoxItem x:Uid="SettingsPageSpectrumAudioSourceSystem" />
+                                </ComboBox>
+                            </controls:SettingsCard>
+
                             <controls:SettingsCard x:Uid="SettingsPageAmount" IsEnabled="{x:Bind LyricsBackgroundSettings.IsSpectrumOverlayEnabled, Mode=OneWay}">
                                 <uc:ExtendedSlider
                                     Default="128"

@@ -871,6 +871,9 @@
   <data name="SettingsPageSpectrumLayer.Header" xml:space="preserve"><value>頻譜圖層</value></data>
   <data name="SettingsPageSpectrumLayerPlacement.Header" xml:space="preserve"><value>頻譜位置</value></data>
   <data name="SettingsPageSpectrumLayerStyle.Header" xml:space="preserve"><value>頻譜樣式</value></data>
+  <data name="SettingsPageSpectrumAudioSource.Header" xml:space="preserve"><value>頻譜來源</value></data>
+  <data name="SettingsPageSpectrumAudioSourcePlaybackSource.Content" xml:space="preserve"><value>目前播放來源</value></data>
+  <data name="SettingsPageSpectrumAudioSourceSystem.Content" xml:space="preserve"><value>系統聲音</value></data>
   <data name="SettingsPageSpectrumPlacementAroundAlbumArt.Content" xml:space="preserve"><value>環繞專輯封面</value></data>
   <data name="SettingsPageSpectrumPlacementBottom.Content" xml:space="preserve"><value>底部</value></data>
   <data name="SettingsPageSpectrumPlacementTop.Content" xml:space="preserve"><value>頂部</value></data>

@@ -871,6 +871,9 @@
   <data name="SettingsPageSpectrumLayer.Header" xml:space="preserve"><value>スペクトラム レイヤー</value></data>
   <data name="SettingsPageSpectrumLayerPlacement.Header" xml:space="preserve"><value>スペクトラムの位置</value></data>
   <data name="SettingsPageSpectrumLayerStyle.Header" xml:space="preserve"><value>スペクトラムのスタイル</value></data>
+  <data name="SettingsPageSpectrumAudioSource.Header" xml:space="preserve"><value>スペクトラムのソース</value></data>
+  <data name="SettingsPageSpectrumAudioSourcePlaybackSource.Content" xml:space="preserve"><value>現在の再生ソース</value></data>
+  <data name="SettingsPageSpectrumAudioSourceSystem.Content" xml:space="preserve"><value>システム オーディオ</value></data>
   <data name="SettingsPageSpectrumPlacementAroundAlbumArt.Content" xml:space="preserve"><value>アルバム アートの周囲</value></data>
   <data name="SettingsPageSpectrumPlacementBottom.Content" xml:space="preserve"><value>下</value></data>
   <data name="SettingsPageSpectrumPlacementTop.Content" xml:space="preserve"><value>上</value></data>

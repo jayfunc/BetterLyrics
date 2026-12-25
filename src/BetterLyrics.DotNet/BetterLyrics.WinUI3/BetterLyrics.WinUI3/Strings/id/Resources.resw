@@ -871,6 +871,9 @@
   <data name="SettingsPageSpectrumLayer.Header" xml:space="preserve"><value>Lapisan spektrum</value></data>
   <data name="SettingsPageSpectrumLayerPlacement.Header" xml:space="preserve"><value>Posisi spektrum</value></data>
   <data name="SettingsPageSpectrumLayerStyle.Header" xml:space="preserve"><value>Gaya spektrum</value></data>
+  <data name="SettingsPageSpectrumAudioSource.Header" xml:space="preserve"><value>Sumber spektrum</value></data>
+  <data name="SettingsPageSpectrumAudioSourcePlaybackSource.Content" xml:space="preserve"><value>Sumber pemutaran saat ini</value></data>
+  <data name="SettingsPageSpectrumAudioSourceSystem.Content" xml:space="preserve"><value>Audio sistem</value></data>
   <data name="SettingsPageSpectrumPlacementAroundAlbumArt.Content" xml:space="preserve"><value>Mengelilingi sampul album</value></data>
   <data name="SettingsPageSpectrumPlacementBottom.Content" xml:space="preserve"><value>Bawah</value></data>
   <data name="SettingsPageSpectrumPlacementTop.Content" xml:space="preserve"><value>Atas</value></data>

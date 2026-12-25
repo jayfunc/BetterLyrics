@@ -871,6 +871,9 @@
   <data name="SettingsPageSpectrumLayer.Header" xml:space="preserve"><value>Livello dello spettro</value></data>
   <data name="SettingsPageSpectrumLayerPlacement.Header" xml:space="preserve"><value>Posizione dello spettro</value></data>
   <data name="SettingsPageSpectrumLayerStyle.Header" xml:space="preserve"><value>Stile dello spettro</value></data>
+  <data name="SettingsPageSpectrumAudioSource.Header" xml:space="preserve"><value>Origine dello spettro</value></data>
+  <data name="SettingsPageSpectrumAudioSourcePlaybackSource.Content" xml:space="preserve"><value>Origine di riproduzione attuale</value></data>
+  <data name="SettingsPageSpectrumAudioSourceSystem.Content" xml:space="preserve"><value>Audio di sistema</value></data>
   <data name="SettingsPageSpectrumPlacementAroundAlbumArt.Content" xml:space="preserve"><value>Attorno alla copertina</value></data>
   <data name="SettingsPageSpectrumPlacementBottom.Content" xml:space="preserve"><value>In basso</value></data>
   <data name="SettingsPageSpectrumPlacementTop.Content" xml:space="preserve"><value>In alto</value></data>

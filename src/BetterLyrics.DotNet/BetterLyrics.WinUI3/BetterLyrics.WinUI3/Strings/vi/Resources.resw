@@ -871,6 +871,9 @@
   <data name="SettingsPageSpectrumLayer.Header" xml:space="preserve"><value>Lớp phổ tần</value></data>
   <data name="SettingsPageSpectrumLayerPlacement.Header" xml:space="preserve"><value>Vị trí phổ tần</value></data>
   <data name="SettingsPageSpectrumLayerStyle.Header" xml:space="preserve"><value>Kiểu phổ tần</value></data>
+  <data name="SettingsPageSpectrumAudioSource.Header" xml:space="preserve"><value>Nguồn phổ tần</value></data>
+  <data name="SettingsPageSpectrumAudioSourcePlaybackSource.Content" xml:space="preserve"><value>Nguồn phát hiện tại</value></data>
+  <data name="SettingsPageSpectrumAudioSourceSystem.Content" xml:space="preserve"><value>Âm thanh hệ thống</value></data>
   <data name="SettingsPageSpectrumPlacementAroundAlbumArt.Content" xml:space="preserve"><value>Xung quanh ảnh bìa album</value></data>
   <data name="SettingsPageSpectrumPlacementBottom.Content" xml:space="preserve"><value>Dưới</value></data>
   <data name="SettingsPageSpectrumPlacementTop.Content" xml:space="preserve"><value>Trên</value></data>

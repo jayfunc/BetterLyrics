@@ -1,11 +1,10 @@
 using BetterLyrics.Core.Helpers;
 using BetterLyrics.Core.Interfaces.Services;
+using BetterLyrics.WinUI3.Helpers;
 using Microsoft.Extensions.Logging;
 using NAudio.CoreAudioApi;
 using System;
 using System.Diagnostics;
-using System.Text;
-using Vanara.PInvoke;
 
 namespace BetterLyrics.WinUI3.Services;
 
@@ -47,36 +46,6 @@ public partial class AudioMixerService : IAudioMixerService, IDisposable
         _deviceEnumerator?.Dispose();
         _deviceEnumerator = null;
         GC.SuppressFinalize(this);
-    }
-
-    private string? GetProcessAumid(uint pid)
-    {
-        Kernel32.SafeHPROCESS? hProcess = null;
-        try
-        {
-            hProcess = Kernel32.OpenProcess(ACCESS_MASK.GENERIC_ALL, false, pid);
-            if (hProcess == IntPtr.Zero) return null;
-
-            uint length = 0;
-            Kernel32.GetApplicationUserModelId(hProcess, ref length);
-
-            if (length == 0) return null;
-
-            var sb = new StringBuilder((int)length);
-            var result = Kernel32.GetApplicationUserModelId(hProcess, ref length, sb);
-
-            if (result == Win32Error.NO_ERROR) return sb.ToString();
-        }
-        catch
-        {
-            // 忽略权限不足或其他错误
-        }
-        finally
-        {
-            hProcess?.Close();
-        }
-
-        return null;
     }
 
     public void SetApplicationVolume(int processId, int volume)
@@ -136,7 +105,7 @@ public partial class AudioMixerService : IAudioMixerService, IDisposable
                     var pid = session.GetProcessID;
                     if (pid == 0) continue;
 
-                    var currentAumid = GetProcessAumid(pid);
+                    var currentAumid = AudioSourceProcessResolver.GetProcessAumid(pid);
 
                     if (string.Equals(currentAumid, processNameOrAumid, StringComparison.OrdinalIgnoreCase))
                     {
@@ -220,7 +189,7 @@ public partial class AudioMixerService : IAudioMixerService, IDisposable
                     var pid = session.GetProcessID;
                     if (pid == 0) continue;
 
-                    var currentAumid = GetProcessAumid(pid);
+                    var currentAumid = AudioSourceProcessResolver.GetProcessAumid(pid);
 
                     if (string.Equals(currentAumid, processNameOrAumid, StringComparison.OrdinalIgnoreCase))
                         return (int)(session.SimpleAudioVolume.Volume * 100);

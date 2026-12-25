@@ -871,6 +871,9 @@
   <data name="SettingsPageSpectrumLayer.Header" xml:space="preserve"><value>स्पेक्ट्रम लेयर</value></data>
   <data name="SettingsPageSpectrumLayerPlacement.Header" xml:space="preserve"><value>स्पेक्ट्रम की स्थिति</value></data>
   <data name="SettingsPageSpectrumLayerStyle.Header" xml:space="preserve"><value>स्पेक्ट्रम शैली</value></data>
+  <data name="SettingsPageSpectrumAudioSource.Header" xml:space="preserve"><value>स्पेक्ट्रम स्रोत</value></data>
+  <data name="SettingsPageSpectrumAudioSourcePlaybackSource.Content" xml:space="preserve"><value>वर्तमान प्लेबैक स्रोत</value></data>
+  <data name="SettingsPageSpectrumAudioSourceSystem.Content" xml:space="preserve"><value>सिस्टम ऑडियो</value></data>
   <data name="SettingsPageSpectrumPlacementAroundAlbumArt.Content" xml:space="preserve"><value>एल्बम कवर के चारों ओर</value></data>
   <data name="SettingsPageSpectrumPlacementBottom.Content" xml:space="preserve"><value>नीचे</value></data>
   <data name="SettingsPageSpectrumPlacementTop.Content" xml:space="preserve"><value>ऊपर</value></data>
