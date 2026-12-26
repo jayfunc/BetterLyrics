@@ -195,7 +195,7 @@
                     Style="{StaticResource CaptionTextBlockStyle}" />
 
                 <uc:ExternalLinkButton
-                    x:Uid="SettingsPageShareHub"
+                    x:Uid="SettingsPageLayoutsStore"
                     Grid.Column="1"
                     NavigateUri="{x:Bind constants:Link.LayoutsStore}" />
 

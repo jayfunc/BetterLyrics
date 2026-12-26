@@ -853,7 +853,8 @@
   <data name="SettingsPageSettings.Description" xml:space="preserve"><value>Definições, bases de dados, plugins e capturas guardadas</value></data>
   <data name="SettingsPageSettingsManager.Header" xml:space="preserve"><value>Cópia de segurança e restauro</value></data>
   <data name="SettingsPageShadowIntensity.Header" xml:space="preserve"><value>Intensidade da sombra</value></data>
-  <data name="SettingsPageShareHub.Content" xml:space="preserve"><value>Explorar o hub de compartilhamento online</value></data>
+  <data name="SettingsPageLayoutsStore.Content" xml:space="preserve"><value>Visitar a loja de layouts</value></data>
+  <data name="SettingsPageModesStore.Content" xml:space="preserve"><value>Visitar a loja de modos</value></data>
   <data name="SettingsPageShortcut.Text" xml:space="preserve"><value>Atalhos</value></data>
   <data name="SettingsPageShortcutRegFailInfo" xml:space="preserve"><value>Falha ao registrar o atalho de teclado</value></data>
   <data name="SettingsPageShortcutRegSuccessInfo" xml:space="preserve"><value>Atalho de teclado registrado</value></data>
@@ -1378,7 +1379,7 @@
   <data name="GuideNextButton.Content" xml:space="preserve"><value>Próximo</value></data>
   <data name="GuideStartButton.Content" xml:space="preserve"><value>Começar</value></data>
   <data name="GuideStep1Title.Text" xml:space="preserve"><value>Bem-vindo ao BetterLyrics</value></data>
-  <data name="GuideStep1Description.Text" xml:space="preserve"><value>O BetterLyrics é um visualizador de letras para a área de trabalho. Ele mostra a letra da música em reprodução diretamente na sua área de trabalho.</value></data>
+  <data name="GuideStep1Description.Text" xml:space="preserve"><value>Um visualizador de letras elegante e profundamente personalizável e um versátil reprodutor de música, criado com WinUI3/Win2D</value></data>
   <data name="GuideStep1Bullet1.Text" xml:space="preserve"><value>Não é preciso reproduzir música aqui: continue usando seu player favorito, que o BetterLyrics detecta automaticamente a música em reprodução.</value></data>
   <data name="GuideStep1Bullet2.Text" xml:space="preserve"><value>Assim que uma música é detectada, ele busca a letra e a exibe em uma janela de letras separada.</value></data>
   <data name="GuideStep2Title.Text" xml:space="preserve"><value>Comece pela bandeja do sistema</value></data>

@@ -853,7 +853,8 @@
   <data name="SettingsPageSettings.Description" xml:space="preserve"><value>包含設定、資料庫、外掛與儲存的截圖/錄影</value></data>
   <data name="SettingsPageSettingsManager.Header" xml:space="preserve"><value>備份與還原</value></data>
   <data name="SettingsPageShadowIntensity.Header" xml:space="preserve"><value>陰影強度</value></data>
-  <data name="SettingsPageShareHub.Content" xml:space="preserve"><value>瀏覽線上分享中心</value></data>
+  <data name="SettingsPageLayoutsStore.Content" xml:space="preserve"><value>前往版面商店</value></data>
+  <data name="SettingsPageModesStore.Content" xml:space="preserve"><value>前往模式商店</value></data>
   <data name="SettingsPageShortcut.Text" xml:space="preserve"><value>快速鍵</value></data>
   <data name="SettingsPageShortcutRegFailInfo" xml:space="preserve"><value>快速鍵註冊失敗</value></data>
   <data name="SettingsPageShortcutRegSuccessInfo" xml:space="preserve"><value>快速鍵註冊成功</value></data>
@@ -1378,7 +1379,7 @@
   <data name="GuideNextButton.Content" xml:space="preserve"><value>下一步</value></data>
   <data name="GuideStartButton.Content" xml:space="preserve"><value>開始使用</value></data>
   <data name="GuideStep1Title.Text" xml:space="preserve"><value>歡迎使用 BetterLyrics</value></data>
-  <data name="GuideStep1Description.Text" xml:space="preserve"><value>BetterLyrics 是一個桌面歌詞視覺化工具，會把正在播放的歌曲歌詞直接顯示在桌面上。</value></data>
+  <data name="GuideStep1Description.Text" xml:space="preserve"><value>一款優雅且高度自訂的歌詞視覺化與全能音樂播放應用，基於 WinUI3/Win2D 建構</value></data>
   <data name="GuideStep1Bullet1.Text" xml:space="preserve"><value>不需要在這裡重新播放音樂——照常使用你喜歡的播放器，BetterLyrics 會自動辨識正在播放的歌曲。</value></data>
   <data name="GuideStep1Bullet2.Text" xml:space="preserve"><value>辨識到歌曲後，它會自動比對歌詞並顯示在獨立的歌詞視窗中。</value></data>
   <data name="GuideStep2Title.Text" xml:space="preserve"><value>從系統匣開始</value></data>

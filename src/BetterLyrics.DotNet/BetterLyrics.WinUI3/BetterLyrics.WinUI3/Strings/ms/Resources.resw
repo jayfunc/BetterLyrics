@@ -853,7 +853,8 @@
   <data name="SettingsPageSettings.Description" xml:space="preserve"><value>Tetapan, pangkalan data, pemalam dan tangkapan yang disimpan</value></data>
   <data name="SettingsPageSettingsManager.Header" xml:space="preserve"><value>Sandaran &amp; pulih</value></data>
   <data name="SettingsPageShadowIntensity.Header" xml:space="preserve"><value>Keamatan bayang</value></data>
-  <data name="SettingsPageShareHub.Content" xml:space="preserve"><value>Semak imbas hab perkongsian dalam talian</value></data>
+  <data name="SettingsPageLayoutsStore.Content" xml:space="preserve"><value>Lawati kedai susun atur</value></data>
+  <data name="SettingsPageModesStore.Content" xml:space="preserve"><value>Lawati kedai mod</value></data>
   <data name="SettingsPageShortcut.Text" xml:space="preserve"><value>Pintasan</value></data>
   <data name="SettingsPageShortcutRegFailInfo" xml:space="preserve"><value>Pendaftaran kekunci panas gagal</value></data>
   <data name="SettingsPageShortcutRegSuccessInfo" xml:space="preserve"><value>Pendaftaran kekunci panas berjaya</value></data>
@@ -1379,7 +1380,7 @@
   <data name="GuideNextButton.Content" xml:space="preserve"><value>Seterusnya</value></data>
   <data name="GuideStartButton.Content" xml:space="preserve"><value>Mulakan</value></data>
   <data name="GuideStep1Title.Text" xml:space="preserve"><value>Selamat datang ke BetterLyrics</value></data>
-  <data name="GuideStep1Description.Text" xml:space="preserve"><value>BetterLyrics ialah pemapar lirik desktop. Ia memaparkan lirik lagu yang sedang dimainkan terus pada desktop anda.</value></data>
+  <data name="GuideStep1Description.Text" xml:space="preserve"><value>Pemapar lirik yang elegan dan sangat boleh disesuaikan serta pemain muzik serba guna, dibina dengan WinUI3/Win2D</value></data>
   <data name="GuideStep1Bullet1.Text" xml:space="preserve"><value>Anda tidak perlu memainkan muzik di sini — terus gunakan pemain kegemaran anda seperti biasa, dan BetterLyrics akan mengesan lagu yang sedang dimainkan secara automatik.</value></data>
   <data name="GuideStep1Bullet2.Text" xml:space="preserve"><value>Sebaik sahaja lagu dikesan, ia mencari lirik dan memaparkannya dalam tetingkap lirik yang berasingan.</value></data>
   <data name="GuideStep2Title.Text" xml:space="preserve"><value>Mulakan dari dulang sistem</value></data>

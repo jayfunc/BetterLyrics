@@ -853,7 +853,8 @@
   <data name="SettingsPageSettings.Description" xml:space="preserve"><value>الإعدادات وقواعد البيانات والإضافات واللقطات المحفوظة</value></data>
   <data name="SettingsPageSettingsManager.Header" xml:space="preserve"><value>النسخ الاحتياطي والاستعادة</value></data>
   <data name="SettingsPageShadowIntensity.Header" xml:space="preserve"><value>شدة الظل</value></data>
-  <data name="SettingsPageShareHub.Content" xml:space="preserve"><value>استعراض مركز المشاركة عبر الإنترنت</value></data>
+  <data name="SettingsPageLayoutsStore.Content" xml:space="preserve"><value>زيارة متجر التخطيطات</value></data>
+  <data name="SettingsPageModesStore.Content" xml:space="preserve"><value>زيارة متجر الأوضاع</value></data>
   <data name="SettingsPageShortcut.Text" xml:space="preserve"><value>الاختصارات</value></data>
   <data name="SettingsPageShortcutRegFailInfo" xml:space="preserve"><value>فشل تسجيل مفتاح الاختصار</value></data>
   <data name="SettingsPageShortcutRegSuccessInfo" xml:space="preserve"><value>تم تسجيل مفتاح الاختصار بنجاح</value></data>
@@ -1378,7 +1379,7 @@
   <data name="GuideNextButton.Content" xml:space="preserve"><value>التالي</value></data>
   <data name="GuideStartButton.Content" xml:space="preserve"><value>ابدأ الآن</value></data>
   <data name="GuideStep1Title.Text" xml:space="preserve"><value>مرحبًا بك في BetterLyrics</value></data>
-  <data name="GuideStep1Description.Text" xml:space="preserve"><value>BetterLyrics أداة لعرض كلمات الأغاني على سطح المكتب. تعرض كلمات الأغنية التي تشغّلها مباشرةً على سطح المكتب.</value></data>
+  <data name="GuideStep1Description.Text" xml:space="preserve"><value>مُصوِّر كلمات أغانٍ أنيق وقابل للتخصيص بعمق ومشغّل موسيقى متعدد الاستخدامات، مبني باستخدام WinUI3/Win2D</value></data>
   <data name="GuideStep1Bullet1.Text" xml:space="preserve"><value>لا حاجة لتشغيل الموسيقى هنا — استمر في استخدام مشغّلك المفضّل كالمعتاد، وسيتعرّف BetterLyrics تلقائيًا على الأغنية التي تُشغّل.</value></data>
   <data name="GuideStep1Bullet2.Text" xml:space="preserve"><value>بعد التعرّف على الأغنية، يبحث عن الكلمات ويعرضها في نافذة كلمات منفصلة.</value></data>
   <data name="GuideStep2Title.Text" xml:space="preserve"><value>ابدأ من شريط النظام</value></data>

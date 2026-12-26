@@ -853,7 +853,8 @@
   <data name="SettingsPageSettings.Description" xml:space="preserve"><value>Impostazioni, database, plugin e acquisizioni salvate</value></data>
   <data name="SettingsPageSettingsManager.Header" xml:space="preserve"><value>Backup e ripristino</value></data>
   <data name="SettingsPageShadowIntensity.Header" xml:space="preserve"><value>Intensità dell'ombra</value></data>
-  <data name="SettingsPageShareHub.Content" xml:space="preserve"><value>Esplora l'hub di condivisione online</value></data>
+  <data name="SettingsPageLayoutsStore.Content" xml:space="preserve"><value>Visita lo store dei layout</value></data>
+  <data name="SettingsPageModesStore.Content" xml:space="preserve"><value>Visita lo store delle modalità</value></data>
   <data name="SettingsPageShortcut.Text" xml:space="preserve"><value>Scorciatoie</value></data>
   <data name="SettingsPageShortcutRegFailInfo" xml:space="preserve"><value>Registrazione della scorciatoia non riuscita</value></data>
   <data name="SettingsPageShortcutRegSuccessInfo" xml:space="preserve"><value>Scorciatoia registrata</value></data>
@@ -1378,7 +1379,7 @@
   <data name="GuideNextButton.Content" xml:space="preserve"><value>Avanti</value></data>
   <data name="GuideStartButton.Content" xml:space="preserve"><value>Inizia</value></data>
   <data name="GuideStep1Title.Text" xml:space="preserve"><value>Benvenuto in BetterLyrics</value></data>
-  <data name="GuideStep1Description.Text" xml:space="preserve"><value>BetterLyrics è un visualizzatore di testi per il desktop. Mostra i testi del brano in riproduzione direttamente sul desktop.</value></data>
+  <data name="GuideStep1Description.Text" xml:space="preserve"><value>Un elegante e profondamente personalizzabile visualizzatore di testi e un versatile lettore musicale, realizzato con WinUI3/Win2D</value></data>
   <data name="GuideStep1Bullet1.Text" xml:space="preserve"><value>Non serve riprodurre musica qui: continua a usare il tuo lettore abituale, BetterLyrics rileva automaticamente il brano in riproduzione.</value></data>
   <data name="GuideStep1Bullet2.Text" xml:space="preserve"><value>Quando un brano viene rilevato, cerca i testi e li mostra in una finestra dei testi separata.</value></data>
   <data name="GuideStep2Title.Text" xml:space="preserve"><value>Si parte dall’area di notifica</value></data>

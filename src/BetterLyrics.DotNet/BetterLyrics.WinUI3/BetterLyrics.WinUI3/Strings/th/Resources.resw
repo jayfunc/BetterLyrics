@@ -853,7 +853,8 @@
   <data name="SettingsPageSettings.Description" xml:space="preserve"><value>การตั้งค่า ฐานข้อมูล ปลั๊กอิน และภาพที่บันทึกไว้</value></data>
   <data name="SettingsPageSettingsManager.Header" xml:space="preserve"><value>สำรองและกู้คืน</value></data>
   <data name="SettingsPageShadowIntensity.Header" xml:space="preserve"><value>ความเข้มของเงา</value></data>
-  <data name="SettingsPageShareHub.Content" xml:space="preserve"><value>เรียกดูศูนย์แชร์ออนไลน์</value></data>
+  <data name="SettingsPageLayoutsStore.Content" xml:space="preserve"><value>ไปที่ร้านค้าเลย์เอาต์</value></data>
+  <data name="SettingsPageModesStore.Content" xml:space="preserve"><value>ไปที่ร้านค้าโหมด</value></data>
   <data name="SettingsPageShortcut.Text" xml:space="preserve"><value>ทางลัด</value></data>
   <data name="SettingsPageShortcutRegFailInfo" xml:space="preserve"><value>ลงทะเบียนปุ่มลัดไม่สำเร็จ</value></data>
   <data name="SettingsPageShortcutRegSuccessInfo" xml:space="preserve"><value>ลงทะเบียนปุ่มลัดสำเร็จ</value></data>
@@ -1378,7 +1379,7 @@
   <data name="GuideNextButton.Content" xml:space="preserve"><value>ถัดไป</value></data>
   <data name="GuideStartButton.Content" xml:space="preserve"><value>เริ่มใช้งาน</value></data>
   <data name="GuideStep1Title.Text" xml:space="preserve"><value>ยินดีต้อนรับสู่ BetterLyrics</value></data>
-  <data name="GuideStep1Description.Text" xml:space="preserve"><value>BetterLyrics เป็นเครื่องมือแสดงเนื้อเพลงบนเดสก์ท็อป โดยแสดงเนื้อเพลงของเพลงที่กำลังเล่นอยู่บนเดสก์ท็อปของคุณโดยตรง</value></data>
+  <data name="GuideStep1Description.Text" xml:space="preserve"><value>เครื่องมือแสดงเนื้อเพลงที่สวยงามและปรับแต่งได้ละเอียดพร้อมเครื่องเล่นเพลงอเนกประสงค์ สร้างด้วย WinUI3/Win2D</value></data>
   <data name="GuideStep1Bullet1.Text" xml:space="preserve"><value>ไม่จำเป็นต้องเล่นเพลงที่นี่ — ใช้โปรแกรมเล่นเพลงที่คุณชอบตามปกติ แล้ว BetterLyrics จะตรวจจับเพลงที่กำลังเล่นให้เองโดยอัตโนมัติ</value></data>
   <data name="GuideStep1Bullet2.Text" xml:space="preserve"><value>เมื่อตรวจพบเพลงแล้ว ระบบจะค้นหาเนื้อเพลงและแสดงในหน้าต่างเนื้อเพลงแยกต่างหาก</value></data>
   <data name="GuideStep2Title.Text" xml:space="preserve"><value>เริ่มจากถาดระบบ</value></data>

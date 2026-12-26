@@ -2309,8 +2309,11 @@
   <data name="SettingsPageShadowIntensity.Header" xml:space="preserve">
     <value>Shadow Intensity</value>
   </data>
-  <data name="SettingsPageShareHub.Content" xml:space="preserve">
-    <value>Browse Online Share Hub</value>
+  <data name="SettingsPageLayoutsStore.Content" xml:space="preserve">
+    <value>Visit Layouts Store</value>
+  </data>
+  <data name="SettingsPageModesStore.Content" xml:space="preserve">
+    <value>Visit Modes Store</value>
   </data>
   <data name="SettingsPageShortcut.Text" xml:space="preserve">
     <value>Shortcuts</value>
@@ -3675,7 +3678,7 @@
     <value>Welcome to BetterLyrics</value>
   </data>
   <data name="GuideStep1Description.Text" xml:space="preserve">
-    <value>BetterLyrics is a desktop lyrics visualizer. It shows the lyrics of the song you are playing right on your desktop.</value>
+    <value>An elegant and deeply customizable lyrics visualizer &amp; versatile music player, built with WinUI3/Win2D</value>
   </data>
   <data name="GuideStep1Bullet1.Text" xml:space="preserve">
     <value>No need to play music here — keep using your favorite player as usual, and BetterLyrics will detect the song that's playing.</value>

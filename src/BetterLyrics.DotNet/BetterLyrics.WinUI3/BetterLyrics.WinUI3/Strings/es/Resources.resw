@@ -853,7 +853,8 @@
   <data name="SettingsPageSettings.Description" xml:space="preserve"><value>Ajustes, bases de datos, complementos y capturas guardadas</value></data>
   <data name="SettingsPageSettingsManager.Header" xml:space="preserve"><value>Copia de seguridad y restauración</value></data>
   <data name="SettingsPageShadowIntensity.Header" xml:space="preserve"><value>Intensidad de la sombra</value></data>
-  <data name="SettingsPageShareHub.Content" xml:space="preserve"><value>Explorar el centro de uso compartido en línea</value></data>
+  <data name="SettingsPageLayoutsStore.Content" xml:space="preserve"><value>Visitar la tienda de diseños</value></data>
+  <data name="SettingsPageModesStore.Content" xml:space="preserve"><value>Visitar la tienda de modos</value></data>
   <data name="SettingsPageShortcut.Text" xml:space="preserve"><value>Atajos</value></data>
   <data name="SettingsPageShortcutRegFailInfo" xml:space="preserve"><value>No se pudo registrar el atajo de teclado</value></data>
   <data name="SettingsPageShortcutRegSuccessInfo" xml:space="preserve"><value>Atajo de teclado registrado correctamente</value></data>
@@ -1378,7 +1379,7 @@
   <data name="GuideNextButton.Content" xml:space="preserve"><value>Siguiente</value></data>
   <data name="GuideStartButton.Content" xml:space="preserve"><value>Empezar</value></data>
   <data name="GuideStep1Title.Text" xml:space="preserve"><value>Te damos la bienvenida a BetterLyrics</value></data>
-  <data name="GuideStep1Description.Text" xml:space="preserve"><value>BetterLyrics es un visualizador de letras para el escritorio. Muestra la letra de la canción que estás escuchando directamente en tu escritorio.</value></data>
+  <data name="GuideStep1Description.Text" xml:space="preserve"><value>Un visualizador de letras elegante y profundamente personalizable y un versátil reproductor de música, creado con WinUI3/Win2D</value></data>
   <data name="GuideStep1Bullet1.Text" xml:space="preserve"><value>No hace falta reproducir música aquí: sigue usando tu reproductor habitual y BetterLyrics detectará automáticamente la canción que suena.</value></data>
   <data name="GuideStep1Bullet2.Text" xml:space="preserve"><value>Cuando se detecta una canción, busca la letra y la muestra en una ventana de letras independiente.</value></data>
   <data name="GuideStep2Title.Text" xml:space="preserve"><value>Empieza desde la bandeja del sistema</value></data>

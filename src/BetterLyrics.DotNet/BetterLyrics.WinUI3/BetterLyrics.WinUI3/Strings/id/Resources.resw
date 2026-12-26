@@ -853,7 +853,8 @@
   <data name="SettingsPageSettings.Description" xml:space="preserve"><value>Pengaturan, basis data, plugin, dan tangkapan yang disimpan</value></data>
   <data name="SettingsPageSettingsManager.Header" xml:space="preserve"><value>Cadangkan &amp; pulihkan</value></data>
   <data name="SettingsPageShadowIntensity.Header" xml:space="preserve"><value>Intensitas bayangan</value></data>
-  <data name="SettingsPageShareHub.Content" xml:space="preserve"><value>Telusuri pusat berbagi daring</value></data>
+  <data name="SettingsPageLayoutsStore.Content" xml:space="preserve"><value>Kunjungi toko tata letak</value></data>
+  <data name="SettingsPageModesStore.Content" xml:space="preserve"><value>Kunjungi toko mode</value></data>
   <data name="SettingsPageShortcut.Text" xml:space="preserve"><value>Pintasan</value></data>
   <data name="SettingsPageShortcutRegFailInfo" xml:space="preserve"><value>Pendaftaran tombol pintas gagal</value></data>
   <data name="SettingsPageShortcutRegSuccessInfo" xml:space="preserve"><value>Pendaftaran tombol pintas berhasil</value></data>
@@ -1379,7 +1380,7 @@
   <data name="GuideNextButton.Content" xml:space="preserve"><value>Berikutnya</value></data>
   <data name="GuideStartButton.Content" xml:space="preserve"><value>Mulai Sekarang</value></data>
   <data name="GuideStep1Title.Text" xml:space="preserve"><value>Selamat datang di BetterLyrics</value></data>
-  <data name="GuideStep1Description.Text" xml:space="preserve"><value>BetterLyrics adalah visualisator lirik desktop. Aplikasi ini menampilkan lirik lagu yang sedang diputar langsung di desktop Anda.</value></data>
+  <data name="GuideStep1Description.Text" xml:space="preserve"><value>Visualisator lirik yang elegan dan sangat dapat disesuaikan serta pemutar musik serbaguna, dibangun dengan WinUI3/Win2D</value></data>
   <data name="GuideStep1Bullet1.Text" xml:space="preserve"><value>Tidak perlu memutar musik di sini — terus gunakan pemutar favorit Anda seperti biasa, BetterLyrics akan mendeteksi lagu yang sedang diputar secara otomatis.</value></data>
   <data name="GuideStep1Bullet2.Text" xml:space="preserve"><value>Setelah lagu terdeteksi, BetterLyrics mencari liriknya dan menampilkannya di jendela lirik terpisah.</value></data>
   <data name="GuideStep2Title.Text" xml:space="preserve"><value>Mulai dari baki sistem</value></data>

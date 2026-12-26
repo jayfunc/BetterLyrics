@@ -853,7 +853,8 @@
   <data name="SettingsPageSettings.Description" xml:space="preserve"><value>Cài đặt, cơ sở dữ liệu, plugin và ảnh đã lưu</value></data>
   <data name="SettingsPageSettingsManager.Header" xml:space="preserve"><value>Sao lưu và khôi phục</value></data>
   <data name="SettingsPageShadowIntensity.Header" xml:space="preserve"><value>Cường độ bóng đổ</value></data>
-  <data name="SettingsPageShareHub.Content" xml:space="preserve"><value>Duyệt trung tâm chia sẻ trực tuyến</value></data>
+  <data name="SettingsPageLayoutsStore.Content" xml:space="preserve"><value>Truy cập cửa hàng bố cục</value></data>
+  <data name="SettingsPageModesStore.Content" xml:space="preserve"><value>Truy cập cửa hàng chế độ</value></data>
   <data name="SettingsPageShortcut.Text" xml:space="preserve"><value>Phím tắt</value></data>
   <data name="SettingsPageShortcutRegFailInfo" xml:space="preserve"><value>Đăng ký phím nóng thất bại</value></data>
   <data name="SettingsPageShortcutRegSuccessInfo" xml:space="preserve"><value>Đăng ký phím nóng thành công</value></data>
@@ -1379,7 +1380,7 @@
   <data name="GuideNextButton.Content" xml:space="preserve"><value>Tiếp theo</value></data>
   <data name="GuideStartButton.Content" xml:space="preserve"><value>Bắt đầu ngay</value></data>
   <data name="GuideStep1Title.Text" xml:space="preserve"><value>Chào mừng đến với BetterLyrics</value></data>
-  <data name="GuideStep1Description.Text" xml:space="preserve"><value>BetterLyrics là công cụ trực quan hóa lời bài hát trên màn hình. Nó hiển thị lời của bài hát đang phát ngay trên màn hình của bạn.</value></data>
+  <data name="GuideStep1Description.Text" xml:space="preserve"><value>Trình trực quan hóa lời bài hát thanh lịch và có thể tùy chỉnh sâu cùng trình phát nhạc đa năng, được xây dựng bằng WinUI3/Win2D</value></data>
   <data name="GuideStep1Bullet1.Text" xml:space="preserve"><value>Không cần phát nhạc tại đây — cứ dùng trình phát quen thuộc như bình thường, BetterLyrics sẽ tự động nhận diện bài hát đang phát.</value></data>
   <data name="GuideStep1Bullet2.Text" xml:space="preserve"><value>Khi nhận diện được bài hát, nó sẽ tìm lời và hiển thị trong một cửa sổ lời bài hát riêng.</value></data>
   <data name="GuideStep2Title.Text" xml:space="preserve"><value>Bắt đầu từ khay hệ thống</value></data>

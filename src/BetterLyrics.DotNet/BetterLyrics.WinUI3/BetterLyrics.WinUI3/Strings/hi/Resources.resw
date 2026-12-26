@@ -853,7 +853,8 @@
   <data name="SettingsPageSettings.Description" xml:space="preserve"><value>सेटिंग्स, डेटाबेस, प्लगइन और सहेजी गई कैप्चर</value></data>
   <data name="SettingsPageSettingsManager.Header" xml:space="preserve"><value>बैकअप और पुनर्स्थापना</value></data>
   <data name="SettingsPageShadowIntensity.Header" xml:space="preserve"><value>छाया की तीव्रता</value></data>
-  <data name="SettingsPageShareHub.Content" xml:space="preserve"><value>ऑनलाइन शेयर हब ब्राउज़ करें</value></data>
+  <data name="SettingsPageLayoutsStore.Content" xml:space="preserve"><value>लेआउट स्टोर पर जाएँ</value></data>
+  <data name="SettingsPageModesStore.Content" xml:space="preserve"><value>मोड स्टोर पर जाएँ</value></data>
   <data name="SettingsPageShortcut.Text" xml:space="preserve"><value>शॉर्टकट</value></data>
   <data name="SettingsPageShortcutRegFailInfo" xml:space="preserve"><value>हॉटकी पंजीकरण विफल</value></data>
   <data name="SettingsPageShortcutRegSuccessInfo" xml:space="preserve"><value>हॉटकी पंजीकरण सफल</value></data>
@@ -1378,7 +1379,7 @@
   <data name="GuideNextButton.Content" xml:space="preserve"><value>आगे</value></data>
   <data name="GuideStartButton.Content" xml:space="preserve"><value>शुरू करें</value></data>
   <data name="GuideStep1Title.Text" xml:space="preserve"><value>BetterLyrics में आपका स्वागत है</value></data>
-  <data name="GuideStep1Description.Text" xml:space="preserve"><value>BetterLyrics एक डेस्कटॉप गीत-बोल दृश्यकर्ता है। यह चल रहे गाने के बोल सीधे आपके डेस्कटॉप पर दिखाता है।</value></data>
+  <data name="GuideStep1Description.Text" xml:space="preserve"><value>WinUI3/Win2D से निर्मित एक सुंदर और अत्यधिक अनुकूलन योग्य गीत-बोल दृश्यकर्ता और बहुमुखी संगीत प्लेयर</value></data>
   <data name="GuideStep1Bullet1.Text" xml:space="preserve"><value>यहाँ संगीत चलाने की ज़रूरत नहीं है — अपने पसंदीदा प्लेयर का सामान्य रूप से उपयोग करते रहें, BetterLyrics चल रहे गाने को अपने आप पहचान लेगा।</value></data>
   <data name="GuideStep1Bullet2.Text" xml:space="preserve"><value>गाना पहचानने के बाद यह बोल ढूँढ़कर अलग बोल विंडो में दिखाता है।</value></data>
   <data name="GuideStep2Title.Text" xml:space="preserve"><value>सिस्टम ट्रे से शुरुआत करें</value></data>

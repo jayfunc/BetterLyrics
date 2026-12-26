@@ -853,7 +853,8 @@
   <data name="SettingsPageSettings.Description" xml:space="preserve"><value>Ayarlar, veritabanları, eklentiler ve kaydedilen görüntüler</value></data>
   <data name="SettingsPageSettingsManager.Header" xml:space="preserve"><value>Yedekle ve geri yükle</value></data>
   <data name="SettingsPageShadowIntensity.Header" xml:space="preserve"><value>Gölge yoğunluğu</value></data>
-  <data name="SettingsPageShareHub.Content" xml:space="preserve"><value>Çevrimiçi paylaşım merkezine göz at</value></data>
+  <data name="SettingsPageLayoutsStore.Content" xml:space="preserve"><value>Düzen mağazasını ziyaret et</value></data>
+  <data name="SettingsPageModesStore.Content" xml:space="preserve"><value>Mod mağazasını ziyaret et</value></data>
   <data name="SettingsPageShortcut.Text" xml:space="preserve"><value>Kısayollar</value></data>
   <data name="SettingsPageShortcutRegFailInfo" xml:space="preserve"><value>Kısayol tuşu kaydı başarısız</value></data>
   <data name="SettingsPageShortcutRegSuccessInfo" xml:space="preserve"><value>Kısayol tuşu kaydı başarılı</value></data>
@@ -1378,7 +1379,7 @@
   <data name="GuideNextButton.Content" xml:space="preserve"><value>İleri</value></data>
   <data name="GuideStartButton.Content" xml:space="preserve"><value>Başla</value></data>
   <data name="GuideStep1Title.Text" xml:space="preserve"><value>BetterLyrics'e hoş geldiniz</value></data>
-  <data name="GuideStep1Description.Text" xml:space="preserve"><value>BetterLyrics bir masaüstü şarkı sözü görselleştiricisidir. Çalan şarkının sözlerini doğrudan masaüstünüzde gösterir.</value></data>
+  <data name="GuideStep1Description.Text" xml:space="preserve"><value>Zarif ve son derece özelleştirilebilir bir şarkı sözü görselleştiricisi ve çok yönlü bir müzik çalar, WinUI3/Win2D ile geliştirildi</value></data>
   <data name="GuideStep1Bullet1.Text" xml:space="preserve"><value>Burada müzik çalmanız gerekmez — her zamanki gibi tercih ettiğiniz oynatıcıyı kullanın, BetterLyrics çalan şarkıyı otomatik olarak algılar.</value></data>
   <data name="GuideStep1Bullet2.Text" xml:space="preserve"><value>Bir şarkı algılandığında sözlerini bulur ve ayrı bir şarkı sözü penceresinde gösterir.</value></data>
   <data name="GuideStep2Title.Text" xml:space="preserve"><value>Sistem tepsisinden başlayın</value></data>

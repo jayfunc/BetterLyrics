@@ -853,7 +853,8 @@
   <data name="SettingsPageSettings.Description" xml:space="preserve"><value>設定、データベース、プラグイン、保存されたキャプチャ</value></data>
   <data name="SettingsPageSettingsManager.Header" xml:space="preserve"><value>バックアップと復元</value></data>
   <data name="SettingsPageShadowIntensity.Header" xml:space="preserve"><value>影の強さ</value></data>
-  <data name="SettingsPageShareHub.Content" xml:space="preserve"><value>オンライン共有ハブを参照</value></data>
+  <data name="SettingsPageLayoutsStore.Content" xml:space="preserve"><value>レイアウト ストアを参照</value></data>
+  <data name="SettingsPageModesStore.Content" xml:space="preserve"><value>モード ストアを参照</value></data>
   <data name="SettingsPageShortcut.Text" xml:space="preserve"><value>ショートカット</value></data>
   <data name="SettingsPageShortcutRegFailInfo" xml:space="preserve"><value>ホットキーの登録に失敗しました</value></data>
   <data name="SettingsPageShortcutRegSuccessInfo" xml:space="preserve"><value>ホットキーの登録に成功しました</value></data>
@@ -1378,7 +1379,7 @@
   <data name="GuideNextButton.Content" xml:space="preserve"><value>次へ</value></data>
   <data name="GuideStartButton.Content" xml:space="preserve"><value>はじめる</value></data>
   <data name="GuideStep1Title.Text" xml:space="preserve"><value>BetterLyrics へようこそ</value></data>
-  <data name="GuideStep1Description.Text" xml:space="preserve"><value>BetterLyrics はデスクトップ用の歌詞ビジュアライザーです。再生中の曲の歌詞をデスクトップにそのまま表示します。</value></data>
+  <data name="GuideStep1Description.Text" xml:space="preserve"><value>エレガントで高度にカスタマイズ可能な歌詞ビジュアライザーと多機能な音楽プレーヤー。WinUI3/Win2D で構築</value></data>
   <data name="GuideStep1Bullet1.Text" xml:space="preserve"><value>ここで音楽を再生する必要はありません。普段お使いのプレーヤーをそのまま使えば、BetterLyrics が再生中の曲を自動で認識します。</value></data>
   <data name="GuideStep1Bullet2.Text" xml:space="preserve"><value>曲を認識すると歌詞を検索し、専用の歌詞ウィンドウに表示します。</value></data>
   <data name="GuideStep2Title.Text" xml:space="preserve"><value>システム トレイから始める</value></data>

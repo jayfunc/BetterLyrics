@@ -268,7 +268,7 @@
 
                     <!--  Sharing hub  -->
                     <local:ExternalLinkButton
-                        x:Uid="SettingsPageShareHub"
+                        x:Uid="SettingsPageModesStore"
                         Grid.Column="2"
                         NavigateUri="{x:Bind constants:Link.ModesStore}" />
 

@@ -853,7 +853,8 @@
   <data name="SettingsPageSettings.Description" xml:space="preserve"><value>Параметры, базы данных, плагины и сохранённые записи</value></data>
   <data name="SettingsPageSettingsManager.Header" xml:space="preserve"><value>Резервное копирование и восстановление</value></data>
   <data name="SettingsPageShadowIntensity.Header" xml:space="preserve"><value>Интенсивность тени</value></data>
-  <data name="SettingsPageShareHub.Content" xml:space="preserve"><value>Открыть центр обмена в Интернете</value></data>
+  <data name="SettingsPageLayoutsStore.Content" xml:space="preserve"><value>Перейти в магазин макетов</value></data>
+  <data name="SettingsPageModesStore.Content" xml:space="preserve"><value>Перейти в магазин режимов</value></data>
   <data name="SettingsPageShortcut.Text" xml:space="preserve"><value>Сочетания клавиш</value></data>
   <data name="SettingsPageShortcutRegFailInfo" xml:space="preserve"><value>Не удалось зарегистрировать сочетание клавиш</value></data>
   <data name="SettingsPageShortcutRegSuccessInfo" xml:space="preserve"><value>Сочетание клавиш зарегистрировано</value></data>
@@ -1378,7 +1379,7 @@
   <data name="GuideNextButton.Content" xml:space="preserve"><value>Далее</value></data>
   <data name="GuideStartButton.Content" xml:space="preserve"><value>Начать</value></data>
   <data name="GuideStep1Title.Text" xml:space="preserve"><value>Добро пожаловать в BetterLyrics</value></data>
-  <data name="GuideStep1Description.Text" xml:space="preserve"><value>BetterLyrics — это визуализатор текстов песен для рабочего стола. Он показывает текст текущей песни прямо на рабочем столе.</value></data>
+  <data name="GuideStep1Description.Text" xml:space="preserve"><value>Элегантный и глубоко настраиваемый визуализатор текстов песен и универсальный музыкальный плеер, созданный на WinUI3/Win2D</value></data>
   <data name="GuideStep1Bullet1.Text" xml:space="preserve"><value>Не нужно включать музыку здесь — просто пользуйтесь привычным плеером, а BetterLyrics сам определит играющую песню.</value></data>
   <data name="GuideStep1Bullet2.Text" xml:space="preserve"><value>Как только песня распознана, приложение находит текст и показывает его в отдельном окне текста.</value></data>
   <data name="GuideStep2Title.Text" xml:space="preserve"><value>Всё начинается в системном трее</value></data>

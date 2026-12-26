@@ -853,7 +853,8 @@
   <data name="SettingsPageSettings.Description" xml:space="preserve"><value>Einstellungen, Datenbanken, Plugins und gespeicherte Aufnahmen</value></data>
   <data name="SettingsPageSettingsManager.Header" xml:space="preserve"><value>Sichern &amp; Wiederherstellen</value></data>
   <data name="SettingsPageShadowIntensity.Header" xml:space="preserve"><value>Schattenintensität</value></data>
-  <data name="SettingsPageShareHub.Content" xml:space="preserve"><value>Online-Freigabehub aufrufen</value></data>
+  <data name="SettingsPageLayoutsStore.Content" xml:space="preserve"><value>Layout-Shop aufrufen</value></data>
+  <data name="SettingsPageModesStore.Content" xml:space="preserve"><value>Modus-Shop aufrufen</value></data>
   <data name="SettingsPageShortcut.Text" xml:space="preserve"><value>Tastenkombinationen</value></data>
   <data name="SettingsPageShortcutRegFailInfo" xml:space="preserve"><value>Registrierung der Tastenkombination fehlgeschlagen</value></data>
   <data name="SettingsPageShortcutRegSuccessInfo" xml:space="preserve"><value>Registrierung der Tastenkombination erfolgreich</value></data>
@@ -1379,7 +1380,7 @@
   <data name="GuideNextButton.Content" xml:space="preserve"><value>Weiter</value></data>
   <data name="GuideStartButton.Content" xml:space="preserve"><value>Loslegen</value></data>
   <data name="GuideStep1Title.Text" xml:space="preserve"><value>Willkommen bei BetterLyrics</value></data>
-  <data name="GuideStep1Description.Text" xml:space="preserve"><value>BetterLyrics ist ein Desktop-Visualisierer für Songtexte. Er zeigt den Songtext des gerade laufenden Titels direkt auf deinem Desktop an.</value></data>
+  <data name="GuideStep1Description.Text" xml:space="preserve"><value>Ein eleganter, umfassend anpassbarer Songtext-Visualizer und vielseitiger Musikplayer, entwickelt mit WinUI3/Win2D</value></data>
   <data name="GuideStep1Bullet1.Text" xml:space="preserve"><value>Du musst hier keine Musik abspielen — nutze einfach wie gewohnt deinen Lieblingsplayer, und BetterLyrics erkennt den laufenden Titel automatisch.</value></data>
   <data name="GuideStep1Bullet2.Text" xml:space="preserve"><value>Sobald ein Titel erkannt wurde, sucht BetterLyrics den passenden Songtext und zeigt ihn in einem eigenen Songtextfenster an.</value></data>
   <data name="GuideStep2Title.Text" xml:space="preserve"><value>Alles beginnt im Systemtray</value></data>

@@ -853,7 +853,8 @@
   <data name="SettingsPageSettings.Description" xml:space="preserve"><value>Paramètres, bases de données, extensions et captures enregistrées</value></data>
   <data name="SettingsPageSettingsManager.Header" xml:space="preserve"><value>Sauvegarde et restauration</value></data>
   <data name="SettingsPageShadowIntensity.Header" xml:space="preserve"><value>Intensité de l’ombre</value></data>
-  <data name="SettingsPageShareHub.Content" xml:space="preserve"><value>Parcourir le hub de partage en ligne</value></data>
+  <data name="SettingsPageLayoutsStore.Content" xml:space="preserve"><value>Consulter la boutique de dispositions</value></data>
+  <data name="SettingsPageModesStore.Content" xml:space="preserve"><value>Consulter la boutique de modes</value></data>
   <data name="SettingsPageShortcut.Text" xml:space="preserve"><value>Raccourcis</value></data>
   <data name="SettingsPageShortcutRegFailInfo" xml:space="preserve"><value>Échec de l’enregistrement du raccourci clavier</value></data>
   <data name="SettingsPageShortcutRegSuccessInfo" xml:space="preserve"><value>Raccourci clavier enregistré avec succès</value></data>
@@ -1378,7 +1379,7 @@
   <data name="GuideNextButton.Content" xml:space="preserve"><value>Suivant</value></data>
   <data name="GuideStartButton.Content" xml:space="preserve"><value>Commencer</value></data>
   <data name="GuideStep1Title.Text" xml:space="preserve"><value>Bienvenue dans BetterLyrics</value></data>
-  <data name="GuideStep1Description.Text" xml:space="preserve"><value>BetterLyrics est un visualiseur de paroles pour le bureau. Il affiche les paroles de la chanson en cours de lecture directement sur votre bureau.</value></data>
+  <data name="GuideStep1Description.Text" xml:space="preserve"><value>Un visualiseur de paroles élégant et hautement personnalisable et un lecteur de musique polyvalent, conçu avec WinUI3/Win2D</value></data>
   <data name="GuideStep1Bullet1.Text" xml:space="preserve"><value>Inutile de lire de la musique ici : continuez à utiliser votre lecteur habituel, BetterLyrics détecte automatiquement la chanson en cours de lecture.</value></data>
   <data name="GuideStep1Bullet2.Text" xml:space="preserve"><value>Dès qu’une chanson est détectée, il recherche les paroles et les affiche dans une fenêtre de paroles distincte.</value></data>
   <data name="GuideStep2Title.Text" xml:space="preserve"><value>Tout commence dans la zone de notification</value></data>
