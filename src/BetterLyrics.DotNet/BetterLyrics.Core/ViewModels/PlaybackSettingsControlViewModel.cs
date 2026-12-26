@@ -256,8 +256,8 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
 
     partial void OnSelectedNavItemChanged(PlaybackLibSettingsNavMenuItem? value)
     {
-        WeakReferenceMessenger.Default.Send(
-            new SettingsSectionChangedMessage(this, SettingsSection.PlaybackLib, SelectedNavItem?.Section));
+        WeakReferenceMessenger.Default.Send(new SettingsSectionChangedMessage(
+            this, SettingsSection.PlaybackLib, SelectedNavItem?.Section, SelectedMediaSourceProvider?.Provider));
     }
 
     partial void OnSelectedMediaSourceProviderChanged(MediaSourceProviderInfo? value)

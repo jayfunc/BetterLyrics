@@ -46,6 +46,8 @@ public partial class SettingsPageViewModel : ObservableRecipient, ISingletonView
 
     public ObservableCollection<SettingsNavMenuItem> NavItems { get; } = [];
 
+    public ObservableCollection<SettingsPathSegment> PathSegments { get; } = [];
+
     public ObservableCollection<SettingSearchItem> FilteredSettings { get; } = [];
 
     [ObservableProperty] public partial bool IsSearching { get; set; }
@@ -107,10 +109,6 @@ public partial class SettingsPageViewModel : ObservableRecipient, ISingletonView
     partial void OnSelectedNavItemChanged(SettingsNavMenuItem? value)
     {
         UpdateCurrentPath();
-        if (value != null)
-        {
-            WeakReferenceMessenger.Default.Send(new SettingsSectionChangedMessage(this, value.Section));
-        }
     }
 
     public void UpdateCurrentPath()
@@ -119,16 +117,26 @@ public partial class SettingsPageViewModel : ObservableRecipient, ISingletonView
 
         var displayPathSegments = new List<string> { _localizationService.GetLocalizedString("SettingsPageTitle"), GetLocalizedSectionName(SelectedNavItem.Section) };
         var uriSegments = new List<string> { "betterlyrics://settings", SelectedNavItem.Section.ToString().ToLowerInvariant() };
+        var targets = new List<SettingSearchItem>
+        {
+            new() { Section = SettingsSection.App, Subsection = AppSettingsSection.Appearance },
+            new() { Section = SelectedNavItem.Section }
+        };
 
         if (SelectedNavItem.Section == SettingsSection.App)
         {
             uriSegments.Add(_appSubsection?.ToString().ToLowerInvariant() ?? "");
 
             displayPathSegments.Add(GetLocalizedSubsectionName(_appSubsection));
+
+            targets[1].Subsection = AppSettingsSection.Appearance;
+            targets.Add(new SettingSearchItem { Section = SettingsSection.App, Subsection = _appSubsection });
         }
         else if (SelectedNavItem.Section == SettingsSection.PlaybackLib)
         {
             string subsectionName = GetLocalizedSubsectionName(_playbackSubsection);
+
+            targets[1].Subsection = PlaybackLibSettingsSection.General;
 
             if (_playbackSubsection == PlaybackLibSettingsSection.General && _playbackProvider != null)
             {
@@ -137,15 +145,22 @@ public partial class SettingsPageViewModel : ObservableRecipient, ISingletonView
 
                 displayPathSegments.Add(subsectionName);
                 displayPathSegments.Add(_playbackProvider);
+
+                targets.Add(new SettingSearchItem { Section = SettingsSection.PlaybackLib, Subsection = PlaybackLibSettingsSection.General });
+                targets.Add(new SettingSearchItem { Section = SettingsSection.PlaybackLib, Subsection = PlaybackLibSettingsSection.General, TargetParameter = _playbackProvider });
             }
             else
             {
                 uriSegments.Add(_playbackSubsection?.ToString().ToLowerInvariant() ?? "");
                 displayPathSegments.Add(subsectionName);
+
+                targets.Add(new SettingSearchItem { Section = SettingsSection.PlaybackLib, Subsection = _playbackSubsection });
             }
         }
         else if (SelectedNavItem.Section == SettingsSection.LyricsWindowMgr)
         {
+            targets[1].Subsection = LyricsWindowManagerSettingsSection.Window;
+
             if (_selectedLyricsWindowStatus != null)
             {
                 uriSegments.Add(_selectedLyricsWindowStatus.Id.ToString());
@@ -153,11 +168,25 @@ public partial class SettingsPageViewModel : ObservableRecipient, ISingletonView
 
                 displayPathSegments.Add(_selectedLyricsWindowStatus.Name);
                 displayPathSegments.Add(GetLocalizedSubsectionName(_lyricsWindowSubsection));
+
+                targets.Add(new SettingSearchItem { Section = SettingsSection.LyricsWindowMgr, Subsection = LyricsWindowManagerSettingsSection.Window, TargetParameter = _selectedLyricsWindowStatus.Id });
+                targets.Add(new SettingSearchItem { Section = SettingsSection.LyricsWindowMgr, Subsection = _lyricsWindowSubsection, TargetParameter = _selectedLyricsWindowStatus.Id });
             }
         }
 
         CurrentPath = string.Join(" > ", displayPathSegments);
         CurrentDeepLink = string.Join("/", uriSegments);
+
+        PathSegments.Clear();
+        for (var i = 0; i < displayPathSegments.Count; i++)
+        {
+            PathSegments.Add(new SettingsPathSegment
+            {
+                Label = displayPathSegments[i],
+                IsLast = i == displayPathSegments.Count - 1,
+                Target = targets[i]
+            });
+        }
     }
 
     private string GetLocalizedSectionName(SettingsSection section)

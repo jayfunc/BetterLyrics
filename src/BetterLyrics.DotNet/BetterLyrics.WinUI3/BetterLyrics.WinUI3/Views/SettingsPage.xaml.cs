@@ -70,6 +70,14 @@ public sealed partial class SettingsPage : BasePage
         await NavigateToSettingAsync(item);
     }
 
+    private async void PathSegmentButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkElement { DataContext: SettingsPathSegment segment })
+        {
+            await NavigateToSettingAsync(segment.Target);
+        }
+    }
+
     public async Task NavigateToSettingAsync(SettingSearchItem item)
     {
         ViewModel.NavigateToSection(item.Section);
@@ -174,13 +182,20 @@ public sealed partial class SettingsPage : BasePage
         return expanded;
     }
 
+    private static bool MatchesText(object? value, string text) => value switch
+    {
+        string s => s == text,
+        TextBlock tb => tb.Text == text,
+        _ => false
+    };
+
     private bool CheckLogicalMatch(object item, string header)
     {
         if (item == null) return false;
 
-        if (item is SettingsCard card && card.Header is string cardHeader && cardHeader == header) return true;
-        if (item is SettingsExpander expander && expander.Header is string expHeader && expHeader == header) return true;
-        if (item is TextBlock tb && tb.Text == header) return true;
+        if (MatchesText(item, header)) return true;
+        if (item is SettingsCard card && MatchesText(card.Header, header)) return true;
+        if (item is SettingsExpander expander && MatchesText(expander.Header, header)) return true;
 
         if (item is Panel panel)
         {
@@ -312,17 +327,21 @@ public sealed partial class SettingsPage : BasePage
         {
             var child = VisualTreeHelper.GetChild(parent, i);
 
-            if (child is SettingsCard card && card.Header is string cardHeader && cardHeader == header)
+            if (child is SettingsCard card && MatchesText(card.Header, header))
             {
                 return card;
             }
-            if (child is SettingsExpander expander && expander.Header is string expHeader && expHeader == header)
+            if (child is SettingsExpander expander && MatchesText(expander.Header, header))
             {
                 return expander;
             }
             if (child is TextBlock tb && tb.Text == header)
             {
                 return tb;
+            }
+            if (child is Button button && MatchesText(button.Content, header))
+            {
+                return button;
             }
 
             var result = FindChildByHeader(child, header);

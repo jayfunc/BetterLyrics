@@ -435,6 +435,27 @@ public static class SettingSearchItemExtensions
 
         new SettingSearchItem { Uid = "SettingsPageMonitorLayout/Header", Section = SettingsSection.LyricsWindowMgr, Subsection = null },
         new SettingSearchItem { Uid = "SettingsPageOpenDisplaySettings/Header", Section = SettingsSection.LyricsWindowMgr, Subsection = null, ParentUid = "SettingsPageMonitorLayout/Header" },
+
+        // About settings
+
+        new SettingSearchItem { Uid = "AboutControlGuide/Header", Section = SettingsSection.About },
+        new SettingSearchItem { Uid = "AboutControlReplayGuideButton/Content", Section = SettingsSection.About, ParentUid = "AboutControlGuide/Header" },
+
+        new SettingSearchItem { Uid = "AboutControlCheckUpdate/Content", Section = SettingsSection.About },
+        new SettingSearchItem { Uid = "AboutControlLastCheckTime/Text", Section = SettingsSection.About },
+
+        new SettingSearchItem { Uid = "SettingsPageCache/Header", Section = SettingsSection.About },
+        new SettingSearchItem { Uid = "SettingsPageClearCache/Content", Section = SettingsSection.About, ParentUid = "SettingsPageCache/Header" },
+
+        new SettingSearchItem { Uid = "AboutControlDiagnostics/Header", Section = SettingsSection.About },
+        new SettingSearchItem { Uid = "AboutControlExportDiagnostics/Content", Section = SettingsSection.About, ParentUid = "AboutControlDiagnostics/Header" },
+
+        new SettingSearchItem { Uid = "SettingsPageSettings/Header", Section = SettingsSection.About },
+        new SettingSearchItem { Uid = "AboutControlOpenSource/Header", Section = SettingsSection.About },
+
+        new SettingSearchItem { Uid = "SettingsPageSettingsManager/Header", Section = SettingsSection.About },
+        new SettingSearchItem { Uid = "SettingsPageImportSettingsButton/Content", Section = SettingsSection.About, ParentUid = "SettingsPageSettingsManager/Header" },
+        new SettingSearchItem { Uid = "SettingsPageExportSettingsButton/Content", Section = SettingsSection.About, ParentUid = "SettingsPageSettingsManager/Header" },
     ];
 
     public readonly static SettingSearchItem LoadingPlaceholder = new() { Uid = "SEARCH_LOADING" };

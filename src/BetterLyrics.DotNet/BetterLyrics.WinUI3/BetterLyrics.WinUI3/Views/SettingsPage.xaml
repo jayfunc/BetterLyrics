@@ -149,14 +149,44 @@
                                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                 Glyph="&#xE62F;" />
                         </Button>
-                        <TextBlock
+                        <ScrollViewer
                             Grid.Column="1"
                             VerticalAlignment="Center"
-                            FontSize="12"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                            Text="{x:Bind ViewModel.CurrentPath, Mode=OneWay}"
-                            TextTrimming="CharacterEllipsis"
-                            ToolTipService.ToolTip="{x:Bind ViewModel.CurrentPath, Mode=OneWay}" />
+                            HorizontalScrollBarVisibility="Hidden"
+                            HorizontalScrollMode="Enabled"
+                            VerticalScrollBarVisibility="Disabled"
+                            VerticalScrollMode="Disabled">
+                            <ItemsControl
+                                VerticalAlignment="Center"
+                                ItemsSource="{x:Bind ViewModel.PathSegments, Mode=OneWay}"
+                                ToolTipService.ToolTip="{x:Bind ViewModel.CurrentPath, Mode=OneWay}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Orientation="Horizontal" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="models:SettingsPathSegment">
+                                        <StackPanel Orientation="Horizontal">
+                                            <Button
+                                                Padding="4,2"
+                                                Click="PathSegmentButton_Click"
+                                                Content="{x:Bind Label}"
+                                                FontSize="12"
+                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                Style="{StaticResource GhostButtonStyle}" />
+                                            <TextBlock
+                                                Margin="2,0"
+                                                VerticalAlignment="Center"
+                                                FontSize="12"
+                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                Text="&gt;"
+                                                Visibility="{x:Bind IsLast, Mode=OneWay, Converter={StaticResource BoolNegationToVisibilityConverter}}" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
                     </Grid>
                 </Border>
             </Grid>
