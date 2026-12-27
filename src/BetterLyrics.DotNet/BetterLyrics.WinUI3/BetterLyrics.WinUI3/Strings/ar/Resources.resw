@@ -552,7 +552,6 @@
   <data name="PlaybackSettingsControlSaveLyricsAsTtml.Text" xml:space="preserve"><value>الحفظ باسم .ttml</value></data>
   <data name="PlaylistViewFailed" xml:space="preserve"><value>تعذّر عرض المقاطع لأن المسار غير موجود</value></data>
   <data name="PluginItemControlEnablePlugin.Header" xml:space="preserve"><value>تفعيل الإضافة</value></data>
-  <data name="PluginManagerControlInfoBar.Message" xml:space="preserve"><value>سيُعاد تشغيل التطبيق تلقائيًا بعد تثبيت أي إضافة أو إلغاء تثبيتها أو تحديثها.</value></data>
   <data name="PluginManagerControlInstall.Content" xml:space="preserve"><value>تثبيت إضافة</value></data>
   <data name="PluginManagerControlNoPluginsInstalled.Text" xml:space="preserve"><value>لا توجد إضافات مثبّتة</value></data>
   <data name="PluginManagerControlTitle.Text" xml:space="preserve"><value>مدير الإضافات</value></data>
@@ -1334,6 +1333,10 @@
   <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>سيستبدل الملف المستورد بيانات التطبيق الحالية (الإعدادات وقواعد البيانات والإضافات واللقطات المحفوظة) وسيعيد التطبيق التشغيل. سيتم نسخ البيانات الحالية احتياطيًا أولًا واستعادتها تلقائيًا إذا فشل الاستيراد. تُحفظ بيانات تسجيل الدخول (Last.fm وListenBrainz وغيرها) بشكل منفصل ولا تُضمَّن في النسخ الاحتياطية. هل تريد المتابعة؟</value></data>
   <data name="PluginNonStandardNameConfirmTitle" xml:space="preserve"><value>اسم إضافة غير قياسي</value></data>
   <data name="PluginNonStandardNameConfirmDescription" xml:space="preserve"><value>معرف الإضافة "{0}" لا يتبع اصطلاح التسمية المطلوب "BetterLyrics.Plugins.&lt;Capability&gt;.&lt;Name&gt;"، حيث يجب أن تكون Capability واحدة من Source أو Translation أو Transliteration أو PostProcessor أو AI. هل تريد تثبيتها على أي حال؟</value></data>
+  <data name="PluginInstallConfirmTitle" xml:space="preserve"><value>تثبيت الإضافة "{0}"؟</value></data>
+  <data name="PluginInstallConfirmDescription" xml:space="preserve"><value>سيتم تثبيت الإضافة وإعادة تشغيل التطبيق.</value></data>
+  <data name="PluginUpdateConfirmTitle" xml:space="preserve"><value>تحديث الإضافة "{0}"؟</value></data>
+  <data name="PluginUpdateConfirmDescription" xml:space="preserve"><value>سيتم تحديث الإضافة وإعادة تشغيل التطبيق.</value></data>
   <data name="PluginUninstallConfirmTitle" xml:space="preserve"><value>إلغاء تثبيت الإضافة "{0}"؟</value></data>
   <data name="PluginUninstallConfirmDescription" xml:space="preserve"><value>ستتم إزالة الإضافة وسيتم إعادة تشغيل التطبيق.</value></data>
   <data name="MemoryReaderConfigImportConfirmTitle" xml:space="preserve"><value>استيراد إعدادات قارئ الذاكرة؟</value></data>

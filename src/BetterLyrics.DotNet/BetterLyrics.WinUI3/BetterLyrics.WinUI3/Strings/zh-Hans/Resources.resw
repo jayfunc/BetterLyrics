@@ -552,7 +552,6 @@
   <data name="PlaybackSettingsControlSaveLyricsAsTtml.Text" xml:space="preserve"><value>保存为 .ttml</value></data>
   <data name="PlaylistViewFailed" xml:space="preserve"><value>无法查看曲目，路径不存在。</value></data>
   <data name="PluginItemControlEnablePlugin.Header" xml:space="preserve"><value>启用插件</value></data>
-  <data name="PluginManagerControlInfoBar.Message" xml:space="preserve"><value>安装、卸载或更新插件后，应用将自动重启。</value></data>
   <data name="PluginManagerControlInstall.Content" xml:space="preserve"><value>安装插件</value></data>
   <data name="PluginManagerControlNoPluginsInstalled.Text" xml:space="preserve"><value>未安装任何插件</value></data>
   <data name="PluginManagerControlTitle.Text" xml:space="preserve"><value>插件管理器</value></data>
@@ -1334,6 +1333,10 @@
   <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>导入的文件将覆盖当前的应用数据（设置、数据库、插件与已保存的截图/录屏），应用会自动重启。导入前会先备份当前数据，导入失败时自动恢复。登录凭据（Last.fm、ListenBrainz 等）单独保存，不包含在备份中。是否继续？</value></data>
   <data name="PluginNonStandardNameConfirmTitle" xml:space="preserve"><value>非标准插件名称</value></data>
   <data name="PluginNonStandardNameConfirmDescription" xml:space="preserve"><value>插件 ID“{0}”不符合命名规范“BetterLyrics.Plugins.&lt;Capability&gt;.&lt;Name&gt;”。Capability 必须是 Source、Translation、Transliteration、PostProcessor、AI 之一。仍要安装吗？</value></data>
+  <data name="PluginInstallConfirmTitle" xml:space="preserve"><value>安装插件“{0}”？</value></data>
+  <data name="PluginInstallConfirmDescription" xml:space="preserve"><value>插件将被安装，应用会自动重启。</value></data>
+  <data name="PluginUpdateConfirmTitle" xml:space="preserve"><value>更新插件“{0}”？</value></data>
+  <data name="PluginUpdateConfirmDescription" xml:space="preserve"><value>插件将被更新，应用会自动重启。</value></data>
   <data name="PluginUninstallConfirmTitle" xml:space="preserve"><value>卸载插件“{0}”？</value></data>
   <data name="PluginUninstallConfirmDescription" xml:space="preserve"><value>插件将被删除，应用会自动重启。</value></data>
   <data name="MemoryReaderConfigImportConfirmTitle" xml:space="preserve"><value>导入记忆读取器配置？</value></data>

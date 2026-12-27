@@ -1414,9 +1414,6 @@
   <data name="PluginItemControlEnablePlugin.Header" xml:space="preserve">
     <value>Enable Plugin</value>
   </data>
-  <data name="PluginManagerControlInfoBar.Message" xml:space="preserve">
-    <value>Restart will be automatically performed after install, uninstall or update any plugins.</value>
-  </data>
   <data name="PluginManagerControlInstall.Content" xml:space="preserve">
     <value>Install plugin</value>
   </data>
@@ -3541,6 +3538,18 @@
   </data>
   <data name="PluginNonStandardNameConfirmDescription" xml:space="preserve">
     <value>The plugin id "{0}" does not follow the required naming convention "BetterLyrics.Plugins.&lt;Capability&gt;.&lt;Name&gt;", where Capability is one of Source, Translation, Transliteration, PostProcessor, or AI. Install it anyway?</value>
+  </data>
+  <data name="PluginInstallConfirmTitle" xml:space="preserve">
+    <value>Install plugin "{0}"?</value>
+  </data>
+  <data name="PluginInstallConfirmDescription" xml:space="preserve">
+    <value>The plugin will be installed and the app will restart.</value>
+  </data>
+  <data name="PluginUpdateConfirmTitle" xml:space="preserve">
+    <value>Update plugin "{0}"?</value>
+  </data>
+  <data name="PluginUpdateConfirmDescription" xml:space="preserve">
+    <value>The plugin will be updated and the app will restart.</value>
   </data>
   <data name="PluginUninstallConfirmTitle" xml:space="preserve">
     <value>Uninstall plugin "{0}"?</value>

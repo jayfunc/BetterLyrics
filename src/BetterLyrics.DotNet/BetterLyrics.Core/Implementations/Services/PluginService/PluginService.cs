@@ -91,8 +91,8 @@ public class PluginService : IPluginService,
 
     public void InstallPlugin(string zipPath)
     {
-        var tempId = Guid.NewGuid().ToString();
-        var tempPath = Path.Combine(Path.GetTempPath(), tempId);
+        // 解压到待安装目录内的暂存文件夹，避免跨盘移动目录失败（应用数据目录可能不在系统盘）
+        var tempPath = Path.Combine(PathHelper.PendingPluginsDirectory, $".staging-{Guid.NewGuid():N}");
 
         try
         {
@@ -265,6 +265,19 @@ public class PluginService : IPluginService,
             foreach (var pendingDir in Directory.GetDirectories(PathHelper.PendingPluginsDirectory))
             {
                 var folderName = Path.GetFileName(pendingDir);
+
+                if (folderName.StartsWith('.'))
+                    try
+                    {
+                        ForceDeleteDirectory(pendingDir);
+                        _logger.LogInformation("Cleaned up stale staging directory: {Dir}", pendingDir);
+                    }
+                    catch (Exception ex)
+                    {
+                        _logger.LogError(ex, "Failed to clean up staging directory {Dir}", pendingDir);
+                    }
+                    continue;
+
                 var targetDir = Path.Combine(PathHelper.PluginsDirectory, folderName);
 
                 try

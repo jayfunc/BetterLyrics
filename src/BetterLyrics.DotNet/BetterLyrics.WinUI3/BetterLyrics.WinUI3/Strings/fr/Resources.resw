@@ -552,7 +552,6 @@
   <data name="PlaybackSettingsControlSaveLyricsAsTtml.Text" xml:space="preserve"><value>Enregistrer au format .ttml</value></data>
   <data name="PlaylistViewFailed" xml:space="preserve"><value>Impossible d’afficher les pistes, car le chemin n’existe pas.</value></data>
   <data name="PluginItemControlEnablePlugin.Header" xml:space="preserve"><value>Activer l’extension</value></data>
-  <data name="PluginManagerControlInfoBar.Message" xml:space="preserve"><value>L’application redémarrera automatiquement après l’installation, la désinstallation ou la mise à jour d’une extension.</value></data>
   <data name="PluginManagerControlInstall.Content" xml:space="preserve"><value>Installer une extension</value></data>
   <data name="PluginManagerControlNoPluginsInstalled.Text" xml:space="preserve"><value>Aucune extension installée</value></data>
   <data name="PluginManagerControlTitle.Text" xml:space="preserve"><value>Gestionnaire d’extensions</value></data>
@@ -1334,6 +1333,10 @@
   <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>Le fichier importé remplacera les données actuelles de l’application (paramètres, bases de données, extensions et captures enregistrées), puis l’application redémarrera. Les données actuelles sont sauvegardées au préalable et restaurées automatiquement si l’import échoue. Les identifiants de connexion (Last.fm, ListenBrainz, etc.) sont stockés séparément et ne sont pas inclus dans les sauvegardes. Continuer ?</value></data>
   <data name="PluginNonStandardNameConfirmTitle" xml:space="preserve"><value>Nom d’extension non standard</value></data>
   <data name="PluginNonStandardNameConfirmDescription" xml:space="preserve"><value>L’identifiant de l’extension « {0} » ne suit pas la convention de nommage requise « BetterLyrics.Plugins.&lt;Capability&gt;.&lt;Name&gt; ». Capability doit être Source, Translation, Transliteration, PostProcessor ou AI. L’installer quand même ?</value></data>
+  <data name="PluginInstallConfirmTitle" xml:space="preserve"><value>Installer l’extension « {0} » ?</value></data>
+  <data name="PluginInstallConfirmDescription" xml:space="preserve"><value>L’extension sera installée et l’application redémarrera.</value></data>
+  <data name="PluginUpdateConfirmTitle" xml:space="preserve"><value>Mettre à jour l’extension « {0} » ?</value></data>
+  <data name="PluginUpdateConfirmDescription" xml:space="preserve"><value>L’extension sera mise à jour et l’application redémarrera.</value></data>
   <data name="PluginUninstallConfirmTitle" xml:space="preserve"><value>Désinstaller l’extension « {0} » ?</value></data>
   <data name="PluginUninstallConfirmDescription" xml:space="preserve"><value>L’extension sera supprimée et l’application redémarrera.</value></data>
   <data name="MemoryReaderConfigImportConfirmTitle" xml:space="preserve"><value>Importer la configuration du lecteur de mémoire ?</value></data>

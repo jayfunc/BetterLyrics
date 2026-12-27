@@ -17,25 +17,41 @@
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
-            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <Grid Grid.Row="0">
-            <TextBlock
-                x:Uid="PluginManagerControlTitle"
-                Margin="0,12,0,6"
-                Style="{StaticResource BodyStrongTextBlockStyle}" />
-        </Grid>
+        <TextBlock
+            x:Uid="PluginManagerControlTitle"
+            Grid.Row="0"
+            Margin="0,12,0,0"
+            Style="{StaticResource BodyStrongTextBlockStyle}" />
 
-        <InfoBar
-            x:Uid="PluginManagerControlInfoBar"
+        <Grid
             Grid.Row="1"
-            IsClosable="False"
-            IsOpen="True"
-            Severity="Warning" />
+            Margin="0,6,0,0"
+            ColumnSpacing="12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <Button
+                x:Uid="PluginManagerControlInstall"
+                Grid.Column="0"
+                HorizontalAlignment="Left"
+                Command="{x:Bind ViewModel.InstallPluginCommand}" />
+
+            <StackPanel
+                Grid.Column="1"
+                Orientation="Horizontal"
+                Spacing="8">
+                <local:ExternalLinkButton x:Uid="PluginManagerControlVisitPluginDevGuide" NavigateUri="{x:Bind constants:Link.PluginDevGuide}" />
+                <local:ExternalLinkButton x:Uid="PluginManagerControlVisitPluginStore" NavigateUri="{x:Bind constants:Link.PluginsStore}" />
+            </StackPanel>
+        </Grid>
 
         <ListView
             Grid.Row="2"
+            Margin="0,6,0,0"
             ItemContainerStyle="{ThemeResource ListViewStretchedItemContainerStyle}"
             ItemsSource="{x:Bind ViewModel.AppSettings.PluginsInfo, Mode=OneWay}"
             SelectionMode="None">
@@ -60,21 +76,6 @@
                 x:Uid="PluginManagerControlNoPluginsInstalled"
                 Margin="0,12,0,0"
                 Opacity="0.5" />
-        </StackPanel>
-
-        <StackPanel
-            Grid.Row="3"
-            Margin="0,16,0,36"
-            HorizontalAlignment="Right"
-            VerticalAlignment="Bottom"
-            Orientation="Horizontal"
-            Spacing="6">
-            <local:ExternalLinkButton x:Uid="PluginManagerControlVisitPluginDevGuide" NavigateUri="{x:Bind constants:Link.PluginDevGuide}" />
-            <local:ExternalLinkButton x:Uid="PluginManagerControlVisitPluginStore" NavigateUri="{x:Bind constants:Link.PluginsStore}" />
-            <Button
-                x:Uid="PluginManagerControlInstall"
-                Command="{x:Bind ViewModel.InstallPluginCommand}"
-                Style="{ThemeResource AccentButtonStyle}" />
         </StackPanel>
 
     </Grid>

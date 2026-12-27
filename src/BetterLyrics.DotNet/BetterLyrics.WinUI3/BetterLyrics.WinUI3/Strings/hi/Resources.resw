@@ -552,7 +552,6 @@
   <data name="PlaybackSettingsControlSaveLyricsAsTtml.Text" xml:space="preserve"><value>.ttml के रूप में सहेजें</value></data>
   <data name="PlaylistViewFailed" xml:space="preserve"><value>पथ मौजूद न होने के कारण ट्रैक देखे नहीं जा सकते</value></data>
   <data name="PluginItemControlEnablePlugin.Header" xml:space="preserve"><value>प्लगइन सक्षम करें</value></data>
-  <data name="PluginManagerControlInfoBar.Message" xml:space="preserve"><value>कोई भी प्लगइन इंस्टॉल, अनइंस्टॉल या अपडेट करने के बाद ऐप स्वतः पुनः आरंभ हो जाएगा।</value></data>
   <data name="PluginManagerControlInstall.Content" xml:space="preserve"><value>प्लगइन इंस्टॉल करें</value></data>
   <data name="PluginManagerControlNoPluginsInstalled.Text" xml:space="preserve"><value>कोई प्लगइन इंस्टॉल नहीं है</value></data>
   <data name="PluginManagerControlTitle.Text" xml:space="preserve"><value>प्लगइन प्रबंधक</value></data>
@@ -1334,6 +1333,10 @@
   <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>आयातित फ़ाइल आपका वर्तमान ऐप डेटा (सेटिंग्स, डेटाबेस, प्लगइन और सहेजी गई कैप्चर) अधिलेखित कर देगी और ऐप पुनः आरंभ होगा। आयात से पहले वर्तमान डेटा का बैकअप लिया जाएगा और आयात विफल होने पर उसे स्वतः पुनर्स्थापित किया जाएगा। साइन-इन क्रेडेंशियल (Last.fm, ListenBrainz आदि) अलग से संग्रहीत होते हैं और बैकअप में शामिल नहीं होते। जारी रखें?</value></data>
   <data name="PluginNonStandardNameConfirmTitle" xml:space="preserve"><value>गैर-मानक प्लगइन नाम</value></data>
   <data name="PluginNonStandardNameConfirmDescription" xml:space="preserve"><value>प्लगइन आईडी "{0}" आवश्यक नामकरण परंपरा "BetterLyrics.Plugins.&lt;Capability&gt;.&lt;Name&gt;" का पालन नहीं करती। Capability को Source, Translation, Transliteration, PostProcessor या AI में से एक होना चाहिए। क्या फिर भी इंस्टॉल करें?</value></data>
+  <data name="PluginInstallConfirmTitle" xml:space="preserve"><value>प्लगइन "{0}" को इंस्टॉल करें?</value></data>
+  <data name="PluginInstallConfirmDescription" xml:space="preserve"><value>प्लगइन इंस्टॉल कर दिया जाएगा और ऐप पुनः आरंभ हो जाएगा।</value></data>
+  <data name="PluginUpdateConfirmTitle" xml:space="preserve"><value>प्लगइन "{0}" को अपडेट करें?</value></data>
+  <data name="PluginUpdateConfirmDescription" xml:space="preserve"><value>प्लगइन अपडेट कर दिया जाएगा और ऐप पुनः आरंभ हो जाएगा।</value></data>
   <data name="PluginUninstallConfirmTitle" xml:space="preserve"><value>प्लगइन "{0}" को अनइंस्टॉल करें?</value></data>
   <data name="PluginUninstallConfirmDescription" xml:space="preserve"><value>प्लगइन हटा दिया जाएगा और ऐप पुनः आरंभ हो जाएगा।</value></data>
   <data name="MemoryReaderConfigImportConfirmTitle" xml:space="preserve"><value>मेमोरी रीडर कॉन्फ़िग आयात करें?</value></data>

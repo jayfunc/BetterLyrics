@@ -552,7 +552,6 @@
   <data name="PlaybackSettingsControlSaveLyricsAsTtml.Text" xml:space="preserve"><value>Als .ttml speichern</value></data>
   <data name="PlaylistViewFailed" xml:space="preserve"><value>Titel können nicht angezeigt werden, da der Pfad nicht vorhanden ist.</value></data>
   <data name="PluginItemControlEnablePlugin.Header" xml:space="preserve"><value>Plug-In aktivieren</value></data>
-  <data name="PluginManagerControlInfoBar.Message" xml:space="preserve"><value>Nach der Installation, Deinstallation oder Aktualisierung von Plug-Ins wird die App automatisch neu gestartet.</value></data>
   <data name="PluginManagerControlInstall.Content" xml:space="preserve"><value>Plug-In installieren</value></data>
   <data name="PluginManagerControlNoPluginsInstalled.Text" xml:space="preserve"><value>Keine Plug-Ins installiert</value></data>
   <data name="PluginManagerControlTitle.Text" xml:space="preserve"><value>Plug-In-Manager</value></data>
@@ -1334,6 +1333,10 @@
   <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>Die importierte Datei überschreibt Ihre aktuellen App-Daten (Einstellungen, Datenbanken, Plugins und gespeicherte Aufnahmen); die App wird neu gestartet. Die aktuellen Daten werden vorher gesichert und bei einem fehlgeschlagenen Import automatisch wiederhergestellt. Anmeldedaten (Last.fm, ListenBrainz usw.) werden separat gespeichert und sind nicht in Backups enthalten. Fortfahren?</value></data>
   <data name="PluginNonStandardNameConfirmTitle" xml:space="preserve"><value>Nicht standardmäßiger Plugin-Name</value></data>
   <data name="PluginNonStandardNameConfirmDescription" xml:space="preserve"><value>Die Plugin-ID „{0}“ folgt nicht der erforderlichen Namenskonvention „BetterLyrics.Plugins.&lt;Capability&gt;.&lt;Name&gt;“. Capability muss eine der folgenden sein: Source, Translation, Transliteration, PostProcessor oder AI. Trotzdem installieren?</value></data>
+  <data name="PluginInstallConfirmTitle" xml:space="preserve"><value>Plugin „{0}“ installieren?</value></data>
+  <data name="PluginInstallConfirmDescription" xml:space="preserve"><value>Das Plugin wird installiert und die App neu gestartet.</value></data>
+  <data name="PluginUpdateConfirmTitle" xml:space="preserve"><value>Plugin „{0}“ aktualisieren?</value></data>
+  <data name="PluginUpdateConfirmDescription" xml:space="preserve"><value>Das Plugin wird aktualisiert und die App neu gestartet.</value></data>
   <data name="PluginUninstallConfirmTitle" xml:space="preserve"><value>Plugin „{0}“ deinstallieren?</value></data>
   <data name="PluginUninstallConfirmDescription" xml:space="preserve"><value>Das Plugin wird entfernt und die App neu gestartet.</value></data>
   <data name="MemoryReaderConfigImportConfirmTitle" xml:space="preserve"><value>Speicherleser-Konfiguration importieren?</value></data>

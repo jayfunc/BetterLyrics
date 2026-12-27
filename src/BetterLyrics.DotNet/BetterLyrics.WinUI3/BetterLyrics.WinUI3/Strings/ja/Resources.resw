@@ -552,7 +552,6 @@
   <data name="PlaybackSettingsControlSaveLyricsAsTtml.Text" xml:space="preserve"><value>.ttml として保存</value></data>
   <data name="PlaylistViewFailed" xml:space="preserve"><value>パスが存在しないため、トラックを表示できません。</value></data>
   <data name="PluginItemControlEnablePlugin.Header" xml:space="preserve"><value>プラグインを有効にする</value></data>
-  <data name="PluginManagerControlInfoBar.Message" xml:space="preserve"><value>プラグインをインストール、アンインストール、または更新すると、自動的に再起動します。</value></data>
   <data name="PluginManagerControlInstall.Content" xml:space="preserve"><value>プラグインをインストール</value></data>
   <data name="PluginManagerControlNoPluginsInstalled.Text" xml:space="preserve"><value>プラグインがインストールされていません</value></data>
   <data name="PluginManagerControlTitle.Text" xml:space="preserve"><value>プラグイン マネージャー</value></data>
@@ -1334,6 +1333,10 @@
   <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>インポートしたファイルは現在のアプリのデータ（設定、データベース、プラグイン、保存されたキャプチャ）を上書きし、アプリが再起動されます。インポート前に現在のデータはバックアップされ、インポートに失敗した場合は自動的に復元されます。サインイン情報（Last.fm、ListenBrainz など）は別に保存されるため、バックアップには含まれません。続行しますか？</value></data>
   <data name="PluginNonStandardNameConfirmTitle" xml:space="preserve"><value>標準外のプラグイン名</value></data>
   <data name="PluginNonStandardNameConfirmDescription" xml:space="preserve"><value>プラグイン ID「{0}」は必須の命名規則「BetterLyrics.Plugins.&lt;Capability&gt;.&lt;Name&gt;」に従っていません。Capability は Source、Translation、Transliteration、PostProcessor、AI のいずれかである必要があります。それでもインストールしますか？</value></data>
+  <data name="PluginInstallConfirmTitle" xml:space="preserve"><value>プラグイン「{0}」をインストールしますか？</value></data>
+  <data name="PluginInstallConfirmDescription" xml:space="preserve"><value>プラグインがインストールされ、アプリが再起動します。</value></data>
+  <data name="PluginUpdateConfirmTitle" xml:space="preserve"><value>プラグイン「{0}」を更新しますか？</value></data>
+  <data name="PluginUpdateConfirmDescription" xml:space="preserve"><value>プラグインが更新され、アプリが再起動します。</value></data>
   <data name="PluginUninstallConfirmTitle" xml:space="preserve"><value>プラグイン「{0}」をアンインストールしますか？</value></data>
   <data name="PluginUninstallConfirmDescription" xml:space="preserve"><value>プラグインは削除され、アプリが再起動します。</value></data>
   <data name="MemoryReaderConfigImportConfirmTitle" xml:space="preserve"><value>メモリ リーダーの構成をインポートしますか？</value></data>

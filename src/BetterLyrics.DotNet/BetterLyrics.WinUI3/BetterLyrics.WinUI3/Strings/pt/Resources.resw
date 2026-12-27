@@ -552,7 +552,6 @@
   <data name="PlaybackSettingsControlSaveLyricsAsTtml.Text" xml:space="preserve"><value>Salvar como .ttml</value></data>
   <data name="PlaylistViewFailed" xml:space="preserve"><value>Não é possível exibir as faixas porque o caminho não existe</value></data>
   <data name="PluginItemControlEnablePlugin.Header" xml:space="preserve"><value>Ativar complemento</value></data>
-  <data name="PluginManagerControlInfoBar.Message" xml:space="preserve"><value>O aplicativo será reiniciado automaticamente após instalar, desinstalar ou atualizar um complemento.</value></data>
   <data name="PluginManagerControlInstall.Content" xml:space="preserve"><value>Instalar complemento</value></data>
   <data name="PluginManagerControlNoPluginsInstalled.Text" xml:space="preserve"><value>Nenhum complemento instalado</value></data>
   <data name="PluginManagerControlTitle.Text" xml:space="preserve"><value>Gerenciador de complementos</value></data>
@@ -1334,6 +1333,10 @@
   <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>O ficheiro importado substituirá os dados atuais da aplicação (definições, bases de dados, plugins e capturas guardadas) e a aplicação será reiniciada. Os dados atuais são primeiro copiados e restaurados automaticamente se a importação falhar. As credenciais de início de sessão (Last.fm, ListenBrainz, etc.) são guardadas separadamente e não são incluídas nas cópias de segurança. Continuar?</value></data>
   <data name="PluginNonStandardNameConfirmTitle" xml:space="preserve"><value>Nome de plug-in não padrão</value></data>
   <data name="PluginNonStandardNameConfirmDescription" xml:space="preserve"><value>O ID do plug-in "{0}" não segue a convenção de nomenclatura exigida "BetterLyrics.Plugins.&lt;Capability&gt;.&lt;Name&gt;". Capability deve ser Source, Translation, Transliteration, PostProcessor ou AI. Instalar mesmo assim?</value></data>
+  <data name="PluginInstallConfirmTitle" xml:space="preserve"><value>Instalar o plug-in "{0}"?</value></data>
+  <data name="PluginInstallConfirmDescription" xml:space="preserve"><value>O plug-in será instalado e o aplicativo será reiniciado.</value></data>
+  <data name="PluginUpdateConfirmTitle" xml:space="preserve"><value>Atualizar o plug-in "{0}"?</value></data>
+  <data name="PluginUpdateConfirmDescription" xml:space="preserve"><value>O plug-in será atualizado e o aplicativo será reiniciado.</value></data>
   <data name="PluginUninstallConfirmTitle" xml:space="preserve"><value>Desinstalar o plug-in "{0}"?</value></data>
   <data name="PluginUninstallConfirmDescription" xml:space="preserve"><value>O plug-in será removido e o aplicativo será reiniciado.</value></data>
   <data name="MemoryReaderConfigImportConfirmTitle" xml:space="preserve"><value>Importar configuração do leitor de memória?</value></data>

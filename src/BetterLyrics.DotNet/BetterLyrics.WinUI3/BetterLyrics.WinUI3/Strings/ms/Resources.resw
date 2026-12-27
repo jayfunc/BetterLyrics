@@ -552,7 +552,6 @@
   <data name="PlaybackSettingsControlSaveLyricsAsTtml.Text" xml:space="preserve"><value>Simpan sebagai .ttml</value></data>
   <data name="PlaylistViewFailed" xml:space="preserve"><value>Tidak dapat memaparkan trek kerana laluan tidak wujud</value></data>
   <data name="PluginItemControlEnablePlugin.Header" xml:space="preserve"><value>Dayakan pemalam</value></data>
-  <data name="PluginManagerControlInfoBar.Message" xml:space="preserve"><value>Aplikasi akan dimulakan semula secara automatik selepas pemalam dipasang, dinyahpasang atau dikemas kini.</value></data>
   <data name="PluginManagerControlInstall.Content" xml:space="preserve"><value>Pasang pemalam</value></data>
   <data name="PluginManagerControlNoPluginsInstalled.Text" xml:space="preserve"><value>Tiada pemalam dipasang</value></data>
   <data name="PluginManagerControlTitle.Text" xml:space="preserve"><value>Pengurus pemalam</value></data>
@@ -1334,6 +1333,10 @@
   <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>Fail yang diimport akan menimpa data aplikasi semasa anda (tetapan, pangkalan data, pemalam dan tangkapan yang disimpan), dan aplikasi akan dimulakan semula. Data semasa dicadangkan terlebih dahulu dan dipulihkan secara automatik jika import gagal. Bukti kelayakan log masuk (Last.fm, ListenBrainz, dsb.) disimpan secara berasingan dan tidak disertakan dalam sandaran. Teruskan?</value></data>
   <data name="PluginNonStandardNameConfirmTitle" xml:space="preserve"><value>Nama pemalam bukan piawai</value></data>
   <data name="PluginNonStandardNameConfirmDescription" xml:space="preserve"><value>ID pemalam "{0}" tidak mengikut konvensyen penamaan yang diperlukan "BetterLyrics.Plugins.&lt;Capability&gt;.&lt;Name&gt;". Capability mestilah salah satu daripada Source, Translation, Transliteration, PostProcessor atau AI. Pasang juga?</value></data>
+  <data name="PluginInstallConfirmTitle" xml:space="preserve"><value>Pasang pemalam "{0}"?</value></data>
+  <data name="PluginInstallConfirmDescription" xml:space="preserve"><value>Pemalam akan dipasang dan aplikasi akan dimulakan semula.</value></data>
+  <data name="PluginUpdateConfirmTitle" xml:space="preserve"><value>Kemas kini pemalam "{0}"?</value></data>
+  <data name="PluginUpdateConfirmDescription" xml:space="preserve"><value>Pemalam akan dikemas kini dan aplikasi akan dimulakan semula.</value></data>
   <data name="PluginUninstallConfirmTitle" xml:space="preserve"><value>Nyahpasang pemalam "{0}"?</value></data>
   <data name="PluginUninstallConfirmDescription" xml:space="preserve"><value>Pemalam akan dialih keluar dan aplikasi akan dimulakan semula.</value></data>
   <data name="MemoryReaderConfigImportConfirmTitle" xml:space="preserve"><value>Import konfigurasi pembaca memori?</value></data>

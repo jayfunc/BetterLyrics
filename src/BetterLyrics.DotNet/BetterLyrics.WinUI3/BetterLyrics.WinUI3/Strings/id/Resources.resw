@@ -552,7 +552,6 @@
   <data name="PlaybackSettingsControlSaveLyricsAsTtml.Text" xml:space="preserve"><value>Simpan sebagai .ttml</value></data>
   <data name="PlaylistViewFailed" xml:space="preserve"><value>Tidak dapat menampilkan trek karena jalur tidak ada</value></data>
   <data name="PluginItemControlEnablePlugin.Header" xml:space="preserve"><value>Aktifkan plugin</value></data>
-  <data name="PluginManagerControlInfoBar.Message" xml:space="preserve"><value>Aplikasi akan dimulai ulang secara otomatis setelah plugin dipasang, dihapus, atau diperbarui.</value></data>
   <data name="PluginManagerControlInstall.Content" xml:space="preserve"><value>Pasang plugin</value></data>
   <data name="PluginManagerControlNoPluginsInstalled.Text" xml:space="preserve"><value>Belum ada plugin yang dipasang</value></data>
   <data name="PluginManagerControlTitle.Text" xml:space="preserve"><value>Pengelola plugin</value></data>
@@ -1334,6 +1333,10 @@
   <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>Berkas yang diimpor akan menimpa data aplikasi Anda saat ini (pengaturan, basis data, plugin, dan tangkapan yang disimpan), lalu aplikasi akan dimulai ulang. Data saat ini dicadangkan terlebih dahulu dan dipulihkan otomatis jika impor gagal. Kredensial masuk (Last.fm, ListenBrainz, dll.) disimpan terpisah dan tidak disertakan dalam cadangan. Lanjutkan?</value></data>
   <data name="PluginNonStandardNameConfirmTitle" xml:space="preserve"><value>Nama plugin nonstandar</value></data>
   <data name="PluginNonStandardNameConfirmDescription" xml:space="preserve"><value>ID plugin "{0}" tidak mengikuti konvensyen penamaan yang diwajibkan "BetterLyrics.Plugins.&lt;Capability&gt;.&lt;Name&gt;". Capability harus salah satu dari Source, Translation, Transliteration, PostProcessor, atau AI. Tetap instal?</value></data>
+  <data name="PluginInstallConfirmTitle" xml:space="preserve"><value>Pasang plugin "{0}"?</value></data>
+  <data name="PluginInstallConfirmDescription" xml:space="preserve"><value>Plugin akan dipasang dan aplikasi akan dimulai ulang.</value></data>
+  <data name="PluginUpdateConfirmTitle" xml:space="preserve"><value>Perbarui plugin "{0}"?</value></data>
+  <data name="PluginUpdateConfirmDescription" xml:space="preserve"><value>Plugin akan diperbarui dan aplikasi akan dimulai ulang.</value></data>
   <data name="PluginUninstallConfirmTitle" xml:space="preserve"><value>Uninstal plugin "{0}"?</value></data>
   <data name="PluginUninstallConfirmDescription" xml:space="preserve"><value>Plugin akan dihapus dan aplikasi akan dimulai ulang.</value></data>
   <data name="MemoryReaderConfigImportConfirmTitle" xml:space="preserve"><value>Impor konfigurasi pembaca memori?</value></data>

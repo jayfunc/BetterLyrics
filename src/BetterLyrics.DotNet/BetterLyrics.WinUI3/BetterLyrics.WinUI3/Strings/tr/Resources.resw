@@ -552,7 +552,6 @@
   <data name="PlaybackSettingsControlSaveLyricsAsTtml.Text" xml:space="preserve"><value>.ttml olarak kaydet</value></data>
   <data name="PlaylistViewFailed" xml:space="preserve"><value>Yol mevcut olmadığından parçalar görüntülenemiyor</value></data>
   <data name="PluginItemControlEnablePlugin.Header" xml:space="preserve"><value>Eklentiyi etkinleştir</value></data>
-  <data name="PluginManagerControlInfoBar.Message" xml:space="preserve"><value>Eklenti yüklendikten, kaldırıldıktan veya güncellendikten sonra uygulama otomatik olarak yeniden başlatılır.</value></data>
   <data name="PluginManagerControlInstall.Content" xml:space="preserve"><value>Eklenti yükle</value></data>
   <data name="PluginManagerControlNoPluginsInstalled.Text" xml:space="preserve"><value>Yüklü eklenti yok</value></data>
   <data name="PluginManagerControlTitle.Text" xml:space="preserve"><value>Eklenti yöneticisi</value></data>
@@ -1334,6 +1333,10 @@
   <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>İçe aktarılan dosya mevcut uygulama verilerinizin (ayarlar, veritabanları, eklentiler ve kaydedilen görüntüler) üzerine yazacak ve uygulama yeniden başlayacak. Mevcut veriler önce yedeklenir ve içe aktarma başarısız olursa otomatik olarak geri yüklenir. Oturum açma kimlik bilgileri (Last.fm, ListenBrainz vb.) ayrı olarak saklanır ve yedeklere dahil edilmez. Devam edilsin mi?</value></data>
   <data name="PluginNonStandardNameConfirmTitle" xml:space="preserve"><value>Standart dışı eklenti adı</value></data>
   <data name="PluginNonStandardNameConfirmDescription" xml:space="preserve"><value>"{0}" eklenti kimliği gerekli adlandırma kuralına uymuyor: "BetterLyrics.Plugins.&lt;Capability&gt;.&lt;Name&gt;". Capability şunlardan biri olmalıdır: Source, Translation, Transliteration, PostProcessor veya AI. Yine de yüklensin mi?</value></data>
+  <data name="PluginInstallConfirmTitle" xml:space="preserve"><value>"{0}" eklentisi yüklensin mi?</value></data>
+  <data name="PluginInstallConfirmDescription" xml:space="preserve"><value>Eklenti yüklenecek ve uygulama yeniden başlatılacak.</value></data>
+  <data name="PluginUpdateConfirmTitle" xml:space="preserve"><value>"{0}" eklentisi güncellensin mi?</value></data>
+  <data name="PluginUpdateConfirmDescription" xml:space="preserve"><value>Eklenti güncellenecek ve uygulama yeniden başlatılacak.</value></data>
   <data name="PluginUninstallConfirmTitle" xml:space="preserve"><value>"{0}" eklentisi kaldırılsın mı?</value></data>
   <data name="PluginUninstallConfirmDescription" xml:space="preserve"><value>Eklenti kaldırılacak ve uygulama yeniden başlatılacak.</value></data>
   <data name="MemoryReaderConfigImportConfirmTitle" xml:space="preserve"><value>Bellek okuyucu yapılandırması içe aktarılsın mı?</value></data>

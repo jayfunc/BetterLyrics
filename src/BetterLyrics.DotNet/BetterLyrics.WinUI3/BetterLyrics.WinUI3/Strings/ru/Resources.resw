@@ -552,7 +552,6 @@
   <data name="PlaybackSettingsControlSaveLyricsAsTtml.Text" xml:space="preserve"><value>Сохранить как .ttml</value></data>
   <data name="PlaylistViewFailed" xml:space="preserve"><value>Не удалось отобразить треки, так как путь не существует.</value></data>
   <data name="PluginItemControlEnablePlugin.Header" xml:space="preserve"><value>Включить плагин</value></data>
-  <data name="PluginManagerControlInfoBar.Message" xml:space="preserve"><value>После установки, удаления или обновления плагинов приложение будет автоматически перезапущено.</value></data>
   <data name="PluginManagerControlInstall.Content" xml:space="preserve"><value>Установить плагин</value></data>
   <data name="PluginManagerControlNoPluginsInstalled.Text" xml:space="preserve"><value>Плагины не установлены</value></data>
   <data name="PluginManagerControlTitle.Text" xml:space="preserve"><value>Диспетчер плагинов</value></data>
@@ -1334,6 +1333,10 @@
   <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>Импортированный файл заменит текущие данные приложения (параметры, базы данных, плагины и сохранённые записи), после чего приложение перезапустится. Текущие данные сначала резервируются и автоматически восстанавливаются, если импорт не удался. Учётные данные (Last.fm, ListenBrainz и т. д.) хранятся отдельно и в резервные копии не входят. Продолжить?</value></data>
   <data name="PluginNonStandardNameConfirmTitle" xml:space="preserve"><value>Нестандартное имя плагина</value></data>
   <data name="PluginNonStandardNameConfirmDescription" xml:space="preserve"><value>Идентификатор плагина «{0}» не соответствует обязательному соглашению об именовании «BetterLyrics.Plugins.&lt;Capability&gt;.&lt;Name&gt;». Capability должен быть одним из: Source, Translation, Transliteration, PostProcessor или AI. Всё равно установить?</value></data>
+  <data name="PluginInstallConfirmTitle" xml:space="preserve"><value>Установить плагин «{0}»?</value></data>
+  <data name="PluginInstallConfirmDescription" xml:space="preserve"><value>Плагин будет установлен, приложение будет перезапущено.</value></data>
+  <data name="PluginUpdateConfirmTitle" xml:space="preserve"><value>Обновить плагин «{0}»?</value></data>
+  <data name="PluginUpdateConfirmDescription" xml:space="preserve"><value>Плагин будет обновлён, приложение будет перезапущено.</value></data>
   <data name="PluginUninstallConfirmTitle" xml:space="preserve"><value>Удалить плагин «{0}»?</value></data>
   <data name="PluginUninstallConfirmDescription" xml:space="preserve"><value>Плагин будет удалён, приложение будет перезапущено.</value></data>
   <data name="MemoryReaderConfigImportConfirmTitle" xml:space="preserve"><value>Импортировать конфигурацию чтения памяти?</value></data>

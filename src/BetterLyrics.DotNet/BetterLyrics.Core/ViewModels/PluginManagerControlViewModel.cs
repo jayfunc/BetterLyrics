@@ -72,6 +72,15 @@ public partial class PluginManagerControlViewModel : ObservableObject, ITransien
                 if (!confirmed) return;
             }
 
+            var isUpdate = pluginId != null && AppSettings.PluginsInfo.Any(p => p.Id == pluginId);
+            var installConfirmed = await _confirmDialogProvider.ShowConfirmAsync(
+                string.Format(
+                    _localizationService.GetLocalizedString(isUpdate ? "PluginUpdateConfirmTitle" : "PluginInstallConfirmTitle"),
+                    pluginId ?? Path.GetFileNameWithoutExtension(filePath)),
+                _localizationService.GetLocalizedString(isUpdate ? "PluginUpdateConfirmDescription" : "PluginInstallConfirmDescription"));
+
+            if (!installConfirmed) return;
+
             _pluginService.InstallPlugin(filePath);
 
             // 确保程序已保存设置

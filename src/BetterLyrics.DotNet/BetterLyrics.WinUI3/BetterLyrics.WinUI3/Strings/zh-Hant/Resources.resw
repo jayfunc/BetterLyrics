@@ -552,7 +552,6 @@
   <data name="PlaybackSettingsControlSaveLyricsAsTtml.Text" xml:space="preserve"><value>儲存為 .ttml</value></data>
   <data name="PlaylistViewFailed" xml:space="preserve"><value>無法檢視曲目，路徑不存在。</value></data>
   <data name="PluginItemControlEnablePlugin.Header" xml:space="preserve"><value>啟用外掛</value></data>
-  <data name="PluginManagerControlInfoBar.Message" xml:space="preserve"><value>安裝、解除安裝或更新外掛後，應用程式將自動重新啟動。</value></data>
   <data name="PluginManagerControlInstall.Content" xml:space="preserve"><value>安裝外掛</value></data>
   <data name="PluginManagerControlNoPluginsInstalled.Text" xml:space="preserve"><value>未安裝任何外掛</value></data>
   <data name="PluginManagerControlTitle.Text" xml:space="preserve"><value>外掛管理員</value></data>
@@ -1334,6 +1333,10 @@
   <data name="ImportSettingsConfirmDescription" xml:space="preserve"><value>匯入的檔案將覆寫目前的應用程式資料（設定、資料庫、外掛與已儲存的截圖/錄影），應用程式會自動重新啟動。匯入前會先備份目前資料，匯入失敗時自動還原。登入憑證（Last.fm、ListenBrainz 等）另行儲存，不包含在備份中。是否繼續？</value></data>
   <data name="PluginNonStandardNameConfirmTitle" xml:space="preserve"><value>非標準外掛名稱</value></data>
   <data name="PluginNonStandardNameConfirmDescription" xml:space="preserve"><value>外掛 ID「{0}」不符合命名規範「BetterLyrics.Plugins.&lt;Capability&gt;.&lt;Name&gt;」。Capability 必須是 Source、Translation、Transliteration、PostProcessor、AI 之一。仍要安裝嗎？</value></data>
+  <data name="PluginInstallConfirmTitle" xml:space="preserve"><value>安裝外掛「{0}」？</value></data>
+  <data name="PluginInstallConfirmDescription" xml:space="preserve"><value>此外掛將被安裝，應用程式會自動重新啟動。</value></data>
+  <data name="PluginUpdateConfirmTitle" xml:space="preserve"><value>更新外掛「{0}」？</value></data>
+  <data name="PluginUpdateConfirmDescription" xml:space="preserve"><value>此外掛將被更新，應用程式會自動重新啟動。</value></data>
   <data name="PluginUninstallConfirmTitle" xml:space="preserve"><value>解除安裝外掛「{0}」？</value></data>
   <data name="PluginUninstallConfirmDescription" xml:space="preserve"><value>此外掛將被移除，應用程式會自動重新啟動。</value></data>
   <data name="MemoryReaderConfigImportConfirmTitle" xml:space="preserve"><value>匯入記憶體讀取器設定？</value></data>
