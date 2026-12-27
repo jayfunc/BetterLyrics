@@ -24,6 +24,7 @@ using BetterLyrics.WinUI3.Renderer.LyricsRenderer;
 using BetterLyrics.WinUI3.Renderer.SemanticEffectsRenderer;
 using CommunityToolkit.Mvvm.DependencyInjection;
 using CommunityToolkit.Mvvm.Messaging;
+using Microsoft.Extensions.Logging;
 using Microsoft.Graphics.Canvas;
 using Microsoft.Graphics.Canvas.Text;
 using Microsoft.Graphics.Canvas.UI;
@@ -239,6 +240,9 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
     private readonly RaindropRenderer _raindropRenderer = new();
     private readonly Debouncer _scrollChangedDebouncer = new();
     private readonly ISettingsService _settingsService = Ioc.Default.GetRequiredService<ISettingsService>();
+    private readonly ILogger<NowPlayingCanvas> _logger = Ioc.Default.GetRequiredService<ILogger<NowPlayingCanvas>>();
+    private bool _isDrawErrorLogged;
+    private bool _isUpdateErrorLogged;
     private DispatcherQueue? _uiDispatcherQueue;
     private readonly SnowRenderer _snowRenderer = new();
     private readonly ISystemUIProvider _systemUIProvider = Ioc.Default.GetRequiredService<ISystemUIProvider>();
@@ -585,6 +589,21 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
     // ====
 
     private void Canvas_Draw(ICanvasAnimatedControl sender, CanvasAnimatedDrawEventArgs args)
+    {
+        try
+        {
+            DrawCanvas(sender, args);
+        }
+        catch (Exception ex)
+        {
+            // Win2D 事件是 WinRT 委托回调，异常逸出会被映射成失败 HRESULT 并触发原生 fail-fast（0xc000027b）
+            if (_isDrawErrorLogged) return;
+            _isDrawErrorLogged = true;
+            _logger.LogError(ex, "Canvas draw failed; further canvas draw errors are suppressed.");
+        }
+    }
+
+    private void DrawCanvas(ICanvasAnimatedControl sender, CanvasAnimatedDrawEventArgs args)
     {
         if (_lyricsWindowStatus == null) return;
 
@@ -1015,6 +1034,26 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
     }
 
     private void Canvas_Update(ICanvasAnimatedControl sender, CanvasAnimatedUpdateEventArgs args)
+    {
+        try
+        {
+            UpdateCanvas(sender, args);
+        }
+        catch (Exception ex)
+        {
+            // Win2D 事件是 WinRT 委托回调，异常逸出会被映射成失败 HRESULT 并触发原生 fail-fast（0xc000027b）
+            _isMouseScrollingChanged = false;
+            _isNowPlayingPaletteChanged = false;
+            _isLayoutChanged = false;
+            _isPresentationAnimating = false;
+
+            if (_isUpdateErrorLogged) return;
+            _isUpdateErrorLogged = true;
+            _logger.LogError(ex, "Canvas update failed; further canvas update errors are suppressed.");
+        }
+    }
+
+    private void UpdateCanvas(ICanvasAnimatedControl sender, CanvasAnimatedUpdateEventArgs args)
     {
         if (_lyricsWindowStatus == null) return;
 

@@ -143,12 +143,15 @@ public class LyricsAnimator
                 // Use the first visible line as the origin of the wave (delay = 0)
                 int visibleIndex = i - startIndex;
                 double totalVisible = Math.Max(1, endIndex - startIndex);
-                double factor = visibleIndex / totalVisible; // 0.0 at top, 1.0 at bottom
+                // 循环含 endIndex + 1 的预加载行，visibleIndex 可能超过 totalVisible，
+                // 需夹紧到 [0, 1] 避免向底部时长外推出负数
+                double factor = Math.Clamp(visibleIndex / totalVisible, 0.0, 1.0); // 0.0 at top, 1.0 at bottom
 
                 // Smoothly interpolate duration from TopDuration to BottomDuration
                 double topExtraDuration = distanceFactor * (scrollTopDurationSec - canvasTransDuration);
                 double bottomExtraDuration = distanceFactor * (scrollBottomDurationSec - canvasTransDuration);
-                scrollDuration = canvasTransDuration + (1.0 - factor) * topExtraDuration + factor * bottomExtraDuration;
+                scrollDuration = Math.Max(0,
+                    canvasTransDuration + (1.0 - factor) * topExtraDuration + factor * bottomExtraDuration);
 
                 double baseDelay = scrollTopDelaySec; // Top delay acts as the base starting delay
                 double staggerDelay = 0;
