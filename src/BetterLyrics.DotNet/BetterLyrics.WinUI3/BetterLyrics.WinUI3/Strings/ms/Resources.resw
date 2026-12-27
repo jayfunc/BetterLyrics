@@ -846,6 +846,7 @@
   <data name="SettingsPagePlaybackNotFound.Text" xml:space="preserve"><value>Tiada sumber main balik dikesan</value></data>
   <data name="SettingsPagePlaybackSource.Header" xml:space="preserve"><value>Sumber main balik</value></data>
   <data name="SettingsPagePlaybackSourceID.Header" xml:space="preserve"><value>ID sumber main balik</value></data>
+  <data name="SettingsPagePlaybackSourceSearch.PlaceholderText" xml:space="preserve"><value>Cari sumber main balik</value></data>
   <data name="SettingsPagePlayedOriginalText.Header" xml:space="preserve"><value>Asal (telah dimainkan)</value></data>
   <data name="SettingsPagePlayedStrokeFontColor.Header" xml:space="preserve"><value>Garis luar (telah dimainkan)</value></data>
   <data name="SettingsPagePlayOrPauseSongHotKey.Header" xml:space="preserve"><value>Pintasan main/jeda</value></data>

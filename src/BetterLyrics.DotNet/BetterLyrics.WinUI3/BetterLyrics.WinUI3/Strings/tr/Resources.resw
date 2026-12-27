@@ -846,6 +846,7 @@
   <data name="SettingsPagePlaybackNotFound.Text" xml:space="preserve"><value>Çalma kaynağı yakalanamadı</value></data>
   <data name="SettingsPagePlaybackSource.Header" xml:space="preserve"><value>Çalma kaynağı</value></data>
   <data name="SettingsPagePlaybackSourceID.Header" xml:space="preserve"><value>Çalma kaynağı kimliği</value></data>
+  <data name="SettingsPagePlaybackSourceSearch.PlaceholderText" xml:space="preserve"><value>Çalma kaynağı ara</value></data>
   <data name="SettingsPagePlayedOriginalText.Header" xml:space="preserve"><value>Özgün (çalındı)</value></data>
   <data name="SettingsPagePlayedStrokeFontColor.Header" xml:space="preserve"><value>Kontur (çalındı)</value></data>
   <data name="SettingsPagePlayOrPauseSongHotKey.Header" xml:space="preserve"><value>Çal/duraklat kısayolu</value></data>

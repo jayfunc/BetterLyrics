@@ -846,6 +846,7 @@
   <data name="SettingsPagePlaybackNotFound.Text" xml:space="preserve"><value>Nessuna origine di riproduzione rilevata</value></data>
   <data name="SettingsPagePlaybackSource.Header" xml:space="preserve"><value>Origine di riproduzione</value></data>
   <data name="SettingsPagePlaybackSourceID.Header" xml:space="preserve"><value>ID dell'origine di riproduzione</value></data>
+  <data name="SettingsPagePlaybackSourceSearch.PlaceholderText" xml:space="preserve"><value>Cerca origini di riproduzione</value></data>
   <data name="SettingsPagePlayedOriginalText.Header" xml:space="preserve"><value>Originale (riprodotto)</value></data>
   <data name="SettingsPagePlayedStrokeFontColor.Header" xml:space="preserve"><value>Contorno (riprodotto)</value></data>
   <data name="SettingsPagePlayOrPauseSongHotKey.Header" xml:space="preserve"><value>Scorciatoia riproduci/pausa</value></data>

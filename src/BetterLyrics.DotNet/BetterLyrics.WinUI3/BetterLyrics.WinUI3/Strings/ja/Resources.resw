@@ -846,6 +846,7 @@
   <data name="SettingsPagePlaybackNotFound.Text" xml:space="preserve"><value>再生ソースが検出されませんでした</value></data>
   <data name="SettingsPagePlaybackSource.Header" xml:space="preserve"><value>再生ソース</value></data>
   <data name="SettingsPagePlaybackSourceID.Header" xml:space="preserve"><value>再生ソース ID</value></data>
+  <data name="SettingsPagePlaybackSourceSearch.PlaceholderText" xml:space="preserve"><value>再生ソースを検索</value></data>
   <data name="SettingsPagePlayedOriginalText.Header" xml:space="preserve"><value>原文（再生済み）</value></data>
   <data name="SettingsPagePlayedStrokeFontColor.Header" xml:space="preserve"><value>縁取り（再生済み）</value></data>
   <data name="SettingsPagePlayOrPauseSongHotKey.Header" xml:space="preserve"><value>再生/一時停止のショートカット</value></data>

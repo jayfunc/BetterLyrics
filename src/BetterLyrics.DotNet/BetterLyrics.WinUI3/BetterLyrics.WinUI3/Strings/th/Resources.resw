@@ -846,6 +846,7 @@
   <data name="SettingsPagePlaybackNotFound.Text" xml:space="preserve"><value>ไม่พบแหล่งเล่นที่ตรวจจับได้</value></data>
   <data name="SettingsPagePlaybackSource.Header" xml:space="preserve"><value>แหล่งเล่น</value></data>
   <data name="SettingsPagePlaybackSourceID.Header" xml:space="preserve"><value>ID แหล่งเล่น</value></data>
+  <data name="SettingsPagePlaybackSourceSearch.PlaceholderText" xml:space="preserve"><value>ค้นหาแหล่งเล่น</value></data>
   <data name="SettingsPagePlayedOriginalText.Header" xml:space="preserve"><value>ต้นฉบับ (เล่นแล้ว)</value></data>
   <data name="SettingsPagePlayedStrokeFontColor.Header" xml:space="preserve"><value>เส้นขอบ (เล่นแล้ว)</value></data>
   <data name="SettingsPagePlayOrPauseSongHotKey.Header" xml:space="preserve"><value>ทางลัดเล่น/หยุดชั่วคราว</value></data>

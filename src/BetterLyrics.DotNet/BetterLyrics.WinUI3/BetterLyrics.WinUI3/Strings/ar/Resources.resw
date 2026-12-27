@@ -846,6 +846,7 @@
   <data name="SettingsPagePlaybackNotFound.Text" xml:space="preserve"><value>لم يُلتقط أي مصدر تشغيل</value></data>
   <data name="SettingsPagePlaybackSource.Header" xml:space="preserve"><value>مصدر التشغيل</value></data>
   <data name="SettingsPagePlaybackSourceID.Header" xml:space="preserve"><value>معرّف مصدر التشغيل</value></data>
+  <data name="SettingsPagePlaybackSourceSearch.PlaceholderText" xml:space="preserve"><value>البحث في مصادر التشغيل</value></data>
   <data name="SettingsPagePlayedOriginalText.Header" xml:space="preserve"><value>النص الأصلي (المُشغّل)</value></data>
   <data name="SettingsPagePlayedStrokeFontColor.Header" xml:space="preserve"><value>الحدّ (المُشغّل)</value></data>
   <data name="SettingsPagePlayOrPauseSongHotKey.Header" xml:space="preserve"><value>اختصار التشغيل/الإيقاف المؤقت</value></data>

@@ -846,6 +846,7 @@
   <data name="SettingsPagePlaybackNotFound.Text" xml:space="preserve"><value>Источник воспроизведения не обнаружен</value></data>
   <data name="SettingsPagePlaybackSource.Header" xml:space="preserve"><value>Источник воспроизведения</value></data>
   <data name="SettingsPagePlaybackSourceID.Header" xml:space="preserve"><value>Идентификатор источника воспроизведения</value></data>
+  <data name="SettingsPagePlaybackSourceSearch.PlaceholderText" xml:space="preserve"><value>Поиск источников воспроизведения</value></data>
   <data name="SettingsPagePlayedOriginalText.Header" xml:space="preserve"><value>Оригинал (воспроизведён)</value></data>
   <data name="SettingsPagePlayedStrokeFontColor.Header" xml:space="preserve"><value>Обводка (воспроизведена)</value></data>
   <data name="SettingsPagePlayOrPauseSongHotKey.Header" xml:space="preserve"><value>Сочетание клавиш воспроизведения/паузы</value></data>

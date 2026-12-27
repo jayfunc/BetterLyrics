@@ -846,6 +846,7 @@
   <data name="SettingsPagePlaybackNotFound.Text" xml:space="preserve"><value>Tidak ada sumber pemutaran yang terdeteksi</value></data>
   <data name="SettingsPagePlaybackSource.Header" xml:space="preserve"><value>Sumber pemutaran</value></data>
   <data name="SettingsPagePlaybackSourceID.Header" xml:space="preserve"><value>ID sumber pemutaran</value></data>
+  <data name="SettingsPagePlaybackSourceSearch.PlaceholderText" xml:space="preserve"><value>Cari sumber pemutaran</value></data>
   <data name="SettingsPagePlayedOriginalText.Header" xml:space="preserve"><value>Asli (sudah diputar)</value></data>
   <data name="SettingsPagePlayedStrokeFontColor.Header" xml:space="preserve"><value>Garis tepi (sudah diputar)</value></data>
   <data name="SettingsPagePlayOrPauseSongHotKey.Header" xml:space="preserve"><value>Pintasan putar/jeda</value></data>

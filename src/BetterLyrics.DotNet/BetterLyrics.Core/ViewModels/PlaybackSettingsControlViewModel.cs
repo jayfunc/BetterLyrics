@@ -37,6 +37,7 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
     private readonly IPasswordVaultProvider _passwordVaultProvider;
     private readonly ITranslationService _translationService;
     private readonly IFilePickerProvider _filePickerProvider;
+    private readonly IProgramProvider _programProvider;
     private readonly ILocalizationService _localizationService;
     private readonly ILogger<PlaybackSettingsControlViewModel> _logger;
 
@@ -45,6 +46,36 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
     [ObservableProperty] public partial AppSettings AppSettings { get; set; }
 
     [ObservableProperty] public partial MediaSourceProviderInfo? SelectedMediaSourceProvider { get; set; }
+
+    private readonly ObservableCollection<MediaSourceProviderInfo> _filteredMediaSourceProviders = [];
+    private readonly Dictionary<string, string> _mediaSourceProviderDisplayNames = [];
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsProviderSearchActive))]
+    [NotifyPropertyChangedFor(nameof(CanReorderProviders))]
+    [NotifyPropertyChangedFor(nameof(DisplayedMediaSourceProvidersInfo))]
+    [NotifyPropertyChangedFor(nameof(HasVisibleProviders))]
+    [NotifyPropertyChangedFor(nameof(HasNoMatchingProviders))]
+    public partial string ProviderSearchQuery { get; set; } = string.Empty;
+
+    public bool IsProviderSearchActive => !string.IsNullOrWhiteSpace(ProviderSearchQuery);
+
+    public bool CanReorderProviders => !IsProviderSearchActive;
+
+    public bool HasProviders => AppSettings.MediaSourceProvidersInfo.Count > 0;
+
+    public bool HasVisibleProviders => IsProviderSearchActive
+        ? _filteredMediaSourceProviders.Count > 0
+        : AppSettings.MediaSourceProvidersInfo.Count > 0;
+
+    public bool HasNoMatchingProviders => IsProviderSearchActive
+        && AppSettings.MediaSourceProvidersInfo.Count > 0
+        && _filteredMediaSourceProviders.Count == 0;
+
+    public object DisplayedMediaSourceProvidersInfo =>
+        IsProviderSearchActive ? _filteredMediaSourceProviders : AppSettings.MediaSourceProvidersInfo;
+
+    public string ListenNewSessionLabel { get; }
 
     /// <summary>
     /// 「插入示例」列表，直接展示图案原文。
@@ -191,8 +222,9 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
     ISettingsService settingsService, IGsmtcService gsmtcService, ITranslationService libreTranslationService,
     ILastFmService lastFmService, IListenBrainzService listenBrainzService,
     IAppUIThreadProvider appUiThreadProvider, IPasswordVaultProvider passwordVaultProvider,
-    IGlobalToastProvider globalToastProvider, IFilePickerProvider filePickerProvider, IDiscordService discordService,
-    ILocalizationService localizationService, ILogger<PlaybackSettingsControlViewModel> logger)
+    IGlobalToastProvider globalToastProvider, IFilePickerProvider filePickerProvider, IProgramProvider programProvider,
+    IDiscordService discordService, ILocalizationService localizationService,
+    ILogger<PlaybackSettingsControlViewModel> logger)
     {
         GsmtcService = gsmtcService;
 
@@ -203,6 +235,7 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
         _passwordVaultProvider = passwordVaultProvider;
         _globalToastProvider = globalToastProvider;
         _filePickerProvider = filePickerProvider;
+        _programProvider = programProvider;
 
         _lastFmService = lastFmService;
         _listenBrainzService = listenBrainzService;
@@ -228,6 +261,8 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
         ListenBrainzToken = _listenBrainzService.UserToken ?? string.Empty;
 
         SelectedMediaSourceProvider = AppSettings.MediaSourceProvidersInfo.FirstOrDefault();
+
+        ListenNewSessionLabel = _localizationService.GetLocalizedString("SettingsPageListenNewSession/Header");
 
         NavItems.Add(new PlaybackLibSettingsNavMenuItem
         {
@@ -277,6 +312,9 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
         DiscordUser = _discordService.CurrentUser;
         DiscordUsername = DiscordUser != null ? $"{DiscordUser.Username}" : null;
         IsDiscordConnected = DiscordUser != null;
+
+        // 预热显示名缓存，输入搜索词时可以直接按名称过滤
+        _ = LoadMediaSourceProviderDisplayNamesAsync(ProviderSearchQuery.Trim());
     }
 
     protected override void OnDeactivated()
@@ -721,6 +759,99 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
     {
         SelectedMediaSourceProvider = AppSettings.MediaSourceProvidersInfo.FirstOrDefault();
         ApplyLastFmReadAvailability();
+
+        OnPropertyChanged(nameof(HasProviders));
+
+        if (IsProviderSearchActive)
+        {
+            RefreshFilteredMediaSourceProviders();
+        }
+        else
+        {
+            NotifyProviderSearchResultsChanged();
+        }
+    }
+
+    partial void OnProviderSearchQueryChanged(string value)
+    {
+        RefreshFilteredMediaSourceProviders();
+    }
+
+    private void RefreshFilteredMediaSourceProviders()
+    {
+        _filteredMediaSourceProviders.Clear();
+
+        var query = ProviderSearchQuery.Trim();
+        if (query.Length == 0)
+        {
+            NotifyProviderSearchResultsChanged();
+            return;
+        }
+
+        var hasUnknownDisplayName = false;
+
+        foreach (var provider in AppSettings.MediaSourceProvidersInfo)
+        {
+            if (MatchesProviderSearch(provider, query))
+            {
+                _filteredMediaSourceProviders.Add(provider);
+            }
+            else if (!_mediaSourceProviderDisplayNames.ContainsKey(provider.Provider))
+            {
+                hasUnknownDisplayName = true;
+            }
+        }
+
+        NotifyProviderSearchResultsChanged();
+
+        if (hasUnknownDisplayName)
+        {
+            _ = LoadMediaSourceProviderDisplayNamesAsync(query);
+        }
+    }
+
+    private bool MatchesProviderSearch(MediaSourceProviderInfo provider, string query)
+    {
+        if (provider.Provider.Contains(query, StringComparison.OrdinalIgnoreCase)) return true;
+
+        return _mediaSourceProviderDisplayNames.TryGetValue(provider.Provider, out var displayName)
+               && displayName.Contains(query, StringComparison.OrdinalIgnoreCase);
+    }
+
+    /// <summary>
+    /// 列表里展示的是应用显示名，按名称搜索前需要先通过 AUMID 解析出显示名。
+    /// </summary>
+    private async Task LoadMediaSourceProviderDisplayNamesAsync(string query)
+    {
+        foreach (var provider in AppSettings.MediaSourceProvidersInfo.ToList())
+        {
+            if (_mediaSourceProviderDisplayNames.ContainsKey(provider.Provider)) continue;
+
+            string? displayName = null;
+            try
+            {
+                displayName = await _programProvider.GetDisplayNameByAumidAsync(provider.Provider);
+            }
+            catch
+            {
+            }
+
+            _mediaSourceProviderDisplayNames[provider.Provider] = string.IsNullOrWhiteSpace(displayName)
+                ? provider.Provider
+                : displayName;
+        }
+
+        if (ProviderSearchQuery.Trim() == query)
+        {
+            RefreshFilteredMediaSourceProviders();
+        }
+    }
+
+    private void NotifyProviderSearchResultsChanged()
+    {
+        OnPropertyChanged(nameof(HasVisibleProviders));
+        OnPropertyChanged(nameof(HasNoMatchingProviders));
+        OnPropertyChanged(nameof(DisplayedMediaSourceProvidersInfo));
     }
 
     private void LastFMService_IsAuthenticatedChanged(object? sender, LastFMIsAuthenticatedChangedEventArgs e)

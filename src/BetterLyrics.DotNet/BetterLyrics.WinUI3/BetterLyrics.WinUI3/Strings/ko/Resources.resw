@@ -846,6 +846,7 @@
   <data name="SettingsPagePlaybackNotFound.Text" xml:space="preserve"><value>재생 원본을 캡처하지 못했습니다</value></data>
   <data name="SettingsPagePlaybackSource.Header" xml:space="preserve"><value>재생 원본</value></data>
   <data name="SettingsPagePlaybackSourceID.Header" xml:space="preserve"><value>재생 원본 ID</value></data>
+  <data name="SettingsPagePlaybackSourceSearch.PlaceholderText" xml:space="preserve"><value>재생 원본 검색</value></data>
   <data name="SettingsPagePlayedOriginalText.Header" xml:space="preserve"><value>원문(재생됨)</value></data>
   <data name="SettingsPagePlayedStrokeFontColor.Header" xml:space="preserve"><value>테두리(재생됨)</value></data>
   <data name="SettingsPagePlayOrPauseSongHotKey.Header" xml:space="preserve"><value>재생/일시 중지 바로 가기 키</value></data>

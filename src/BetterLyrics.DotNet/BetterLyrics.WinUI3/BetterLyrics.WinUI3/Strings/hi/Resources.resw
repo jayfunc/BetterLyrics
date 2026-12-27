@@ -846,6 +846,7 @@
   <data name="SettingsPagePlaybackNotFound.Text" xml:space="preserve"><value>कोई प्लेबैक स्रोत कैप्चर नहीं हुआ</value></data>
   <data name="SettingsPagePlaybackSource.Header" xml:space="preserve"><value>प्लेबैक स्रोत</value></data>
   <data name="SettingsPagePlaybackSourceID.Header" xml:space="preserve"><value>प्लेबैक स्रोत ID</value></data>
+  <data name="SettingsPagePlaybackSourceSearch.PlaceholderText" xml:space="preserve"><value>प्लेबैक स्रोत खोजें</value></data>
   <data name="SettingsPagePlayedOriginalText.Header" xml:space="preserve"><value>मूल (चलाया गया)</value></data>
   <data name="SettingsPagePlayedStrokeFontColor.Header" xml:space="preserve"><value>रूपरेखा (चलाई गई)</value></data>
   <data name="SettingsPagePlayOrPauseSongHotKey.Header" xml:space="preserve"><value>चलाएँ/रोकें शॉर्टकट</value></data>

@@ -846,6 +846,7 @@
   <data name="SettingsPagePlaybackNotFound.Text" xml:space="preserve"><value>Aucune source de lecture capturée</value></data>
   <data name="SettingsPagePlaybackSource.Header" xml:space="preserve"><value>Source de lecture</value></data>
   <data name="SettingsPagePlaybackSourceID.Header" xml:space="preserve"><value>ID de la source de lecture</value></data>
+  <data name="SettingsPagePlaybackSourceSearch.PlaceholderText" xml:space="preserve"><value>Rechercher des sources de lecture</value></data>
   <data name="SettingsPagePlayedOriginalText.Header" xml:space="preserve"><value>Original (lu)</value></data>
   <data name="SettingsPagePlayedStrokeFontColor.Header" xml:space="preserve"><value>Contour (lu)</value></data>
   <data name="SettingsPagePlayOrPauseSongHotKey.Header" xml:space="preserve"><value>Raccourci lecture/pause</value></data>

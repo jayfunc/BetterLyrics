@@ -846,6 +846,7 @@
   <data name="SettingsPagePlaybackNotFound.Text" xml:space="preserve"><value>未捕获到播放源</value></data>
   <data name="SettingsPagePlaybackSource.Header" xml:space="preserve"><value>播放源</value></data>
   <data name="SettingsPagePlaybackSourceID.Header" xml:space="preserve"><value>播放源 ID</value></data>
+  <data name="SettingsPagePlaybackSourceSearch.PlaceholderText" xml:space="preserve"><value>搜索播放源</value></data>
   <data name="SettingsPagePlayedOriginalText.Header" xml:space="preserve"><value>原文（已播放）</value></data>
   <data name="SettingsPagePlayedStrokeFontColor.Header" xml:space="preserve"><value>描边（已播放）</value></data>
   <data name="SettingsPagePlayOrPauseSongHotKey.Header" xml:space="preserve"><value>播放/暂停快捷键</value></data>

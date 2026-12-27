@@ -846,6 +846,7 @@
   <data name="SettingsPagePlaybackNotFound.Text" xml:space="preserve"><value>Không phát hiện nguồn phát nào</value></data>
   <data name="SettingsPagePlaybackSource.Header" xml:space="preserve"><value>Nguồn phát</value></data>
   <data name="SettingsPagePlaybackSourceID.Header" xml:space="preserve"><value>ID nguồn phát</value></data>
+  <data name="SettingsPagePlaybackSourceSearch.PlaceholderText" xml:space="preserve"><value>Tìm nguồn phát</value></data>
   <data name="SettingsPagePlayedOriginalText.Header" xml:space="preserve"><value>Nguyên bản (đã phát)</value></data>
   <data name="SettingsPagePlayedStrokeFontColor.Header" xml:space="preserve"><value>Viền (đã phát)</value></data>
   <data name="SettingsPagePlayOrPauseSongHotKey.Header" xml:space="preserve"><value>Phím tắt phát/tạm dừng</value></data>
