@@ -4,6 +4,7 @@ using BetterLyrics.Core.Helpers;
 using BetterLyrics.Core.Interfaces.Providers;
 using BetterLyrics.Core.Interfaces.Services;
 using BetterLyrics.Core.Messages.LyricsWindow;
+using BetterLyrics.Core.Models;
 using BetterLyrics.Core.Models.Domain;
 using BetterLyrics.Core.Models.Settings;
 using BetterLyrics.Core.Serialization;
@@ -36,6 +37,8 @@ public sealed partial class LyricsWindowManagerControl : BaseUserControl
     private readonly ILyricsWindowVisibilityService _lyricsWindowVisibilityService = Ioc.Default.GetRequiredService<ILyricsWindowVisibilityService>();
     private readonly ILyricsWindowRecordingService _recordingService = Ioc.Default.GetRequiredService<ILyricsWindowRecordingService>();
     private readonly ILauncherProvider _launcherProvider = Ioc.Default.GetRequiredService<ILauncherProvider>();
+
+    private bool _isImportDialogOpen;
 
     public LyricsWindowManagerControlViewModel ViewModel => (LyricsWindowManagerControlViewModel)DataContext;
 
@@ -97,6 +100,42 @@ public sealed partial class LyricsWindowManagerControl : BaseUserControl
                     _globalToastProvider.Show("ToastWindowConfigExported", null, MessageSeverity.Success);
                 }
             }
+    }
+
+    private async void ExportModeWithLayoutMenuFlyoutItem_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is not MenuFlyoutItem menuFlyoutItem) return;
+        if (menuFlyoutItem.DataContext is not LyricsWindowStatus data) return;
+
+        var layoutProfile = ViewModel.AppSettings.LayoutProfiles.FirstOrDefault(x => x.Id == data.LayoutProfileId);
+        if (layoutProfile == null) return;
+
+        IDictionary<string, IList<string>> fileTypeChoices = new Dictionary<string, IList<string>>
+        {
+            { "BLM", new List<string> { ModeBundleHelper.FileExtension } }
+        };
+        var suggestedFileName = $"BetterLyrics_Mode_{data.Name}";
+        string? filePath;
+        if (Parent is FlyoutPresenter)
+            (_, filePath) = await _filePickerProvider.PickSaveFileAsync(fileTypeChoices,
+                suggestedFileName, WindowType.NowPlayingWindow);
+        else
+            (_, filePath) = await _filePickerProvider.PickSaveFileAsync(fileTypeChoices,
+                suggestedFileName, WindowType.SettingsWindow);
+
+        if (filePath == null) return;
+
+        var clonedMode = (LyricsWindowStatus)data.Clone();
+        clonedMode.IsDefault = false;
+
+        var clonedLayout = (LayoutProfile)layoutProfile.Clone();
+        // Clone 会把布局标成自定义副本；保留原 Mode，让导入端能识别系统内置布局并复用本机模板。
+        clonedLayout.Mode = layoutProfile.Mode;
+
+        await using (var stream = File.Create(filePath))
+            ModeBundleHelper.Write(stream, clonedMode, clonedLayout);
+
+        _globalToastProvider.Show("ToastWindowConfigExported", null, MessageSeverity.Success);
     }
 
     private void SaveScreenshotMenuFlyoutItem_Click(object sender, RoutedEventArgs e)
@@ -203,34 +242,68 @@ public sealed partial class LyricsWindowManagerControl : BaseUserControl
 
     private async void ImportButton_Click(object sender, RoutedEventArgs e)
     {
-        var dialog = new LyricsWindowImportDialog(ViewModel.AppSettings.LayoutProfiles)
+        await ShowImportDialogAsync();
+    }
+
+    protected override void OnLoaded()
+    {
+        WeakReferenceMessenger.Default.Register<LyricsWindowManagerControl, LyricsWindowImportRequestedMessage>(this,
+            static (recipient, message) => recipient.HandleImportRequested(message));
+    }
+
+    protected override void OnUnloaded()
+    {
+        WeakReferenceMessenger.Default.Unregister<LyricsWindowImportRequestedMessage>(this);
+    }
+
+    private async void HandleImportRequested(LyricsWindowImportRequestedMessage message)
+    {
+        await ShowImportDialogAsync(message.FilePath);
+    }
+
+    private async Task ShowImportDialogAsync(string? initialFilePath = null)
+    {
+        if (_isImportDialogOpen) return;
+        _isImportDialogOpen = true;
+
+        try
         {
-            XamlRoot = XamlRoot
-        };
+            var dialog = new LyricsWindowImportDialog(ViewModel.AppSettings.LayoutProfiles)
+            {
+                XamlRoot = XamlRoot
+            };
 
-        if (await dialog.ShowAsync() != ContentDialogResult.Primary) return;
-        if (dialog.ImportedMode is not { } data) return;
+            if (initialFilePath != null)
+                await dialog.LoadInitialFileAsync(initialFilePath);
 
-        data.Id = Guid.NewGuid();
+            if (await dialog.ShowAsync() != ContentDialogResult.Primary) return;
+            if (dialog.ImportedMode is not { } data) return;
 
-        if (dialog.ImportedLayoutFile is { } layoutProfile)
-        {
-            layoutProfile.Id = Guid.NewGuid();
-            ViewModel.AppSettings.LayoutProfiles.Add(layoutProfile);
-            data.LayoutProfileId = layoutProfile.Id;
-            _globalToastProvider.Show("ToastLayoutProfileImported", null, MessageSeverity.Success);
+            data.Id = Guid.NewGuid();
+
+            if (dialog.ImportedLayoutFile is { } layoutProfile)
+            {
+                layoutProfile.Id = Guid.NewGuid();
+                ViewModel.AppSettings.LayoutProfiles.Add(layoutProfile);
+                data.LayoutProfileId = layoutProfile.Id;
+                _globalToastProvider.Show("ToastLayoutProfileImported", null, MessageSeverity.Success);
+            }
+            else
+            {
+                data.LayoutProfileId = (dialog.SelectedExistingLayout
+                                        ?? ViewModel.AppSettings.LayoutProfiles.FirstOrDefault())?.Id
+                                       ?? Guid.Empty;
+            }
+
+            // Resolve a possibly legacy monitor binding from the imported file.
+            ViewModel.NormalizeMonitorBinding(data);
+            ViewModel.AppSettings.WindowBoundsRecords.Add(data);
+            _globalToastProvider.Show("ToastWindowConfigImported", null, MessageSeverity.Success);
         }
-        else
+        finally
         {
-            data.LayoutProfileId = (dialog.SelectedExistingLayout
-                                    ?? ViewModel.AppSettings.LayoutProfiles.FirstOrDefault())?.Id
-                                   ?? Guid.Empty;
+            _isImportDialogOpen = false;
         }
-
-        // Resolve a possibly legacy monitor binding from the imported file.
-        ViewModel.NormalizeMonitorBinding(data);
-        ViewModel.AppSettings.WindowBoundsRecords.Add(data);
-        _globalToastProvider.Show("ToastWindowConfigImported", null, MessageSeverity.Success);
     }
 
     private void ConfigButton_Click(object sender, RoutedEventArgs e)
@@ -304,6 +377,16 @@ public sealed partial class LyricsWindowManagerControl : BaseUserControl
         var canCapture = status.WindowState == LyricsWindowState.Opened &&
                          targetWindow != null &&
                          !_windowManagerProvider.IsWindowMinimized(targetWindow);
+
+        var exportSubItem = menuFlyout.Items.OfType<MenuFlyoutSubItem>()
+            .FirstOrDefault(x => (string?)x.Tag == "Export");
+        if (exportSubItem != null)
+        {
+            var withLayoutItem = exportSubItem.Items.OfType<MenuFlyoutItem>()
+                .FirstOrDefault(x => (string?)x.Tag == "ModeWithLayout");
+            if (withLayoutItem != null)
+                withLayoutItem.IsEnabled = ViewModel.AppSettings.LayoutProfiles.Any(p => p.Id == status.LayoutProfileId);
+        }
 
         var screenshotSubItem = menuFlyout.Items.OfType<MenuFlyoutSubItem>()
             .FirstOrDefault(x => (string?)x.Tag == "Screenshot");

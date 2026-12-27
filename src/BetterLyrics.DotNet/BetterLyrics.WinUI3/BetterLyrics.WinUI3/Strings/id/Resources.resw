@@ -433,6 +433,8 @@
   <data name="LyricsWindowSettingsControlLyricsWindowConfig.Text" xml:space="preserve"><value>Konfigurasi</value></data>
   <data name="LyricsWindowSettingsControlSetDefault.Text" xml:space="preserve"><value>Jadikan default</value></data>
   <data name="LyricsWindowSettingsControlShare.Text" xml:space="preserve"><value>Ekspor</value></data>
+  <data name="LyricsWindowSettingsControlExportModeOnly.Text" xml:space="preserve"><value>Hanya mode…</value></data>
+  <data name="LyricsWindowSettingsControlExportModeWithLayout.Text" xml:space="preserve"><value>Mode dengan tata letak…</value></data>
   <data name="LyricsWindowSettingsControlScreenshot.Text" xml:space="preserve"><value>Tangkapan layar</value></data>
   <data name="LyricsWindowSettingsControlSaveScreenshot.Text" xml:space="preserve"><value>Simpan tangkapan layar</value></data>
   <data name="LyricsWindowSettingsControlSaveScreenshotAs.Text" xml:space="preserve"><value>Simpan tangkapan layar sebagai…</value></data>
@@ -454,15 +456,17 @@
   <data name="LyricsWindowImportDialogTitle" xml:space="preserve"><value>Impor mode</value></data>
   <data name="LyricsWindowImportDialogModeHeader.Text" xml:space="preserve"><value>Mode</value></data>
   <data name="LyricsWindowImportDialogRequired.Text" xml:space="preserve"><value>Wajib</value></data>
-  <data name="LyricsWindowImportDialogModeDropHint.Text" xml:space="preserve"><value>Jatuhkan file JSON mode di sini, atau klik untuk memilihnya</value></data>
+  <data name="LyricsWindowImportDialogModeDropHint.Text" xml:space="preserve"><value>Jatuhkan file mode di sini, atau klik untuk memilihnya</value></data>
   <data name="LyricsWindowImportDialogRemoveFile.Text" xml:space="preserve"><value>Hapus</value></data>
   <data name="LyricsWindowImportDialogInvalidModeFile.Text" xml:space="preserve"><value>File ini bukan konfigurasi mode yang valid.</value></data>
   <data name="LyricsWindowImportDialogLayoutHeader.Text" xml:space="preserve"><value>Tata letak</value></data>
   <data name="LyricsWindowImportDialogOptional.Text" xml:space="preserve"><value>Opsional</value></data>
   <data name="LyricsWindowImportDialogChooseLayoutFile.Content" xml:space="preserve"><value>Pilih file tata letak…</value></data>
-  <data name="LyricsWindowImportDialogLayoutDropHint.Text" xml:space="preserve"><value>Jatuhkan file JSON tata letak di sini untuk menggunakannya sebagai gantinya</value></data>
+  <data name="LyricsWindowImportDialogLayoutDropHint.Text" xml:space="preserve"><value>Jatuhkan file tata letak di sini untuk menggunakannya sebagai gantinya</value></data>
   <data name="LyricsWindowImportDialogLayoutFileHint.Text" xml:space="preserve"><value>Akan ditambahkan sebagai tata letak kustom baru</value></data>
   <data name="LyricsWindowImportDialogInvalidLayoutFile.Text" xml:space="preserve"><value>File ini bukan konfigurasi tata letak yang valid.</value></data>
+  <data name="LyricsWindowImportDialogInvalidPackage.Text" xml:space="preserve"><value>File ini bukan paket mode yang valid.</value></data>
+  <data name="LyricsWindowImportDialogUnsupportedPackage.Text" xml:space="preserve"><value>Paket mode ini memerlukan versi BetterLyrics yang lebih baru.</value></data>
   <data name="LyricsWindowRecordingBusy" xml:space="preserve"><value>Jendela lirik lain sedang merekam</value></data>
   <data name="LyricsWindowRecordingNoWindow" xml:space="preserve"><value>Tidak ada jendela lirik yang terlihat untuk direkam</value></data>
   <data name="LyricsWindowRecordingPointToWindow" xml:space="preserve"><value>Arahkan kursor ke jendela lirik yang ingin direkam</value></data>

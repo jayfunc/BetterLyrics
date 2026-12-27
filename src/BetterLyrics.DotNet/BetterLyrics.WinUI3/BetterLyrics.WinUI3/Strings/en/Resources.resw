@@ -1065,6 +1065,12 @@
   <data name="LyricsWindowSettingsControlShare.Text" xml:space="preserve">
     <value>Export</value>
   </data>
+  <data name="LyricsWindowSettingsControlExportModeOnly.Text" xml:space="preserve">
+    <value>Mode only…</value>
+  </data>
+  <data name="LyricsWindowSettingsControlExportModeWithLayout.Text" xml:space="preserve">
+    <value>Mode with layout…</value>
+  </data>
   <data name="LyricsWindowSettingsControlScreenshot.Text" xml:space="preserve">
     <value>Screenshot</value>
   </data>
@@ -1127,7 +1133,7 @@
     <value>Required</value>
   </data>
   <data name="LyricsWindowImportDialogModeDropHint.Text" xml:space="preserve">
-    <value>Drop a mode JSON file here, or click to choose one</value>
+    <value>Drop a mode file here, or click to choose one</value>
   </data>
   <data name="LyricsWindowImportDialogRemoveFile.Text" xml:space="preserve">
     <value>Remove</value>
@@ -1145,13 +1151,19 @@
     <value>Choose layout file…</value>
   </data>
   <data name="LyricsWindowImportDialogLayoutDropHint.Text" xml:space="preserve">
-    <value>Drop a layout JSON file here to use it instead</value>
+    <value>Drop a layout file here to use it instead</value>
   </data>
   <data name="LyricsWindowImportDialogLayoutFileHint.Text" xml:space="preserve">
     <value>Added as a new custom layout</value>
   </data>
   <data name="LyricsWindowImportDialogInvalidLayoutFile.Text" xml:space="preserve">
     <value>This file is not a valid layout configuration.</value>
+  </data>
+  <data name="LyricsWindowImportDialogInvalidPackage.Text" xml:space="preserve">
+    <value>This file is not a valid mode package.</value>
+  </data>
+  <data name="LyricsWindowImportDialogUnsupportedPackage.Text" xml:space="preserve">
+    <value>This mode package requires a newer version of BetterLyrics.</value>
   </data>
   <data name="LyricsWindowRecordingBusy" xml:space="preserve">
     <value>Another lyrics window is already recording</value>

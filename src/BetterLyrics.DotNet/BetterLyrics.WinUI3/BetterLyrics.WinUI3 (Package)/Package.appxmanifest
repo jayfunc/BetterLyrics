@@ -83,6 +83,17 @@
                         <uap:InfoTip>BetterLyrics Plugin</uap:InfoTip>
                     </uap:FileTypeAssociation>
                 </uap:Extension>
+                <uap:Extension Category="windows.fileTypeAssociation">
+                    <uap:FileTypeAssociation Name="blm">
+                        <uap:Logo>Assets\LogoMode.png</uap:Logo>
+                        <uap:DisplayName>BetterLyrics Mode</uap:DisplayName>
+                        <uap:SupportedFileTypes>
+                            <uap:FileType>.blm</uap:FileType>
+                        </uap:SupportedFileTypes>
+                        <uap:EditFlags OpenIsSafe="true"/>
+                        <uap:InfoTip>BetterLyrics Mode</uap:InfoTip>
+                    </uap:FileTypeAssociation>
+                </uap:Extension>
                 <uap:Extension Category="windows.protocol">
                     <uap:Protocol Name="betterlyrics">
                         <uap:DisplayName>Open with BetterLyrics</uap:DisplayName>

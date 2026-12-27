@@ -433,6 +433,8 @@
   <data name="LyricsWindowSettingsControlLyricsWindowConfig.Text" xml:space="preserve"><value>設定</value></data>
   <data name="LyricsWindowSettingsControlSetDefault.Text" xml:space="preserve"><value>設為預設</value></data>
   <data name="LyricsWindowSettingsControlShare.Text" xml:space="preserve"><value>匯出</value></data>
+  <data name="LyricsWindowSettingsControlExportModeOnly.Text" xml:space="preserve"><value>僅模式…</value></data>
+  <data name="LyricsWindowSettingsControlExportModeWithLayout.Text" xml:space="preserve"><value>模式與版面…</value></data>
   <data name="LyricsWindowSettingsControlScreenshot.Text" xml:space="preserve"><value>截圖</value></data>
   <data name="LyricsWindowSettingsControlSaveScreenshot.Text" xml:space="preserve"><value>儲存截圖</value></data>
   <data name="LyricsWindowSettingsControlSaveScreenshotAs.Text" xml:space="preserve"><value>截圖另存為…</value></data>
@@ -454,15 +456,17 @@
   <data name="LyricsWindowImportDialogTitle" xml:space="preserve"><value>匯入模式</value></data>
   <data name="LyricsWindowImportDialogModeHeader.Text" xml:space="preserve"><value>模式</value></data>
   <data name="LyricsWindowImportDialogRequired.Text" xml:space="preserve"><value>必選</value></data>
-  <data name="LyricsWindowImportDialogModeDropHint.Text" xml:space="preserve"><value>將模式 JSON 檔案拖到此處，或按一下選擇檔案</value></data>
+  <data name="LyricsWindowImportDialogModeDropHint.Text" xml:space="preserve"><value>將模式檔案拖到此處，或按一下選擇檔案</value></data>
   <data name="LyricsWindowImportDialogRemoveFile.Text" xml:space="preserve"><value>移除</value></data>
   <data name="LyricsWindowImportDialogInvalidModeFile.Text" xml:space="preserve"><value>此檔案不是有效的模式設定。</value></data>
   <data name="LyricsWindowImportDialogLayoutHeader.Text" xml:space="preserve"><value>版面</value></data>
   <data name="LyricsWindowImportDialogOptional.Text" xml:space="preserve"><value>選填</value></data>
   <data name="LyricsWindowImportDialogChooseLayoutFile.Content" xml:space="preserve"><value>選擇版面檔案…</value></data>
-  <data name="LyricsWindowImportDialogLayoutDropHint.Text" xml:space="preserve"><value>也可將版面 JSON 檔案拖到此處替換</value></data>
+  <data name="LyricsWindowImportDialogLayoutDropHint.Text" xml:space="preserve"><value>也可將版面檔案拖到此處替換</value></data>
   <data name="LyricsWindowImportDialogLayoutFileHint.Text" xml:space="preserve"><value>將作為新的自訂版面新增</value></data>
   <data name="LyricsWindowImportDialogInvalidLayoutFile.Text" xml:space="preserve"><value>此檔案不是有效的版面設定。</value></data>
+  <data name="LyricsWindowImportDialogInvalidPackage.Text" xml:space="preserve"><value>此檔案不是有效的模式包。</value></data>
+  <data name="LyricsWindowImportDialogUnsupportedPackage.Text" xml:space="preserve"><value>此模式包需要較新版本的 BetterLyrics。</value></data>
   <data name="LyricsWindowRecordingBusy" xml:space="preserve"><value>另一個歌詞視窗正在錄影</value></data>
   <data name="LyricsWindowRecordingNoWindow" xml:space="preserve"><value>沒有可錄製的歌詞視窗</value></data>
   <data name="LyricsWindowRecordingPointToWindow" xml:space="preserve"><value>請先將游標移到要錄製的歌詞視窗上</value></data>

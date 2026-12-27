@@ -433,6 +433,8 @@
   <data name="LyricsWindowSettingsControlLyricsWindowConfig.Text" xml:space="preserve"><value>Configuração</value></data>
   <data name="LyricsWindowSettingsControlSetDefault.Text" xml:space="preserve"><value>Definir como padrão</value></data>
   <data name="LyricsWindowSettingsControlShare.Text" xml:space="preserve"><value>Exportar</value></data>
+  <data name="LyricsWindowSettingsControlExportModeOnly.Text" xml:space="preserve"><value>Apenas modo…</value></data>
+  <data name="LyricsWindowSettingsControlExportModeWithLayout.Text" xml:space="preserve"><value>Modo com layout…</value></data>
   <data name="LyricsWindowSettingsControlScreenshot.Text" xml:space="preserve"><value>Captura de tela</value></data>
   <data name="LyricsWindowSettingsControlSaveScreenshot.Text" xml:space="preserve"><value>Salvar captura de tela</value></data>
   <data name="LyricsWindowSettingsControlSaveScreenshotAs.Text" xml:space="preserve"><value>Guardar captura como…</value></data>
@@ -454,15 +456,17 @@
   <data name="LyricsWindowImportDialogTitle" xml:space="preserve"><value>Importar modo</value></data>
   <data name="LyricsWindowImportDialogModeHeader.Text" xml:space="preserve"><value>Modo</value></data>
   <data name="LyricsWindowImportDialogRequired.Text" xml:space="preserve"><value>Obrigatório</value></data>
-  <data name="LyricsWindowImportDialogModeDropHint.Text" xml:space="preserve"><value>Arraste um arquivo JSON de modo para cá ou clique para escolher um</value></data>
+  <data name="LyricsWindowImportDialogModeDropHint.Text" xml:space="preserve"><value>Arraste um arquivo de modo para cá ou clique para escolher um</value></data>
   <data name="LyricsWindowImportDialogRemoveFile.Text" xml:space="preserve"><value>Remover</value></data>
   <data name="LyricsWindowImportDialogInvalidModeFile.Text" xml:space="preserve"><value>Este arquivo não é uma configuração de modo válida.</value></data>
   <data name="LyricsWindowImportDialogLayoutHeader.Text" xml:space="preserve"><value>Layout</value></data>
   <data name="LyricsWindowImportDialogOptional.Text" xml:space="preserve"><value>Opcional</value></data>
   <data name="LyricsWindowImportDialogChooseLayoutFile.Content" xml:space="preserve"><value>Escolher arquivo de layout…</value></data>
-  <data name="LyricsWindowImportDialogLayoutDropHint.Text" xml:space="preserve"><value>Arraste um arquivo JSON de layout para cá para usá-lo em vez disso</value></data>
+  <data name="LyricsWindowImportDialogLayoutDropHint.Text" xml:space="preserve"><value>Arraste um arquivo de layout para cá para usá-lo em vez disso</value></data>
   <data name="LyricsWindowImportDialogLayoutFileHint.Text" xml:space="preserve"><value>Será adicionado como um novo layout personalizado</value></data>
   <data name="LyricsWindowImportDialogInvalidLayoutFile.Text" xml:space="preserve"><value>Este arquivo não é uma configuração de layout válida.</value></data>
+  <data name="LyricsWindowImportDialogInvalidPackage.Text" xml:space="preserve"><value>Este arquivo não é um pacote de modo válido.</value></data>
+  <data name="LyricsWindowImportDialogUnsupportedPackage.Text" xml:space="preserve"><value>Este pacote de modo requer uma versão mais recente do BetterLyrics.</value></data>
   <data name="LyricsWindowRecordingBusy" xml:space="preserve"><value>Outra janela de letras já está a gravar</value></data>
   <data name="LyricsWindowRecordingNoWindow" xml:space="preserve"><value>Nenhuma janela de letras visível para gravar</value></data>
   <data name="LyricsWindowRecordingPointToWindow" xml:space="preserve"><value>Mova o cursor para a janela de letras que pretende gravar</value></data>

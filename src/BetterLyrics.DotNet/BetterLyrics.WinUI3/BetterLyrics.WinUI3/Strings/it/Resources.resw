@@ -433,6 +433,8 @@
   <data name="LyricsWindowSettingsControlLyricsWindowConfig.Text" xml:space="preserve"><value>Configurazione</value></data>
   <data name="LyricsWindowSettingsControlSetDefault.Text" xml:space="preserve"><value>Imposta come predefinito</value></data>
   <data name="LyricsWindowSettingsControlShare.Text" xml:space="preserve"><value>Esporta</value></data>
+  <data name="LyricsWindowSettingsControlExportModeOnly.Text" xml:space="preserve"><value>Solo modalità…</value></data>
+  <data name="LyricsWindowSettingsControlExportModeWithLayout.Text" xml:space="preserve"><value>Modalità con layout…</value></data>
   <data name="LyricsWindowSettingsControlScreenshot.Text" xml:space="preserve"><value>Schermata</value></data>
   <data name="LyricsWindowSettingsControlSaveScreenshot.Text" xml:space="preserve"><value>Salva schermata</value></data>
   <data name="LyricsWindowSettingsControlSaveScreenshotAs.Text" xml:space="preserve"><value>Salva screenshot con nome…</value></data>
@@ -454,15 +456,17 @@
   <data name="LyricsWindowImportDialogTitle" xml:space="preserve"><value>Importa modalità</value></data>
   <data name="LyricsWindowImportDialogModeHeader.Text" xml:space="preserve"><value>Modalità</value></data>
   <data name="LyricsWindowImportDialogRequired.Text" xml:space="preserve"><value>Obbligatorio</value></data>
-  <data name="LyricsWindowImportDialogModeDropHint.Text" xml:space="preserve"><value>Trascina qui un file JSON di modalità o fai clic per sceglierne uno</value></data>
+  <data name="LyricsWindowImportDialogModeDropHint.Text" xml:space="preserve"><value>Trascina qui un file di modalità o fai clic per sceglierne uno</value></data>
   <data name="LyricsWindowImportDialogRemoveFile.Text" xml:space="preserve"><value>Rimuovi</value></data>
   <data name="LyricsWindowImportDialogInvalidModeFile.Text" xml:space="preserve"><value>Questo file non è una configurazione di modalità valida.</value></data>
   <data name="LyricsWindowImportDialogLayoutHeader.Text" xml:space="preserve"><value>Layout</value></data>
   <data name="LyricsWindowImportDialogOptional.Text" xml:space="preserve"><value>Facoltativo</value></data>
   <data name="LyricsWindowImportDialogChooseLayoutFile.Content" xml:space="preserve"><value>Scegli file di layout…</value></data>
-  <data name="LyricsWindowImportDialogLayoutDropHint.Text" xml:space="preserve"><value>Trascina qui un file JSON di layout per usarlo al suo posto</value></data>
+  <data name="LyricsWindowImportDialogLayoutDropHint.Text" xml:space="preserve"><value>Trascina qui un file di layout per usarlo al suo posto</value></data>
   <data name="LyricsWindowImportDialogLayoutFileHint.Text" xml:space="preserve"><value>Verrà aggiunto come nuovo layout personalizzato</value></data>
   <data name="LyricsWindowImportDialogInvalidLayoutFile.Text" xml:space="preserve"><value>Questo file non è una configurazione di layout valida.</value></data>
+  <data name="LyricsWindowImportDialogInvalidPackage.Text" xml:space="preserve"><value>Questo file non è un pacchetto di modalità valido.</value></data>
+  <data name="LyricsWindowImportDialogUnsupportedPackage.Text" xml:space="preserve"><value>Questo pacchetto di modalità richiede una versione più recente di BetterLyrics.</value></data>
   <data name="LyricsWindowRecordingBusy" xml:space="preserve"><value>Un’altra finestra dei testi sta già registrando</value></data>
   <data name="LyricsWindowRecordingNoWindow" xml:space="preserve"><value>Nessuna finestra dei testi visibile da registrare</value></data>
   <data name="LyricsWindowRecordingPointToWindow" xml:space="preserve"><value>Sposta il cursore sulla finestra dei testi da registrare</value></data>

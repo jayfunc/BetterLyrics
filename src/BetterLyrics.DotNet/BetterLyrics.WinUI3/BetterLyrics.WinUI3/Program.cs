@@ -9,6 +9,7 @@ using BetterLyrics.Core.Implementations.Services.LyricsSearchService;
 using BetterLyrics.Core.Implementations.Services.PluginService;
 using BetterLyrics.Core.Interfaces.Providers;
 using BetterLyrics.Core.Interfaces.Services;
+using BetterLyrics.Core.Messages.LyricsWindow;
 using BetterLyrics.Core.Models;
 using BetterLyrics.Core.ViewModels;
 using BetterLyrics.Core.ViewModels.MusicGalleryPageViewModel;
@@ -19,6 +20,7 @@ using BetterLyrics.WinUI3.UITest;
 using BetterLyrics.WinUI3.Views;
 using BetterLyrics.WinUI3.Widget;
 using CommunityToolkit.Mvvm.DependencyInjection;
+using CommunityToolkit.Mvvm.Messaging;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.UI.Dispatching;
@@ -27,6 +29,7 @@ using Microsoft.Windows.AppLifecycle;
 using Serilog;
 using System;
 using System.Diagnostics;
+using System.IO;
 using System.Linq;
 using System.Net.Http;
 using System.Text;
@@ -180,6 +183,18 @@ public class Program
                 _logger?.LogInformation("App activated via file: {Path}", file.Path);
 
                 var windowManagerProvider = Ioc.Default.GetRequiredService<IWindowManagerProvider>();
+
+                if (Path.GetExtension(file.Path).Equals(ModeBundleHelper.FileExtension, StringComparison.OrdinalIgnoreCase))
+                {
+                    var settingsWindow = windowManagerProvider.OpenOrShowWindow<SettingsWindow>();
+                    await settingsWindow.NavigateToSettingAsync(new SettingSearchItem
+                    {
+                        Section = SettingsSection.LyricsWindowMgr
+                    });
+                    WeakReferenceMessenger.Default.Send(new LyricsWindowImportRequestedMessage(file.Path));
+                    return;
+                }
+
                 windowManagerProvider.OpenOrShowWindow<SettingsWindow>();
 
                 var pluginManagerControlViewModel = Ioc.Default.GetRequiredService<PluginManagerControlViewModel>();

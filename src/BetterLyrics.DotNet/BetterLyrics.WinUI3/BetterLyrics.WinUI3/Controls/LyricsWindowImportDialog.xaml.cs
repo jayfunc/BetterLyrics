@@ -1,9 +1,9 @@
 using BetterLyrics.Core.Enums;
+using BetterLyrics.Core.Helpers;
 using BetterLyrics.Core.Interfaces.Providers;
 using BetterLyrics.Core.Interfaces.Services;
 using BetterLyrics.Core.Models;
 using BetterLyrics.Core.Models.Settings;
-using BetterLyrics.Core.Serialization;
 using CommunityToolkit.Mvvm.DependencyInjection;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -12,7 +12,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Text.Json;
 using System.Threading.Tasks;
 using Windows.ApplicationModel.DataTransfer;
 using Windows.Storage;
@@ -21,13 +20,16 @@ namespace BetterLyrics.WinUI3.Controls;
 
 public sealed partial class LyricsWindowImportDialog : ContentDialog
 {
+    private static readonly string[] SupportedFileTypeFilter =
+        [ModeBundleHelper.FileExtension, ".json", ".zip"];
+
     private readonly ILocalizationService _localizationService =
         Ioc.Default.GetRequiredService<ILocalizationService>();
 
     private readonly IFilePickerProvider _filePickerProvider =
         Ioc.Default.GetRequiredService<IFilePickerProvider>();
 
-    private string? _layoutFilePath;
+    private bool _isLayoutFileMode;
     private LayoutProfile? _importedLayoutFile;
 
     public LyricsWindowImportDialog(IReadOnlyList<LayoutProfile> layoutProfiles)
@@ -47,9 +49,11 @@ public sealed partial class LyricsWindowImportDialog : ContentDialog
 
     public LyricsWindowStatus? ImportedMode { get; private set; }
 
-    public LayoutProfile? ImportedLayoutFile => _layoutFilePath != null ? _importedLayoutFile : null;
+    public LayoutProfile? ImportedLayoutFile => _isLayoutFileMode ? _importedLayoutFile : null;
 
     public LayoutProfile? SelectedExistingLayout { get; private set; }
+
+    public Task LoadInitialFileAsync(string filePath) => LoadPickedFileAsync(filePath, false);
 
     private void Dialog_PrimaryButtonClick(ContentDialog sender, ContentDialogButtonClickEventArgs args)
     {
@@ -59,19 +63,21 @@ public sealed partial class LyricsWindowImportDialog : ContentDialog
             return;
         }
 
-        SelectedExistingLayout = _layoutFilePath == null ? LayoutComboBox.SelectedItem as LayoutProfile : null;
+        SelectedExistingLayout = _isLayoutFileMode ? null : LayoutComboBox.SelectedItem as LayoutProfile;
     }
 
     private async void ModePickButton_Click(object sender, RoutedEventArgs e)
     {
-        var (_, filePath) = await _filePickerProvider.PickSingleFileAsync([".json"], WindowType.SettingsWindow);
-        if (filePath != null) await LoadModeFileAsync(filePath);
+        var (_, filePath) = await _filePickerProvider.PickSingleFileAsync(
+            SupportedFileTypeFilter, WindowType.SettingsWindow);
+        if (filePath != null) await LoadPickedFileAsync(filePath, false);
     }
 
     private async void LayoutPickButton_Click(object sender, RoutedEventArgs e)
     {
-        var (_, filePath) = await _filePickerProvider.PickSingleFileAsync([".json"], WindowType.SettingsWindow);
-        if (filePath != null) await LoadLayoutFileAsync(filePath);
+        var (_, filePath) = await _filePickerProvider.PickSingleFileAsync(
+            SupportedFileTypeFilter, WindowType.SettingsWindow);
+        if (filePath != null) await LoadPickedFileAsync(filePath, true);
     }
 
     private void ModeClearButton_Click(object sender, RoutedEventArgs e)
@@ -79,18 +85,18 @@ public sealed partial class LyricsWindowImportDialog : ContentDialog
         ImportedMode = null;
         ModePickButton.Visibility = Visibility.Visible;
         ModeFileState.Visibility = Visibility.Collapsed;
-        ModeErrorText.Visibility = Visibility.Collapsed;
+        SetModeError(null);
         UpdatePreview();
         UpdatePrimaryButtonState();
     }
 
     private void LayoutClearButton_Click(object sender, RoutedEventArgs e)
     {
-        _layoutFilePath = null;
+        _isLayoutFileMode = false;
         _importedLayoutFile = null;
         LayoutExistingState.Visibility = Visibility.Visible;
         LayoutFileState.Visibility = Visibility.Collapsed;
-        LayoutErrorText.Visibility = Visibility.Collapsed;
+        SetLayoutError(null);
         UpdatePreview();
         UpdatePrimaryButtonState();
     }
@@ -113,7 +119,7 @@ public sealed partial class LyricsWindowImportDialog : ContentDialog
         if (filePath == null) return;
 
         e.Handled = true;
-        await LoadModeFileAsync(filePath);
+        await LoadPickedFileAsync(filePath, false);
     }
 
     private void LayoutDropZone_DragEnter(object sender, DragEventArgs e) => UpdateDragFeedback(LayoutDropZone, e);
@@ -129,7 +135,7 @@ public sealed partial class LyricsWindowImportDialog : ContentDialog
         if (filePath == null) return;
 
         e.Handled = true;
-        await LoadLayoutFileAsync(filePath);
+        await LoadPickedFileAsync(filePath, true);
     }
 
     private static void UpdateDragFeedback(Border dropZone, DragEventArgs e)
@@ -158,17 +164,48 @@ public sealed partial class LyricsWindowImportDialog : ContentDialog
         return items.OfType<StorageFile>().FirstOrDefault()?.Path;
     }
 
+    private static bool IsArchiveFile(string filePath)
+    {
+        var extension = Path.GetExtension(filePath);
+        if (extension.Equals(ModeBundleHelper.FileExtension, StringComparison.OrdinalIgnoreCase) ||
+            extension.Equals(".zip", StringComparison.OrdinalIgnoreCase))
+            return true;
+
+        try
+        {
+            Span<byte> signature = stackalloc byte[2];
+            using var stream = File.OpenRead(filePath);
+            return stream.Read(signature) == 2 &&
+                   signature[0] == (byte)'P' &&
+                   signature[1] == (byte)'K';
+        }
+        catch (Exception)
+        {
+            return false;
+        }
+    }
+
+    private async Task LoadPickedFileAsync(string filePath, bool fromLayoutZone)
+    {
+        if (IsArchiveFile(filePath))
+            await LoadBundleFileAsync(filePath, fromLayoutZone);
+        else if (fromLayoutZone)
+            await LoadLayoutFileAsync(filePath);
+        else
+            await LoadModeFileAsync(filePath);
+    }
+
     private async Task LoadModeFileAsync(string filePath)
     {
         var json = await ReadJsonFileAsync(filePath);
         LyricsWindowStatus? status = null;
-        var valid = json != null && TryParseMode(json, out status);
+        var valid = json != null && ModeBundleHelper.TryDeserializeMode(json, out status);
         ImportedMode = valid ? status : null;
 
         ModeFileNameText.Text = Path.GetFileName(filePath);
         ModePickButton.Visibility = Visibility.Collapsed;
         ModeFileState.Visibility = Visibility.Visible;
-        ModeErrorText.Visibility = valid ? Visibility.Collapsed : Visibility.Visible;
+        SetModeError(valid ? null : "LyricsWindowImportDialogInvalidModeFile/Text");
 
         UpdatePreview();
         UpdatePrimaryButtonState();
@@ -178,17 +215,109 @@ public sealed partial class LyricsWindowImportDialog : ContentDialog
     {
         var json = await ReadJsonFileAsync(filePath);
         LayoutProfile? layout = null;
-        var valid = json != null && TryParseLayout(json, out layout);
-        _layoutFilePath = filePath;
+        var valid = json != null && ModeBundleHelper.TryDeserializeLayout(json, out layout);
+        _isLayoutFileMode = true;
         _importedLayoutFile = valid ? layout : null;
 
         LayoutFileNameText.Text = Path.GetFileName(filePath);
         LayoutExistingState.Visibility = Visibility.Collapsed;
         LayoutFileState.Visibility = Visibility.Visible;
-        LayoutErrorText.Visibility = valid ? Visibility.Collapsed : Visibility.Visible;
+        SetLayoutError(valid ? null : "LyricsWindowImportDialogInvalidLayoutFile/Text");
 
         UpdatePreview();
         UpdatePrimaryButtonState();
+    }
+
+    private async Task LoadBundleFileAsync(string filePath, bool fromLayoutZone)
+    {
+        ModeBundleReadResult result;
+
+        try
+        {
+            await using var stream = File.OpenRead(filePath);
+            result = ModeBundleHelper.Read(stream);
+        }
+        catch (Exception)
+        {
+            result = new ModeBundleReadResult(ModeBundleReadStatus.InvalidPackage, null, null);
+        }
+
+        if (result.Status != ModeBundleReadStatus.Success || result.Mode == null)
+        {
+            var errorKey = result.Status == ModeBundleReadStatus.UnsupportedVersion
+                ? "LyricsWindowImportDialogUnsupportedPackage/Text"
+                : "LyricsWindowImportDialogInvalidPackage/Text";
+
+            if (fromLayoutZone)
+                SetLayoutError(errorKey);
+            else
+                SetModeError(errorKey);
+
+            return;
+        }
+
+        SetModeError(null);
+        SetLayoutError(null);
+
+        ImportedMode = result.Mode;
+        ModeFileNameText.Text = Path.GetFileName(filePath);
+        ModePickButton.Visibility = Visibility.Collapsed;
+        ModeFileState.Visibility = Visibility.Visible;
+
+        if (result.Layout != null)
+            ApplyBundleLayout(result.Layout, Path.GetFileName(filePath));
+
+        UpdatePreview();
+        UpdatePrimaryButtonState();
+    }
+
+    private void ApplyBundleLayout(LayoutProfile layout, string packageFileName)
+    {
+        if (layout.Mode != NowPlayingLayoutMode.Custom)
+        {
+            var systemProfile = LayoutComboBox.Items.OfType<LayoutProfile>()
+                .FirstOrDefault(x => x.Mode == layout.Mode);
+
+            if (systemProfile != null)
+            {
+                _isLayoutFileMode = false;
+                _importedLayoutFile = null;
+                LayoutExistingState.Visibility = Visibility.Visible;
+                LayoutFileState.Visibility = Visibility.Collapsed;
+                LayoutComboBox.SelectedItem = systemProfile;
+                return;
+            }
+
+            layout.Mode = NowPlayingLayoutMode.Custom;
+        }
+
+        _isLayoutFileMode = true;
+        _importedLayoutFile = layout;
+        LayoutFileNameText.Text = string.IsNullOrWhiteSpace(layout.Name) ? packageFileName : layout.Name;
+        LayoutExistingState.Visibility = Visibility.Collapsed;
+        LayoutFileState.Visibility = Visibility.Visible;
+    }
+
+    private void SetModeError(string? key)
+    {
+        SetError(ModeErrorText, key);
+    }
+
+    private void SetLayoutError(string? key)
+    {
+        SetError(LayoutErrorText, key);
+    }
+
+    private void SetError(TextBlock textBlock, string? key)
+    {
+        if (key == null)
+        {
+            textBlock.Visibility = Visibility.Collapsed;
+            return;
+        }
+
+        textBlock.Text = _localizationService.GetLocalizedString(key);
+        textBlock.Visibility = Visibility.Visible;
     }
 
     private static async Task<string?> ReadJsonFileAsync(string filePath)
@@ -203,57 +332,14 @@ public sealed partial class LyricsWindowImportDialog : ContentDialog
         }
     }
 
-    private static bool TryParseMode(string json, out LyricsWindowStatus? status)
-    {
-        status = null;
-
-        try
-        {
-            using var document = JsonDocument.Parse(json);
-            if (document.RootElement.ValueKind != JsonValueKind.Object ||
-                !document.RootElement.TryGetProperty(nameof(LyricsWindowStatus.WindowBounds), out _))
-                return false;
-
-            status = JsonSerializer.Deserialize(json, SourceGenerationContext.Default.LyricsWindowStatus);
-            return status != null;
-        }
-        catch (Exception)
-        {
-            return false;
-        }
-    }
-
-    private static bool TryParseLayout(string json, out LayoutProfile? layout)
-    {
-        layout = null;
-
-        try
-        {
-            using var document = JsonDocument.Parse(json);
-            if (document.RootElement.ValueKind != JsonValueKind.Object ||
-                !document.RootElement.TryGetProperty(nameof(LayoutProfile.RowDefinitions), out _) ||
-                !document.RootElement.TryGetProperty(nameof(LayoutProfile.ColumnDefinitions), out _) ||
-                !document.RootElement.TryGetProperty(nameof(LayoutProfile.Placements), out _))
-                return false;
-
-            layout = JsonSerializer.Deserialize(json, SourceGenerationContext.Default.LayoutProfile);
-            return layout != null;
-        }
-        catch (Exception)
-        {
-            return false;
-        }
-    }
-
     private void UpdatePreview()
     {
-        var isFileMode = _layoutFilePath != null;
-        var layout = isFileMode
+        var layout = _isLayoutFileMode
             ? _importedLayoutFile
             : LayoutComboBox.SelectedItem as LayoutProfile;
 
-        var activePreview = isFileMode ? LayoutFilePreview : ExistingLayoutPreview;
-        var inactivePreview = isFileMode ? ExistingLayoutPreview : LayoutFilePreview;
+        var activePreview = _isLayoutFileMode ? LayoutFilePreview : ExistingLayoutPreview;
+        var inactivePreview = _isLayoutFileMode ? ExistingLayoutPreview : LayoutFilePreview;
 
         inactivePreview.Visibility = Visibility.Collapsed;
 
@@ -271,6 +357,6 @@ public sealed partial class LyricsWindowImportDialog : ContentDialog
 
     private void UpdatePrimaryButtonState()
     {
-        IsPrimaryButtonEnabled = ImportedMode != null && (_layoutFilePath == null || _importedLayoutFile != null);
+        IsPrimaryButtonEnabled = ImportedMode != null && (!_isLayoutFileMode || _importedLayoutFile != null);
     }
 }

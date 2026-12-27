@@ -198,7 +198,18 @@
                                                                 Click="CopyAndTransformMenuFlyoutItem_Click"
                                                                 Tag="WallpaperMode" />
                                                         </MenuFlyoutSubItem>
-                                                        <MenuFlyoutItem x:Uid="LyricsWindowSettingsControlShare" Click="ShareMenuFlyoutItem_Click" />
+                                                        <MenuFlyoutSubItem
+                                                            x:Uid="LyricsWindowSettingsControlShare"
+                                                            Tag="Export">
+                                                            <MenuFlyoutItem
+                                                                x:Uid="LyricsWindowSettingsControlExportModeOnly"
+                                                                Click="ShareMenuFlyoutItem_Click"
+                                                                Tag="ModeOnly" />
+                                                            <MenuFlyoutItem
+                                                                x:Uid="LyricsWindowSettingsControlExportModeWithLayout"
+                                                                Click="ExportModeWithLayoutMenuFlyoutItem_Click"
+                                                                Tag="ModeWithLayout" />
+                                                        </MenuFlyoutSubItem>
                                                         <MenuFlyoutSubItem x:Uid="LyricsWindowSettingsControlScreenshot" Tag="Screenshot">
                                                             <MenuFlyoutItem
                                                                 x:Uid="LyricsWindowSettingsControlSaveScreenshot"

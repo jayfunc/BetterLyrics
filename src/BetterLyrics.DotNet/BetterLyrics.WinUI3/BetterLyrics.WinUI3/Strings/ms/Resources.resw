@@ -433,6 +433,8 @@
   <data name="LyricsWindowSettingsControlLyricsWindowConfig.Text" xml:space="preserve"><value>Konfigurasi</value></data>
   <data name="LyricsWindowSettingsControlSetDefault.Text" xml:space="preserve"><value>Tetapkan sebagai lalai</value></data>
   <data name="LyricsWindowSettingsControlShare.Text" xml:space="preserve"><value>Eksport</value></data>
+  <data name="LyricsWindowSettingsControlExportModeOnly.Text" xml:space="preserve"><value>Mod sahaja…</value></data>
+  <data name="LyricsWindowSettingsControlExportModeWithLayout.Text" xml:space="preserve"><value>Mod dengan susun atur…</value></data>
   <data name="LyricsWindowSettingsControlScreenshot.Text" xml:space="preserve"><value>Tangkapan skrin</value></data>
   <data name="LyricsWindowSettingsControlSaveScreenshot.Text" xml:space="preserve"><value>Simpan tangkapan skrin</value></data>
   <data name="LyricsWindowSettingsControlSaveScreenshotAs.Text" xml:space="preserve"><value>Simpan tangkapan skrin sebagai…</value></data>
@@ -454,15 +456,17 @@
   <data name="LyricsWindowImportDialogTitle" xml:space="preserve"><value>Import mod</value></data>
   <data name="LyricsWindowImportDialogModeHeader.Text" xml:space="preserve"><value>Mod</value></data>
   <data name="LyricsWindowImportDialogRequired.Text" xml:space="preserve"><value>Wajib</value></data>
-  <data name="LyricsWindowImportDialogModeDropHint.Text" xml:space="preserve"><value>Letakkan fail JSON mod di sini atau klik untuk memilih fail</value></data>
+  <data name="LyricsWindowImportDialogModeDropHint.Text" xml:space="preserve"><value>Letakkan fail mod di sini atau klik untuk memilih fail</value></data>
   <data name="LyricsWindowImportDialogRemoveFile.Text" xml:space="preserve"><value>Buang</value></data>
   <data name="LyricsWindowImportDialogInvalidModeFile.Text" xml:space="preserve"><value>Fail ini bukan konfigurasi mod yang sah.</value></data>
   <data name="LyricsWindowImportDialogLayoutHeader.Text" xml:space="preserve"><value>Susun atur</value></data>
   <data name="LyricsWindowImportDialogOptional.Text" xml:space="preserve"><value>Pilihan</value></data>
   <data name="LyricsWindowImportDialogChooseLayoutFile.Content" xml:space="preserve"><value>Pilih fail susun atur…</value></data>
-  <data name="LyricsWindowImportDialogLayoutDropHint.Text" xml:space="preserve"><value>Letakkan fail JSON susun atur di sini untuk menggunakannya sebagai gantinya</value></data>
+  <data name="LyricsWindowImportDialogLayoutDropHint.Text" xml:space="preserve"><value>Letakkan fail susun atur di sini untuk menggunakannya sebagai gantinya</value></data>
   <data name="LyricsWindowImportDialogLayoutFileHint.Text" xml:space="preserve"><value>Akan ditambah sebagai susun atur tersuai baharu</value></data>
   <data name="LyricsWindowImportDialogInvalidLayoutFile.Text" xml:space="preserve"><value>Fail ini bukan konfigurasi susun atur yang sah.</value></data>
+  <data name="LyricsWindowImportDialogInvalidPackage.Text" xml:space="preserve"><value>Fail ini bukan pakej mod yang sah.</value></data>
+  <data name="LyricsWindowImportDialogUnsupportedPackage.Text" xml:space="preserve"><value>Pakej mod ini memerlukan versi BetterLyrics yang lebih baharu.</value></data>
   <data name="LyricsWindowRecordingBusy" xml:space="preserve"><value>Tetingkap lirik lain sedang merakam</value></data>
   <data name="LyricsWindowRecordingNoWindow" xml:space="preserve"><value>Tiada tetingkap lirik yang kelihatan untuk dirakam</value></data>
   <data name="LyricsWindowRecordingPointToWindow" xml:space="preserve"><value>Alihkan kursor ke tetingkap lirik yang ingin dirakam</value></data>

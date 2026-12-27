@@ -433,6 +433,8 @@
   <data name="LyricsWindowSettingsControlLyricsWindowConfig.Text" xml:space="preserve"><value>التكوين</value></data>
   <data name="LyricsWindowSettingsControlSetDefault.Text" xml:space="preserve"><value>تعيين كافتراضي</value></data>
   <data name="LyricsWindowSettingsControlShare.Text" xml:space="preserve"><value>تصدير</value></data>
+  <data name="LyricsWindowSettingsControlExportModeOnly.Text" xml:space="preserve"><value>الوضع فقط…</value></data>
+  <data name="LyricsWindowSettingsControlExportModeWithLayout.Text" xml:space="preserve"><value>الوضع مع التخطيط…</value></data>
   <data name="LyricsWindowSettingsControlScreenshot.Text" xml:space="preserve"><value>لقطة الشاشة</value></data>
   <data name="LyricsWindowSettingsControlSaveScreenshot.Text" xml:space="preserve"><value>حفظ لقطة الشاشة</value></data>
   <data name="LyricsWindowSettingsControlSaveScreenshotAs.Text" xml:space="preserve"><value>حفظ لقطة الشاشة باسم…</value></data>
@@ -454,15 +456,17 @@
   <data name="LyricsWindowImportDialogTitle" xml:space="preserve"><value>استيراد الوضع</value></data>
   <data name="LyricsWindowImportDialogModeHeader.Text" xml:space="preserve"><value>الوضع</value></data>
   <data name="LyricsWindowImportDialogRequired.Text" xml:space="preserve"><value>مطلوب</value></data>
-  <data name="LyricsWindowImportDialogModeDropHint.Text" xml:space="preserve"><value>أفلت ملف JSON للوضع هنا أو انقر لاختيار ملف</value></data>
+  <data name="LyricsWindowImportDialogModeDropHint.Text" xml:space="preserve"><value>أفلت ملف الوضع هنا أو انقر لاختيار ملف</value></data>
   <data name="LyricsWindowImportDialogRemoveFile.Text" xml:space="preserve"><value>إزالة</value></data>
   <data name="LyricsWindowImportDialogInvalidModeFile.Text" xml:space="preserve"><value>هذا الملف ليس ملف تكوين وضع صالحًا.</value></data>
   <data name="LyricsWindowImportDialogLayoutHeader.Text" xml:space="preserve"><value>التخطيط</value></data>
   <data name="LyricsWindowImportDialogOptional.Text" xml:space="preserve"><value>اختياري</value></data>
   <data name="LyricsWindowImportDialogChooseLayoutFile.Content" xml:space="preserve"><value>اختيار ملف التخطيط…</value></data>
-  <data name="LyricsWindowImportDialogLayoutDropHint.Text" xml:space="preserve"><value>أفلت ملف JSON للتخطيط هنا لاستخدامه بدلًا من ذلك</value></data>
+  <data name="LyricsWindowImportDialogLayoutDropHint.Text" xml:space="preserve"><value>أفلت ملف التخطيط هنا لاستخدامه بدلًا من ذلك</value></data>
   <data name="LyricsWindowImportDialogLayoutFileHint.Text" xml:space="preserve"><value>ستتم إضافته كتخطيط مخصص جديد</value></data>
   <data name="LyricsWindowImportDialogInvalidLayoutFile.Text" xml:space="preserve"><value>هذا الملف ليس ملف تكوين تخطيط صالحًا.</value></data>
+  <data name="LyricsWindowImportDialogInvalidPackage.Text" xml:space="preserve"><value>هذا الملف ليس حزمة وضع صالحة.</value></data>
+  <data name="LyricsWindowImportDialogUnsupportedPackage.Text" xml:space="preserve"><value>تتطلب حزمة الوضع هذه إصدارًا أحدث من BetterLyrics.</value></data>
   <data name="LyricsWindowRecordingBusy" xml:space="preserve"><value>نافذة كلمات أخرى تسجل بالفعل</value></data>
   <data name="LyricsWindowRecordingNoWindow" xml:space="preserve"><value>لا توجد نافذة كلمات مرئية للتسجيل</value></data>
   <data name="LyricsWindowRecordingPointToWindow" xml:space="preserve"><value>حرّك المؤشر فوق نافذة الكلمات التي تريد تسجيلها</value></data>
