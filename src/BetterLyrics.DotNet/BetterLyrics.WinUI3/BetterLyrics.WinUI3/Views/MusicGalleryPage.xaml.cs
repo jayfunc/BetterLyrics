@@ -8,7 +8,6 @@ using BetterLyrics.Core.Models.Settings;
 using BetterLyrics.Core.ViewModels.MusicGalleryPageViewModel;
 using BetterLyrics.WinUI3.Helpers;
 using CommunityToolkit.Mvvm.DependencyInjection;
-using Microsoft.UI.Input;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
@@ -16,8 +15,6 @@ using System;
 using System.IO;
 using System.Linq;
 using Windows.ApplicationModel.DataTransfer;
-using Windows.Foundation;
-using Windows.Graphics;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -36,9 +33,7 @@ public sealed partial class MusicGalleryPage : BasePage
         Ioc.Default.GetRequiredService<ILauncherProvider>();
 
     private readonly ISmtcService _smtcService = Ioc.Default.GetRequiredService<ISmtcService>();
-    private InputNonClientPointerSource? _nonClientPointerSource;
-    private RectInt32 _searchBoxPassthroughRect;
-    private bool _isPassthroughRegionSet;
+    private readonly TitleBarPassthroughRegion _searchBoxPassthroughRegion;
 
     public MusicGalleryPageViewModel ViewModel => (MusicGalleryPageViewModel)DataContext;
 
@@ -62,6 +57,7 @@ public sealed partial class MusicGalleryPage : BasePage
     {
         InitializeComponent();
         DataContext = Ioc.Default.GetRequiredService<MusicGalleryPageViewModel>();
+        _searchBoxPassthroughRegion = new(SongSearchBox);
     }
 
     private async void SongPathHyperlinkButton_Click(object sender, RoutedEventArgs e)
@@ -200,17 +196,10 @@ public sealed partial class MusicGalleryPage : BasePage
     protected override void OnLoaded()
     {
         ViewModel?.HandleAutoPlay();
-        LayoutUpdated += MusicGalleryPage_LayoutUpdated;
-        if (XamlRoot != null) XamlRoot.Changed += XamlRoot_Changed;
-        DispatcherQueue.TryEnqueue(UpdateSearchBoxPassthroughRegion);
     }
 
     protected override void OnUnloaded()
     {
-        LayoutUpdated -= MusicGalleryPage_LayoutUpdated;
-        if (XamlRoot != null) XamlRoot.Changed -= XamlRoot_Changed;
-        ClearSearchBoxPassthroughRegion();
-
         if (ViewModel is { } viewModel)
         {
             viewModel.CancelRefreshSongs();
@@ -219,63 +208,6 @@ public sealed partial class MusicGalleryPage : BasePage
                 viewModel.PausePlayback();
             }
         }
-    }
-
-    private void MusicGalleryPage_LayoutUpdated(object? sender, object e) =>
-        UpdateSearchBoxPassthroughRegion();
-
-    private void XamlRoot_Changed(XamlRoot sender, XamlRootChangedEventArgs args) =>
-        UpdateSearchBoxPassthroughRegion();
-
-    private void UpdateSearchBoxPassthroughRegion()
-    {
-        if (XamlRoot == null || !SongSearchBox.IsLoaded ||
-            SongSearchBox.ActualWidth <= 0 || SongSearchBox.ActualHeight <= 0)
-        {
-            return;
-        }
-
-        try
-        {
-            var bounds = SongSearchBox.TransformToVisual(null).TransformBounds(
-                new Rect(0, 0, SongSearchBox.ActualWidth, SongSearchBox.ActualHeight));
-            var scale = XamlRoot.RasterizationScale;
-            var rect = new RectInt32(
-                (int)Math.Floor(bounds.X * scale),
-                (int)Math.Floor(bounds.Y * scale),
-                (int)Math.Ceiling(bounds.Width * scale),
-                (int)Math.Ceiling(bounds.Height * scale));
-
-            if (_isPassthroughRegionSet && rect.Equals(_searchBoxPassthroughRect)) return;
-
-            _nonClientPointerSource ??=
-                InputNonClientPointerSource.GetForWindowId(XamlRoot.ContentIslandEnvironment.AppWindowId);
-            if (_nonClientPointerSource == null) return;
-
-            _nonClientPointerSource.SetRegionRects(NonClientRegionKind.Passthrough, [rect]);
-            _searchBoxPassthroughRect = rect;
-            _isPassthroughRegionSet = true;
-        }
-        catch (Exception ex)
-        {
-            System.Diagnostics.Debug.WriteLine($"UpdateSearchBoxPassthroughRegion: {ex}");
-        }
-    }
-
-    private void ClearSearchBoxPassthroughRegion()
-    {
-        if (!_isPassthroughRegionSet) return;
-
-        try
-        {
-            _nonClientPointerSource?.ClearRegionRects(NonClientRegionKind.Passthrough);
-        }
-        catch (Exception)
-        {
-        }
-
-        _isPassthroughRegionSet = false;
-        _nonClientPointerSource = null;
     }
 
     private async void RemoveFromPlaylistMenuFlyoutItem_Click(object sender, RoutedEventArgs e)

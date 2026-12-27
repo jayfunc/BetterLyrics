@@ -5,6 +5,7 @@ using BetterLyrics.Core.Extensions;
 using BetterLyrics.Core.Models;
 using BetterLyrics.Core.ViewModels;
 using BetterLyrics.WinUI3.Controls;
+using BetterLyrics.WinUI3.Helpers;
 using CommunityToolkit.Mvvm.DependencyInjection;
 using CommunityToolkit.WinUI.Controls;
 using Microsoft.UI.Composition;
@@ -21,10 +22,13 @@ public sealed partial class SettingsPage : BasePage
 {
     public SettingsPageViewModel ViewModel => (SettingsPageViewModel)DataContext;
 
+    private readonly TitleBarPassthroughRegion _searchBoxPassthroughRegion;
+
     public SettingsPage()
     {
         DataContext = Ioc.Default.GetRequiredService<SettingsPageViewModel>();
         InitializeComponent();
+        _searchBoxPassthroughRegion = new(SearchBox);
     }
 
     protected override void BindGeneratedControls()

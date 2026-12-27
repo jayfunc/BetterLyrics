@@ -37,8 +37,7 @@
                 <AutoSuggestBox
                     x:Name="SearchBox"
                     x:Uid="SettingsSearchBox"
-                    Width="256"
-                    Margin="0,0,8,0"
+                    Margin="0,0,3,0"
                     VerticalAlignment="Center"
                     GotFocus="AutoSuggestBox_GotFocus"
                     ItemsSource="{x:Bind ViewModel.FilteredSettings, Mode=OneWay}"
