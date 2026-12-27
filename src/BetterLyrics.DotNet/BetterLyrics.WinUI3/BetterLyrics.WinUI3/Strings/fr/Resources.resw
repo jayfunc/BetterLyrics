@@ -1186,7 +1186,9 @@
   <data name="SettingsPageSearchLoading.Text" xml:space="preserve"><value>Recherche en cours...</value></data>
   <data name="SettingsPageSearchNotFound.Text" xml:space="preserve"><value>Aucun résultat trouvé</value></data>
   <data name="SettingsPageMonitorLayout.Header" xml:space="preserve"><value>Disposition actuelle des écrans</value></data>
+  <data name="SettingsPageMonitorLayoutButton.Text" xml:space="preserve"><value>Disposition actuelle des écrans</value></data>
   <data name="SettingsPageOpenDisplaySettings.Header" xml:space="preserve"><value>Ouvrir les paramètres d’affichage du système</value></data>
+  <data name="SettingsPageOpenDisplaySettingsButton.Content" xml:space="preserve"><value>Ouvrir les paramètres d’affichage du système</value></data>
   <data name="SettingsPageSemanticEffects.Header" xml:space="preserve"><value>Calque sémantique des paroles</value></data>
   <data name="SettingsPageSemanticEffects.Description" xml:space="preserve"><value>Génère des particules (cœur, pluie, neige, etc.) lorsque certains mots-clés apparaissent dans les paroles</value></data>
   <data name="SettingsPageCopyDeepLink.Text" xml:space="preserve"><value>Copier le lien profond</value></data>

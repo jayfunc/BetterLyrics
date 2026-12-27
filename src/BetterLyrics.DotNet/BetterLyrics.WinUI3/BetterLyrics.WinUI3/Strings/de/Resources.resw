@@ -1186,7 +1186,9 @@
   <data name="SettingsPageSearchLoading.Text" xml:space="preserve"><value>Suche läuft...</value></data>
   <data name="SettingsPageSearchNotFound.Text" xml:space="preserve"><value>Keine Ergebnisse gefunden</value></data>
   <data name="SettingsPageMonitorLayout.Header" xml:space="preserve"><value>Aktuelle Anzeigenanordnung</value></data>
+  <data name="SettingsPageMonitorLayoutButton.Text" xml:space="preserve"><value>Aktuelle Anzeigenanordnung</value></data>
   <data name="SettingsPageOpenDisplaySettings.Header" xml:space="preserve"><value>Systemanzeigeeinstellungen öffnen</value></data>
+  <data name="SettingsPageOpenDisplaySettingsButton.Content" xml:space="preserve"><value>Systemanzeigeeinstellungen öffnen</value></data>
   <data name="SettingsPageSemanticEffects.Header" xml:space="preserve"><value>Semantische Songtext-Ebene</value></data>
   <data name="SettingsPageSemanticEffects.Description" xml:space="preserve"><value>Erzeugt Partikel (z. B. Herz, Regen, Schnee), wenn bestimmte Schlüsselwörter im Songtext erscheinen</value></data>
   <data name="SettingsPageCopyDeepLink.Text" xml:space="preserve"><value>Deep-Link kopieren</value></data>
