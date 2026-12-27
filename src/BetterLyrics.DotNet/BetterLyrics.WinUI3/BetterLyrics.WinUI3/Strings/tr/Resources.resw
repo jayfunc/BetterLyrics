@@ -214,6 +214,7 @@
   <data name="RecordingFailed" xml:space="preserve"><value>Kayıt başarısız</value></data>
   <data name="AlbumArtSaveFailed" xml:space="preserve"><value>Albüm kapağı kaydedilemedi</value></data>
   <data name="FailToStartLXMusicServer" xml:space="preserve"><value>LX Music sunucusuna bağlanılamadı. "Ayarlar – Çalma kaynağı – LX Music – LX Music sunucusu" bölümünde bağlantının doğru girildiğini denetleyin.</value></data>
+  <data name="PlaybackSourceConfigProvidersSummary" xml:space="preserve"><value>{1} kaynaktan {0} tanesi etkin</value></data>
   <data name="FileSystemServiceCleaningCache" xml:space="preserve"><value>Önbellek temizleniyor...</value></data>
   <data name="FileSystemServiceConnectFailed" xml:space="preserve"><value>Bağlantı başarısız</value></data>
   <data name="FileSystemServiceConnecting" xml:space="preserve"><value>Bağlanıyor...</value></data>
@@ -1202,8 +1203,6 @@
   <data name="MediaFieldCorrection.Text" xml:space="preserve"><value>Şarkı bilgisi düzeltmesi</value></data>
   <data name="MediaFieldCorrectionRules.Header" xml:space="preserve"><value>Kurallar</value></data>
   <data name="MediaFieldCorrectionRules.Description" xml:space="preserve"><value>Bu oynatıcının bildirdiği başlığı, sanatçıyı veya albümü yeniden yazar. Kurallar sırayla çalışır ve yalnızca bu oynatıcıyı etkiler.</value></data>
-  <data name="MediaFieldCorrectionManageRules.Content" xml:space="preserve"><value>Kuralları yönet</value></data>
-  <data name="MediaFieldCorrectionDialogTitle" xml:space="preserve"><value>Şarkı bilgisi düzeltmesi</value></data>
   <data name="MediaFieldCorrectionRuleCount" xml:space="preserve"><value>{0} kural</value></data>
   <data name="MediaFieldCorrectionSearch.PlaceholderText" xml:space="preserve"><value>Kural ara</value></data>
   <data name="MediaFieldCorrectionInsertSnippet.Content" xml:space="preserve"><value>Örnek ekle</value></data>

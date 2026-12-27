@@ -214,6 +214,7 @@
   <data name="RecordingFailed" xml:space="preserve"><value>रिकॉर्डिंग विफल</value></data>
   <data name="AlbumArtSaveFailed" xml:space="preserve"><value>एल्बम आर्ट सहेजने में विफल</value></data>
   <data name="FailToStartLXMusicServer" xml:space="preserve"><value>LX Music सर्वर से कनेक्ट नहीं हो सका। कृपया "सेटिंग्स – प्लेबैक स्रोत – LX Music – LX Music सर्वर" में जाकर जाँचें कि लिंक सही ढंग से दर्ज है।</value></data>
+  <data name="PlaybackSourceConfigProvidersSummary" xml:space="preserve"><value>{1} में से {0} स्रोत सक्षम</value></data>
   <data name="FileSystemServiceCleaningCache" xml:space="preserve"><value>कैश साफ़ हो रहा है...</value></data>
   <data name="FileSystemServiceConnectFailed" xml:space="preserve"><value>कनेक्शन विफल</value></data>
   <data name="FileSystemServiceConnecting" xml:space="preserve"><value>कनेक्ट हो रहा है...</value></data>
@@ -1202,8 +1203,6 @@
   <data name="MediaFieldCorrection.Text" xml:space="preserve"><value>गाने की जानकारी का सुधार</value></data>
   <data name="MediaFieldCorrectionRules.Header" xml:space="preserve"><value>नियम</value></data>
   <data name="MediaFieldCorrectionRules.Description" xml:space="preserve"><value>इस प्लेयर द्वारा रिपोर्ट किए गए शीर्षक, कलाकार या एल्बम को पुनः लिखता है। नियम क्रम से चलते हैं और केवल इस प्लेयर पर लागू होते हैं।</value></data>
-  <data name="MediaFieldCorrectionManageRules.Content" xml:space="preserve"><value>नियम प्रबंधित करें</value></data>
-  <data name="MediaFieldCorrectionDialogTitle" xml:space="preserve"><value>गाने की जानकारी का सुधार</value></data>
   <data name="MediaFieldCorrectionRuleCount" xml:space="preserve"><value>{0} नियम</value></data>
   <data name="MediaFieldCorrectionSearch.PlaceholderText" xml:space="preserve"><value>नियम खोजें</value></data>
   <data name="MediaFieldCorrectionInsertSnippet.Content" xml:space="preserve"><value>उदाहरण डालें</value></data>

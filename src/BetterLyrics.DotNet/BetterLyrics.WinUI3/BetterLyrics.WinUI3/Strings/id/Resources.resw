@@ -214,6 +214,7 @@
   <data name="RecordingFailed" xml:space="preserve"><value>Perekaman gagal</value></data>
   <data name="AlbumArtSaveFailed" xml:space="preserve"><value>Gagal menyimpan sampul album</value></data>
   <data name="FailToStartLXMusicServer" xml:space="preserve"><value>Tidak dapat terhubung ke Server LX Music. Periksa di "Pengaturan – Sumber pemutaran – LX Music – Server LX Music" apakah tautan sudah dimasukkan dengan benar.</value></data>
+  <data name="PlaybackSourceConfigProvidersSummary" xml:space="preserve"><value>{0} dari {1} sumber diaktifkan</value></data>
   <data name="FileSystemServiceCleaningCache" xml:space="preserve"><value>Menghapus cache...</value></data>
   <data name="FileSystemServiceConnectFailed" xml:space="preserve"><value>Koneksi gagal</value></data>
   <data name="FileSystemServiceConnecting" xml:space="preserve"><value>Menghubungkan...</value></data>
@@ -1202,8 +1203,6 @@
   <data name="MediaFieldCorrection.Text" xml:space="preserve"><value>Koreksi informasi lagu</value></data>
   <data name="MediaFieldCorrectionRules.Header" xml:space="preserve"><value>Aturan</value></data>
   <data name="MediaFieldCorrectionRules.Description" xml:space="preserve"><value>Menulis ulang judul, artis, atau album yang dilaporkan pemutar ini. Aturan dijalankan berurutan dan hanya memengaruhi pemutar ini.</value></data>
-  <data name="MediaFieldCorrectionManageRules.Content" xml:space="preserve"><value>Kelola aturan</value></data>
-  <data name="MediaFieldCorrectionDialogTitle" xml:space="preserve"><value>Koreksi informasi lagu</value></data>
   <data name="MediaFieldCorrectionRuleCount" xml:space="preserve"><value>{0} aturan</value></data>
   <data name="MediaFieldCorrectionSearch.PlaceholderText" xml:space="preserve"><value>Cari aturan</value></data>
   <data name="MediaFieldCorrectionInsertSnippet.Content" xml:space="preserve"><value>Sisipkan contoh</value></data>

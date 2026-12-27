@@ -76,6 +76,8 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
     private readonly Debouncer _fieldCorrectionPreviewDebouncer = new();
     private long _fieldCorrectionPreviewVersion;
     private bool _isSyncingLastFmState;
+    private MediaSourceProviderInfo? _summaryProvider;
+    private MediaSourceProviderInfo? _configPathProvider;
 
     public ObservableCollection<PlaybackLibSettingsNavMenuItem> NavItems = [];
 
@@ -142,6 +144,48 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
     [ObservableProperty] public partial bool IsDiscordConnected { get; set; }
 
     [ObservableProperty] public partial bool IsConfigPanelOpen { get; set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsConfigMainPage))]
+    [NotifyPropertyChangedFor(nameof(IsConfigSubPage))]
+    [NotifyPropertyChangedFor(nameof(ConfigPageTitle))]
+    public partial PlaybackSourceConfigPage ConfigPage { get; set; }
+
+    public bool IsConfigMainPage => ConfigPage == PlaybackSourceConfigPage.Main;
+
+    public bool IsConfigSubPage => ConfigPage != PlaybackSourceConfigPage.Main;
+
+    public string ConfigPageTitle => ConfigPage switch
+    {
+        PlaybackSourceConfigPage.FieldCorrection => _localizationService.GetLocalizedString("MediaFieldCorrection/Text"),
+        PlaybackSourceConfigPage.AlbumArtSearchProviders => _localizationService.GetLocalizedString("SettingsPageAlbumArtSearchProvidersConfig/Text"),
+        PlaybackSourceConfigPage.LyricsSearchProviders => _localizationService.GetLocalizedString("SettingsPageLyricsSearchProvidersConfig/Text"),
+        _ => string.Empty
+    };
+
+    public string AlbumArtProvidersSummary
+    {
+        get
+        {
+            var providers = SelectedMediaSourceProvider?.AlbumArtSearchProvidersInfo;
+            return providers == null
+                ? string.Empty
+                : FormatProvidersSummary(providers.Count(x => x.IsEnabled), providers.Count);
+        }
+    }
+
+    public string LyricsProvidersSummary
+    {
+        get
+        {
+            var providers = SelectedMediaSourceProvider?.LyricsSearchProvidersInfo;
+            return providers == null
+                ? string.Empty
+                : FormatProvidersSummary(providers.Count(x => x.IsEnabled), providers.Count);
+        }
+    }
+
+    public ObservableCollection<PlaybackSourceConfigPathItem> ConfigPathItems { get; } = [];
 
     public PlaybackSettingsControlViewModel(
     ISettingsService settingsService, IGsmtcService gsmtcService, ITranslationService libreTranslationService,
@@ -225,6 +269,7 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
 
         // 重新激活时恢复规则监听，保证面板重新打开后规则编辑仍然实时生效
         AttachFieldCorrectionRules(SelectedMediaSourceProvider);
+        AttachProviderSummaryNotifications(SelectedMediaSourceProvider);
 
         // 重新激活时同步一次外部状态，避免控件隐藏期间状态变旧
         SyncLastFmState();
@@ -244,6 +289,7 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
         GsmtcService.PropertyChanged -= GsmtcService_PropertyChanged;
 
         DetachFieldCorrectionRules();
+        DetachProviderSummaryNotifications();
 
         base.OnDeactivated();
     }
@@ -256,17 +302,145 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
 
     partial void OnSelectedNavItemChanged(PlaybackLibSettingsNavMenuItem? value)
     {
-        WeakReferenceMessenger.Default.Send(new SettingsSectionChangedMessage(
-            this, SettingsSection.PlaybackLib, SelectedNavItem?.Section, SelectedMediaSourceProvider?.Provider));
+        NotifySettingsPathChanged();
+    }
+
+    partial void OnConfigPageChanged(PlaybackSourceConfigPage value)
+    {
+        UpdateConfigPathItems();
+        NotifySettingsPathChanged();
     }
 
     partial void OnSelectedMediaSourceProviderChanged(MediaSourceProviderInfo? value)
     {
-        WeakReferenceMessenger.Default.Send(new SettingsSectionChangedMessage(
-            this, SettingsSection.PlaybackLib, SelectedNavItem?.Section, SelectedMediaSourceProvider?.Provider));
+        NotifySettingsPathChanged();
 
         AttachFieldCorrectionRules(value);
+        AttachProviderSummaryNotifications(value);
         UpdateLastFmAlbumArtAvailability();
+    }
+
+    private void NotifySettingsPathChanged()
+    {
+        WeakReferenceMessenger.Default.Send(new SettingsSectionChangedMessage(
+            this, SettingsSection.PlaybackLib, SelectedNavItem?.Section, SelectedMediaSourceProvider?.Provider,
+            ConfigPage == PlaybackSourceConfigPage.Main ? null : ConfigPage));
+    }
+
+    private void AttachProviderSummaryNotifications(MediaSourceProviderInfo? provider)
+    {
+        DetachProviderSummaryNotifications();
+
+        _summaryProvider = provider;
+
+        if (provider != null)
+        {
+            provider.PropertyChanged += ProviderSummaryPropertyChanged;
+            provider.AlbumArtSearchProvidersInfo.ItemPropertyChanged += ProviderSummaryProviders_Changed;
+            provider.AlbumArtSearchProvidersInfo.CollectionChanged += ProviderSummaryCollection_Changed;
+            provider.LyricsSearchProvidersInfo.ItemPropertyChanged += ProviderSummaryProviders_Changed;
+            provider.LyricsSearchProvidersInfo.CollectionChanged += ProviderSummaryCollection_Changed;
+        }
+
+        NotifyProviderSummariesChanged();
+        UpdateConfigPathItems();
+    }
+
+    private void DetachProviderSummaryNotifications()
+    {
+        if (_summaryProvider == null) return;
+
+        _summaryProvider.PropertyChanged -= ProviderSummaryPropertyChanged;
+        _summaryProvider.AlbumArtSearchProvidersInfo.ItemPropertyChanged -= ProviderSummaryProviders_Changed;
+        _summaryProvider.AlbumArtSearchProvidersInfo.CollectionChanged -= ProviderSummaryCollection_Changed;
+        _summaryProvider.LyricsSearchProvidersInfo.ItemPropertyChanged -= ProviderSummaryProviders_Changed;
+        _summaryProvider.LyricsSearchProvidersInfo.CollectionChanged -= ProviderSummaryCollection_Changed;
+        _summaryProvider = null;
+    }
+
+    private void ProviderSummaryProviders_Changed(object? sender, ItemPropertyChangedEventArgs e)
+    {
+        NotifyProviderSummariesChanged();
+    }
+
+    private void ProviderSummaryCollection_Changed(object? sender, NotifyCollectionChangedEventArgs e)
+    {
+        NotifyProviderSummariesChanged();
+    }
+
+    private void ProviderSummaryPropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(MediaSourceProviderInfo.IsFocused))
+        {
+            UpdateConfigPathPlaybackState();
+        }
+    }
+
+    private void NotifyProviderSummariesChanged()
+    {
+        OnPropertyChanged(nameof(AlbumArtProvidersSummary));
+        OnPropertyChanged(nameof(LyricsProvidersSummary));
+    }
+
+    private void UpdateConfigPathItems()
+    {
+        var provider = SelectedMediaSourceProvider;
+
+        if (!ReferenceEquals(_configPathProvider, provider))
+        {
+            _configPathProvider = provider;
+            ConfigPathItems.Clear();
+
+            if (provider != null)
+            {
+                ConfigPathItems.Add(new PlaybackSourceConfigPathItem
+                {
+                    Aumid = provider.Provider,
+                    IsFocused = provider.IsFocused,
+                    IsPlaying = GsmtcService.CurrentIsPlaying
+                });
+            }
+        }
+        else if (provider != null && ConfigPathItems.Count > 0)
+        {
+            ConfigPathItems[0].IsFocused = provider.IsFocused;
+            ConfigPathItems[0].IsPlaying = GsmtcService.CurrentIsPlaying;
+        }
+
+        if (provider == null) return;
+
+        if (ConfigPage == PlaybackSourceConfigPage.Main)
+        {
+            if (ConfigPathItems.Count > 1)
+            {
+                ConfigPathItems.RemoveAt(1);
+            }
+        }
+        else
+        {
+            if (ConfigPathItems.Count > 1)
+            {
+                ConfigPathItems.RemoveAt(1);
+            }
+
+            ConfigPathItems.Add(new PlaybackSourceConfigPathItem { Label = ConfigPageTitle });
+        }
+    }
+
+    private void UpdateConfigPathPlaybackState()
+    {
+        if (ConfigPathItems.Count == 0 || !ConfigPathItems[0].IsProvider) return;
+
+        ConfigPathItems[0].IsFocused = SelectedMediaSourceProvider?.IsFocused ?? false;
+        ConfigPathItems[0].IsPlaying = GsmtcService.CurrentIsPlaying;
+    }
+
+    private string FormatProvidersSummary(int enabledCount, int totalCount)
+    {
+        var template = _localizationService.GetLocalizedString("PlaybackSourceConfigProvidersSummary");
+        return string.IsNullOrEmpty(template)
+            ? $"{enabledCount}/{totalCount}"
+            : string.Format(template, enabledCount, totalCount);
     }
 
     private void GsmtcService_PropertyChanged(object? sender, PropertyChangedEventArgs e)
@@ -274,6 +448,10 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
         if (e.PropertyName == nameof(IGsmtcService.CurrentRawSongInfo))
         {
             RefreshFieldCorrectionPreview();
+        }
+        else if (e.PropertyName == nameof(IGsmtcService.CurrentIsPlaying))
+        {
+            UpdateConfigPathPlaybackState();
         }
     }
 
@@ -966,8 +1144,27 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
     }
 
     [RelayCommand]
+    private void ShowConfigSubPage(PlaybackSourceConfigPage page)
+    {
+        ConfigPage = page;
+    }
+
+    [RelayCommand]
+    private void NavigateBack()
+    {
+        if (ConfigPage != PlaybackSourceConfigPage.Main)
+        {
+            ConfigPage = PlaybackSourceConfigPage.Main;
+            return;
+        }
+
+        CloseConfigPanel();
+    }
+
+    [RelayCommand]
     private void CloseConfigPanel()
     {
+        ConfigPage = PlaybackSourceConfigPage.Main;
         SelectedMediaSourceProvider = null;
         IsConfigPanelOpen = false;
     }
@@ -975,6 +1172,7 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
     [RelayCommand]
     private void ShowConfigPanel(MediaSourceProviderInfo? info)
     {
+        ConfigPage = PlaybackSourceConfigPage.Main;
         SelectedMediaSourceProvider = info;
         IsConfigPanelOpen = info != null;
         SelectedNavItem = NavItems[0];
@@ -988,5 +1186,6 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
 
         ShowConfigPanel(target);
         SelectedNavItem = NavItems.FirstOrDefault(x => x.Section == message.TargetSection) ?? NavItems[0];
+        ConfigPage = message.TargetConfigPage ?? PlaybackSourceConfigPage.Main;
     }
 }

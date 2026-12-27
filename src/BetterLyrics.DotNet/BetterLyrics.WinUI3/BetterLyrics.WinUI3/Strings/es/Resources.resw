@@ -214,6 +214,7 @@
   <data name="RecordingFailed" xml:space="preserve"><value>Error de grabación</value></data>
   <data name="AlbumArtSaveFailed" xml:space="preserve"><value>Error al guardar la carátula del álbum</value></data>
   <data name="FailToStartLXMusicServer" xml:space="preserve"><value>No se puede conectar con el servidor de LX Music. Compruebe en «Configuración – Origen de reproducción – LX Music – Servidor de LX Music» que el vínculo se ha introducido correctamente.</value></data>
+  <data name="PlaybackSourceConfigProvidersSummary" xml:space="preserve"><value>{0} de {1} fuentes activadas</value></data>
   <data name="FileSystemServiceCleaningCache" xml:space="preserve"><value>Borrando la caché...</value></data>
   <data name="FileSystemServiceConnectFailed" xml:space="preserve"><value>Error de conexión</value></data>
   <data name="FileSystemServiceConnecting" xml:space="preserve"><value>Conectando...</value></data>
@@ -1202,8 +1203,6 @@
   <data name="MediaFieldCorrection.Text" xml:space="preserve"><value>Corrección de la información de la canción</value></data>
   <data name="MediaFieldCorrectionRules.Header" xml:space="preserve"><value>Reglas</value></data>
   <data name="MediaFieldCorrectionRules.Description" xml:space="preserve"><value>Reescribe el título, el artista o el álbum que notifica este reproductor. Las reglas se ejecutan en orden y solo afectan a este reproductor.</value></data>
-  <data name="MediaFieldCorrectionManageRules.Content" xml:space="preserve"><value>Administrar reglas</value></data>
-  <data name="MediaFieldCorrectionDialogTitle" xml:space="preserve"><value>Corrección de la información de la canción</value></data>
   <data name="MediaFieldCorrectionRuleCount" xml:space="preserve"><value>{0} reglas</value></data>
   <data name="MediaFieldCorrectionSearch.PlaceholderText" xml:space="preserve"><value>Buscar reglas</value></data>
   <data name="MediaFieldCorrectionInsertSnippet.Content" xml:space="preserve"><value>Insertar ejemplo</value></data>

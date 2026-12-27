@@ -214,6 +214,7 @@
   <data name="RecordingFailed" xml:space="preserve"><value>录制失败</value></data>
   <data name="AlbumArtSaveFailed" xml:space="preserve"><value>保存专辑封面失败</value></data>
   <data name="FailToStartLXMusicServer" xml:space="preserve"><value>无法连接至 LX Music 服务器。请前往“设置 - 播放源 - LX Music - LX Music 服务器”检查链接是否填写正确。</value></data>
+  <data name="PlaybackSourceConfigProvidersSummary" xml:space="preserve"><value>已启用 {0}/{1} 个来源</value></data>
   <data name="FileSystemServiceCleaningCache" xml:space="preserve"><value>正在清理缓存……</value></data>
   <data name="FileSystemServiceConnectFailed" xml:space="preserve"><value>连接失败</value></data>
   <data name="FileSystemServiceConnecting" xml:space="preserve"><value>正在连接……</value></data>
@@ -1202,8 +1203,6 @@
   <data name="MediaFieldCorrection.Text" xml:space="preserve"><value>歌曲信息修正</value></data>
   <data name="MediaFieldCorrectionRules.Header" xml:space="preserve"><value>规则</value></data>
   <data name="MediaFieldCorrectionRules.Description" xml:space="preserve"><value>重写此播放器报告的标题、艺术家或专辑。规则按顺序执行，且仅对此播放器生效。</value></data>
-  <data name="MediaFieldCorrectionManageRules.Content" xml:space="preserve"><value>管理规则</value></data>
-  <data name="MediaFieldCorrectionDialogTitle" xml:space="preserve"><value>歌曲信息修正</value></data>
   <data name="MediaFieldCorrectionRuleCount" xml:space="preserve"><value>共 {0} 条规则</value></data>
   <data name="MediaFieldCorrectionSearch.PlaceholderText" xml:space="preserve"><value>搜索规则</value></data>
   <data name="MediaFieldCorrectionInsertSnippet.Content" xml:space="preserve"><value>插入示例</value></data>

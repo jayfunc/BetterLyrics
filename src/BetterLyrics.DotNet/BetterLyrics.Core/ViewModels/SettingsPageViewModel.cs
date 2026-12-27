@@ -34,6 +34,7 @@ public partial class SettingsPageViewModel : ObservableRecipient, ISingletonView
     private AppSettingsSection? _appSubsection;
     private PlaybackLibSettingsSection? _playbackSubsection;
     private string? _playbackProvider;
+    private PlaybackSourceConfigPage? _playbackConfigPage;
     private LyricsWindowManagerSettingsSection? _lyricsWindowSubsection;
     private LyricsWindowStatus? _selectedLyricsWindowStatus;
 
@@ -148,6 +149,19 @@ public partial class SettingsPageViewModel : ObservableRecipient, ISingletonView
 
                 targets.Add(new SettingSearchItem { Section = SettingsSection.PlaybackLib, Subsection = PlaybackLibSettingsSection.General });
                 targets.Add(new SettingSearchItem { Section = SettingsSection.PlaybackLib, Subsection = PlaybackLibSettingsSection.General, TargetParameter = _playbackProvider });
+
+                if (_playbackConfigPage is PlaybackSourceConfigPage configPage && configPage != PlaybackSourceConfigPage.Main)
+                {
+                    uriSegments.Add(configPage.ToString().ToLowerInvariant());
+                    displayPathSegments.Add(GetLocalizedConfigPageName(configPage));
+                    targets.Add(new SettingSearchItem
+                    {
+                        Section = SettingsSection.PlaybackLib,
+                        Subsection = PlaybackLibSettingsSection.General,
+                        TargetParameter = _playbackProvider,
+                        TargetPage = configPage
+                    });
+                }
             }
             else
             {
@@ -183,7 +197,6 @@ public partial class SettingsPageViewModel : ObservableRecipient, ISingletonView
             PathSegments.Add(new SettingsPathSegment
             {
                 Label = displayPathSegments[i],
-                IsLast = i == displayPathSegments.Count - 1,
                 Target = targets[i]
             });
         }
@@ -202,6 +215,18 @@ public partial class SettingsPageViewModel : ObservableRecipient, ISingletonView
             _ => ""
         };
         return _localizationService.GetLocalizedString(sectionUid);
+    }
+
+    private string GetLocalizedConfigPageName(PlaybackSourceConfigPage page)
+    {
+        string uid = page switch
+        {
+            PlaybackSourceConfigPage.FieldCorrection => "MediaFieldCorrection/Text",
+            PlaybackSourceConfigPage.AlbumArtSearchProviders => "SettingsPageAlbumArtSearchProvidersConfig/Text",
+            PlaybackSourceConfigPage.LyricsSearchProviders => "SettingsPageLyricsSearchProvidersConfig/Text",
+            _ => ""
+        };
+        return _localizationService.GetLocalizedString(uid);
     }
 
     private string GetLocalizedSubsectionName(Enum? subsection)
@@ -300,6 +325,7 @@ public partial class SettingsPageViewModel : ObservableRecipient, ISingletonView
                                         Section = staticItem.Section,
                                         Subsection = staticItem.Subsection,
                                         TargetParameter = provider.Provider,
+                                        TargetPage = staticItem.TargetPage,
                                         Path = basePath + $" > {subsecName} > {provider.Provider}" + (!string.IsNullOrEmpty(parentName) ? $" > {parentName}" : "")
                                     });
                                 }
@@ -359,7 +385,8 @@ public partial class SettingsPageViewModel : ObservableRecipient, ISingletonView
         {
             WeakReferenceMessenger.Default.Send(new PlaybackLibSettingsNavigationRequestedMessage(
                 (PlaybackLibSettingsSection)item.Subsection,
-                item.TargetParameter as string
+                item.TargetParameter as string,
+                item.TargetPage as PlaybackSourceConfigPage?
             ));
         }
         else if (item.Section == SettingsSection.LyricsWindowMgr)
@@ -399,6 +426,7 @@ public partial class SettingsPageViewModel : ObservableRecipient, ISingletonView
             case SettingsSection.PlaybackLib:
                 _playbackSubsection = message.Subsection as PlaybackLibSettingsSection?;
                 _playbackProvider = message.Parameter as string;
+                _playbackConfigPage = message.Page as PlaybackSourceConfigPage?;
                 break;
             case SettingsSection.LyricsWindowMgr:
                 _lyricsWindowSubsection = message.Subsection as LyricsWindowManagerSettingsSection?;

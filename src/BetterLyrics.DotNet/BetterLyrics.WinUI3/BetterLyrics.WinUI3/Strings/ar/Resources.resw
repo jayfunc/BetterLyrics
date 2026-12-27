@@ -214,6 +214,7 @@
   <data name="RecordingFailed" xml:space="preserve"><value>فشل التسجيل</value></data>
   <data name="AlbumArtSaveFailed" xml:space="preserve"><value>تعذّر حفظ صورة الألبوم</value></data>
   <data name="FailToStartLXMusicServer" xml:space="preserve"><value>تعذّر الاتصال بخادم LX Music. تحقّق من «الإعدادات – مصدر التشغيل – LX Music – خادم LX Music» للتأكد من إدخال الرابط بشكل صحيح.</value></data>
+  <data name="PlaybackSourceConfigProvidersSummary" xml:space="preserve"><value>تم تمكين {0} من {1} من المصادر</value></data>
   <data name="FileSystemServiceCleaningCache" xml:space="preserve"><value>جارٍ مسح ذاكرة التخزين المؤقت...</value></data>
   <data name="FileSystemServiceConnectFailed" xml:space="preserve"><value>فشل الاتصال</value></data>
   <data name="FileSystemServiceConnecting" xml:space="preserve"><value>جارٍ الاتصال...</value></data>
@@ -1202,8 +1203,6 @@
   <data name="MediaFieldCorrection.Text" xml:space="preserve"><value>تصحيح معلومات الأغنية</value></data>
   <data name="MediaFieldCorrectionRules.Header" xml:space="preserve"><value>القواعد</value></data>
   <data name="MediaFieldCorrectionRules.Description" xml:space="preserve"><value>يعيد كتابة العنوان أو الفنان أو الألبوم الذي يبلّغ عنه هذا المشغّل. وتُنفَّذ القواعد بالترتيب وتؤثّر في هذا المشغّل فقط.</value></data>
-  <data name="MediaFieldCorrectionManageRules.Content" xml:space="preserve"><value>إدارة القواعد</value></data>
-  <data name="MediaFieldCorrectionDialogTitle" xml:space="preserve"><value>تصحيح معلومات الأغنية</value></data>
   <data name="MediaFieldCorrectionRuleCount" xml:space="preserve"><value>{0} قاعدة</value></data>
   <data name="MediaFieldCorrectionSearch.PlaceholderText" xml:space="preserve"><value>البحث في القواعد</value></data>
   <data name="MediaFieldCorrectionInsertSnippet.Content" xml:space="preserve"><value>إدراج مثال</value></data>

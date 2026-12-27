@@ -214,6 +214,7 @@
   <data name="RecordingFailed" xml:space="preserve"><value>녹화 실패</value></data>
   <data name="AlbumArtSaveFailed" xml:space="preserve"><value>앨범 아트 저장 실패</value></data>
   <data name="FailToStartLXMusicServer" xml:space="preserve"><value>LX Music 서버에 연결할 수 없습니다. '설정 - 재생 원본 - LX Music - LX Music 서버'에서 링크가 올바르게 입력되었는지 확인하세요.</value></data>
+  <data name="PlaybackSourceConfigProvidersSummary" xml:space="preserve"><value>{1}개 중 {0}개 소스 사용 중</value></data>
   <data name="FileSystemServiceCleaningCache" xml:space="preserve"><value>캐시를 지우는 중...</value></data>
   <data name="FileSystemServiceConnectFailed" xml:space="preserve"><value>연결 실패</value></data>
   <data name="FileSystemServiceConnecting" xml:space="preserve"><value>연결하는 중...</value></data>
@@ -1202,8 +1203,6 @@
   <data name="MediaFieldCorrection.Text" xml:space="preserve"><value>곡 정보 수정</value></data>
   <data name="MediaFieldCorrectionRules.Header" xml:space="preserve"><value>규칙</value></data>
   <data name="MediaFieldCorrectionRules.Description" xml:space="preserve"><value>이 플레이어가 보고하는 제목, 아티스트 또는 앨범을 다시 작성합니다. 규칙은 순서대로 실행되며 이 플레이어에만 적용됩니다.</value></data>
-  <data name="MediaFieldCorrectionManageRules.Content" xml:space="preserve"><value>규칙 관리</value></data>
-  <data name="MediaFieldCorrectionDialogTitle" xml:space="preserve"><value>곡 정보 수정</value></data>
   <data name="MediaFieldCorrectionRuleCount" xml:space="preserve"><value>규칙 {0}개</value></data>
   <data name="MediaFieldCorrectionSearch.PlaceholderText" xml:space="preserve"><value>규칙 검색</value></data>
   <data name="MediaFieldCorrectionInsertSnippet.Content" xml:space="preserve"><value>예제 삽입</value></data>

@@ -70,9 +70,9 @@ public sealed partial class SettingsPage : BasePage
         await NavigateToSettingAsync(item);
     }
 
-    private async void PathSegmentButton_Click(object sender, RoutedEventArgs e)
+    private async void PathBreadcrumbBar_ItemClicked(BreadcrumbBar sender, BreadcrumbBarItemClickedEventArgs args)
     {
-        if (sender is FrameworkElement { DataContext: SettingsPathSegment segment })
+        if (args.Item is SettingsPathSegment segment && args.Index < ViewModel.PathSegments.Count - 1)
         {
             await NavigateToSettingAsync(segment.Target);
         }

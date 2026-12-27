@@ -91,12 +91,12 @@ public static class SettingSearchItemExtensions
         new SettingSearchItem { Uid = "MainPagePositionOffsetSlider/Header", Section = SettingsSection.PlaybackLib, Subsection = PlaybackLibSettingsSection.General },
         new SettingSearchItem { Uid = "LyricsPagePositionOffsetHint/Header", Section = SettingsSection.PlaybackLib, Subsection = PlaybackLibSettingsSection.General, ParentUid = "MainPagePositionOffsetSlider/Header" },
 
-        new SettingSearchItem { Uid = "AlbumArtSearchProvidersTargetSize/Header", Section = SettingsSection.PlaybackLib, Subsection = PlaybackLibSettingsSection.General, ParentUid = "SettingsPageAlbumArtSearchProvidersConfig/Text" },
+        new SettingSearchItem { Uid = "AlbumArtSearchProvidersTargetSize/Header", Section = SettingsSection.PlaybackLib, Subsection = PlaybackLibSettingsSection.General, ParentUid = "SettingsPageAlbumArtSearchProvidersConfig/Text", TargetPage = PlaybackSourceConfigPage.AlbumArtSearchProviders },
 
-        new SettingSearchItem { Uid = "SettingsPageLyricsSearchType/Header", Section = SettingsSection.PlaybackLib, Subsection = PlaybackLibSettingsSection.General, ParentUid = "SettingsPageLyricsSearchProvidersConfig/Text" },
-        new SettingSearchItem { Uid = "LyricsSearchControlIgnoreCache/Header", Section = SettingsSection.PlaybackLib, Subsection = PlaybackLibSettingsSection.General, ParentUid = "SettingsPageLyricsSearchProvidersConfig/Text" },
-        new SettingSearchItem { Uid = "SettingsPageOverwriteMatchingThreshold/Header", Section = SettingsSection.PlaybackLib, Subsection = PlaybackLibSettingsSection.General, ParentUid = "SettingsPageLyricsSearchProvidersConfig/Text" },
-        new SettingSearchItem { Uid = "SettingsPageMatchingThreshold/Header", Section = SettingsSection.PlaybackLib, Subsection = PlaybackLibSettingsSection.General, ParentUid = "SettingsPageLyricsSearchProvidersConfig/Text" },
+        new SettingSearchItem { Uid = "SettingsPageLyricsSearchType/Header", Section = SettingsSection.PlaybackLib, Subsection = PlaybackLibSettingsSection.General, ParentUid = "SettingsPageLyricsSearchProvidersConfig/Text", TargetPage = PlaybackSourceConfigPage.LyricsSearchProviders },
+        new SettingSearchItem { Uid = "LyricsSearchControlIgnoreCache/Header", Section = SettingsSection.PlaybackLib, Subsection = PlaybackLibSettingsSection.General, ParentUid = "SettingsPageLyricsSearchProvidersConfig/Text", TargetPage = PlaybackSourceConfigPage.LyricsSearchProviders },
+        new SettingSearchItem { Uid = "SettingsPageOverwriteMatchingThreshold/Header", Section = SettingsSection.PlaybackLib, Subsection = PlaybackLibSettingsSection.General, ParentUid = "SettingsPageLyricsSearchProvidersConfig/Text", TargetPage = PlaybackSourceConfigPage.LyricsSearchProviders },
+        new SettingSearchItem { Uid = "SettingsPageMatchingThreshold/Header", Section = SettingsSection.PlaybackLib, Subsection = PlaybackLibSettingsSection.General, ParentUid = "SettingsPageLyricsSearchProvidersConfig/Text", TargetPage = PlaybackSourceConfigPage.LyricsSearchProviders },
         
         // Playback source and lyrics processing settings - Lyrics processing settings
 

@@ -1,6 +1,7 @@
 using BetterLyrics.Core.Enums;
 using BetterLyrics.Core.Interfaces.Providers;
 using BetterLyrics.Core.Interfaces.Services;
+using BetterLyrics.Core.Models;
 using BetterLyrics.Core.Models.Settings;
 using BetterLyrics.Core.ViewModels;
 using BetterLyrics.WinUI3.Helpers;
@@ -65,6 +66,134 @@ public sealed partial class PlaybackSettingsControl : BaseUserControl
     public void ShowCurrentConfigPanel()
     {
         ViewModel.ShowConfigPanelCommand.Execute(ViewModel.GsmtcService.CurrentMediaSourceProviderInfo);
+    }
+
+    private void ConfigPathBreadcrumbBar_ItemClicked(BreadcrumbBar sender, BreadcrumbBarItemClickedEventArgs args)
+    {
+        if (args.Item is PlaybackSourceConfigPathItem { IsProvider: true } && ViewModel.IsConfigSubPage)
+        {
+            ViewModel.NavigateBackCommand.Execute(null);
+        }
+    }
+
+    private async void AddCustomRule_Click(object sender, RoutedEventArgs e)
+    {
+        var dialog = new MediaFieldRuleEditorDialog(ViewModel) { XamlRoot = XamlRoot };
+        await dialog.ShowAsync();
+    }
+
+    private async void EditRule_Click(object sender, RoutedEventArgs e)
+    {
+        if ((sender as FrameworkElement)?.DataContext is not MediaFieldRuleItemViewModel item) return;
+
+        var dialog = new MediaFieldRuleEditorDialog(ViewModel, item.Rule) { XamlRoot = XamlRoot };
+        await dialog.ShowAsync();
+    }
+
+    private void DeleteRule_Click(object sender, RoutedEventArgs e)
+    {
+        if ((sender as FrameworkElement)?.DataContext is not MediaFieldRuleItemViewModel item) return;
+
+        ViewModel.RemoveFieldCorrectionRule(item);
+    }
+
+    private void SnippetListView_ItemClick(object sender, ItemClickEventArgs e)
+    {
+        InsertSnippetButton.Flyout?.Hide();
+
+        if (e.ClickedItem is MediaFieldCorrectionSnippetItemViewModel snippet)
+        {
+            ViewModel.AddFieldCorrectionSnippet(snippet);
+        }
+    }
+
+    private void RuleSearchBox_TextChanged(AutoSuggestBox sender, AutoSuggestBoxTextChangedEventArgs args)
+    {
+        LocateRule(sender.Text, 0);
+    }
+
+    private void RuleSearchBox_QuerySubmitted(AutoSuggestBox sender, AutoSuggestBoxQuerySubmittedEventArgs args)
+    {
+        var items = ViewModel.FieldCorrectionRules;
+        var current = FieldCorrectionRulesListView.SelectedItem is MediaFieldRuleItemViewModel selected
+            ? items.IndexOf(selected)
+            : -1;
+
+        LocateRule(sender.Text, current + 1);
+    }
+
+    private void LocateRule(string? query, int startIndex)
+    {
+        var items = ViewModel.FieldCorrectionRules;
+
+        if (string.IsNullOrWhiteSpace(query) || items.Count == 0)
+        {
+            FieldCorrectionRulesListView.SelectedItem = null;
+            return;
+        }
+
+        for (var offset = 0; offset < items.Count; offset++)
+        {
+            var index = (startIndex + offset) % items.Count;
+            var item = items[index];
+
+            if (item.Rule.Pattern.Contains(query, StringComparison.OrdinalIgnoreCase) ||
+                item.Rule.Replacement.Contains(query, StringComparison.OrdinalIgnoreCase))
+            {
+                FieldCorrectionRulesListView.SelectedItem = item;
+                FieldCorrectionRulesListView.ScrollIntoView(item);
+                return;
+            }
+        }
+
+        FieldCorrectionRulesListView.SelectedItem = null;
+    }
+
+    private void FieldCorrectionRulesListView_DragItemsCompleted(ListViewBase sender,
+        DragItemsCompletedEventArgs args)
+    {
+        ViewModel.PersistFieldCorrectionRuleOrder();
+    }
+
+    private async void ImportRules_Click(object sender, RoutedEventArgs e)
+    {
+        var localizationService = Ioc.Default.GetRequiredService<ILocalizationService>();
+        var confirmed = await ConfirmDialogHelper.ShowConfirmAsync(
+            XamlRoot,
+            localizationService.GetLocalizedString("MediaFieldCorrectionImportConfirmTitle"),
+            localizationService.GetLocalizedString("MediaFieldCorrectionImportConfirmDescription"));
+        if (!confirmed) return;
+
+        ViewModel.ImportFieldCorrectionRulesCommand.Execute(null);
+    }
+
+    private void ExportRules_Click(object sender, RoutedEventArgs e)
+    {
+        ViewModel.ExportFieldCorrectionRulesCommand.Execute(null);
+    }
+
+    private async void ResetRules_Click(object sender, RoutedEventArgs e)
+    {
+        var localizationService = Ioc.Default.GetRequiredService<ILocalizationService>();
+        var confirmed = await ConfirmDialogHelper.ShowConfirmAsync(
+            XamlRoot,
+            localizationService.GetLocalizedString("MediaFieldCorrectionResetConfirmTitle"),
+            localizationService.GetLocalizedString("MediaFieldCorrectionResetConfirmDescription"));
+        if (!confirmed) return;
+
+        ViewModel.ResetFieldCorrectionRules();
+    }
+
+    private async void ClearRules_Click(object sender, RoutedEventArgs e)
+    {
+        var localizationService = Ioc.Default.GetRequiredService<ILocalizationService>();
+        var confirmed = await ConfirmDialogHelper.ShowConfirmAsync(
+            XamlRoot,
+            localizationService.GetLocalizedString("MediaFieldCorrectionClearConfirmTitle"),
+            localizationService.GetLocalizedString("MediaFieldCorrectionClearConfirmDescription"));
+        if (!confirmed) return;
+
+        ViewModel.ClearFieldCorrectionRules();
     }
 
     private async void ImportMemoryReaderConfigButton_Click(object sender, RoutedEventArgs e)

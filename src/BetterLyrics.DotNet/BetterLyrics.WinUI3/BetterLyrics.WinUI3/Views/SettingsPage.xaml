@@ -22,7 +22,6 @@
             IsBackButtonVisible="Collapsed"
             IsSettingsVisible="False"
             MenuItemsSource="{x:Bind ViewModel.NavItems}"
-            PaneTitle=" "
             SelectedItem="{x:Bind ViewModel.SelectedNavItem, Mode=TwoWay}">
             <NavigationView.MenuItemTemplate>
                 <DataTemplate x:DataType="models:SettingsNavMenuItem">
@@ -34,16 +33,25 @@
                 </DataTemplate>
             </NavigationView.MenuItemTemplate>
 
-            <NavigationView.AutoSuggestBox>
+            <NavigationView.PaneHeader>
                 <AutoSuggestBox
                     x:Name="SearchBox"
                     x:Uid="SettingsSearchBox"
+                    Width="256"
+                    Margin="0,0,8,0"
+                    VerticalAlignment="Center"
                     GotFocus="AutoSuggestBox_GotFocus"
                     ItemsSource="{x:Bind ViewModel.FilteredSettings, Mode=OneWay}"
                     QueryIcon="Find"
                     SuggestionChosen="AutoSuggestBox_SuggestionChosen"
                     Text="{x:Bind ViewModel.SearchQuery, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                     UpdateTextOnSelect="False">
+                    <AutoSuggestBox.Resources>
+                        <SolidColorBrush x:Key="TextControlBorderBrush" Color="Transparent" />
+                        <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="Transparent" />
+                        <SolidColorBrush x:Key="TextControlBorderBrushDisabled" Color="Transparent" />
+                        <SolidColorBrush x:Key="TextControlElevationBorderBrush" Color="Transparent" />
+                    </AutoSuggestBox.Resources>
                     <AutoSuggestBox.ItemTemplateSelector>
                         <selectors:SettingSearchItemTemplateSelector>
                             <selectors:SettingSearchItemTemplateSelector.NormalTemplate>
@@ -85,7 +93,7 @@
                         </selectors:SettingSearchItemTemplateSelector>
                     </AutoSuggestBox.ItemTemplateSelector>
                 </AutoSuggestBox>
-            </NavigationView.AutoSuggestBox>
+            </NavigationView.PaneHeader>
 
             <Grid>
                 <Grid.RowDefinitions>
@@ -123,10 +131,9 @@
                     </controls:Case>
                 </controls:SwitchPresenter>
 
-                <Border
+                <Grid
                     Grid.Row="1"
                     Padding="6"
-                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                     BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
                     BorderThickness="0,1,0,0">
                     <Grid ColumnSpacing="2">
@@ -149,46 +156,20 @@
                                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                 Glyph="&#xE62F;" />
                         </Button>
-                        <ScrollViewer
+                        <BreadcrumbBar
                             Grid.Column="1"
-                            VerticalAlignment="Center"
-                            HorizontalScrollBarVisibility="Hidden"
-                            HorizontalScrollMode="Enabled"
-                            VerticalScrollBarVisibility="Disabled"
-                            VerticalScrollMode="Disabled">
-                            <ItemsControl
-                                VerticalAlignment="Center"
-                                ItemsSource="{x:Bind ViewModel.PathSegments, Mode=OneWay}"
-                                ToolTipService.ToolTip="{x:Bind ViewModel.CurrentPath, Mode=OneWay}">
-                                <ItemsControl.ItemsPanel>
-                                    <ItemsPanelTemplate>
-                                        <StackPanel Orientation="Horizontal" />
-                                    </ItemsPanelTemplate>
-                                </ItemsControl.ItemsPanel>
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate x:DataType="models:SettingsPathSegment">
-                                        <StackPanel Orientation="Horizontal">
-                                            <Button
-                                                Padding="4,2"
-                                                Click="PathSegmentButton_Click"
-                                                Content="{x:Bind Label}"
-                                                FontSize="12"
-                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                                Style="{StaticResource GhostButtonStyle}" />
-                                            <TextBlock
-                                                Margin="2,0"
-                                                VerticalAlignment="Center"
-                                                FontSize="12"
-                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                                Text="&gt;"
-                                                Visibility="{x:Bind IsLast, Mode=OneWay, Converter={StaticResource BoolNegationToVisibilityConverter}}" />
-                                        </StackPanel>
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
-                        </ScrollViewer>
+                            ItemClicked="PathBreadcrumbBar_ItemClicked"
+                            ItemsSource="{x:Bind ViewModel.PathSegments, Mode=OneWay}"
+                            ToolTipService.ToolTip="{x:Bind ViewModel.CurrentPath, Mode=OneWay}">
+                            <BreadcrumbBar.ItemTemplate>
+                                <DataTemplate x:DataType="models:SettingsPathSegment">
+                                    <TextBlock Text="{x:Bind Label}" />
+                                </DataTemplate>
+                            </BreadcrumbBar.ItemTemplate>
+                        </BreadcrumbBar>
                     </Grid>
-                </Border>
+                </Grid>
+
             </Grid>
         </NavigationView>
 

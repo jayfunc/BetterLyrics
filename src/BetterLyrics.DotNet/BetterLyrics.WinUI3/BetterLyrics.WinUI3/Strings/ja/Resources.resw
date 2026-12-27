@@ -214,6 +214,7 @@
   <data name="RecordingFailed" xml:space="preserve"><value>録画に失敗しました</value></data>
   <data name="AlbumArtSaveFailed" xml:space="preserve"><value>ジャケットの保存に失敗しました</value></data>
   <data name="FailToStartLXMusicServer" xml:space="preserve"><value>LX Music サーバーに接続できません。「設定」-「再生ソース」-「LX Music」-「LX Music サーバー」でリンクが正しく入力されているか確認してください。</value></data>
+  <data name="PlaybackSourceConfigProvidersSummary" xml:space="preserve"><value>{1} 件中 {0} 件のソースが有効</value></data>
   <data name="FileSystemServiceCleaningCache" xml:space="preserve"><value>キャッシュをクリアしています…</value></data>
   <data name="FileSystemServiceConnectFailed" xml:space="preserve"><value>接続に失敗しました</value></data>
   <data name="FileSystemServiceConnecting" xml:space="preserve"><value>接続しています…</value></data>
@@ -1202,8 +1203,6 @@
   <data name="MediaFieldCorrection.Text" xml:space="preserve"><value>曲情報の修正</value></data>
   <data name="MediaFieldCorrectionRules.Header" xml:space="preserve"><value>規則</value></data>
   <data name="MediaFieldCorrectionRules.Description" xml:space="preserve"><value>このプレーヤーが報告するタイトル、アーティスト、アルバムを書き換えます。規則は順番に実行され、このプレーヤーにのみ適用されます。</value></data>
-  <data name="MediaFieldCorrectionManageRules.Content" xml:space="preserve"><value>規則を管理</value></data>
-  <data name="MediaFieldCorrectionDialogTitle" xml:space="preserve"><value>曲情報の修正</value></data>
   <data name="MediaFieldCorrectionRuleCount" xml:space="preserve"><value>{0} 件の規則</value></data>
   <data name="MediaFieldCorrectionSearch.PlaceholderText" xml:space="preserve"><value>規則を検索</value></data>
   <data name="MediaFieldCorrectionInsertSnippet.Content" xml:space="preserve"><value>例を挿入</value></data>

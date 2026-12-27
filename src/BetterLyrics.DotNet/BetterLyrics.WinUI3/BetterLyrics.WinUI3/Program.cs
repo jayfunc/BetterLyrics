@@ -242,6 +242,11 @@ public class Program
                         {
                             searchItem.TargetParameter = guidParam;
                         }
+
+                        if (segments.Length > 3 && Enum.TryParse<PlaybackSourceConfigPage>(segments[3], true, out var configPage))
+                        {
+                            searchItem.TargetPage = configPage;
+                        }
                     }
 
                     await settingsWindow.NavigateToSettingAsync(searchItem);

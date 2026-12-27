@@ -214,6 +214,7 @@
   <data name="RecordingFailed" xml:space="preserve"><value>Ghi hình thất bại</value></data>
   <data name="AlbumArtSaveFailed" xml:space="preserve"><value>Không thể lưu ảnh bìa album</value></data>
   <data name="FailToStartLXMusicServer" xml:space="preserve"><value>Không thể kết nối với máy chủ LX Music. Vui lòng vào "Cài đặt – Nguồn phát – LX Music – Máy chủ LX Music" để kiểm tra xem liên kết đã được nhập đúng chưa.</value></data>
+  <data name="PlaybackSourceConfigProvidersSummary" xml:space="preserve"><value>Đã bật {0}/{1} nguồn</value></data>
   <data name="FileSystemServiceCleaningCache" xml:space="preserve"><value>Đang xóa bộ nhớ đệm...</value></data>
   <data name="FileSystemServiceConnectFailed" xml:space="preserve"><value>Kết nối thất bại</value></data>
   <data name="FileSystemServiceConnecting" xml:space="preserve"><value>Đang kết nối...</value></data>
@@ -1202,8 +1203,6 @@
   <data name="MediaFieldCorrection.Text" xml:space="preserve"><value>Hiệu chỉnh thông tin bài hát</value></data>
   <data name="MediaFieldCorrectionRules.Header" xml:space="preserve"><value>Quy tắc</value></data>
   <data name="MediaFieldCorrectionRules.Description" xml:space="preserve"><value>Viết lại tiêu đề, nghệ sĩ hoặc album mà trình phát này báo cáo. Các quy tắc chạy theo thứ tự và chỉ ảnh hưởng đến trình phát này.</value></data>
-  <data name="MediaFieldCorrectionManageRules.Content" xml:space="preserve"><value>Quản lý quy tắc</value></data>
-  <data name="MediaFieldCorrectionDialogTitle" xml:space="preserve"><value>Hiệu chỉnh thông tin bài hát</value></data>
   <data name="MediaFieldCorrectionRuleCount" xml:space="preserve"><value>{0} quy tắc</value></data>
   <data name="MediaFieldCorrectionSearch.PlaceholderText" xml:space="preserve"><value>Tìm kiếm quy tắc</value></data>
   <data name="MediaFieldCorrectionInsertSnippet.Content" xml:space="preserve"><value>Chèn ví dụ</value></data>

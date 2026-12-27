@@ -214,6 +214,7 @@
   <data name="RecordingFailed" xml:space="preserve"><value>บันทึกวิดีโอไม่สำเร็จ</value></data>
   <data name="AlbumArtSaveFailed" xml:space="preserve"><value>บันทึกภาพปกอัลบั้มไม่สำเร็จ</value></data>
   <data name="FailToStartLXMusicServer" xml:space="preserve"><value>ไม่สามารถเชื่อมต่อกับเซิร์ฟเวอร์ LX Music ได้ โปรดตรวจสอบที่ "การตั้งค่า – แหล่งเล่น – LX Music – เซิร์ฟเวอร์ LX Music" ว่ากรอกลิงก์ถูกต้องหรือไม่</value></data>
+  <data name="PlaybackSourceConfigProvidersSummary" xml:space="preserve"><value>เปิดใช้งาน {0} จาก {1} แหล่ง</value></data>
   <data name="FileSystemServiceCleaningCache" xml:space="preserve"><value>กำลังล้างแคช...</value></data>
   <data name="FileSystemServiceConnectFailed" xml:space="preserve"><value>เชื่อมต่อไม่สำเร็จ</value></data>
   <data name="FileSystemServiceConnecting" xml:space="preserve"><value>กำลังเชื่อมต่อ...</value></data>
@@ -1202,8 +1203,6 @@
   <data name="MediaFieldCorrection.Text" xml:space="preserve"><value>การแก้ไขข้อมูลเพลง</value></data>
   <data name="MediaFieldCorrectionRules.Header" xml:space="preserve"><value>กฎ</value></data>
   <data name="MediaFieldCorrectionRules.Description" xml:space="preserve"><value>เขียนทับชื่อเพลง ศิลปิน หรืออัลบั้มที่โปรแกรมเล่นนี้รายงาน กฎจะทำงานตามลำดับและมีผลเฉพาะกับโปรแกรมเล่นนี้เท่านั้น</value></data>
-  <data name="MediaFieldCorrectionManageRules.Content" xml:space="preserve"><value>จัดการกฎ</value></data>
-  <data name="MediaFieldCorrectionDialogTitle" xml:space="preserve"><value>การแก้ไขข้อมูลเพลง</value></data>
   <data name="MediaFieldCorrectionRuleCount" xml:space="preserve"><value>{0} กฎ</value></data>
   <data name="MediaFieldCorrectionSearch.PlaceholderText" xml:space="preserve"><value>ค้นหากฎ</value></data>
   <data name="MediaFieldCorrectionInsertSnippet.Content" xml:space="preserve"><value>แทรกตัวอย่าง</value></data>

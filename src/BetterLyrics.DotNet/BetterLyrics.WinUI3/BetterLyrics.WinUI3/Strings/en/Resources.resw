@@ -408,6 +408,9 @@
   <data name="FailToStartLXMusicServer" xml:space="preserve">
     <value>Unable to connect to LX Music Server. Please go to Settings - Playback Source - LX Music - LX Music Server to check if the link is entered correctly.</value>
   </data>
+  <data name="PlaybackSourceConfigProvidersSummary" xml:space="preserve">
+    <value>Enabled {0} of {1} sources</value>
+  </data>
   <data name="FileSystemServiceCleaningCache" xml:space="preserve">
     <value>Clearing cache...</value>
   </data>
@@ -3285,12 +3288,6 @@
   </data>
   <data name="MediaFieldCorrectionRules.Description" xml:space="preserve">
     <value>Rewrite the title, artist, or album this player reports. Rules run in order and only affect this player.</value>
-  </data>
-  <data name="MediaFieldCorrectionManageRules.Content" xml:space="preserve">
-    <value>Manage rules</value>
-  </data>
-  <data name="MediaFieldCorrectionDialogTitle" xml:space="preserve">
-    <value>Song info correction</value>
   </data>
   <data name="MediaFieldCorrectionRuleCount" xml:space="preserve">
     <value>{0} rules</value>

@@ -214,6 +214,7 @@
   <data name="RecordingFailed" xml:space="preserve"><value>Rakaman gagal</value></data>
   <data name="AlbumArtSaveFailed" xml:space="preserve"><value>Gagal menyimpan sampul album</value></data>
   <data name="FailToStartLXMusicServer" xml:space="preserve"><value>Tidak dapat menyambung ke Pelayan LX Music. Sila semak dalam "Tetapan – Sumber main balik – LX Music – Pelayan LX Music" sama ada pautan telah dimasukkan dengan betul.</value></data>
+  <data name="PlaybackSourceConfigProvidersSummary" xml:space="preserve"><value>{0} daripada {1} sumber didayakan</value></data>
   <data name="FileSystemServiceCleaningCache" xml:space="preserve"><value>Mengosongkan cache...</value></data>
   <data name="FileSystemServiceConnectFailed" xml:space="preserve"><value>Sambungan gagal</value></data>
   <data name="FileSystemServiceConnecting" xml:space="preserve"><value>Menyambung...</value></data>
@@ -1202,8 +1203,6 @@
   <data name="MediaFieldCorrection.Text" xml:space="preserve"><value>Pembetulan maklumat lagu</value></data>
   <data name="MediaFieldCorrectionRules.Header" xml:space="preserve"><value>Peraturan</value></data>
   <data name="MediaFieldCorrectionRules.Description" xml:space="preserve"><value>Menulis semula judul, artis atau album yang dilaporkan oleh pemain ini. Peraturan dijalankan mengikut urutan dan hanya mempengaruhi pemain ini.</value></data>
-  <data name="MediaFieldCorrectionManageRules.Content" xml:space="preserve"><value>Urus peraturan</value></data>
-  <data name="MediaFieldCorrectionDialogTitle" xml:space="preserve"><value>Pembetulan maklumat lagu</value></data>
   <data name="MediaFieldCorrectionRuleCount" xml:space="preserve"><value>{0} peraturan</value></data>
   <data name="MediaFieldCorrectionSearch.PlaceholderText" xml:space="preserve"><value>Cari peraturan</value></data>
   <data name="MediaFieldCorrectionInsertSnippet.Content" xml:space="preserve"><value>Sisip contoh</value></data>

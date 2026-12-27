@@ -16,6 +16,7 @@
     xmlns:models="using:BetterLyrics.Core.Models"
     xmlns:settings="using:BetterLyrics.Core.Models.Settings"
     xmlns:ui="using:CommunityToolkit.WinUI"
+    xmlns:viewModels="using:BetterLyrics.Core.ViewModels"
     xmlns:views="using:BetterLyrics.WinUI3.Views"
     mc:Ignorable="d">
 
@@ -28,7 +29,7 @@
         <NavigationView
             x:Name="ConfigNavView"
             Grid.Row="0"
-            Margin="28,36,28,0"
+            Margin="28,0,28,0"
             IsBackButtonVisible="Collapsed"
             IsBackEnabled="False"
             IsSettingsVisible="False"
@@ -210,278 +211,513 @@
 
                                 <Grid
                                     Grid.Row="0"
-                                    Margin="36,12,36,6"
-                                    ColumnSpacing="6">
+                                    Margin="36,8,36,4"
+                                    ColumnSpacing="2">
                                     <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition Width="Auto" />
                                         <ColumnDefinition Width="Auto" />
                                         <ColumnDefinition Width="*" />
                                     </Grid.ColumnDefinitions>
                                     <Button
                                         Grid.Column="0"
-                                        Margin="0,0,0,-4"
-                                        Command="{x:Bind ViewModel.CloseConfigPanelCommand}"
+                                        VerticalAlignment="Center"
+                                        Command="{x:Bind ViewModel.NavigateBackCommand}"
                                         Content="{ui:FontIcon FontSize=12,
                                                               FontFamily={StaticResource SegoeFluentIcons},
                                                               Glyph=&#xE72B;}"
                                         Style="{ThemeResource GhostButtonStyle}" />
-                                    <Image
+                                    <BreadcrumbBar
                                         Grid.Column="1"
-                                        Height="16"
-                                        Margin="2,0,0,0"
-                                        VerticalAlignment="Bottom"
-                                        behaviors:AppProperties.Aumid="{x:Bind ViewModel.SelectedMediaSourceProvider.Provider, Mode=OneWay}" />
-                                    <TextBlock
-                                        Grid.Column="2"
-                                        Margin="0,0,0,-2"
-                                        VerticalAlignment="Bottom"
-                                        behaviors:AppProperties.Aumid="{x:Bind ViewModel.SelectedMediaSourceProvider.Provider, Mode=OneWay}"
-                                        Style="{StaticResource BodyStrongTextBlockStyle}" />
-                                    <Image
-                                        Grid.Column="3"
-                                        Height="16"
-                                        VerticalAlignment="Bottom"
-                                        behaviors:AnimatedImage.IsPlaying="{x:Bind ViewModel.GsmtcService.CurrentIsPlaying, Mode=OneWay}"
-                                        Source="{ThemeResource MusicWave}"
-                                        Visibility="{x:Bind ViewModel.SelectedMediaSourceProvider.IsFocused, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                        VerticalAlignment="Center"
+                                        ItemClicked="ConfigPathBreadcrumbBar_ItemClicked"
+                                        ItemsSource="{x:Bind ViewModel.ConfigPathItems, Mode=OneWay}">
+                                        <BreadcrumbBar.ItemTemplate>
+                                            <DataTemplate x:DataType="models:PlaybackSourceConfigPathItem">
+                                                <StackPanel
+                                                    VerticalAlignment="Center"
+                                                    Orientation="Horizontal"
+                                                    Spacing="6">
+                                                    <Image
+                                                        Height="16"
+                                                        behaviors:AppProperties.Aumid="{x:Bind Aumid}"
+                                                        Visibility="{x:Bind IsProvider, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                                    <TextBlock
+                                                        behaviors:AppProperties.Aumid="{x:Bind Aumid}"
+                                                        Style="{StaticResource BodyStrongTextBlockStyle}"
+                                                        Visibility="{x:Bind IsProvider, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                                    <Image
+                                                        Height="16"
+                                                        behaviors:AnimatedImage.IsPlaying="{x:Bind IsPlaying, Mode=OneWay}"
+                                                        Source="{ThemeResource MusicWave}"
+                                                        Visibility="{x:Bind ShowPlayingIndicator, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                                    <TextBlock
+                                                        Style="{StaticResource BodyStrongTextBlockStyle}"
+                                                        Text="{x:Bind Label}"
+                                                        Visibility="{x:Bind IsPage, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </BreadcrumbBar.ItemTemplate>
+                                    </BreadcrumbBar>
                                 </Grid>
 
-                                <ScrollViewer Grid.Row="1" Style="{StaticResource SettingsScrollViewerStyle}">
-                                    <Grid Style="{StaticResource SettingsGridStyle}">
-                                        <StackPanel Spacing="{StaticResource SettingsCardSpacing}">
-                                            <!--  总开关  -->
-                                            <controls:SettingsExpander x:Uid="SettingsPageMediaSourceProvidersConfig">
-                                                <ToggleSwitch IsOn="{x:Bind ViewModel.SelectedMediaSourceProvider.IsEnabled, Mode=TwoWay}" />
-                                                <controls:SettingsExpander.Items>
-                                                    <controls:SettingsCard x:Uid="PlaybackSettingsControlMemoryReader">
-                                                        <ToggleSwitch IsOn="{x:Bind ViewModel.SelectedMediaSourceProvider.IsMemoryReaderEnabled, Mode=TwoWay}" />
-                                                    </controls:SettingsCard>
-                                                    <controls:SettingsCard>
-                                                        <StackPanel Orientation="Horizontal" Spacing="6">
-                                                            <local:ExternalLinkButton x:Uid="Help" NavigateUri="https://gist.github.com/jayfunc/ad09a3df951b95c8cf6228695fecc067" />
-                                                            <Button x:Uid="SettingsPageImport" Click="ImportMemoryReaderConfigButton_Click" />
+                                <Grid Grid.Row="1">
+                                    <!--  主配置页  -->
+                                    <ScrollViewer Style="{StaticResource SettingsScrollViewerStyle}" Visibility="{x:Bind ViewModel.IsConfigMainPage, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
+                                        <Grid Style="{StaticResource SettingsGridStyle}">
+                                            <StackPanel Spacing="{StaticResource SettingsCardSpacing}">
+                                                <!--  总开关  -->
+                                                <controls:SettingsExpander x:Uid="SettingsPageMediaSourceProvidersConfig">
+                                                    <ToggleSwitch IsOn="{x:Bind ViewModel.SelectedMediaSourceProvider.IsEnabled, Mode=TwoWay}" />
+                                                    <controls:SettingsExpander.Items>
+                                                        <controls:SettingsCard x:Uid="PlaybackSettingsControlMemoryReader">
+                                                            <ToggleSwitch IsOn="{x:Bind ViewModel.SelectedMediaSourceProvider.IsMemoryReaderEnabled, Mode=TwoWay}" />
+                                                        </controls:SettingsCard>
+                                                        <controls:SettingsCard>
+                                                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                                                <local:ExternalLinkButton x:Uid="Help" NavigateUri="https://gist.github.com/jayfunc/ad09a3df951b95c8cf6228695fecc067" />
+                                                                <Button x:Uid="SettingsPageImport" Click="ImportMemoryReaderConfigButton_Click" />
+                                                            </StackPanel>
+                                                        </controls:SettingsCard>
+                                                    </controls:SettingsExpander.Items>
+                                                </controls:SettingsExpander>
+
+                                                <!--  Last.fm  -->
+                                                <controls:SettingsCard x:Uid="SettingsPageLastFMTrack" IsEnabled="{x:Bind ViewModel.IsLastFmAuthenticated, Mode=OneWay}">
+                                                    <ToggleSwitch IsOn="{x:Bind ViewModel.SelectedMediaSourceProvider.IsLastFMTrackEnabled, Mode=TwoWay}" />
+                                                </controls:SettingsCard>
+
+                                                <!--  ListenBrainz  -->
+                                                <controls:SettingsCard x:Uid="SettingsPageListenBrainzTrack" IsEnabled="{x:Bind ViewModel.IsListenBrainzAuthenticated, Mode=OneWay}">
+                                                    <ToggleSwitch IsOn="{x:Bind ViewModel.SelectedMediaSourceProvider.IsListenBrainzTrackEnabled, Mode=TwoWay}" />
+                                                </controls:SettingsCard>
+
+                                                <!--  Discord  -->
+                                                <controls:SettingsCard x:Uid="SettingsPageDiscordPresence">
+                                                    <ToggleSwitch IsOn="{x:Bind ViewModel.SelectedMediaSourceProvider.IsDiscordPresenceEnabled, Mode=TwoWay}" />
+                                                </controls:SettingsCard>
+
+                                                <!--  LX music server  -->
+                                                <controls:SettingsCard x:Uid="SettingsPageLXMusicServer" Visibility="{x:Bind ViewModel.SelectedMediaSourceProvider.IsLXMusic, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}">
+                                                    <Grid ColumnSpacing="6">
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*" />
+                                                            <ColumnDefinition Width="Auto" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <TextBox
+                                                            x:Uid="SettingsPageLXMusicServerInput"
+                                                            IsEnabled="{x:Bind ViewModel.IsLxMusicServerTesting, Converter={StaticResource BoolNegationConverter}, Mode=OneWay}"
+                                                            Text="{x:Bind ViewModel.AppSettings.GeneralSettings.LXMusicServer, Mode=TwoWay}"
+                                                            TextWrapping="Wrap" />
+                                                        <Button
+                                                            x:Uid="SettingsPageServerTestButton"
+                                                            Grid.Column="1"
+                                                            Command="{x:Bind ViewModel.LxMusicServerTestCommand}"
+                                                            IsEnabled="{x:Bind ViewModel.IsLxMusicServerTesting, Converter={StaticResource BoolNegationConverter}, Mode=OneWay}" />
+                                                    </Grid>
+                                                </controls:SettingsCard>
+
+                                                <!--  时间轴相关配置  -->
+                                                <controls:SettingsExpander x:Uid="SettingsPageLyricsTimeline">
+                                                    <ToggleSwitch IsOn="{x:Bind ViewModel.SelectedMediaSourceProvider.IsTimelineSyncEnabled, Mode=TwoWay}" />
+                                                    <controls:SettingsExpander.Items>
+                                                        <controls:SettingsCard x:Uid="SettingsPageLyricsTimelineThreshold" IsEnabled="{x:Bind ViewModel.SelectedMediaSourceProvider.IsTimelineSyncEnabled, Mode=OneWay}">
+                                                            <local:ExtendedSlider
+                                                                Frequency="100"
+                                                                Maximum="1000"
+                                                                Minimum="0"
+                                                                ResetButtonVisibility="Collapsed"
+                                                                Unit="ms"
+                                                                Value="{x:Bind ViewModel.SelectedMediaSourceProvider.TimelineSyncThreshold, Mode=TwoWay}" />
+                                                        </controls:SettingsCard>
+                                                    </controls:SettingsExpander.Items>
+                                                </controls:SettingsExpander>
+                                                <controls:SettingsExpander x:Uid="MainPagePositionOffsetSlider">
+                                                    <local:ExtendedSlider
+                                                        Default="0"
+                                                        Frequency="100"
+                                                        Maximum="5000"
+                                                        Minimum="-5000"
+                                                        Unit="ms"
+                                                        Value="{x:Bind ViewModel.SelectedMediaSourceProvider.PositionOffset, Mode=TwoWay}" />
+                                                    <controls:SettingsExpander.Items>
+                                                        <controls:SettingsCard x:Uid="LyricsPagePositionOffsetHint">
+                                                            <ToggleSwitch IsOn="{x:Bind ViewModel.SelectedMediaSourceProvider.ResetPositionOffsetOnSongChanged, Mode=TwoWay}" />
+                                                        </controls:SettingsCard>
+                                                    </controls:SettingsExpander.Items>
+                                                </controls:SettingsExpander>
+
+                                                <!--  歌曲信息纠正（标题/歌手/专辑）  -->
+                                                <controls:SettingsCard
+                                                    Command="{x:Bind ViewModel.ShowConfigSubPageCommand}"
+                                                    CommandParameter="{x:Bind enums:PlaybackSourceConfigPage.FieldCorrection}"
+                                                    IsClickEnabled="True">
+                                                    <controls:SettingsCard.Header>
+                                                        <TextBlock x:Uid="MediaFieldCorrection" />
+                                                    </controls:SettingsCard.Header>
+                                                    <TextBlock
+                                                        VerticalAlignment="Center"
+                                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                        Style="{StaticResource CaptionTextBlockStyle}"
+                                                        Text="{x:Bind ViewModel.FieldCorrectionRuleCountText, Mode=OneWay}" />
+                                                </controls:SettingsCard>
+
+                                                <!--  专辑封面源配置  -->
+                                                <controls:SettingsCard
+                                                    Command="{x:Bind ViewModel.ShowConfigSubPageCommand}"
+                                                    CommandParameter="{x:Bind enums:PlaybackSourceConfigPage.AlbumArtSearchProviders}"
+                                                    IsClickEnabled="True">
+                                                    <controls:SettingsCard.Header>
+                                                        <TextBlock x:Uid="SettingsPageAlbumArtSearchProvidersConfig" />
+                                                    </controls:SettingsCard.Header>
+                                                    <TextBlock
+                                                        VerticalAlignment="Center"
+                                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                        Style="{StaticResource CaptionTextBlockStyle}"
+                                                        Text="{x:Bind ViewModel.AlbumArtProvidersSummary, Mode=OneWay}" />
+                                                </controls:SettingsCard>
+
+                                                <!--  歌词源配置  -->
+                                                <controls:SettingsCard
+                                                    Command="{x:Bind ViewModel.ShowConfigSubPageCommand}"
+                                                    CommandParameter="{x:Bind enums:PlaybackSourceConfigPage.LyricsSearchProviders}"
+                                                    IsClickEnabled="True">
+                                                    <controls:SettingsCard.Header>
+                                                        <TextBlock x:Uid="SettingsPageLyricsSearchProvidersConfig" />
+                                                    </controls:SettingsCard.Header>
+                                                    <TextBlock
+                                                        VerticalAlignment="Center"
+                                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                        Style="{StaticResource CaptionTextBlockStyle}"
+                                                        Text="{x:Bind ViewModel.LyricsProvidersSummary, Mode=OneWay}" />
+                                                </controls:SettingsCard>
+                                            </StackPanel>
+                                        </Grid>
+                                    </ScrollViewer>
+
+                                    <!--  子配置页  -->
+                                    <Grid Visibility="{x:Bind ViewModel.IsConfigSubPage, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
+                                        <controls:SwitchPresenter Value="{x:Bind ViewModel.ConfigPage, Mode=OneWay}">
+                                            <controls:SwitchPresenter.ContentTransitions>
+                                                <TransitionCollection>
+                                                    <PopupThemeTransition />
+                                                </TransitionCollection>
+                                            </controls:SwitchPresenter.ContentTransitions>
+
+                                            <controls:Case Value="{x:Bind enums:PlaybackSourceConfigPage.Main}">
+                                                <Grid />
+                                            </controls:Case>
+
+                                            <!--  歌曲信息修正  -->
+                                            <controls:Case Value="{x:Bind enums:PlaybackSourceConfigPage.FieldCorrection}">
+                                                <ScrollViewer Style="{StaticResource SettingsScrollViewerStyle}">
+                                                    <Grid Style="{StaticResource SettingsGridStyle}">
+                                                        <StackPanel Spacing="{StaticResource SettingsCardSpacing}">
+                                                            <!--  规则操作  -->
+                                                            <controls:SettingsCard x:Uid="MediaFieldCorrectionRules">
+                                                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                                                    <Button
+                                                                        x:Uid="MediaFieldCorrectionAddCustom"
+                                                                        Click="AddCustomRule_Click"
+                                                                        Style="{ThemeResource AccentButtonStyle}" />
+                                                                    <Button x:Name="InsertSnippetButton" x:Uid="MediaFieldCorrectionInsertSnippet">
+                                                                        <Button.Flyout>
+                                                                            <Flyout FlyoutPresenterStyle="{ThemeResource FlyoutGhostStyle}" Placement="Bottom">
+                                                                                <ListView
+                                                                                    MinWidth="380"
+                                                                                    MaxHeight="440"
+                                                                                    IsItemClickEnabled="True"
+                                                                                    ItemClick="SnippetListView_ItemClick"
+                                                                                    ItemsSource="{x:Bind ViewModel.FieldCorrectionSnippets, Mode=OneWay}"
+                                                                                    SelectionMode="None">
+                                                                                    <ListView.ItemTemplate>
+                                                                                        <DataTemplate x:DataType="viewModels:MediaFieldCorrectionSnippetItemViewModel">
+                                                                                            <StackPanel Padding="0,6" Spacing="2">
+                                                                                                <TextBlock
+                                                                                                    FontFamily="Consolas"
+                                                                                                    Text="{x:Bind Pattern}"
+                                                                                                    TextWrapping="Wrap" />
+                                                                                                <TextBlock
+                                                                                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                                                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                                                                                    Text="{x:Bind Description}"
+                                                                                                    TextWrapping="Wrap" />
+                                                                                            </StackPanel>
+                                                                                        </DataTemplate>
+                                                                                    </ListView.ItemTemplate>
+                                                                                </ListView>
+                                                                            </Flyout>
+                                                                        </Button.Flyout>
+                                                                    </Button>
+                                                                    <Button x:Uid="MediaFieldCorrectionMore">
+                                                                        <Button.Flyout>
+                                                                            <MenuFlyout>
+                                                                                <MenuFlyoutItem x:Uid="MediaFieldCorrectionImport" Click="ImportRules_Click" />
+                                                                                <MenuFlyoutItem x:Uid="MediaFieldCorrectionExport" Click="ExportRules_Click" />
+                                                                                <MenuFlyoutSeparator />
+                                                                                <MenuFlyoutItem
+                                                                                    x:Uid="MediaFieldCorrectionReset"
+                                                                                    Click="ResetRules_Click"
+                                                                                    IsEnabled="{x:Bind ViewModel.CanResetFieldCorrectionRules, Mode=OneWay}" />
+                                                                                <MenuFlyoutItem x:Uid="MediaFieldCorrectionClear" Click="ClearRules_Click" />
+                                                                            </MenuFlyout>
+                                                                        </Button.Flyout>
+                                                                    </Button>
+                                                                </StackPanel>
+                                                            </controls:SettingsCard>
+
+                                                            <!--  搜索与计数  -->
+                                                            <Grid ColumnSpacing="12">
+                                                                <Grid.ColumnDefinitions>
+                                                                    <ColumnDefinition Width="*" />
+                                                                    <ColumnDefinition Width="Auto" />
+                                                                </Grid.ColumnDefinitions>
+                                                                <AutoSuggestBox
+                                                                    x:Name="RuleSearchBox"
+                                                                    x:Uid="MediaFieldCorrectionSearch"
+                                                                    QuerySubmitted="RuleSearchBox_QuerySubmitted"
+                                                                    TextChanged="RuleSearchBox_TextChanged">
+                                                                    <AutoSuggestBox.QueryIcon>
+                                                                        <SymbolIcon Symbol="Find" />
+                                                                    </AutoSuggestBox.QueryIcon>
+                                                                </AutoSuggestBox>
+                                                                <TextBlock
+                                                                    Grid.Column="1"
+                                                                    VerticalAlignment="Center"
+                                                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                                                    Text="{x:Bind ViewModel.FieldCorrectionRuleCountText, Mode=OneWay}" />
+                                                            </Grid>
+
+                                                            <!--  规则列表  -->
+                                                            <ListView
+                                                                x:Name="FieldCorrectionRulesListView"
+                                                                MaxHeight="400"
+                                                                HorizontalAlignment="Stretch"
+                                                                AllowDrop="True"
+                                                                CanDragItems="True"
+                                                                CanReorderItems="True"
+                                                                DragItemsCompleted="FieldCorrectionRulesListView_DragItemsCompleted"
+                                                                ItemContainerStyle="{ThemeResource ListViewStretchedItemContainerStyle}"
+                                                                ItemsSource="{x:Bind ViewModel.FieldCorrectionRules, Mode=OneWay}"
+                                                                ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                                                ScrollViewer.HorizontalScrollMode="Disabled"
+                                                                SelectionMode="Single"
+                                                                Visibility="{x:Bind ViewModel.HasFieldCorrectionRules, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                                <ListView.ItemTemplate>
+                                                                    <DataTemplate x:DataType="viewModels:MediaFieldRuleItemViewModel">
+                                                                        <Grid>
+                                                                            <controls:SettingsCard>
+                                                                                <controls:SettingsCard.HeaderIcon>
+                                                                                    <FontIcon
+                                                                                        FontFamily="Segoe UI Symbol"
+                                                                                        FontSize="16"
+                                                                                        Glyph="&#x283F;" />
+                                                                                </controls:SettingsCard.HeaderIcon>
+                                                                                <controls:SettingsCard.Header>
+                                                                                    <TextBlock
+                                                                                        FontFamily="Consolas"
+                                                                                        Text="{x:Bind PatternText, Mode=OneWay}"
+                                                                                        TextWrapping="Wrap" />
+                                                                                </controls:SettingsCard.Header>
+                                                                                <controls:SettingsCard.Description>
+                                                                                    <TextBlock
+                                                                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                                                        Style="{StaticResource CaptionTextBlockStyle}"
+                                                                                        Text="{x:Bind Summary, Mode=OneWay}"
+                                                                                        TextWrapping="Wrap" />
+                                                                                </controls:SettingsCard.Description>
+                                                                                <StackPanel Orientation="Horizontal" Spacing="4">
+                                                                                    <Button Click="EditRule_Click" Style="{ThemeResource GhostButtonStyle}">
+                                                                                        <FontIcon
+                                                                                            FontFamily="{StaticResource SegoeFluentIcons}"
+                                                                                            FontSize="14"
+                                                                                            Glyph="&#xE70F;" />
+                                                                                        <ToolTipService.ToolTip>
+                                                                                            <ToolTip x:Uid="MediaFieldCorrectionEditRule" />
+                                                                                        </ToolTipService.ToolTip>
+                                                                                    </Button>
+                                                                                    <Button Click="DeleteRule_Click" Style="{ThemeResource GhostButtonStyle}">
+                                                                                        <FontIcon
+                                                                                            FontFamily="{StaticResource SegoeFluentIcons}"
+                                                                                            FontSize="14"
+                                                                                            Glyph="&#xE74D;" />
+                                                                                        <ToolTipService.ToolTip>
+                                                                                            <ToolTip x:Uid="MediaFieldCorrectionDeleteRule" />
+                                                                                        </ToolTipService.ToolTip>
+                                                                                    </Button>
+                                                                                    <AppBarSeparator Margin="0,0,8,0" />
+                                                                                    <ToggleSwitch IsOn="{x:Bind IsEnabled, Mode=TwoWay}" />
+                                                                                </StackPanel>
+                                                                            </controls:SettingsCard>
+                                                                            <local:DragIndicator Width="48" />
+                                                                        </Grid>
+                                                                    </DataTemplate>
+                                                                </ListView.ItemTemplate>
+                                                            </ListView>
+
+                                                            <!--  空状态  -->
+                                                            <controls:SettingsCard x:Uid="MediaFieldCorrectionEmpty" Visibility="{x:Bind ViewModel.HasFieldCorrectionRules, Mode=OneWay, Converter={StaticResource BoolNegationToVisibilityConverter}}" />
+
+                                                            <!--  实时试算  -->
+                                                            <controls:SettingsCard>
+                                                                <controls:SettingsCard.Header>
+                                                                    <TextBlock
+                                                                        Style="{StaticResource BodyStrongTextBlockStyle}"
+                                                                        Text="{x:Bind ViewModel.FieldCorrectionPreviewHeader, Mode=OneWay}"
+                                                                        TextWrapping="Wrap" />
+                                                                </controls:SettingsCard.Header>
+                                                                <controls:SettingsCard.Description>
+                                                                    <TextBlock
+                                                                        FontFamily="Consolas"
+                                                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                                        Style="{StaticResource CaptionTextBlockStyle}"
+                                                                        Text="{x:Bind ViewModel.FieldCorrectionPreviewText, Mode=OneWay}"
+                                                                        TextWrapping="Wrap" />
+                                                                </controls:SettingsCard.Description>
+                                                            </controls:SettingsCard>
                                                         </StackPanel>
-                                                    </controls:SettingsCard>
-                                                </controls:SettingsExpander.Items>
-                                            </controls:SettingsExpander>
-
-                                            <!--  Last.fm  -->
-                                            <controls:SettingsCard x:Uid="SettingsPageLastFMTrack" IsEnabled="{x:Bind ViewModel.IsLastFmAuthenticated, Mode=OneWay}">
-                                                <ToggleSwitch IsOn="{x:Bind ViewModel.SelectedMediaSourceProvider.IsLastFMTrackEnabled, Mode=TwoWay}" />
-                                            </controls:SettingsCard>
-
-                                            <!--  ListenBrainz  -->
-                                            <controls:SettingsCard x:Uid="SettingsPageListenBrainzTrack" IsEnabled="{x:Bind ViewModel.IsListenBrainzAuthenticated, Mode=OneWay}">
-                                                <ToggleSwitch IsOn="{x:Bind ViewModel.SelectedMediaSourceProvider.IsListenBrainzTrackEnabled, Mode=TwoWay}" />
-                                            </controls:SettingsCard>
-
-                                            <!--  Discord  -->
-                                            <controls:SettingsCard x:Uid="SettingsPageDiscordPresence">
-                                                <ToggleSwitch IsOn="{x:Bind ViewModel.SelectedMediaSourceProvider.IsDiscordPresenceEnabled, Mode=TwoWay}" />
-                                            </controls:SettingsCard>
-
-                                            <!--  LX music server  -->
-                                            <controls:SettingsCard x:Uid="SettingsPageLXMusicServer" Visibility="{x:Bind ViewModel.SelectedMediaSourceProvider.IsLXMusic, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}">
-                                                <Grid ColumnSpacing="6">
-                                                    <Grid.ColumnDefinitions>
-                                                        <ColumnDefinition Width="*" />
-                                                        <ColumnDefinition Width="Auto" />
-                                                    </Grid.ColumnDefinitions>
-                                                    <TextBox
-                                                        x:Uid="SettingsPageLXMusicServerInput"
-                                                        IsEnabled="{x:Bind ViewModel.IsLxMusicServerTesting, Converter={StaticResource BoolNegationConverter}, Mode=OneWay}"
-                                                        Text="{x:Bind ViewModel.AppSettings.GeneralSettings.LXMusicServer, Mode=TwoWay}"
-                                                        TextWrapping="Wrap" />
-                                                    <Button
-                                                        x:Uid="SettingsPageServerTestButton"
-                                                        Grid.Column="1"
-                                                        Command="{x:Bind ViewModel.LxMusicServerTestCommand}"
-                                                        IsEnabled="{x:Bind ViewModel.IsLxMusicServerTesting, Converter={StaticResource BoolNegationConverter}, Mode=OneWay}" />
-                                                </Grid>
-                                            </controls:SettingsCard>
-
-                                            <!--  时间轴相关配置  -->
-                                            <controls:SettingsExpander x:Uid="SettingsPageLyricsTimeline">
-                                                <ToggleSwitch IsOn="{x:Bind ViewModel.SelectedMediaSourceProvider.IsTimelineSyncEnabled, Mode=TwoWay}" />
-                                                <controls:SettingsExpander.Items>
-                                                    <controls:SettingsCard x:Uid="SettingsPageLyricsTimelineThreshold" IsEnabled="{x:Bind ViewModel.SelectedMediaSourceProvider.IsTimelineSyncEnabled, Mode=OneWay}">
-                                                        <local:ExtendedSlider
-                                                            Frequency="100"
-                                                            Maximum="1000"
-                                                            Minimum="0"
-                                                            ResetButtonVisibility="Collapsed"
-                                                            Unit="ms"
-                                                            Value="{x:Bind ViewModel.SelectedMediaSourceProvider.TimelineSyncThreshold, Mode=TwoWay}" />
-                                                    </controls:SettingsCard>
-                                                </controls:SettingsExpander.Items>
-                                            </controls:SettingsExpander>
-                                            <controls:SettingsExpander x:Uid="MainPagePositionOffsetSlider">
-                                                <local:ExtendedSlider
-                                                    Default="0"
-                                                    Frequency="100"
-                                                    Maximum="5000"
-                                                    Minimum="-5000"
-                                                    Unit="ms"
-                                                    Value="{x:Bind ViewModel.SelectedMediaSourceProvider.PositionOffset, Mode=TwoWay}" />
-                                                <controls:SettingsExpander.Items>
-                                                    <controls:SettingsCard x:Uid="LyricsPagePositionOffsetHint">
-                                                        <ToggleSwitch IsOn="{x:Bind ViewModel.SelectedMediaSourceProvider.ResetPositionOffsetOnSongChanged, Mode=TwoWay}" />
-                                                    </controls:SettingsCard>
-                                                </controls:SettingsExpander.Items>
-                                            </controls:SettingsExpander>
-
-                                            <!--  歌曲信息纠正（标题/歌手/专辑）  -->
-                                            <local:MediaFieldCorrectionControl />
+                                                    </Grid>
+                                                </ScrollViewer>
+                                            </controls:Case>
 
                                             <!--  专辑封面源配置  -->
-                                            <Expander
-                                                Padding="0"
-                                                HorizontalAlignment="Stretch"
-                                                HorizontalContentAlignment="Stretch"
-                                                Background="Transparent"
-                                                BorderBrush="Transparent">
-                                                <Expander.Header>
-                                                    <TextBlock x:Uid="SettingsPageAlbumArtSearchProvidersConfig" />
-                                                </Expander.Header>
-                                                <StackPanel>
-                                                    <controls:SettingsCard x:Uid="AlbumArtSearchProvidersTargetSize">
-                                                        <local:ExtendedSlider
-                                                            Default="512"
-                                                            Frequency="128"
-                                                            Maximum="2048"
-                                                            Minimum="64"
-                                                            Unit="px"
-                                                            Value="{x:Bind ViewModel.SelectedMediaSourceProvider.TargetAlbumArtSize, Mode=TwoWay}" />
-                                                    </controls:SettingsCard>
-                                                    <InfoBar
-                                                        x:Uid="AlbumArtSearchProvidersLastFmUnavailableInfoBar"
-                                                        IsClosable="False"
-                                                        IsOpen="{x:Bind ViewModel.IsLastFmAlbumArtUnavailable, Mode=OneWay}"
-                                                        Severity="Informational" />
-                                                    <ListView
-                                                        AllowDrop="True"
-                                                        CanDragItems="True"
-                                                        CanReorderItems="True"
-                                                        DragItemsCompleted="AlbumArtSearchProvidersListView_DragItemsCompleted"
-                                                        ItemContainerStyle="{ThemeResource ListViewStretchedItemContainerStyle}"
-                                                        ItemsSource="{x:Bind ViewModel.SelectedMediaSourceProvider.AlbumArtSearchProvidersInfo, Mode=OneWay}"
-                                                        SelectionMode="None">
-                                                        <ListView.OpacityTransition>
-                                                            <ScalarTransition />
-                                                        </ListView.OpacityTransition>
-                                                        <ListView.ItemTemplate>
-                                                            <DataTemplate x:DataType="settings:AlbumArtSearchProviderInfo">
-                                                                <Grid>
-                                                                    <controls:SettingsCard Header="{Binding Provider, Converter={StaticResource AlbumArtSearchProviderToDisplayNameConverter}, Mode=OneWay}" IsEnabled="{Binding IsReadAvailable, Mode=OneWay}">
-                                                                        <controls:SettingsCard.HeaderIcon>
-                                                                            <FontIcon FontFamily="Segoe UI Symbol" Glyph="&#x283F;" />
-                                                                        </controls:SettingsCard.HeaderIcon>
-                                                                        <ToggleSwitch IsOn="{Binding IsEnabled, Mode=TwoWay}" />
-                                                                    </controls:SettingsCard>
-                                                                    <local:DragIndicator />
-                                                                </Grid>
-                                                            </DataTemplate>
-                                                        </ListView.ItemTemplate>
-                                                    </ListView>
-                                                    <controls:SettingsCard x:Uid="AlbumArtSearchProvidersSyncToAll">
-                                                        <Button x:Uid="AlbumArtSearchProvidersSyncToAllButton" Click="SyncAlbumArtSearchProvidersToAllButton_Click" />
-                                                    </controls:SettingsCard>
-                                                </StackPanel>
-                                            </Expander>
+                                            <controls:Case Value="{x:Bind enums:PlaybackSourceConfigPage.AlbumArtSearchProviders}">
+                                                <ScrollViewer Style="{StaticResource SettingsScrollViewerStyle}">
+                                                    <Grid Style="{StaticResource SettingsGridStyle}">
+                                                        <StackPanel Spacing="{StaticResource SettingsCardSpacing}">
+                                                            <controls:SettingsCard x:Uid="AlbumArtSearchProvidersTargetSize">
+                                                                <local:ExtendedSlider
+                                                                    Default="512"
+                                                                    Frequency="128"
+                                                                    Maximum="2048"
+                                                                    Minimum="64"
+                                                                    Unit="px"
+                                                                    Value="{x:Bind ViewModel.SelectedMediaSourceProvider.TargetAlbumArtSize, Mode=TwoWay}" />
+                                                            </controls:SettingsCard>
+                                                            <InfoBar
+                                                                x:Uid="AlbumArtSearchProvidersLastFmUnavailableInfoBar"
+                                                                IsClosable="False"
+                                                                IsOpen="{x:Bind ViewModel.IsLastFmAlbumArtUnavailable, Mode=OneWay}"
+                                                                Severity="Informational" />
+                                                            <ListView
+                                                                AllowDrop="True"
+                                                                CanDragItems="True"
+                                                                CanReorderItems="True"
+                                                                DragItemsCompleted="AlbumArtSearchProvidersListView_DragItemsCompleted"
+                                                                ItemContainerStyle="{ThemeResource ListViewStretchedItemContainerStyle}"
+                                                                ItemsSource="{x:Bind ViewModel.SelectedMediaSourceProvider.AlbumArtSearchProvidersInfo, Mode=OneWay}"
+                                                                SelectionMode="None">
+                                                                <ListView.OpacityTransition>
+                                                                    <ScalarTransition />
+                                                                </ListView.OpacityTransition>
+                                                                <ListView.ItemTemplate>
+                                                                    <DataTemplate x:DataType="settings:AlbumArtSearchProviderInfo">
+                                                                        <Grid>
+                                                                            <controls:SettingsCard Header="{Binding Provider, Converter={StaticResource AlbumArtSearchProviderToDisplayNameConverter}, Mode=OneWay}" IsEnabled="{Binding IsReadAvailable, Mode=OneWay}">
+                                                                                <controls:SettingsCard.HeaderIcon>
+                                                                                    <FontIcon FontFamily="Segoe UI Symbol" Glyph="&#x283F;" />
+                                                                                </controls:SettingsCard.HeaderIcon>
+                                                                                <ToggleSwitch IsOn="{Binding IsEnabled, Mode=TwoWay}" />
+                                                                            </controls:SettingsCard>
+                                                                            <local:DragIndicator />
+                                                                        </Grid>
+                                                                    </DataTemplate>
+                                                                </ListView.ItemTemplate>
+                                                            </ListView>
+                                                            <controls:SettingsCard x:Uid="AlbumArtSearchProvidersSyncToAll">
+                                                                <Button x:Uid="AlbumArtSearchProvidersSyncToAllButton" Click="SyncAlbumArtSearchProvidersToAllButton_Click" />
+                                                            </controls:SettingsCard>
+                                                        </StackPanel>
+                                                    </Grid>
+                                                </ScrollViewer>
+                                            </controls:Case>
 
                                             <!--  歌词源配置  -->
-                                            <Expander
-                                                Padding="0"
-                                                HorizontalAlignment="Stretch"
-                                                HorizontalContentAlignment="Stretch"
-                                                Background="Transparent"
-                                                BorderBrush="Transparent">
-                                                <Expander.Header>
-                                                    <TextBlock x:Uid="SettingsPageLyricsSearchProvidersConfig" />
-                                                </Expander.Header>
-                                                <StackPanel>
-                                                    <controls:SettingsCard x:Uid="SettingsPageLyricsSearchType">
-                                                        <ComboBox SelectedIndex="{x:Bind ViewModel.SelectedMediaSourceProvider.LyricsSearchType, Mode=TwoWay, Converter={StaticResource EnumToIntConverter}}">
-                                                            <ComboBoxItem x:Uid="SettingsPageLyricsSearchSequential" />
-                                                            <ComboBoxItem x:Uid="SettingsPageLyricsSearchBestMatch" />
-                                                        </ComboBox>
-                                                    </controls:SettingsCard>
-                                                    <controls:SettingsCard x:Uid="SettingsPageMatchingThreshold">
-                                                        <local:ExtendedSlider
-                                                            Default="60"
-                                                            Maximum="100"
-                                                            Minimum="0"
-                                                            Unit="%"
-                                                            Value="{x:Bind ViewModel.SelectedMediaSourceProvider.MatchingThreshold, Mode=TwoWay}" />
-                                                    </controls:SettingsCard>
-                                                    <ListView
-                                                        AllowDrop="True"
-                                                        CanDragItems="True"
-                                                        CanReorderItems="True"
-                                                        DragItemsCompleted="LyricsSearchProvidersListView_DragItemsCompleted"
-                                                        ItemContainerStyle="{ThemeResource ListViewStretchedItemContainerStyle}"
-                                                        ItemsSource="{x:Bind ViewModel.SelectedMediaSourceProvider.LyricsSearchProvidersInfo, Mode=OneWay}"
-                                                        SelectionMode="None">
-                                                        <ListView.OpacityTransition>
-                                                            <ScalarTransition />
-                                                        </ListView.OpacityTransition>
-                                                        <ListView.ItemTemplate>
-                                                            <DataTemplate x:DataType="settings:LyricsSearchProviderInfo">
-                                                                <Grid>
-                                                                    <controls:SettingsExpander IsExpanded="{Binding IsMatchingThresholdOverwritten, Mode=OneWay}">
-                                                                        <controls:SettingsExpander.Header>
-                                                                            <Grid ColumnSpacing="6">
-                                                                                <Grid.ColumnDefinitions>
-                                                                                    <ColumnDefinition Width="Auto" />
-                                                                                    <ColumnDefinition Width="*" />
-                                                                                </Grid.ColumnDefinitions>
-                                                                                <TextBlock Text="{Binding Provider, Converter={StaticResource LyricsProviderToDisplayNameConverter}, Mode=OneWay}" />
-                                                                                <FontIcon
-                                                                                    Grid.Column="1"
-                                                                                    Margin="0,2,0,0"
-                                                                                    FontFamily="{StaticResource SegoeFluentIcons}"
-                                                                                    FontSize="12"
-                                                                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                                                                    Glyph="&#xE74C;"
-                                                                                    Visibility="{Binding IsPlugin, Converter={StaticResource BoolToVisibilityConverter}}" />
-                                                                            </Grid>
-                                                                        </controls:SettingsExpander.Header>
-                                                                        <controls:SettingsExpander.HeaderIcon>
-                                                                            <FontIcon FontFamily="Segoe UI Symbol" Glyph="&#x283F;" />
-                                                                        </controls:SettingsExpander.HeaderIcon>
-                                                                        <ToggleSwitch IsOn="{Binding IsEnabled, Mode=TwoWay}" />
-                                                                        <controls:SettingsExpander.Items>
-                                                                            <controls:SettingsCard x:Uid="LyricsSearchControlIgnoreCache">
-                                                                                <CheckBox MinWidth="20" IsChecked="{Binding IgnoreCacheWhenSearching, Mode=TwoWay}" />
-                                                                            </controls:SettingsCard>
-                                                                            <controls:SettingsCard x:Uid="SettingsPageOverwriteMatchingThreshold">
-                                                                                <ToggleSwitch IsOn="{Binding IsMatchingThresholdOverwritten, Mode=TwoWay}" />
-                                                                            </controls:SettingsCard>
-                                                                            <controls:SettingsCard x:Uid="SettingsPageMatchingThreshold" IsEnabled="{Binding IsMatchingThresholdOverwritten, Mode=OneWay}">
-                                                                                <local:ExtendedSlider
-                                                                                    Default="60"
-                                                                                    Maximum="100"
-                                                                                    Minimum="0"
-                                                                                    Unit="%"
-                                                                                    Value="{Binding MatchingThreshold, Mode=TwoWay}" />
-                                                                            </controls:SettingsCard>
-                                                                        </controls:SettingsExpander.Items>
-                                                                    </controls:SettingsExpander>
-                                                                    <local:DragIndicator />
-                                                                </Grid>
-                                                            </DataTemplate>
-                                                        </ListView.ItemTemplate>
-                                                    </ListView>
-                                                    <controls:SettingsCard x:Uid="LyricsSearchProvidersSyncToAll">
-                                                        <Button x:Uid="LyricsSearchProvidersSyncToAllButton" Click="SyncLyricsSearchProvidersToAllButton_Click" />
-                                                    </controls:SettingsCard>
-                                                </StackPanel>
-                                            </Expander>
-                                        </StackPanel>
+                                            <controls:Case Value="{x:Bind enums:PlaybackSourceConfigPage.LyricsSearchProviders}">
+                                                <ScrollViewer Style="{StaticResource SettingsScrollViewerStyle}">
+                                                    <Grid Style="{StaticResource SettingsGridStyle}">
+                                                        <StackPanel Spacing="{StaticResource SettingsCardSpacing}">
+                                                            <controls:SettingsCard x:Uid="SettingsPageLyricsSearchType">
+                                                                <ComboBox SelectedIndex="{x:Bind ViewModel.SelectedMediaSourceProvider.LyricsSearchType, Mode=TwoWay, Converter={StaticResource EnumToIntConverter}}">
+                                                                    <ComboBoxItem x:Uid="SettingsPageLyricsSearchSequential" />
+                                                                    <ComboBoxItem x:Uid="SettingsPageLyricsSearchBestMatch" />
+                                                                </ComboBox>
+                                                            </controls:SettingsCard>
+                                                            <controls:SettingsCard x:Uid="SettingsPageMatchingThreshold">
+                                                                <local:ExtendedSlider
+                                                                    Default="60"
+                                                                    Maximum="100"
+                                                                    Minimum="0"
+                                                                    Unit="%"
+                                                                    Value="{x:Bind ViewModel.SelectedMediaSourceProvider.MatchingThreshold, Mode=TwoWay}" />
+                                                            </controls:SettingsCard>
+                                                            <ListView
+                                                                AllowDrop="True"
+                                                                CanDragItems="True"
+                                                                CanReorderItems="True"
+                                                                DragItemsCompleted="LyricsSearchProvidersListView_DragItemsCompleted"
+                                                                ItemContainerStyle="{ThemeResource ListViewStretchedItemContainerStyle}"
+                                                                ItemsSource="{x:Bind ViewModel.SelectedMediaSourceProvider.LyricsSearchProvidersInfo, Mode=OneWay}"
+                                                                SelectionMode="None">
+                                                                <ListView.OpacityTransition>
+                                                                    <ScalarTransition />
+                                                                </ListView.OpacityTransition>
+                                                                <ListView.ItemTemplate>
+                                                                    <DataTemplate x:DataType="settings:LyricsSearchProviderInfo">
+                                                                        <Grid>
+                                                                            <controls:SettingsExpander IsExpanded="{Binding IsMatchingThresholdOverwritten, Mode=OneWay}">
+                                                                                <controls:SettingsExpander.Header>
+                                                                                    <Grid ColumnSpacing="6">
+                                                                                        <Grid.ColumnDefinitions>
+                                                                                            <ColumnDefinition Width="Auto" />
+                                                                                            <ColumnDefinition Width="*" />
+                                                                                        </Grid.ColumnDefinitions>
+                                                                                        <TextBlock Text="{Binding Provider, Converter={StaticResource LyricsProviderToDisplayNameConverter}, Mode=OneWay}" />
+                                                                                        <FontIcon
+                                                                                            Grid.Column="1"
+                                                                                            Margin="0,2,0,0"
+                                                                                            FontFamily="{StaticResource SegoeFluentIcons}"
+                                                                                            FontSize="12"
+                                                                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                                                            Glyph="&#xE74C;"
+                                                                                            Visibility="{Binding IsPlugin, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                                                                    </Grid>
+                                                                                </controls:SettingsExpander.Header>
+                                                                                <controls:SettingsExpander.HeaderIcon>
+                                                                                    <FontIcon FontFamily="Segoe UI Symbol" Glyph="&#x283F;" />
+                                                                                </controls:SettingsExpander.HeaderIcon>
+                                                                                <ToggleSwitch IsOn="{Binding IsEnabled, Mode=TwoWay}" />
+                                                                                <controls:SettingsExpander.Items>
+                                                                                    <controls:SettingsCard x:Uid="LyricsSearchControlIgnoreCache">
+                                                                                        <CheckBox MinWidth="20" IsChecked="{Binding IgnoreCacheWhenSearching, Mode=TwoWay}" />
+                                                                                    </controls:SettingsCard>
+                                                                                    <controls:SettingsCard x:Uid="SettingsPageOverwriteMatchingThreshold">
+                                                                                        <ToggleSwitch IsOn="{Binding IsMatchingThresholdOverwritten, Mode=TwoWay}" />
+                                                                                    </controls:SettingsCard>
+                                                                                    <controls:SettingsCard x:Uid="SettingsPageMatchingThreshold" IsEnabled="{Binding IsMatchingThresholdOverwritten, Mode=OneWay}">
+                                                                                        <local:ExtendedSlider
+                                                                                            Default="60"
+                                                                                            Maximum="100"
+                                                                                            Minimum="0"
+                                                                                            Unit="%"
+                                                                                            Value="{Binding MatchingThreshold, Mode=TwoWay}" />
+                                                                                    </controls:SettingsCard>
+                                                                                </controls:SettingsExpander.Items>
+                                                                            </controls:SettingsExpander>
+                                                                            <local:DragIndicator />
+                                                                        </Grid>
+                                                                    </DataTemplate>
+                                                                </ListView.ItemTemplate>
+                                                            </ListView>
+                                                            <controls:SettingsCard x:Uid="LyricsSearchProvidersSyncToAll">
+                                                                <Button x:Uid="LyricsSearchProvidersSyncToAllButton" Click="SyncLyricsSearchProvidersToAllButton_Click" />
+                                                            </controls:SettingsCard>
+                                                        </StackPanel>
+                                                    </Grid>
+                                                </ScrollViewer>
+                                            </controls:Case>
+                                        </controls:SwitchPresenter>
                                     </Grid>
-                                </ScrollViewer>
+                                </Grid>
                             </Grid>
                         </local:FloatSidePanel>
 
