@@ -855,8 +855,7 @@
   <data name="SettingsPageRaindropLayer.Header" xml:space="preserve"><value>Capa de gotas de lluvia</value></data>
   <data name="SettingsPageRealtimeStatus.Text" xml:space="preserve"><value>Estado en tiempo real</value></data>
   <data name="SettingsPageRecordedWindowStatus.Text" xml:space="preserve"><value>Estados de ventana registrados</value></data>
-  <data name="SettingsPageRemoveInfo.Message" xml:space="preserve"><value>Los archivos y carpetas originales de la ruta no se eliminarán</value></data>
-  <data name="SettingsPageRemoveInfo.Title" xml:space="preserve"><value>Puede quitar los siguientes elementos de forma segura</value></data>
+  <data name="SettingsPageRemoveInfo.Title" xml:space="preserve"><value>Puede quitar los elementos anteriores de forma segura y los archivos y carpetas originales de la ruta no se eliminarán; tras cambiar el patrón de análisis, haga clic manualmente en «Sincronizar ahora» arriba para aplicar las nuevas reglas.</value></data>
   <data name="SettingsPageRemovePath.Content" xml:space="preserve"><value>Quitar de la aplicación</value></data>
   <data name="SettingsPageRestart.Content" xml:space="preserve"><value>Reiniciar la aplicación para aplicar los cambios</value></data>
   <data name="SettingsPageRight.Content" xml:space="preserve"><value>Derecha</value></data>
@@ -1139,7 +1138,7 @@
   <data name="FileNamePatternControlNoPatternProvided" xml:space="preserve"><value>No se ha proporcionado ningún patrón</value></data>
   <data name="SettingsPageRestartRequiredInfoBar.Title" xml:space="preserve"><value>Se requiere reiniciar</value></data>
   <data name="SettingsPageRestartRequiredInfoBar.Message" xml:space="preserve"><value>Ha cambiado algunos valores; debe reiniciar la aplicación para que surtan efecto.</value></data>
-  <data name="SettingsPageFileNamePatternChangeHintInfoBar.Message" xml:space="preserve"><value>Tras cambiar el patrón de análisis, haga clic manualmente en «Sincronizar ahora» a continuación para aplicar las nuevas reglas.</value></data>
+  <data name="SettingsPageFileNamePatternChangeHintInfoBar.Message" xml:space="preserve"><value>Tras cambiar el patrón de análisis, haga clic manualmente en «Sincronizar ahora» arriba para aplicar las nuevas reglas.</value></data>
   <data name="SettingsPageLocalMusicFilePattern.Description" xml:space="preserve"><value>Especifica cómo extraer la información de la canción de los nombres de archivo cuando faltan las etiquetas integradas (por ejemplo, {Artist} - {Title}). Déjelo en blanco para utilizar la estrategia predeterminada.</value></data>
   <data name="SettingsPageLocalLyricsFilePattern.Description" xml:space="preserve"><value>Especifica la convención de nomenclatura de los archivos de letras locales (por ejemplo, {Artist} - {Title}) para vincularlos con precisión. Déjelo en blanco para utilizar la estrategia de coincidencia predeterminada.</value></data>
   <data name="NowPlayingToastTitle" xml:space="preserve"><value>Notificación de reproducción</value></data>

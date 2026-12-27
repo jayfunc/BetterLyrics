@@ -855,8 +855,7 @@
   <data name="SettingsPageRaindropLayer.Header" xml:space="preserve"><value>Regentropfenebene</value></data>
   <data name="SettingsPageRealtimeStatus.Text" xml:space="preserve"><value>Echtzeitstatus</value></data>
   <data name="SettingsPageRecordedWindowStatus.Text" xml:space="preserve"><value>Aufgezeichnete Fensterzustände</value></data>
-  <data name="SettingsPageRemoveInfo.Message" xml:space="preserve"><value>Die ursprünglichen Dateien und Ordner im Pfad werden nicht gelöscht</value></data>
-  <data name="SettingsPageRemoveInfo.Title" xml:space="preserve"><value>Die folgenden Elemente können bedenkenlos entfernt werden</value></data>
+  <data name="SettingsPageRemoveInfo.Title" xml:space="preserve"><value>Die oben genannten Elemente können bedenkenlos entfernt werden, und die ursprünglichen Dateien und Ordner im Pfad werden nicht gelöscht; nach dem Ändern des Analysemusters klicken Sie bitte oben auf „Jetzt synchronisieren“, um die neuen Regeln anzuwenden.</value></data>
   <data name="SettingsPageRemovePath.Content" xml:space="preserve"><value>Aus der App entfernen</value></data>
   <data name="SettingsPageRestart.Content" xml:space="preserve"><value>App neu starten, um Änderungen zu übernehmen</value></data>
   <data name="SettingsPageRight.Content" xml:space="preserve"><value>Rechts</value></data>
@@ -1139,7 +1138,7 @@
   <data name="FileNamePatternControlNoPatternProvided" xml:space="preserve"><value>Kein Muster angegeben</value></data>
   <data name="SettingsPageRestartRequiredInfoBar.Title" xml:space="preserve"><value>Neustart erforderlich</value></data>
   <data name="SettingsPageRestartRequiredInfoBar.Message" xml:space="preserve"><value>Sie haben einige Einstellungen geändert. Die App muss neu gestartet werden, damit die Änderungen wirksam werden.</value></data>
-  <data name="SettingsPageFileNamePatternChangeHintInfoBar.Message" xml:space="preserve"><value>Nach dem Ändern des Analysemusters klicken Sie bitte unten auf „Jetzt synchronisieren“, um die neuen Regeln anzuwenden.</value></data>
+  <data name="SettingsPageFileNamePatternChangeHintInfoBar.Message" xml:space="preserve"><value>Nach dem Ändern des Analysemusters klicken Sie bitte oben auf „Jetzt synchronisieren“, um die neuen Regeln anzuwenden.</value></data>
   <data name="SettingsPageLocalMusicFilePattern.Description" xml:space="preserve"><value>Legt fest, wie Titelinformationen aus Dateinamen extrahiert werden, wenn integrierte Tags fehlen (z. B. {Artist} - {Title}). Wenn Sie das Feld leer lassen, wird die Standardstrategie verwendet.</value></data>
   <data name="SettingsPageLocalLyricsFilePattern.Description" xml:space="preserve"><value>Legt die Namenskonvention für lokale Songtextdateien fest (z. B. {Artist} - {Title}), um eine genaue Zuordnung zu ermöglichen. Wenn Sie das Feld leer lassen, wird die Standardzuordnung verwendet.</value></data>
   <data name="NowPlayingToastTitle" xml:space="preserve"><value>Benachrichtigung zur Wiedergabe</value></data>

@@ -855,8 +855,7 @@
   <data name="SettingsPageRaindropLayer.Header" xml:space="preserve"><value>Lapisan titisan hujan</value></data>
   <data name="SettingsPageRealtimeStatus.Text" xml:space="preserve"><value>Status masa nyata</value></data>
   <data name="SettingsPageRecordedWindowStatus.Text" xml:space="preserve"><value>Keadaan tetingkap yang direkodkan</value></data>
-  <data name="SettingsPageRemoveInfo.Message" xml:space="preserve"><value>Fail dan folder asal dalam laluan tidak akan dipadamkan</value></data>
-  <data name="SettingsPageRemoveInfo.Title" xml:space="preserve"><value>Anda boleh mengalih keluar item berikut dengan selamat</value></data>
+  <data name="SettingsPageRemoveInfo.Title" xml:space="preserve"><value>Anda boleh mengalih keluar item di atas dengan selamat dan fail serta folder asal dalam laluan tidak akan dipadamkan; selepas menukar corak penghuraian, sila klik "Segerakkan sekarang" di atas secara manual untuk menggunakan peraturan baharu.</value></data>
   <data name="SettingsPageRemovePath.Content" xml:space="preserve"><value>Alih keluar daripada aplikasi</value></data>
   <data name="SettingsPageRestart.Content" xml:space="preserve"><value>Mula semula aplikasi untuk menggunakan perubahan</value></data>
   <data name="SettingsPageRight.Content" xml:space="preserve"><value>Kanan</value></data>
@@ -1139,7 +1138,7 @@
   <data name="FileNamePatternControlNoPatternProvided" xml:space="preserve"><value>Tiada corak diberikan</value></data>
   <data name="SettingsPageRestartRequiredInfoBar.Title" xml:space="preserve"><value>Perlu mula semula</value></data>
   <data name="SettingsPageRestartRequiredInfoBar.Message" xml:space="preserve"><value>Anda telah mengubah beberapa tetapan; aplikasi perlu dimulakan semula supaya berkuat kuasa.</value></data>
-  <data name="SettingsPageFileNamePatternChangeHintInfoBar.Message" xml:space="preserve"><value>Selepas menukar corak penghuraian, sila klik "Segerakkan sekarang" di bawah secara manual untuk menggunakan peraturan baharu.</value></data>
+  <data name="SettingsPageFileNamePatternChangeHintInfoBar.Message" xml:space="preserve"><value>Selepas menukar corak penghuraian, sila klik "Segerakkan sekarang" di atas secara manual untuk menggunakan peraturan baharu.</value></data>
   <data name="SettingsPageLocalMusicFilePattern.Description" xml:space="preserve"><value>Menentukan cara mengekstrak maklumat lagu daripada nama fail apabila teg terbina dalam tiada (contohnya {Artist} - {Title}). Biarkan kosong untuk menggunakan strategi lalai.</value></data>
   <data name="SettingsPageLocalLyricsFilePattern.Description" xml:space="preserve"><value>Menentukan konvensyen penamaan fail lirik setempat (contohnya {Artist} - {Title}) supaya boleh dipautkan dengan tepat. Biarkan kosong untuk menggunakan strategi padanan lalai.</value></data>
   <data name="NowPlayingToastTitle" xml:space="preserve"><value>Pemberitahuan sedang dimainkan</value></data>

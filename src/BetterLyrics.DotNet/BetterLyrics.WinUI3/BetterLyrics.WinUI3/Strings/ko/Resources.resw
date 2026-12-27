@@ -855,8 +855,7 @@
   <data name="SettingsPageRaindropLayer.Header" xml:space="preserve"><value>빗방울 레이어</value></data>
   <data name="SettingsPageRealtimeStatus.Text" xml:space="preserve"><value>실시간 상태</value></data>
   <data name="SettingsPageRecordedWindowStatus.Text" xml:space="preserve"><value>기록된 창 상태</value></data>
-  <data name="SettingsPageRemoveInfo.Message" xml:space="preserve"><value>경로의 원본 파일과 폴더는 삭제되지 않습니다</value></data>
-  <data name="SettingsPageRemoveInfo.Title" xml:space="preserve"><value>다음 항목을 안전하게 제거할 수 있습니다</value></data>
+  <data name="SettingsPageRemoveInfo.Title" xml:space="preserve"><value>위 항목은 안전하게 제거할 수 있으며 경로의 원본 파일과 폴더는 삭제되지 않습니다; 구문 분석 패턴을 변경한 후 위의 '지금 동기화'를 직접 클릭하여 새 규칙을 적용하세요.</value></data>
   <data name="SettingsPageRemovePath.Content" xml:space="preserve"><value>앱에서 제거</value></data>
   <data name="SettingsPageRestart.Content" xml:space="preserve"><value>변경 내용을 적용하려면 앱 다시 시작</value></data>
   <data name="SettingsPageRight.Content" xml:space="preserve"><value>오른쪽</value></data>
@@ -1139,7 +1138,7 @@
   <data name="FileNamePatternControlNoPatternProvided" xml:space="preserve"><value>패턴이 지정되지 않았습니다</value></data>
   <data name="SettingsPageRestartRequiredInfoBar.Title" xml:space="preserve"><value>다시 시작 필요</value></data>
   <data name="SettingsPageRestartRequiredInfoBar.Message" xml:space="preserve"><value>일부 설정을 변경했습니다. 적용하려면 앱을 다시 시작해야 합니다.</value></data>
-  <data name="SettingsPageFileNamePatternChangeHintInfoBar.Message" xml:space="preserve"><value>구문 분석 패턴을 변경한 후 아래의 '지금 동기화'를 직접 클릭하여 새 규칙을 적용하세요.</value></data>
+  <data name="SettingsPageFileNamePatternChangeHintInfoBar.Message" xml:space="preserve"><value>구문 분석 패턴을 변경한 후 위의 '지금 동기화'를 직접 클릭하여 새 규칙을 적용하세요.</value></data>
   <data name="SettingsPageLocalMusicFilePattern.Description" xml:space="preserve"><value>기본 제공 태그가 없을 때 파일 이름에서 곡 정보를 추출하는 방법을 지정합니다(예: {Artist} - {Title}). 비워 두면 기본 전략을 사용합니다.</value></data>
   <data name="SettingsPageLocalLyricsFilePattern.Description" xml:space="preserve"><value>로컬 가사 파일의 명명 규칙을 지정하여 정확하게 연결합니다(예: {Artist} - {Title}). 비워 두면 기본 일치 전략을 사용합니다.</value></data>
   <data name="NowPlayingToastTitle" xml:space="preserve"><value>지금 재생 알림</value></data>

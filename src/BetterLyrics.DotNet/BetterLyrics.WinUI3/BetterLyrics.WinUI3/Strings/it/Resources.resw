@@ -855,8 +855,7 @@
   <data name="SettingsPageRaindropLayer.Header" xml:space="preserve"><value>Livello di gocce di pioggia</value></data>
   <data name="SettingsPageRealtimeStatus.Text" xml:space="preserve"><value>Stato in tempo reale</value></data>
   <data name="SettingsPageRecordedWindowStatus.Text" xml:space="preserve"><value>Stati della finestra registrati</value></data>
-  <data name="SettingsPageRemoveInfo.Message" xml:space="preserve"><value>I file e le cartelle originali nel percorso non verranno eliminati</value></data>
-  <data name="SettingsPageRemoveInfo.Title" xml:space="preserve"><value>È possibile rimuovere in tutta sicurezza i seguenti elementi</value></data>
+  <data name="SettingsPageRemoveInfo.Title" xml:space="preserve"><value>È possibile rimuovere in tutta sicurezza gli elementi precedenti e i file e le cartelle originali nel percorso non verranno eliminati; dopo aver modificato il modello di analisi, fare clic manualmente su «Sincronizza ora» qui sopra per applicare le nuove regole.</value></data>
   <data name="SettingsPageRemovePath.Content" xml:space="preserve"><value>Rimuovi dall'app</value></data>
   <data name="SettingsPageRestart.Content" xml:space="preserve"><value>Riavvia l'app per applicare le modifiche</value></data>
   <data name="SettingsPageRight.Content" xml:space="preserve"><value>A destra</value></data>
@@ -1139,7 +1138,7 @@
   <data name="FileNamePatternControlNoPatternProvided" xml:space="preserve"><value>Nessun modello specificato</value></data>
   <data name="SettingsPageRestartRequiredInfoBar.Title" xml:space="preserve"><value>Riavvio necessario</value></data>
   <data name="SettingsPageRestartRequiredInfoBar.Message" xml:space="preserve"><value>Sono state modificate alcune impostazioni; è necessario riavviare l'app perché abbiano effetto.</value></data>
-  <data name="SettingsPageFileNamePatternChangeHintInfoBar.Message" xml:space="preserve"><value>Dopo aver modificato il modello di analisi, fare clic manualmente su «Sincronizza ora» qui sotto per applicare le nuove regole.</value></data>
+  <data name="SettingsPageFileNamePatternChangeHintInfoBar.Message" xml:space="preserve"><value>Dopo aver modificato il modello di analisi, fare clic manualmente su «Sincronizza ora» qui sopra per applicare le nuove regole.</value></data>
   <data name="SettingsPageLocalMusicFilePattern.Description" xml:space="preserve"><value>Specifica come estrarre le informazioni del brano dai nomi dei file quando mancano i tag incorporati (ad esempio {Artist} - {Title}). Lasciare vuoto per utilizzare la strategia predefinita.</value></data>
   <data name="SettingsPageLocalLyricsFilePattern.Description" xml:space="preserve"><value>Specifica la convenzione di denominazione dei file di testo locali (ad esempio {Artist} - {Title}) per associarli con precisione. Lasciare vuoto per utilizzare la strategia di corrispondenza predefinita.</value></data>
   <data name="NowPlayingToastTitle" xml:space="preserve"><value>Notifica di riproduzione</value></data>

@@ -855,8 +855,7 @@
   <data name="SettingsPageRaindropLayer.Header" xml:space="preserve"><value>雨滴レイヤー</value></data>
   <data name="SettingsPageRealtimeStatus.Text" xml:space="preserve"><value>リアルタイムの状態</value></data>
   <data name="SettingsPageRecordedWindowStatus.Text" xml:space="preserve"><value>記録されたウィンドウの状態</value></data>
-  <data name="SettingsPageRemoveInfo.Message" xml:space="preserve"><value>パス内の元のファイルとフォルダーは削除されません</value></data>
-  <data name="SettingsPageRemoveInfo.Title" xml:space="preserve"><value>次の項目は安全に削除できます</value></data>
+  <data name="SettingsPageRemoveInfo.Title" xml:space="preserve"><value>上記の項目は安全に削除できますが、パス内の元のファイルとフォルダーは削除されません。解析パターンを変更した後は、上の「今すぐ同期」を手動でクリックして新しい規則を適用してください。</value></data>
   <data name="SettingsPageRemovePath.Content" xml:space="preserve"><value>アプリから削除</value></data>
   <data name="SettingsPageRestart.Content" xml:space="preserve"><value>変更を適用するためにアプリを再起動</value></data>
   <data name="SettingsPageRight.Content" xml:space="preserve"><value>右</value></data>
@@ -1139,7 +1138,7 @@
   <data name="FileNamePatternControlNoPatternProvided" xml:space="preserve"><value>パターンが指定されていません</value></data>
   <data name="SettingsPageRestartRequiredInfoBar.Title" xml:space="preserve"><value>再起動が必要です</value></data>
   <data name="SettingsPageRestartRequiredInfoBar.Message" xml:space="preserve"><value>一部の設定が変更されました。反映するにはアプリを再起動する必要があります。</value></data>
-  <data name="SettingsPageFileNamePatternChangeHintInfoBar.Message" xml:space="preserve"><value>解析パターンを変更した後は、下の「今すぐ同期」を手動でクリックして新しい規則を適用してください。</value></data>
+  <data name="SettingsPageFileNamePatternChangeHintInfoBar.Message" xml:space="preserve"><value>解析パターンを変更した後は、上の「今すぐ同期」を手動でクリックして新しい規則を適用してください。</value></data>
   <data name="SettingsPageLocalMusicFilePattern.Description" xml:space="preserve"><value>組み込みのタグがない場合に、ファイル名から曲情報を抽出する方法を指定します（例：{Artist} - {Title}）。空欄のままにすると既定の方法が使用されます。</value></data>
   <data name="SettingsPageLocalLyricsFilePattern.Description" xml:space="preserve"><value>ローカルの歌詞ファイルの命名規則を指定して、正確に関連付けます（例：{Artist} - {Title}）。空欄のままにすると既定の照合方法が使用されます。</value></data>
   <data name="NowPlayingToastTitle" xml:space="preserve"><value>再生中のトースト通知</value></data>

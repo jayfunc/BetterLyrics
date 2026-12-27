@@ -2315,11 +2315,8 @@
   <data name="SettingsPageRecordedWindowStatus.Text" xml:space="preserve">
     <value>Recorded Window Status</value>
   </data>
-  <data name="SettingsPageRemoveInfo.Message" xml:space="preserve">
-    <value>Original files and folders in the path will not be deleted</value>
-  </data>
   <data name="SettingsPageRemoveInfo.Title" xml:space="preserve">
-    <value>You can safely remove the following items</value>
+    <value>You can safely remove the above items, and the original files and folders in the path will not be deleted; after changing the parsing pattern, manually click 'Sync now' above to apply the new rules.</value>
   </data>
   <data name="SettingsPageRemovePath.Content" xml:space="preserve">
     <value>Remove from app</value>
@@ -3098,7 +3095,7 @@
     <value>You have changed some settings; you need to restart the application for them to take effect.</value>
   </data>
   <data name="SettingsPageFileNamePatternChangeHintInfoBar.Message" xml:space="preserve">
-    <value>After changing the parsing pattern, please manually click 'Sync now' below to apply the new rules.</value>
+    <value>After changing the parsing pattern, please manually click 'Sync now' above to apply the new rules.</value>
   </data>
   <data name="SettingsPageLocalMusicFilePattern.Description" xml:space="preserve">
     <value>Specify how to extract song info from filenames when built-in tags are missing (e.g., {Artist} - {Title}). Leave blank to use the default strategy.</value>

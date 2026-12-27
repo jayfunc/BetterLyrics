@@ -855,8 +855,7 @@
   <data name="SettingsPageRaindropLayer.Header" xml:space="preserve"><value>Lapisan tetes hujan</value></data>
   <data name="SettingsPageRealtimeStatus.Text" xml:space="preserve"><value>Status waktu nyata</value></data>
   <data name="SettingsPageRecordedWindowStatus.Text" xml:space="preserve"><value>Status jendela yang direkam</value></data>
-  <data name="SettingsPageRemoveInfo.Message" xml:space="preserve"><value>File dan folder asli pada jalur tidak akan dihapus</value></data>
-  <data name="SettingsPageRemoveInfo.Title" xml:space="preserve"><value>Anda dapat menghapus item berikut dengan aman</value></data>
+  <data name="SettingsPageRemoveInfo.Title" xml:space="preserve"><value>Anda dapat menghapus item di atas dengan aman dan file serta folder asli pada jalur tidak akan dihapus; setelah mengubah pola penguraian, klik secara manual "Sinkronkan sekarang" di atas untuk menerapkan aturan baru.</value></data>
   <data name="SettingsPageRemovePath.Content" xml:space="preserve"><value>Hapus dari aplikasi</value></data>
   <data name="SettingsPageRestart.Content" xml:space="preserve"><value>Mulai ulang aplikasi untuk menerapkan perubahan</value></data>
   <data name="SettingsPageRight.Content" xml:space="preserve"><value>Kanan</value></data>
@@ -1139,7 +1138,7 @@
   <data name="FileNamePatternControlNoPatternProvided" xml:space="preserve"><value>Tidak ada pola yang diberikan</value></data>
   <data name="SettingsPageRestartRequiredInfoBar.Title" xml:space="preserve"><value>Perlu memulai ulang</value></data>
   <data name="SettingsPageRestartRequiredInfoBar.Message" xml:space="preserve"><value>Anda telah mengubah beberapa pengaturan; aplikasi perlu dimulai ulang agar berlaku.</value></data>
-  <data name="SettingsPageFileNamePatternChangeHintInfoBar.Message" xml:space="preserve"><value>Setelah mengubah pola penguraian, klik secara manual "Sinkronkan sekarang" di bawah untuk menerapkan aturan baru.</value></data>
+  <data name="SettingsPageFileNamePatternChangeHintInfoBar.Message" xml:space="preserve"><value>Setelah mengubah pola penguraian, klik secara manual "Sinkronkan sekarang" di atas untuk menerapkan aturan baru.</value></data>
   <data name="SettingsPageLocalMusicFilePattern.Description" xml:space="preserve"><value>Menentukan cara mengekstrak informasi lagu dari nama file bila tag bawaan tidak tersedia (misalnya {Artist} - {Title}). Biarkan kosong untuk menggunakan strategi default.</value></data>
   <data name="SettingsPageLocalLyricsFilePattern.Description" xml:space="preserve"><value>Menentukan konvensi penamaan file lirik lokal (misalnya {Artist} - {Title}) agar dapat ditautkan secara akurat. Biarkan kosong untuk menggunakan strategi pencocokan default.</value></data>
   <data name="NowPlayingToastTitle" xml:space="preserve"><value>Notifikasi sedang diputar</value></data>

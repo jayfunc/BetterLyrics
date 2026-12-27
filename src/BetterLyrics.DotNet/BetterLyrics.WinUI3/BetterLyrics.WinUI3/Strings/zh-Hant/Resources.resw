@@ -855,8 +855,7 @@
   <data name="SettingsPageRaindropLayer.Header" xml:space="preserve"><value>雨滴圖層</value></data>
   <data name="SettingsPageRealtimeStatus.Text" xml:space="preserve"><value>即時狀態</value></data>
   <data name="SettingsPageRecordedWindowStatus.Text" xml:space="preserve"><value>已記錄的視窗狀態</value></data>
-  <data name="SettingsPageRemoveInfo.Message" xml:space="preserve"><value>路徑中的原始檔案與資料夾不會被刪除</value></data>
-  <data name="SettingsPageRemoveInfo.Title" xml:space="preserve"><value>您可以安全地移除下列項目</value></data>
+  <data name="SettingsPageRemoveInfo.Title" xml:space="preserve"><value>您可以安全地移除上述項目，路徑中的原始檔案與資料夾不會被刪除；變更剖析規則後，請手動按一下上方的「立即同步」以套用新規則。</value></data>
   <data name="SettingsPageRemovePath.Content" xml:space="preserve"><value>從應用程式移除</value></data>
   <data name="SettingsPageRestart.Content" xml:space="preserve"><value>重新啟動應用程式以套用變更</value></data>
   <data name="SettingsPageRight.Content" xml:space="preserve"><value>右</value></data>
@@ -1139,7 +1138,7 @@
   <data name="FileNamePatternControlNoPatternProvided" xml:space="preserve"><value>未提供格式</value></data>
   <data name="SettingsPageRestartRequiredInfoBar.Title" xml:space="preserve"><value>需要重新啟動</value></data>
   <data name="SettingsPageRestartRequiredInfoBar.Message" xml:space="preserve"><value>您已變更部分設定，需要重新啟動應用程式後才能生效。</value></data>
-  <data name="SettingsPageFileNamePatternChangeHintInfoBar.Message" xml:space="preserve"><value>變更剖析規則後，請手動按一下下方的「立即同步」以套用新規則。</value></data>
+  <data name="SettingsPageFileNamePatternChangeHintInfoBar.Message" xml:space="preserve"><value>變更剖析規則後，請手動按一下上方的「立即同步」以套用新規則。</value></data>
   <data name="SettingsPageLocalMusicFilePattern.Description" xml:space="preserve"><value>指定在缺少內建標籤時如何從檔案名稱擷取歌曲資訊（例如 {Artist} - {Title}）。留空則使用預設策略。</value></data>
   <data name="SettingsPageLocalLyricsFilePattern.Description" xml:space="preserve"><value>指定本機歌詞檔案的命名規則（例如 {Artist} - {Title}），以便準確建立關聯。留空則使用預設比對策略。</value></data>
   <data name="NowPlayingToastTitle" xml:space="preserve"><value>正在播放提示</value></data>

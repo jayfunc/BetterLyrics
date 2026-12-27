@@ -855,8 +855,7 @@
   <data name="SettingsPageRaindropLayer.Header" xml:space="preserve"><value>Lớp giọt mưa</value></data>
   <data name="SettingsPageRealtimeStatus.Text" xml:space="preserve"><value>Trạng thái thời gian thực</value></data>
   <data name="SettingsPageRecordedWindowStatus.Text" xml:space="preserve"><value>Trạng thái cửa sổ đã ghi</value></data>
-  <data name="SettingsPageRemoveInfo.Message" xml:space="preserve"><value>Tệp và thư mục gốc trong đường dẫn sẽ không bị xóa</value></data>
-  <data name="SettingsPageRemoveInfo.Title" xml:space="preserve"><value>Bạn có thể xóa an toàn các mục sau</value></data>
+  <data name="SettingsPageRemoveInfo.Title" xml:space="preserve"><value>Bạn có thể xóa an toàn các mục ở trên và tệp và thư mục gốc trong đường dẫn sẽ không bị xóa; sau khi thay đổi mẫu phân tích, vui lòng nhấp thủ công vào "Đồng bộ ngay" ở trên để áp dụng quy tắc mới.</value></data>
   <data name="SettingsPageRemovePath.Content" xml:space="preserve"><value>Xóa khỏi ứng dụng</value></data>
   <data name="SettingsPageRestart.Content" xml:space="preserve"><value>Khởi động lại ứng dụng để áp dụng thay đổi</value></data>
   <data name="SettingsPageRight.Content" xml:space="preserve"><value>Phải</value></data>
@@ -1139,7 +1138,7 @@
   <data name="FileNamePatternControlNoPatternProvided" xml:space="preserve"><value>Chưa cung cấp mẫu</value></data>
   <data name="SettingsPageRestartRequiredInfoBar.Title" xml:space="preserve"><value>Cần khởi động lại</value></data>
   <data name="SettingsPageRestartRequiredInfoBar.Message" xml:space="preserve"><value>Bạn đã thay đổi một số cài đặt; cần khởi động lại ứng dụng để chúng có hiệu lực.</value></data>
-  <data name="SettingsPageFileNamePatternChangeHintInfoBar.Message" xml:space="preserve"><value>Sau khi thay đổi mẫu phân tích, vui lòng nhấp thủ công vào "Đồng bộ ngay" bên dưới để áp dụng quy tắc mới.</value></data>
+  <data name="SettingsPageFileNamePatternChangeHintInfoBar.Message" xml:space="preserve"><value>Sau khi thay đổi mẫu phân tích, vui lòng nhấp thủ công vào "Đồng bộ ngay" ở trên để áp dụng quy tắc mới.</value></data>
   <data name="SettingsPageLocalMusicFilePattern.Description" xml:space="preserve"><value>Chỉ định cách trích xuất thông tin bài hát từ tên tệp khi thiếu thẻ tích hợp (ví dụ: {Artist} - {Title}). Để trống để dùng chiến lược mặc định.</value></data>
   <data name="SettingsPageLocalLyricsFilePattern.Description" xml:space="preserve"><value>Chỉ định quy ước đặt tên cho tệp lời bài hát cục bộ (ví dụ: {Artist} - {Title}) để liên kết chính xác. Để trống để dùng chiến lược khớp mặc định.</value></data>
   <data name="NowPlayingToastTitle" xml:space="preserve"><value>Thông báo đang phát</value></data>

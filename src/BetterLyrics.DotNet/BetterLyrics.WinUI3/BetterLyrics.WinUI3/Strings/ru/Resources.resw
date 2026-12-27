@@ -855,8 +855,7 @@
   <data name="SettingsPageRaindropLayer.Header" xml:space="preserve"><value>Слой капель дождя</value></data>
   <data name="SettingsPageRealtimeStatus.Text" xml:space="preserve"><value>Состояние в реальном времени</value></data>
   <data name="SettingsPageRecordedWindowStatus.Text" xml:space="preserve"><value>Сохранённые состояния окна</value></data>
-  <data name="SettingsPageRemoveInfo.Message" xml:space="preserve"><value>Исходные файлы и папки по указанному пути удалены не будут</value></data>
-  <data name="SettingsPageRemoveInfo.Title" xml:space="preserve"><value>Следующие элементы можно безопасно удалить</value></data>
+  <data name="SettingsPageRemoveInfo.Title" xml:space="preserve"><value>Вы можете безопасно удалить указанные выше элементы, а исходные файлы и папки по указанному пути удалены не будут; после изменения шаблона разбора нажмите вручную «Синхронизировать сейчас» выше, чтобы применить новые правила.</value></data>
   <data name="SettingsPageRemovePath.Content" xml:space="preserve"><value>Удалить из приложения</value></data>
   <data name="SettingsPageRestart.Content" xml:space="preserve"><value>Перезапустить приложение для применения изменений</value></data>
   <data name="SettingsPageRight.Content" xml:space="preserve"><value>Справа</value></data>
@@ -1139,7 +1138,7 @@
   <data name="FileNamePatternControlNoPatternProvided" xml:space="preserve"><value>Шаблон не указан</value></data>
   <data name="SettingsPageRestartRequiredInfoBar.Title" xml:space="preserve"><value>Требуется перезапуск</value></data>
   <data name="SettingsPageRestartRequiredInfoBar.Message" xml:space="preserve"><value>Некоторые параметры изменены; для вступления изменений в силу необходимо перезапустить приложение.</value></data>
-  <data name="SettingsPageFileNamePatternChangeHintInfoBar.Message" xml:space="preserve"><value>После изменения шаблона разбора нажмите вручную «Синхронизировать сейчас» ниже, чтобы применить новые правила.</value></data>
+  <data name="SettingsPageFileNamePatternChangeHintInfoBar.Message" xml:space="preserve"><value>После изменения шаблона разбора нажмите вручную «Синхронизировать сейчас» выше, чтобы применить новые правила.</value></data>
   <data name="SettingsPageLocalMusicFilePattern.Description" xml:space="preserve"><value>Указывает, как извлекать сведения о песне из имён файлов при отсутствии встроенных тегов (например, {Artist} - {Title}). Оставьте поле пустым, чтобы использовать стратегию по умолчанию.</value></data>
   <data name="SettingsPageLocalLyricsFilePattern.Description" xml:space="preserve"><value>Указывает соглашение об именовании локальных файлов текстов (например, {Artist} - {Title}) для точного сопоставления. Оставьте поле пустым, чтобы использовать сопоставление по умолчанию.</value></data>
   <data name="NowPlayingToastTitle" xml:space="preserve"><value>Уведомление о воспроизведении</value></data>

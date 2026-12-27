@@ -855,8 +855,7 @@
   <data name="SettingsPageRaindropLayer.Header" xml:space="preserve"><value>طبقة قطرات المطر</value></data>
   <data name="SettingsPageRealtimeStatus.Text" xml:space="preserve"><value>الحالة في الوقت الفعلي</value></data>
   <data name="SettingsPageRecordedWindowStatus.Text" xml:space="preserve"><value>حالات النوافذ المسجّلة</value></data>
-  <data name="SettingsPageRemoveInfo.Message" xml:space="preserve"><value>لن تُحذف الملفات والمجلدات الأصلية في المسار</value></data>
-  <data name="SettingsPageRemoveInfo.Title" xml:space="preserve"><value>يمكنك إزالة العناصر التالية بأمان</value></data>
+  <data name="SettingsPageRemoveInfo.Title" xml:space="preserve"><value>يمكنك إزالة العناصر المذكورة أعلاه بأمان، ولن تُحذف الملفات والمجلدات الأصلية في المسار؛ بعد تغيير نمط التحليل، يُرجى النقر يدويًا على «مزامنة الآن» أعلاه لتطبيق القواعد الجديدة.</value></data>
   <data name="SettingsPageRemovePath.Content" xml:space="preserve"><value>إزالة من التطبيق</value></data>
   <data name="SettingsPageRestart.Content" xml:space="preserve"><value>إعادة تشغيل التطبيق لتطبيق التغييرات</value></data>
   <data name="SettingsPageRight.Content" xml:space="preserve"><value>يمين</value></data>
@@ -1139,7 +1138,7 @@
   <data name="FileNamePatternControlNoPatternProvided" xml:space="preserve"><value>لم يُحدَّد أي نمط</value></data>
   <data name="SettingsPageRestartRequiredInfoBar.Title" xml:space="preserve"><value>يلزم إعادة التشغيل</value></data>
   <data name="SettingsPageRestartRequiredInfoBar.Message" xml:space="preserve"><value>لقد غيّرت بعض الإعدادات؛ ويلزم إعادة تشغيل التطبيق حتى تسري.</value></data>
-  <data name="SettingsPageFileNamePatternChangeHintInfoBar.Message" xml:space="preserve"><value>بعد تغيير نمط التحليل، يُرجى النقر يدويًا على «مزامنة الآن» أدناه لتطبيق القواعد الجديدة.</value></data>
+  <data name="SettingsPageFileNamePatternChangeHintInfoBar.Message" xml:space="preserve"><value>بعد تغيير نمط التحليل، يُرجى النقر يدويًا على «مزامنة الآن» أعلاه لتطبيق القواعد الجديدة.</value></data>
   <data name="SettingsPageLocalMusicFilePattern.Description" xml:space="preserve"><value>يحدّد كيفية استخراج معلومات الأغنية من أسماء الملفات عند غياب الوسوم المضمّنة (مثال: {Artist} - {Title}). اتركه فارغًا لاستخدام الاستراتيجية الافتراضية.</value></data>
   <data name="SettingsPageLocalLyricsFilePattern.Description" xml:space="preserve"><value>يحدّد اصطلاح تسمية ملفات الكلمات المحلية (مثال: {Artist} - {Title}) لربطها بدقّة. اتركه فارغًا لاستخدام استراتيجية المطابقة الافتراضية.</value></data>
   <data name="NowPlayingToastTitle" xml:space="preserve"><value>إشعار التشغيل الحالي</value></data>

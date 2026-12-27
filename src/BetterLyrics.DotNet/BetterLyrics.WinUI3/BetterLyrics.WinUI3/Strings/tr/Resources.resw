@@ -855,8 +855,7 @@
   <data name="SettingsPageRaindropLayer.Header" xml:space="preserve"><value>Yağmur damlası katmanı</value></data>
   <data name="SettingsPageRealtimeStatus.Text" xml:space="preserve"><value>Gerçek zamanlı durum</value></data>
   <data name="SettingsPageRecordedWindowStatus.Text" xml:space="preserve"><value>Kaydedilen pencere durumları</value></data>
-  <data name="SettingsPageRemoveInfo.Message" xml:space="preserve"><value>Yoldaki özgün dosyalar ve klasörler silinmez</value></data>
-  <data name="SettingsPageRemoveInfo.Title" xml:space="preserve"><value>Aşağıdaki öğeleri güvenle kaldırabilirsiniz</value></data>
+  <data name="SettingsPageRemoveInfo.Title" xml:space="preserve"><value>Yukarıdaki öğeleri güvenle kaldırabilirsiniz ve yoldaki özgün dosyalar ve klasörler silinmez; ayrıştırma desenini değiştirdikten sonra yeni kuralları uygulamak için yukarıdaki "Şimdi eşitle" düğmesine el ile tıklayın.</value></data>
   <data name="SettingsPageRemovePath.Content" xml:space="preserve"><value>Uygulamadan kaldır</value></data>
   <data name="SettingsPageRestart.Content" xml:space="preserve"><value>Değişiklikleri uygulamak için uygulamayı yeniden başlat</value></data>
   <data name="SettingsPageRight.Content" xml:space="preserve"><value>Sağ</value></data>
@@ -1139,7 +1138,7 @@
   <data name="FileNamePatternControlNoPatternProvided" xml:space="preserve"><value>Desen belirtilmedi</value></data>
   <data name="SettingsPageRestartRequiredInfoBar.Title" xml:space="preserve"><value>Yeniden başlatma gerekli</value></data>
   <data name="SettingsPageRestartRequiredInfoBar.Message" xml:space="preserve"><value>Bazı ayarları değiştirdiniz; geçerli olmaları için uygulamayı yeniden başlatmanız gerekir.</value></data>
-  <data name="SettingsPageFileNamePatternChangeHintInfoBar.Message" xml:space="preserve"><value>Ayrıştırma desenini değiştirdikten sonra yeni kuralları uygulamak için aşağıdaki "Şimdi eşitle" düğmesine el ile tıklayın.</value></data>
+  <data name="SettingsPageFileNamePatternChangeHintInfoBar.Message" xml:space="preserve"><value>Ayrıştırma desenini değiştirdikten sonra yeni kuralları uygulamak için yukarıdaki "Şimdi eşitle" düğmesine el ile tıklayın.</value></data>
   <data name="SettingsPageLocalMusicFilePattern.Description" xml:space="preserve"><value>Yerleşik etiketler eksik olduğunda şarkı bilgilerinin dosya adlarından nasıl çıkarılacağını belirtir (örn. {Artist} - {Title}). Varsayılan stratejiyi kullanmak için boş bırakın.</value></data>
   <data name="SettingsPageLocalLyricsFilePattern.Description" xml:space="preserve"><value>Yerel şarkı sözü dosyalarının adlandırma kuralını belirtir (örn. {Artist} - {Title}) ve bunların doğru şekilde ilişkilendirilmesini sağlar. Varsayılan eşleştirme stratejisini kullanmak için boş bırakın.</value></data>
   <data name="NowPlayingToastTitle" xml:space="preserve"><value>Şimdi çalıyor bildirimi</value></data>

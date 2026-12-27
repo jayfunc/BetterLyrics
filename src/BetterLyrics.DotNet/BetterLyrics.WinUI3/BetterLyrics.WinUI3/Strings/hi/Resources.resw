@@ -855,8 +855,7 @@
   <data name="SettingsPageRaindropLayer.Header" xml:space="preserve"><value>वर्षा बूँद लेयर</value></data>
   <data name="SettingsPageRealtimeStatus.Text" xml:space="preserve"><value>वास्तविक समय की स्थिति</value></data>
   <data name="SettingsPageRecordedWindowStatus.Text" xml:space="preserve"><value>दर्ज की गई विंडो स्थितियाँ</value></data>
-  <data name="SettingsPageRemoveInfo.Message" xml:space="preserve"><value>पथ में मौजूद मूल फ़ाइलें और फ़ोल्डर हटाए नहीं जाएँगे</value></data>
-  <data name="SettingsPageRemoveInfo.Title" xml:space="preserve"><value>आप निम्नलिखित आइटम सुरक्षित रूप से हटा सकते हैं</value></data>
+  <data name="SettingsPageRemoveInfo.Title" xml:space="preserve"><value>आप ऊपर दिए गए आइटम सुरक्षित रूप से हटा सकते हैं और पथ में मौजूद मूल फ़ाइलें और फ़ोल्डर हटाए नहीं जाएँगे; विश्लेषण पैटर्न बदलने के बाद, नए नियम लागू करने के लिए कृपया ऊपर "अभी सिंक करें" पर मैन्युअल रूप से क्लिक करें।</value></data>
   <data name="SettingsPageRemovePath.Content" xml:space="preserve"><value>ऐप से हटाएँ</value></data>
   <data name="SettingsPageRestart.Content" xml:space="preserve"><value>परिवर्तन लागू करने के लिए ऐप पुनः आरंभ करें</value></data>
   <data name="SettingsPageRight.Content" xml:space="preserve"><value>दाएँ</value></data>
@@ -1139,7 +1138,7 @@
   <data name="FileNamePatternControlNoPatternProvided" xml:space="preserve"><value>कोई पैटर्न प्रदान नहीं किया गया</value></data>
   <data name="SettingsPageRestartRequiredInfoBar.Title" xml:space="preserve"><value>पुनः आरंभ आवश्यक</value></data>
   <data name="SettingsPageRestartRequiredInfoBar.Message" xml:space="preserve"><value>आपने कुछ सेटिंग्स बदली हैं; उनके प्रभावी होने के लिए ऐप को पुनः आरंभ करना आवश्यक है।</value></data>
-  <data name="SettingsPageFileNamePatternChangeHintInfoBar.Message" xml:space="preserve"><value>विश्लेषण पैटर्न बदलने के बाद, नए नियम लागू करने के लिए कृपया नीचे "अभी सिंक करें" पर मैन्युअल रूप से क्लिक करें।</value></data>
+  <data name="SettingsPageFileNamePatternChangeHintInfoBar.Message" xml:space="preserve"><value>विश्लेषण पैटर्न बदलने के बाद, नए नियम लागू करने के लिए कृपया ऊपर "अभी सिंक करें" पर मैन्युअल रूप से क्लिक करें।</value></data>
   <data name="SettingsPageLocalMusicFilePattern.Description" xml:space="preserve"><value>निर्दिष्ट करता है कि जब अंतर्निहित टैग अनुपस्थित हों तो फ़ाइल नामों से गाने की जानकारी कैसे निकाली जाए (उदाहरण: {Artist} - {Title})। डिफ़ॉल्ट रणनीति उपयोग करने के लिए खाली छोड़ें।</value></data>
   <data name="SettingsPageLocalLyricsFilePattern.Description" xml:space="preserve"><value>स्थानीय बोल फ़ाइलों के नामकरण का नियम निर्दिष्ट करता है (उदाहरण: {Artist} - {Title}) ताकि उन्हें सटीक रूप से जोड़ा जा सके। डिफ़ॉल्ट मिलान रणनीति उपयोग करने के लिए खाली छोड़ें।</value></data>
   <data name="NowPlayingToastTitle" xml:space="preserve"><value>अभी चल रहा है सूचना</value></data>

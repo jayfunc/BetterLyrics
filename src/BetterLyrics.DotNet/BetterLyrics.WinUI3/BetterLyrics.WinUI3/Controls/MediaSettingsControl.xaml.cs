@@ -5,6 +5,7 @@ using BetterLyrics.WinUI3.Helpers;
 using CommunityToolkit.Mvvm.DependencyInjection;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using System.Collections.Specialized;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -13,12 +14,45 @@ namespace BetterLyrics.WinUI3.Controls;
 
 public sealed partial class MediaSettingsControl : BaseUserControl
 {
+    private readonly string _fullFooterHint;
+    private readonly string _ruleOnlyFooterHint;
+
     public MediaSettingsControlViewModel ViewModel => (MediaSettingsControlViewModel)DataContext;
 
     public MediaSettingsControl()
     {
         InitializeComponent();
         DataContext = Ioc.Default.GetRequiredService<MediaSettingsControlViewModel>();
+
+        var localizationService = Ioc.Default.GetRequiredService<ILocalizationService>();
+        TitleTextBlock.Text = localizationService.GetLocalizedString("SettingsPageMusicLib/Header");
+        DescriptionTextBlock.Text = localizationService.GetLocalizedString("SettingsPageMusicLib/Description");
+        _fullFooterHint = localizationService.GetLocalizedString("SettingsPageRemoveInfo/Title");
+        _ruleOnlyFooterHint = localizationService.GetLocalizedString("SettingsPageFileNamePatternChangeHintInfoBar/Message");
+        UpdateFooterHint();
+    }
+
+    protected override void OnLoaded()
+    {
+        ViewModel.AppSettings.LocalMediaFolders.CollectionChanged += LocalMediaFolders_CollectionChanged;
+        UpdateFooterHint();
+    }
+
+    protected override void OnUnloaded()
+    {
+        ViewModel.AppSettings.LocalMediaFolders.CollectionChanged -= LocalMediaFolders_CollectionChanged;
+    }
+
+    private void LocalMediaFolders_CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
+    {
+        UpdateFooterHint();
+    }
+
+    private void UpdateFooterHint()
+    {
+        FooterHintTextBlock.Text = ViewModel.AppSettings.LocalMediaFolders.Count > 0
+            ? _fullFooterHint
+            : _ruleOnlyFooterHint;
     }
 
     protected override void BindGeneratedControls()
