@@ -1117,6 +1117,42 @@
   <data name="LyricsWindowRecordingSaved" xml:space="preserve">
     <value>Recording saved</value>
   </data>
+  <data name="LyricsWindowImportDialogTitle" xml:space="preserve">
+    <value>Import mode</value>
+  </data>
+  <data name="LyricsWindowImportDialogModeHeader.Text" xml:space="preserve">
+    <value>Mode</value>
+  </data>
+  <data name="LyricsWindowImportDialogRequired.Text" xml:space="preserve">
+    <value>Required</value>
+  </data>
+  <data name="LyricsWindowImportDialogModeDropHint.Text" xml:space="preserve">
+    <value>Drop a mode JSON file here, or click to choose one</value>
+  </data>
+  <data name="LyricsWindowImportDialogRemoveFile.Text" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="LyricsWindowImportDialogInvalidModeFile.Text" xml:space="preserve">
+    <value>This file is not a valid mode configuration.</value>
+  </data>
+  <data name="LyricsWindowImportDialogLayoutHeader.Text" xml:space="preserve">
+    <value>Layout</value>
+  </data>
+  <data name="LyricsWindowImportDialogOptional.Text" xml:space="preserve">
+    <value>Optional</value>
+  </data>
+  <data name="LyricsWindowImportDialogChooseLayoutFile.Content" xml:space="preserve">
+    <value>Choose layout file…</value>
+  </data>
+  <data name="LyricsWindowImportDialogLayoutDropHint.Text" xml:space="preserve">
+    <value>Drop a layout JSON file here to use it instead</value>
+  </data>
+  <data name="LyricsWindowImportDialogLayoutFileHint.Text" xml:space="preserve">
+    <value>Added as a new custom layout</value>
+  </data>
+  <data name="LyricsWindowImportDialogInvalidLayoutFile.Text" xml:space="preserve">
+    <value>This file is not a valid layout configuration.</value>
+  </data>
   <data name="LyricsWindowRecordingBusy" xml:space="preserve">
     <value>Another lyrics window is already recording</value>
   </data>

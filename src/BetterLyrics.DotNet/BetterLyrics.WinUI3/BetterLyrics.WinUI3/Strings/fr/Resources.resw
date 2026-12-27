@@ -451,6 +451,18 @@
   <data name="LyricsWindowRecordingStarted" xml:space="preserve"><value>Enregistrement démarré</value></data>
   <data name="LyricsWindowRecordingAudioUnavailable" xml:space="preserve"><value>Aucun périphérique audio de bouclage disponible ; la vidéo sera enregistrée sans son</value></data>
   <data name="LyricsWindowRecordingSaved" xml:space="preserve"><value>Enregistrement sauvegardé</value></data>
+  <data name="LyricsWindowImportDialogTitle" xml:space="preserve"><value>Importer un mode</value></data>
+  <data name="LyricsWindowImportDialogModeHeader.Text" xml:space="preserve"><value>Mode</value></data>
+  <data name="LyricsWindowImportDialogRequired.Text" xml:space="preserve"><value>Obligatoire</value></data>
+  <data name="LyricsWindowImportDialogModeDropHint.Text" xml:space="preserve"><value>Déposez ici un fichier JSON de mode ou cliquez pour en choisir un</value></data>
+  <data name="LyricsWindowImportDialogRemoveFile.Text" xml:space="preserve"><value>Retirer</value></data>
+  <data name="LyricsWindowImportDialogInvalidModeFile.Text" xml:space="preserve"><value>Ce fichier n’est pas une configuration de mode valide.</value></data>
+  <data name="LyricsWindowImportDialogLayoutHeader.Text" xml:space="preserve"><value>Disposition</value></data>
+  <data name="LyricsWindowImportDialogOptional.Text" xml:space="preserve"><value>Facultatif</value></data>
+  <data name="LyricsWindowImportDialogChooseLayoutFile.Content" xml:space="preserve"><value>Choisir un fichier de disposition…</value></data>
+  <data name="LyricsWindowImportDialogLayoutDropHint.Text" xml:space="preserve"><value>Déposez ici un fichier JSON de disposition pour l’utiliser à la place</value></data>
+  <data name="LyricsWindowImportDialogLayoutFileHint.Text" xml:space="preserve"><value>Sera ajouté comme nouvelle disposition personnalisée</value></data>
+  <data name="LyricsWindowImportDialogInvalidLayoutFile.Text" xml:space="preserve"><value>Ce fichier n’est pas une configuration de disposition valide.</value></data>
   <data name="LyricsWindowRecordingBusy" xml:space="preserve"><value>Une autre fenêtre de paroles est déjà en cours d’enregistrement</value></data>
   <data name="LyricsWindowRecordingNoWindow" xml:space="preserve"><value>Aucune fenêtre de paroles visible à enregistrer</value></data>
   <data name="LyricsWindowRecordingPointToWindow" xml:space="preserve"><value>Placez le curseur sur la fenêtre de paroles à enregistrer</value></data>

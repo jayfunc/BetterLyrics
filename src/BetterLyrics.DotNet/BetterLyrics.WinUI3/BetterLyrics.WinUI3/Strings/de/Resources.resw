@@ -451,6 +451,18 @@
   <data name="LyricsWindowRecordingStarted" xml:space="preserve"><value>Aufnahme gestartet</value></data>
   <data name="LyricsWindowRecordingAudioUnavailable" xml:space="preserve"><value>Kein Loopback-Audiogerät verfügbar; Video wird ohne Ton aufgenommen</value></data>
   <data name="LyricsWindowRecordingSaved" xml:space="preserve"><value>Aufnahme gespeichert</value></data>
+  <data name="LyricsWindowImportDialogTitle" xml:space="preserve"><value>Modus importieren</value></data>
+  <data name="LyricsWindowImportDialogModeHeader.Text" xml:space="preserve"><value>Modus</value></data>
+  <data name="LyricsWindowImportDialogRequired.Text" xml:space="preserve"><value>Erforderlich</value></data>
+  <data name="LyricsWindowImportDialogModeDropHint.Text" xml:space="preserve"><value>Ziehen Sie eine Modus-JSON-Datei hierher oder klicken Sie, um eine auszuwählen</value></data>
+  <data name="LyricsWindowImportDialogRemoveFile.Text" xml:space="preserve"><value>Entfernen</value></data>
+  <data name="LyricsWindowImportDialogInvalidModeFile.Text" xml:space="preserve"><value>Diese Datei ist keine gültige Moduskonfiguration.</value></data>
+  <data name="LyricsWindowImportDialogLayoutHeader.Text" xml:space="preserve"><value>Layout</value></data>
+  <data name="LyricsWindowImportDialogOptional.Text" xml:space="preserve"><value>Optional</value></data>
+  <data name="LyricsWindowImportDialogChooseLayoutFile.Content" xml:space="preserve"><value>Layoutdatei auswählen…</value></data>
+  <data name="LyricsWindowImportDialogLayoutDropHint.Text" xml:space="preserve"><value>Ziehen Sie eine Layout-JSON-Datei hierher, um stattdessen diese zu verwenden</value></data>
+  <data name="LyricsWindowImportDialogLayoutFileHint.Text" xml:space="preserve"><value>Wird als neues benutzerdefiniertes Layout hinzugefügt</value></data>
+  <data name="LyricsWindowImportDialogInvalidLayoutFile.Text" xml:space="preserve"><value>Diese Datei ist keine gültige Layoutkonfiguration.</value></data>
   <data name="LyricsWindowRecordingBusy" xml:space="preserve"><value>Ein anderes Liedtextfenster nimmt bereits auf</value></data>
   <data name="LyricsWindowRecordingNoWindow" xml:space="preserve"><value>Kein sichtbares Liedtextfenster zum Aufnehmen</value></data>
   <data name="LyricsWindowRecordingPointToWindow" xml:space="preserve"><value>Bewegen Sie den Mauszeiger auf das aufzunehmende Liedtextfenster</value></data>

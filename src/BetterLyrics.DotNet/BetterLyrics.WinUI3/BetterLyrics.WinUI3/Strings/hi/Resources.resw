@@ -451,6 +451,18 @@
   <data name="LyricsWindowRecordingStarted" xml:space="preserve"><value>रिकॉर्डिंग शुरू हुई</value></data>
   <data name="LyricsWindowRecordingAudioUnavailable" xml:space="preserve"><value>कोई लूपबैक ऑडियो डिवाइस उपलब्ध नहीं है; वीडियो बिना ध्वनि के रिकॉर्ड होगा</value></data>
   <data name="LyricsWindowRecordingSaved" xml:space="preserve"><value>रिकॉर्डिंग सहेजी गई</value></data>
+  <data name="LyricsWindowImportDialogTitle" xml:space="preserve"><value>मोड आयात करें</value></data>
+  <data name="LyricsWindowImportDialogModeHeader.Text" xml:space="preserve"><value>मोड</value></data>
+  <data name="LyricsWindowImportDialogRequired.Text" xml:space="preserve"><value>आवश्यक</value></data>
+  <data name="LyricsWindowImportDialogModeDropHint.Text" xml:space="preserve"><value>मोड की JSON फ़ाइल यहाँ छोड़ें या चुनने के लिए क्लिक करें</value></data>
+  <data name="LyricsWindowImportDialogRemoveFile.Text" xml:space="preserve"><value>हटाएँ</value></data>
+  <data name="LyricsWindowImportDialogInvalidModeFile.Text" xml:space="preserve"><value>यह फ़ाइल मान्य मोड कॉन्फ़िगरेशन नहीं है।</value></data>
+  <data name="LyricsWindowImportDialogLayoutHeader.Text" xml:space="preserve"><value>लेआउट</value></data>
+  <data name="LyricsWindowImportDialogOptional.Text" xml:space="preserve"><value>वैकल्पिक</value></data>
+  <data name="LyricsWindowImportDialogChooseLayoutFile.Content" xml:space="preserve"><value>लेआउट फ़ाइल चुनें…</value></data>
+  <data name="LyricsWindowImportDialogLayoutDropHint.Text" xml:space="preserve"><value>इसके बजाय उपयोग करने के लिए लेआउट की JSON फ़ाइल यहाँ छोड़ें</value></data>
+  <data name="LyricsWindowImportDialogLayoutFileHint.Text" xml:space="preserve"><value>नए कस्टम लेआउट के रूप में जोड़ा जाएगा</value></data>
+  <data name="LyricsWindowImportDialogInvalidLayoutFile.Text" xml:space="preserve"><value>यह फ़ाइल मान्य लेआउट कॉन्फ़िगरेशन नहीं है।</value></data>
   <data name="LyricsWindowRecordingBusy" xml:space="preserve"><value>कोई अन्य गीत-पाठ विंडो पहले से रिकॉर्ड कर रही है</value></data>
   <data name="LyricsWindowRecordingNoWindow" xml:space="preserve"><value>रिकॉर्ड करने के लिए कोई दृश्यमान गीत-पाठ विंडो नहीं है</value></data>
   <data name="LyricsWindowRecordingPointToWindow" xml:space="preserve"><value>जिस गीत-पाठ विंडो को रिकॉर्ड करना है उस पर कर्सर ले जाएँ</value></data>

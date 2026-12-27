@@ -451,6 +451,18 @@
   <data name="LyricsWindowRecordingStarted" xml:space="preserve"><value>Perekaman dimulai</value></data>
   <data name="LyricsWindowRecordingAudioUnavailable" xml:space="preserve"><value>Tidak ada perangkat audio loopback; video akan direkam tanpa suara</value></data>
   <data name="LyricsWindowRecordingSaved" xml:space="preserve"><value>Perekaman disimpan</value></data>
+  <data name="LyricsWindowImportDialogTitle" xml:space="preserve"><value>Impor mode</value></data>
+  <data name="LyricsWindowImportDialogModeHeader.Text" xml:space="preserve"><value>Mode</value></data>
+  <data name="LyricsWindowImportDialogRequired.Text" xml:space="preserve"><value>Wajib</value></data>
+  <data name="LyricsWindowImportDialogModeDropHint.Text" xml:space="preserve"><value>Jatuhkan file JSON mode di sini, atau klik untuk memilihnya</value></data>
+  <data name="LyricsWindowImportDialogRemoveFile.Text" xml:space="preserve"><value>Hapus</value></data>
+  <data name="LyricsWindowImportDialogInvalidModeFile.Text" xml:space="preserve"><value>File ini bukan konfigurasi mode yang valid.</value></data>
+  <data name="LyricsWindowImportDialogLayoutHeader.Text" xml:space="preserve"><value>Tata letak</value></data>
+  <data name="LyricsWindowImportDialogOptional.Text" xml:space="preserve"><value>Opsional</value></data>
+  <data name="LyricsWindowImportDialogChooseLayoutFile.Content" xml:space="preserve"><value>Pilih file tata letak…</value></data>
+  <data name="LyricsWindowImportDialogLayoutDropHint.Text" xml:space="preserve"><value>Jatuhkan file JSON tata letak di sini untuk menggunakannya sebagai gantinya</value></data>
+  <data name="LyricsWindowImportDialogLayoutFileHint.Text" xml:space="preserve"><value>Akan ditambahkan sebagai tata letak kustom baru</value></data>
+  <data name="LyricsWindowImportDialogInvalidLayoutFile.Text" xml:space="preserve"><value>File ini bukan konfigurasi tata letak yang valid.</value></data>
   <data name="LyricsWindowRecordingBusy" xml:space="preserve"><value>Jendela lirik lain sedang merekam</value></data>
   <data name="LyricsWindowRecordingNoWindow" xml:space="preserve"><value>Tidak ada jendela lirik yang terlihat untuk direkam</value></data>
   <data name="LyricsWindowRecordingPointToWindow" xml:space="preserve"><value>Arahkan kursor ke jendela lirik yang ingin direkam</value></data>

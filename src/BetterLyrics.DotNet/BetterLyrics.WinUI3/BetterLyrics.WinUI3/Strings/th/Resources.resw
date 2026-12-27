@@ -451,6 +451,18 @@
   <data name="LyricsWindowRecordingStarted" xml:space="preserve"><value>เริ่มบันทึกแล้ว</value></data>
   <data name="LyricsWindowRecordingAudioUnavailable" xml:space="preserve"><value>ไม่พบอุปกรณ์เสียงแบบลูปแบ็ก จะบันทึกวิดีโอแบบไม่มีเสียง</value></data>
   <data name="LyricsWindowRecordingSaved" xml:space="preserve"><value>บันทึกวิดีโอแล้ว</value></data>
+  <data name="LyricsWindowImportDialogTitle" xml:space="preserve"><value>นำเข้าโหมด</value></data>
+  <data name="LyricsWindowImportDialogModeHeader.Text" xml:space="preserve"><value>โหมด</value></data>
+  <data name="LyricsWindowImportDialogRequired.Text" xml:space="preserve"><value>จำเป็น</value></data>
+  <data name="LyricsWindowImportDialogModeDropHint.Text" xml:space="preserve"><value>ลากไฟล์ JSON ของโหมดมาวางที่นี่ หรือคลิกเพื่อเลือกไฟล์</value></data>
+  <data name="LyricsWindowImportDialogRemoveFile.Text" xml:space="preserve"><value>ลบออก</value></data>
+  <data name="LyricsWindowImportDialogInvalidModeFile.Text" xml:space="preserve"><value>ไฟล์นี้ไม่ใช่การกำหนดค่าโหมดที่ถูกต้อง</value></data>
+  <data name="LyricsWindowImportDialogLayoutHeader.Text" xml:space="preserve"><value>เลย์เอาต์</value></data>
+  <data name="LyricsWindowImportDialogOptional.Text" xml:space="preserve"><value>ไม่บังคับ</value></data>
+  <data name="LyricsWindowImportDialogChooseLayoutFile.Content" xml:space="preserve"><value>เลือกไฟล์เลย์เอาต์…</value></data>
+  <data name="LyricsWindowImportDialogLayoutDropHint.Text" xml:space="preserve"><value>ลากไฟล์ JSON ของเลย์เอาต์มาวางที่นี่เพื่อใช้แทน</value></data>
+  <data name="LyricsWindowImportDialogLayoutFileHint.Text" xml:space="preserve"><value>จะถูกเพิ่มเป็นเลย์เอาต์กำหนดเองใหม่</value></data>
+  <data name="LyricsWindowImportDialogInvalidLayoutFile.Text" xml:space="preserve"><value>ไฟล์นี้ไม่ใช่การกำหนดค่าเลย์เอาต์ที่ถูกต้อง</value></data>
   <data name="LyricsWindowRecordingBusy" xml:space="preserve"><value>หน้าต่างเนื้อเพลงอื่นกำลังบันทึกอยู่</value></data>
   <data name="LyricsWindowRecordingNoWindow" xml:space="preserve"><value>ไม่มีหน้าต่างเนื้อเพลงที่มองเห็นเพื่อบันทึก</value></data>
   <data name="LyricsWindowRecordingPointToWindow" xml:space="preserve"><value>เลื่อนเคอร์เซอร์ไปที่หน้าต่างเนื้อเพลงที่ต้องการบันทึก</value></data>

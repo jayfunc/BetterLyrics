@@ -451,6 +451,18 @@
   <data name="LyricsWindowRecordingStarted" xml:space="preserve"><value>已開始錄製</value></data>
   <data name="LyricsWindowRecordingAudioUnavailable" xml:space="preserve"><value>沒有可用的回環音訊裝置，將錄製無聲影片</value></data>
   <data name="LyricsWindowRecordingSaved" xml:space="preserve"><value>錄影已儲存</value></data>
+  <data name="LyricsWindowImportDialogTitle" xml:space="preserve"><value>匯入模式</value></data>
+  <data name="LyricsWindowImportDialogModeHeader.Text" xml:space="preserve"><value>模式</value></data>
+  <data name="LyricsWindowImportDialogRequired.Text" xml:space="preserve"><value>必選</value></data>
+  <data name="LyricsWindowImportDialogModeDropHint.Text" xml:space="preserve"><value>將模式 JSON 檔案拖到此處，或按一下選擇檔案</value></data>
+  <data name="LyricsWindowImportDialogRemoveFile.Text" xml:space="preserve"><value>移除</value></data>
+  <data name="LyricsWindowImportDialogInvalidModeFile.Text" xml:space="preserve"><value>此檔案不是有效的模式設定。</value></data>
+  <data name="LyricsWindowImportDialogLayoutHeader.Text" xml:space="preserve"><value>版面</value></data>
+  <data name="LyricsWindowImportDialogOptional.Text" xml:space="preserve"><value>選填</value></data>
+  <data name="LyricsWindowImportDialogChooseLayoutFile.Content" xml:space="preserve"><value>選擇版面檔案…</value></data>
+  <data name="LyricsWindowImportDialogLayoutDropHint.Text" xml:space="preserve"><value>也可將版面 JSON 檔案拖到此處替換</value></data>
+  <data name="LyricsWindowImportDialogLayoutFileHint.Text" xml:space="preserve"><value>將作為新的自訂版面新增</value></data>
+  <data name="LyricsWindowImportDialogInvalidLayoutFile.Text" xml:space="preserve"><value>此檔案不是有效的版面設定。</value></data>
   <data name="LyricsWindowRecordingBusy" xml:space="preserve"><value>另一個歌詞視窗正在錄影</value></data>
   <data name="LyricsWindowRecordingNoWindow" xml:space="preserve"><value>沒有可錄製的歌詞視窗</value></data>
   <data name="LyricsWindowRecordingPointToWindow" xml:space="preserve"><value>請先將游標移到要錄製的歌詞視窗上</value></data>

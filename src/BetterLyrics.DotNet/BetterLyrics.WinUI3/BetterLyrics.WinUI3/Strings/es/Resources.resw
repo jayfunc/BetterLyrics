@@ -451,6 +451,18 @@
   <data name="LyricsWindowRecordingStarted" xml:space="preserve"><value>Grabación iniciada</value></data>
   <data name="LyricsWindowRecordingAudioUnavailable" xml:space="preserve"><value>No hay ningún dispositivo de audio de bucle disponible; se grabará el vídeo sin sonido</value></data>
   <data name="LyricsWindowRecordingSaved" xml:space="preserve"><value>Grabación guardada</value></data>
+  <data name="LyricsWindowImportDialogTitle" xml:space="preserve"><value>Importar modo</value></data>
+  <data name="LyricsWindowImportDialogModeHeader.Text" xml:space="preserve"><value>Modo</value></data>
+  <data name="LyricsWindowImportDialogRequired.Text" xml:space="preserve"><value>Obligatorio</value></data>
+  <data name="LyricsWindowImportDialogModeDropHint.Text" xml:space="preserve"><value>Arrastra aquí un archivo JSON de modo o haz clic para elegir uno</value></data>
+  <data name="LyricsWindowImportDialogRemoveFile.Text" xml:space="preserve"><value>Quitar</value></data>
+  <data name="LyricsWindowImportDialogInvalidModeFile.Text" xml:space="preserve"><value>Este archivo no es una configuración de modo válida.</value></data>
+  <data name="LyricsWindowImportDialogLayoutHeader.Text" xml:space="preserve"><value>Diseño</value></data>
+  <data name="LyricsWindowImportDialogOptional.Text" xml:space="preserve"><value>Opcional</value></data>
+  <data name="LyricsWindowImportDialogChooseLayoutFile.Content" xml:space="preserve"><value>Elegir archivo de diseño…</value></data>
+  <data name="LyricsWindowImportDialogLayoutDropHint.Text" xml:space="preserve"><value>Arrastra aquí un archivo JSON de diseño para usarlo en su lugar</value></data>
+  <data name="LyricsWindowImportDialogLayoutFileHint.Text" xml:space="preserve"><value>Se añadirá como un nuevo diseño personalizado</value></data>
+  <data name="LyricsWindowImportDialogInvalidLayoutFile.Text" xml:space="preserve"><value>Este archivo no es una configuración de diseño válida.</value></data>
   <data name="LyricsWindowRecordingBusy" xml:space="preserve"><value>Otra ventana de letras ya está grabando</value></data>
   <data name="LyricsWindowRecordingNoWindow" xml:space="preserve"><value>No hay ninguna ventana de letras visible para grabar</value></data>
   <data name="LyricsWindowRecordingPointToWindow" xml:space="preserve"><value>Mueve el cursor sobre la ventana de letras que quieres grabar</value></data>

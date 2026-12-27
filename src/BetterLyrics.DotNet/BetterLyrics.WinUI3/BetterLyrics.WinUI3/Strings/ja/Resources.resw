@@ -451,6 +451,18 @@
   <data name="LyricsWindowRecordingStarted" xml:space="preserve"><value>録画を開始しました</value></data>
   <data name="LyricsWindowRecordingAudioUnavailable" xml:space="preserve"><value>ループバック音声デバイスが利用できないため、音声なしで録画します</value></data>
   <data name="LyricsWindowRecordingSaved" xml:space="preserve"><value>録画を保存しました</value></data>
+  <data name="LyricsWindowImportDialogTitle" xml:space="preserve"><value>モードをインポート</value></data>
+  <data name="LyricsWindowImportDialogModeHeader.Text" xml:space="preserve"><value>モード</value></data>
+  <data name="LyricsWindowImportDialogRequired.Text" xml:space="preserve"><value>必須</value></data>
+  <data name="LyricsWindowImportDialogModeDropHint.Text" xml:space="preserve"><value>モードの JSON ファイルをここにドロップするか、クリックして選択してください</value></data>
+  <data name="LyricsWindowImportDialogRemoveFile.Text" xml:space="preserve"><value>削除</value></data>
+  <data name="LyricsWindowImportDialogInvalidModeFile.Text" xml:space="preserve"><value>このファイルは有効なモード設定ではありません。</value></data>
+  <data name="LyricsWindowImportDialogLayoutHeader.Text" xml:space="preserve"><value>レイアウト</value></data>
+  <data name="LyricsWindowImportDialogOptional.Text" xml:space="preserve"><value>任意</value></data>
+  <data name="LyricsWindowImportDialogChooseLayoutFile.Content" xml:space="preserve"><value>レイアウトファイルを選択…</value></data>
+  <data name="LyricsWindowImportDialogLayoutDropHint.Text" xml:space="preserve"><value>レイアウトの JSON ファイルをここにドロップすると、代わりに使用されます</value></data>
+  <data name="LyricsWindowImportDialogLayoutFileHint.Text" xml:space="preserve"><value>新しいカスタムレイアウトとして追加されます</value></data>
+  <data name="LyricsWindowImportDialogInvalidLayoutFile.Text" xml:space="preserve"><value>このファイルは有効なレイアウト設定ではありません。</value></data>
   <data name="LyricsWindowRecordingBusy" xml:space="preserve"><value>別の歌詞ウィンドウが録画中です</value></data>
   <data name="LyricsWindowRecordingNoWindow" xml:space="preserve"><value>録画できる歌詞ウィンドウが表示されていません</value></data>
   <data name="LyricsWindowRecordingPointToWindow" xml:space="preserve"><value>録画する歌詞ウィンドウにカーソルを合わせてください</value></data>

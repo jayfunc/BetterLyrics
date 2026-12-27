@@ -451,6 +451,18 @@
   <data name="LyricsWindowRecordingStarted" xml:space="preserve"><value>Kayıt başladı</value></data>
   <data name="LyricsWindowRecordingAudioUnavailable" xml:space="preserve"><value>Geri döngü ses cihazı yok; video sessiz kaydedilecek</value></data>
   <data name="LyricsWindowRecordingSaved" xml:space="preserve"><value>Kayıt kaydedildi</value></data>
+  <data name="LyricsWindowImportDialogTitle" xml:space="preserve"><value>Modu içe aktar</value></data>
+  <data name="LyricsWindowImportDialogModeHeader.Text" xml:space="preserve"><value>Mod</value></data>
+  <data name="LyricsWindowImportDialogRequired.Text" xml:space="preserve"><value>Gerekli</value></data>
+  <data name="LyricsWindowImportDialogModeDropHint.Text" xml:space="preserve"><value>Bir mod JSON dosyasını buraya bırakın veya seçmek için tıklayın</value></data>
+  <data name="LyricsWindowImportDialogRemoveFile.Text" xml:space="preserve"><value>Kaldır</value></data>
+  <data name="LyricsWindowImportDialogInvalidModeFile.Text" xml:space="preserve"><value>Bu dosya geçerli bir mod yapılandırması değil.</value></data>
+  <data name="LyricsWindowImportDialogLayoutHeader.Text" xml:space="preserve"><value>Düzen</value></data>
+  <data name="LyricsWindowImportDialogOptional.Text" xml:space="preserve"><value>İsteğe bağlı</value></data>
+  <data name="LyricsWindowImportDialogChooseLayoutFile.Content" xml:space="preserve"><value>Düzen dosyası seç…</value></data>
+  <data name="LyricsWindowImportDialogLayoutDropHint.Text" xml:space="preserve"><value>Bunun yerine kullanmak için bir düzen JSON dosyasını buraya bırakın</value></data>
+  <data name="LyricsWindowImportDialogLayoutFileHint.Text" xml:space="preserve"><value>Yeni bir özel düzen olarak eklenecek</value></data>
+  <data name="LyricsWindowImportDialogInvalidLayoutFile.Text" xml:space="preserve"><value>Bu dosya geçerli bir düzen yapılandırması değil.</value></data>
   <data name="LyricsWindowRecordingBusy" xml:space="preserve"><value>Başka bir şarkı sözü penceresi zaten kayıt yapıyor</value></data>
   <data name="LyricsWindowRecordingNoWindow" xml:space="preserve"><value>Kaydedilecek görünür bir şarkı sözü penceresi yok</value></data>
   <data name="LyricsWindowRecordingPointToWindow" xml:space="preserve"><value>İmleci kaydetmek istediğiniz şarkı sözü penceresine getirin</value></data>

@@ -451,6 +451,18 @@
   <data name="LyricsWindowRecordingStarted" xml:space="preserve"><value>Đã bắt đầu ghi hình</value></data>
   <data name="LyricsWindowRecordingAudioUnavailable" xml:space="preserve"><value>Không có thiết bị âm thanh loopback; video sẽ được ghi hình không có tiếng</value></data>
   <data name="LyricsWindowRecordingSaved" xml:space="preserve"><value>Đã lưu bản ghi hình</value></data>
+  <data name="LyricsWindowImportDialogTitle" xml:space="preserve"><value>Nhập chế độ</value></data>
+  <data name="LyricsWindowImportDialogModeHeader.Text" xml:space="preserve"><value>Chế độ</value></data>
+  <data name="LyricsWindowImportDialogRequired.Text" xml:space="preserve"><value>Bắt buộc</value></data>
+  <data name="LyricsWindowImportDialogModeDropHint.Text" xml:space="preserve"><value>Thả tệp JSON chế độ vào đây hoặc nhấp để chọn tệp</value></data>
+  <data name="LyricsWindowImportDialogRemoveFile.Text" xml:space="preserve"><value>Xóa</value></data>
+  <data name="LyricsWindowImportDialogInvalidModeFile.Text" xml:space="preserve"><value>Tệp này không phải là cấu hình chế độ hợp lệ.</value></data>
+  <data name="LyricsWindowImportDialogLayoutHeader.Text" xml:space="preserve"><value>Bố cục</value></data>
+  <data name="LyricsWindowImportDialogOptional.Text" xml:space="preserve"><value>Tùy chọn</value></data>
+  <data name="LyricsWindowImportDialogChooseLayoutFile.Content" xml:space="preserve"><value>Chọn tệp bố cục…</value></data>
+  <data name="LyricsWindowImportDialogLayoutDropHint.Text" xml:space="preserve"><value>Thả tệp JSON bố cục vào đây để dùng thay thế</value></data>
+  <data name="LyricsWindowImportDialogLayoutFileHint.Text" xml:space="preserve"><value>Sẽ được thêm làm bố cục tùy chỉnh mới</value></data>
+  <data name="LyricsWindowImportDialogInvalidLayoutFile.Text" xml:space="preserve"><value>Tệp này không phải là cấu hình bố cục hợp lệ.</value></data>
   <data name="LyricsWindowRecordingBusy" xml:space="preserve"><value>Một cửa sổ lời bài hát khác đang ghi hình</value></data>
   <data name="LyricsWindowRecordingNoWindow" xml:space="preserve"><value>Không có cửa sổ lời bài hát nào hiển thị để ghi hình</value></data>
   <data name="LyricsWindowRecordingPointToWindow" xml:space="preserve"><value>Di chuyển con trỏ đến cửa sổ lời bài hát bạn muốn ghi hình</value></data>

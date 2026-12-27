@@ -451,6 +451,18 @@
   <data name="LyricsWindowRecordingStarted" xml:space="preserve"><value>已开始录制</value></data>
   <data name="LyricsWindowRecordingAudioUnavailable" xml:space="preserve"><value>没有可用的回环音频设备，将录制无声视频</value></data>
   <data name="LyricsWindowRecordingSaved" xml:space="preserve"><value>录屏已保存</value></data>
+  <data name="LyricsWindowImportDialogTitle" xml:space="preserve"><value>导入模式</value></data>
+  <data name="LyricsWindowImportDialogModeHeader.Text" xml:space="preserve"><value>模式</value></data>
+  <data name="LyricsWindowImportDialogRequired.Text" xml:space="preserve"><value>必选</value></data>
+  <data name="LyricsWindowImportDialogModeDropHint.Text" xml:space="preserve"><value>将模式 JSON 文件拖到此处，或点击选择文件</value></data>
+  <data name="LyricsWindowImportDialogRemoveFile.Text" xml:space="preserve"><value>移除</value></data>
+  <data name="LyricsWindowImportDialogInvalidModeFile.Text" xml:space="preserve"><value>该文件不是有效的模式配置。</value></data>
+  <data name="LyricsWindowImportDialogLayoutHeader.Text" xml:space="preserve"><value>布局</value></data>
+  <data name="LyricsWindowImportDialogOptional.Text" xml:space="preserve"><value>可选</value></data>
+  <data name="LyricsWindowImportDialogChooseLayoutFile.Content" xml:space="preserve"><value>选择布局文件…</value></data>
+  <data name="LyricsWindowImportDialogLayoutDropHint.Text" xml:space="preserve"><value>也可将布局 JSON 文件拖到此处替换</value></data>
+  <data name="LyricsWindowImportDialogLayoutFileHint.Text" xml:space="preserve"><value>将作为新的自定义布局添加</value></data>
+  <data name="LyricsWindowImportDialogInvalidLayoutFile.Text" xml:space="preserve"><value>该文件不是有效的布局配置。</value></data>
   <data name="LyricsWindowRecordingBusy" xml:space="preserve"><value>另一个歌词窗口正在录屏</value></data>
   <data name="LyricsWindowRecordingNoWindow" xml:space="preserve"><value>没有可录制的歌词窗口</value></data>
   <data name="LyricsWindowRecordingPointToWindow" xml:space="preserve"><value>请先把鼠标移到要录制的歌词窗口上</value></data>

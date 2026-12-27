@@ -451,6 +451,18 @@
   <data name="LyricsWindowRecordingStarted" xml:space="preserve"><value>Запись начата</value></data>
   <data name="LyricsWindowRecordingAudioUnavailable" xml:space="preserve"><value>Нет доступного устройства аудио-петли; видео будет записано без звука</value></data>
   <data name="LyricsWindowRecordingSaved" xml:space="preserve"><value>Запись сохранена</value></data>
+  <data name="LyricsWindowImportDialogTitle" xml:space="preserve"><value>Импорт режима</value></data>
+  <data name="LyricsWindowImportDialogModeHeader.Text" xml:space="preserve"><value>Режим</value></data>
+  <data name="LyricsWindowImportDialogRequired.Text" xml:space="preserve"><value>Обязательно</value></data>
+  <data name="LyricsWindowImportDialogModeDropHint.Text" xml:space="preserve"><value>Перетащите сюда JSON-файл режима или нажмите, чтобы выбрать файл</value></data>
+  <data name="LyricsWindowImportDialogRemoveFile.Text" xml:space="preserve"><value>Удалить</value></data>
+  <data name="LyricsWindowImportDialogInvalidModeFile.Text" xml:space="preserve"><value>Этот файл не является допустимой конфигурацией режима.</value></data>
+  <data name="LyricsWindowImportDialogLayoutHeader.Text" xml:space="preserve"><value>Макет</value></data>
+  <data name="LyricsWindowImportDialogOptional.Text" xml:space="preserve"><value>Необязательно</value></data>
+  <data name="LyricsWindowImportDialogChooseLayoutFile.Content" xml:space="preserve"><value>Выбрать файл макета…</value></data>
+  <data name="LyricsWindowImportDialogLayoutDropHint.Text" xml:space="preserve"><value>Перетащите сюда JSON-файл макета, чтобы использовать его вместо выбранного</value></data>
+  <data name="LyricsWindowImportDialogLayoutFileHint.Text" xml:space="preserve"><value>Будет добавлен как новый пользовательский макет</value></data>
+  <data name="LyricsWindowImportDialogInvalidLayoutFile.Text" xml:space="preserve"><value>Этот файл не является допустимой конфигурацией макета.</value></data>
   <data name="LyricsWindowRecordingBusy" xml:space="preserve"><value>Другое окно текста уже записывается</value></data>
   <data name="LyricsWindowRecordingNoWindow" xml:space="preserve"><value>Нет видимого окна текста для записи</value></data>
   <data name="LyricsWindowRecordingPointToWindow" xml:space="preserve"><value>Наведите курсор на окно текста, которое нужно записать</value></data>

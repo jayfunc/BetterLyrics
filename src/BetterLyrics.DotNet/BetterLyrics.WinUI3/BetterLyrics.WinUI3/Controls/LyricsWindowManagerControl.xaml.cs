@@ -203,26 +203,34 @@ public sealed partial class LyricsWindowManagerControl : BaseUserControl
 
     private async void ImportButton_Click(object sender, RoutedEventArgs e)
     {
-        string[] fileTypeFilter = [".json"];
-        string? filePath;
-        if (Parent is FlyoutPresenter)
-            (_, filePath) = await _filePickerProvider.PickSingleFileAsync(fileTypeFilter, WindowType.NowPlayingWindow);
-        else
-            (_, filePath) = await _filePickerProvider.PickSingleFileAsync(fileTypeFilter, WindowType.SettingsWindow);
-
-        if (filePath != null)
+        var dialog = new LyricsWindowImportDialog(ViewModel.AppSettings.LayoutProfiles)
         {
-            var json = await File.ReadAllTextAsync(filePath);
-            var data = JsonSerializer.Deserialize(json,
-                SourceGenerationContext.Default.LyricsWindowStatus);
-            if (data != null)
-            {
-                // Resolve a possibly legacy monitor binding from the imported file.
-                ViewModel.NormalizeMonitorBinding(data);
-                ViewModel.AppSettings.WindowBoundsRecords.Add(data);
-                _globalToastProvider.Show("ToastWindowConfigImported", null, MessageSeverity.Success);
-            }
+            XamlRoot = XamlRoot
+        };
+
+        if (await dialog.ShowAsync() != ContentDialogResult.Primary) return;
+        if (dialog.ImportedMode is not { } data) return;
+
+        data.Id = Guid.NewGuid();
+
+        if (dialog.ImportedLayoutFile is { } layoutProfile)
+        {
+            layoutProfile.Id = Guid.NewGuid();
+            ViewModel.AppSettings.LayoutProfiles.Add(layoutProfile);
+            data.LayoutProfileId = layoutProfile.Id;
+            _globalToastProvider.Show("ToastLayoutProfileImported", null, MessageSeverity.Success);
         }
+        else
+        {
+            data.LayoutProfileId = (dialog.SelectedExistingLayout
+                                    ?? ViewModel.AppSettings.LayoutProfiles.FirstOrDefault())?.Id
+                                   ?? Guid.Empty;
+        }
+
+        // Resolve a possibly legacy monitor binding from the imported file.
+        ViewModel.NormalizeMonitorBinding(data);
+        ViewModel.AppSettings.WindowBoundsRecords.Add(data);
+        _globalToastProvider.Show("ToastWindowConfigImported", null, MessageSeverity.Success);
     }
 
     private void ConfigButton_Click(object sender, RoutedEventArgs e)

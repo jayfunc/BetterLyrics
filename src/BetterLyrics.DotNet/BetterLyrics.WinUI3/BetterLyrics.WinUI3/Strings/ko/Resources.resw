@@ -451,6 +451,18 @@
   <data name="LyricsWindowRecordingStarted" xml:space="preserve"><value>녹화를 시작했습니다</value></data>
   <data name="LyricsWindowRecordingAudioUnavailable" xml:space="preserve"><value>루프백 오디오 장치를 사용할 수 없어 소리 없이 영상을 녹화합니다</value></data>
   <data name="LyricsWindowRecordingSaved" xml:space="preserve"><value>녹화를 저장했습니다</value></data>
+  <data name="LyricsWindowImportDialogTitle" xml:space="preserve"><value>모드 가져오기</value></data>
+  <data name="LyricsWindowImportDialogModeHeader.Text" xml:space="preserve"><value>모드</value></data>
+  <data name="LyricsWindowImportDialogRequired.Text" xml:space="preserve"><value>필수</value></data>
+  <data name="LyricsWindowImportDialogModeDropHint.Text" xml:space="preserve"><value>모드 JSON 파일을 여기로 끌어다 놓거나 클릭하여 선택하세요</value></data>
+  <data name="LyricsWindowImportDialogRemoveFile.Text" xml:space="preserve"><value>제거</value></data>
+  <data name="LyricsWindowImportDialogInvalidModeFile.Text" xml:space="preserve"><value>이 파일은 올바른 모드 설정이 아닙니다.</value></data>
+  <data name="LyricsWindowImportDialogLayoutHeader.Text" xml:space="preserve"><value>레이아웃</value></data>
+  <data name="LyricsWindowImportDialogOptional.Text" xml:space="preserve"><value>선택 사항</value></data>
+  <data name="LyricsWindowImportDialogChooseLayoutFile.Content" xml:space="preserve"><value>레이아웃 파일 선택…</value></data>
+  <data name="LyricsWindowImportDialogLayoutDropHint.Text" xml:space="preserve"><value>레이아웃 JSON 파일을 여기로 끌어다 놓으면 대신 사용됩니다</value></data>
+  <data name="LyricsWindowImportDialogLayoutFileHint.Text" xml:space="preserve"><value>새 사용자 지정 레이아웃으로 추가됩니다</value></data>
+  <data name="LyricsWindowImportDialogInvalidLayoutFile.Text" xml:space="preserve"><value>이 파일은 올바른 레이아웃 설정이 아닙니다.</value></data>
   <data name="LyricsWindowRecordingBusy" xml:space="preserve"><value>다른 가사 창이 이미 녹화 중입니다</value></data>
   <data name="LyricsWindowRecordingNoWindow" xml:space="preserve"><value>녹화할 수 있는 가사 창이 표시되어 있지 않습니다</value></data>
   <data name="LyricsWindowRecordingPointToWindow" xml:space="preserve"><value>녹화할 가사 창 위로 마우스를 이동하세요</value></data>

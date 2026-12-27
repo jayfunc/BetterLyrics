@@ -451,6 +451,18 @@
   <data name="LyricsWindowRecordingStarted" xml:space="preserve"><value>بدأ التسجيل</value></data>
   <data name="LyricsWindowRecordingAudioUnavailable" xml:space="preserve"><value>لا يتوفر جهاز صوت استرجاعي؛ سيتم تسجيل الفيديو بدون صوت</value></data>
   <data name="LyricsWindowRecordingSaved" xml:space="preserve"><value>تم حفظ التسجيل</value></data>
+  <data name="LyricsWindowImportDialogTitle" xml:space="preserve"><value>استيراد الوضع</value></data>
+  <data name="LyricsWindowImportDialogModeHeader.Text" xml:space="preserve"><value>الوضع</value></data>
+  <data name="LyricsWindowImportDialogRequired.Text" xml:space="preserve"><value>مطلوب</value></data>
+  <data name="LyricsWindowImportDialogModeDropHint.Text" xml:space="preserve"><value>أفلت ملف JSON للوضع هنا أو انقر لاختيار ملف</value></data>
+  <data name="LyricsWindowImportDialogRemoveFile.Text" xml:space="preserve"><value>إزالة</value></data>
+  <data name="LyricsWindowImportDialogInvalidModeFile.Text" xml:space="preserve"><value>هذا الملف ليس ملف تكوين وضع صالحًا.</value></data>
+  <data name="LyricsWindowImportDialogLayoutHeader.Text" xml:space="preserve"><value>التخطيط</value></data>
+  <data name="LyricsWindowImportDialogOptional.Text" xml:space="preserve"><value>اختياري</value></data>
+  <data name="LyricsWindowImportDialogChooseLayoutFile.Content" xml:space="preserve"><value>اختيار ملف التخطيط…</value></data>
+  <data name="LyricsWindowImportDialogLayoutDropHint.Text" xml:space="preserve"><value>أفلت ملف JSON للتخطيط هنا لاستخدامه بدلًا من ذلك</value></data>
+  <data name="LyricsWindowImportDialogLayoutFileHint.Text" xml:space="preserve"><value>ستتم إضافته كتخطيط مخصص جديد</value></data>
+  <data name="LyricsWindowImportDialogInvalidLayoutFile.Text" xml:space="preserve"><value>هذا الملف ليس ملف تكوين تخطيط صالحًا.</value></data>
   <data name="LyricsWindowRecordingBusy" xml:space="preserve"><value>نافذة كلمات أخرى تسجل بالفعل</value></data>
   <data name="LyricsWindowRecordingNoWindow" xml:space="preserve"><value>لا توجد نافذة كلمات مرئية للتسجيل</value></data>
   <data name="LyricsWindowRecordingPointToWindow" xml:space="preserve"><value>حرّك المؤشر فوق نافذة الكلمات التي تريد تسجيلها</value></data>
