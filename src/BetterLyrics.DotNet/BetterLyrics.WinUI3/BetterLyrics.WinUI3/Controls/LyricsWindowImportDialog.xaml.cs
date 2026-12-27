@@ -138,7 +138,7 @@ public sealed partial class LyricsWindowImportDialog : ContentDialog
         await LoadPickedFileAsync(filePath, true);
     }
 
-    private static void UpdateDragFeedback(Border dropZone, DragEventArgs e)
+    private static void UpdateDragFeedback(Grid dropZone, DragEventArgs e)
     {
         if (!e.DataView.Contains(StandardDataFormats.StorageItems))
         {
@@ -151,9 +151,9 @@ public sealed partial class LyricsWindowImportDialog : ContentDialog
         dropZone.BorderBrush = (Brush)Application.Current.Resources["AccentFillColorDefaultBrush"];
     }
 
-    private static void ResetDragFeedback(Border dropZone)
+    private static void ResetDragFeedback(Grid dropZone)
     {
-        dropZone.BorderBrush = (Brush)Application.Current.Resources["CardStrokeColorDefaultBrush"];
+        dropZone.ClearValue(Grid.BorderBrushProperty);
     }
 
     private static async Task<string?> GetDroppedFilePathAsync(DragEventArgs e)

@@ -46,19 +46,16 @@
                 Style="{StaticResource CaptionTextBlockStyle}" />
         </StackPanel>
 
-        <Border
+        <Grid
             x:Name="ModeDropZone"
             Grid.Row="1"
             Grid.Column="0"
             AllowDrop="True"
-            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-            BorderThickness="1"
-            CornerRadius="6"
             DragEnter="ModeDropZone_DragEnter"
             DragLeave="ModeDropZone_DragLeave"
             DragOver="ModeDropZone_DragOver"
-            Drop="ModeDropZone_Drop">
+            Drop="ModeDropZone_Drop"
+            Style="{StaticResource CardGridStyle}">
             <Grid MinHeight="200">
                 <Button
                     x:Name="ModePickButton"
@@ -115,7 +112,7 @@
                     </StackPanel>
                 </Grid>
             </Grid>
-        </Border>
+        </Grid>
 
         <!--  布局  -->
         <StackPanel
@@ -131,19 +128,16 @@
                 Style="{StaticResource CaptionTextBlockStyle}" />
         </StackPanel>
 
-        <Border
+        <Grid
             x:Name="LayoutDropZone"
             Grid.Row="1"
             Grid.Column="1"
             AllowDrop="True"
-            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-            BorderThickness="1"
-            CornerRadius="6"
             DragEnter="LayoutDropZone_DragEnter"
             DragLeave="LayoutDropZone_DragLeave"
             DragOver="LayoutDropZone_DragOver"
-            Drop="LayoutDropZone_Drop">
+            Drop="LayoutDropZone_Drop"
+            Style="{StaticResource CardGridStyle}">
             <Grid MinHeight="200">
                 <StackPanel
                     x:Name="LayoutExistingState"
@@ -208,7 +202,7 @@
                         TextWrapping="Wrap" />
                 </StackPanel>
             </Grid>
-        </Border>
+        </Grid>
 
         <!--  校验错误  -->
         <Grid

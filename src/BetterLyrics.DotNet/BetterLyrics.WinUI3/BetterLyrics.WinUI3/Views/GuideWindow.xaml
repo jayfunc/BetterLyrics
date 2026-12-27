@@ -13,6 +13,41 @@
     mc:Ignorable="d">
 
     <Grid x:Name="RootGrid">
+        <Grid.Resources>
+            <Style
+                x:Key="GuideIllustrationCardStyle"
+                BasedOn="{StaticResource CardGridStyle}"
+                TargetType="Grid">
+                <Setter Property="Width" Value="368" />
+                <Setter Property="Height" Value="400" />
+                <Setter Property="Padding" Value="18" />
+                <Setter Property="HorizontalAlignment" Value="Left" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="CornerRadius" Value="16" />
+            </Style>
+            <Style x:Key="GuideControlFillBorderStyle" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource ControlFillColorDefaultBrush}" />
+                <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
+                <Setter Property="BorderThickness" Value="1" />
+            </Style>
+            <Style
+                x:Key="GuideChipStyle"
+                BasedOn="{StaticResource GuideControlFillBorderStyle}"
+                TargetType="Border">
+                <Setter Property="Height" Value="33" />
+                <Setter Property="CornerRadius" Value="6" />
+            </Style>
+            <Style x:Key="GuideChipFocusFillStyle" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource AccentFillColorDefaultBrush}" />
+                <Setter Property="CornerRadius" Value="6" />
+                <Setter Property="Opacity" Value="0.16" />
+            </Style>
+            <Style x:Key="GuideChipFocusBorderStyle" TargetType="Border">
+                <Setter Property="BorderBrush" Value="{ThemeResource AccentFillColorDefaultBrush}" />
+                <Setter Property="BorderThickness" Value="1.5" />
+                <Setter Property="CornerRadius" Value="6" />
+            </Style>
+        </Grid.Resources>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
@@ -60,16 +95,7 @@
                     </Grid.ColumnDefinitions>
 
                     <!--  Illustration: lyrics window preview  -->
-                    <Border
-                        Width="368"
-                        Height="400"
-                        Padding="18"
-                        HorizontalAlignment="Left"
-                        VerticalAlignment="Center"
-                            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                            BorderThickness="1"
-                            CornerRadius="16">
+                    <Grid Style="{StaticResource GuideIllustrationCardStyle}">
                         <Grid>
                             <Border CornerRadius="12">
                                 <Border.Background>
@@ -256,7 +282,7 @@
                                 </Grid>
                             </Grid>
                         </Grid>
-                        </Border>
+                    </Grid>
 
                     <!--  Copy  -->
                     <StackPanel
@@ -330,16 +356,7 @@
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
 
-                    <Border
-                        Width="368"
-                        Height="400"
-                        Padding="18"
-                        HorizontalAlignment="Left"
-                        VerticalAlignment="Center"
-                            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                            BorderThickness="1"
-                            CornerRadius="16">
+                    <Grid Style="{StaticResource GuideIllustrationCardStyle}">
                         <Grid RowSpacing="10">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="*" />
@@ -1207,7 +1224,7 @@
                                 </Grid>
                             </Border>
                         </Grid>
-                        </Border>
+                    </Grid>
 
                     <StackPanel
                         Grid.Column="1"
@@ -1285,16 +1302,7 @@
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
 
-                    <Border
-                        Width="368"
-                        Height="400"
-                        Padding="18"
-                        HorizontalAlignment="Left"
-                        VerticalAlignment="Center"
-                            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                            BorderThickness="1"
-                            CornerRadius="16">
+                    <Grid Style="{StaticResource GuideIllustrationCardStyle}">
                         <Grid RowSpacing="10">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="204" />
@@ -1639,7 +1647,7 @@
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
-                                <Border x:Name="S3Chip0" Grid.Row="0" Grid.Column="0" Height="33" Background="{ThemeResource ControlFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="6">
+                                <Border x:Name="S3Chip0" Grid.Row="0" Grid.Column="0" Style="{StaticResource GuideChipStyle}">
                                     <Grid>
                                         <Grid Padding="10,0" ColumnSpacing="8">
                                             <Grid.ColumnDefinitions>
@@ -1653,12 +1661,12 @@
                                             <Grid.OpacityTransition>
                                                 <ScalarTransition Duration="0:0:0.18" />
                                             </Grid.OpacityTransition>
-                                            <Border Background="{ThemeResource AccentFillColorDefaultBrush}" CornerRadius="6" Opacity="0.16" />
-                                            <Border BorderBrush="{ThemeResource AccentFillColorDefaultBrush}" BorderThickness="1.5" CornerRadius="6" />
+                                            <Border Style="{StaticResource GuideChipFocusFillStyle}" />
+                                            <Border Style="{StaticResource GuideChipFocusBorderStyle}" />
                                         </Grid>
                                     </Grid>
                                 </Border>
-                                <Border x:Name="S3Chip1" Grid.Row="0" Grid.Column="1" Height="33" Background="{ThemeResource ControlFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="6">
+                                <Border x:Name="S3Chip1" Grid.Row="0" Grid.Column="1" Style="{StaticResource GuideChipStyle}">
                                     <Grid>
                                         <Grid Padding="10,0" ColumnSpacing="8">
                                             <Grid.ColumnDefinitions>
@@ -1672,12 +1680,12 @@
                                             <Grid.OpacityTransition>
                                                 <ScalarTransition Duration="0:0:0.18" />
                                             </Grid.OpacityTransition>
-                                            <Border Background="{ThemeResource AccentFillColorDefaultBrush}" CornerRadius="6" Opacity="0.16" />
-                                            <Border BorderBrush="{ThemeResource AccentFillColorDefaultBrush}" BorderThickness="1.5" CornerRadius="6" />
+                                            <Border Style="{StaticResource GuideChipFocusFillStyle}" />
+                                            <Border Style="{StaticResource GuideChipFocusBorderStyle}" />
                                         </Grid>
                                     </Grid>
                                 </Border>
-                                <Border x:Name="S3Chip2" Grid.Row="1" Grid.Column="0" Height="33" Background="{ThemeResource ControlFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="6">
+                                <Border x:Name="S3Chip2" Grid.Row="1" Grid.Column="0" Style="{StaticResource GuideChipStyle}">
                                     <Grid>
                                         <Grid Padding="10,0" ColumnSpacing="8">
                                             <Grid.ColumnDefinitions>
@@ -1691,12 +1699,12 @@
                                             <Grid.OpacityTransition>
                                                 <ScalarTransition Duration="0:0:0.18" />
                                             </Grid.OpacityTransition>
-                                            <Border Background="{ThemeResource AccentFillColorDefaultBrush}" CornerRadius="6" Opacity="0.16" />
-                                            <Border BorderBrush="{ThemeResource AccentFillColorDefaultBrush}" BorderThickness="1.5" CornerRadius="6" />
+                                            <Border Style="{StaticResource GuideChipFocusFillStyle}" />
+                                            <Border Style="{StaticResource GuideChipFocusBorderStyle}" />
                                         </Grid>
                                     </Grid>
                                 </Border>
-                                <Border x:Name="S3Chip3" Grid.Row="1" Grid.Column="1" Height="33" Background="{ThemeResource ControlFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="6">
+                                <Border x:Name="S3Chip3" Grid.Row="1" Grid.Column="1" Style="{StaticResource GuideChipStyle}">
                                     <Grid>
                                         <Grid Padding="10,0" ColumnSpacing="8">
                                             <Grid.ColumnDefinitions>
@@ -1710,12 +1718,12 @@
                                             <Grid.OpacityTransition>
                                                 <ScalarTransition Duration="0:0:0.18" />
                                             </Grid.OpacityTransition>
-                                            <Border Background="{ThemeResource AccentFillColorDefaultBrush}" CornerRadius="6" Opacity="0.16" />
-                                            <Border BorderBrush="{ThemeResource AccentFillColorDefaultBrush}" BorderThickness="1.5" CornerRadius="6" />
+                                            <Border Style="{StaticResource GuideChipFocusFillStyle}" />
+                                            <Border Style="{StaticResource GuideChipFocusBorderStyle}" />
                                         </Grid>
                                     </Grid>
                                 </Border>
-                                <Border x:Name="S3Chip4" Grid.Row="2" Grid.Column="0" Height="33" Background="{ThemeResource ControlFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="6">
+                                <Border x:Name="S3Chip4" Grid.Row="2" Grid.Column="0" Style="{StaticResource GuideChipStyle}">
                                     <Grid>
                                         <Grid Padding="10,0" ColumnSpacing="8">
                                             <Grid.ColumnDefinitions>
@@ -1729,12 +1737,12 @@
                                             <Grid.OpacityTransition>
                                                 <ScalarTransition Duration="0:0:0.18" />
                                             </Grid.OpacityTransition>
-                                            <Border Background="{ThemeResource AccentFillColorDefaultBrush}" CornerRadius="6" Opacity="0.16" />
-                                            <Border BorderBrush="{ThemeResource AccentFillColorDefaultBrush}" BorderThickness="1.5" CornerRadius="6" />
+                                            <Border Style="{StaticResource GuideChipFocusFillStyle}" />
+                                            <Border Style="{StaticResource GuideChipFocusBorderStyle}" />
                                         </Grid>
                                     </Grid>
                                 </Border>
-                                <Border x:Name="S3Chip5" Grid.Row="2" Grid.Column="1" Height="33" Background="{ThemeResource ControlFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="6">
+                                <Border x:Name="S3Chip5" Grid.Row="2" Grid.Column="1" Style="{StaticResource GuideChipStyle}">
                                     <Grid>
                                         <Grid Padding="10,0" ColumnSpacing="8">
                                             <Grid.ColumnDefinitions>
@@ -1748,12 +1756,12 @@
                                             <Grid.OpacityTransition>
                                                 <ScalarTransition Duration="0:0:0.18" />
                                             </Grid.OpacityTransition>
-                                            <Border Background="{ThemeResource AccentFillColorDefaultBrush}" CornerRadius="6" Opacity="0.16" />
-                                            <Border BorderBrush="{ThemeResource AccentFillColorDefaultBrush}" BorderThickness="1.5" CornerRadius="6" />
+                                            <Border Style="{StaticResource GuideChipFocusFillStyle}" />
+                                            <Border Style="{StaticResource GuideChipFocusBorderStyle}" />
                                         </Grid>
                                     </Grid>
                                 </Border>
-                                <Border x:Name="S3Chip6" Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Height="33" Background="{ThemeResource ControlFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="6">
+                                <Border x:Name="S3Chip6" Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Style="{StaticResource GuideChipStyle}">
                                     <Grid>
                                         <Grid Padding="10,0" ColumnSpacing="8" HorizontalAlignment="Center">
                                             <Grid.ColumnDefinitions>
@@ -1767,14 +1775,14 @@
                                             <Grid.OpacityTransition>
                                                 <ScalarTransition Duration="0:0:0.18" />
                                             </Grid.OpacityTransition>
-                                            <Border Background="{ThemeResource AccentFillColorDefaultBrush}" CornerRadius="6" Opacity="0.16" />
-                                            <Border BorderBrush="{ThemeResource AccentFillColorDefaultBrush}" BorderThickness="1.5" CornerRadius="6" />
+                                            <Border Style="{StaticResource GuideChipFocusFillStyle}" />
+                                            <Border Style="{StaticResource GuideChipFocusBorderStyle}" />
                                         </Grid>
                                     </Grid>
                                 </Border>
                             </Grid>
                         </Grid>
-                        </Border>
+                    </Grid>
 
                     <StackPanel
                         Grid.Column="1"
@@ -1866,25 +1874,14 @@
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
 
-                    <Border
-                        Width="368"
-                        Height="400"
-                        Padding="18"
-                        HorizontalAlignment="Left"
-                        VerticalAlignment="Center"
-                            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                            BorderThickness="1"
-                            CornerRadius="16">
+                    <Grid Style="{StaticResource GuideIllustrationCardStyle}">
                         <StackPanel VerticalAlignment="Center" Spacing="10">
                             <StackPanel Spacing="8">
                                 <Border
                                     x:Name="S4Chip1"
                                     Padding="10"
-                                    Background="{ThemeResource ControlFillColorDefaultBrush}"
-                                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                                    BorderThickness="1"
-                                    CornerRadius="8">
+                                    CornerRadius="8"
+                                    Style="{StaticResource GuideControlFillBorderStyle}">
                                     <Grid ColumnSpacing="8">
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="Auto" />
@@ -1921,10 +1918,8 @@
                                 <Border
                                     x:Name="S4Chip2"
                                     Padding="10"
-                                    Background="{ThemeResource ControlFillColorDefaultBrush}"
-                                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                                    BorderThickness="1"
-                                    CornerRadius="8">
+                                    CornerRadius="8"
+                                    Style="{StaticResource GuideControlFillBorderStyle}">
                                     <Grid ColumnSpacing="8">
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="Auto" />
@@ -1994,10 +1989,8 @@
                             <Border
                                 x:Name="S4CenterCard"
                                 Padding="14,12"
-                                Background="{ThemeResource ControlFillColorDefaultBrush}"
-                                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                                BorderThickness="1"
-                                CornerRadius="10">
+                                CornerRadius="10"
+                                Style="{StaticResource GuideControlFillBorderStyle}">
                                 <StackPanel
                                     HorizontalAlignment="Center"
                                     Orientation="Horizontal"
@@ -2150,7 +2143,7 @@
                                 </Grid>
                             </Border>
                         </StackPanel>
-                        </Border>
+                    </Grid>
 
                     <StackPanel
                         Grid.Column="1"
@@ -2242,16 +2235,7 @@
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
 
-                    <Border
-                        Width="368"
-                        Height="400"
-                        Padding="18"
-                        HorizontalAlignment="Left"
-                        VerticalAlignment="Center"
-                            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                            BorderThickness="1"
-                            CornerRadius="16">
+                    <Grid Style="{StaticResource GuideIllustrationCardStyle}">
                         <StackPanel VerticalAlignment="Center" Spacing="12">
                             <Border Width="332" Height="252" HorizontalAlignment="Center" CornerRadius="10">
                                 <Border.Background>
@@ -2528,7 +2512,7 @@
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
-                                <Border x:Name="S5Chip0" Grid.Row="0" Grid.Column="0" Height="33" Background="{ThemeResource ControlFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="6">
+                                <Border x:Name="S5Chip0" Grid.Row="0" Grid.Column="0" Style="{StaticResource GuideChipStyle}">
                                     <Grid>
                                         <Grid Padding="8,0" ColumnSpacing="6">
                                             <Grid.ColumnDefinitions>
@@ -2542,12 +2526,12 @@
                                             <Grid.OpacityTransition>
                                                 <ScalarTransition Duration="0:0:0.18" />
                                             </Grid.OpacityTransition>
-                                            <Border Background="{ThemeResource AccentFillColorDefaultBrush}" CornerRadius="6" Opacity="0.16" />
-                                            <Border BorderBrush="{ThemeResource AccentFillColorDefaultBrush}" BorderThickness="1.5" CornerRadius="6" />
+                                            <Border Style="{StaticResource GuideChipFocusFillStyle}" />
+                                            <Border Style="{StaticResource GuideChipFocusBorderStyle}" />
                                         </Grid>
                                     </Grid>
                                 </Border>
-                                <Border x:Name="S5Chip1" Grid.Row="0" Grid.Column="1" Height="33" Background="{ThemeResource ControlFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="6">
+                                <Border x:Name="S5Chip1" Grid.Row="0" Grid.Column="1" Style="{StaticResource GuideChipStyle}">
                                     <Grid>
                                         <Grid Padding="8,0" ColumnSpacing="6">
                                             <Grid.ColumnDefinitions>
@@ -2561,12 +2545,12 @@
                                             <Grid.OpacityTransition>
                                                 <ScalarTransition Duration="0:0:0.18" />
                                             </Grid.OpacityTransition>
-                                            <Border Background="{ThemeResource AccentFillColorDefaultBrush}" CornerRadius="6" Opacity="0.16" />
-                                            <Border BorderBrush="{ThemeResource AccentFillColorDefaultBrush}" BorderThickness="1.5" CornerRadius="6" />
+                                            <Border Style="{StaticResource GuideChipFocusFillStyle}" />
+                                            <Border Style="{StaticResource GuideChipFocusBorderStyle}" />
                                         </Grid>
                                     </Grid>
                                 </Border>
-                                <Border x:Name="S5Chip2" Grid.Row="0" Grid.Column="2" Height="33" Background="{ThemeResource ControlFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="6">
+                                <Border x:Name="S5Chip2" Grid.Row="0" Grid.Column="2" Style="{StaticResource GuideChipStyle}">
                                     <Grid>
                                         <Grid Padding="8,0" ColumnSpacing="6">
                                             <Grid.ColumnDefinitions>
@@ -2580,12 +2564,12 @@
                                             <Grid.OpacityTransition>
                                                 <ScalarTransition Duration="0:0:0.18" />
                                             </Grid.OpacityTransition>
-                                            <Border Background="{ThemeResource AccentFillColorDefaultBrush}" CornerRadius="6" Opacity="0.16" />
-                                            <Border BorderBrush="{ThemeResource AccentFillColorDefaultBrush}" BorderThickness="1.5" CornerRadius="6" />
+                                            <Border Style="{StaticResource GuideChipFocusFillStyle}" />
+                                            <Border Style="{StaticResource GuideChipFocusBorderStyle}" />
                                         </Grid>
                                     </Grid>
                                 </Border>
-                                <Border x:Name="S5Chip3" Grid.Row="1" Grid.Column="0" Height="33" Background="{ThemeResource ControlFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="6">
+                                <Border x:Name="S5Chip3" Grid.Row="1" Grid.Column="0" Style="{StaticResource GuideChipStyle}">
                                     <Grid>
                                         <Grid Padding="8,0" ColumnSpacing="6">
                                             <Grid.ColumnDefinitions>
@@ -2599,12 +2583,12 @@
                                             <Grid.OpacityTransition>
                                                 <ScalarTransition Duration="0:0:0.18" />
                                             </Grid.OpacityTransition>
-                                            <Border Background="{ThemeResource AccentFillColorDefaultBrush}" CornerRadius="6" Opacity="0.16" />
-                                            <Border BorderBrush="{ThemeResource AccentFillColorDefaultBrush}" BorderThickness="1.5" CornerRadius="6" />
+                                            <Border Style="{StaticResource GuideChipFocusFillStyle}" />
+                                            <Border Style="{StaticResource GuideChipFocusBorderStyle}" />
                                         </Grid>
                                     </Grid>
                                 </Border>
-                                <Border x:Name="S5Chip4" Grid.Row="1" Grid.Column="1" Height="33" Background="{ThemeResource ControlFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="6">
+                                <Border x:Name="S5Chip4" Grid.Row="1" Grid.Column="1" Style="{StaticResource GuideChipStyle}">
                                     <Grid>
                                         <Grid Padding="8,0" ColumnSpacing="6">
                                             <Grid.ColumnDefinitions>
@@ -2618,12 +2602,12 @@
                                             <Grid.OpacityTransition>
                                                 <ScalarTransition Duration="0:0:0.18" />
                                             </Grid.OpacityTransition>
-                                            <Border Background="{ThemeResource AccentFillColorDefaultBrush}" CornerRadius="6" Opacity="0.16" />
-                                            <Border BorderBrush="{ThemeResource AccentFillColorDefaultBrush}" BorderThickness="1.5" CornerRadius="6" />
+                                            <Border Style="{StaticResource GuideChipFocusFillStyle}" />
+                                            <Border Style="{StaticResource GuideChipFocusBorderStyle}" />
                                         </Grid>
                                     </Grid>
                                 </Border>
-                                <Border x:Name="S5Chip5" Grid.Row="1" Grid.Column="2" Height="33" Background="{ThemeResource ControlFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="6">
+                                <Border x:Name="S5Chip5" Grid.Row="1" Grid.Column="2" Style="{StaticResource GuideChipStyle}">
                                     <Grid>
                                         <Grid Padding="8,0" ColumnSpacing="6">
                                             <Grid.ColumnDefinitions>
@@ -2637,14 +2621,14 @@
                                             <Grid.OpacityTransition>
                                                 <ScalarTransition Duration="0:0:0.18" />
                                             </Grid.OpacityTransition>
-                                            <Border Background="{ThemeResource AccentFillColorDefaultBrush}" CornerRadius="6" Opacity="0.16" />
-                                            <Border BorderBrush="{ThemeResource AccentFillColorDefaultBrush}" BorderThickness="1.5" CornerRadius="6" />
+                                            <Border Style="{StaticResource GuideChipFocusFillStyle}" />
+                                            <Border Style="{StaticResource GuideChipFocusBorderStyle}" />
                                         </Grid>
                                     </Grid>
                                 </Border>
                             </Grid>
                         </StackPanel>
-                        </Border>
+                    </Grid>
 
                     <StackPanel
                         Grid.Column="1"

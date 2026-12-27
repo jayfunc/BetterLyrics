@@ -173,8 +173,20 @@
             </Style>
 
             <!--  InfoBar Styles  -->
-            <Style TargetType="InfoBar">
+            <Style x:Key="DefaultInfoBarStyle" TargetType="InfoBar">
                 <Setter Property="FontFamily" Value="{StaticResource ContentControlThemeFontFamily}" />
+            </Style>
+
+            <Style BasedOn="{StaticResource DefaultInfoBarStyle}" TargetType="InfoBar" />
+
+            <Style
+                x:Key="SettingsExpanderInfoBarStyle"
+                BasedOn="{StaticResource DefaultInfoBarStyle}"
+                TargetType="InfoBar">
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="CornerRadius" Value="0" />
+                <Setter Property="IsClosable" Value="False" />
+                <Setter Property="IsOpen" Value="True" />
             </Style>
 
             <!--  CalendarDatePicker Styles  -->

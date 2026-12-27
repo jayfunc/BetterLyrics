@@ -211,19 +211,14 @@
 
                 <TextBlock x:Uid="MediaFieldRulePreviewHeader" Style="{StaticResource CaptionTextBlockStyle}" />
 
-                <Border
-                    Padding="10,8"
-                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                    BorderThickness="1"
-                    CornerRadius="4">
+                <Grid Padding="10,8" Style="{StaticResource CardGridStyle}">
                     <TextBlock
                         FontFamily="Consolas"
                         IsTextSelectionEnabled="True"
                         Style="{StaticResource CaptionTextBlockStyle}"
                         Text="{Binding PreviewText, Mode=OneWay}"
                         TextWrapping="Wrap" />
-                </Border>
+                </Grid>
 
                 <TextBlock
                     Foreground="{ThemeResource TextFillColorTertiaryBrush}"

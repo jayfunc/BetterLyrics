@@ -325,12 +325,9 @@
                         </controls:SettingsExpander.Items>
                         <controls:SettingsExpander.ItemsFooter>
                             <InfoBar
-                                BorderThickness="0"
-                                CornerRadius="0"
-                                IsClosable="False"
-                                IsOpen="True"
                                 Message="{x:Bind ViewModel.StatusMessage, Mode=OneWay}"
-                                Severity="{x:Bind ViewModel.StatusSeverity, Mode=OneWay, Converter={StaticResource MessageSeverityToInfoBarSeverity}}">
+                                Severity="{x:Bind ViewModel.StatusSeverity, Mode=OneWay, Converter={StaticResource MessageSeverityToInfoBarSeverity}}"
+                                Style="{StaticResource SettingsExpanderInfoBarStyle}">
                                 <InfoBar.ActionButton>
                                     <Button
                                         Margin="0,4,0,0"

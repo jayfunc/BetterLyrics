@@ -129,7 +129,10 @@
                             </Button>
                         </StackPanel>
                         <controls:SettingsExpander.Items>
-                            <controls:SettingsCard Description="{x:Bind ViewModel.AppSettings.GeneralSettings.LastAppUpateCheckDateTime.ToString(), Mode=OneWay}" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE895;}">
+                            <controls:SettingsCard Description="{x:Bind ViewModel.AppSettings.GeneralSettings.LastAppUpateCheckDateTime.ToString(), Mode=OneWay}">
+                                <controls:SettingsCard.Header>
+                                    <TextBlock x:Uid="AboutControlLastCheckTime" />
+                                </controls:SettingsCard.Header>
                                 <Button
                                     x:Name="CheckUpdateButton"
                                     x:Uid="AboutControlCheckUpdate"
@@ -140,19 +143,13 @@
                             <Grid>
                                 <InfoBar
                                     x:Uid="AboutControlUpToDate"
-                                    BorderThickness="0"
-                                    CornerRadius="0"
-                                    IsClosable="False"
-                                    IsOpen="True"
                                     Severity="Success"
+                                    Style="{StaticResource SettingsExpanderInfoBarStyle}"
                                     Visibility="{x:Bind ViewModel.AppUpdateService.AppUpdateStatus, Mode=OneWay, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=0}" />
                                 <InfoBar
                                     x:Uid="AppUpdateAvailable"
-                                    BorderThickness="0"
-                                    CornerRadius="0"
-                                    IsClosable="False"
-                                    IsOpen="True"
                                     Severity="Warning"
+                                    Style="{StaticResource SettingsExpanderInfoBarStyle}"
                                     Visibility="{x:Bind ViewModel.AppUpdateService.AppUpdateStatus, Mode=OneWay, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=1}">
                                     <uc:ExternalLinkButton
                                         x:Uid="AppUpdateStoreButton"
@@ -161,11 +158,8 @@
                                 </InfoBar>
                                 <InfoBar
                                     x:Uid="AboutControlCheckUpdateError"
-                                    BorderThickness="0"
-                                    CornerRadius="0"
-                                    IsClosable="False"
-                                    IsOpen="True"
                                     Severity="Error"
+                                    Style="{StaticResource SettingsExpanderInfoBarStyle}"
                                     Visibility="{x:Bind ViewModel.AppUpdateService.AppUpdateStatus, Mode=OneWay, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=2}" />
                                 <ProgressBar
                                     VerticalAlignment="Bottom"
@@ -285,11 +279,8 @@
                             <StackPanel>
                                 <InfoBar
                                     x:Uid="AboutControlCrashDumpWarningInfoBar"
-                                    BorderThickness="0"
-                                    CornerRadius="0"
-                                    IsClosable="False"
-                                    IsOpen="True"
                                     Severity="Warning"
+                                    Style="{StaticResource SettingsExpanderInfoBarStyle}"
                                     Visibility="{x:Bind ViewModel.IsCrashDumpCollectionEnabled, Mode=OneWay, Converter={StaticResource BoolNegationToVisibilityConverter}}">
                                     <InfoBar.ActionButton>
                                         <Button
@@ -301,11 +292,8 @@
                                 </InfoBar>
                                 <InfoBar
                                     x:Uid="AboutControlCrashDumpEnabledInfoBar"
-                                    BorderThickness="0"
-                                    CornerRadius="0"
-                                    IsClosable="False"
-                                    IsOpen="True"
                                     Severity="Success"
+                                    Style="{StaticResource SettingsExpanderInfoBarStyle}"
                                     Visibility="{x:Bind ViewModel.IsCrashDumpCollectionEnabled, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
                                     <InfoBar.ActionButton>
                                         <Button
@@ -317,12 +305,9 @@
                                 </InfoBar>
                                 <Grid Visibility="{x:Bind ViewModel.IsExportingDiagnostics, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
                                     <InfoBar
-                                        BorderThickness="0"
-                                        CornerRadius="0"
-                                        IsClosable="False"
-                                        IsOpen="True"
                                         Message="{x:Bind ViewModel.DiagnosticsExportStatusText, Mode=OneWay}"
-                                        Severity="Informational" />
+                                        Severity="Informational"
+                                        Style="{StaticResource SettingsExpanderInfoBarStyle}" />
                                     <ProgressBar
                                         VerticalAlignment="Bottom"
                                         Maximum="100"
@@ -350,12 +335,7 @@
                             <Button x:Uid="SettingsPageExportSettingsButton" Command="{x:Bind ViewModel.ExportSettingsCommand}" />
                         </StackPanel>
                         <controls:SettingsExpander.ItemsHeader>
-                            <InfoBar
-                                x:Uid="SettingsPageImportSettingsInfo"
-                                BorderThickness="0"
-                                CornerRadius="0"
-                                IsClosable="False"
-                                IsOpen="True" />
+                            <InfoBar x:Uid="SettingsPageImportSettingsInfo" Style="{StaticResource SettingsExpanderInfoBarStyle}" />
                         </controls:SettingsExpander.ItemsHeader>
                     </controls:SettingsExpander>
 

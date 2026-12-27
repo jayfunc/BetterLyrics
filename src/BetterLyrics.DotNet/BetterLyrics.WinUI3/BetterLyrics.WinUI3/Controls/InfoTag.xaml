@@ -8,14 +8,11 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <Border
+    <Grid
         x:Name="BadgeBorder"
-        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-        BorderThickness="1"
-        CornerRadius="4"
         PointerEntered="OnPointerEntered"
         PointerExited="OnPointerExited"
+        Style="{StaticResource CardGridStyle}"
         Tapped="OnTapped">
 
         <Grid>
@@ -55,5 +52,5 @@
                 Y1="0"
                 Y2="1" />
         </Grid>
-    </Border>
+    </Grid>
 </UserControl>

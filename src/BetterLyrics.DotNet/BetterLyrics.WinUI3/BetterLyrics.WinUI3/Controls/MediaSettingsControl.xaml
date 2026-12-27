@@ -128,12 +128,9 @@
                                         <Grid>
                                             <!--  Index info  -->
                                             <InfoBar
-                                                BorderThickness="0"
-                                                CornerRadius="0"
-                                                IsClosable="False"
-                                                IsOpen="True"
                                                 Message="{x:Bind StatusText, Mode=OneWay}"
-                                                Severity="{x:Bind StatusSeverity, Converter={StaticResource MessageSeverityToInfoBarSeverity}, Mode=OneWay}" />
+                                                Severity="{x:Bind StatusSeverity, Converter={StaticResource MessageSeverityToInfoBarSeverity}, Mode=OneWay}"
+                                                Style="{StaticResource SettingsExpanderInfoBarStyle}" />
                                             <ProgressBar
                                                 VerticalAlignment="Bottom"
                                                 Visibility="{x:Bind IsProcessing, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}"
