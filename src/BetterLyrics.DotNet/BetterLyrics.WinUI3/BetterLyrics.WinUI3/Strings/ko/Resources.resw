@@ -560,6 +560,9 @@
   <data name="PluginManagerControlVisitPluginStore.Content" xml:space="preserve"><value>플러그인 스토어 방문</value></data>
   <data name="PrivacyPolicy.Content" xml:space="preserve"><value>개인정보처리방침</value></data>
   <data name="RemoteServerConfigControlBrowse.Content" xml:space="preserve"><value>찾아보기</value></data>
+  <data name="RemoteServerConfigControlDropHintFtp" xml:space="preserve"><value>FTP 링크를 여기로 끌어다 놓을 수도 있습니다</value></data>
+  <data name="RemoteServerConfigControlDropHintLocal" xml:space="preserve"><value>폴더를 여기로 끌어다 놓을 수도 있습니다</value></data>
+  <data name="RemoteServerConfigControlDropHintRemote" xml:space="preserve"><value>폴더나 링크를 여기로 끌어다 놓을 수도 있습니다</value></data>
   <data name="RemoteServerConfigControlName.Header" xml:space="preserve"><value>이름</value></data>
   <data name="RemoteServerConfigControlName.PlaceholderText" xml:space="preserve"><value>비워 두면 기본 이름이 자동으로 생성됩니다</value></data>
   <data name="RemoteServerConfigControlPassword.Header" xml:space="preserve"><value>암호</value></data>

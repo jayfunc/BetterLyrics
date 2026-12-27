@@ -560,6 +560,9 @@
   <data name="PluginManagerControlVisitPluginStore.Content" xml:space="preserve"><value>Lawati kedai pemalam</value></data>
   <data name="PrivacyPolicy.Content" xml:space="preserve"><value>Dasar Privasi</value></data>
   <data name="RemoteServerConfigControlBrowse.Content" xml:space="preserve"><value>Semak imbas</value></data>
+  <data name="RemoteServerConfigControlDropHintFtp" xml:space="preserve"><value>Anda juga boleh menyeret pautan FTP ke sini</value></data>
+  <data name="RemoteServerConfigControlDropHintLocal" xml:space="preserve"><value>Anda juga boleh menyeret folder ke sini</value></data>
+  <data name="RemoteServerConfigControlDropHintRemote" xml:space="preserve"><value>Anda juga boleh menyeret folder atau pautan ke sini</value></data>
   <data name="RemoteServerConfigControlName.Header" xml:space="preserve"><value>Nama</value></data>
   <data name="RemoteServerConfigControlName.PlaceholderText" xml:space="preserve"><value>Membiarkannya kosong akan menjana nama lalai secara automatik</value></data>
   <data name="RemoteServerConfigControlPassword.Header" xml:space="preserve"><value>Kata laluan</value></data>

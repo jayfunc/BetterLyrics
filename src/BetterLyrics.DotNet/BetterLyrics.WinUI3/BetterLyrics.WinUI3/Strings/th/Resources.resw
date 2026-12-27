@@ -560,6 +560,9 @@
   <data name="PluginManagerControlVisitPluginStore.Content" xml:space="preserve"><value>ไปที่ร้านค้าปลั๊กอิน</value></data>
   <data name="PrivacyPolicy.Content" xml:space="preserve"><value>นโยบายความเป็นส่วนตัว</value></data>
   <data name="RemoteServerConfigControlBrowse.Content" xml:space="preserve"><value>เรียกดู</value></data>
+  <data name="RemoteServerConfigControlDropHintFtp" xml:space="preserve"><value>คุณยังสามารถลากลิงก์ FTP มาวางที่นี่</value></data>
+  <data name="RemoteServerConfigControlDropHintLocal" xml:space="preserve"><value>คุณยังสามารถลากโฟลเดอร์มาวางที่นี่</value></data>
+  <data name="RemoteServerConfigControlDropHintRemote" xml:space="preserve"><value>คุณยังสามารถลากโฟลเดอร์หรือลิงก์มาวางที่นี่</value></data>
   <data name="RemoteServerConfigControlName.Header" xml:space="preserve"><value>ชื่อ</value></data>
   <data name="RemoteServerConfigControlName.PlaceholderText" xml:space="preserve"><value>หากเว้นว่างไว้ ระบบจะสร้างชื่อเริ่มต้นให้โดยอัตโนมัติ</value></data>
   <data name="RemoteServerConfigControlPassword.Header" xml:space="preserve"><value>รหัสผ่าน</value></data>

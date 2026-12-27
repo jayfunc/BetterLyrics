@@ -560,6 +560,9 @@
   <data name="PluginManagerControlVisitPluginStore.Content" xml:space="preserve"><value>Truy cập cửa hàng tiện ích</value></data>
   <data name="PrivacyPolicy.Content" xml:space="preserve"><value>Chính sách quyền riêng tư</value></data>
   <data name="RemoteServerConfigControlBrowse.Content" xml:space="preserve"><value>Duyệt</value></data>
+  <data name="RemoteServerConfigControlDropHintFtp" xml:space="preserve"><value>Bạn cũng có thể kéo thả liên kết FTP vào đây</value></data>
+  <data name="RemoteServerConfigControlDropHintLocal" xml:space="preserve"><value>Bạn cũng có thể kéo thả thư mục vào đây</value></data>
+  <data name="RemoteServerConfigControlDropHintRemote" xml:space="preserve"><value>Bạn cũng có thể kéo thả thư mục hoặc liên kết vào đây</value></data>
   <data name="RemoteServerConfigControlName.Header" xml:space="preserve"><value>Tên</value></data>
   <data name="RemoteServerConfigControlName.PlaceholderText" xml:space="preserve"><value>Để trống sẽ tự động tạo tên mặc định</value></data>
   <data name="RemoteServerConfigControlPassword.Header" xml:space="preserve"><value>Mật khẩu</value></data>

@@ -560,6 +560,9 @@
   <data name="PluginManagerControlVisitPluginStore.Content" xml:space="preserve"><value>Visita lo store delle estensioni</value></data>
   <data name="PrivacyPolicy.Content" xml:space="preserve"><value>Informativa sulla privacy</value></data>
   <data name="RemoteServerConfigControlBrowse.Content" xml:space="preserve"><value>Sfoglia</value></data>
+  <data name="RemoteServerConfigControlDropHintFtp" xml:space="preserve"><value>Puoi anche trascinare un link FTP qui</value></data>
+  <data name="RemoteServerConfigControlDropHintLocal" xml:space="preserve"><value>Puoi anche trascinare una cartella qui</value></data>
+  <data name="RemoteServerConfigControlDropHintRemote" xml:space="preserve"><value>Puoi anche trascinare una cartella o un link qui</value></data>
   <data name="RemoteServerConfigControlName.Header" xml:space="preserve"><value>Nome</value></data>
   <data name="RemoteServerConfigControlName.PlaceholderText" xml:space="preserve"><value>Se lasciato vuoto, verrà generato automaticamente un nome predefinito</value></data>
   <data name="RemoteServerConfigControlPassword.Header" xml:space="preserve"><value>Password</value></data>

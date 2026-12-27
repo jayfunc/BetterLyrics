@@ -560,6 +560,9 @@
   <data name="PluginManagerControlVisitPluginStore.Content" xml:space="preserve"><value>プラグイン ストアを参照</value></data>
   <data name="PrivacyPolicy.Content" xml:space="preserve"><value>プライバシー ポリシー</value></data>
   <data name="RemoteServerConfigControlBrowse.Content" xml:space="preserve"><value>参照</value></data>
+  <data name="RemoteServerConfigControlDropHintFtp" xml:space="preserve"><value>FTP リンクをここにドラッグすることもできます</value></data>
+  <data name="RemoteServerConfigControlDropHintLocal" xml:space="preserve"><value>フォルダーをここにドラッグすることもできます</value></data>
+  <data name="RemoteServerConfigControlDropHintRemote" xml:space="preserve"><value>フォルダーまたはリンクをここにドラッグすることもできます</value></data>
   <data name="RemoteServerConfigControlName.Header" xml:space="preserve"><value>名前</value></data>
   <data name="RemoteServerConfigControlName.PlaceholderText" xml:space="preserve"><value>空欄のままにすると既定の名前が自動的に生成されます</value></data>
   <data name="RemoteServerConfigControlPassword.Header" xml:space="preserve"><value>パスワード</value></data>

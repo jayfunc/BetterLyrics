@@ -560,6 +560,9 @@
   <data name="PluginManagerControlVisitPluginStore.Content" xml:space="preserve"><value>Перейти в магазин плагинов</value></data>
   <data name="PrivacyPolicy.Content" xml:space="preserve"><value>Политика конфиденциальности</value></data>
   <data name="RemoteServerConfigControlBrowse.Content" xml:space="preserve"><value>Обзор</value></data>
+  <data name="RemoteServerConfigControlDropHintFtp" xml:space="preserve"><value>Сюда также можно перетащить ссылку FTP</value></data>
+  <data name="RemoteServerConfigControlDropHintLocal" xml:space="preserve"><value>Сюда также можно перетащить папку</value></data>
+  <data name="RemoteServerConfigControlDropHintRemote" xml:space="preserve"><value>Сюда также можно перетащить папку или ссылку</value></data>
   <data name="RemoteServerConfigControlName.Header" xml:space="preserve"><value>Название</value></data>
   <data name="RemoteServerConfigControlName.PlaceholderText" xml:space="preserve"><value>Если оставить поле пустым, имя по умолчанию будет создано автоматически</value></data>
   <data name="RemoteServerConfigControlPassword.Header" xml:space="preserve"><value>Пароль</value></data>

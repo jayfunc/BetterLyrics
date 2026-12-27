@@ -560,6 +560,9 @@
   <data name="PluginManagerControlVisitPluginStore.Content" xml:space="preserve"><value>访问插件商店</value></data>
   <data name="PrivacyPolicy.Content" xml:space="preserve"><value>隐私政策</value></data>
   <data name="RemoteServerConfigControlBrowse.Content" xml:space="preserve"><value>浏览</value></data>
+  <data name="RemoteServerConfigControlDropHintFtp" xml:space="preserve"><value>也可将 FTP 链接拖到此处</value></data>
+  <data name="RemoteServerConfigControlDropHintLocal" xml:space="preserve"><value>也可将文件夹拖到此处</value></data>
+  <data name="RemoteServerConfigControlDropHintRemote" xml:space="preserve"><value>也可将文件夹或链接拖到此处</value></data>
   <data name="RemoteServerConfigControlName.Header" xml:space="preserve"><value>名称</value></data>
   <data name="RemoteServerConfigControlName.PlaceholderText" xml:space="preserve"><value>留空将自动生成默认名称</value></data>
   <data name="RemoteServerConfigControlPassword.Header" xml:space="preserve"><value>密码</value></data>

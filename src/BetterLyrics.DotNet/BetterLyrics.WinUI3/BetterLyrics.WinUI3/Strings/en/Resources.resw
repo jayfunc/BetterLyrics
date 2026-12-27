@@ -1438,6 +1438,15 @@
   <data name="RemoteServerConfigControlBrowse.Content" xml:space="preserve">
     <value>Browse</value>
   </data>
+  <data name="RemoteServerConfigControlDropHintFtp" xml:space="preserve">
+    <value>You can also drag an FTP link here</value>
+  </data>
+  <data name="RemoteServerConfigControlDropHintLocal" xml:space="preserve">
+    <value>You can also drag a folder here</value>
+  </data>
+  <data name="RemoteServerConfigControlDropHintRemote" xml:space="preserve">
+    <value>You can also drag a folder or link here</value>
+  </data>
   <data name="RemoteServerConfigControlName.Header" xml:space="preserve">
     <value>Name</value>
   </data>

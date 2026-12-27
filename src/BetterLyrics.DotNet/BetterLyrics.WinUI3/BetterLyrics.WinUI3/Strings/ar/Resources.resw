@@ -560,6 +560,9 @@
   <data name="PluginManagerControlVisitPluginStore.Content" xml:space="preserve"><value>زيارة متجر الإضافات</value></data>
   <data name="PrivacyPolicy.Content" xml:space="preserve"><value>سياسة الخصوصية</value></data>
   <data name="RemoteServerConfigControlBrowse.Content" xml:space="preserve"><value>استعراض</value></data>
+  <data name="RemoteServerConfigControlDropHintFtp" xml:space="preserve"><value>يمكنك أيضًا سحب رابط FTP إلى هنا</value></data>
+  <data name="RemoteServerConfigControlDropHintLocal" xml:space="preserve"><value>يمكنك أيضًا سحب مجلد إلى هنا</value></data>
+  <data name="RemoteServerConfigControlDropHintRemote" xml:space="preserve"><value>يمكنك أيضًا سحب مجلد أو رابط إلى هنا</value></data>
   <data name="RemoteServerConfigControlName.Header" xml:space="preserve"><value>الاسم</value></data>
   <data name="RemoteServerConfigControlName.PlaceholderText" xml:space="preserve"><value>تركه فارغًا سيؤدي إلى إنشاء اسم افتراضي تلقائيًا</value></data>
   <data name="RemoteServerConfigControlPassword.Header" xml:space="preserve"><value>كلمة المرور</value></data>

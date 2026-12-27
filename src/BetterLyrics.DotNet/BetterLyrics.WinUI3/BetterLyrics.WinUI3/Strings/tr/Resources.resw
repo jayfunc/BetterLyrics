@@ -560,6 +560,9 @@
   <data name="PluginManagerControlVisitPluginStore.Content" xml:space="preserve"><value>Eklenti mağazasını ziyaret et</value></data>
   <data name="PrivacyPolicy.Content" xml:space="preserve"><value>Gizlilik ilkesi</value></data>
   <data name="RemoteServerConfigControlBrowse.Content" xml:space="preserve"><value>Gözat</value></data>
+  <data name="RemoteServerConfigControlDropHintFtp" xml:space="preserve"><value>Buraya bir FTP bağlantısı da sürükleyebilirsiniz</value></data>
+  <data name="RemoteServerConfigControlDropHintLocal" xml:space="preserve"><value>Buraya bir klasör de sürükleyebilirsiniz</value></data>
+  <data name="RemoteServerConfigControlDropHintRemote" xml:space="preserve"><value>Buraya bir klasör veya bağlantı da sürükleyebilirsiniz</value></data>
   <data name="RemoteServerConfigControlName.Header" xml:space="preserve"><value>Ad</value></data>
   <data name="RemoteServerConfigControlName.PlaceholderText" xml:space="preserve"><value>Boş bırakılırsa otomatik olarak varsayılan bir ad oluşturulur</value></data>
   <data name="RemoteServerConfigControlPassword.Header" xml:space="preserve"><value>Parola</value></data>
