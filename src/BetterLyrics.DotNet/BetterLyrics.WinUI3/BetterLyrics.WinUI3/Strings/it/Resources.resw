@@ -997,8 +997,18 @@
   <data name="WindowSettingsControlNdiOutputUnavailable" xml:space="preserve"><value>Runtime NDI® non trovato. Installa NDI Tools oppure copia Processing.NDI.Lib.x64.dll accanto all'app.</value></data>
   <data name="AboutControlNdiTrademark.Text" xml:space="preserve"><value>NDI® è un marchio registrato di Vizrt NDI AB.</value></data>
   <data name="AboutControlDiagnostics.Header" xml:space="preserve"><value>Diagnostica</value></data>
-  <data name="AboutControlDiagnostics.Description" xml:space="preserve"><value>Esporta log, informazioni sull’ambiente e sulla riproduzione per aiutare a segnalare problemi. Il pacchetto può contenere titoli di brani e percorsi di file.</value></data>
+  <data name="AboutControlDiagnostics.Description" xml:space="preserve"><value>Esporta log, log eventi di Windows, report di arresto anomalo WER, informazioni GPU/driver, impostazioni, informazioni su ambiente/riproduzione e dump di arresto anomalo recenti per facilitare la segnalazione dei problemi. Il pacchetto può contenere titoli di brani, percorsi di file e dettagli del dispositivo.</value></data>
   <data name="AboutControlExportDiagnostics.Content" xml:space="preserve"><value>Esporta diagnostica</value></data>
+  <data name="AboutControlCrashDumpWarningInfoBar.Title" xml:space="preserve"><value>Dump di arresto anomalo consigliati</value></data>
+  <data name="AboutControlCrashDumpWarningInfoBar.Message" xml:space="preserve"><value>Se abilitato, Windows salva automaticamente un dump quando BetterLyrics si arresta in modo anomalo; senza, gli arresti nativi spesso non sono diagnosticabili. Richiede autorizzazione amministratore; il dump può essere di centinaia di MB. Riproduci l’arresto anomalo ed esporta di nuovo la diagnostica per allegarlo.</value></data>
+  <data name="AboutControlCrashDumpEnabledInfoBar.Title" xml:space="preserve"><value>Dump di arresto anomalo abilitati</value></data>
+  <data name="AboutControlCrashDumpEnabledInfoBar.Message" xml:space="preserve"><value>Windows salva automaticamente un dump quando BetterLyrics si arresta in modo anomalo. Riproduci l’arresto anomalo ed esporta di nuovo la diagnostica per allegarlo.</value></data>
+  <data name="AboutControlCrashDumpEnableButton.Content" xml:space="preserve"><value>Abilita dump di arresto anomalo</value></data>
+  <data name="AboutControlCrashDumpDisableButton.Content" xml:space="preserve"><value>Disabilita</value></data>
+  <data name="ToastCrashDumpEnabled" xml:space="preserve"><value>Raccolta dump di arresto anomalo abilitata. Riproduci l’arresto anomalo, poi esporta di nuovo la diagnostica.</value></data>
+  <data name="CrashDumpEnableFailed" xml:space="preserve"><value>Impossibile abilitare la raccolta dump di arresto anomalo.</value></data>
+  <data name="ToastCrashDumpDisabled" xml:space="preserve"><value>Raccolta dump di arresto anomalo disabilitata.</value></data>
+  <data name="CrashDumpDisableFailed" xml:space="preserve"><value>Impossibile disabilitare la raccolta dump di arresto anomalo.</value></data>
   <data name="WindowSettingsControlTheme.Header" xml:space="preserve"><value>Tema della finestra</value></data>
   <data name="MusicGalleryPageSongsTab.Content" xml:space="preserve"><value>Brani</value></data>
   <data name="MusicGalleryPageAlbumsTab.Content" xml:space="preserve"><value>Album</value></data>
@@ -1354,6 +1364,7 @@
   <data name="ToastAppleMusicTokenSaved" xml:space="preserve"><value>Token Apple Music salvato</value></data>
   <data name="ToastCacheCleared" xml:space="preserve"><value>Cache di testi e copertine svuotata</value></data>
   <data name="ToastDiagnosticsExported" xml:space="preserve"><value>Diagnostica esportata</value></data>
+  <data name="DiagnosticsExportingStatus" xml:space="preserve"><value>Esportazione diagnostica</value></data>
   <data name="UnhandledExceptionToastTitle" xml:space="preserve"><value>Errore non gestito nel thread UI</value></data>
   <data name="UnhandledExceptionToastMessage" xml:space="preserve"><value>I dettagli sono stati registrati nei log. Puoi esportare una diagnostica da Impostazioni → Informazioni per segnalarlo.</value></data>
   <data name="ToastAlbumArtProvidersSynced" xml:space="preserve"><value>Origini copertine album sincronizzate con tutte le origini di riproduzione</value></data>

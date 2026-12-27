@@ -997,8 +997,18 @@
   <data name="WindowSettingsControlNdiOutputUnavailable" xml:space="preserve"><value>Среда выполнения NDI® не найдена. Установите NDI Tools или поместите Processing.NDI.Lib.x64.dll рядом с приложением.</value></data>
   <data name="AboutControlNdiTrademark.Text" xml:space="preserve"><value>NDI® — зарегистрированный товарный знак Vizrt NDI AB.</value></data>
   <data name="AboutControlDiagnostics.Header" xml:space="preserve"><value>Диагностика</value></data>
-  <data name="AboutControlDiagnostics.Description" xml:space="preserve"><value>Экспортирует журналы, сведения о среде и воспроизведении для помощи в сообщении о проблемах. Пакет может содержать названия песен и пути к файлам.</value></data>
+  <data name="AboutControlDiagnostics.Description" xml:space="preserve"><value>Экспортирует журналы, журналы событий Windows, отчёты о сбоях WER, сведения о GPU/драйвере, параметры, сведения о среде/воспроизведении и последние дампы сбоев, чтобы помочь сообщить о проблеме. Пакет может содержать названия песен, пути к файлам и сведения об устройстве.</value></data>
   <data name="AboutControlExportDiagnostics.Content" xml:space="preserve"><value>Экспортировать диагностику</value></data>
+  <data name="AboutControlCrashDumpWarningInfoBar.Title" xml:space="preserve"><value>Рекомендуется включить дампы сбоев</value></data>
+  <data name="AboutControlCrashDumpWarningInfoBar.Message" xml:space="preserve"><value>Если включено, Windows автоматически сохраняет дамп при сбое BetterLyrics; без него нативные сбои часто невозможно диагностировать. Нужны права администратора; дамп может занимать сотни МБ. Воспроизведите сбой и экспортируйте диагностику снова, чтобы приложить его.</value></data>
+  <data name="AboutControlCrashDumpEnabledInfoBar.Title" xml:space="preserve"><value>Дампы сбоев включены</value></data>
+  <data name="AboutControlCrashDumpEnabledInfoBar.Message" xml:space="preserve"><value>Windows автоматически сохраняет дамп при сбое BetterLyrics. Воспроизведите сбой и экспортируйте диагностику снова, чтобы приложить его.</value></data>
+  <data name="AboutControlCrashDumpEnableButton.Content" xml:space="preserve"><value>Включить дампы сбоев</value></data>
+  <data name="AboutControlCrashDumpDisableButton.Content" xml:space="preserve"><value>Отключить</value></data>
+  <data name="ToastCrashDumpEnabled" xml:space="preserve"><value>Сбор дампов сбоев включён. Воспроизведите сбой, затем снова экспортируйте диагностику.</value></data>
+  <data name="CrashDumpEnableFailed" xml:space="preserve"><value>Не удалось включить сбор дампов сбоев.</value></data>
+  <data name="ToastCrashDumpDisabled" xml:space="preserve"><value>Сбор дампов сбоев отключён.</value></data>
+  <data name="CrashDumpDisableFailed" xml:space="preserve"><value>Не удалось отключить сбор дампов сбоев.</value></data>
   <data name="WindowSettingsControlTheme.Header" xml:space="preserve"><value>Тема окна</value></data>
   <data name="MusicGalleryPageSongsTab.Content" xml:space="preserve"><value>Песни</value></data>
   <data name="MusicGalleryPageAlbumsTab.Content" xml:space="preserve"><value>Альбомы</value></data>
@@ -1354,6 +1364,7 @@
   <data name="ToastAppleMusicTokenSaved" xml:space="preserve"><value>Токен Apple Music сохранён</value></data>
   <data name="ToastCacheCleared" xml:space="preserve"><value>Кэш текстов и обложек очищен</value></data>
   <data name="ToastDiagnosticsExported" xml:space="preserve"><value>Диагностика экспортирована</value></data>
+  <data name="DiagnosticsExportingStatus" xml:space="preserve"><value>Экспорт диагностики</value></data>
   <data name="UnhandledExceptionToastTitle" xml:space="preserve"><value>Необработанная ошибка в потоке UI</value></data>
   <data name="UnhandledExceptionToastMessage" xml:space="preserve"><value>Подробности записаны в журнал. Экспортируйте диагностику в разделе Параметры → О программе, чтобы сообщить о ней.</value></data>
   <data name="ToastAlbumArtProvidersSynced" xml:space="preserve"><value>Источники обложек альбомов синхронизированы со всеми источниками воспроизведения</value></data>

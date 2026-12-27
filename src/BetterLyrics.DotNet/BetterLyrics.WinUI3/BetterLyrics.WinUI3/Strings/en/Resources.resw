@@ -2742,10 +2742,40 @@
     <value>Diagnostics</value>
   </data>
   <data name="AboutControlDiagnostics.Description" xml:space="preserve">
-    <value>Export logs, environment and playback info to help report issues. The package may contain song titles and file paths.</value>
+    <value>Export logs, Windows event logs, WER crash reports, GPU/driver info, settings, environment/playback info and recent crash dumps to help report issues. The package may contain song titles, file paths and device details.</value>
   </data>
   <data name="AboutControlExportDiagnostics.Content" xml:space="preserve">
     <value>Export diagnostics</value>
+  </data>
+  <data name="AboutControlCrashDumpWarningInfoBar.Title" xml:space="preserve">
+    <value>Crash dumps recommended</value>
+  </data>
+  <data name="AboutControlCrashDumpWarningInfoBar.Message" xml:space="preserve">
+    <value>When enabled, Windows automatically saves a dump if BetterLyrics crashes, which is often the only way to diagnose native crashes. Requires administrator permission; the dump can be hundreds of MB. Reproduce the crash, then export diagnostics again to attach it.</value>
+  </data>
+  <data name="AboutControlCrashDumpEnabledInfoBar.Title" xml:space="preserve">
+    <value>Crash dumps enabled</value>
+  </data>
+  <data name="AboutControlCrashDumpEnabledInfoBar.Message" xml:space="preserve">
+    <value>Windows will save a dump when BetterLyrics crashes. Reproduce the crash, then export diagnostics again to attach it.</value>
+  </data>
+  <data name="AboutControlCrashDumpEnableButton.Content" xml:space="preserve">
+    <value>Enable crash dumps</value>
+  </data>
+  <data name="AboutControlCrashDumpDisableButton.Content" xml:space="preserve">
+    <value>Disable</value>
+  </data>
+  <data name="ToastCrashDumpEnabled" xml:space="preserve">
+    <value>Crash dump capture enabled. Reproduce the crash, then export diagnostics again.</value>
+  </data>
+  <data name="CrashDumpEnableFailed" xml:space="preserve">
+    <value>Failed to enable crash dump capture.</value>
+  </data>
+  <data name="ToastCrashDumpDisabled" xml:space="preserve">
+    <value>Crash dump capture disabled.</value>
+  </data>
+  <data name="CrashDumpDisableFailed" xml:space="preserve">
+    <value>Failed to disable crash dump capture.</value>
   </data>
   <data name="WindowSettingsControlTheme.Header" xml:space="preserve">
     <value>Window Theme</value>
@@ -3601,6 +3631,9 @@
   </data>
   <data name="ToastDiagnosticsExported" xml:space="preserve">
     <value>Diagnostics exported</value>
+  </data>
+  <data name="DiagnosticsExportingStatus" xml:space="preserve">
+    <value>Exporting diagnostics</value>
   </data>
   <data name="UnhandledExceptionToastTitle" xml:space="preserve">
     <value>Unhandled UI thread error</value>

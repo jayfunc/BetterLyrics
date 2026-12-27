@@ -997,8 +997,18 @@
   <data name="WindowSettingsControlNdiOutputUnavailable" xml:space="preserve"><value>未找到 NDI® 运行时。请安装 NDI Tools，或将 Processing.NDI.Lib.x64.dll 放到应用目录。</value></data>
   <data name="AboutControlNdiTrademark.Text" xml:space="preserve"><value>NDI® 是 Vizrt NDI AB 的注册商标。</value></data>
   <data name="AboutControlDiagnostics.Header" xml:space="preserve"><value>诊断</value></data>
-  <data name="AboutControlDiagnostics.Description" xml:space="preserve"><value>导出日志、环境与播放信息以帮助反馈问题。诊断包可能包含歌曲名与文件路径。</value></data>
+  <data name="AboutControlDiagnostics.Description" xml:space="preserve"><value>导出日志、Windows 事件日志、WER 崩溃报告、显卡/驱动信息、设置、环境与播放信息以及最近的崩溃转储以帮助反馈问题。诊断包可能包含歌曲名、文件路径与设备信息。</value></data>
   <data name="AboutControlExportDiagnostics.Content" xml:space="preserve"><value>导出诊断包</value></data>
+  <data name="AboutControlCrashDumpWarningInfoBar.Title" xml:space="preserve"><value>建议开启崩溃转储</value></data>
+  <data name="AboutControlCrashDumpWarningInfoBar.Message" xml:space="preserve"><value>开启后，BetterLyrics 崩溃时 Windows 会自动保存转储文件，否则原生闪退等问题往往无法推断原因。需要管理员权限，转储文件可能有数百 MB；复现崩溃后重新导出诊断包即可自动附带。</value></data>
+  <data name="AboutControlCrashDumpEnabledInfoBar.Title" xml:space="preserve"><value>崩溃转储已开启</value></data>
+  <data name="AboutControlCrashDumpEnabledInfoBar.Message" xml:space="preserve"><value>Windows 会在 BetterLyrics 崩溃时自动保存转储文件；复现崩溃后重新导出诊断包即可自动附带。</value></data>
+  <data name="AboutControlCrashDumpEnableButton.Content" xml:space="preserve"><value>启用崩溃转储</value></data>
+  <data name="AboutControlCrashDumpDisableButton.Content" xml:space="preserve"><value>关闭</value></data>
+  <data name="ToastCrashDumpEnabled" xml:space="preserve"><value>已启用崩溃转储，请在复现崩溃后重新导出诊断包</value></data>
+  <data name="CrashDumpEnableFailed" xml:space="preserve"><value>启用崩溃转储失败</value></data>
+  <data name="ToastCrashDumpDisabled" xml:space="preserve"><value>已关闭崩溃转储</value></data>
+  <data name="CrashDumpDisableFailed" xml:space="preserve"><value>关闭崩溃转储失败</value></data>
   <data name="WindowSettingsControlTheme.Header" xml:space="preserve"><value>窗口主题</value></data>
   <data name="MusicGalleryPageSongsTab.Content" xml:space="preserve"><value>歌曲</value></data>
   <data name="MusicGalleryPageAlbumsTab.Content" xml:space="preserve"><value>专辑</value></data>
@@ -1354,6 +1364,7 @@
   <data name="ToastAppleMusicTokenSaved" xml:space="preserve"><value>Apple Music 令牌已保存</value></data>
   <data name="ToastCacheCleared" xml:space="preserve"><value>歌词与封面缓存已清理</value></data>
   <data name="ToastDiagnosticsExported" xml:space="preserve"><value>诊断包已导出</value></data>
+  <data name="DiagnosticsExportingStatus" xml:space="preserve"><value>正在导出诊断包</value></data>
   <data name="UnhandledExceptionToastTitle" xml:space="preserve"><value>UI 线程出现未处理错误</value></data>
   <data name="UnhandledExceptionToastMessage" xml:space="preserve"><value>错误详情已记录到日志，可在 设置 → 关于 中导出诊断包反馈问题。</value></data>
   <data name="ToastAlbumArtProvidersSynced" xml:space="preserve"><value>专辑封面来源已同步到全部播放源</value></data>

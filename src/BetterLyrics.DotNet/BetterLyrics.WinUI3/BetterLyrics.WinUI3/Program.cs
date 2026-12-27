@@ -349,6 +349,7 @@ public class Program
             .AddSingleton<IPlatformProvider, PlatformProvider>()
             .AddSingleton<IStringConverterProvider, StringConverterProvider>()
             .AddSingleton<ISystemUIProvider, SystemUIProvider>()
+            .AddSingleton<ISystemDiagnosticsProvider, SystemDiagnosticsProvider>()
             .AddSingleton<IUniversalMemoryReaderProvider, UniversalMemoryReaderProvider>()
             .AddSingleton<IAppUIThreadProvider, AppUIThreadProvider>()
             .AddSingleton<IGlobalToastProvider, GlobalToastProvider>()

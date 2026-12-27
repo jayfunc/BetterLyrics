@@ -997,8 +997,18 @@
   <data name="WindowSettingsControlNdiOutputUnavailable" xml:space="preserve"><value>Die NDI®-Laufzeit wurde nicht gefunden. Installiere NDI Tools oder lege Processing.NDI.Lib.x64.dll neben die Anwendung.</value></data>
   <data name="AboutControlNdiTrademark.Text" xml:space="preserve"><value>NDI® ist eine eingetragene Marke von Vizrt NDI AB.</value></data>
   <data name="AboutControlDiagnostics.Header" xml:space="preserve"><value>Diagnose</value></data>
-  <data name="AboutControlDiagnostics.Description" xml:space="preserve"><value>Exportiert Protokolle, Umgebungs- und Wiedergabeinformationen zur Fehlermeldung. Das Paket kann Songtitel und Dateipfade enthalten.</value></data>
+  <data name="AboutControlDiagnostics.Description" xml:space="preserve"><value>Exportiert Protokolle, Windows-Ereignisprotokolle, WER-Absturzberichte, GPU-/Treiberinformationen, Einstellungen, Umgebungs-/Wiedergabeinformationen und aktuelle Absturzabbilder, um Problemmeldungen zu unterstützen. Das Paket kann Songtitel, Dateipfade und Geräteinformationen enthalten.</value></data>
   <data name="AboutControlExportDiagnostics.Content" xml:space="preserve"><value>Diagnose exportieren</value></data>
+  <data name="AboutControlCrashDumpWarningInfoBar.Title" xml:space="preserve"><value>Absturzabbilder empfohlen</value></data>
+  <data name="AboutControlCrashDumpWarningInfoBar.Message" xml:space="preserve"><value>Wenn aktiviert, speichert Windows bei einem BetterLyrics-Absturz automatisch ein Abbild. Ohne dieses lassen sich native Abstürze oft nicht diagnostizieren. Erfordert Administratorrechte; das Abbild kann mehrere hundert MB groß sein. Reproduzieren Sie den Absturz und exportieren Sie die Diagnose erneut, um es anzuhängen.</value></data>
+  <data name="AboutControlCrashDumpEnabledInfoBar.Title" xml:space="preserve"><value>Absturzabbilder aktiviert</value></data>
+  <data name="AboutControlCrashDumpEnabledInfoBar.Message" xml:space="preserve"><value>Windows speichert bei einem BetterLyrics-Absturz automatisch ein Abbild. Reproduzieren Sie den Absturz und exportieren Sie die Diagnose erneut, um es anzuhängen.</value></data>
+  <data name="AboutControlCrashDumpEnableButton.Content" xml:space="preserve"><value>Absturzabbilder aktivieren</value></data>
+  <data name="AboutControlCrashDumpDisableButton.Content" xml:space="preserve"><value>Deaktivieren</value></data>
+  <data name="ToastCrashDumpEnabled" xml:space="preserve"><value>Absturzabbild-Erfassung aktiviert. Reproduzieren Sie den Absturz und exportieren Sie die Diagnose erneut.</value></data>
+  <data name="CrashDumpEnableFailed" xml:space="preserve"><value>Absturzabbild-Erfassung konnte nicht aktiviert werden.</value></data>
+  <data name="ToastCrashDumpDisabled" xml:space="preserve"><value>Absturzabbild-Erfassung deaktiviert.</value></data>
+  <data name="CrashDumpDisableFailed" xml:space="preserve"><value>Absturzabbild-Erfassung konnte nicht deaktiviert werden.</value></data>
   <data name="WindowSettingsControlTheme.Header" xml:space="preserve"><value>Fensterdesign</value></data>
   <data name="MusicGalleryPageSongsTab.Content" xml:space="preserve"><value>Titel</value></data>
   <data name="MusicGalleryPageAlbumsTab.Content" xml:space="preserve"><value>Alben</value></data>
@@ -1354,6 +1364,7 @@
   <data name="ToastAppleMusicTokenSaved" xml:space="preserve"><value>Apple-Music-Token gespeichert</value></data>
   <data name="ToastCacheCleared" xml:space="preserve"><value>Liedtext- und Cover-Cache geleert</value></data>
   <data name="ToastDiagnosticsExported" xml:space="preserve"><value>Diagnose exportiert</value></data>
+  <data name="DiagnosticsExportingStatus" xml:space="preserve"><value>Diagnose wird exportiert</value></data>
   <data name="UnhandledExceptionToastTitle" xml:space="preserve"><value>Unbehandelter Fehler im UI-Thread</value></data>
   <data name="UnhandledExceptionToastMessage" xml:space="preserve"><value>Die Details wurden protokolliert. Unter Einstellungen → Info können Sie eine Diagnose exportieren, um ihn zu melden.</value></data>
   <data name="ToastAlbumArtProvidersSynced" xml:space="preserve"><value>Albumcover-Quellen mit allen Wiedergabequellen synchronisiert</value></data>

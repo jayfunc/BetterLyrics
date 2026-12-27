@@ -997,8 +997,18 @@
   <data name="WindowSettingsControlNdiOutputUnavailable" xml:space="preserve"><value>Không tìm thấy runtime NDI®. Hãy cài NDI Tools hoặc đặt Processing.NDI.Lib.x64.dll cạnh ứng dụng.</value></data>
   <data name="AboutControlNdiTrademark.Text" xml:space="preserve"><value>NDI® là nhãn hiệu đã đăng ký của Vizrt NDI AB.</value></data>
   <data name="AboutControlDiagnostics.Header" xml:space="preserve"><value>Chẩn đoán</value></data>
-  <data name="AboutControlDiagnostics.Description" xml:space="preserve"><value>Xuất nhật ký, thông tin môi trường và phát lại để giúp báo cáo sự cố. Gói có thể chứa tên bài hát và đường dẫn tệp.</value></data>
+  <data name="AboutControlDiagnostics.Description" xml:space="preserve"><value>Xuất nhật ký, nhật ký sự kiện Windows, báo cáo sự cố WER, thông tin GPU/driver, cài đặt, thông tin môi trường/phát lại và bản kết xuất sự cố gần đây để giúp báo cáo sự cố. Gói có thể chứa tên bài hát, đường dẫn tệp và chi tiết thiết bị.</value></data>
   <data name="AboutControlExportDiagnostics.Content" xml:space="preserve"><value>Xuất chẩn đoán</value></data>
+  <data name="AboutControlCrashDumpWarningInfoBar.Title" xml:space="preserve"><value>Nên bật bản kết xuất sự cố</value></data>
+  <data name="AboutControlCrashDumpWarningInfoBar.Message" xml:space="preserve"><value>Khi bật, Windows sẽ tự động lưu bản kết xuất khi BetterLyrics gặp sự cố; nếu không, các sự cố gốc thường không thể chẩn đoán. Cần quyền quản trị; tệp có thể nặng hàng trăm MB. Hãy tái hiện sự cố rồi xuất lại chẩn đoán để đính kèm.</value></data>
+  <data name="AboutControlCrashDumpEnabledInfoBar.Title" xml:space="preserve"><value>Đã bật bản kết xuất sự cố</value></data>
+  <data name="AboutControlCrashDumpEnabledInfoBar.Message" xml:space="preserve"><value>Windows sẽ tự động lưu bản kết xuất khi BetterLyrics gặp sự cố. Hãy tái hiện sự cố rồi xuất lại chẩn đoán để đính kèm.</value></data>
+  <data name="AboutControlCrashDumpEnableButton.Content" xml:space="preserve"><value>Bật bản kết xuất sự cố</value></data>
+  <data name="AboutControlCrashDumpDisableButton.Content" xml:space="preserve"><value>Tắt</value></data>
+  <data name="ToastCrashDumpEnabled" xml:space="preserve"><value>Đã bật thu thập bản kết xuất sự cố. Hãy tái hiện sự cố rồi xuất lại chẩn đoán.</value></data>
+  <data name="CrashDumpEnableFailed" xml:space="preserve"><value>Không thể bật thu thập bản kết xuất sự cố.</value></data>
+  <data name="ToastCrashDumpDisabled" xml:space="preserve"><value>Đã tắt thu thập bản kết xuất sự cố.</value></data>
+  <data name="CrashDumpDisableFailed" xml:space="preserve"><value>Không thể tắt thu thập bản kết xuất sự cố.</value></data>
   <data name="WindowSettingsControlTheme.Header" xml:space="preserve"><value>Giao diện cửa sổ</value></data>
   <data name="MusicGalleryPageSongsTab.Content" xml:space="preserve"><value>Bài hát</value></data>
   <data name="MusicGalleryPageAlbumsTab.Content" xml:space="preserve"><value>Album</value></data>
@@ -1354,6 +1364,7 @@
   <data name="ToastAppleMusicTokenSaved" xml:space="preserve"><value>Đã lưu mã thông báo Apple Music</value></data>
   <data name="ToastCacheCleared" xml:space="preserve"><value>Đã xóa bộ nhớ đệm lời bài hát và ảnh bìa</value></data>
   <data name="ToastDiagnosticsExported" xml:space="preserve"><value>Đã xuất chẩn đoán</value></data>
+  <data name="DiagnosticsExportingStatus" xml:space="preserve"><value>Đang xuất chẩn đoán</value></data>
   <data name="UnhandledExceptionToastTitle" xml:space="preserve"><value>Lỗi chưa được xử lý trên luồng UI</value></data>
   <data name="UnhandledExceptionToastMessage" xml:space="preserve"><value>Chi tiết đã được ghi vào nhật ký. Bạn có thể xuất chẩn đoán từ Cài đặt → Giới thiệu để báo cáo.</value></data>
   <data name="ToastAlbumArtProvidersSynced" xml:space="preserve"><value>Đã đồng bộ nguồn ảnh bìa album với tất cả nguồn phát</value></data>

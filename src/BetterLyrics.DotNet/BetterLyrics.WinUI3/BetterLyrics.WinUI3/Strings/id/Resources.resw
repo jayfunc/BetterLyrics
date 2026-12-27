@@ -997,8 +997,18 @@
   <data name="WindowSettingsControlNdiOutputUnavailable" xml:space="preserve"><value>Runtime NDI® tidak ditemukan. Instal NDI Tools, atau letakkan Processing.NDI.Lib.x64.dll di samping aplikasi.</value></data>
   <data name="AboutControlNdiTrademark.Text" xml:space="preserve"><value>NDI® adalah merek dagang terdaftar milik Vizrt NDI AB.</value></data>
   <data name="AboutControlDiagnostics.Header" xml:space="preserve"><value>Diagnostik</value></data>
-  <data name="AboutControlDiagnostics.Description" xml:space="preserve"><value>Ekspor log, info lingkungan, dan info pemutaran untuk membantu melaporkan masalah. Paket dapat berisi judul lagu dan jalur berkas.</value></data>
+  <data name="AboutControlDiagnostics.Description" xml:space="preserve"><value>Mengekspor log, log peristiwa Windows, laporan crash WER, info GPU/driver, pengaturan, info lingkungan/pemutaran, dan dump crash terbaru untuk membantu melaporkan masalah. Paket mungkin berisi judul lagu, jalur file, dan detail perangkat.</value></data>
   <data name="AboutControlExportDiagnostics.Content" xml:space="preserve"><value>Ekspor diagnostik</value></data>
+  <data name="AboutControlCrashDumpWarningInfoBar.Title" xml:space="preserve"><value>Dump crash disarankan</value></data>
+  <data name="AboutControlCrashDumpWarningInfoBar.Message" xml:space="preserve"><value>Jika diaktifkan, Windows otomatis menyimpan dump saat BetterLyrics crash; tanpanya, crash native sering tidak dapat didiagnosis. Memerlukan izin administrator; dump bisa berukuran ratusan MB. Reproduksi crash lalu ekspor diagnostik lagi untuk melampirkannya.</value></data>
+  <data name="AboutControlCrashDumpEnabledInfoBar.Title" xml:space="preserve"><value>Dump crash aktif</value></data>
+  <data name="AboutControlCrashDumpEnabledInfoBar.Message" xml:space="preserve"><value>Windows otomatis menyimpan dump saat BetterLyrics crash. Reproduksi crash lalu ekspor diagnostik lagi untuk melampirkannya.</value></data>
+  <data name="AboutControlCrashDumpEnableButton.Content" xml:space="preserve"><value>Aktifkan dump crash</value></data>
+  <data name="AboutControlCrashDumpDisableButton.Content" xml:space="preserve"><value>Nonaktifkan</value></data>
+  <data name="ToastCrashDumpEnabled" xml:space="preserve"><value>Pengumpulan dump crash diaktifkan. Reproduksi crash, lalu ekspor diagnostik lagi.</value></data>
+  <data name="CrashDumpEnableFailed" xml:space="preserve"><value>Gagal mengaktifkan pengumpulan dump crash.</value></data>
+  <data name="ToastCrashDumpDisabled" xml:space="preserve"><value>Pengumpulan dump crash dinonaktifkan.</value></data>
+  <data name="CrashDumpDisableFailed" xml:space="preserve"><value>Gagal menonaktifkan pengumpulan dump crash.</value></data>
   <data name="WindowSettingsControlTheme.Header" xml:space="preserve"><value>Tema jendela</value></data>
   <data name="MusicGalleryPageSongsTab.Content" xml:space="preserve"><value>Lagu</value></data>
   <data name="MusicGalleryPageAlbumsTab.Content" xml:space="preserve"><value>Album</value></data>
@@ -1354,6 +1364,7 @@
   <data name="ToastAppleMusicTokenSaved" xml:space="preserve"><value>Token Apple Music disimpan</value></data>
   <data name="ToastCacheCleared" xml:space="preserve"><value>Cache lirik dan sampul album dibersihkan</value></data>
   <data name="ToastDiagnosticsExported" xml:space="preserve"><value>Diagnostik diekspor</value></data>
+  <data name="DiagnosticsExportingStatus" xml:space="preserve"><value>Mengekspor diagnostik</value></data>
   <data name="UnhandledExceptionToastTitle" xml:space="preserve"><value>Kesalahan tak tertangani di thread UI</value></data>
   <data name="UnhandledExceptionToastMessage" xml:space="preserve"><value>Detailnya telah dicatat. Anda dapat mengekspor diagnostik dari Pengaturan → Tentang untuk melaporkannya.</value></data>
   <data name="ToastAlbumArtProvidersSynced" xml:space="preserve"><value>Sumber sampul album disinkronkan ke semua sumber pemutaran</value></data>

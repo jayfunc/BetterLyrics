@@ -997,8 +997,18 @@
   <data name="WindowSettingsControlNdiOutputUnavailable" xml:space="preserve"><value>ไม่พบรันไทม์ NDI® โปรดติดตั้ง NDI Tools หรือวาง Processing.NDI.Lib.x64.dll ไว้ข้างแอป</value></data>
   <data name="AboutControlNdiTrademark.Text" xml:space="preserve"><value>NDI® เป็นเครื่องหมายการค้าจดทะเบียนของ Vizrt NDI AB</value></data>
   <data name="AboutControlDiagnostics.Header" xml:space="preserve"><value>การวินิจฉัย</value></data>
-  <data name="AboutControlDiagnostics.Description" xml:space="preserve"><value>ส่งออกบันทึก ข้อมูลสภาพแวดล้อม และข้อมูลการเล่นเพื่อช่วยรายงานปัญหา แพ็กเกจอาจมีชื่อเพลงและพาธไฟล์</value></data>
+  <data name="AboutControlDiagnostics.Description" xml:space="preserve"><value>ส่งออกบันทึก บันทึกเหตุการณ์ Windows รายงานข้อขัดข้อง WER ข้อมูล GPU/ไดรเวอร์ การตั้งค่า ข้อมูลสภาพแวดล้อม/การเล่น และ dump ข้อขัดข้องล่าสุดเพื่อช่วยรายงานปัญหา แพ็กเกจอาจมีชื่อเพลง เส้นทางไฟล์ และรายละเอียดอุปกรณ์</value></data>
   <data name="AboutControlExportDiagnostics.Content" xml:space="preserve"><value>ส่งออกข้อมูลวินิจฉัย</value></data>
+  <data name="AboutControlCrashDumpWarningInfoBar.Title" xml:space="preserve"><value>แนะนำให้เปิดใช้งาน crash dump</value></data>
+  <data name="AboutControlCrashDumpWarningInfoBar.Message" xml:space="preserve"><value>เมื่อเปิดใช้งาน Windows จะบันทึก dump โดยอัตโนมัติเมื่อ BetterLyrics ขัดข้อง หากไม่มี dump มักจะวินิจฉัยข้อขัดข้องระดับเนทีฟไม่ได้ ต้องใช้สิทธิ์ผู้ดูแลระบบ ไฟล์อาจมีขนาดหลายร้อย MB หลังทำให้ขัดข้องซ้ำแล้วส่งออกข้อมูลวินิจฉัยอีกครั้งเพื่อแนบไฟล์</value></data>
+  <data name="AboutControlCrashDumpEnabledInfoBar.Title" xml:space="preserve"><value>เปิดใช้งาน crash dump แล้ว</value></data>
+  <data name="AboutControlCrashDumpEnabledInfoBar.Message" xml:space="preserve"><value>Windows จะบันทึก dump โดยอัตโนมัติเมื่อ BetterLyrics ขัดข้อง โปรดทำให้ขัดข้องซ้ำแล้วส่งออกข้อมูลวินิจฉัยอีกครั้งเพื่อแนบไฟล์</value></data>
+  <data name="AboutControlCrashDumpEnableButton.Content" xml:space="preserve"><value>เปิดใช้งาน crash dump</value></data>
+  <data name="AboutControlCrashDumpDisableButton.Content" xml:space="preserve"><value>ปิดใช้งาน</value></data>
+  <data name="ToastCrashDumpEnabled" xml:space="preserve"><value>เปิดใช้งานการเก็บ crash dump แล้ว โปรดทำให้ขัดข้องซ้ำแล้วส่งออกข้อมูลวินิจฉัยอีกครั้ง</value></data>
+  <data name="CrashDumpEnableFailed" xml:space="preserve"><value>เปิดใช้งานการเก็บ crash dump ไม่สำเร็จ</value></data>
+  <data name="ToastCrashDumpDisabled" xml:space="preserve"><value>ปิดใช้งานการเก็บ crash dump แล้ว</value></data>
+  <data name="CrashDumpDisableFailed" xml:space="preserve"><value>ปิดใช้งานการเก็บ crash dump ไม่สำเร็จ</value></data>
   <data name="WindowSettingsControlTheme.Header" xml:space="preserve"><value>ธีมหน้าต่าง</value></data>
   <data name="MusicGalleryPageSongsTab.Content" xml:space="preserve"><value>เพลง</value></data>
   <data name="MusicGalleryPageAlbumsTab.Content" xml:space="preserve"><value>อัลบั้ม</value></data>
@@ -1354,6 +1364,7 @@
   <data name="ToastAppleMusicTokenSaved" xml:space="preserve"><value>บันทึกโทเค็น Apple Music แล้ว</value></data>
   <data name="ToastCacheCleared" xml:space="preserve"><value>ล้างแคชเนื้อเพลงและภาพปกอัลบั้มแล้ว</value></data>
   <data name="ToastDiagnosticsExported" xml:space="preserve"><value>ส่งออกข้อมูลวินิจฉัยแล้ว</value></data>
+  <data name="DiagnosticsExportingStatus" xml:space="preserve"><value>กำลังส่งออกข้อมูลวินิจฉัย</value></data>
   <data name="UnhandledExceptionToastTitle" xml:space="preserve"><value>ข้อผิดพลาดที่ไม่ได้จัดการในเธรด UI</value></data>
   <data name="UnhandledExceptionToastMessage" xml:space="preserve"><value>บันทึกรายละเอียดแล้ว คุณสามารถส่งออกข้อมูลวินิจฉัยได้ที่ การตั้งค่า → เกี่ยวกับ เพื่อรายงาน</value></data>
   <data name="ToastAlbumArtProvidersSynced" xml:space="preserve"><value>ซิงก์แหล่งปกอัลบั้มกับแหล่งเล่นทั้งหมดแล้ว</value></data>

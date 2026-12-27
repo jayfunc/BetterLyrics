@@ -997,8 +997,18 @@
   <data name="WindowSettingsControlNdiOutputUnavailable" xml:space="preserve"><value>لم يتم العثور على وقت تشغيل NDI®. ثبّت NDI Tools، أو ضع Processing.NDI.Lib.x64.dll بجوار التطبيق.</value></data>
   <data name="AboutControlNdiTrademark.Text" xml:space="preserve"><value>NDI® علامة تجارية مسجلة لشركة Vizrt NDI AB.</value></data>
   <data name="AboutControlDiagnostics.Header" xml:space="preserve"><value>التشخيص</value></data>
-  <data name="AboutControlDiagnostics.Description" xml:space="preserve"><value>يصدّر السجلات ومعلومات البيئة والتشغيل للمساعدة في الإبلاغ عن المشكلات. قد تحتوي الحزمة على أسماء الأغاني ومسارات الملفات.</value></data>
+  <data name="AboutControlDiagnostics.Description" xml:space="preserve"><value>يصدّر السجلات وسجلات أحداث Windows وتقارير أعطال WER ومعلومات GPU/برنامج التشغيل والإعدادات ومعلومات البيئة/التشغيل وأحدث تفريغات الأعطال للمساعدة في الإبلاغ عن المشكلات. قد تحتوي الحزمة على أسماء الأغاني ومسارات الملفات وتفاصيل الجهاز.</value></data>
   <data name="AboutControlExportDiagnostics.Content" xml:space="preserve"><value>تصدير التشخيص</value></data>
+  <data name="AboutControlCrashDumpWarningInfoBar.Title" xml:space="preserve"><value>يوصى بتمكين تفريغات الأعطال</value></data>
+  <data name="AboutControlCrashDumpWarningInfoBar.Message" xml:space="preserve"><value>عند التمكين، يحفظ Windows تلقائيًا تفريغًا عند تعطل BetterLyrics؛ وبدونه غالبًا يتعذر تشخيص الأعطال الأصلية. يتطلب صلاحيات المسؤول؛ قد يبلغ حجم التفريغ مئات الميغابايت. أعد إنتاج العطل ثم صدّر التشخيص مرة أخرى لإرفاقه.</value></data>
+  <data name="AboutControlCrashDumpEnabledInfoBar.Title" xml:space="preserve"><value>تفريغات الأعطال ممكّنة</value></data>
+  <data name="AboutControlCrashDumpEnabledInfoBar.Message" xml:space="preserve"><value>يحفظ Windows تلقائيًا تفريغًا عند تعطل BetterLyrics. أعد إنتاج العطل ثم صدّر التشخيص مرة أخرى لإرفاقه.</value></data>
+  <data name="AboutControlCrashDumpEnableButton.Content" xml:space="preserve"><value>تمكين تفريغات الأعطال</value></data>
+  <data name="AboutControlCrashDumpDisableButton.Content" xml:space="preserve"><value>تعطيل</value></data>
+  <data name="ToastCrashDumpEnabled" xml:space="preserve"><value>تم تمكين التقاط تفريغات الأعطال. أعد إنتاج العطل ثم صدّر التشخيص مرة أخرى.</value></data>
+  <data name="CrashDumpEnableFailed" xml:space="preserve"><value>فشل تمكين التقاط تفريغات الأعطال.</value></data>
+  <data name="ToastCrashDumpDisabled" xml:space="preserve"><value>تم تعطيل التقاط تفريغات الأعطال.</value></data>
+  <data name="CrashDumpDisableFailed" xml:space="preserve"><value>فشل تعطيل التقاط تفريغات الأعطال.</value></data>
   <data name="WindowSettingsControlTheme.Header" xml:space="preserve"><value>مظهر النافذة</value></data>
   <data name="MusicGalleryPageSongsTab.Content" xml:space="preserve"><value>الأغاني</value></data>
   <data name="MusicGalleryPageAlbumsTab.Content" xml:space="preserve"><value>الألبومات</value></data>
@@ -1354,6 +1364,7 @@
   <data name="ToastAppleMusicTokenSaved" xml:space="preserve"><value>تم حفظ رمز Apple Music</value></data>
   <data name="ToastCacheCleared" xml:space="preserve"><value>تم مسح ذاكرة تخزين كلمات الأغاني وصور الألبومات</value></data>
   <data name="ToastDiagnosticsExported" xml:space="preserve"><value>تم تصدير التشخيص</value></data>
+  <data name="DiagnosticsExportingStatus" xml:space="preserve"><value>جارٍ تصدير التشخيص</value></data>
   <data name="UnhandledExceptionToastTitle" xml:space="preserve"><value>خطأ غير مُعالَج في خيط واجهة المستخدم</value></data>
   <data name="UnhandledExceptionToastMessage" xml:space="preserve"><value>تم تسجيل التفاصيل في السجل. يمكنك تصدير التشخيص من الإعدادات ← حول للإبلاغ عنه.</value></data>
   <data name="ToastAlbumArtProvidersSynced" xml:space="preserve"><value>تمت مزامنة مصادر غلاف الألبوم مع جميع مصادر التشغيل</value></data>

@@ -997,8 +997,18 @@
   <data name="WindowSettingsControlNdiOutputUnavailable" xml:space="preserve"><value>NDI® ランタイムが見つかりません。NDI Tools をインストールするか、Processing.NDI.Lib.x64.dll をアプリと同じフォルダーに置いてください。</value></data>
   <data name="AboutControlNdiTrademark.Text" xml:space="preserve"><value>NDI® は Vizrt NDI AB の登録商標です。</value></data>
   <data name="AboutControlDiagnostics.Header" xml:space="preserve"><value>診断</value></data>
-  <data name="AboutControlDiagnostics.Description" xml:space="preserve"><value>問題の報告に役立つログ、環境情報、再生情報をエクスポートします。パッケージには曲名やファイル パスが含まれる場合があります。</value></data>
+  <data name="AboutControlDiagnostics.Description" xml:space="preserve"><value>問題の報告に役立つログ、Windows イベント ログ、WER クラッシュ レポート、GPU/ドライバー情報、設定、環境/再生情報、最近のクラッシュ ダンプをエクスポートします。パッケージには曲名、ファイル パス、デバイス情報が含まれる場合があります。</value></data>
   <data name="AboutControlExportDiagnostics.Content" xml:space="preserve"><value>診断をエクスポート</value></data>
+  <data name="AboutControlCrashDumpWarningInfoBar.Title" xml:space="preserve"><value>クラッシュ ダンプを有効にすることを推奨します</value></data>
+  <data name="AboutControlCrashDumpWarningInfoBar.Message" xml:space="preserve"><value>有効にすると、BetterLyrics のクラッシュ時に Windows がダンプを自動保存します。これがないとネイティブ クラッシュなどの原因を特定できない場合があります。管理者権限が必要で、ダンプは数百 MB になる場合があります。クラッシュを再現した後、診断を再エクスポートすると自動的に添付されます。</value></data>
+  <data name="AboutControlCrashDumpEnabledInfoBar.Title" xml:space="preserve"><value>クラッシュ ダンプが有効です</value></data>
+  <data name="AboutControlCrashDumpEnabledInfoBar.Message" xml:space="preserve"><value>BetterLyrics のクラッシュ時に Windows がダンプを自動保存します。クラッシュを再現した後、診断を再エクスポートすると自動的に添付されます。</value></data>
+  <data name="AboutControlCrashDumpEnableButton.Content" xml:space="preserve"><value>クラッシュ ダンプを有効にする</value></data>
+  <data name="AboutControlCrashDumpDisableButton.Content" xml:space="preserve"><value>無効にする</value></data>
+  <data name="ToastCrashDumpEnabled" xml:space="preserve"><value>クラッシュ ダンプを有効にしました。クラッシュを再現してから診断を再エクスポートしてください</value></data>
+  <data name="CrashDumpEnableFailed" xml:space="preserve"><value>クラッシュ ダンプの有効化に失敗しました</value></data>
+  <data name="ToastCrashDumpDisabled" xml:space="preserve"><value>クラッシュ ダンプを無効にしました</value></data>
+  <data name="CrashDumpDisableFailed" xml:space="preserve"><value>クラッシュ ダンプの無効化に失敗しました</value></data>
   <data name="WindowSettingsControlTheme.Header" xml:space="preserve"><value>ウィンドウのテーマ</value></data>
   <data name="MusicGalleryPageSongsTab.Content" xml:space="preserve"><value>曲</value></data>
   <data name="MusicGalleryPageAlbumsTab.Content" xml:space="preserve"><value>アルバム</value></data>
@@ -1354,6 +1364,7 @@
   <data name="ToastAppleMusicTokenSaved" xml:space="preserve"><value>Apple Music トークンを保存しました</value></data>
   <data name="ToastCacheCleared" xml:space="preserve"><value>歌詞とジャケットのキャッシュをクリアしました</value></data>
   <data name="ToastDiagnosticsExported" xml:space="preserve"><value>診断をエクスポートしました</value></data>
+  <data name="DiagnosticsExportingStatus" xml:space="preserve"><value>診断をエクスポート中</value></data>
   <data name="UnhandledExceptionToastTitle" xml:space="preserve"><value>UI スレッドで未処理のエラーが発生しました</value></data>
   <data name="UnhandledExceptionToastMessage" xml:space="preserve"><value>エラーの詳細はログに記録されました。設定 → バージョン情報 から診断をエクスポートして報告できます。</value></data>
   <data name="ToastAlbumArtProvidersSynced" xml:space="preserve"><value>アルバムアートのソースをすべての再生ソースに同期しました</value></data>

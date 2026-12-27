@@ -997,8 +997,18 @@
   <data name="WindowSettingsControlNdiOutputUnavailable" xml:space="preserve"><value>NDI® çalışma zamanı bulunamadı. NDI Tools'u yükleyin veya Processing.NDI.Lib.x64.dll dosyasını uygulamanın yanına koyun.</value></data>
   <data name="AboutControlNdiTrademark.Text" xml:space="preserve"><value>NDI® Vizrt NDI AB'nin tescilli ticari markasıdır.</value></data>
   <data name="AboutControlDiagnostics.Header" xml:space="preserve"><value>Tanılama</value></data>
-  <data name="AboutControlDiagnostics.Description" xml:space="preserve"><value>Sorun bildirmeye yardımcı olmak için günlükleri, ortam ve oynatma bilgilerini dışa aktarır. Paket şarkı adları ve dosya yolları içerebilir.</value></data>
+  <data name="AboutControlDiagnostics.Description" xml:space="preserve"><value>Sorunları bildirmeye yardımcı olmak için günlükleri, Windows olay günlüklerini, WER kilitlenme raporlarını, GPU/sürücü bilgilerini, ayarları, ortam/oynatma bilgilerini ve son kilitlenme dökümlerini dışa aktarır. Paket şarkı adları, dosya yolları ve cihaz ayrıntıları içerebilir.</value></data>
   <data name="AboutControlExportDiagnostics.Content" xml:space="preserve"><value>Tanılamayı dışa aktar</value></data>
+  <data name="AboutControlCrashDumpWarningInfoBar.Title" xml:space="preserve"><value>Kilitlenme dökümleri önerilir</value></data>
+  <data name="AboutControlCrashDumpWarningInfoBar.Message" xml:space="preserve"><value>Etkinleştirildiğinde Windows, BetterLyrics çöktüğünde bir dökümü otomatik kaydeder; bu olmadan yerel çökmeler genellikle teşhis edilemez. Yönetici izni gerekir; döküm yüzlerce MB olabilir. Çöküşü yeniden oluşturup tanılamayı tekrar dışa aktarın.</value></data>
+  <data name="AboutControlCrashDumpEnabledInfoBar.Title" xml:space="preserve"><value>Kilitlenme dökümleri etkin</value></data>
+  <data name="AboutControlCrashDumpEnabledInfoBar.Message" xml:space="preserve"><value>Windows, BetterLyrics çöktüğünde bir dökümü otomatik kaydeder. Çöküşü yeniden oluşturup tanılamayı tekrar dışa aktarın.</value></data>
+  <data name="AboutControlCrashDumpEnableButton.Content" xml:space="preserve"><value>Kilitlenme dökümlerini etkinleştir</value></data>
+  <data name="AboutControlCrashDumpDisableButton.Content" xml:space="preserve"><value>Devre dışı bırak</value></data>
+  <data name="ToastCrashDumpEnabled" xml:space="preserve"><value>Kilitlenme dökümü yakalama etkinleştirildi. Çöküşü yeniden oluşturup tanılamayı tekrar dışa aktarın.</value></data>
+  <data name="CrashDumpEnableFailed" xml:space="preserve"><value>Kilitlenme dökümü yakalama etkinleştirilemedi.</value></data>
+  <data name="ToastCrashDumpDisabled" xml:space="preserve"><value>Kilitlenme dökümü yakalama devre dışı bırakıldı.</value></data>
+  <data name="CrashDumpDisableFailed" xml:space="preserve"><value>Kilitlenme dökümü yakalama devre dışı bırakılamadı.</value></data>
   <data name="WindowSettingsControlTheme.Header" xml:space="preserve"><value>Pencere teması</value></data>
   <data name="MusicGalleryPageSongsTab.Content" xml:space="preserve"><value>Şarkılar</value></data>
   <data name="MusicGalleryPageAlbumsTab.Content" xml:space="preserve"><value>Albümler</value></data>
@@ -1354,6 +1364,7 @@
   <data name="ToastAppleMusicTokenSaved" xml:space="preserve"><value>Apple Music belirteci kaydedildi</value></data>
   <data name="ToastCacheCleared" xml:space="preserve"><value>Şarkı sözü ve albüm kapağı önbelleği temizlendi</value></data>
   <data name="ToastDiagnosticsExported" xml:space="preserve"><value>Tanılama dışa aktarıldı</value></data>
+  <data name="DiagnosticsExportingStatus" xml:space="preserve"><value>Tanılama dışa aktarılıyor</value></data>
   <data name="UnhandledExceptionToastTitle" xml:space="preserve"><value>UI iş parçacığında işlenmeyen hata</value></data>
   <data name="UnhandledExceptionToastMessage" xml:space="preserve"><value>Ayrıntılar günlüğe kaydedildi. Bildirmek için Ayarlar → Hakkında bölümünden tanılamayı dışa aktarabilirsiniz.</value></data>
   <data name="ToastAlbumArtProvidersSynced" xml:space="preserve"><value>Albüm kapağı kaynakları tüm oynatma kaynaklarıyla eşitlendi</value></data>

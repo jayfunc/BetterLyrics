@@ -63,6 +63,22 @@ public sealed partial class AboutControl : BaseUserControl
         Microsoft.UI.Xaml.Media.CompositionTarget.Rendering -= CompositionTarget_Rendering;
     }
 
+    private async void CrashDumpActionButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is not Button { Tag: string tag } button) return;
+        var enabled = string.Equals(tag, "enable", StringComparison.Ordinal);
+
+        button.IsEnabled = false;
+        try
+        {
+            await ViewModel.SetCrashDumpCollectionEnabledAsync(enabled);
+        }
+        finally
+        {
+            button.IsEnabled = true;
+        }
+    }
+
     private async void OpenSourceLicensesButton_Click(object sender, RoutedEventArgs e)
     {
         var document = TryLoadThirdPartyNotices();

@@ -32,6 +32,7 @@ public partial class AboutControlViewModel : ObservableObject, ITransientViewMod
     private readonly IAssetReaderProvider _assetReaderProvider;
     private readonly ILauncherProvider _launcherProvider;
     private readonly IFilePickerProvider _filePickerProvider;
+    private readonly ISystemDiagnosticsProvider _systemDiagnosticsProvider;
     private readonly IDatabaseService _databaseService;
     private readonly IGsmtcService _gsmtcService;
     private readonly IMonitorProvider _monitorProvider;
@@ -41,6 +42,10 @@ public partial class AboutControlViewModel : ObservableObject, ITransientViewMod
 
     [ObservableProperty] public partial IAppUpdateService AppUpdateService { get; set; }
     [ObservableProperty] public partial AppSettings AppSettings { get; set; }
+    [ObservableProperty] public partial bool IsCrashDumpCollectionEnabled { get; set; }
+    [ObservableProperty] public partial bool IsExportingDiagnostics { get; set; }
+    [ObservableProperty] public partial double DiagnosticsExportProgress { get; set; }
+    [ObservableProperty] public partial string DiagnosticsExportStatusText { get; set; } = string.Empty;
 
     public ObservableCollection<Contributor> Contributors { get; set; } = new();
     public ObservableCollection<Donor> Donors { get; set; } = new();
@@ -52,7 +57,8 @@ public partial class AboutControlViewModel : ObservableObject, ITransientViewMod
         IAppUpdateService appUpdateService, ILocalizationService localizationService,
         IGlobalToastProvider globalToastProvider, IWindowManagerProvider windowManagerProvider,
         IAssetReaderProvider assetReaderProvider, ILauncherProvider launcherProvider,
-        IFilePickerProvider filePickerProvider, IDatabaseService databaseService,
+        IFilePickerProvider filePickerProvider, ISystemDiagnosticsProvider systemDiagnosticsProvider,
+        IDatabaseService databaseService,
         IGsmtcService gsmtcService, IMonitorProvider monitorProvider,
         ILyricsOffsetService lyricsOffsetService, INdiOutputProvider ndiOutputProvider,
         ILogger<AboutControlViewModel> logger)
@@ -65,6 +71,7 @@ public partial class AboutControlViewModel : ObservableObject, ITransientViewMod
         _assetReaderProvider = assetReaderProvider;
         _launcherProvider = launcherProvider;
         _filePickerProvider = filePickerProvider;
+        _systemDiagnosticsProvider = systemDiagnosticsProvider;
         _databaseService = databaseService;
         _gsmtcService = gsmtcService;
         _monitorProvider = monitorProvider;
@@ -73,10 +80,24 @@ public partial class AboutControlViewModel : ObservableObject, ITransientViewMod
         _logger = logger;
 
         AppUpdateService = appUpdateService;
+        IsCrashDumpCollectionEnabled = _systemDiagnosticsProvider.IsCrashDumpCollectionEnabled;
 
         AppSettings = _settingsService.AppSettings;
         _ = LoadContributorsAsync();
         _ = LoadDonorsAsync();
+    }
+
+    public async Task<bool> SetCrashDumpCollectionEnabledAsync(bool enabled)
+    {
+        var success = await _systemDiagnosticsProvider.SetCrashDumpCollectionEnabledAsync(enabled);
+        IsCrashDumpCollectionEnabled = _systemDiagnosticsProvider.IsCrashDumpCollectionEnabled;
+        _globalToastProvider.Show(
+            success
+                ? (enabled ? "ToastCrashDumpEnabled" : "ToastCrashDumpDisabled")
+                : (enabled ? "CrashDumpEnableFailed" : "CrashDumpDisableFailed"),
+            null,
+            success ? MessageSeverity.Success : MessageSeverity.Warning);
+        return success;
     }
 
     private async Task LoadContributorsAsync()
@@ -299,7 +320,40 @@ public partial class AboutControlViewModel : ObservableObject, ITransientViewMod
             if (filePath == null) return;
 
             var diagnostics = BuildDiagnosticsSummary();
-            await Task.Run(() => AppDiagnosticsHelper.CreateArchive(filePath, PathHelper.LogDirectory, diagnostics));
+            var statusPrefix = _localizationService.GetLocalizedString("DiagnosticsExportingStatus");
+
+            void UpdateProgress(double percent)
+            {
+                if (!IsExportingDiagnostics) return;
+                DiagnosticsExportProgress = Math.Clamp(percent, 0, 100);
+                DiagnosticsExportStatusText = $"{statusPrefix} {DiagnosticsExportProgress:0}%";
+            }
+
+            IsExportingDiagnostics = true;
+            DiagnosticsExportProgress = 0;
+            DiagnosticsExportStatusText = $"{statusPrefix} 0%";
+            try
+            {
+                var progress = new Progress<DiagnosticsArchiveProgress>(p =>
+                {
+                    var percent = p.TotalBytes > 0
+                        ? (double)p.BytesProcessed / p.TotalBytes * 100
+                        : 100;
+                    UpdateProgress(percent);
+                });
+
+                await Task.Run(() =>
+                {
+                    var systemDiagnostics = _systemDiagnosticsProvider.Collect();
+                    var allDiagnostics = diagnostics.Concat(systemDiagnostics.SummaryLines).ToList();
+                    AppDiagnosticsHelper.CreateArchive(filePath, PathHelper.LogDirectory, allDiagnostics,
+                        systemDiagnostics.TextEntries, systemDiagnostics.Attachments, progress);
+                });
+            }
+            finally
+            {
+                IsExportingDiagnostics = false;
+            }
 
             _globalToastProvider.Show("ToastDiagnosticsExported", null, MessageSeverity.Success);
         }

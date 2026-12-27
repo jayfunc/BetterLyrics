@@ -997,8 +997,18 @@
   <data name="WindowSettingsControlNdiOutputUnavailable" xml:space="preserve"><value>NDI® रनटाइम नहीं मिला। NDI Tools इंस्टॉल करें, या Processing.NDI.Lib.x64.dll को ऐप के फ़ोल्डर में रखें।</value></data>
   <data name="AboutControlNdiTrademark.Text" xml:space="preserve"><value>NDI® Vizrt NDI AB का पंजीकृत ट्रेडमार्क है।</value></data>
   <data name="AboutControlDiagnostics.Header" xml:space="preserve"><value>निदान</value></data>
-  <data name="AboutControlDiagnostics.Description" xml:space="preserve"><value>समस्या की रिपोर्ट करने में मदद के लिए लॉग, वातावरण और प्लेबैक जानकारी निर्यात करें। पैकेज में गीत के नाम और फ़ाइल पथ हो सकते हैं।</value></data>
+  <data name="AboutControlDiagnostics.Description" xml:space="preserve"><value>समस्या की रिपोर्ट करने में मदद के लिए लॉग, Windows इवेंट लॉग, WER क्रैश रिपोर्ट, GPU/ड्राइवर जानकारी, सेटिंग्स, परिवेश/प्लेबैक जानकारी और नवीनतम क्रैश डंप निर्यात करता है। पैकेज में गाने के शीर्षक, फ़ाइल पथ और डिवाइस विवरण हो सकते हैं।</value></data>
   <data name="AboutControlExportDiagnostics.Content" xml:space="preserve"><value>निदान निर्यात करें</value></data>
+  <data name="AboutControlCrashDumpWarningInfoBar.Title" xml:space="preserve"><value>क्रैश डंप सक्षम करने की सलाह</value></data>
+  <data name="AboutControlCrashDumpWarningInfoBar.Message" xml:space="preserve"><value>सक्षम होने पर BetterLyrics के क्रैश होने पर Windows स्वतः डंप सहेजता है; इसके बिना नेटिव क्रैश का कारण अक्सर पता नहीं चल पाता। व्यवस्थापक अनुमति आवश्यक; डंप सैकड़ों MB का हो सकता है। डंप संलग्न करने के लिए क्रैश दोहराएँ और फिर निदान दोबारा निर्यात करें।</value></data>
+  <data name="AboutControlCrashDumpEnabledInfoBar.Title" xml:space="preserve"><value>क्रैश डंप सक्षम हैं</value></data>
+  <data name="AboutControlCrashDumpEnabledInfoBar.Message" xml:space="preserve"><value>BetterLyrics के क्रैश होने पर Windows स्वतः डंप सहेजता है। क्रैश दोहराएँ और डंप संलग्न करने के लिए निदान दोबारा निर्यात करें।</value></data>
+  <data name="AboutControlCrashDumpEnableButton.Content" xml:space="preserve"><value>क्रैश डंप सक्षम करें</value></data>
+  <data name="AboutControlCrashDumpDisableButton.Content" xml:space="preserve"><value>अक्षम करें</value></data>
+  <data name="ToastCrashDumpEnabled" xml:space="preserve"><value>क्रैश डंप कैप्चर सक्षम हो गया। क्रैश दोहराएँ, फिर निदान दोबारा निर्यात करें।</value></data>
+  <data name="CrashDumpEnableFailed" xml:space="preserve"><value>क्रैश डंप कैप्चर सक्षम नहीं किया जा सका।</value></data>
+  <data name="ToastCrashDumpDisabled" xml:space="preserve"><value>क्रैश डंप कैप्चर अक्षम कर दिया गया।</value></data>
+  <data name="CrashDumpDisableFailed" xml:space="preserve"><value>क्रैश डंप कैप्चर अक्षम नहीं किया जा सका।</value></data>
   <data name="WindowSettingsControlTheme.Header" xml:space="preserve"><value>विंडो थीम</value></data>
   <data name="MusicGalleryPageSongsTab.Content" xml:space="preserve"><value>गाने</value></data>
   <data name="MusicGalleryPageAlbumsTab.Content" xml:space="preserve"><value>एल्बम</value></data>
@@ -1354,6 +1364,7 @@
   <data name="ToastAppleMusicTokenSaved" xml:space="preserve"><value>Apple Music टोकन सहेजा गया</value></data>
   <data name="ToastCacheCleared" xml:space="preserve"><value>गीत और एल्बम आर्ट कैश साफ़ किया गया</value></data>
   <data name="ToastDiagnosticsExported" xml:space="preserve"><value>निदान निर्यात हो गया</value></data>
+  <data name="DiagnosticsExportingStatus" xml:space="preserve"><value>निदान निर्यात हो रहा है</value></data>
   <data name="UnhandledExceptionToastTitle" xml:space="preserve"><value>UI थ्रेड में न संभाली गई त्रुटि</value></data>
   <data name="UnhandledExceptionToastMessage" xml:space="preserve"><value>विवरण लॉग में दर्ज कर दिए गए हैं। इसकी रिपोर्ट करने के लिए सेटिंग्स → परिचय से निदान निर्यात करें।</value></data>
   <data name="ToastAlbumArtProvidersSynced" xml:space="preserve"><value>एल्बम कवर स्रोत सभी प्लेबैक स्रोतों के साथ सिंक किए गए</value></data>

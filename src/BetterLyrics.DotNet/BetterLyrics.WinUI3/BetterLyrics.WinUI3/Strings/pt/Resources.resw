@@ -997,8 +997,18 @@
   <data name="WindowSettingsControlNdiOutputUnavailable" xml:space="preserve"><value>O runtime do NDI® não foi encontrado. Instale o NDI Tools ou coloque Processing.NDI.Lib.x64.dll ao lado do aplicativo.</value></data>
   <data name="AboutControlNdiTrademark.Text" xml:space="preserve"><value>NDI® é uma marca registrada da Vizrt NDI AB.</value></data>
   <data name="AboutControlDiagnostics.Header" xml:space="preserve"><value>Diagnóstico</value></data>
-  <data name="AboutControlDiagnostics.Description" xml:space="preserve"><value>Exporta registos, informações do ambiente e de reprodução para ajudar a reportar problemas. O pacote pode conter títulos de músicas e caminhos de ficheiros.</value></data>
+  <data name="AboutControlDiagnostics.Description" xml:space="preserve"><value>Exporta logs, logs de eventos do Windows, relatórios de falha do WER, informações de GPU/driver, configurações, informações de ambiente/reprodução e despejos de falhas recentes para ajudar a relatar problemas. O pacote pode conter títulos de músicas, caminhos de arquivos e detalhes do dispositivo.</value></data>
   <data name="AboutControlExportDiagnostics.Content" xml:space="preserve"><value>Exportar diagnóstico</value></data>
+  <data name="AboutControlCrashDumpWarningInfoBar.Title" xml:space="preserve"><value>Despejos de falhas recomendados</value></data>
+  <data name="AboutControlCrashDumpWarningInfoBar.Message" xml:space="preserve"><value>Quando ativado, o Windows salva automaticamente um despejo se o BetterLyrics travar; sem ele, falhas nativas geralmente não podem ser diagnosticadas. Requer permissões de administrador; o despejo pode ter centenas de MB. Reproduza a falha e exporte o diagnóstico novamente para anexá-lo.</value></data>
+  <data name="AboutControlCrashDumpEnabledInfoBar.Title" xml:space="preserve"><value>Despejos de falhas ativados</value></data>
+  <data name="AboutControlCrashDumpEnabledInfoBar.Message" xml:space="preserve"><value>O Windows salva automaticamente um despejo se o BetterLyrics travar. Reproduza a falha e exporte o diagnóstico novamente para anexá-lo.</value></data>
+  <data name="AboutControlCrashDumpEnableButton.Content" xml:space="preserve"><value>Ativar despejos de falhas</value></data>
+  <data name="AboutControlCrashDumpDisableButton.Content" xml:space="preserve"><value>Desativar</value></data>
+  <data name="ToastCrashDumpEnabled" xml:space="preserve"><value>Captura de despejo de falhas ativada. Reproduza a falha e exporte o diagnóstico novamente.</value></data>
+  <data name="CrashDumpEnableFailed" xml:space="preserve"><value>Falha ao ativar a captura de despejo de falhas.</value></data>
+  <data name="ToastCrashDumpDisabled" xml:space="preserve"><value>Captura de despejo de falhas desativada.</value></data>
+  <data name="CrashDumpDisableFailed" xml:space="preserve"><value>Falha ao desativar a captura de despejo de falhas.</value></data>
   <data name="WindowSettingsControlTheme.Header" xml:space="preserve"><value>Tema da janela</value></data>
   <data name="MusicGalleryPageSongsTab.Content" xml:space="preserve"><value>Músicas</value></data>
   <data name="MusicGalleryPageAlbumsTab.Content" xml:space="preserve"><value>Álbuns</value></data>
@@ -1354,6 +1364,7 @@
   <data name="ToastAppleMusicTokenSaved" xml:space="preserve"><value>Token do Apple Music salvo</value></data>
   <data name="ToastCacheCleared" xml:space="preserve"><value>Cache de letras e capas limpa</value></data>
   <data name="ToastDiagnosticsExported" xml:space="preserve"><value>Diagnóstico exportado</value></data>
+  <data name="DiagnosticsExportingStatus" xml:space="preserve"><value>Exportando diagnóstico</value></data>
   <data name="UnhandledExceptionToastTitle" xml:space="preserve"><value>Erro não tratado no thread de interface</value></data>
   <data name="UnhandledExceptionToastMessage" xml:space="preserve"><value>Os detalhes foram registados. Pode exportar um diagnóstico em Definições → Sobre para reportá-lo.</value></data>
   <data name="ToastAlbumArtProvidersSynced" xml:space="preserve"><value>Origens de arte do álbum sincronizadas com todas as origens de reprodução</value></data>

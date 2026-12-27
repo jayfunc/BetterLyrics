@@ -997,8 +997,18 @@
   <data name="WindowSettingsControlNdiOutputUnavailable" xml:space="preserve"><value>No se encontró el runtime de NDI®. Instala NDI Tools o coloca Processing.NDI.Lib.x64.dll junto a la aplicación.</value></data>
   <data name="AboutControlNdiTrademark.Text" xml:space="preserve"><value>NDI® es una marca registrada de Vizrt NDI AB.</value></data>
   <data name="AboutControlDiagnostics.Header" xml:space="preserve"><value>Diagnóstico</value></data>
-  <data name="AboutControlDiagnostics.Description" xml:space="preserve"><value>Exporta registros, información del entorno y de reproducción para ayudar a informar de problemas. El paquete puede contener títulos de canciones y rutas de archivos.</value></data>
+  <data name="AboutControlDiagnostics.Description" xml:space="preserve"><value>Exporta registros, registros de eventos de Windows, informes de errores WER, información de GPU/controlador, configuración, información de entorno/reproducción y volcados de errores recientes para ayudar a informar problemas. El paquete puede contener títulos de canciones, rutas de archivos y detalles del dispositivo.</value></data>
   <data name="AboutControlExportDiagnostics.Content" xml:space="preserve"><value>Exportar diagnóstico</value></data>
+  <data name="AboutControlCrashDumpWarningInfoBar.Title" xml:space="preserve"><value>Se recomiendan volcados de errores</value></data>
+  <data name="AboutControlCrashDumpWarningInfoBar.Message" xml:space="preserve"><value>Al activarlo, Windows guarda automáticamente un volcado si BetterLyrics se bloquea; sin él, los bloqueos nativos suelen ser imposibles de diagnosticar. Requiere permisos de administrador; el volcado puede ocupar cientos de MB. Reproduce el bloqueo y vuelve a exportar el diagnóstico para adjuntarlo.</value></data>
+  <data name="AboutControlCrashDumpEnabledInfoBar.Title" xml:space="preserve"><value>Volcados de errores activados</value></data>
+  <data name="AboutControlCrashDumpEnabledInfoBar.Message" xml:space="preserve"><value>Windows guarda automáticamente un volcado si BetterLyrics se bloquea. Reproduce el bloqueo y vuelve a exportar el diagnóstico para adjuntarlo.</value></data>
+  <data name="AboutControlCrashDumpEnableButton.Content" xml:space="preserve"><value>Activar volcados de errores</value></data>
+  <data name="AboutControlCrashDumpDisableButton.Content" xml:space="preserve"><value>Desactivar</value></data>
+  <data name="ToastCrashDumpEnabled" xml:space="preserve"><value>Captura de volcados de errores activada. Reproduce el bloqueo y vuelve a exportar el diagnóstico.</value></data>
+  <data name="CrashDumpEnableFailed" xml:space="preserve"><value>No se pudo activar la captura de volcados de errores.</value></data>
+  <data name="ToastCrashDumpDisabled" xml:space="preserve"><value>Captura de volcados de errores desactivada.</value></data>
+  <data name="CrashDumpDisableFailed" xml:space="preserve"><value>No se pudo desactivar la captura de volcados de errores.</value></data>
   <data name="WindowSettingsControlTheme.Header" xml:space="preserve"><value>Tema de la ventana</value></data>
   <data name="MusicGalleryPageSongsTab.Content" xml:space="preserve"><value>Canciones</value></data>
   <data name="MusicGalleryPageAlbumsTab.Content" xml:space="preserve"><value>Álbumes</value></data>
@@ -1354,6 +1364,7 @@
   <data name="ToastAppleMusicTokenSaved" xml:space="preserve"><value>Token de Apple Music guardado</value></data>
   <data name="ToastCacheCleared" xml:space="preserve"><value>Caché de letras y carátulas borrada</value></data>
   <data name="ToastDiagnosticsExported" xml:space="preserve"><value>Diagnóstico exportado</value></data>
+  <data name="DiagnosticsExportingStatus" xml:space="preserve"><value>Exportando diagnóstico</value></data>
   <data name="UnhandledExceptionToastTitle" xml:space="preserve"><value>Error no controlado en el hilo de interfaz</value></data>
   <data name="UnhandledExceptionToastMessage" xml:space="preserve"><value>Los detalles se han registrado. Puedes exportar un diagnóstico desde Configuración → Acerca de para informar del problema.</value></data>
   <data name="ToastAlbumArtProvidersSynced" xml:space="preserve"><value>Orígenes de portada del álbum sincronizados con todos los orígenes de reproducción</value></data>

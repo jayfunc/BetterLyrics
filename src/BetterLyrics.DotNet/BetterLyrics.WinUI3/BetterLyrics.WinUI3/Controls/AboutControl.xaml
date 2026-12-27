@@ -130,9 +130,6 @@
                         </StackPanel>
                         <controls:SettingsExpander.Items>
                             <controls:SettingsCard Description="{x:Bind ViewModel.AppSettings.GeneralSettings.LastAppUpateCheckDateTime.ToString(), Mode=OneWay}" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE895;}">
-                                <controls:SettingsCard.Header>
-                                    <TextBlock x:Uid="AboutControlLastCheckTime" />
-                                </controls:SettingsCard.Header>
                                 <Button
                                     x:Name="CheckUpdateButton"
                                     x:Uid="AboutControlCheckUpdate"
@@ -143,12 +140,16 @@
                             <Grid>
                                 <InfoBar
                                     x:Uid="AboutControlUpToDate"
+                                    BorderThickness="0"
+                                    CornerRadius="0"
                                     IsClosable="False"
                                     IsOpen="True"
                                     Severity="Success"
                                     Visibility="{x:Bind ViewModel.AppUpdateService.AppUpdateStatus, Mode=OneWay, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=0}" />
                                 <InfoBar
                                     x:Uid="AppUpdateAvailable"
+                                    BorderThickness="0"
+                                    CornerRadius="0"
                                     IsClosable="False"
                                     IsOpen="True"
                                     Severity="Warning"
@@ -160,13 +161,14 @@
                                 </InfoBar>
                                 <InfoBar
                                     x:Uid="AboutControlCheckUpdateError"
+                                    BorderThickness="0"
+                                    CornerRadius="0"
                                     IsClosable="False"
                                     IsOpen="True"
                                     Severity="Error"
                                     Visibility="{x:Bind ViewModel.AppUpdateService.AppUpdateStatus, Mode=OneWay, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=2}" />
                                 <ProgressBar
-                                    Margin="0,2,0,0"
-                                    VerticalAlignment="Top"
+                                    VerticalAlignment="Bottom"
                                     IsIndeterminate="True"
                                     Visibility="{Binding IsEnabled, ElementName=CheckUpdateButton, Mode=OneWay, Converter={StaticResource BoolNegationToVisibilityConverter}}" />
                             </Grid>
@@ -273,9 +275,62 @@
                         </controls:SettingsExpander.Items>
                     </controls:SettingsExpander>
 
-                    <controls:SettingsCard x:Uid="AboutControlDiagnostics" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE9D9;}">
+                    <controls:SettingsExpander
+                        x:Uid="AboutControlDiagnostics"
+                        HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons},
+                                                 Glyph=&#xE9D9;}"
+                        IsExpanded="True">
                         <Button x:Uid="AboutControlExportDiagnostics" Command="{x:Bind ViewModel.ExportDiagnosticsCommand}" />
-                    </controls:SettingsCard>
+                        <controls:SettingsExpander.ItemsHeader>
+                            <StackPanel>
+                                <InfoBar
+                                    x:Uid="AboutControlCrashDumpWarningInfoBar"
+                                    BorderThickness="0"
+                                    CornerRadius="0"
+                                    IsClosable="False"
+                                    IsOpen="True"
+                                    Severity="Warning"
+                                    Visibility="{x:Bind ViewModel.IsCrashDumpCollectionEnabled, Mode=OneWay, Converter={StaticResource BoolNegationToVisibilityConverter}}">
+                                    <InfoBar.ActionButton>
+                                        <Button
+                                            x:Name="EnableCrashDumpButton"
+                                            x:Uid="AboutControlCrashDumpEnableButton"
+                                            Click="CrashDumpActionButton_Click"
+                                            Tag="enable" />
+                                    </InfoBar.ActionButton>
+                                </InfoBar>
+                                <InfoBar
+                                    x:Uid="AboutControlCrashDumpEnabledInfoBar"
+                                    BorderThickness="0"
+                                    CornerRadius="0"
+                                    IsClosable="False"
+                                    IsOpen="True"
+                                    Severity="Success"
+                                    Visibility="{x:Bind ViewModel.IsCrashDumpCollectionEnabled, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <InfoBar.ActionButton>
+                                        <Button
+                                            x:Name="DisableCrashDumpButton"
+                                            x:Uid="AboutControlCrashDumpDisableButton"
+                                            Click="CrashDumpActionButton_Click"
+                                            Tag="disable" />
+                                    </InfoBar.ActionButton>
+                                </InfoBar>
+                                <Grid Visibility="{x:Bind ViewModel.IsExportingDiagnostics, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <InfoBar
+                                        BorderThickness="0"
+                                        CornerRadius="0"
+                                        IsClosable="False"
+                                        IsOpen="True"
+                                        Message="{x:Bind ViewModel.DiagnosticsExportStatusText, Mode=OneWay}"
+                                        Severity="Informational" />
+                                    <ProgressBar
+                                        VerticalAlignment="Bottom"
+                                        Maximum="100"
+                                        Value="{x:Bind ViewModel.DiagnosticsExportProgress, Mode=OneWay}" />
+                                </Grid>
+                            </StackPanel>
+                        </controls:SettingsExpander.ItemsHeader>
+                    </controls:SettingsExpander>
 
                     <controls:SettingsCard x:Uid="SettingsPageSettings" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE713;}">
                         <Button x:Uid="SettingsPageOpenFolderButton" Command="{x:Bind ViewModel.OpenSettingsFolderCommand}" />

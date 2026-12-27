@@ -997,8 +997,18 @@
   <data name="WindowSettingsControlNdiOutputUnavailable" xml:space="preserve"><value>Runtime NDI® tidak ditemui. Pasang NDI Tools, atau letakkan Processing.NDI.Lib.x64.dll di sebelah aplikasi.</value></data>
   <data name="AboutControlNdiTrademark.Text" xml:space="preserve"><value>NDI® ialah tanda dagangan berdaftar Vizrt NDI AB.</value></data>
   <data name="AboutControlDiagnostics.Header" xml:space="preserve"><value>Diagnostik</value></data>
-  <data name="AboutControlDiagnostics.Description" xml:space="preserve"><value>Eksport log, maklumat persekitaran dan maklumat main balik untuk membantu melaporkan masalah. Pakej mungkin mengandungi tajuk lagu dan laluan fail.</value></data>
+  <data name="AboutControlDiagnostics.Description" xml:space="preserve"><value>Mengeksport log, log peristiwa Windows, laporan ranap WER, maklumat GPU/pemacu, tetapan, maklumat persekitaran/main balik dan dump ranap terkini untuk membantu melaporkan masalah. Pakej mungkin mengandungi tajuk lagu, laluan fail dan butiran peranti.</value></data>
   <data name="AboutControlExportDiagnostics.Content" xml:space="preserve"><value>Eksport diagnostik</value></data>
+  <data name="AboutControlCrashDumpWarningInfoBar.Title" xml:space="preserve"><value>Dump ranap disyorkan</value></data>
+  <data name="AboutControlCrashDumpWarningInfoBar.Message" xml:space="preserve"><value>Jika didayakan, Windows menyimpan dump secara automatik apabila BetterLyrics ranap; tanpanya, ranap asli selalunya tidak dapat didiagnosis. Memerlukan kebenaran pentadbir; dump boleh bersaiz ratusan MB. Hasilkan semula ranap kemudian eksport diagnostik semula untuk melampirkannya.</value></data>
+  <data name="AboutControlCrashDumpEnabledInfoBar.Title" xml:space="preserve"><value>Dump ranap didayakan</value></data>
+  <data name="AboutControlCrashDumpEnabledInfoBar.Message" xml:space="preserve"><value>Windows menyimpan dump secara automatik apabila BetterLyrics ranap. Hasilkan semula ranap kemudian eksport diagnostik semula untuk melampirkannya.</value></data>
+  <data name="AboutControlCrashDumpEnableButton.Content" xml:space="preserve"><value>Dayakan dump ranap</value></data>
+  <data name="AboutControlCrashDumpDisableButton.Content" xml:space="preserve"><value>Nyahdayakan</value></data>
+  <data name="ToastCrashDumpEnabled" xml:space="preserve"><value>Rakaman dump ranap didayakan. Hasilkan semula ranap, kemudian eksport diagnostik semula.</value></data>
+  <data name="CrashDumpEnableFailed" xml:space="preserve"><value>Gagal mendayakan rakaman dump ranap.</value></data>
+  <data name="ToastCrashDumpDisabled" xml:space="preserve"><value>Rakaman dump ranap dinyahdayakan.</value></data>
+  <data name="CrashDumpDisableFailed" xml:space="preserve"><value>Gagal menyahdayakan rakaman dump ranap.</value></data>
   <data name="WindowSettingsControlTheme.Header" xml:space="preserve"><value>Tema tetingkap</value></data>
   <data name="MusicGalleryPageSongsTab.Content" xml:space="preserve"><value>Lagu</value></data>
   <data name="MusicGalleryPageAlbumsTab.Content" xml:space="preserve"><value>Album</value></data>
@@ -1354,6 +1364,7 @@
   <data name="ToastAppleMusicTokenSaved" xml:space="preserve"><value>Token Apple Music disimpan</value></data>
   <data name="ToastCacheCleared" xml:space="preserve"><value>Cache lirik dan sampul album dikosongkan</value></data>
   <data name="ToastDiagnosticsExported" xml:space="preserve"><value>Diagnostik dieksport</value></data>
+  <data name="DiagnosticsExportingStatus" xml:space="preserve"><value>Mengeksport diagnostik</value></data>
   <data name="UnhandledExceptionToastTitle" xml:space="preserve"><value>Ralat tidak ditangani pada thread UI</value></data>
   <data name="UnhandledExceptionToastMessage" xml:space="preserve"><value>Butirannya telah direkodkan. Anda boleh mengeksport diagnostik daripada Tetapan → Perihal untuk melaporkannya.</value></data>
   <data name="ToastAlbumArtProvidersSynced" xml:space="preserve"><value>Sumber seni album disegerakkan ke semua sumber main balik</value></data>

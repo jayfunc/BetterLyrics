@@ -997,8 +997,18 @@
   <data name="WindowSettingsControlNdiOutputUnavailable" xml:space="preserve"><value>Le runtime NDI® est introuvable. Installez NDI Tools ou placez Processing.NDI.Lib.x64.dll à côté de l'application.</value></data>
   <data name="AboutControlNdiTrademark.Text" xml:space="preserve"><value>NDI® est une marque déposée de Vizrt NDI AB.</value></data>
   <data name="AboutControlDiagnostics.Header" xml:space="preserve"><value>Diagnostic</value></data>
-  <data name="AboutControlDiagnostics.Description" xml:space="preserve"><value>Exporte les journaux, les informations d’environnement et de lecture pour aider à signaler un problème. L’archive peut contenir des titres de morceaux et des chemins de fichiers.</value></data>
+  <data name="AboutControlDiagnostics.Description" xml:space="preserve"><value>Exporte les journaux, les journaux d’événements Windows, les rapports d’incident WER, les informations GPU/pilote, les paramètres, les informations d’environnement/lecture et les derniers vidages sur incident pour faciliter le signalement des problèmes. Le paquet peut contenir des titres de morceaux, des chemins de fichiers et des détails d’appareil.</value></data>
   <data name="AboutControlExportDiagnostics.Content" xml:space="preserve"><value>Exporter le diagnostic</value></data>
+  <data name="AboutControlCrashDumpWarningInfoBar.Title" xml:space="preserve"><value>Vidages sur incident recommandés</value></data>
+  <data name="AboutControlCrashDumpWarningInfoBar.Message" xml:space="preserve"><value>Une fois activé, Windows enregistre automatiquement un vidage si BetterLyrics plante ; sans cela, les plantages natifs sont souvent impossibles à diagnostiquer. Droits administrateur requis ; le vidage peut peser plusieurs centaines de Mo. Reproduisez le plantage puis exportez à nouveau le diagnostic pour l’ajouter.</value></data>
+  <data name="AboutControlCrashDumpEnabledInfoBar.Title" xml:space="preserve"><value>Vidages sur incident activés</value></data>
+  <data name="AboutControlCrashDumpEnabledInfoBar.Message" xml:space="preserve"><value>Windows enregistre automatiquement un vidage si BetterLyrics plante. Reproduisez le plantage puis exportez à nouveau le diagnostic pour l’ajouter.</value></data>
+  <data name="AboutControlCrashDumpEnableButton.Content" xml:space="preserve"><value>Activer les vidages sur incident</value></data>
+  <data name="AboutControlCrashDumpDisableButton.Content" xml:space="preserve"><value>Désactiver</value></data>
+  <data name="ToastCrashDumpEnabled" xml:space="preserve"><value>Capture de vidage sur incident activée. Reproduisez le plantage, puis exportez à nouveau le diagnostic.</value></data>
+  <data name="CrashDumpEnableFailed" xml:space="preserve"><value>Échec de l’activation de la capture de vidage sur incident.</value></data>
+  <data name="ToastCrashDumpDisabled" xml:space="preserve"><value>Capture de vidage sur incident désactivée.</value></data>
+  <data name="CrashDumpDisableFailed" xml:space="preserve"><value>Échec de la désactivation de la capture de vidage sur incident.</value></data>
   <data name="WindowSettingsControlTheme.Header" xml:space="preserve"><value>Thème de la fenêtre</value></data>
   <data name="MusicGalleryPageSongsTab.Content" xml:space="preserve"><value>Morceaux</value></data>
   <data name="MusicGalleryPageAlbumsTab.Content" xml:space="preserve"><value>Albums</value></data>
@@ -1354,6 +1364,7 @@
   <data name="ToastAppleMusicTokenSaved" xml:space="preserve"><value>Jeton Apple Music enregistré</value></data>
   <data name="ToastCacheCleared" xml:space="preserve"><value>Cache des paroles et des pochettes effacé</value></data>
   <data name="ToastDiagnosticsExported" xml:space="preserve"><value>Diagnostic exporté</value></data>
+  <data name="DiagnosticsExportingStatus" xml:space="preserve"><value>Export du diagnostic</value></data>
   <data name="UnhandledExceptionToastTitle" xml:space="preserve"><value>Erreur non gérée dans le thread d’interface</value></data>
   <data name="UnhandledExceptionToastMessage" xml:space="preserve"><value>Les détails ont été enregistrés dans les journaux. Vous pouvez exporter un diagnostic depuis Paramètres → À propos pour la signaler.</value></data>
   <data name="ToastAlbumArtProvidersSynced" xml:space="preserve"><value>Sources de pochette d’album synchronisées avec toutes les sources de lecture</value></data>
