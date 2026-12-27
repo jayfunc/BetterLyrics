@@ -24,7 +24,7 @@
 
         <NavigationView
             Grid.Row="0"
-            Margin="28,36,28,0"
+            Margin="28,0,28,0"
             IsBackButtonVisible="Collapsed"
             IsBackEnabled="False"
             IsSettingsVisible="False"

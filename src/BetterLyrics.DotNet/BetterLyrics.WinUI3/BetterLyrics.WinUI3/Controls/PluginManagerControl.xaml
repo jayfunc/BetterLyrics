@@ -23,8 +23,8 @@
         <Grid Grid.Row="0">
             <TextBlock
                 x:Uid="PluginManagerControlTitle"
-                Margin="1,52,0,6"
-                Style="{StaticResource SettingsSectionHeaderTextBlockStyle}" />
+                Margin="0,12,0,6"
+                Style="{StaticResource BodyStrongTextBlockStyle}" />
         </Grid>
 
         <InfoBar
