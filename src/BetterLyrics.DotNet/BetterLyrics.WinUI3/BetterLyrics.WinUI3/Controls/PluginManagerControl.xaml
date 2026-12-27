@@ -30,8 +30,6 @@
         <InfoBar
             x:Uid="PluginManagerControlInfoBar"
             Grid.Row="1"
-            BorderThickness="0"
-            CornerRadius="8"
             IsClosable="False"
             IsOpen="True"
             Severity="Warning" />

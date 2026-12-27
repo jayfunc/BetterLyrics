@@ -326,6 +326,7 @@
                         <controls:SettingsExpander.ItemsFooter>
                             <InfoBar
                                 BorderThickness="0"
+                                CornerRadius="0"
                                 IsClosable="False"
                                 IsOpen="True"
                                 Message="{x:Bind ViewModel.StatusMessage, Mode=OneWay}"

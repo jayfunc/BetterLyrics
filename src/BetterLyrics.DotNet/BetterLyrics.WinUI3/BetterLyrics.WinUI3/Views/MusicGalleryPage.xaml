@@ -442,14 +442,14 @@
             </ScrollViewer>
             <Grid x:Name="SongViewer" Grid.Column="1">
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto" MinHeight="34" />
+                    <RowDefinition Height="Auto" MinHeight="6" />
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="*" />
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
-                <StackPanel Grid.Row="0">
+                <StackPanel Grid.Row="0" Margin="0,0,0,4">
                     <InfoBar
                         x:Uid="MusicGalleryPageDataSync"
                         IsClosable="False"

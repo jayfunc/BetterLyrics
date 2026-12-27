@@ -125,16 +125,17 @@
                                     </controls:SettingsExpander.Items>
 
                                     <controls:SettingsExpander.ItemsHeader>
-                                        <StackPanel>
+                                        <Grid>
                                             <!--  Index info  -->
                                             <InfoBar
                                                 BorderThickness="0"
+                                                CornerRadius="0"
                                                 IsClosable="False"
                                                 IsOpen="True"
                                                 Message="{x:Bind StatusText, Mode=OneWay}"
                                                 Severity="{x:Bind StatusSeverity, Converter={StaticResource MessageSeverityToInfoBarSeverity}, Mode=OneWay}" />
                                             <ProgressBar
-                                                Background="Transparent"
+                                                VerticalAlignment="Bottom"
                                                 Visibility="{x:Bind IsProcessing, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}"
                                                 Value="{x:Bind IndexingProgress, Mode=OneWay}">
                                                 <interactivity:Interaction.Behaviors>
@@ -152,7 +153,7 @@
                                                     </interactivity:DataTriggerBehavior>
                                                 </interactivity:Interaction.Behaviors>
                                             </ProgressBar>
-                                        </StackPanel>
+                                        </Grid>
                                     </controls:SettingsExpander.ItemsHeader>
 
                                 </controls:SettingsExpander>
