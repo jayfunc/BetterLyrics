@@ -11,7 +11,7 @@ public static class AnimatedImage
             "IsPlaying",
             typeof(bool),
             typeof(AnimatedImage),
-            new PropertyMetadata(true, OnIsPlayingChanged));
+            new PropertyMetadata(false, OnIsPlayingChanged));
 
     public static bool GetIsPlaying(DependencyObject obj)
     {
