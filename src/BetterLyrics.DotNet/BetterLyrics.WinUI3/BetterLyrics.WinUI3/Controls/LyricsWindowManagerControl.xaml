@@ -150,7 +150,7 @@
                 <ScrollViewer Grid.Row="2">
                     <ListView
                         x:Name="WindowStatusListView"
-                        Margin="36,16"
+                        Margin="36,6"
                         HorizontalAlignment="Center"
                         HorizontalContentAlignment="Center"
                         AllowDrop="True"
