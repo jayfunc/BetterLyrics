@@ -41,7 +41,6 @@
                     VerticalAlignment="Center"
                     GotFocus="AutoSuggestBox_GotFocus"
                     ItemsSource="{x:Bind ViewModel.FilteredSettings, Mode=OneWay}"
-                    QueryIcon="Find"
                     SuggestionChosen="AutoSuggestBox_SuggestionChosen"
                     Text="{x:Bind ViewModel.SearchQuery, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                     UpdateTextOnSelect="False">
@@ -49,8 +48,6 @@
                         <SolidColorBrush x:Key="TextControlBackground" Color="Transparent" />
                         <SolidColorBrush x:Key="TextControlBorderBrush" Color="Transparent" />
                         <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="Transparent" />
-                        <SolidColorBrush x:Key="TextControlBorderBrushDisabled" Color="Transparent" />
-                        <SolidColorBrush x:Key="TextControlElevationBorderBrush" Color="Transparent" />
                     </AutoSuggestBox.Resources>
                     <AutoSuggestBox.ItemTemplateSelector>
                         <selectors:SettingSearchItemTemplateSelector>
