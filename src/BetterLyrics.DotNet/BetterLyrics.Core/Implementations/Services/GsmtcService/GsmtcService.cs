@@ -119,6 +119,7 @@ public class GsmtcService : GsmtcServiceBase,
     {
         // 总是先停止 _memoryReader
         _memoryReader.Stop();
+        _memoryReader.OnProgressChanged -= UniversalMemoryReader_OnProgressChanged;
 
         // 注册
         if (providerInfo?.IsMemoryReaderEnabled == true)

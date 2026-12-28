@@ -19,7 +19,9 @@ namespace BetterLyrics.Core.Implementations.Services;
 /// <summary>
 /// Singleton Service
 /// </summary>
-public partial class WidgetLiveStateService : IWidgetLiveStateService, IDisposable, IRecipient<LyricsOffsetChangedMessage>
+public partial class WidgetLiveStateService : IWidgetLiveStateService, IDisposable,
+    IRecipient<LyricsOffsetChangedMessage>,
+    IRecipient<CurrentSongInfoMetadataChangedMessage>
 {
     private readonly IGsmtcService _gsmtcService;
     private readonly ISettingsService _settingsService;
@@ -364,6 +366,13 @@ public partial class WidgetLiveStateService : IWidgetLiveStateService, IDisposab
     public void Receive(LyricsOffsetChangedMessage message)
     {
         _ = _debouncer.RunAsync(() => PublishSnapshot(force: false), 100);
+    }
+
+    public void Receive(CurrentSongInfoMetadataChangedMessage message)
+    {
+        // 封面字节可能没变（引用复用了同一张图），但歌曲标识已变，需要刷新封面对应的歌曲键
+        _ = UpdateAlbumArtAsync();
+        _ = _debouncer.RunAsync(() => PublishSnapshot(force: false), 200);
     }
 
     public void Dispose()

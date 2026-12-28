@@ -70,10 +70,29 @@ public class MediaSessionProvider : IMediaSessionProvider
             var trackNumber = mediaProperties?.TrackNumber;
             var playbackType = mediaProperties?.PlaybackType.ToString();
             var genres = mediaProperties?.Genres?.ToList();
-            var thumbnail = mediaProperties == null ? null : await mediaProperties.Thumbnail.ToByteArrayAsync();
 
+            // 封面读取失败不能拖累歌名/歌手等文字信息更新，失败时沿用上一张封面
+            byte[]? thumbnail;
             string? thumbnailHash = null;
-            if (thumbnail != null)
+            if (mediaProperties == null)
+            {
+                thumbnail = null;
+            }
+            else
+            {
+                try
+                {
+                    thumbnail = await mediaProperties.Thumbnail.ToByteArrayAsync();
+                }
+                catch (Exception ex)
+                {
+                    _logger.LogDebug(ex, "Failed to read thumbnail for session {SessionId}.", SessionId);
+                    thumbnail = _snapshot.Thumbnail;
+                    thumbnailHash = _snapshot.ThumbnailHash;
+                }
+            }
+
+            if (thumbnail != null && thumbnailHash == null)
             {
                 var previousThumbnail = _snapshot.Thumbnail;
                 if (previousThumbnail != null && previousThumbnail.AsSpan().SequenceEqual(thumbnail))

@@ -171,9 +171,9 @@ public abstract partial class GsmtcServiceBase : IGsmtcService
         return colors;
     }
 
-    private void UpdateAlbumArt(bool ignoreCache = false)
+    private void UpdateAlbumArt(bool ignoreCache = false, bool notifyEvenIfUnchanged = false)
     {
-        _ = _albumArtDebouncer.RunAsync(async token => await RefreshArtAlbumAsync(ignoreCache, token));
+        _ = _albumArtDebouncer.RunAsync(async token => await RefreshArtAlbumAsync(ignoreCache, notifyEvenIfUnchanged, token));
     }
 
     /// <summary>
@@ -186,8 +186,10 @@ public abstract partial class GsmtcServiceBase : IGsmtcService
         SendMessage(new AlbumArtBytesChangedMessage(AlbumArtBytes));
     }
 
-    private async Task RefreshArtAlbumAsync(bool ignoreCache, CancellationToken token)
+    private async Task RefreshArtAlbumAsync(bool ignoreCache, bool notifyEvenIfUnchanged, CancellationToken token)
     {
+        var previousBytes = AlbumArtBytes;
+
         if (CurrentSongInfo != SongInfoExtensions.Placeholder)
         {
             var result = await Task.Run(
@@ -202,6 +204,13 @@ public abstract partial class GsmtcServiceBase : IGsmtcService
         {
             OriginalAlbumArtBytes = null;
             AlbumArtBytes = null;
+        }
+
+        // 换歌后封面内容可能恰好与上一首完全相同，属性不会触发通知；
+        // 这里强制通知一次，让依赖封面变更消息的界面（如桌面小组件）刷新上下文
+        if (notifyEvenIfUnchanged && ReferenceEquals(previousBytes, AlbumArtBytes))
+        {
+            NotifyAlbumArtChanged();
         }
     }
 }

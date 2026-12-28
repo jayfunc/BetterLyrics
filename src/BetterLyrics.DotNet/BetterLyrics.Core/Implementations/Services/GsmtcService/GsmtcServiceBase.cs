@@ -241,9 +241,10 @@ public abstract partial class GsmtcServiceBase : ObservableObject, IGsmtcService
                 _logger.LogDebug("Media properties changed while the display was off; refreshing the current song ({Kind}).", plan.Kind);
                 await ApplyMediaStateAsync(mediaSession, MediaPropsUpdateTrigger.DisplayResumed);
             }
-            else
+
+            if (plan.Kind == MediaUpdateKind.NoChange || !plan.HasVisibleChanges)
             {
-                // 歌曲未变化，只是 UI 在息屏/挂起期间没有及时刷新（例如 Win2D 画布被暂停）
+                // 歌曲未变化（或只变了不展示的字段），UI 在息屏/挂起期间错过了刷新（例如 Win2D 画布被暂停）
                 RefreshCurrentMediaPresentation(mediaSession);
             }
         }
@@ -425,6 +426,15 @@ public abstract partial class GsmtcServiceBase : ObservableObject, IGsmtcService
                             _currentDesiredSession, MediaPropsUpdateTrigger.FieldMappingRulesChanged, 0, showPlaceholder: false);
                     }, 300);
                 break;
+            case nameof(MediaSourceProviderInfo.IsMemoryReaderEnabled):
+            case nameof(MediaSourceProviderInfo.MemoryReaderConfig):
+                // 内存读取器配置不属于媒体属性快照，无法依赖差异对账生效，这里直接应用
+                var memoryProvider = _settingsService.AppSettings.MediaSourceProvidersInfo
+                    .ElementAtOrDefault(e.CollectionIndex);
+                if (memoryProvider == null || memoryProvider.Provider != _currentDesiredSession?.SessionId) break;
+
+                OnMediaPropertiesRefreshing(memoryProvider);
+                break;
         }
     }
 
@@ -490,6 +500,8 @@ public abstract partial class GsmtcServiceBase : ObservableObject, IGsmtcService
                 {
                     MediaManager_OnAnyTimelinePropertyChanged(desiredSession);
                     ScheduleMediaReconcile(desiredSession, trigger, 1000, showPlaceholder: true);
+                    // 绑定重建时旧实例的播放状态事件可能已丢失，这里补刷新一次
+                    MediaManager_OnAnyPlaybackStateChanged(desiredSession);
                 }
             }
             return;
@@ -846,7 +858,7 @@ public abstract partial class GsmtcServiceBase : ObservableObject, IGsmtcService
                     OnPresenceUpdateRequested();
                     OnSongInfoApplied();
                     UpdateLyrics();
-                    UpdateAlbumArt();
+                    UpdateAlbumArt(notifyEvenIfUnchanged: true);
                 }
                 else
                 {
@@ -879,6 +891,7 @@ public abstract partial class GsmtcServiceBase : ObservableObject, IGsmtcService
                             CurrentRawSongInfo.Album = resolved.RawAlbum ?? "N/A";
                             CurrentRawSongInfo.DurationMs = durationMs;
                             CurrentRawSongInfo.PlayerId = sessionId;
+                            OnPropertyChanged(nameof(CurrentRawSongInfo));
                         }
                     }
 
@@ -911,7 +924,19 @@ public abstract partial class GsmtcServiceBase : ObservableObject, IGsmtcService
                                 CurrentSongInfo.SongId = resolved.SongId;
                                 CurrentSongInfo.LinkedFileName = resolved.LinkedFileName;
                             }
+
+                            if (plan.FixedIdentityChanged)
+                            {
+                                SendMessage(new CurrentSongInfoMetadataChangedMessage(CurrentSongInfo));
+                            }
                         }
+                    }
+
+                    if (CurrentSongInfo != SongInfoExtensions.Placeholder &&
+                        (plan.FixedIdentityChanged || plan.CoverChanged))
+                    {
+                        // 歌曲身份或封面变化后旧的在线封面地址已失效，让 Discord 状态重新解析
+                        CurrentSongInfo.AlbumArtUrl = null;
                     }
 
                     if (CurrentSongInfo != SongInfoExtensions.Placeholder &&

@@ -27,6 +27,7 @@ namespace BetterLyrics.Core.ViewModels;
 /// </summary>
 public partial class LyricsSearchControlViewModel : ObservableRecipient, ISingletonViewModel,
     IRecipient<CurrentSongInfoChangedMessage>,
+    IRecipient<CurrentSongInfoMetadataChangedMessage>,
     IRecipient<LyricsOffsetChangedMessage>,
     IRecipient<MediaSourceLyricsSearchTypeChangedMessage>
 {
@@ -546,6 +547,12 @@ public partial class LyricsSearchControlViewModel : ObservableRecipient, ISingle
     }
 
     public void Receive(CurrentSongInfoChangedMessage message)
+    {
+        _ = InitMappedSongSearchQueryAsync();
+        RefreshCurrentSongOffset();
+    }
+
+    public void Receive(CurrentSongInfoMetadataChangedMessage message)
     {
         _ = InitMappedSongSearchQueryAsync();
         RefreshCurrentSongOffset();

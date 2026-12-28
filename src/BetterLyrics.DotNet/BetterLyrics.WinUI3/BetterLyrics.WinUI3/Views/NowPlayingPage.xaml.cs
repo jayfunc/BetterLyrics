@@ -39,6 +39,7 @@ namespace BetterLyrics.WinUI3.Views;
 
 public sealed partial class NowPlayingPage : BasePage,
     IRecipient<CurrentSongInfoChangedMessage>,
+    IRecipient<CurrentSongInfoMetadataChangedMessage>,
     IRecipient<LyricsWindowLayoutProfileIdChangedMessage>,
     IRecipient<MappedSongSearchQueryChangedMessage>,
     IRecipient<LyricsWindowPaletteChangedMessage>,
@@ -154,6 +155,11 @@ public sealed partial class NowPlayingPage : BasePage,
     {
         _ = RefreshSongInfoAsync();
         ResetSongInfoHover();
+    }
+
+    public void Receive(CurrentSongInfoMetadataChangedMessage message)
+    {
+        _ = RenderSongInfoAsync();
     }
 
     public void Receive(LyricsFontFamilyChangedMessage message)
@@ -1217,6 +1223,9 @@ public sealed partial class NowPlayingPage : BasePage,
         var messenger = WeakReferenceMessenger.Default;
         messenger.Unregister<CurrentSongInfoChangedMessage>(this);
         messenger.Register<NowPlayingPage, CurrentSongInfoChangedMessage, string>(this, GsmtcMessageToken.BuiltIn,
+            static (r, m) => r.Receive(m));
+        messenger.Unregister<CurrentSongInfoMetadataChangedMessage>(this);
+        messenger.Register<NowPlayingPage, CurrentSongInfoMetadataChangedMessage, string>(this, GsmtcMessageToken.BuiltIn,
             static (r, m) => r.Receive(m));
     }
 
