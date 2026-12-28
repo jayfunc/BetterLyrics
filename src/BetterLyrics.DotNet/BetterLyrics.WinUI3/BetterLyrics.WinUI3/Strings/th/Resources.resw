@@ -1477,4 +1477,5 @@
   <data name="AboutControlCreditsUnlocked" xml:space="preserve"><value>ปลดล็อกธีมเนื้อเพลงลับแล้ว: {0}</value></data>
   <data name="SettingsPageVisualStylePresetAmberCrt.Content" xml:space="preserve"><value>CRT อัมเบอร์</value></data>
   <data name="AboutControlCreditsControlsHint" xml:space="preserve"><value>Space หยุด · ↑↓ ความเร็ว · ←→ บท · R ย้อนกลับ · Esc ออก</value></data>
+  <data name="AboutControlCreditsDvdPerfect" xml:space="preserve"><value>เพอร์เฟกต์!</value></data>
 </root>

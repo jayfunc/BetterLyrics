@@ -1477,4 +1477,5 @@
   <data name="AboutControlCreditsUnlocked" xml:space="preserve"><value>Tema nascosto dei testi sbloccato: {0}</value></data>
   <data name="SettingsPageVisualStylePresetAmberCrt.Content" xml:space="preserve"><value>CRT ambra</value></data>
   <data name="AboutControlCreditsControlsHint" xml:space="preserve"><value>Spazio Pausa · ↑↓ Velocità · ←→ Capitoli · R Riavvolgi · Esc Esci</value></data>
+  <data name="AboutControlCreditsDvdPerfect" xml:space="preserve"><value>PERFETTO!</value></data>
 </root>

@@ -1477,4 +1477,5 @@
   <data name="AboutControlCreditsUnlocked" xml:space="preserve"><value>تم فتح سمة الكلمات المخفية: {0}</value></data>
   <data name="SettingsPageVisualStylePresetAmberCrt.Content" xml:space="preserve"><value>CRT الكهرماني</value></data>
   <data name="AboutControlCreditsControlsHint" xml:space="preserve"><value>مسافة إيقاف · ↑↓ السرعة · ←→ الفصول · R إرجاع · Esc خروج</value></data>
+  <data name="AboutControlCreditsDvdPerfect" xml:space="preserve"><value>ممتاز!</value></data>
 </root>

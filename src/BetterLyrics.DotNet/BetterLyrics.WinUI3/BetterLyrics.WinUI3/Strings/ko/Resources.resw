@@ -1477,4 +1477,5 @@
   <data name="AboutControlCreditsUnlocked" xml:space="preserve"><value>숨겨진 가사 테마 해금: {0}</value></data>
   <data name="SettingsPageVisualStylePresetAmberCrt.Content" xml:space="preserve"><value>앰버 CRT</value></data>
   <data name="AboutControlCreditsControlsHint" xml:space="preserve"><value>Space 일시정지 · ↑↓ 속도 · ←→ 챕터 · R 되감기 · Esc 종료</value></data>
+  <data name="AboutControlCreditsDvdPerfect" xml:space="preserve"><value>퍼펙트!</value></data>
 </root>

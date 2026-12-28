@@ -65,7 +65,7 @@ public sealed partial class VisualStyleSettingsControl : UserControl
         var item = new ComboBoxItem
         {
             Content = Ioc.Default.GetRequiredService<ILocalizationService>()
-                .GetLocalizedString("SettingsPageVisualStylePresetAmberCrt.Content")
+                .GetLocalizedString("SettingsPageVisualStylePresetAmberCrt/Content")
         };
         var customIndex = PresetComboBox.Items.IndexOf(PresetCustomItem);
 

@@ -128,11 +128,21 @@ public sealed partial class AboutControl : BaseUserControl
     private CreditsRewindSource _rewindSource = CreditsRewindSource.None;
     private bool _isFastForwardHeld;
     private bool _isScrubbing;
+    private bool _isScrubberHovered;
     private bool _openInRewind;
     private DateTime _reachedEndAt;
     private DateTime _nextRandomGlitchAt;
     private DateTime _jitterUntil;
     private bool _glitchActive;
+    private bool _dvdModeActive;
+    private double _dvdX;
+    private double _dvdY;
+    private double _dvdVx;
+    private double _dvdVy;
+    private int _dvdColorIndex;
+    private bool _dvdCornerCelebration;
+    private DateTime _dvdCornerCelebrationStart;
+    private DateTime _dvdLastCornerHit;
     private bool _noSignalBlinkOn = true;
     private bool _playButtonPressed;
     private DateTime _suppressCreditsClickUntil;
@@ -153,6 +163,8 @@ public sealed partial class AboutControl : BaseUserControl
     private readonly DispatcherTimer _leftHoldTimer = new() { Interval = TimeSpan.FromMilliseconds(450) };
     private readonly DispatcherTimer _rightHoldTimer = new() { Interval = TimeSpan.FromMilliseconds(450) };
     private readonly DispatcherTimer _chapterOsdTimer = new() { Interval = TimeSpan.FromMilliseconds(1200) };
+    private readonly DispatcherTimer _dvdIdleTimer = new() { Interval = TimeSpan.FromSeconds(3) };
+    private readonly DispatcherTimer _dvdPerfectTimer = new() { Interval = TimeSpan.FromMilliseconds(1800) };
 
     private ISpectrumAnalyzerProvider? _spectrumAnalyzer;
     private Border[]? _spectrumBars;
@@ -169,6 +181,17 @@ public sealed partial class AboutControl : BaseUserControl
 
     private static readonly TimeZoneInfo? ThunderBayTimeZone = FindTimeZone("America/Toronto", "Eastern Standard Time");
     private static readonly TimeZoneInfo? WuhanTimeZone = FindTimeZone("Asia/Shanghai", "China Standard Time");
+
+    private static readonly Color[] DvdLogoColors =
+    [
+        Color.FromArgb(255, 233, 223, 255),
+        Color.FromArgb(255, 120, 220, 255),
+        Color.FromArgb(255, 255, 140, 220),
+        Color.FromArgb(255, 160, 150, 255),
+        Color.FromArgb(255, 130, 255, 180),
+        Color.FromArgb(255, 255, 220, 130),
+        Color.FromArgb(255, 255, 150, 120)
+    ];
 
     private readonly ILocalizationService _localizationService =
         Ioc.Default.GetRequiredService<ILocalizationService>();
@@ -215,6 +238,8 @@ public sealed partial class AboutControl : BaseUserControl
         _leftHoldTimer.Tick += LeftHoldTimer_Tick;
         _rightHoldTimer.Tick += RightHoldTimer_Tick;
         _chapterOsdTimer.Tick += ChapterOsdTimer_Tick;
+        _dvdIdleTimer.Tick += DvdIdleTimer_Tick;
+        _dvdPerfectTimer.Tick += DvdPerfectTimer_Tick;
 
         PlayCreditsButton.PointerPressed += PlayCreditsButton_PointerPressed;
         PlayCreditsButton.PointerReleased += PlayCreditsButton_PointerReleased;
@@ -260,6 +285,8 @@ public sealed partial class AboutControl : BaseUserControl
         CrtDirectorHeader.Text = L("AboutControlCreditsDirectorHeader");
         CrtDirectorBody.Text = L("AboutControlCreditsDirectorBody");
         CrtControlsHint.Text = L("AboutControlCreditsControlsHint");
+        CrtDvdPerfectText.Text = L("AboutControlCreditsDvdPerfect");
+        CrtDvdHint.Text = L("AboutControlCreditsExitHint");
         if (CrtCityTitle.Text != L("AboutControlCreditsCityBetween"))
             CrtCityTitle.Text = "Thunder Bay × 武汉";
     }
@@ -346,6 +373,7 @@ public sealed partial class AboutControl : BaseUserControl
         _closing = false;
         _isPaused = false;
         _isScrubbing = false;
+        _isScrubberHovered = false;
         _speedMultiplier = 1;
         _isRewinding = false;
         _isFastForwardHeld = false;
@@ -366,6 +394,12 @@ public sealed partial class AboutControl : BaseUserControl
         CrtGlitchLayer.Visibility = Visibility.Collapsed;
         CrtNoSignal.Visibility = Visibility.Collapsed;
         CrtNoSignalUnlock.Visibility = Visibility.Collapsed;
+        CrtDvdScreen.Visibility = Visibility.Collapsed;
+        CrtDvdPerfectText.Visibility = Visibility.Collapsed;
+        _dvdModeActive = false;
+        _dvdCornerCelebration = false;
+        _dvdIdleTimer.Stop();
+        _dvdPerfectTimer.Stop();
         CrtNoSignalTitle.Opacity = 1;
         CrtCollapseLine.Visibility = Visibility.Collapsed;
         CrtCollapseLine.Opacity = 0;
@@ -376,6 +410,7 @@ public sealed partial class AboutControl : BaseUserControl
         CrtControlsHint.Visibility = Visibility.Visible;
         CrtStageTransform.X = 0;
         CrtStageTransform.Y = 0;
+        UpdateScrubberThumbVisual();
 
         var watchCount = _settingsService.AppSettings.GeneralSettings.CreditsWatchCount;
         CrtDirectorPanel.Visibility = watchCount >= DirectorCutWatchThreshold ? Visibility.Visible : Visibility.Collapsed;
@@ -484,6 +519,8 @@ public sealed partial class AboutControl : BaseUserControl
         _rightHoldTimer.Stop();
         _longPressTimer.Stop();
         _chapterOsdTimer.Stop();
+        _dvdIdleTimer.Stop();
+        _dvdPerfectTimer.Stop();
 
         CompositionTarget.Rendering -= CompositionTarget_Rendering;
         _gsmtcService.PropertyChanged -= GsmtcService_PropertyChanged;
@@ -492,12 +529,15 @@ public sealed partial class AboutControl : BaseUserControl
         _overlayState = CreditsOverlayState.Hidden;
         _closing = false;
         _isScrubbing = false;
+        _isScrubberHovered = false;
         _isRewinding = false;
         _rewindSource = CreditsRewindSource.None;
         _isFastForwardHeld = false;
         _isPaused = false;
         _hoveredCreditsItem = null;
         _glitchActive = false;
+        _dvdModeActive = false;
+        _dvdCornerCelebration = false;
 
         _whine?.Dispose();
         _whine = null;
@@ -589,6 +629,7 @@ public sealed partial class AboutControl : BaseUserControl
         UpdateTransport(startOffset, endOffset);
         UpdateCreditsBackdropAndKaraoke(now);
         UpdateStageJitter(now);
+        UpdateDvdScreensaver(now, dt);
         UpdateWhineState();
     }
 
@@ -660,7 +701,7 @@ public sealed partial class AboutControl : BaseUserControl
 
         if (firstUnlock)
         {
-            var presetName = L("SettingsPageVisualStylePresetAmberCrt.Content");
+            var presetName = L("SettingsPageVisualStylePresetAmberCrt/Content");
             var template = L("AboutControlCreditsUnlocked");
             CrtNoSignalUnlock.Text = string.IsNullOrEmpty(template) ? presetName : string.Format(template, presetName);
             CrtNoSignalUnlock.Visibility = Visibility.Visible;
@@ -673,6 +714,8 @@ public sealed partial class AboutControl : BaseUserControl
         _noSignalBlinkOn = true;
         CrtNoSignalTitle.Opacity = 1;
         CrtNoSignal.Visibility = Visibility.Visible;
+        _dvdIdleTimer.Stop();
+        if (_motionEnabled) _dvdIdleTimer.Start();
         UpdateOsdSpeedUi();
     }
 
@@ -691,7 +734,7 @@ public sealed partial class AboutControl : BaseUserControl
         {
             var fill = progress * width;
             CrtScrubFill.Width = fill;
-            CrtScrubThumbTransform.X = fill - 6;
+            CrtScrubThumbTransform.X = fill - 4;
         }
     }
 
@@ -855,7 +898,9 @@ public sealed partial class AboutControl : BaseUserControl
             data = _spectrumAnalyzer.SmoothSpectrum;
         }
 
-        const double maxHeight = 260.0;
+        var maxHeight = CreditsSpectrumPanel.ActualHeight;
+        if (maxHeight <= 0) maxHeight = 260.0;
+
         if (data != null && data.Length > 0)
         {
             for (var i = 0; i < _spectrumBars.Length; i++)
@@ -891,13 +936,7 @@ public sealed partial class AboutControl : BaseUserControl
 
         if (_spectrumBars == null)
         {
-            var brush = new LinearGradientBrush
-            {
-                StartPoint = new Point(0, 0),
-                EndPoint = new Point(0, 1)
-            };
-            brush.GradientStops.Add(new GradientStop { Offset = 0, Color = Color.FromArgb(255, 0xFF, 0xCC, 0x66) });
-            brush.GradientStops.Add(new GradientStop { Offset = 1, Color = Color.FromArgb(0, 0xFF, 0xCC, 0x66) });
+            var brush = new SolidColorBrush(Color.FromArgb(255, 0xFF, 0xCC, 0x66));
 
             _spectrumBars = new Border[SpectrumBarCount];
             for (var i = 0; i < SpectrumBarCount; i++)
@@ -962,6 +1001,12 @@ public sealed partial class AboutControl : BaseUserControl
 
         if (_overlayState == CreditsOverlayState.NoSignal)
         {
+            if (!_dvdModeActive && e.Key == VirtualKey.D)
+            {
+                EnterDvdMode();
+                e.Handled = true;
+                return;
+            }
             CloseCredits();
             e.Handled = true;
             return;
@@ -1205,6 +1250,27 @@ public sealed partial class AboutControl : BaseUserControl
         }
     }
 
+    private void CrtScrubber_PointerEntered(object sender, PointerRoutedEventArgs e)
+    {
+        _isScrubberHovered = true;
+        UpdateScrubberThumbVisual();
+    }
+
+    private void CrtScrubber_PointerExited(object sender, PointerRoutedEventArgs e)
+    {
+        _isScrubberHovered = false;
+        UpdateScrubberThumbVisual();
+    }
+
+    private void UpdateScrubberThumbVisual()
+    {
+        var active = _isScrubbing || _isScrubberHovered;
+        CrtScrubThumb.Opacity = active ? 0.95 : 0.35;
+        var scale = active ? 1.3 : 1.0;
+        CrtScrubThumbScale.ScaleX = scale;
+        CrtScrubThumbScale.ScaleY = scale;
+    }
+
     private void CrtScrubber_PointerPressed(object sender, PointerRoutedEventArgs e)
     {
         if (_overlayState != CreditsOverlayState.Rolling) return;
@@ -1213,6 +1279,7 @@ public sealed partial class AboutControl : BaseUserControl
         _rewindSource = CreditsRewindSource.None;
         CrtScrubber.CapturePointer(e.Pointer);
         SeekFromScrubberPointer(e);
+        UpdateScrubberThumbVisual();
         UpdateOsdSpeedUi();
         e.Handled = true;
     }
@@ -1230,6 +1297,7 @@ public sealed partial class AboutControl : BaseUserControl
         _isScrubbing = false;
         CrtScrubber.ReleasePointerCapture(e.Pointer);
         _reachedEndAt = default;
+        UpdateScrubberThumbVisual();
         UpdateOsdSpeedUi();
         e.Handled = true;
     }
@@ -1450,7 +1518,7 @@ public sealed partial class AboutControl : BaseUserControl
         UpdateCityClocks();
         UpdateSeasonalGreeting();
 
-        if (_overlayState == CreditsOverlayState.NoSignal && _motionEnabled)
+        if (_overlayState == CreditsOverlayState.NoSignal && _motionEnabled && !_dvdModeActive)
         {
             _noSignalBlinkOn = !_noSignalBlinkOn;
             CrtNoSignalTitle.Opacity = _noSignalBlinkOn ? 1 : 0.25;
@@ -1532,6 +1600,137 @@ public sealed partial class AboutControl : BaseUserControl
             CrtSeasonalGreeting.Text = text;
             CrtSeasonalGreeting.Visibility = Visibility.Visible;
         }
+    }
+
+    // -------------------- DVD screensaver end scene --------------------
+
+    private void DvdIdleTimer_Tick(object? sender, object e)
+    {
+        _dvdIdleTimer.Stop();
+        EnterDvdMode();
+    }
+
+    private void EnterDvdMode()
+    {
+        if (_overlayState != CreditsOverlayState.NoSignal || _dvdModeActive) return;
+
+        _dvdModeActive = true;
+        _dvdIdleTimer.Stop();
+        _dvdPerfectTimer.Stop();
+        _dvdCornerCelebration = false;
+        CrtDvdPerfectText.Visibility = Visibility.Collapsed;
+
+        _dvdColorIndex = 0;
+        ApplyDvdLogoColor();
+
+        var width = CrtDvdScreen.ActualWidth;
+        var height = CrtDvdScreen.ActualHeight;
+        _dvdX = Math.Max(0, (width - CrtDvdLogo.Width) / 2);
+        _dvdY = Math.Max(0, (height - CrtDvdLogo.Height) / 2);
+        _dvdVx = Random.Shared.Next(2) == 0 ? 110 : -110;
+        _dvdVy = Random.Shared.Next(2) == 0 ? 88 : -88;
+
+        CrtDvdLogoTransform.X = _dvdX;
+        CrtDvdLogoTransform.Y = _dvdY;
+        CrtDvdScreen.Visibility = Visibility.Visible;
+    }
+
+    private void CrtDvdScreen_SizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        if (!_dvdModeActive) return;
+        var maxX = Math.Max(0, e.NewSize.Width - CrtDvdLogo.Width);
+        var maxY = Math.Max(0, e.NewSize.Height - CrtDvdLogo.Height);
+        _dvdX = Math.Clamp(_dvdX, 0, maxX);
+        _dvdY = Math.Clamp(_dvdY, 0, maxY);
+        CrtDvdLogoTransform.X = _dvdX;
+        CrtDvdLogoTransform.Y = _dvdY;
+    }
+
+    private void UpdateDvdScreensaver(DateTime now, double dt)
+    {
+        if (!_dvdModeActive) return;
+
+        var maxX = Math.Max(0, CrtDvdScreen.ActualWidth - CrtDvdLogo.Width);
+        var maxY = Math.Max(0, CrtDvdScreen.ActualHeight - CrtDvdLogo.Height);
+        if (maxX <= 0 || maxY <= 0) return;
+
+        _dvdX += _dvdVx * dt;
+        _dvdY += _dvdVy * dt;
+
+        var bouncedX = false;
+        var bouncedY = false;
+        if (_dvdX <= 0)
+        {
+            _dvdX = 0;
+            _dvdVx = Math.Abs(_dvdVx);
+            bouncedX = true;
+        }
+        else if (_dvdX >= maxX)
+        {
+            _dvdX = maxX;
+            _dvdVx = -Math.Abs(_dvdVx);
+            bouncedX = true;
+        }
+
+        if (_dvdY <= 0)
+        {
+            _dvdY = 0;
+            _dvdVy = Math.Abs(_dvdVy);
+            bouncedY = true;
+        }
+        else if (_dvdY >= maxY)
+        {
+            _dvdY = maxY;
+            _dvdVy = -Math.Abs(_dvdVy);
+            bouncedY = true;
+        }
+
+        if (bouncedX || bouncedY)
+        {
+            _dvdColorIndex = (_dvdColorIndex + 1) % DvdLogoColors.Length;
+            ApplyDvdLogoColor();
+
+            const double cornerTolerance = 26;
+            var nearCorner = (bouncedX && (_dvdY <= cornerTolerance || _dvdY >= maxY - cornerTolerance)) ||
+                             (bouncedY && (_dvdX <= cornerTolerance || _dvdX >= maxX - cornerTolerance));
+            if (nearCorner && (now - _dvdLastCornerHit).TotalSeconds > 2.5)
+                OnDvdCornerHit(now);
+        }
+
+        CrtDvdLogoTransform.X = _dvdX;
+        CrtDvdLogoTransform.Y = _dvdY;
+
+        if (_dvdCornerCelebration)
+        {
+            var index = (int)((now - _dvdCornerCelebrationStart).TotalMilliseconds / 90) % DvdLogoColors.Length;
+            ApplyDvdLogoColor(index);
+        }
+    }
+
+    private void OnDvdCornerHit(DateTime now)
+    {
+        _dvdLastCornerHit = now;
+        _dvdCornerCelebration = true;
+        _dvdCornerCelebrationStart = now;
+
+        CrtDvdPerfectText.Visibility = Visibility.Visible;
+        _dvdPerfectTimer.Stop();
+        _dvdPerfectTimer.Start();
+    }
+
+    private void DvdPerfectTimer_Tick(object? sender, object e)
+    {
+        _dvdPerfectTimer.Stop();
+        _dvdCornerCelebration = false;
+        CrtDvdPerfectText.Visibility = Visibility.Collapsed;
+    }
+
+    private void ApplyDvdLogoColor(int? index = null)
+    {
+        var color = DvdLogoColors[index ?? _dvdColorIndex];
+        var brush = new SolidColorBrush(color);
+        CrtDvdLogoText.Foreground = brush;
+        CrtDvdLogoBadge.Background = brush;
     }
 
     // -------------------- Contributor / donor cards --------------------

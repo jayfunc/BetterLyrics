@@ -80,9 +80,7 @@
                             HorizontalAlignment="Center"
                             Orientation="Horizontal"
                             Spacing="16">
-                            <Grid
-                                HorizontalAlignment="Center"
-                                VerticalAlignment="Center">
+                            <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
                                 <Image
                                     Width="32"
                                     Height="32"
@@ -442,18 +440,31 @@
                     <ScaleTransform x:Name="CrtScaleTransform" ScaleX="1" ScaleY="0" />
                 </Grid.RenderTransform>
 
-                <StackPanel
-                    x:Name="CreditsSpectrumPanel"
+                <controls:OpacityMaskView
                     Height="260"
                     HorizontalAlignment="Stretch"
                     VerticalAlignment="Bottom"
-                    Opacity="0.18"
-                    Orientation="Horizontal"
-                    IsHitTestVisible="False" />
+                    IsHitTestVisible="False"
+                    Opacity="0.1">
+                    <controls:OpacityMaskView.OpacityMask>
+                        <Rectangle>
+                            <Rectangle.Fill>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                    <GradientStop Offset="0" Color="Transparent" />
+                                    <GradientStop Offset="0.45" Color="White" />
+                                    <GradientStop Offset="1" Color="White" />
+                                </LinearGradientBrush>
+                            </Rectangle.Fill>
+                        </Rectangle>
+                    </controls:OpacityMaskView.OpacityMask>
+                    <StackPanel
+                        x:Name="CreditsSpectrumPanel"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Stretch"
+                        Orientation="Horizontal" />
+                </controls:OpacityMaskView>
 
-                <Grid
-                    x:Name="CrtStage"
-                    SizeChanged="CrtStage_SizeChanged">
+                <Grid x:Name="CrtStage" SizeChanged="CrtStage_SizeChanged">
                     <Grid.RenderTransform>
                         <TranslateTransform x:Name="CrtStageTransform" />
                     </Grid.RenderTransform>
@@ -603,9 +614,7 @@
                                     Margin="0,160,0,120"
                                     HorizontalAlignment="Center"
                                     Spacing="6">
-                                    <Grid
-                                        Margin="0,0,0,12"
-                                        HorizontalAlignment="Center">
+                                    <Grid Margin="0,0,0,12" HorizontalAlignment="Center">
                                         <Image
                                             Width="48"
                                             Height="48"
@@ -640,9 +649,7 @@
                                         Background="Transparent"
                                         PointerEntered="CrtCityBlock_PointerEntered"
                                         PointerExited="CrtCityBlock_PointerExited">
-                                        <StackPanel
-                                            HorizontalAlignment="Center"
-                                            Spacing="2">
+                                        <StackPanel HorizontalAlignment="Center" Spacing="2">
                                             <TextBlock
                                                 x:Name="CrtCityTitle"
                                                 HorizontalAlignment="Center"
@@ -906,9 +913,7 @@
                     CornerRadius="6"
                     IsHitTestVisible="False"
                     Visibility="Collapsed">
-                    <StackPanel
-                        MaxWidth="460"
-                        Spacing="4">
+                    <StackPanel MaxWidth="460" Spacing="4">
                         <TextBlock
                             x:Name="CrtInfoTitle"
                             HorizontalAlignment="Center"
@@ -927,64 +932,139 @@
                 </Border>
 
                 <!--  Fake playback scrubber  -->
-                <StackPanel
+                <Grid
                     x:Name="CrtTransport"
-                    Width="560"
-                    Margin="0,0,0,16"
-                    HorizontalAlignment="Center"
-                    VerticalAlignment="Bottom"
-                    Spacing="6">
+                    Height="44"
+                    Margin="0"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Bottom">
                     <TextBlock
                         x:Name="CrtTimeText"
-                        HorizontalAlignment="Center"
+                        Margin="16,0,0,22"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Bottom"
                         FontFamily="Consolas"
-                        FontSize="11"
-                        Foreground="#CCFFFFFF"
+                        FontSize="10"
+                        Foreground="#80FFFFFF"
                         Text="00:00 / 00:00" />
                     <Grid
                         x:Name="CrtScrubber"
-                        Height="20"
+                        Height="28"
+                        Margin="0,0,0,0"
+                        VerticalAlignment="Bottom"
                         Background="Transparent"
                         PointerCanceled="CrtScrubber_PointerReleased"
+                        PointerEntered="CrtScrubber_PointerEntered"
+                        PointerExited="CrtScrubber_PointerExited"
                         PointerMoved="CrtScrubber_PointerMoved"
                         PointerPressed="CrtScrubber_PointerPressed"
                         PointerReleased="CrtScrubber_PointerReleased"
                         SizeChanged="CrtScrubber_SizeChanged">
                         <Border
-                            Height="3"
-                            VerticalAlignment="Center"
-                            Background="#55FFFFFF"
-                            CornerRadius="2" />
+                            Height="2"
+                            VerticalAlignment="Bottom"
+                            Background="#33FFFFFF" />
                         <Border
                             x:Name="CrtScrubFill"
                             Width="0"
-                            Height="3"
+                            Height="2"
                             HorizontalAlignment="Left"
-                            VerticalAlignment="Center"
-                            Background="#FFFFCC66"
-                            CornerRadius="2" />
+                            VerticalAlignment="Bottom"
+                            Background="#B3FFCC66" />
                         <Border
                             x:Name="CrtScrubThumb"
-                            Width="12"
-                            Height="12"
+                            Width="8"
+                            Height="8"
                             HorizontalAlignment="Left"
-                            VerticalAlignment="Center"
+                            VerticalAlignment="Bottom"
                             Background="White"
-                            CornerRadius="6">
+                            CornerRadius="4"
+                            Opacity="0.35"
+                            RenderTransformOrigin="0.5,0.5">
                             <Border.RenderTransform>
-                                <TranslateTransform x:Name="CrtScrubThumbTransform" X="-6" />
+                                <TransformGroup>
+                                    <TranslateTransform x:Name="CrtScrubThumbTransform" X="-4" />
+                                    <ScaleTransform x:Name="CrtScrubThumbScale" ScaleX="1" ScaleY="1" />
+                                </TransformGroup>
                             </Border.RenderTransform>
                         </Border>
                     </Grid>
-                </StackPanel>
+                </Grid>
                 <TextBlock
                     x:Name="CrtControlsHint"
-                    Margin="0,0,20,10"
+                    Margin="0,0,16,24"
                     HorizontalAlignment="Right"
                     VerticalAlignment="Bottom"
                     FontSize="10"
-                    Foreground="#80FFFFFF"
+                    Foreground="#66FFFFFF"
                     IsHitTestVisible="False" />
+
+                <!--  DVD screensaver end scene  -->
+                <Grid
+                    x:Name="CrtDvdScreen"
+                    Background="Black"
+                    IsHitTestVisible="False"
+                    SizeChanged="CrtDvdScreen_SizeChanged"
+                    Visibility="Collapsed">
+                    <Grid
+                        x:Name="CrtDvdLogo"
+                        Width="160"
+                        Height="80"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Top"
+                        RenderTransformOrigin="0,0">
+                        <Grid.RenderTransform>
+                            <TranslateTransform x:Name="CrtDvdLogoTransform" />
+                        </Grid.RenderTransform>
+                        <StackPanel
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Spacing="-8">
+                            <TextBlock
+                                x:Name="CrtDvdLogoText"
+                                HorizontalAlignment="Center"
+                                CharacterSpacing="-50"
+                                FontFamily="Segoe UI"
+                                FontSize="44"
+                                FontStyle="Italic"
+                                FontWeight="Black"
+                                Foreground="#FFE9DFFF"
+                                Text="DVD" />
+                            <Border
+                                x:Name="CrtDvdLogoBadge"
+                                Margin="0,-6,0,0"
+                                Padding="22,2"
+                                HorizontalAlignment="Center"
+                                Background="#FFE9DFFF"
+                                CornerRadius="11">
+                                <TextBlock
+                                    CharacterSpacing="140"
+                                    FontFamily="Segoe UI"
+                                    FontSize="11"
+                                    FontWeight="Bold"
+                                    Foreground="Black"
+                                    Text="VIDEO" />
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+                    <TextBlock
+                        x:Name="CrtDvdPerfectText"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        FontFamily="Consolas"
+                        FontSize="32"
+                        FontWeight="Bold"
+                        Foreground="#FFFFCC66"
+                        Text="PERFECT!"
+                        Visibility="Collapsed" />
+                    <TextBlock
+                        x:Name="CrtDvdHint"
+                        Margin="0,0,0,28"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Bottom"
+                        FontSize="11"
+                        Foreground="#55FFFFFF" />
+                </Grid>
             </Grid>
 
             <Border

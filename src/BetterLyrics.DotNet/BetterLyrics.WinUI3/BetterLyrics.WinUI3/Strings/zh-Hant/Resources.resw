@@ -1477,4 +1477,5 @@
   <data name="AboutControlCreditsUnlocked" xml:space="preserve"><value>已解鎖隱藏歌詞主題：{0}</value></data>
   <data name="SettingsPageVisualStylePresetAmberCrt.Content" xml:space="preserve"><value>琥珀 CRT</value></data>
   <data name="AboutControlCreditsControlsHint" xml:space="preserve"><value>空格 暫停 · ↑↓ 速度 · ←→ 章節 · R 倒帶 · Esc 退出</value></data>
+  <data name="AboutControlCreditsDvdPerfect" xml:space="preserve"><value>正中靶心！</value></data>
 </root>

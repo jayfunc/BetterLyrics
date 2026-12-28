@@ -3929,4 +3929,5 @@
   <data name="AboutControlCreditsUnlocked" xml:space="preserve"><value>Hidden lyrics theme unlocked: {0}</value></data>
   <data name="SettingsPageVisualStylePresetAmberCrt.Content" xml:space="preserve"><value>Amber CRT</value></data>
   <data name="AboutControlCreditsControlsHint" xml:space="preserve"><value>Space Pause · ↑↓ Speed · ←→ Chapters · R Rewind · Esc Exit</value></data>
+  <data name="AboutControlCreditsDvdPerfect" xml:space="preserve"><value>PERFECT!</value></data>
 </root>

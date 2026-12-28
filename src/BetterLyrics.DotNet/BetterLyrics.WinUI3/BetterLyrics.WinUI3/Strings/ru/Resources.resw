@@ -1477,4 +1477,5 @@
   <data name="AboutControlCreditsUnlocked" xml:space="preserve"><value>Скрытая тема текстов открыта: {0}</value></data>
   <data name="SettingsPageVisualStylePresetAmberCrt.Content" xml:space="preserve"><value>Янтарный CRT</value></data>
   <data name="AboutControlCreditsControlsHint" xml:space="preserve"><value>Пробел Пауза · ↑↓ Скорость · ←→ Главы · R Назад · Esc Выход</value></data>
+  <data name="AboutControlCreditsDvdPerfect" xml:space="preserve"><value>ИДЕАЛЬНО!</value></data>
 </root>

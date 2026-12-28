@@ -1477,4 +1477,5 @@
   <data name="AboutControlCreditsUnlocked" xml:space="preserve"><value>Gizli şarkı sözü teması açıldı: {0}</value></data>
   <data name="SettingsPageVisualStylePresetAmberCrt.Content" xml:space="preserve"><value>Kehribar CRT</value></data>
   <data name="AboutControlCreditsControlsHint" xml:space="preserve"><value>Boşluk Duraklat · ↑↓ Hız · ←→ Bölüm · R Geri sar · Esc Çıkış</value></data>
+  <data name="AboutControlCreditsDvdPerfect" xml:space="preserve"><value>MÜKEMMEL!</value></data>
 </root>

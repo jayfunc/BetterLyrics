@@ -1477,4 +1477,5 @@
   <data name="AboutControlCreditsUnlocked" xml:space="preserve"><value>Thème de paroles caché débloqué : {0}</value></data>
   <data name="SettingsPageVisualStylePresetAmberCrt.Content" xml:space="preserve"><value>CRT ambre</value></data>
   <data name="AboutControlCreditsControlsHint" xml:space="preserve"><value>Espace Pause · ↑↓ Vitesse · ←→ Chapitres · R Rembobiner · Échap Quitter</value></data>
+  <data name="AboutControlCreditsDvdPerfect" xml:space="preserve"><value>PARFAIT !</value></data>
 </root>

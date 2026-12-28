@@ -1478,4 +1478,5 @@
   <data name="AboutControlCreditsUnlocked" xml:space="preserve"><value>Verstecktes Liedtext-Design freigeschaltet: {0}</value></data>
   <data name="SettingsPageVisualStylePresetAmberCrt.Content" xml:space="preserve"><value>Bernstein-CRT</value></data>
   <data name="AboutControlCreditsControlsHint" xml:space="preserve"><value>Leertaste Pause · ↑↓ Tempo · ←→ Kapitel · R Zurückspulen · Esc Beenden</value></data>
+  <data name="AboutControlCreditsDvdPerfect" xml:space="preserve"><value>PERFEKT!</value></data>
 </root>

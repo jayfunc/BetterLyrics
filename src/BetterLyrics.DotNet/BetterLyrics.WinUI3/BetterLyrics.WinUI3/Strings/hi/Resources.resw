@@ -1477,4 +1477,5 @@
   <data name="AboutControlCreditsUnlocked" xml:space="preserve"><value>छिपी गीत थीम अनलॉक हुई: {0}</value></data>
   <data name="SettingsPageVisualStylePresetAmberCrt.Content" xml:space="preserve"><value>एम्बर CRT</value></data>
   <data name="AboutControlCreditsControlsHint" xml:space="preserve"><value>Space रोकें · ↑↓ गति · ←→ अध्याय · R पीछे · Esc बाहर</value></data>
+  <data name="AboutControlCreditsDvdPerfect" xml:space="preserve"><value>बिल्कुल सही!</value></data>
 </root>

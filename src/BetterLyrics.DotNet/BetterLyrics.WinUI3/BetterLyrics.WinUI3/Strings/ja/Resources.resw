@@ -1477,4 +1477,5 @@
   <data name="AboutControlCreditsUnlocked" xml:space="preserve"><value>隠し歌詞テーマを解放しました：{0}</value></data>
   <data name="SettingsPageVisualStylePresetAmberCrt.Content" xml:space="preserve"><value>アンバー CRT</value></data>
   <data name="AboutControlCreditsControlsHint" xml:space="preserve"><value>Space 一時停止 · ↑↓ 速度 · ←→ チャプター · R 巻き戻し · Esc 終了</value></data>
+  <data name="AboutControlCreditsDvdPerfect" xml:space="preserve"><value>パーフェクト！</value></data>
 </root>

@@ -1478,4 +1478,5 @@
   <data name="AboutControlCreditsUnlocked" xml:space="preserve"><value>Tema lirik tersembunyi dibuka: {0}</value></data>
   <data name="SettingsPageVisualStylePresetAmberCrt.Content" xml:space="preserve"><value>CRT Ambar</value></data>
   <data name="AboutControlCreditsControlsHint" xml:space="preserve"><value>Ruang Jeda · ↑↓ Kelajuan · ←→ Bab · R Undur · Esc Keluar</value></data>
+  <data name="AboutControlCreditsDvdPerfect" xml:space="preserve"><value>SEMPURNA!</value></data>
 </root>
