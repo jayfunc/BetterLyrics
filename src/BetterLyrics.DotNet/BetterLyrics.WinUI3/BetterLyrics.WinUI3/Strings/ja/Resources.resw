@@ -1456,4 +1456,25 @@
   <data name="SettingsPagePaneToggleButtonToolTip.Content" xml:space="preserve"><value>ナビゲーション ウィンドウを展開または折りたたむ</value></data>
   <data name="SettingsPageSearchButtonToolTip.Content" xml:space="preserve"><value>設定を検索</value></data>
   <data name="SettingsPageSearchCloseToolTip.Content" xml:space="preserve"><value>検索を閉じる</value></data>
+  <data name="AboutControlCreditsOsdNowPlaying" xml:space="preserve"><value>再生中：{0}</value></data>
+  <data name="AboutControlCreditsExitHint" xml:space="preserve"><value>任意の場所をクリック、または Esc で終了</value></data>
+  <data name="AboutControlCreditsNoSignal" xml:space="preserve"><value>ノーシグナル</value></data>
+  <data name="AboutControlCreditsPs" xml:space="preserve"><value>P.S. ここまでスクロールしたあなたへ——歌詞ウィンドウの「ビジュアルスタイル → プリセット」をのぞいてみてください。</value></data>
+  <data name="AboutControlCreditsSecretLine" xml:space="preserve"><value>歌詞の一行一行が、聴く人の心に届きますように。</value></data>
+  <data name="AboutControlCreditsDirectorHeader" xml:space="preserve"><value>ディレクターズカット · おまけクレジット</value></data>
+  <data name="AboutControlCreditsDirectorBody" xml:space="preserve"><value>0.8 px/frame の根気に感謝。&#10;NAudio——低音に嘘をつかせないために。&#10;見るべき場所を教えてくれたすべてのバグに。&#10;スクロールホイールと、その絶妙な抵抗に。&#10;そして、クレジットを二度見てくれたあなたに。</value></data>
+  <data name="AboutControlCreditsRoleCode" xml:space="preserve"><value>コード</value></data>
+  <data name="AboutControlCreditsRoleI18n" xml:space="preserve"><value>ローカライズ</value></data>
+  <data name="AboutControlCreditsRoleQa" xml:space="preserve"><value>テスト</value></data>
+  <data name="AboutControlCreditsRoleDocs" xml:space="preserve"><value>ドキュメント</value></data>
+  <data name="AboutControlCreditsContributorThanks" xml:space="preserve"><value>BetterLyrics のために尽くしてくれてありがとう。</value></data>
+  <data name="AboutControlCreditsAnonymousDonor" xml:space="preserve"><value>この方は謎のままを選びました。</value></data>
+  <data name="AboutControlCreditsDonorThanks" xml:space="preserve"><value>ご支援ありがとうございます！</value></data>
+  <data name="AboutControlCreditsCityTimes" xml:space="preserve"><value>Thunder Bay {0} · 武漢 {1} · 時差 {2} 時間</value></data>
+  <data name="AboutControlCreditsCityBetween" xml:space="preserve"><value>二つのタイムゾーンを隔てて、ひとつの歌詞シート。</value></data>
+  <data name="AboutControlCreditsGreetingNewYear" xml:space="preserve"><value>Thunder Bay と武漢より、あけましておめでとう！</value></data>
+  <data name="AboutControlCreditsGreetingAnniversary" xml:space="preserve"><value>BetterLyrics は {0} 周年——聴いてくれてありがとう。</value></data>
+  <data name="AboutControlCreditsUnlocked" xml:space="preserve"><value>隠し歌詞テーマを解放しました：{0}</value></data>
+  <data name="SettingsPageVisualStylePresetAmberCrt.Content" xml:space="preserve"><value>アンバー CRT</value></data>
+  <data name="AboutControlCreditsControlsHint" xml:space="preserve"><value>Space 一時停止 · ↑↓ 速度 · ←→ チャプター · R 巻き戻し · Esc 終了</value></data>
 </root>

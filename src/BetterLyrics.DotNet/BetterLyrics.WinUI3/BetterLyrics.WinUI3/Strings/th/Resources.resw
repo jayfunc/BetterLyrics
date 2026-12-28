@@ -1456,4 +1456,25 @@
   <data name="SettingsPagePaneToggleButtonToolTip.Content" xml:space="preserve"><value>ขยายหรือยุบบานนำทาง</value></data>
   <data name="SettingsPageSearchButtonToolTip.Content" xml:space="preserve"><value>ค้นหาการตั้งค่า</value></data>
   <data name="SettingsPageSearchCloseToolTip.Content" xml:space="preserve"><value>ปิดการค้นหา</value></data>
+  <data name="AboutControlCreditsOsdNowPlaying" xml:space="preserve"><value>กำลังเล่น: {0}</value></data>
+  <data name="AboutControlCreditsExitHint" xml:space="preserve"><value>คลิกที่ใดก็ได้หรือกด Esc เพื่อออก</value></data>
+  <data name="AboutControlCreditsNoSignal" xml:space="preserve"><value>ไม่มีสัญญาณ</value></data>
+  <data name="AboutControlCreditsPs" xml:space="preserve"><value>P.S. ถ้าคุณเลื่อนมาถึงตรงนี้ ลองดูที่ "สไตล์ภาพ → พรีเซ็ต" ในหน้าต่างเนื้อเพลง</value></data>
+  <data name="AboutControlCreditsSecretLine" xml:space="preserve"><value>ขอให้ทุกบรรทัดของเนื้อเพลง ได้ไปถึงหัวใจที่กำลังฟัง</value></data>
+  <data name="AboutControlCreditsDirectorHeader" xml:space="preserve"><value>Director's Cut · เครดิตโบนัส</value></data>
+  <data name="AboutControlCreditsDirectorBody" xml:space="preserve"><value>ขอบคุณเป็นพิเศษแด่ 0.8 px/frame&#10;NAudio — ที่ไม่เคยปล่อยให้เบสโกหก&#10;ทุกบั๊กที่สอนให้เรารู้ว่าต้องมองตรงไหน&#10;ล้อเลื่อน และแรงต้านอันนุ่มนวลของมัน&#10;และคุณ — ที่ดูเครดิตซ้ำเป็นครั้งที่สอง</value></data>
+  <data name="AboutControlCreditsRoleCode" xml:space="preserve"><value>โค้ด</value></data>
+  <data name="AboutControlCreditsRoleI18n" xml:space="preserve"><value>การแปลภาษา</value></data>
+  <data name="AboutControlCreditsRoleQa" xml:space="preserve"><value>การทดสอบ</value></data>
+  <data name="AboutControlCreditsRoleDocs" xml:space="preserve"><value>เอกสาร</value></data>
+  <data name="AboutControlCreditsContributorThanks" xml:space="preserve"><value>ขอบคุณสำหรับทุกสิ่งที่คุณทำให้กับ BetterLyrics</value></data>
+  <data name="AboutControlCreditsAnonymousDonor" xml:space="preserve"><value>คนนี้เลือกที่จะคงความเป็นปริศนา</value></data>
+  <data name="AboutControlCreditsDonorThanks" xml:space="preserve"><value>ขอบคุณสำหรับการสนับสนุน!</value></data>
+  <data name="AboutControlCreditsCityTimes" xml:space="preserve"><value>Thunder Bay {0} · อู่ฮั่น {1} · ต่างกัน {2} ชั่วโมง</value></data>
+  <data name="AboutControlCreditsCityBetween" xml:space="preserve"><value>ระหว่างสองเขตเวลา ด้วยเนื้อเพลงเพียงหน้าเดียว</value></data>
+  <data name="AboutControlCreditsGreetingNewYear" xml:space="preserve"><value>สวัสดีปีใหม่จาก Thunder Bay และอู่ฮั่น!</value></data>
+  <data name="AboutControlCreditsGreetingAnniversary" xml:space="preserve"><value>BetterLyrics ครบรอบ {0} ปี — ขอบคุณที่รับฟัง</value></data>
+  <data name="AboutControlCreditsUnlocked" xml:space="preserve"><value>ปลดล็อกธีมเนื้อเพลงลับแล้ว: {0}</value></data>
+  <data name="SettingsPageVisualStylePresetAmberCrt.Content" xml:space="preserve"><value>CRT อัมเบอร์</value></data>
+  <data name="AboutControlCreditsControlsHint" xml:space="preserve"><value>Space หยุด · ↑↓ ความเร็ว · ←→ บท · R ย้อนกลับ · Esc ออก</value></data>
 </root>

@@ -1456,4 +1456,25 @@
   <data name="SettingsPagePaneToggleButtonToolTip.Content" xml:space="preserve"><value>Espandi o comprimi il riquadro di spostamento</value></data>
   <data name="SettingsPageSearchButtonToolTip.Content" xml:space="preserve"><value>Cerca nelle impostazioni</value></data>
   <data name="SettingsPageSearchCloseToolTip.Content" xml:space="preserve"><value>Chiudi ricerca</value></data>
+  <data name="AboutControlCreditsOsdNowPlaying" xml:space="preserve"><value>In riproduzione: {0}</value></data>
+  <data name="AboutControlCreditsExitHint" xml:space="preserve"><value>Fai clic ovunque o premi Esc per uscire</value></data>
+  <data name="AboutControlCreditsNoSignal" xml:space="preserve"><value>NESSUN SEGNALE</value></data>
+  <data name="AboutControlCreditsPs" xml:space="preserve"><value>P.S. Se sei arrivato fin qui, dai un'occhiata a «Stile visivo → Preimpostazioni» nella finestra dei testi.</value></data>
+  <data name="AboutControlCreditsSecretLine" xml:space="preserve"><value>Che ogni verso trovi la strada verso un cuore in ascolto.</value></data>
+  <data name="AboutControlCreditsDirectorHeader" xml:space="preserve"><value>Director's Cut · Crediti bonus</value></data>
+  <data name="AboutControlCreditsDirectorBody" xml:space="preserve"><value>Grazie di cuore a 0,8 px/frame.&#10;A NAudio — per non lasciare mai mentire il basso.&#10;A ogni bug che ci ha insegnato dove guardare.&#10;Alla rotellina, per la sua dolce resistenza.&#10;E a te — per aver guardato i crediti due volte.</value></data>
+  <data name="AboutControlCreditsRoleCode" xml:space="preserve"><value>Codice</value></data>
+  <data name="AboutControlCreditsRoleI18n" xml:space="preserve"><value>Localizzazione</value></data>
+  <data name="AboutControlCreditsRoleQa" xml:space="preserve"><value>Test</value></data>
+  <data name="AboutControlCreditsRoleDocs" xml:space="preserve"><value>Documentazione</value></data>
+  <data name="AboutControlCreditsContributorThanks" xml:space="preserve"><value>Grazie per tutto ciò che hai fatto per BetterLyrics.</value></data>
+  <data name="AboutControlCreditsAnonymousDonor" xml:space="preserve"><value>Questa persona ha scelto di restare misteriosa.</value></data>
+  <data name="AboutControlCreditsDonorThanks" xml:space="preserve"><value>Grazie per il tuo sostegno!</value></data>
+  <data name="AboutControlCreditsCityTimes" xml:space="preserve"><value>Thunder Bay {0} · Wuhan {1} · {2} h di differenza</value></data>
+  <data name="AboutControlCreditsCityBetween" xml:space="preserve"><value>Tra due fusi orari, un unico foglio di testo.</value></data>
+  <data name="AboutControlCreditsGreetingNewYear" xml:space="preserve"><value>Buon anno da Thunder Bay e Wuhan!</value></data>
+  <data name="AboutControlCreditsGreetingAnniversary" xml:space="preserve"><value>BetterLyrics compie {0} anni — grazie per l'ascolto.</value></data>
+  <data name="AboutControlCreditsUnlocked" xml:space="preserve"><value>Tema nascosto dei testi sbloccato: {0}</value></data>
+  <data name="SettingsPageVisualStylePresetAmberCrt.Content" xml:space="preserve"><value>CRT ambra</value></data>
+  <data name="AboutControlCreditsControlsHint" xml:space="preserve"><value>Spazio Pausa · ↑↓ Velocità · ←→ Capitoli · R Riavvolgi · Esc Esci</value></data>
 </root>

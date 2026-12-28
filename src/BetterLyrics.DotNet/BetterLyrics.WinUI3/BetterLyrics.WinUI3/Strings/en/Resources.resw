@@ -3908,4 +3908,25 @@
   <data name="SettingsPageSearchCloseToolTip.Content" xml:space="preserve">
     <value>Close search</value>
   </data>
+  <data name="AboutControlCreditsOsdNowPlaying" xml:space="preserve"><value>Now Playing: {0}</value></data>
+  <data name="AboutControlCreditsExitHint" xml:space="preserve"><value>Click anywhere or press Esc to exit</value></data>
+  <data name="AboutControlCreditsNoSignal" xml:space="preserve"><value>NO SIGNAL</value></data>
+  <data name="AboutControlCreditsPs" xml:space="preserve"><value>P.S. If you scrolled this far, check Appearance → Preset for a little something.</value></data>
+  <data name="AboutControlCreditsSecretLine" xml:space="preserve"><value>May every lyric line find its way to a listening heart.</value></data>
+  <data name="AboutControlCreditsDirectorHeader" xml:space="preserve"><value>Director's Cut · Bonus Credits</value></data>
+  <data name="AboutControlCreditsDirectorBody" xml:space="preserve"><value>Special thanks to 0.8 px/frame.&#10;NAudio — for never letting the bass lie.&#10;Every bug that taught us where to look.&#10;The scroll wheel, for its gentle resistance.&#10;And you — for watching the credits twice.</value></data>
+  <data name="AboutControlCreditsRoleCode" xml:space="preserve"><value>Code</value></data>
+  <data name="AboutControlCreditsRoleI18n" xml:space="preserve"><value>Localization</value></data>
+  <data name="AboutControlCreditsRoleQa" xml:space="preserve"><value>Testing</value></data>
+  <data name="AboutControlCreditsRoleDocs" xml:space="preserve"><value>Docs</value></data>
+  <data name="AboutControlCreditsContributorThanks" xml:space="preserve"><value>Thank you for everything you've done for BetterLyrics.</value></data>
+  <data name="AboutControlCreditsAnonymousDonor" xml:space="preserve"><value>This friend chose to stay mysterious.</value></data>
+  <data name="AboutControlCreditsDonorThanks" xml:space="preserve"><value>Thank you for your support!</value></data>
+  <data name="AboutControlCreditsCityTimes" xml:space="preserve"><value>Thunder Bay {0} · Wuhan {1} · {2} h apart</value></data>
+  <data name="AboutControlCreditsCityBetween" xml:space="preserve"><value>Between two time zones, one lyric sheet.</value></data>
+  <data name="AboutControlCreditsGreetingNewYear" xml:space="preserve"><value>Happy New Year from Thunder Bay and Wuhan!</value></data>
+  <data name="AboutControlCreditsGreetingAnniversary" xml:space="preserve"><value>BetterLyrics turns {0} — thank you for listening.</value></data>
+  <data name="AboutControlCreditsUnlocked" xml:space="preserve"><value>Hidden lyrics theme unlocked: {0}</value></data>
+  <data name="SettingsPageVisualStylePresetAmberCrt.Content" xml:space="preserve"><value>Amber CRT</value></data>
+  <data name="AboutControlCreditsControlsHint" xml:space="preserve"><value>Space Pause · ↑↓ Speed · ←→ Chapters · R Rewind · Esc Exit</value></data>
 </root>

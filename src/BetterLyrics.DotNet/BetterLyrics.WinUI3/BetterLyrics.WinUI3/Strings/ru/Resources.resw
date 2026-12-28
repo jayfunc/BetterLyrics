@@ -1456,4 +1456,25 @@
   <data name="SettingsPagePaneToggleButtonToolTip.Content" xml:space="preserve"><value>Развернуть или свернуть панель навигации</value></data>
   <data name="SettingsPageSearchButtonToolTip.Content" xml:space="preserve"><value>Поиск параметров</value></data>
   <data name="SettingsPageSearchCloseToolTip.Content" xml:space="preserve"><value>Закрыть поиск</value></data>
+  <data name="AboutControlCreditsOsdNowPlaying" xml:space="preserve"><value>Сейчас играет: {0}</value></data>
+  <data name="AboutControlCreditsExitHint" xml:space="preserve"><value>Нажмите в любом месте или Esc, чтобы выйти</value></data>
+  <data name="AboutControlCreditsNoSignal" xml:space="preserve"><value>НЕТ СИГНАЛА</value></data>
+  <data name="AboutControlCreditsPs" xml:space="preserve"><value>P.S. Если вы докрутили до сюда, загляните в «Визуальный стиль → Пресеты» в окне текстов.</value></data>
+  <data name="AboutControlCreditsSecretLine" xml:space="preserve"><value>Пусть каждая строка песни найдёт путь к слушающему сердцу.</value></data>
+  <data name="AboutControlCreditsDirectorHeader" xml:space="preserve"><value>Режиссёрская версия · Бонусные титры</value></data>
+  <data name="AboutControlCreditsDirectorBody" xml:space="preserve"><value>Особая благодарность 0,8 px/frame.&#10;NAudio — за то, что бас никогда не врёт.&#10;Каждому багу, научившему нас, куда смотреть.&#10;Колесу прокрутки — за мягкое сопротивление.&#10;И вам — за то, что посмотрели титры дважды.</value></data>
+  <data name="AboutControlCreditsRoleCode" xml:space="preserve"><value>Код</value></data>
+  <data name="AboutControlCreditsRoleI18n" xml:space="preserve"><value>Локализация</value></data>
+  <data name="AboutControlCreditsRoleQa" xml:space="preserve"><value>Тестирование</value></data>
+  <data name="AboutControlCreditsRoleDocs" xml:space="preserve"><value>Документация</value></data>
+  <data name="AboutControlCreditsContributorThanks" xml:space="preserve"><value>Спасибо за всё, что вы сделали для BetterLyrics.</value></data>
+  <data name="AboutControlCreditsAnonymousDonor" xml:space="preserve"><value>Этот человек решил остаться загадкой.</value></data>
+  <data name="AboutControlCreditsDonorThanks" xml:space="preserve"><value>Спасибо за вашу поддержку!</value></data>
+  <data name="AboutControlCreditsCityTimes" xml:space="preserve"><value>Thunder Bay {0} · Ухань {1} · разница {2} ч</value></data>
+  <data name="AboutControlCreditsCityBetween" xml:space="preserve"><value>Между двумя часовыми поясами — один лист текста.</value></data>
+  <data name="AboutControlCreditsGreetingNewYear" xml:space="preserve"><value>С Новым годом от Thunder Bay и Уханя!</value></data>
+  <data name="AboutControlCreditsGreetingAnniversary" xml:space="preserve"><value>BetterLyrics исполняется {0} — спасибо, что слушаете.</value></data>
+  <data name="AboutControlCreditsUnlocked" xml:space="preserve"><value>Скрытая тема текстов открыта: {0}</value></data>
+  <data name="SettingsPageVisualStylePresetAmberCrt.Content" xml:space="preserve"><value>Янтарный CRT</value></data>
+  <data name="AboutControlCreditsControlsHint" xml:space="preserve"><value>Пробел Пауза · ↑↓ Скорость · ←→ Главы · R Назад · Esc Выход</value></data>
 </root>

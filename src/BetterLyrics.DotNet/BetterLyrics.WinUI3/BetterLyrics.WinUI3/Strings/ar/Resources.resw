@@ -1456,4 +1456,25 @@
   <data name="SettingsPagePaneToggleButtonToolTip.Content" xml:space="preserve"><value>توسيع جزء التنقل أو طيه</value></data>
   <data name="SettingsPageSearchButtonToolTip.Content" xml:space="preserve"><value>البحث في الإعدادات</value></data>
   <data name="SettingsPageSearchCloseToolTip.Content" xml:space="preserve"><value>إغلاق البحث</value></data>
+  <data name="AboutControlCreditsOsdNowPlaying" xml:space="preserve"><value>قيد التشغيل: {0}</value></data>
+  <data name="AboutControlCreditsExitHint" xml:space="preserve"><value>انقر في أي مكان أو اضغط Esc للخروج</value></data>
+  <data name="AboutControlCreditsNoSignal" xml:space="preserve"><value>لا توجد إشارة</value></data>
+  <data name="AboutControlCreditsPs" xml:space="preserve"><value>ملاحظة: إذا وصلت إلى هنا، ألقِ نظرة على «النمط المرئي → الإعدادات المسبقة» في نافذة الكلمات.</value></data>
+  <data name="AboutControlCreditsSecretLine" xml:space="preserve"><value>ليجد كل سطر من الكلمات طريقه إلى قلب يستمع.</value></data>
+  <data name="AboutControlCreditsDirectorHeader" xml:space="preserve"><value>نسخة المخرج · اعتمادات إضافية</value></data>
+  <data name="AboutControlCreditsDirectorBody" xml:space="preserve"><value>شكر خاص لـ 0.8 px/frame.&#10;ولـ NAudio — لأنه لا يدع الباص يكذب أبدًا.&#10;ولكل خطأ علّمنا أين ننظر.&#10;ولعجلة التمرير على مقاومتها اللطيفة.&#10;ولك — لأنك شاهدت الاعتمادات مرتين.</value></data>
+  <data name="AboutControlCreditsRoleCode" xml:space="preserve"><value>البرمجة</value></data>
+  <data name="AboutControlCreditsRoleI18n" xml:space="preserve"><value>التعريب</value></data>
+  <data name="AboutControlCreditsRoleQa" xml:space="preserve"><value>الاختبار</value></data>
+  <data name="AboutControlCreditsRoleDocs" xml:space="preserve"><value>التوثيق</value></data>
+  <data name="AboutControlCreditsContributorThanks" xml:space="preserve"><value>شكرًا على كل ما قدمته لـ BetterLyrics.</value></data>
+  <data name="AboutControlCreditsAnonymousDonor" xml:space="preserve"><value>اختار هذا الصديق أن يبقى مجهولًا.</value></data>
+  <data name="AboutControlCreditsDonorThanks" xml:space="preserve"><value>شكرًا لدعمك!</value></data>
+  <data name="AboutControlCreditsCityTimes" xml:space="preserve"><value>Thunder Bay {0} · ووهان {1} · فارق {2} ساعة</value></data>
+  <data name="AboutControlCreditsCityBetween" xml:space="preserve"><value>بين منطقتين زمنيتين، ورقة كلمات واحدة.</value></data>
+  <data name="AboutControlCreditsGreetingNewYear" xml:space="preserve"><value>عام جديد سعيد من Thunder Bay وووهان!</value></data>
+  <data name="AboutControlCreditsGreetingAnniversary" xml:space="preserve"><value>BetterLyrics يكمل {0} — شكرًا لاستماعك.</value></data>
+  <data name="AboutControlCreditsUnlocked" xml:space="preserve"><value>تم فتح سمة الكلمات المخفية: {0}</value></data>
+  <data name="SettingsPageVisualStylePresetAmberCrt.Content" xml:space="preserve"><value>CRT الكهرماني</value></data>
+  <data name="AboutControlCreditsControlsHint" xml:space="preserve"><value>مسافة إيقاف · ↑↓ السرعة · ←→ الفصول · R إرجاع · Esc خروج</value></data>
 </root>

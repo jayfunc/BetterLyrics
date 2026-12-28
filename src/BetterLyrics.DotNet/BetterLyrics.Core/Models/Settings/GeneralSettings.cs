@@ -107,6 +107,10 @@ public partial class GeneralSettings : ObservableObject
     [ObservableProperty]
     public partial bool ShowSplashScreen { get; set; } = true;
 
+    /// <summary>Number of times the CRT credits sequence has been watched to the end.</summary>
+    [ObservableProperty]
+    public partial int CreditsWatchCount { get; set; } = 0;
+
     [ObservableProperty]
     public partial DateTime LastAppUpateCheckDateTime { get; set; } = DateTime.Now;
 

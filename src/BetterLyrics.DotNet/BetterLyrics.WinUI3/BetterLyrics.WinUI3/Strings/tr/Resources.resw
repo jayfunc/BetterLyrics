@@ -1456,4 +1456,25 @@
   <data name="SettingsPagePaneToggleButtonToolTip.Content" xml:space="preserve"><value>Gezinti bölmesini genişlet veya daralt</value></data>
   <data name="SettingsPageSearchButtonToolTip.Content" xml:space="preserve"><value>Ayarlarda ara</value></data>
   <data name="SettingsPageSearchCloseToolTip.Content" xml:space="preserve"><value>Aramayı kapat</value></data>
+  <data name="AboutControlCreditsOsdNowPlaying" xml:space="preserve"><value>Şimdi çalıyor: {0}</value></data>
+  <data name="AboutControlCreditsExitHint" xml:space="preserve"><value>Çıkmak için herhangi bir yere tıklayın veya Esc'e basın</value></data>
+  <data name="AboutControlCreditsNoSignal" xml:space="preserve"><value>SİNYAL YOK</value></data>
+  <data name="AboutControlCreditsPs" xml:space="preserve"><value>Not: Buralara kadar geldiyseniz, şarkı sözü penceresindeki "Görsel stil → Ön ayarlar" bölümüne bir göz atın.</value></data>
+  <data name="AboutControlCreditsSecretLine" xml:space="preserve"><value>Her dize, dinleyen bir kalbe ulaşsın.</value></data>
+  <data name="AboutControlCreditsDirectorHeader" xml:space="preserve"><value>Yönetmen Kurgusu · Bonus Künye</value></data>
+  <data name="AboutControlCreditsDirectorBody" xml:space="preserve"><value>0,8 px/frame'e özel teşekkürler.&#10;NAudio'ya — basın hiç yalan söylemesine izin vermediği için.&#10;Bize nereye bakacağımızı öğreten her hataya.&#10;Fare tekerleğine, yumuşacık direnci için.&#10;Ve sana — künyeyi iki kez izlediğin için.</value></data>
+  <data name="AboutControlCreditsRoleCode" xml:space="preserve"><value>Kod</value></data>
+  <data name="AboutControlCreditsRoleI18n" xml:space="preserve"><value>Yerelleştirme</value></data>
+  <data name="AboutControlCreditsRoleQa" xml:space="preserve"><value>Test</value></data>
+  <data name="AboutControlCreditsRoleDocs" xml:space="preserve"><value>Belge</value></data>
+  <data name="AboutControlCreditsContributorThanks" xml:space="preserve"><value>BetterLyrics için yaptığın her şey için teşekkürler.</value></data>
+  <data name="AboutControlCreditsAnonymousDonor" xml:space="preserve"><value>Bu kişi gizemli kalmayı seçti.</value></data>
+  <data name="AboutControlCreditsDonorThanks" xml:space="preserve"><value>Desteğin için teşekkürler!</value></data>
+  <data name="AboutControlCreditsCityTimes" xml:space="preserve"><value>Thunder Bay {0} · Wuhan {1} · {2} saat fark</value></data>
+  <data name="AboutControlCreditsCityBetween" xml:space="preserve"><value>İki saat dilimi arasında tek bir şarkı sözü sayfası.</value></data>
+  <data name="AboutControlCreditsGreetingNewYear" xml:space="preserve"><value>Thunder Bay ve Wuhan'dan mutlu yıllar!</value></data>
+  <data name="AboutControlCreditsGreetingAnniversary" xml:space="preserve"><value>BetterLyrics {0} yaşında — dinlediğin için teşekkürler.</value></data>
+  <data name="AboutControlCreditsUnlocked" xml:space="preserve"><value>Gizli şarkı sözü teması açıldı: {0}</value></data>
+  <data name="SettingsPageVisualStylePresetAmberCrt.Content" xml:space="preserve"><value>Kehribar CRT</value></data>
+  <data name="AboutControlCreditsControlsHint" xml:space="preserve"><value>Boşluk Duraklat · ↑↓ Hız · ←→ Bölüm · R Geri sar · Esc Çıkış</value></data>
 </root>

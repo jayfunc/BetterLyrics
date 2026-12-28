@@ -1456,4 +1456,25 @@
   <data name="SettingsPagePaneToggleButtonToolTip.Content" xml:space="preserve"><value>展開或摺疊導覽列</value></data>
   <data name="SettingsPageSearchButtonToolTip.Content" xml:space="preserve"><value>搜尋設定</value></data>
   <data name="SettingsPageSearchCloseToolTip.Content" xml:space="preserve"><value>關閉搜尋</value></data>
+  <data name="AboutControlCreditsOsdNowPlaying" xml:space="preserve"><value>正在播放：{0}</value></data>
+  <data name="AboutControlCreditsExitHint" xml:space="preserve"><value>點擊任意處或按 Esc 退出</value></data>
+  <data name="AboutControlCreditsNoSignal" xml:space="preserve"><value>無訊號</value></data>
+  <data name="AboutControlCreditsPs" xml:space="preserve"><value>P.S. 能滾到這裡的你，去歌詞視窗的「視覺風格 → 預設」裡找點小驚喜吧。</value></data>
+  <data name="AboutControlCreditsSecretLine" xml:space="preserve"><value>願每一句歌詞，都能被溫柔聽見。</value></data>
+  <data name="AboutControlCreditsDirectorHeader" xml:space="preserve"><value>導演剪輯版 · 彩蛋名單</value></data>
+  <data name="AboutControlCreditsDirectorBody" xml:space="preserve"><value>特別感謝 0.8 px/frame 的耐心。&#10;NAudio——從不讓低音說謊。&#10;每一個 Bug，都教會我們該往哪裡看。&#10;滾輪，以及它恰到好處的阻力。&#10;還有你——願意把名單看第二遍。</value></data>
+  <data name="AboutControlCreditsRoleCode" xml:space="preserve"><value>程式碼</value></data>
+  <data name="AboutControlCreditsRoleI18n" xml:space="preserve"><value>在地化</value></data>
+  <data name="AboutControlCreditsRoleQa" xml:space="preserve"><value>測試</value></data>
+  <data name="AboutControlCreditsRoleDocs" xml:space="preserve"><value>文件</value></data>
+  <data name="AboutControlCreditsContributorThanks" xml:space="preserve"><value>謝謝你為 BetterLyrics 所做的一切。</value></data>
+  <data name="AboutControlCreditsAnonymousDonor" xml:space="preserve"><value>這位朋友選擇保持神祕。</value></data>
+  <data name="AboutControlCreditsDonorThanks" xml:space="preserve"><value>感謝你的支持！</value></data>
+  <data name="AboutControlCreditsCityTimes" xml:space="preserve"><value>Thunder Bay {0} · 武漢 {1} · 相距 {2} 小時</value></data>
+  <data name="AboutControlCreditsCityBetween" xml:space="preserve"><value>隔著兩個時區，共寫一頁歌詞。</value></data>
+  <data name="AboutControlCreditsGreetingNewYear" xml:space="preserve"><value>Thunder Bay 與武漢祝你新年快樂！</value></data>
+  <data name="AboutControlCreditsGreetingAnniversary" xml:space="preserve"><value>BetterLyrics 迎來 {0} 週年——謝謝你的傾聽。</value></data>
+  <data name="AboutControlCreditsUnlocked" xml:space="preserve"><value>已解鎖隱藏歌詞主題：{0}</value></data>
+  <data name="SettingsPageVisualStylePresetAmberCrt.Content" xml:space="preserve"><value>琥珀 CRT</value></data>
+  <data name="AboutControlCreditsControlsHint" xml:space="preserve"><value>空格 暫停 · ↑↓ 速度 · ←→ 章節 · R 倒帶 · Esc 退出</value></data>
 </root>

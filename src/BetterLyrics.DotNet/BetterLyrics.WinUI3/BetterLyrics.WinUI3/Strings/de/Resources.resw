@@ -1457,4 +1457,25 @@
   <data name="SettingsPagePaneToggleButtonToolTip.Content" xml:space="preserve"><value>Navigationsbereich ein- oder ausblenden</value></data>
   <data name="SettingsPageSearchButtonToolTip.Content" xml:space="preserve"><value>Einstellungen durchsuchen</value></data>
   <data name="SettingsPageSearchCloseToolTip.Content" xml:space="preserve"><value>Suche schließen</value></data>
+  <data name="AboutControlCreditsOsdNowPlaying" xml:space="preserve"><value>Läuft gerade: {0}</value></data>
+  <data name="AboutControlCreditsExitHint" xml:space="preserve"><value>Zum Beenden irgendwo klicken oder Esc drücken</value></data>
+  <data name="AboutControlCreditsNoSignal" xml:space="preserve"><value>KEIN SIGNAL</value></data>
+  <data name="AboutControlCreditsPs" xml:space="preserve"><value>P.S. Wenn du bis hierher gescrollt hast, schau im Fenster „Visueller Stil → Voreinstellungen“ nach einer kleinen Überraschung.</value></data>
+  <data name="AboutControlCreditsSecretLine" xml:space="preserve"><value>Möge jede Zeile eines Liedes ihren Weg zu einem hörenden Herzen finden.</value></data>
+  <data name="AboutControlCreditsDirectorHeader" xml:space="preserve"><value>Director's Cut · Bonus-Credits</value></data>
+  <data name="AboutControlCreditsDirectorBody" xml:space="preserve"><value>Besonderen Dank an 0,8 px/frame.&#10;NAudio – dafür, dass der Bass nie lügt.&#10;Jeden Bug, der uns gezeigt hat, wo wir hinsehen müssen.&#10;Das Scrollrad für seinen sanften Widerstand.&#10;Und an dich – dass du die Credits zweimal angesehen hast.</value></data>
+  <data name="AboutControlCreditsRoleCode" xml:space="preserve"><value>Code</value></data>
+  <data name="AboutControlCreditsRoleI18n" xml:space="preserve"><value>Lokalisierung</value></data>
+  <data name="AboutControlCreditsRoleQa" xml:space="preserve"><value>Tests</value></data>
+  <data name="AboutControlCreditsRoleDocs" xml:space="preserve"><value>Doku</value></data>
+  <data name="AboutControlCreditsContributorThanks" xml:space="preserve"><value>Danke für alles, was du für BetterLyrics getan hast.</value></data>
+  <data name="AboutControlCreditsAnonymousDonor" xml:space="preserve"><value>Diese Person bleibt lieber geheimnisvoll.</value></data>
+  <data name="AboutControlCreditsDonorThanks" xml:space="preserve"><value>Danke für deine Unterstützung!</value></data>
+  <data name="AboutControlCreditsCityTimes" xml:space="preserve"><value>Thunder Bay {0} · Wuhan {1} · {2} Std. Zeitunterschied</value></data>
+  <data name="AboutControlCreditsCityBetween" xml:space="preserve"><value>Zwischen zwei Zeitzonen, ein Blatt voller Liedzeilen.</value></data>
+  <data name="AboutControlCreditsGreetingNewYear" xml:space="preserve"><value>Frohes neues Jahr aus Thunder Bay und Wuhan!</value></data>
+  <data name="AboutControlCreditsGreetingAnniversary" xml:space="preserve"><value>BetterLyrics wird {0} – danke fürs Zuhören.</value></data>
+  <data name="AboutControlCreditsUnlocked" xml:space="preserve"><value>Verstecktes Liedtext-Design freigeschaltet: {0}</value></data>
+  <data name="SettingsPageVisualStylePresetAmberCrt.Content" xml:space="preserve"><value>Bernstein-CRT</value></data>
+  <data name="AboutControlCreditsControlsHint" xml:space="preserve"><value>Leertaste Pause · ↑↓ Tempo · ←→ Kapitel · R Zurückspulen · Esc Beenden</value></data>
 </root>

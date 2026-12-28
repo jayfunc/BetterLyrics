@@ -1457,4 +1457,25 @@
   <data name="SettingsPagePaneToggleButtonToolTip.Content" xml:space="preserve"><value>Perluas atau ciutkan panel navigasi</value></data>
   <data name="SettingsPageSearchButtonToolTip.Content" xml:space="preserve"><value>Cari pengaturan</value></data>
   <data name="SettingsPageSearchCloseToolTip.Content" xml:space="preserve"><value>Tutup pencarian</value></data>
+  <data name="AboutControlCreditsOsdNowPlaying" xml:space="preserve"><value>Sedang diputar: {0}</value></data>
+  <data name="AboutControlCreditsExitHint" xml:space="preserve"><value>Klik di mana saja atau tekan Esc untuk keluar</value></data>
+  <data name="AboutControlCreditsNoSignal" xml:space="preserve"><value>TANPA SINYAL</value></data>
+  <data name="AboutControlCreditsPs" xml:space="preserve"><value>P.S. Kalau kamu sudah sampai sejauh ini, coba lihat "Gaya visual → Preset" di jendela lirik.</value></data>
+  <data name="AboutControlCreditsSecretLine" xml:space="preserve"><value>Semoga setiap baris lirik menemukan jalannya ke hati yang mendengarkan.</value></data>
+  <data name="AboutControlCreditsDirectorHeader" xml:space="preserve"><value>Director's Cut · Kredit bonus</value></data>
+  <data name="AboutControlCreditsDirectorBody" xml:space="preserve"><value>Terima kasih khusus untuk 0,8 px/frame.&#10;NAudio — karena tak pernah membiarkan bass berbohong.&#10;Setiap bug yang mengajarkan ke mana harus melihat.&#10;Roda gulir, untuk hambatan lembutnya.&#10;Dan kamu — karena menonton kredit dua kali.</value></data>
+  <data name="AboutControlCreditsRoleCode" xml:space="preserve"><value>Kode</value></data>
+  <data name="AboutControlCreditsRoleI18n" xml:space="preserve"><value>Lokalisasi</value></data>
+  <data name="AboutControlCreditsRoleQa" xml:space="preserve"><value>Pengujian</value></data>
+  <data name="AboutControlCreditsRoleDocs" xml:space="preserve"><value>Dokumen</value></data>
+  <data name="AboutControlCreditsContributorThanks" xml:space="preserve"><value>Terima kasih atas semua yang telah kamu lakukan untuk BetterLyrics.</value></data>
+  <data name="AboutControlCreditsAnonymousDonor" xml:space="preserve"><value>Orang ini memilih tetap misterius.</value></data>
+  <data name="AboutControlCreditsDonorThanks" xml:space="preserve"><value>Terima kasih atas dukunganmu!</value></data>
+  <data name="AboutControlCreditsCityTimes" xml:space="preserve"><value>Thunder Bay {0} · Wuhan {1} · selisih {2} jam</value></data>
+  <data name="AboutControlCreditsCityBetween" xml:space="preserve"><value>Di antara dua zona waktu, satu lembar lirik.</value></data>
+  <data name="AboutControlCreditsGreetingNewYear" xml:space="preserve"><value>Selamat Tahun Baru dari Thunder Bay dan Wuhan!</value></data>
+  <data name="AboutControlCreditsGreetingAnniversary" xml:space="preserve"><value>BetterLyrics genap {0} tahun — terima kasih telah mendengarkan.</value></data>
+  <data name="AboutControlCreditsUnlocked" xml:space="preserve"><value>Tema lirik tersembunyi terbuka: {0}</value></data>
+  <data name="SettingsPageVisualStylePresetAmberCrt.Content" xml:space="preserve"><value>CRT Kuning</value></data>
+  <data name="AboutControlCreditsControlsHint" xml:space="preserve"><value>Spasi Jeda · ↑↓ Kecepatan · ←→ Bab · R Mundur · Esc Keluar</value></data>
 </root>

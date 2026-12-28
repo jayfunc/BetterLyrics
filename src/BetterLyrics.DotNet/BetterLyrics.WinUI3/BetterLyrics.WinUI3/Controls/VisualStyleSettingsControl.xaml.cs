@@ -1,5 +1,7 @@
 using BetterLyrics.Core.Enums;
+using BetterLyrics.Core.Interfaces.Services;
 using BetterLyrics.Core.Models.Settings;
+using CommunityToolkit.Mvvm.DependencyInjection;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using System.ComponentModel;
@@ -13,10 +15,11 @@ public sealed partial class VisualStyleSettingsControl : UserControl
     private const int PresetVhs = 2;
     private const int PresetFilm = 3;
     private const int PresetPoster = 4;
-    private const int PresetCustom = 5;
+    private const int PresetAmberCrt = 5;
 
     private bool _isUpdatingPreset;
     private bool _isSubscribed;
+    private bool _amberCrtAvailable;
 
     public static readonly DependencyProperty VisualStyleSettingsProperty =
         DependencyProperty.Register(nameof(VisualStyleSettings), typeof(VisualStyleSettings),
@@ -46,8 +49,30 @@ public sealed partial class VisualStyleSettingsControl : UserControl
 
     private void VisualStyleSettingsControl_Loaded(object sender, RoutedEventArgs e)
     {
+        EnsureHiddenPresets();
         Subscribe();
         UpdatePresetSelection();
+    }
+
+    private void EnsureHiddenPresets()
+    {
+        if (_amberCrtAvailable) return;
+
+        var unlocked = Ioc.Default.GetRequiredService<ISettingsService>()
+            .AppSettings.GeneralSettings.CreditsWatchCount > 0;
+        if (!unlocked) return;
+
+        var item = new ComboBoxItem
+        {
+            Content = Ioc.Default.GetRequiredService<ILocalizationService>()
+                .GetLocalizedString("SettingsPageVisualStylePresetAmberCrt.Content")
+        };
+        var customIndex = PresetComboBox.Items.IndexOf(PresetCustomItem);
+
+        _isUpdatingPreset = true;
+        PresetComboBox.Items.Insert(customIndex, item);
+        _amberCrtAvailable = true;
+        _isUpdatingPreset = false;
     }
 
     private void VisualStyleSettingsControl_Unloaded(object sender, RoutedEventArgs e)
@@ -79,7 +104,10 @@ public sealed partial class VisualStyleSettingsControl : UserControl
         if (_isUpdatingPreset || VisualStyleSettings == null) return;
 
         _isUpdatingPreset = true;
-        PresetComboBox.SelectedIndex = GetMatchingPresetIndex(VisualStyleSettings);
+        PresetComboBox.SelectedIndex = GetMatchingPresetIndex(
+            VisualStyleSettings,
+            _amberCrtAvailable,
+            PresetComboBox.Items.IndexOf(PresetCustomItem));
         _isUpdatingPreset = false;
     }
 
@@ -88,10 +116,21 @@ public sealed partial class VisualStyleSettingsControl : UserControl
         if (_isUpdatingPreset || VisualStyleSettings == null) return;
 
         var index = PresetComboBox.SelectedIndex;
+        var customIndex = PresetComboBox.Items.IndexOf(PresetCustomItem);
 
         // 自定义 is display-only: the index is derived from the current settings, so snap back.
-        if (index == PresetCustom)
+        if (index == customIndex)
         {
+            UpdatePresetSelection();
+            return;
+        }
+
+        if (index == PresetAmberCrt && _amberCrtAvailable)
+        {
+            _isUpdatingPreset = true;
+            ApplyPreset(VisualStyleSettings, PresetAmberCrt);
+            _isUpdatingPreset = false;
+
             UpdatePresetSelection();
             return;
         }
@@ -195,6 +234,32 @@ public sealed partial class VisualStyleSettingsControl : UserControl
                 s.IsVignetteEnabled = true;
                 s.VignetteStrength = 20;
                 break;
+
+            case PresetAmberCrt:
+                s.IsScanlineEnabled = true;
+                s.ScanlineStrength = 40;
+                s.ScanlineDriftSpeed = 2;
+                s.IsCrtCurvatureEnabled = true;
+                s.CrtCurvatureStrength = 20;
+                s.ScreenCornerRadius = 20;
+                s.IsChromaticAberrationEnabled = true;
+                s.ChromaticAberrationStrength = 30;
+                s.IsChromaticAberrationRadial = true;
+                s.IsPhosphorMaskEnabled = true;
+                s.PhosphorMaskStrength = 14;
+                s.IsScreenFlickerEnabled = true;
+                s.ScreenFlickerStrength = 5;
+                s.IsBloomEnabled = true;
+                s.BloomStrength = 10;
+                s.IsVignetteEnabled = true;
+                s.VignetteStrength = 28;
+                s.ColorGrade = ColorGradeType.Mono;
+                s.ColorGradeStrength = 60;
+                s.ColorGradeBrightness = 2;
+                s.ColorGradeContrast = 8;
+                s.ColorGradeSaturation = 100;
+                s.ColorGradeTemperature = 45;
+                break;
         }
     }
 
@@ -213,8 +278,29 @@ public sealed partial class VisualStyleSettingsControl : UserControl
         s.ScreenCornerRadius == 0 &&
         AreColorAdjustNeutral(s);
 
-    private static int GetMatchingPresetIndex(VisualStyleSettings s)
+    private static int GetMatchingPresetIndex(VisualStyleSettings s, bool amberCrtAvailable, int customIndex)
     {
+        if (amberCrtAvailable &&
+            !s.IsPixelationEnabled &&
+            !s.IsPaletteQuantizationEnabled &&
+            s.IsScanlineEnabled && s.ScanlineStrength == 40 && s.ScanlineDriftSpeed == 2 &&
+            !s.IsVhsJitterEnabled &&
+            s.IsCrtCurvatureEnabled && s.CrtCurvatureStrength == 20 &&
+            s.ScreenCornerRadius == 20 &&
+            s.IsChromaticAberrationEnabled && s.ChromaticAberrationStrength == 30 &&
+            s.IsChromaticAberrationRadial &&
+            s.IsPhosphorMaskEnabled && s.PhosphorMaskStrength == 14 &&
+            s.IsScreenFlickerEnabled && s.ScreenFlickerStrength == 5 &&
+            !s.IsFilmGrainEnabled &&
+            s.IsBloomEnabled && s.BloomStrength == 10 &&
+            !s.IsFilmDustEnabled &&
+            !s.IsFilmGateWeaveEnabled &&
+            s.IsVignetteEnabled && s.VignetteStrength == 28 &&
+            s.ColorGrade == ColorGradeType.Mono && s.ColorGradeStrength == 60 &&
+            s.ColorGradeBrightness == 2 && s.ColorGradeContrast == 8 &&
+            s.ColorGradeSaturation == 100 && s.ColorGradeTemperature == 45)
+            return PresetAmberCrt;
+
         if (!s.IsPixelationEnabled &&
             !s.IsPaletteQuantizationEnabled &&
             !s.IsScanlineEnabled &&
@@ -298,6 +384,6 @@ public sealed partial class VisualStyleSettingsControl : UserControl
             AreExtraEffectsOff(s))
             return PresetPoster;
 
-        return PresetCustom;
+        return customIndex;
     }
 }

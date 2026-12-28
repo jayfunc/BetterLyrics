@@ -1456,4 +1456,25 @@
   <data name="SettingsPagePaneToggleButtonToolTip.Content" xml:space="preserve"><value>Développer ou réduire le volet de navigation</value></data>
   <data name="SettingsPageSearchButtonToolTip.Content" xml:space="preserve"><value>Rechercher dans les paramètres</value></data>
   <data name="SettingsPageSearchCloseToolTip.Content" xml:space="preserve"><value>Fermer la recherche</value></data>
+  <data name="AboutControlCreditsOsdNowPlaying" xml:space="preserve"><value>Lecture en cours : {0}</value></data>
+  <data name="AboutControlCreditsExitHint" xml:space="preserve"><value>Cliquez n'importe où ou appuyez sur Échap pour quitter</value></data>
+  <data name="AboutControlCreditsNoSignal" xml:space="preserve"><value>PAS DE SIGNAL</value></data>
+  <data name="AboutControlCreditsPs" xml:space="preserve"><value>P.-S. Si vous êtes arrivé jusqu'ici, jetez un œil à « Style visuel → Préréglages » dans la fenêtre des paroles.</value></data>
+  <data name="AboutControlCreditsSecretLine" xml:space="preserve"><value>Que chaque ligne de parole trouve le chemin d'un cœur qui écoute.</value></data>
+  <data name="AboutControlCreditsDirectorHeader" xml:space="preserve"><value>Director's Cut · Crédits bonus</value></data>
+  <data name="AboutControlCreditsDirectorBody" xml:space="preserve"><value>Merci tout particulièrement à 0,8 px/frame.&#10;À NAudio — pour ne jamais laisser les basses mentir.&#10;À chaque bug qui nous a appris où regarder.&#10;À la molette, pour sa douce résistance.&#10;Et à vous — d'avoir regardé les crédits deux fois.</value></data>
+  <data name="AboutControlCreditsRoleCode" xml:space="preserve"><value>Code</value></data>
+  <data name="AboutControlCreditsRoleI18n" xml:space="preserve"><value>Localisation</value></data>
+  <data name="AboutControlCreditsRoleQa" xml:space="preserve"><value>Tests</value></data>
+  <data name="AboutControlCreditsRoleDocs" xml:space="preserve"><value>Documentation</value></data>
+  <data name="AboutControlCreditsContributorThanks" xml:space="preserve"><value>Merci pour tout ce que vous avez fait pour BetterLyrics.</value></data>
+  <data name="AboutControlCreditsAnonymousDonor" xml:space="preserve"><value>Cette personne a choisi de rester mystérieuse.</value></data>
+  <data name="AboutControlCreditsDonorThanks" xml:space="preserve"><value>Merci pour votre soutien !</value></data>
+  <data name="AboutControlCreditsCityTimes" xml:space="preserve"><value>Thunder Bay {0} · Wuhan {1} · {2} h d'écart</value></data>
+  <data name="AboutControlCreditsCityBetween" xml:space="preserve"><value>Entre deux fuseaux horaires, une seule feuille de paroles.</value></data>
+  <data name="AboutControlCreditsGreetingNewYear" xml:space="preserve"><value>Bonne année depuis Thunder Bay et Wuhan !</value></data>
+  <data name="AboutControlCreditsGreetingAnniversary" xml:space="preserve"><value>BetterLyrics fête ses {0} ans — merci d'écouter.</value></data>
+  <data name="AboutControlCreditsUnlocked" xml:space="preserve"><value>Thème de paroles caché débloqué : {0}</value></data>
+  <data name="SettingsPageVisualStylePresetAmberCrt.Content" xml:space="preserve"><value>CRT ambre</value></data>
+  <data name="AboutControlCreditsControlsHint" xml:space="preserve"><value>Espace Pause · ↑↓ Vitesse · ←→ Chapitres · R Rembobiner · Échap Quitter</value></data>
 </root>

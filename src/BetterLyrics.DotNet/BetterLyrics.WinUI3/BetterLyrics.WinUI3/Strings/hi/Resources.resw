@@ -1456,4 +1456,25 @@
   <data name="SettingsPagePaneToggleButtonToolTip.Content" xml:space="preserve"><value>नेविगेशन फलक का विस्तार या संक्षिप्त करें</value></data>
   <data name="SettingsPageSearchButtonToolTip.Content" xml:space="preserve"><value>सेटिंग्स खोजें</value></data>
   <data name="SettingsPageSearchCloseToolTip.Content" xml:space="preserve"><value>खोज बंद करें</value></data>
+  <data name="AboutControlCreditsOsdNowPlaying" xml:space="preserve"><value>अभी चल रहा है: {0}</value></data>
+  <data name="AboutControlCreditsExitHint" xml:space="preserve"><value>कहीं भी क्लिक करें या बाहर निकलने के लिए Esc दबाएँ</value></data>
+  <data name="AboutControlCreditsNoSignal" xml:space="preserve"><value>कोई सिग्नल नहीं</value></data>
+  <data name="AboutControlCreditsPs" xml:space="preserve"><value>P.S. अगर आप यहाँ तक स्क्रॉल कर आए हैं, तो गीत विंडो में «विज़ुअल स्टाइल → प्रीसेट» ज़रूर देखें।</value></data>
+  <data name="AboutControlCreditsSecretLine" xml:space="preserve"><value>हर गीत पंक्ति किसी सुनते हुए दिल तक पहुँचे।</value></data>
+  <data name="AboutControlCreditsDirectorHeader" xml:space="preserve"><value>डायरेक्टर कट · बोनस क्रेडिट</value></data>
+  <data name="AboutControlCreditsDirectorBody" xml:space="preserve"><value>0.8 px/frame का विशेष आभार।&#10;NAudio — बास को कभी झूठ न बोलने देने के लिए।&#10;हर उस बग के लिए जिसने हमें बताया कि कहाँ देखना है।&#10;स्क्रॉल व्हील और उसके नरम प्रतिरोध के लिए।&#10;और आपका — क्रेडिट दो बार देखने के लिए।</value></data>
+  <data name="AboutControlCreditsRoleCode" xml:space="preserve"><value>कोड</value></data>
+  <data name="AboutControlCreditsRoleI18n" xml:space="preserve"><value>स्थानीयकरण</value></data>
+  <data name="AboutControlCreditsRoleQa" xml:space="preserve"><value>परीक्षण</value></data>
+  <data name="AboutControlCreditsRoleDocs" xml:space="preserve"><value>दस्तावेज़</value></data>
+  <data name="AboutControlCreditsContributorThanks" xml:space="preserve"><value>BetterLyrics के लिए आपके हर योगदान के लिए धन्यवाद।</value></data>
+  <data name="AboutControlCreditsAnonymousDonor" xml:space="preserve"><value>इन्होंने रहस्यमय बने रहना चुना।</value></data>
+  <data name="AboutControlCreditsDonorThanks" xml:space="preserve"><value>आपके समर्थन के लिए धन्यवाद!</value></data>
+  <data name="AboutControlCreditsCityTimes" xml:space="preserve"><value>Thunder Bay {0} · वुहान {1} · {2} घंटे का अंतर</value></data>
+  <data name="AboutControlCreditsCityBetween" xml:space="preserve"><value>दो समय क्षेत्रों के बीच, एक गीत पत्रक।</value></data>
+  <data name="AboutControlCreditsGreetingNewYear" xml:space="preserve"><value>Thunder Bay और वुहान की ओर से नववर्ष की शुभकामनाएँ!</value></data>
+  <data name="AboutControlCreditsGreetingAnniversary" xml:space="preserve"><value>BetterLyrics के {0} वर्ष पूरे — सुनने के लिए धन्यवाद।</value></data>
+  <data name="AboutControlCreditsUnlocked" xml:space="preserve"><value>छिपी गीत थीम अनलॉक हुई: {0}</value></data>
+  <data name="SettingsPageVisualStylePresetAmberCrt.Content" xml:space="preserve"><value>एम्बर CRT</value></data>
+  <data name="AboutControlCreditsControlsHint" xml:space="preserve"><value>Space रोकें · ↑↓ गति · ←→ अध्याय · R पीछे · Esc बाहर</value></data>
 </root>

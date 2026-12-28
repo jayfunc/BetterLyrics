@@ -23,7 +23,7 @@
                             <ComboBoxItem x:Uid="SettingsPageVisualStylePresetVhs" />
                             <ComboBoxItem x:Uid="SettingsPageVisualStylePresetFilm" />
                             <ComboBoxItem x:Uid="SettingsPageVisualStylePresetPoster" />
-                            <ComboBoxItem x:Uid="SettingsPageVisualStylePresetCustom" />
+                            <ComboBoxItem x:Name="PresetCustomItem" x:Uid="SettingsPageVisualStylePresetCustom" />
                         </ComboBox>
                     </controls:SettingsCard>
 
