@@ -47,7 +47,7 @@ public partial class SettingsPageViewModel : ObservableRecipient, ISingletonView
 
     public ObservableCollection<SettingsNavMenuItem> NavItems { get; } = [];
 
-    public ObservableCollection<SettingsPathSegment> PathSegments { get; } = [];
+    [ObservableProperty] public partial IReadOnlyList<SettingsPathSegment> PathSegments { get; set; } = [];
 
     public ObservableCollection<SettingSearchItem> FilteredSettings { get; } = [];
 
@@ -191,15 +191,41 @@ public partial class SettingsPageViewModel : ObservableRecipient, ISingletonView
         CurrentPath = string.Join(" > ", displayPathSegments);
         CurrentDeepLink = string.Join("/", uriSegments);
 
-        PathSegments.Clear();
+        var newSegments = new List<SettingsPathSegment>(displayPathSegments.Count);
         for (var i = 0; i < displayPathSegments.Count; i++)
         {
-            PathSegments.Add(new SettingsPathSegment
+            newSegments.Add(new SettingsPathSegment
             {
                 Label = displayPathSegments[i],
                 Target = targets[i]
             });
         }
+
+        if (!AreSegmentsEqual(PathSegments, newSegments))
+        {
+            PathSegments = newSegments;
+        }
+    }
+
+    private static bool AreSegmentsEqual(IReadOnlyList<SettingsPathSegment> left, IReadOnlyList<SettingsPathSegment> right)
+    {
+        if (left.Count != right.Count) return false;
+
+        for (var i = 0; i < left.Count; i++)
+        {
+            var a = left[i];
+            var b = right[i];
+            if (a.Label != b.Label ||
+                a.Target.Section != b.Target.Section ||
+                !Equals(a.Target.Subsection, b.Target.Subsection) ||
+                !Equals(a.Target.TargetPage, b.Target.TargetPage) ||
+                !Equals(a.Target.TargetParameter, b.Target.TargetParameter))
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     private string GetLocalizedSectionName(SettingsSection section)

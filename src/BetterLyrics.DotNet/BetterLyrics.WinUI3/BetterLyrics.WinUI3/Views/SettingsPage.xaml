@@ -206,6 +206,7 @@
                                 Glyph="&#xE62F;" />
                         </Button>
                         <BreadcrumbBar
+                            x:Name="PathBreadcrumbBar"
                             Grid.Column="1"
                             ItemClicked="PathBreadcrumbBar_ItemClicked"
                             ItemsSource="{x:Bind ViewModel.PathSegments, Mode=OneWay}">

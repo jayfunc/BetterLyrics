@@ -129,6 +129,7 @@ public sealed partial class SettingsPage : BasePage
     {
         NavView?.MenuItemsSource = null;
         SearchBox?.ItemsSource = null;
+        PathBreadcrumbBar?.ItemsSource = null;
     }
 
     private void AutoSuggestBox_GotFocus(object sender, RoutedEventArgs e)
