@@ -1453,4 +1453,7 @@
   <data name="GuideSourceExampleAppleMusic.Text" xml:space="preserve"><value>Apple Music</value></data>
   <data name="GuideSourceExampleLocal.Text" xml:space="preserve"><value>เพลงในเครื่อง</value></data>
   <data name="GuideSourceExamplePlugins.Text" xml:space="preserve"><value>ปลั๊กอิน</value></data>
+  <data name="SettingsPagePaneToggleButtonToolTip.Content" xml:space="preserve"><value>ขยายหรือยุบบานนำทาง</value></data>
+  <data name="SettingsPageSearchButtonToolTip.Content" xml:space="preserve"><value>ค้นหาการตั้งค่า</value></data>
+  <data name="SettingsPageSearchCloseToolTip.Content" xml:space="preserve"><value>ปิดการค้นหา</value></data>
 </root>

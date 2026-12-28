@@ -1453,4 +1453,7 @@
   <data name="GuideSourceExampleAppleMusic.Text" xml:space="preserve"><value>Apple Music</value></data>
   <data name="GuideSourceExampleLocal.Text" xml:space="preserve"><value>로컬 곡</value></data>
   <data name="GuideSourceExamplePlugins.Text" xml:space="preserve"><value>플러그인</value></data>
+  <data name="SettingsPagePaneToggleButtonToolTip.Content" xml:space="preserve"><value>탐색 창 펼치기 또는 접기</value></data>
+  <data name="SettingsPageSearchButtonToolTip.Content" xml:space="preserve"><value>설정 검색</value></data>
+  <data name="SettingsPageSearchCloseToolTip.Content" xml:space="preserve"><value>검색 닫기</value></data>
 </root>

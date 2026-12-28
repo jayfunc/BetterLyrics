@@ -1453,4 +1453,7 @@
   <data name="GuideSourceExampleAppleMusic.Text" xml:space="preserve"><value>Apple Music</value></data>
   <data name="GuideSourceExampleLocal.Text" xml:space="preserve"><value>Yerel parçalar</value></data>
   <data name="GuideSourceExamplePlugins.Text" xml:space="preserve"><value>Eklentiler</value></data>
+  <data name="SettingsPagePaneToggleButtonToolTip.Content" xml:space="preserve"><value>Gezinti bölmesini genişlet veya daralt</value></data>
+  <data name="SettingsPageSearchButtonToolTip.Content" xml:space="preserve"><value>Ayarlarda ara</value></data>
+  <data name="SettingsPageSearchCloseToolTip.Content" xml:space="preserve"><value>Aramayı kapat</value></data>
 </root>

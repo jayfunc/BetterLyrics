@@ -1453,4 +1453,7 @@
   <data name="GuideSourceExampleAppleMusic.Text" xml:space="preserve"><value>Apple Music</value></data>
   <data name="GuideSourceExampleLocal.Text" xml:space="preserve"><value>本機曲目</value></data>
   <data name="GuideSourceExamplePlugins.Text" xml:space="preserve"><value>外掛</value></data>
+  <data name="SettingsPagePaneToggleButtonToolTip.Content" xml:space="preserve"><value>展開或摺疊導覽列</value></data>
+  <data name="SettingsPageSearchButtonToolTip.Content" xml:space="preserve"><value>搜尋設定</value></data>
+  <data name="SettingsPageSearchCloseToolTip.Content" xml:space="preserve"><value>關閉搜尋</value></data>
 </root>

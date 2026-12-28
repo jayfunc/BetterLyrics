@@ -1454,4 +1454,7 @@
   <data name="GuideSourceExampleAppleMusic.Text" xml:space="preserve"><value>Apple Music</value></data>
   <data name="GuideSourceExampleLocal.Text" xml:space="preserve"><value>Trek lokal</value></data>
   <data name="GuideSourceExamplePlugins.Text" xml:space="preserve"><value>Plugin</value></data>
+  <data name="SettingsPagePaneToggleButtonToolTip.Content" xml:space="preserve"><value>Perluas atau ciutkan panel navigasi</value></data>
+  <data name="SettingsPageSearchButtonToolTip.Content" xml:space="preserve"><value>Cari pengaturan</value></data>
+  <data name="SettingsPageSearchCloseToolTip.Content" xml:space="preserve"><value>Tutup pencarian</value></data>
 </root>

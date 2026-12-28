@@ -15,14 +15,123 @@
     xmlns:views="using:BetterLyrics.WinUI3.Views"
     mc:Ignorable="d">
 
-    <Grid x:Name="RootGrid">
+    <Grid x:Name="RootGrid" SizeChanged="RootGrid_SizeChanged">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" MinHeight="42">
+            <StackPanel
+                Margin="4,0,0,0"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Center"
+                Orientation="Horizontal">
+                <Button
+                    x:Name="PaneToggleButton"
+                    Margin="0,6,4,0"
+                    Padding="12,10"
+                    Click="PaneToggleButton_Click"
+                    Style="{StaticResource GhostButtonStyle}">
+                    <ToolTipService.ToolTip>
+                        <ToolTip x:Uid="SettingsPagePaneToggleButtonToolTip" />
+                    </ToolTipService.ToolTip>
+                    <StackPanel Orientation="Horizontal" Spacing="16">
+                        <Image Height="16" Source="/Assets/Logo.png" />
+                        <TextBlock
+                            VerticalAlignment="Center"
+                            Style="{ThemeResource CaptionTextBlockStyle}"
+                            Text="BetterLyrics"
+                            Visibility="{x:Bind NavView.IsPaneOpen, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
+                    </StackPanel>
+                </Button>
+                <Button
+                    x:Name="SearchButton"
+                    Margin="0,6,0,0"
+                    Padding="13,10"
+                    Click="SearchButton_Click"
+                    Style="{StaticResource GhostButtonStyle}"
+                    Visibility="Collapsed">
+                    <ToolTipService.ToolTip>
+                        <ToolTip x:Name="SearchButtonToolTip" x:Uid="SettingsPageSearchButtonToolTip" />
+                    </ToolTipService.ToolTip>
+                    <FontIcon
+                        x:Name="SearchButtonIcon"
+                        FontFamily="{StaticResource SegoeFluentIcons}"
+                        FontSize="14"
+                        Glyph="&#xE721;" />
+                </Button>
+            </StackPanel>
+            <AutoSuggestBox
+                x:Name="SearchBox"
+                x:Uid="SettingsSearchBox"
+                MaxWidth="400"
+                Margin="240,6,240,0"
+                VerticalAlignment="Center"
+                GotFocus="AutoSuggestBox_GotFocus"
+                ItemsSource="{x:Bind ViewModel.FilteredSettings, Mode=OneWay}"
+                KeyDown="SearchBox_KeyDown"
+                QueryIcon="Find"
+                SuggestionChosen="AutoSuggestBox_SuggestionChosen"
+                Text="{x:Bind ViewModel.SearchQuery, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                UpdateTextOnSelect="False">
+                <AutoSuggestBox.ItemTemplateSelector>
+                    <selectors:SettingSearchItemTemplateSelector>
+                        <selectors:SettingSearchItemTemplateSelector.NormalTemplate>
+                            <DataTemplate x:DataType="models:SettingSearchItem">
+                                <StackPanel Margin="0,4" Spacing="2">
+                                    <TextBlock Text="{x:Bind Title}" />
+                                    <TextBlock
+                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                        Style="{ThemeResource CaptionTextBlockStyle}"
+                                        Text="{x:Bind Path}"
+                                        TextWrapping="Wrap" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </selectors:SettingSearchItemTemplateSelector.NormalTemplate>
+                        <selectors:SettingSearchItemTemplateSelector.LoadingTemplate>
+                            <DataTemplate x:DataType="models:SettingSearchItem">
+                                <StackPanel
+                                    Margin="0,8"
+                                    Orientation="Horizontal"
+                                    Spacing="12">
+                                    <ProgressRing
+                                        Width="16"
+                                        Height="16"
+                                        IsActive="True" />
+                                    <TextBlock
+                                        x:Uid="SettingsPageSearchLoading"
+                                        VerticalAlignment="Center"
+                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </selectors:SettingSearchItemTemplateSelector.LoadingTemplate>
+                        <selectors:SettingSearchItemTemplateSelector.NotFoundTemplate>
+                            <DataTemplate x:DataType="models:SettingSearchItem">
+                                <StackPanel Margin="0,8">
+                                    <TextBlock x:Uid="SettingsPageSearchNotFound" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </selectors:SettingSearchItemTemplateSelector.NotFoundTemplate>
+                    </selectors:SettingSearchItemTemplateSelector>
+                </AutoSuggestBox.ItemTemplateSelector>
+            </AutoSuggestBox>
+        </Grid>
 
         <NavigationView
             x:Name="NavView"
+            Grid.Row="1"
             IsBackButtonVisible="Collapsed"
+            IsPaneToggleButtonVisible="False"
             IsSettingsVisible="False"
             MenuItemsSource="{x:Bind ViewModel.NavItems}"
             SelectedItem="{x:Bind ViewModel.SelectedNavItem, Mode=TwoWay}">
+            <NavigationView.Resources>
+                <!--  去掉内容区统一的浅色层  -->
+                <SolidColorBrush x:Key="NavigationViewContentBackground" Color="Transparent" />
+                <SolidColorBrush x:Key="NavigationViewContentGridBorderBrush" Color="Transparent" />
+                <CornerRadius x:Key="NavigationViewContentGridCornerRadius">0</CornerRadius>
+            </NavigationView.Resources>
             <NavigationView.MenuItemTemplate>
                 <DataTemplate x:DataType="models:SettingsNavMenuItem">
                     <NavigationViewItem Content="{x:Bind Label}">
@@ -33,66 +142,7 @@
                 </DataTemplate>
             </NavigationView.MenuItemTemplate>
 
-            <NavigationView.PaneHeader>
-                <AutoSuggestBox
-                    x:Name="SearchBox"
-                    x:Uid="SettingsSearchBox"
-                    Margin="0,0,3,0"
-                    VerticalAlignment="Center"
-                    GotFocus="AutoSuggestBox_GotFocus"
-                    ItemsSource="{x:Bind ViewModel.FilteredSettings, Mode=OneWay}"
-                    SuggestionChosen="AutoSuggestBox_SuggestionChosen"
-                    Text="{x:Bind ViewModel.SearchQuery, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                    UpdateTextOnSelect="False">
-                    <AutoSuggestBox.Resources>
-                        <SolidColorBrush x:Key="TextControlBackground" Color="Transparent" />
-                        <SolidColorBrush x:Key="TextControlBorderBrush" Color="Transparent" />
-                        <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="Transparent" />
-                    </AutoSuggestBox.Resources>
-                    <AutoSuggestBox.ItemTemplateSelector>
-                        <selectors:SettingSearchItemTemplateSelector>
-                            <selectors:SettingSearchItemTemplateSelector.NormalTemplate>
-                                <DataTemplate x:DataType="models:SettingSearchItem">
-                                    <StackPanel Margin="0,4" Spacing="2">
-                                        <TextBlock Text="{x:Bind Title}" />
-                                        <TextBlock
-                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                            Style="{ThemeResource CaptionTextBlockStyle}"
-                                            Text="{x:Bind Path}"
-                                            TextWrapping="Wrap" />
-                                    </StackPanel>
-                                </DataTemplate>
-                            </selectors:SettingSearchItemTemplateSelector.NormalTemplate>
-                            <selectors:SettingSearchItemTemplateSelector.LoadingTemplate>
-                                <DataTemplate x:DataType="models:SettingSearchItem">
-                                    <StackPanel
-                                        Margin="0,8"
-                                        Orientation="Horizontal"
-                                        Spacing="12">
-                                        <ProgressRing
-                                            Width="16"
-                                            Height="16"
-                                            IsActive="True" />
-                                        <TextBlock
-                                            x:Uid="SettingsPageSearchLoading"
-                                            VerticalAlignment="Center"
-                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                                    </StackPanel>
-                                </DataTemplate>
-                            </selectors:SettingSearchItemTemplateSelector.LoadingTemplate>
-                            <selectors:SettingSearchItemTemplateSelector.NotFoundTemplate>
-                                <DataTemplate x:DataType="models:SettingSearchItem">
-                                    <StackPanel Margin="0,8">
-                                        <TextBlock x:Uid="SettingsPageSearchNotFound" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                                    </StackPanel>
-                                </DataTemplate>
-                            </selectors:SettingSearchItemTemplateSelector.NotFoundTemplate>
-                        </selectors:SettingSearchItemTemplateSelector>
-                    </AutoSuggestBox.ItemTemplateSelector>
-                </AutoSuggestBox>
-            </NavigationView.PaneHeader>
-
-            <Grid>
+            <Grid Margin="0,6,0,0">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="*" />
                     <RowDefinition Height="Auto" />
@@ -101,6 +151,8 @@
                 <controls:SwitchPresenter
                     x:Name="ContentSwitch"
                     Grid.Row="0"
+                    Background="{ThemeResource LayerFillColorDefaultBrush}"
+                    CornerRadius="{StaticResource ControlCornerRadius}"
                     Value="{x:Bind ViewModel.SelectedNavItem.Section, Mode=OneWay}">
                     <controls:SwitchPresenter.ContentTransitions>
                         <TransitionCollection>
@@ -156,11 +208,10 @@
                         <BreadcrumbBar
                             Grid.Column="1"
                             ItemClicked="PathBreadcrumbBar_ItemClicked"
-                            ItemsSource="{x:Bind ViewModel.PathSegments, Mode=OneWay}"
-                            ToolTipService.ToolTip="{x:Bind ViewModel.CurrentPath, Mode=OneWay}">
+                            ItemsSource="{x:Bind ViewModel.PathSegments, Mode=OneWay}">
                             <BreadcrumbBar.ItemTemplate>
                                 <DataTemplate x:DataType="models:SettingsPathSegment">
-                                    <TextBlock Text="{x:Bind Label}" />
+                                    <TextBlock Style="{ThemeResource CaptionTextBlockStyle}" Text="{x:Bind Label}" />
                                 </DataTemplate>
                             </BreadcrumbBar.ItemTemplate>
                         </BreadcrumbBar>
@@ -172,6 +223,7 @@
 
         <Grid
             x:Name="LoadingOverlay"
+            Grid.RowSpan="2"
             Background="Transparent"
             Visibility="Collapsed">
             <ProgressBar

@@ -1453,4 +1453,7 @@
   <data name="GuideSourceExampleAppleMusic.Text" xml:space="preserve"><value>Apple Music</value></data>
   <data name="GuideSourceExampleLocal.Text" xml:space="preserve"><value>स्थानीय ट्रैक</value></data>
   <data name="GuideSourceExamplePlugins.Text" xml:space="preserve"><value>प्लगइन</value></data>
+  <data name="SettingsPagePaneToggleButtonToolTip.Content" xml:space="preserve"><value>नेविगेशन फलक का विस्तार या संक्षिप्त करें</value></data>
+  <data name="SettingsPageSearchButtonToolTip.Content" xml:space="preserve"><value>सेटिंग्स खोजें</value></data>
+  <data name="SettingsPageSearchCloseToolTip.Content" xml:space="preserve"><value>खोज बंद करें</value></data>
 </root>

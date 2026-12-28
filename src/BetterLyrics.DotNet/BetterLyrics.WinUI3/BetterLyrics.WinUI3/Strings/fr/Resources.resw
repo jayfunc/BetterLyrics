@@ -1453,4 +1453,7 @@
   <data name="GuideSourceExampleAppleMusic.Text" xml:space="preserve"><value>Apple Music</value></data>
   <data name="GuideSourceExampleLocal.Text" xml:space="preserve"><value>Pistes locales</value></data>
   <data name="GuideSourceExamplePlugins.Text" xml:space="preserve"><value>Extensions</value></data>
+  <data name="SettingsPagePaneToggleButtonToolTip.Content" xml:space="preserve"><value>Développer ou réduire le volet de navigation</value></data>
+  <data name="SettingsPageSearchButtonToolTip.Content" xml:space="preserve"><value>Rechercher dans les paramètres</value></data>
+  <data name="SettingsPageSearchCloseToolTip.Content" xml:space="preserve"><value>Fermer la recherche</value></data>
 </root>

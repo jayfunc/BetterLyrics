@@ -2,6 +2,7 @@
 
 using BetterLyrics.Core.Enums;
 using BetterLyrics.Core.Extensions;
+using BetterLyrics.Core.Interfaces.Services;
 using BetterLyrics.Core.Models;
 using BetterLyrics.Core.ViewModels;
 using BetterLyrics.WinUI3.Controls;
@@ -12,23 +13,31 @@ using Microsoft.UI.Composition;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Hosting;
+using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using System;
 using System.Threading.Tasks;
+using Windows.System;
 
 namespace BetterLyrics.WinUI3.Views;
 
 public sealed partial class SettingsPage : BasePage
 {
+    private const double NarrowWidthThreshold = 720;
+
     public SettingsPageViewModel ViewModel => (SettingsPageViewModel)DataContext;
 
-    private readonly TitleBarPassthroughRegion _searchBoxPassthroughRegion;
+    private readonly ILocalizationService _localizationService =
+        Ioc.Default.GetRequiredService<ILocalizationService>();
+    private readonly TitleBarPassthroughRegion _titleBarPassthroughRegion;
+    private bool _isNarrow;
+    private bool _isSearchOverlayOpen;
 
     public SettingsPage()
     {
         DataContext = Ioc.Default.GetRequiredService<SettingsPageViewModel>();
         InitializeComponent();
-        _searchBoxPassthroughRegion = new(SearchBox);
+        _titleBarPassthroughRegion = new(SearchBox, PaneToggleButton, SearchButton);
     }
 
     protected override void BindGeneratedControls()
@@ -44,6 +53,76 @@ public sealed partial class SettingsPage : BasePage
     protected override void OnLoaded()
     {
         ViewModel.SelectedNavItem ??= ViewModel.NavItems[0];
+        _isNarrow = RootGrid.ActualWidth < NarrowWidthThreshold;
+        UpdateHeaderLayout();
+    }
+
+    private void PaneToggleButton_Click(object sender, RoutedEventArgs e)
+    {
+        NavView.IsPaneOpen = !NavView.IsPaneOpen;
+    }
+
+    private void RootGrid_SizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        var isNarrow = e.NewSize.Width < NarrowWidthThreshold;
+        if (isNarrow == _isNarrow) return;
+
+        _isNarrow = isNarrow;
+        if (!isNarrow) _isSearchOverlayOpen = false;
+        UpdateHeaderLayout();
+    }
+
+    private void SearchButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (!_isNarrow) return;
+
+        _isSearchOverlayOpen = !_isSearchOverlayOpen;
+        UpdateHeaderLayout();
+
+        if (_isSearchOverlayOpen)
+        {
+            SearchBox.Focus(FocusState.Programmatic);
+        }
+    }
+
+    private void SearchBox_KeyDown(object sender, KeyRoutedEventArgs e)
+    {
+        if (e.Key == VirtualKey.Escape && _isSearchOverlayOpen)
+        {
+            _isSearchOverlayOpen = false;
+            UpdateHeaderLayout();
+            e.Handled = true;
+        }
+    }
+
+    private void UpdateHeaderLayout()
+    {
+        var showOverlay = _isNarrow && _isSearchOverlayOpen;
+
+        PaneToggleButton.Visibility = showOverlay ? Visibility.Collapsed : Visibility.Visible;
+        SearchButton.Visibility = _isNarrow ? Visibility.Visible : Visibility.Collapsed;
+        SearchButtonIcon.Glyph = showOverlay ? "\uE711" : "\uE721";
+        SearchButtonToolTip.Content = _localizationService.GetLocalizedString(
+            showOverlay ? "SettingsPageSearchCloseToolTip.Content" : "SettingsPageSearchButtonToolTip.Content");
+
+        if (!_isNarrow)
+        {
+            SearchBox.Visibility = Visibility.Visible;
+            SearchBox.Margin = new Thickness(240, 6, 240, 0);
+            SearchBox.MaxWidth = 400;
+        }
+        else if (!_isSearchOverlayOpen)
+        {
+            SearchBox.Visibility = Visibility.Collapsed;
+        }
+        else
+        {
+            SearchBox.Visibility = Visibility.Visible;
+            SearchBox.Margin = new Thickness(49, 6, 240, 0);
+            SearchBox.MaxWidth = double.PositiveInfinity;
+        }
+
+        _titleBarPassthroughRegion.Refresh();
     }
 
     protected override void OnUnloaded()
@@ -69,6 +148,12 @@ public sealed partial class SettingsPage : BasePage
         if (item == SettingSearchItemExtensions.LoadingPlaceholder || item == SettingSearchItemExtensions.NoResultsPlaceholder)
         {
             return;
+        }
+
+        if (_isSearchOverlayOpen)
+        {
+            _isSearchOverlayOpen = false;
+            UpdateHeaderLayout();
         }
 
         await NavigateToSettingAsync(item);

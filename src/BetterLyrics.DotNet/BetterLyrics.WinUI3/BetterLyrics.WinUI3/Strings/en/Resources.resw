@@ -3899,4 +3899,13 @@
   <data name="GuideSourceExamplePlugins.Text" xml:space="preserve">
     <value>Plugins</value>
   </data>
+  <data name="SettingsPagePaneToggleButtonToolTip.Content" xml:space="preserve">
+    <value>Expand or collapse navigation pane</value>
+  </data>
+  <data name="SettingsPageSearchButtonToolTip.Content" xml:space="preserve">
+    <value>Search settings</value>
+  </data>
+  <data name="SettingsPageSearchCloseToolTip.Content" xml:space="preserve">
+    <value>Close search</value>
+  </data>
 </root>

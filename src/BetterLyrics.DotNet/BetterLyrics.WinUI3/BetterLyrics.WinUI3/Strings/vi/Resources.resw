@@ -1454,4 +1454,7 @@
   <data name="GuideSourceExampleAppleMusic.Text" xml:space="preserve"><value>Apple Music</value></data>
   <data name="GuideSourceExampleLocal.Text" xml:space="preserve"><value>Bài hát cục bộ</value></data>
   <data name="GuideSourceExamplePlugins.Text" xml:space="preserve"><value>Tiện ích</value></data>
+  <data name="SettingsPagePaneToggleButtonToolTip.Content" xml:space="preserve"><value>Mở rộng hoặc thu gọn ngăn điều hướng</value></data>
+  <data name="SettingsPageSearchButtonToolTip.Content" xml:space="preserve"><value>Tìm kiếm cài đặt</value></data>
+  <data name="SettingsPageSearchCloseToolTip.Content" xml:space="preserve"><value>Đóng tìm kiếm</value></data>
 </root>
