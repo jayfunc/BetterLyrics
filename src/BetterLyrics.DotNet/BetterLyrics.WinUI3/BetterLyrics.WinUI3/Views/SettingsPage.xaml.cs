@@ -103,7 +103,7 @@ public sealed partial class SettingsPage : BasePage
         SearchButton.Visibility = _isNarrow ? Visibility.Visible : Visibility.Collapsed;
         SearchButtonIcon.Glyph = showOverlay ? "\uE711" : "\uE721";
         SearchButtonToolTip.Content = _localizationService.GetLocalizedString(
-            showOverlay ? "SettingsPageSearchCloseToolTip.Content" : "SettingsPageSearchButtonToolTip.Content");
+            showOverlay ? "SettingsPageSearchCloseToolTip/Content" : "SettingsPageSearchButtonToolTip/Content");
 
         if (!_isNarrow)
         {
