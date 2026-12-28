@@ -54,11 +54,15 @@
                     <ImageSource x:Key="MusicWave">ms-appx:///Assets/MusicWaveBlack.gif</ImageSource>
                     <ImageSource x:Key="DiscordLogo">ms-appx:///Assets/DiscordLogoBlack.png</ImageSource>
                 </ResourceDictionary>
-                <ResourceDictionary x:Key="Dark">
+                <ResourceDictionary x:Key="Default">
                     <ImageSource x:Key="MusicWave">ms-appx:///Assets/MusicWaveWhite.gif</ImageSource>
                     <ImageSource x:Key="DiscordLogo">ms-appx:///Assets/DiscordLogoWhite.png</ImageSource>
                 </ResourceDictionary>
             </ResourceDictionary.ThemeDictionaries>
+
+            <!--  TextControl Styles  -->
+            <SolidColorBrush x:Key="TextControlBorderBrush" Color="{ThemeResource ControlStrokeColorSecondary}" />
+            <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="{ThemeResource ControlStrokeColorSecondary}" />
 
             <!--  Animation  -->
             <ExponentialEase x:Key="EaseInOut" EasingMode="EaseInOut" />

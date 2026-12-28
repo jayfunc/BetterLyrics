@@ -15,7 +15,10 @@
     Style="{StaticResource DefaultContentDialogStyle}"
     mc:Ignorable="d">
 
-    <ContentDialog.Resources />
+    <ContentDialog.Resources>
+        <SolidColorBrush x:Key="TextControlBorderBrush" Color="{ThemeResource ControlStrokeColorSecondary}" />
+        <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="{ThemeResource ControlStrokeColorSecondary}" />
+    </ContentDialog.Resources>
 
     <Grid MinWidth="500" ColumnSpacing="12">
         <Grid.ColumnDefinitions>

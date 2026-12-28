@@ -16,6 +16,8 @@
     <ContentDialog.Resources>
         <x:Double x:Key="ContentDialogMaxWidth">720</x:Double>
         <x:Double x:Key="ContentDialogMinWidth">480</x:Double>
+        <SolidColorBrush x:Key="TextControlBorderBrush" Color="{ThemeResource ControlStrokeColorSecondary}" />
+        <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="{ThemeResource ControlStrokeColorSecondary}" />
     </ContentDialog.Resources>
 
     <Grid Width="640">
