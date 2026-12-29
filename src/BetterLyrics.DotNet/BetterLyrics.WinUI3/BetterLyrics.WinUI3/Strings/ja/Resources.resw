@@ -1459,23 +1459,29 @@
   <data name="AboutControlCreditsOsdNowPlaying" xml:space="preserve"><value>再生中：{0}</value></data>
   <data name="AboutControlCreditsExitHint" xml:space="preserve"><value>任意の場所をクリック、または Esc で終了</value></data>
   <data name="AboutControlCreditsNoSignal" xml:space="preserve"><value>ノーシグナル</value></data>
-  <data name="AboutControlCreditsPs" xml:space="preserve"><value>P.S. ここまでスクロールしたあなたへ——歌詞ウィンドウの「ビジュアルスタイル → プリセット」をのぞいてみてください。</value></data>
-  <data name="AboutControlCreditsSecretLine" xml:space="preserve"><value>歌詞の一行一行が、聴く人の心に届きますように。</value></data>
+  <data name="AboutControlCreditsPs" xml:space="preserve"><value>P.S. ここまで読んでくれたあなたへ——歌詞ウィンドウの「ビジュアルスタイル → プリセット」で、小さな感謝の贈り物をお受け取りください。</value></data>
+  <data name="AboutControlCreditsSecretLine" xml:space="preserve"><value>歌詞の一句一句が、そっと耳を傾けてもらえますように。心の内側にしまった想いが、優しく気にかけてもらえますように。</value></data>
   <data name="AboutControlCreditsDirectorHeader" xml:space="preserve"><value>ディレクターズカット · おまけクレジット</value></data>
-  <data name="AboutControlCreditsDirectorBody" xml:space="preserve"><value>0.8 px/frame の根気に感謝。&#10;NAudio——低音に嘘をつかせないために。&#10;見るべき場所を教えてくれたすべてのバグに。&#10;スクロールホイールと、その絶妙な抵抗に。&#10;そして、クレジットを二度見てくれたあなたに。</value></data>
+  <data name="AboutControlCreditsDirectorBody" xml:space="preserve"><value>深夜にまだ灯る、あたたかな灯りに感謝を。&#10;古い歌の一つひとつが、歌詞の行ごとに心を揺らしてくれる。&#10;かつて道を示してくれた、いくつもの見落としに。&#10;スクロールホイールのわずかな手応えは、過ぎた日の手触りのよう。&#10;このクレジットを開き、最後の一章まで読み通してくれたあなたに。</value></data>
   <data name="AboutControlCreditsRoleCode" xml:space="preserve"><value>コード</value></data>
   <data name="AboutControlCreditsRoleI18n" xml:space="preserve"><value>ローカライズ</value></data>
   <data name="AboutControlCreditsRoleQa" xml:space="preserve"><value>テスト</value></data>
   <data name="AboutControlCreditsRoleDocs" xml:space="preserve"><value>ドキュメント</value></data>
-  <data name="AboutControlCreditsContributorThanks" xml:space="preserve"><value>BetterLyrics のために尽くしてくれてありがとう。</value></data>
-  <data name="AboutControlCreditsAnonymousDonor" xml:space="preserve"><value>この方は謎のままを選びました。</value></data>
-  <data name="AboutControlCreditsDonorThanks" xml:space="preserve"><value>ご支援ありがとうございます！</value></data>
-  <data name="AboutControlCreditsCityTimes" xml:space="preserve"><value>Thunder Bay {0} · 武漢 {1} · 時差 {2} 時間</value></data>
-  <data name="AboutControlCreditsCityBetween" xml:space="preserve"><value>二つのタイムゾーンを隔てて、ひとつの歌詞シート。</value></data>
-  <data name="AboutControlCreditsGreetingNewYear" xml:space="preserve"><value>Thunder Bay と武漢より、あけましておめでとう！</value></data>
-  <data name="AboutControlCreditsGreetingAnniversary" xml:space="preserve"><value>BetterLyrics は {0} 周年——聴いてくれてありがとう。</value></data>
+  <data name="AboutControlCreditsContributorThanks" xml:space="preserve"><value>BetterLyrics に残してくれた一筆一筆、その行間にはあなたの心が息づいています。</value></data>
+  <data name="AboutControlCreditsAnonymousDonor" xml:space="preserve"><value>名前は残さず、ただ一陣の風を託して。声なき謝意は、歌の中にそっと秘めて。</value></data>
+  <data name="AboutControlCreditsDonorThanks" xml:space="preserve"><value>あなたがくれた小さな光で、この歌詞のページはこれからも歌い継がれます。</value></data>
+  <data name="AboutControlCreditsGreetingNewYear" xml:space="preserve"><value>新しい年が穏やかで、清らかな歌が響き渡りますように。</value></data>
+  <data name="AboutControlCreditsGreetingAnniversary" xml:space="preserve"><value>BetterLyrics は {0} 年目へ——寄り添い続けてくれたあなたへ、一句一句を聴き届けてくれてありがとう。</value></data>
+  <data name="AboutControlCreditsGreetingHolidayLunarNewYear" xml:space="preserve"><value>新しい年にも歌がありますように。朝も夜も、穏やかで明るい日々を。</value></data>
+  <data name="AboutControlCreditsGreetingHolidayMidAutumn" xml:space="preserve"><value>中秋の名月、歌は昔のまま。大切な人がそばにいて、年ごとに憂いなく過ごせますように。</value></data>
+  <data name="AboutControlCreditsGreetingHolidayChristmas" xml:space="preserve"><value>クリスマスの灯火が明るく灯り、歌が長い夜を温めますように。</value></data>
+  <data name="AboutControlCreditsGreetingHolidayEaster" xml:space="preserve"><value>春が巡り、万物が芽吹く。清らかな歌と希望が、もっと明るい遠くへ導きますように。</value></data>
+  <data name="AboutControlCreditsGreetingHolidayThanksgiving" xml:space="preserve"><value>灯りは近く、食卓はあたたかく。今年の歌と、寄り添ってくれたことに感謝を。</value></data>
+  <data name="AboutControlCreditsGreetingHolidayNationalDay" xml:space="preserve"><value>山河ともに祝い、歌声は同じ響きで。家と国が安らかで、年ごとに穏やかでありますように。</value></data>
+  <data name="AboutControlCreditsGreetingHolidayTanabata" xml:space="preserve"><value>天の川を渡し、清らかな歌を橋に。想う人と、今夜めぐり会えますように。</value></data>
+  <data name="AboutControlCreditsGreetingHolidaySongkran" xml:space="preserve"><value>水を浴び、旧き年は過ぎ去る。新しい年が、長い夏の日のように明るく涼やかでありますように。</value></data>
   <data name="AboutControlCreditsUnlocked" xml:space="preserve"><value>隠し歌詞テーマを解放しました：{0}</value></data>
   <data name="SettingsPageVisualStylePresetAmberCrt.Content" xml:space="preserve"><value>アンバー CRT</value></data>
-  <data name="AboutControlCreditsControlsHint" xml:space="preserve"><value>Space 一時停止 · ↑↓ 速度 · ←→ チャプター · R 巻き戻し · Esc 終了</value></data>
+  <data name="AboutControlCreditsControlsHint" xml:space="preserve"><value>[Space] 一時停止  [↑↓] 速度  [←→] チャプター  [R] 巻き戻し  [Esc] 終了</value></data>
   <data name="AboutControlCreditsDvdPerfect" xml:space="preserve"><value>パーフェクト！</value></data>
 </root>

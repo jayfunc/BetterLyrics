@@ -1,12 +1,10 @@
 using BetterLyrics.Core.Enums;
 using BetterLyrics.Core.Helpers;
-using BetterLyrics.Core.Interfaces.Providers;
 using BetterLyrics.Core.Interfaces.Services;
 using BetterLyrics.Core.Models;
 using BetterLyrics.Core.ViewModels;
 using BetterLyrics.WinUI3.Helpers;
 using BetterLyrics.WinUI3.Models;
-using BetterLyrics.WinUI3.Providers;
 using CommunityToolkit.Mvvm.DependencyInjection;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -20,6 +18,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.ComponentModel;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -38,7 +37,6 @@ public sealed partial class AboutControl : BaseUserControl
 {
     private const double CreditsBaseSpeed = 48.0; // pixels per second at 1x
     private const double RewindSpeed = 3.0;
-    private const int SpectrumBarCount = 48;
     private const int DirectorCutWatchThreshold = 2;
 
     private enum CreditsOverlayState
@@ -155,7 +153,7 @@ public sealed partial class AboutControl : BaseUserControl
     private DateTime _lastShakeTrigger;
 
     private readonly DispatcherTimer _longPressTimer = new() { Interval = TimeSpan.FromMilliseconds(600) };
-    private readonly DispatcherTimer _introTimer = new() { Interval = TimeSpan.FromMilliseconds(650) };
+    private readonly DispatcherTimer _introTimer = new() { Interval = TimeSpan.FromMilliseconds(500) };
     private readonly DispatcherTimer _glitchTimer = new() { Interval = TimeSpan.FromMilliseconds(240) };
     private readonly DispatcherTimer _osdFlashTimer = new() { Interval = TimeSpan.FromMilliseconds(220) };
     private readonly DispatcherTimer _infoCardTimer = new() { Interval = TimeSpan.FromMilliseconds(4200) };
@@ -166,8 +164,6 @@ public sealed partial class AboutControl : BaseUserControl
     private readonly DispatcherTimer _dvdIdleTimer = new() { Interval = TimeSpan.FromSeconds(3) };
     private readonly DispatcherTimer _dvdPerfectTimer = new() { Interval = TimeSpan.FromMilliseconds(1800) };
 
-    private ISpectrumAnalyzerProvider? _spectrumAnalyzer;
-    private Border[]? _spectrumBars;
     private CrtWhinePlayer? _whine;
     private bool _whineActive;
 
@@ -178,9 +174,6 @@ public sealed partial class AboutControl : BaseUserControl
     private bool _visualsDirty = true;
     private FrameworkElement? _hoveredCreditsItem;
     private bool _collectionsSubscribed;
-
-    private static readonly TimeZoneInfo? ThunderBayTimeZone = FindTimeZone("America/Toronto", "Eastern Standard Time");
-    private static readonly TimeZoneInfo? WuhanTimeZone = FindTimeZone("Asia/Shanghai", "China Standard Time");
 
     private static readonly Color[] DvdLogoColors =
     [
@@ -228,6 +221,8 @@ public sealed partial class AboutControl : BaseUserControl
     {
         CrtChannelIntroHost.Children.Add(CreateColorBarsGrid());
         CrtGlitchBarsHost.Children.Add(CreateColorBarsGrid());
+        CrtGlassLayer.Children.Add(CreateVignetteOverlay(80));
+        CrtGlassLayer.Children.Add(CreateScanlineOverlay(24, 4.0));
 
         _longPressTimer.Tick += LongPressTimer_Tick;
         _introTimer.Tick += IntroTimer_Tick;
@@ -247,8 +242,6 @@ public sealed partial class AboutControl : BaseUserControl
         PlayCreditsButton.PointerExited += PlayCreditsButton_PointerReleased;
 
         ApplyCreditsLocalization();
-        UpdateCreditsRewardVisuals();
-        UpdateCityClocks();
     }
 
     protected override void BindGeneratedControls()
@@ -256,7 +249,6 @@ public sealed partial class AboutControl : BaseUserControl
         Bindings?.Update();
         SubscribeCreditsCollections();
         ApplyCreditsLocalization();
-        UpdateCreditsRewardVisuals();
     }
 
     protected override void UnbindGeneratedControls()
@@ -268,7 +260,6 @@ public sealed partial class AboutControl : BaseUserControl
     {
         UnsubscribeCreditsCollections();
         CleanupCreditsOverlay(forceHide: true);
-        DisposeSpectrumAnalyzer();
         _whine?.Dispose();
         _whine = null;
         _whineActive = false;
@@ -287,8 +278,7 @@ public sealed partial class AboutControl : BaseUserControl
         CrtControlsHint.Text = L("AboutControlCreditsControlsHint");
         CrtDvdPerfectText.Text = L("AboutControlCreditsDvdPerfect");
         CrtDvdHint.Text = L("AboutControlCreditsExitHint");
-        if (CrtCityTitle.Text != L("AboutControlCreditsCityBetween"))
-            CrtCityTitle.Text = "Thunder Bay × 武汉";
+        CrtCityTitle.Text = "Thunder Bay × 武汉";
     }
 
     private void SubscribeCreditsCollections()
@@ -308,14 +298,6 @@ public sealed partial class AboutControl : BaseUserControl
     }
 
     private void CreditsCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e) => _visualsDirty = true;
-
-    private void UpdateCreditsRewardVisuals()
-    {
-        var unlocked = _settingsService.AppSettings.GeneralSettings.CreditsWatchCount > 0;
-        var visibility = unlocked ? Visibility.Visible : Visibility.Collapsed;
-        AboutLogoStar.Visibility = visibility;
-        CreditsLogoStar.Visibility = visibility;
-    }
 
     private bool ResolveMotionEnabled()
     {
@@ -416,10 +398,10 @@ public sealed partial class AboutControl : BaseUserControl
         CrtDirectorPanel.Visibility = watchCount >= DirectorCutWatchThreshold ? Visibility.Visible : Visibility.Collapsed;
 
         ApplyCreditsLocalization();
-        UpdateCreditsRewardVisuals();
         UpdateSeasonalGreeting();
-        UpdateCityClocks();
 
+        CrtChannelIntro.Opacity = _motionEnabled ? 0 : 1;
+        CrtChannelIntroSlide.Y = 0;
         CrtChannelIntro.Visibility = _motionEnabled ? Visibility.Visible : Visibility.Collapsed;
         CrtOverlay.Visibility = Visibility.Visible;
         CloseCreditsButton.Focus(FocusState.Programmatic);
@@ -430,11 +412,11 @@ public sealed partial class AboutControl : BaseUserControl
 
         _clockTimer.Stop();
         _clockTimer.Start();
-        StartSpectrum();
         _nextRandomGlitchAt = DateTime.UtcNow.AddSeconds(Random.Shared.Next(12, 24));
 
         if (_motionEnabled)
         {
+            CrtChannelIntroInStoryboard.Begin();
             CrtTurnOnStoryboard.Begin();
         }
         else
@@ -468,7 +450,21 @@ public sealed partial class AboutControl : BaseUserControl
     private void IntroTimer_Tick(object? sender, object e)
     {
         _introTimer.Stop();
+        if (_overlayState == CreditsOverlayState.Intro && _motionEnabled)
+        {
+            CrtChannelIntroOutStoryboard.Begin();
+            return;
+        }
+        FinishChannelIntro();
+    }
+
+    private void CrtChannelIntroOutStoryboard_Completed(object sender, object e) => FinishChannelIntro();
+
+    private void FinishChannelIntro()
+    {
         CrtChannelIntro.Visibility = Visibility.Collapsed;
+        CrtChannelIntro.Opacity = 1;
+        CrtChannelIntroSlide.Y = 0;
         if (_overlayState == CreditsOverlayState.Intro)
             _overlayState = CreditsOverlayState.Rolling;
         CloseCreditsButton.Focus(FocusState.Programmatic);
@@ -491,7 +487,11 @@ public sealed partial class AboutControl : BaseUserControl
         _isFastForwardHeld = false;
         _isScrubbing = false;
 
+        CrtChannelIntroInStoryboard.Stop();
+        CrtChannelIntroOutStoryboard.Stop();
         CrtChannelIntro.Visibility = Visibility.Collapsed;
+        CrtChannelIntro.Opacity = 1;
+        CrtChannelIntroSlide.Y = 0;
         CrtGlitchLayer.Visibility = Visibility.Collapsed;
         CrtInfoCard.Visibility = Visibility.Collapsed;
         CrtNoSignal.Visibility = Visibility.Collapsed;
@@ -524,7 +524,6 @@ public sealed partial class AboutControl : BaseUserControl
 
         CompositionTarget.Rendering -= CompositionTarget_Rendering;
         _gsmtcService.PropertyChanged -= GsmtcService_PropertyChanged;
-        StopSpectrumCapture();
 
         _overlayState = CreditsOverlayState.Hidden;
         _closing = false;
@@ -548,6 +547,10 @@ public sealed partial class AboutControl : BaseUserControl
             CrtTurnOnStoryboard.Stop();
             CrtTurnOffStoryboard.Stop();
             CrtCollapseStoryboard.Stop();
+            CrtChannelIntroInStoryboard.Stop();
+            CrtChannelIntroOutStoryboard.Stop();
+            CrtChannelIntro.Opacity = 1;
+            CrtChannelIntroSlide.Y = 0;
             CrtOverlay.Visibility = Visibility.Collapsed;
             CrtCollapseLine.Visibility = Visibility.Collapsed;
         }
@@ -615,12 +618,10 @@ public sealed partial class AboutControl : BaseUserControl
                 _isRewinding = true;
                 _rewindSource = CreditsRewindSource.EntryLongPress;
             }
-            EnsureSpectrumBars(CrtOverlay.ActualWidth);
             _visualsDirty = true;
         }
 
-        if (_overlayState == CreditsOverlayState.Rolling)
-        {
+        if (_overlayState == CreditsOverlayState.Rolling)        {
             UpdateCreditsScroll(now, dt, startOffset, endOffset);
             UpdateRandomGlitch(now);
         }
@@ -697,7 +698,6 @@ public sealed partial class AboutControl : BaseUserControl
         var general = _settingsService.AppSettings.GeneralSettings;
         var firstUnlock = general.CreditsWatchCount == 0;
         general.CreditsWatchCount += 1;
-        UpdateCreditsRewardVisuals();
 
         if (firstUnlock)
         {
@@ -744,7 +744,7 @@ public sealed partial class AboutControl : BaseUserControl
         return $"{(int)time.TotalMinutes:00}:{time.Seconds:00}";
     }
 
-    // -------------------- Karaoke highlight & spectrum backdrop --------------------
+    // -------------------- Karaoke highlight --------------------
 
     private void EnsureCreditsVisuals()
     {
@@ -883,114 +883,11 @@ public sealed partial class AboutControl : BaseUserControl
                 item.Scale.ScaleY = scale;
             }
         }
-
-        UpdateSpectrumBars(now);
-    }
-
-    private void UpdateSpectrumBars(DateTime now)
-    {
-        if (_spectrumBars == null || _spectrumBars.Length == 0) return;
-
-        float[]? data = null;
-        if (_spectrumAnalyzer is { IsCapturing: true })
-        {
-            _spectrumAnalyzer.UpdateSmoothSpectrum();
-            data = _spectrumAnalyzer.SmoothSpectrum;
-        }
-
-        var maxHeight = CreditsSpectrumPanel.ActualHeight;
-        if (maxHeight <= 0) maxHeight = 260.0;
-
-        if (data != null && data.Length > 0)
-        {
-            for (var i = 0; i < _spectrumBars.Length; i++)
-            {
-                var index = (int)((long)i * data.Length / _spectrumBars.Length);
-                var value = Math.Clamp(data[index] * 4.0, 0.02, 1.0);
-                _spectrumBars[i].Height = maxHeight * value;
-            }
-        }
-        else
-        {
-            var t = _motionEnabled ? now.TimeOfDay.TotalMilliseconds / 1000.0 : 0.0;
-            for (var i = 0; i < _spectrumBars.Length; i++)
-            {
-                var value = 0.10
-                            + 0.08 * Math.Sin(t * 1.7 + i * 0.55)
-                            + 0.05 * Math.Sin(t * 3.1 + i * 1.9)
-                            + 0.03 * Math.Sin(t * 0.6 + i * 0.21);
-                _spectrumBars[i].Height = maxHeight * Math.Clamp(value, 0.04, 1.0);
-            }
-        }
     }
 
     private void CrtStage_SizeChanged(object sender, SizeChangedEventArgs e)
     {
         _visualsDirty = true;
-        EnsureSpectrumBars(e.NewSize.Width);
-    }
-
-    private void EnsureSpectrumBars(double width)
-    {
-        if (width <= 0) return;
-
-        if (_spectrumBars == null)
-        {
-            var brush = new SolidColorBrush(Color.FromArgb(255, 0xFF, 0xCC, 0x66));
-
-            _spectrumBars = new Border[SpectrumBarCount];
-            for (var i = 0; i < SpectrumBarCount; i++)
-            {
-                var bar = new Border
-                {
-                    Height = 2,
-                    VerticalAlignment = VerticalAlignment.Bottom,
-                    Background = brush,
-                    CornerRadius = new CornerRadius(1, 1, 0, 0),
-                    Margin = new Thickness(0, 0, 2, 0)
-                };
-                _spectrumBars[i] = bar;
-                CreditsSpectrumPanel.Children.Add(bar);
-            }
-        }
-
-        var barWidth = Math.Max(1, width / SpectrumBarCount - 2);
-        foreach (var bar in _spectrumBars) bar.Width = barWidth;
-    }
-
-    private void StartSpectrum()
-    {
-        try
-        {
-            _spectrumAnalyzer ??= new SpectrumAnalyzerProvider();
-            _spectrumAnalyzer.BarCount = SpectrumBarCount;
-            _spectrumAnalyzer.Sensitivity = 100;
-            _spectrumAnalyzer.DelayMs = 0;
-            _spectrumAnalyzer.AudioSource = SpectrumAudioSource.SystemAudio;
-            _spectrumAnalyzer.StartCapture();
-        }
-        catch
-        {
-            // Fall back to the animated static noise bars.
-        }
-    }
-
-    private void StopSpectrumCapture()
-    {
-        try
-        {
-            if (_spectrumAnalyzer is { IsCapturing: true }) _spectrumAnalyzer.StopCapture();
-        }
-        catch
-        {
-        }
-    }
-
-    private void DisposeSpectrumAnalyzer()
-    {
-        StopSpectrumCapture();
-        try { _spectrumAnalyzer?.Dispose(); } catch { }
-        _spectrumAnalyzer = null;
     }
 
     // -------------------- Input: keyboard, wheel, scrubber, shake --------------------
@@ -1265,10 +1162,7 @@ public sealed partial class AboutControl : BaseUserControl
     private void UpdateScrubberThumbVisual()
     {
         var active = _isScrubbing || _isScrubberHovered;
-        CrtScrubThumb.Opacity = active ? 0.95 : 0.35;
-        var scale = active ? 1.3 : 1.0;
-        CrtScrubThumbScale.ScaleX = scale;
-        CrtScrubThumbScale.ScaleY = scale;
+        CrtScrubThumb.Opacity = active ? 0.95 : 0.45;
     }
 
     private void CrtScrubber_PointerPressed(object sender, PointerRoutedEventArgs e)
@@ -1385,8 +1279,8 @@ public sealed partial class AboutControl : BaseUserControl
                 {
                     Width = width,
                     Height = Random.Shared.NextDouble() * 18 + 2,
-                    Fill = new SolidColorBrush(Color.FromArgb((byte)Random.Shared.Next(30, 110), 255, 255, 255)),
-                    Opacity = 0.8
+                    Fill = new SolidColorBrush(Color.FromArgb((byte)Random.Shared.Next(14, 44), 255, 255, 255)),
+                    Opacity = 0.6
                 };
                 Canvas.SetTop(rect, Random.Shared.NextDouble() * height);
                 CrtGlitchNoiseCanvas.Children.Add(rect);
@@ -1456,10 +1350,13 @@ public sealed partial class AboutControl : BaseUserControl
     {
         if (_overlayState == CreditsOverlayState.NoSignal) return;
 
-        if (_isRewinding) CrtOsdSpeed.Text = "◀◀";
-        else if (_isPaused) CrtOsdSpeed.Text = "❚❚";
-        else if (_isFastForwardHeld) CrtOsdSpeed.Text = "▶▶";
-        else CrtOsdSpeed.Text = _speedMultiplier == 1 ? "1×" : $"{_speedMultiplier:0.#}×";
+        CrtOsdPlayState.Text = _isRewinding ? "REW"
+            : _isPaused ? "PAUSE"
+            : _isFastForwardHeld ? "FF"
+            : _gsmtcService.CurrentIsPlaying ? "PLAY" : "PAUSE";
+
+        if (_speedMultiplier == 1) CrtOsdSpeed.Text = "SP";
+        else CrtOsdSpeed.Text = $"×{_speedMultiplier:0.#}";
 
         UpdateWhineState();
     }
@@ -1495,7 +1392,6 @@ public sealed partial class AboutControl : BaseUserControl
         var template = L("AboutControlCreditsOsdNowPlaying");
         var text = string.IsNullOrEmpty(template) ? nowPlaying : string.Format(template, nowPlaying);
         if (CrtOsdNowPlaying.Text != text) CrtOsdNowPlaying.Text = text;
-        CrtOsdPlayState.Text = _gsmtcService.CurrentIsPlaying ? "▶" : "❚❚";
 
         if (flash && _motionEnabled && CrtOverlay.Visibility == Visibility.Visible)
         {
@@ -1515,7 +1411,6 @@ public sealed partial class AboutControl : BaseUserControl
 
     private void ClockTimer_Tick(object? sender, object e)
     {
-        UpdateCityClocks();
         UpdateSeasonalGreeting();
 
         if (_overlayState == CreditsOverlayState.NoSignal && _motionEnabled && !_dvdModeActive)
@@ -1525,69 +1420,30 @@ public sealed partial class AboutControl : BaseUserControl
         }
     }
 
-    private void CrtCityBlock_PointerEntered(object sender, PointerRoutedEventArgs e)
-        => CrtCityTitle.Text = L("AboutControlCreditsCityBetween");
-
-    private void CrtCityBlock_PointerExited(object sender, PointerRoutedEventArgs e)
-        => CrtCityTitle.Text = "Thunder Bay × 武汉";
-
-    private static TimeZoneInfo? FindTimeZone(params string[] ids)
-    {
-        foreach (var id in ids)
-        {
-            try
-            {
-                return TimeZoneInfo.FindSystemTimeZoneById(id);
-            }
-            catch
-            {
-            }
-        }
-        return null;
-    }
-
-    private void UpdateCityClocks()
-    {
-        if (ThunderBayTimeZone == null || WuhanTimeZone == null)
-        {
-            CrtCityTimes.Text = string.Empty;
-            return;
-        }
-
-        var nowUtc = DateTime.UtcNow;
-        var tbNow = TimeZoneInfo.ConvertTimeFromUtc(nowUtc, ThunderBayTimeZone);
-        var whNow = TimeZoneInfo.ConvertTimeFromUtc(nowUtc, WuhanTimeZone);
-        var diffHours = (int)Math.Round((WuhanTimeZone.GetUtcOffset(nowUtc) - ThunderBayTimeZone.GetUtcOffset(nowUtc)).TotalHours);
-
-        var fireworks = IsNewYearSparkle(tbNow) || IsNewYearSparkle(whNow);
-        var tbText = tbNow.ToString("HH:mm") + (fireworks ? " ✦" : "");
-        var whText = whNow.ToString("HH:mm") + (fireworks ? " ✦" : "");
-
-        var template = L("AboutControlCreditsCityTimes");
-        var text = string.IsNullOrEmpty(template)
-            ? $"Thunder Bay {tbText} · Wuhan {whText} · {diffHours} h apart"
-            : string.Format(template, tbText, whText, diffHours);
-        if (CrtCityTimes.Text != text) CrtCityTimes.Text = text;
-    }
-
-    private static bool IsNewYearSparkle(DateTime localNow) =>
-        (localNow.Month == 12 && localNow.Day == 31 && localNow.Hour == 23 && localNow.Minute >= 59) ||
-        (localNow.Month == 1 && localNow.Day == 1 && localNow.Hour == 0 && localNow.Minute == 0);
-
     private void UpdateSeasonalGreeting()
     {
         var today = DateTime.Now;
+        var regionCode = GetRegionCode();
         string? text = null;
 
-        if ((today.Month == 12 && today.Day == 31) || (today.Month == 1 && today.Day == 1))
-        {
-            text = L("AboutControlCreditsGreetingNewYear");
-        }
-        else if (today.Month == 6 && today.Day == 3)
+        if (today.Month == 5 && today.Day == 13)
         {
             var years = Math.Max(1, today.Year - 2025);
             var template = L("AboutControlCreditsGreetingAnniversary");
             text = string.IsNullOrEmpty(template) ? null : string.Format(template, years);
+        }
+
+        if (string.IsNullOrWhiteSpace(text))
+        {
+            var holiday = RegionalHolidayHelper.GetHoliday(regionCode, today);
+            var holidayKey = GetHolidayResourceKey(holiday);
+            if (!string.IsNullOrEmpty(holidayKey)) text = L(holidayKey);
+        }
+
+        if (string.IsNullOrWhiteSpace(text) &&
+            ((today.Month == 12 && today.Day == 31) || (today.Month == 1 && today.Day == 1)))
+        {
+            text = L("AboutControlCreditsGreetingNewYear");
         }
 
         if (string.IsNullOrWhiteSpace(text))
@@ -1601,6 +1457,49 @@ public sealed partial class AboutControl : BaseUserControl
             CrtSeasonalGreeting.Visibility = Visibility.Visible;
         }
     }
+
+    private static string GetRegionCode()
+    {
+        try
+        {
+            var name = RegionInfo.CurrentRegion.Name;
+            if (!string.IsNullOrWhiteSpace(name) && !string.Equals(name, "ZZ", StringComparison.OrdinalIgnoreCase))
+                return name;
+        }
+        catch
+        {
+        }
+
+        try
+        {
+            return new RegionInfo(CultureInfo.CurrentUICulture.Name).Name;
+        }
+        catch
+        {
+        }
+
+        try
+        {
+            return new RegionInfo(CultureInfo.CurrentCulture.Name).Name;
+        }
+        catch
+        {
+            return string.Empty;
+        }
+    }
+
+    private static string GetHolidayResourceKey(RegionalHoliday holiday) => holiday switch
+    {
+        RegionalHoliday.LunarNewYear => "AboutControlCreditsGreetingHolidayLunarNewYear",
+        RegionalHoliday.MidAutumn => "AboutControlCreditsGreetingHolidayMidAutumn",
+        RegionalHoliday.Christmas => "AboutControlCreditsGreetingHolidayChristmas",
+        RegionalHoliday.Easter => "AboutControlCreditsGreetingHolidayEaster",
+        RegionalHoliday.Thanksgiving => "AboutControlCreditsGreetingHolidayThanksgiving",
+        RegionalHoliday.NationalDay => "AboutControlCreditsGreetingHolidayNationalDay",
+        RegionalHoliday.Tanabata => "AboutControlCreditsGreetingHolidayTanabata",
+        RegionalHoliday.Songkran => "AboutControlCreditsGreetingHolidaySongkran",
+        _ => string.Empty
+    };
 
     // -------------------- DVD screensaver end scene --------------------
 
@@ -1741,13 +1640,13 @@ public sealed partial class AboutControl : BaseUserControl
 
         var badges = contributor.Badges ?? string.Empty;
         var roles = new List<string>();
-        if (badges.Contains("💻", StringComparison.Ordinal)) roles.Add($"💻 {L("AboutControlCreditsRoleCode")}");
-        if (badges.Contains("🌐", StringComparison.Ordinal)) roles.Add($"🌐 {L("AboutControlCreditsRoleI18n")}");
-        if (badges.Contains("🧪", StringComparison.Ordinal)) roles.Add($"🧪 {L("AboutControlCreditsRoleQa")}");
-        if (badges.Contains("📝", StringComparison.Ordinal)) roles.Add($"📝 {L("AboutControlCreditsRoleDocs")}");
+        if (badges.Contains("💻", StringComparison.Ordinal)) roles.Add($"[{L("AboutControlCreditsRoleCode")}]");
+        if (badges.Contains("🌐", StringComparison.Ordinal)) roles.Add($"[{L("AboutControlCreditsRoleI18n")}]");
+        if (badges.Contains("🧪", StringComparison.Ordinal)) roles.Add($"[{L("AboutControlCreditsRoleQa")}]");
+        if (badges.Contains("📝", StringComparison.Ordinal)) roles.Add($"[{L("AboutControlCreditsRoleDocs")}]");
 
         var builder = new StringBuilder();
-        if (roles.Count > 0) builder.Append(string.Join("  ·  ", roles));
+        if (roles.Count > 0) builder.Append(string.Join("  ", roles));
         if (builder.Length > 0) builder.Append('\n');
         builder.Append(L("AboutControlCreditsContributorThanks"));
         if (badges.Contains("🌐", StringComparison.Ordinal))
@@ -1789,29 +1688,79 @@ public sealed partial class AboutControl : BaseUserControl
         CloseCredits();
     }
 
+    private static readonly Color[] ColorBarsPalette =
+    [
+        Color.FromArgb(255, 210, 203, 184),
+        Color.FromArgb(255, 201, 190, 122),
+        Color.FromArgb(255, 127, 184, 184),
+        Color.FromArgb(255, 127, 186, 127),
+        Color.FromArgb(255, 185, 138, 185),
+        Color.FromArgb(255, 190, 132, 132),
+        Color.FromArgb(255, 123, 128, 190)
+    ];
+
     private static Grid CreateColorBarsGrid()
     {
         var grid = new Grid();
-        Color[] colors =
-        [
-            Color.FromArgb(255, 255, 255, 255),
-            Color.FromArgb(255, 255, 255, 0),
-            Color.FromArgb(255, 0, 255, 255),
-            Color.FromArgb(255, 0, 255, 0),
-            Color.FromArgb(255, 255, 0, 255),
-            Color.FromArgb(255, 255, 0, 0),
-            Color.FromArgb(255, 0, 0, 255)
-        ];
 
-        for (var i = 0; i < colors.Length; i++)
+        for (var i = 0; i < ColorBarsPalette.Length; i++)
         {
             grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-            var rect = new Rectangle { Fill = new SolidColorBrush(colors[i]) };
+            var rect = new Rectangle { Fill = new SolidColorBrush(ColorBarsPalette[i]) };
             Grid.SetColumn(rect, i);
             grid.Children.Add(rect);
         }
 
+        grid.Children.Add(CreateVignetteOverlay(150));
+        grid.Children.Add(CreateScanlineOverlay(80, 4.0));
         return grid;
+    }
+
+    private static Rectangle CreateVignetteOverlay(byte edgeAlpha)
+    {
+        return new Rectangle
+        {
+            IsHitTestVisible = false,
+            Fill = new RadialGradientBrush
+            {
+                Center = new Point(0.5, 0.5),
+                GradientOrigin = new Point(0.5, 0.5),
+                RadiusX = 0.72,
+                RadiusY = 0.72,
+                GradientStops =
+                {
+                    new GradientStop { Offset = 0.4, Color = Color.FromArgb(0, 0, 0, 0) },
+                    new GradientStop { Offset = 1.0, Color = Color.FromArgb(edgeAlpha, 0, 0, 0) }
+                }
+            }
+        };
+    }
+
+    private static Rectangle CreateScanlineOverlay(byte lineAlpha, double period)
+    {
+        var overlay = new Rectangle { IsHitTestVisible = false };
+        overlay.SizeChanged += (_, e) =>
+        {
+            var height = e.NewSize.Height;
+            if (height <= 0) return;
+
+            var segments = Math.Max(2, (int)Math.Round(2.0 * height / period));
+            var brush = new LinearGradientBrush
+            {
+                StartPoint = new Point(0, 0),
+                EndPoint = new Point(0, 1)
+            };
+            for (var i = 0; i <= segments; i++)
+            {
+                brush.GradientStops.Add(new GradientStop
+                {
+                    Offset = (double)i / segments,
+                    Color = i % 2 == 0 ? Color.FromArgb(lineAlpha, 0, 0, 0) : Color.FromArgb(0, 0, 0, 0)
+                });
+            }
+            overlay.Fill = brush;
+        };
+        return overlay;
     }
 
     // -------------------- Existing About page handlers --------------------

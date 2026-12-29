@@ -1459,23 +1459,29 @@
   <data name="AboutControlCreditsOsdNowPlaying" xml:space="preserve"><value>Şimdi çalıyor: {0}</value></data>
   <data name="AboutControlCreditsExitHint" xml:space="preserve"><value>Çıkmak için herhangi bir yere tıklayın veya Esc'e basın</value></data>
   <data name="AboutControlCreditsNoSignal" xml:space="preserve"><value>SİNYAL YOK</value></data>
-  <data name="AboutControlCreditsPs" xml:space="preserve"><value>Not: Buralara kadar geldiyseniz, şarkı sözü penceresindeki "Görsel stil → Ön ayarlar" bölümüne bir göz atın.</value></data>
-  <data name="AboutControlCreditsSecretLine" xml:space="preserve"><value>Her dize, dinleyen bir kalbe ulaşsın.</value></data>
+  <data name="AboutControlCreditsPs" xml:space="preserve"><value>Not: Buralara kadar okuduysanız, şarkı sözü penceresindeki "Görsel stil → Ön ayarlar" bölümüne uğrayın ve bu küçük teşekkür armağanını kabul edin.</value></data>
+  <data name="AboutControlCreditsSecretLine" xml:space="preserve"><value>Her dize, onu usulca dinleyen bir kulağa ersin; her sessiz hüzün, onu şefkatle saklayan bir yüreğe ersin.</value></data>
   <data name="AboutControlCreditsDirectorHeader" xml:space="preserve"><value>Yönetmen Kurgusu · Bonus Künye</value></data>
-  <data name="AboutControlCreditsDirectorBody" xml:space="preserve"><value>0,8 px/frame'e özel teşekkürler.&#10;NAudio'ya — basın hiç yalan söylemesine izin vermediği için.&#10;Bize nereye bakacağımızı öğreten her hataya.&#10;Fare tekerleğine, yumuşacık direnci için.&#10;Ve sana — künyeyi iki kez izlediğin için.</value></data>
+  <data name="AboutControlCreditsDirectorBody" xml:space="preserve"><value>Gece yarısı hâlâ yanan sıcak bir ışığa, teşekkürler.&#10;Her dizesi yüreğe dokunan tüm eski şarkılara, teşekkürler.&#10;Bir vakit bize yolu gösteren her yanılgıya, teşekkürler.&#10;Fare tekerleğinin o hafif direncine, geçmiş zamanın dokunuşu gibi, teşekkürler.&#10;Ve bu künyeyi açıp son sayfaya dek okuyan sana.</value></data>
   <data name="AboutControlCreditsRoleCode" xml:space="preserve"><value>Kod</value></data>
   <data name="AboutControlCreditsRoleI18n" xml:space="preserve"><value>Yerelleştirme</value></data>
   <data name="AboutControlCreditsRoleQa" xml:space="preserve"><value>Test</value></data>
   <data name="AboutControlCreditsRoleDocs" xml:space="preserve"><value>Belge</value></data>
-  <data name="AboutControlCreditsContributorThanks" xml:space="preserve"><value>BetterLyrics için yaptığın her şey için teşekkürler.</value></data>
-  <data name="AboutControlCreditsAnonymousDonor" xml:space="preserve"><value>Bu kişi gizemli kalmayı seçti.</value></data>
-  <data name="AboutControlCreditsDonorThanks" xml:space="preserve"><value>Desteğin için teşekkürler!</value></data>
-  <data name="AboutControlCreditsCityTimes" xml:space="preserve"><value>Thunder Bay {0} · Wuhan {1} · {2} saat fark</value></data>
-  <data name="AboutControlCreditsCityBetween" xml:space="preserve"><value>İki saat dilimi arasında tek bir şarkı sözü sayfası.</value></data>
-  <data name="AboutControlCreditsGreetingNewYear" xml:space="preserve"><value>Thunder Bay ve Wuhan'dan mutlu yıllar!</value></data>
-  <data name="AboutControlCreditsGreetingAnniversary" xml:space="preserve"><value>BetterLyrics {0} yaşında — dinlediğin için teşekkürler.</value></data>
+  <data name="AboutControlCreditsContributorThanks" xml:space="preserve"><value>BetterLyrics’e bıraktığın her çizgi için: satır aralarında senin yüreğin yaşıyor.</value></data>
+  <data name="AboutControlCreditsAnonymousDonor" xml:space="preserve"><value>Bu kişi bir isim bırakmadı, yalnızca bir rüzgâr gönderdi; sessiz teşekkür bir şarkının içinde saklı.</value></data>
+  <data name="AboutControlCreditsDonorThanks" xml:space="preserve"><value>Ödünç verdiğin bir tutam ışıkla bu söz sayfası söylenmeye devam edecek.</value></data>
+  <data name="AboutControlCreditsGreetingNewYear" xml:space="preserve"><value>Huzurlu bir yeni yıl, ve dinmeyen şarkılar.</value></data>
+  <data name="AboutControlCreditsGreetingAnniversary" xml:space="preserve"><value>BetterLyrics {0}. yaşına giriyor — yanımızda yürüdüğün ve her dizeyi sonuna dek dinlediğin için teşekkürler.</value></data>
+  <data name="AboutControlCreditsGreetingHolidayLunarNewYear" xml:space="preserve"><value>Yeni yıl yanında bir şarkı taşısın; sabah akşam, huzurlu ve aydınlık.</value></data>
+  <data name="AboutControlCreditsGreetingHolidayMidAutumn" xml:space="preserve"><value>Sonbahar ortasında dolunay, eski şarkılar hâlâ çalıyor; sevdiklerin yıl boyu yanında olsun.</value></data>
+  <data name="AboutControlCreditsGreetingHolidayChristmas" xml:space="preserve"><value>Yılbaşı ışıkları parlasın, bir şarkı uzun geceni ısıtsın.</value></data>
+  <data name="AboutControlCreditsGreetingHolidayEaster" xml:space="preserve"><value>Bahar döndü, her şey yeşeriyor; duru şarkılar ve umut seni daha aydınlık ufuklara götürsün.</value></data>
+  <data name="AboutControlCreditsGreetingHolidayThanksgiving" xml:space="preserve"><value>Yakın ışıklar, sıcak bir sofra; bu yılın şarkıları ve yanımızda olduğun için teşekkürler.</value></data>
+  <data name="AboutControlCreditsGreetingHolidayNationalDay" xml:space="preserve"><value>Dağlar ve nehirler birlikte kutlasın, şarkılar aynı ritimde; yuvamız ve ülkemiz yıl boyu huzurla kalsın.</value></data>
+  <data name="AboutControlCreditsGreetingHolidayTanabata" xml:space="preserve"><value>Yıldız nehri kayık, duru şarkılar köprü; özlediğin kişi bu gece sana kavuşsun.</value></data>
+  <data name="AboutControlCreditsGreetingHolidaySongkran" xml:space="preserve"><value>Su sıçrar, eski yıl geçer; yeni yıl uzun bir yaz günü gibi aydınlık ve serin olsun.</value></data>
   <data name="AboutControlCreditsUnlocked" xml:space="preserve"><value>Gizli şarkı sözü teması açıldı: {0}</value></data>
   <data name="SettingsPageVisualStylePresetAmberCrt.Content" xml:space="preserve"><value>Kehribar CRT</value></data>
-  <data name="AboutControlCreditsControlsHint" xml:space="preserve"><value>Boşluk Duraklat · ↑↓ Hız · ←→ Bölüm · R Geri sar · Esc Çıkış</value></data>
+  <data name="AboutControlCreditsControlsHint" xml:space="preserve"><value>[Boşluk] Duraklat  [↑↓] Hız  [←→] Bölüm  [R] Geri sar  [Esc] Çıkış</value></data>
   <data name="AboutControlCreditsDvdPerfect" xml:space="preserve"><value>MÜKEMMEL!</value></data>
 </root>

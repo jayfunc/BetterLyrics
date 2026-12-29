@@ -85,15 +85,6 @@
                                     Width="32"
                                     Height="32"
                                     Source="{x:Bind AppLogoSource}" />
-                                <TextBlock
-                                    x:Name="AboutLogoStar"
-                                    Margin="0,-6,-8,0"
-                                    HorizontalAlignment="Right"
-                                    VerticalAlignment="Top"
-                                    FontSize="12"
-                                    Foreground="#FFFFCC66"
-                                    Text="✦"
-                                    Visibility="Collapsed" />
                             </Grid>
                             <TextBlock
                                 FontFamily="{StaticResource SloganENFont}"
@@ -430,6 +421,113 @@
                         To="0"
                         Duration="0:0:0.22" />
                 </Storyboard>
+
+                <Storyboard x:Name="CrtChannelIntroInStoryboard">
+                    <DoubleAnimation
+                        Storyboard.TargetName="CrtChannelIntro"
+                        Storyboard.TargetProperty="Opacity"
+                        From="0"
+                        To="1"
+                        Duration="0:0:0.18" />
+                    <DoubleAnimation
+                        Storyboard.TargetName="CrtChannelIntroSlide"
+                        Storyboard.TargetProperty="Y"
+                        From="24"
+                        To="0"
+                        Duration="0:0:0.3">
+                        <DoubleAnimation.EasingFunction>
+                            <QuadraticEase EasingMode="EaseOut" />
+                        </DoubleAnimation.EasingFunction>
+                    </DoubleAnimation>
+                </Storyboard>
+
+                <Storyboard x:Name="CrtChannelIntroOutStoryboard" Completed="CrtChannelIntroOutStoryboard_Completed">
+                    <DoubleAnimation
+                        Storyboard.TargetName="CrtChannelIntro"
+                        Storyboard.TargetProperty="Opacity"
+                        From="1"
+                        To="0"
+                        Duration="0:0:0.26" />
+                    <DoubleAnimation
+                        Storyboard.TargetName="CrtChannelIntroSlide"
+                        Storyboard.TargetProperty="Y"
+                        From="0"
+                        To="-28"
+                        Duration="0:0:0.26">
+                        <DoubleAnimation.EasingFunction>
+                            <QuadraticEase EasingMode="EaseIn" />
+                        </DoubleAnimation.EasingFunction>
+                    </DoubleAnimation>
+                </Storyboard>
+
+                <Style x:Key="CrtOsdButtonStyle" TargetType="Button">
+                    <Setter Property="Background" Value="#CC000000" />
+                    <Setter Property="BorderBrush" Value="#99FFB000" />
+                    <Setter Property="BorderThickness" Value="1" />
+                    <Setter Property="CornerRadius" Value="0" />
+                    <Setter Property="Padding" Value="10,5" />
+                    <Setter Property="Foreground" Value="#FFFFCC66" />
+                    <Setter Property="FontFamily" Value="Consolas" />
+                    <Setter Property="FontSize" Value="12" />
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="Button">
+                                <Border
+                                    x:Name="RootBorder"
+                                    Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="0">
+                                    <ContentPresenter
+                                        x:Name="ContentPresenter"
+                                        Padding="{TemplateBinding Padding}"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        CharacterSpacing="120"
+                                        Content="{TemplateBinding Content}"
+                                        FontFamily="{TemplateBinding FontFamily}"
+                                        FontSize="{TemplateBinding FontSize}"
+                                        Foreground="{TemplateBinding Foreground}" />
+                                    <VisualStateManager.VisualStateGroups>
+                                        <VisualStateGroup x:Name="CommonStates">
+                                            <VisualState x:Name="Normal" />
+                                            <VisualState x:Name="PointerOver">
+                                                <VisualState.Setters>
+                                                    <Setter Target="RootBorder.Background" Value="#44FFB000" />
+                                                    <Setter Target="RootBorder.BorderBrush" Value="#FFFFCC66" />
+                                                    <Setter Target="ContentPresenter.Foreground" Value="#FFFFE0A3" />
+                                                </VisualState.Setters>
+                                            </VisualState>
+                                            <VisualState x:Name="Pressed">
+                                                <VisualState.Setters>
+                                                    <Setter Target="RootBorder.Background" Value="#88FFB000" />
+                                                    <Setter Target="RootBorder.BorderBrush" Value="#FFFFE0A3" />
+                                                    <Setter Target="ContentPresenter.Foreground" Value="#FF000000" />
+                                                </VisualState.Setters>
+                                            </VisualState>
+                                            <VisualState x:Name="Disabled">
+                                                <VisualState.Setters>
+                                                    <Setter Target="RootBorder.Opacity" Value="0.4" />
+                                                </VisualState.Setters>
+                                            </VisualState>
+                                        </VisualStateGroup>
+                                        <VisualStateGroup x:Name="FocusStates">
+                                            <VisualState x:Name="Focused">
+                                                <VisualState.Setters>
+                                                    <Setter Target="RootBorder.Background" Value="#33FFB000" />
+                                                    <Setter Target="RootBorder.BorderBrush" Value="#FFFFE0A3" />
+                                                    <Setter Target="ContentPresenter.Foreground" Value="#FFFFE0A3" />
+                                                </VisualState.Setters>
+                                            </VisualState>
+                                            <VisualState x:Name="Unfocused" />
+                                            <VisualState x:Name="PointerFocused" />
+                                        </VisualStateGroup>
+                                    </VisualStateManager.VisualStateGroups>
+                                </Border>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
             </Grid.Resources>
 
             <Grid
@@ -439,30 +537,6 @@
                 <Grid.RenderTransform>
                     <ScaleTransform x:Name="CrtScaleTransform" ScaleX="1" ScaleY="0" />
                 </Grid.RenderTransform>
-
-                <controls:OpacityMaskView
-                    Height="260"
-                    HorizontalAlignment="Stretch"
-                    VerticalAlignment="Bottom"
-                    IsHitTestVisible="False"
-                    Opacity="0.1">
-                    <controls:OpacityMaskView.OpacityMask>
-                        <Rectangle>
-                            <Rectangle.Fill>
-                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                    <GradientStop Offset="0" Color="Transparent" />
-                                    <GradientStop Offset="0.45" Color="White" />
-                                    <GradientStop Offset="1" Color="White" />
-                                </LinearGradientBrush>
-                            </Rectangle.Fill>
-                        </Rectangle>
-                    </controls:OpacityMaskView.OpacityMask>
-                    <StackPanel
-                        x:Name="CreditsSpectrumPanel"
-                        HorizontalAlignment="Stretch"
-                        VerticalAlignment="Stretch"
-                        Orientation="Horizontal" />
-                </controls:OpacityMaskView>
 
                 <Grid x:Name="CrtStage" SizeChanged="CrtStage_SizeChanged">
                     <Grid.RenderTransform>
@@ -619,15 +693,6 @@
                                             Width="48"
                                             Height="48"
                                             Source="{x:Bind AppLogoSource}" />
-                                        <TextBlock
-                                            x:Name="CreditsLogoStar"
-                                            Margin="0,-8,-10,0"
-                                            HorizontalAlignment="Right"
-                                            VerticalAlignment="Top"
-                                            FontSize="16"
-                                            Foreground="#FFFFCC66"
-                                            Text="✦"
-                                            Visibility="Collapsed" />
                                     </Grid>
                                     <TextBlock
                                         HorizontalAlignment="Center"
@@ -644,24 +709,13 @@
                                         Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                         Text="曲拨心弦，词落云笺" />
 
-                                    <Grid
-                                        x:Name="CrtCityBlock"
-                                        Background="Transparent"
-                                        PointerEntered="CrtCityBlock_PointerEntered"
-                                        PointerExited="CrtCityBlock_PointerExited">
-                                        <StackPanel HorizontalAlignment="Center" Spacing="2">
-                                            <TextBlock
-                                                x:Name="CrtCityTitle"
-                                                HorizontalAlignment="Center"
-                                                FontSize="12"
-                                                Foreground="{ThemeResource TextFillColorTertiaryBrush}"
-                                                Text="Thunder Bay × 武汉" />
-                                            <TextBlock
-                                                x:Name="CrtCityTimes"
-                                                HorizontalAlignment="Center"
-                                                FontSize="11"
-                                                Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
-                                        </StackPanel>
+                                    <Grid x:Name="CrtCityBlock">
+                                        <TextBlock
+                                            x:Name="CrtCityTitle"
+                                            HorizontalAlignment="Center"
+                                            FontSize="12"
+                                            Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                                            Text="Thunder Bay × 武汉" />
                                     </Grid>
 
                                     <TextBlock
@@ -720,6 +774,9 @@
                     Background="Black"
                     IsHitTestVisible="False"
                     Visibility="Collapsed">
+                    <Grid.RenderTransform>
+                        <TranslateTransform x:Name="CrtChannelIntroSlide" />
+                    </Grid.RenderTransform>
                     <Grid x:Name="CrtChannelIntroHost" />
                     <TextBlock
                         Margin="28,24,0,0"
@@ -737,7 +794,7 @@
                     x:Name="CrtGlitchLayer"
                     IsHitTestVisible="False"
                     Visibility="Collapsed">
-                    <Grid x:Name="CrtGlitchBarsHost" Opacity="0.78" />
+                    <Grid x:Name="CrtGlitchBarsHost" Opacity="0.32" />
                     <Canvas x:Name="CrtGlitchNoiseCanvas" />
                     <TextBlock
                         Margin="28,24,0,0"
@@ -753,7 +810,7 @@
                 <!--  NO SIGNAL test card  -->
                 <Grid
                     x:Name="CrtNoSignal"
-                    Background="#0B1F8F"
+                    Background="#0B1A66"
                     Tapped="CrtNoSignal_Tapped"
                     Visibility="Collapsed">
                     <StackPanel
@@ -807,28 +864,28 @@
                                 Margin="18"
                                 HorizontalAlignment="Left"
                                 VerticalAlignment="Top"
-                                Background="#FFFF00" />
+                                Background="#FFC9BE7A" />
                             <Border
                                 Width="46"
                                 Height="26"
                                 Margin="18"
                                 HorizontalAlignment="Right"
                                 VerticalAlignment="Top"
-                                Background="#00FFFF" />
+                                Background="#FF7FB8B8" />
                             <Border
                                 Width="46"
                                 Height="26"
                                 Margin="18"
                                 HorizontalAlignment="Left"
                                 VerticalAlignment="Bottom"
-                                Background="#00FF00" />
+                                Background="#FF7FBA7F" />
                             <Border
                                 Width="46"
                                 Height="26"
                                 Margin="18"
                                 HorizontalAlignment="Right"
                                 VerticalAlignment="Bottom"
-                                Background="#FF00FF" />
+                                Background="#FFB98AB5" />
                         </Grid>
                         <TextBlock
                             x:Name="CrtNoSignalTitle"
@@ -853,49 +910,55 @@
                         Margin="0,0,0,28"
                         HorizontalAlignment="Center"
                         VerticalAlignment="Bottom"
+                        CharacterSpacing="80"
+                        FontFamily="Consolas"
                         FontSize="12"
-                        Foreground="#CCFFFFFF" />
+                        Foreground="#B3FFCC66" />
                 </Grid>
 
                 <!--  CRT OSD  -->
                 <Border
                     x:Name="CrtOsd"
-                    Margin="0,52,24,0"
-                    Padding="10,6"
+                    Margin="0,24,24,0"
+                    Padding="12,7"
                     HorizontalAlignment="Right"
                     VerticalAlignment="Top"
-                    Background="#99000000"
-                    BorderBrush="#66FFB000"
+                    Background="#CC000000"
+                    BorderBrush="#99FFB000"
                     BorderThickness="1"
-                    CornerRadius="4"
                     IsHitTestVisible="False">
-                    <StackPanel Spacing="2">
-                        <StackPanel Orientation="Horizontal" Spacing="8">
+                    <StackPanel Spacing="4">
+                        <StackPanel Orientation="Horizontal" Spacing="12">
                             <TextBlock
+                                CharacterSpacing="140"
                                 FontFamily="Consolas"
-                                FontSize="12"
+                                FontSize="11"
                                 FontWeight="Bold"
                                 Foreground="#FFFFCC66"
                                 Text="AV-1" />
                             <TextBlock
                                 x:Name="CrtOsdPlayState"
+                                CharacterSpacing="140"
                                 FontFamily="Consolas"
-                                FontSize="12"
+                                FontSize="11"
                                 Foreground="#FFFFCC66"
-                                Text="▶" />
+                                Text="PLAY" />
                             <TextBlock
                                 x:Name="CrtOsdSpeed"
+                                CharacterSpacing="140"
                                 FontFamily="Consolas"
-                                FontSize="12"
+                                FontSize="11"
                                 Foreground="#FFFFCC66"
-                                Text="1×" />
+                                Text="SP" />
                         </StackPanel>
+                        <Border Height="1" Background="#66FFB000" />
                         <TextBlock
                             x:Name="CrtOsdNowPlaying"
                             MaxWidth="360"
+                            CharacterSpacing="40"
                             FontFamily="Consolas"
-                            FontSize="12"
-                            Foreground="White"
+                            FontSize="11"
+                            Foreground="#FFEEDDB8"
                             TextTrimming="CharacterEllipsis" />
                     </StackPanel>
                 </Border>
@@ -904,31 +967,39 @@
                 <Border
                     x:Name="CrtInfoCard"
                     Margin="0,0,0,104"
-                    Padding="16,10"
                     HorizontalAlignment="Center"
                     VerticalAlignment="Bottom"
                     Background="#E6000000"
-                    BorderBrush="#88FFCC66"
-                    BorderThickness="1"
-                    CornerRadius="6"
+                    BorderBrush="#CCFFB000"
+                    BorderThickness="2"
                     IsHitTestVisible="False"
                     Visibility="Collapsed">
-                    <StackPanel MaxWidth="460" Spacing="4">
-                        <TextBlock
-                            x:Name="CrtInfoTitle"
-                            HorizontalAlignment="Center"
-                            FontSize="14"
-                            FontWeight="Bold"
-                            Foreground="#FFFFE0A3"
-                            TextAlignment="Center" />
-                        <TextBlock
-                            x:Name="CrtInfoBody"
-                            HorizontalAlignment="Center"
-                            FontSize="12"
-                            Foreground="White"
-                            TextAlignment="Center"
-                            TextWrapping="Wrap" />
-                    </StackPanel>
+                    <Border
+                        Margin="3"
+                        Padding="16,10"
+                        BorderBrush="#66FFB000"
+                        BorderThickness="1">
+                        <StackPanel MaxWidth="460" Spacing="6">
+                            <TextBlock
+                                x:Name="CrtInfoTitle"
+                                HorizontalAlignment="Stretch"
+                                CharacterSpacing="120"
+                                FontFamily="Consolas"
+                                FontSize="13"
+                                FontWeight="Bold"
+                                Foreground="#FFFFCC66"
+                                TextAlignment="Center" />
+                            <Border Height="1" Background="#66FFB000" />
+                            <TextBlock
+                                x:Name="CrtInfoBody"
+                                HorizontalAlignment="Center"
+                                FontFamily="Consolas"
+                                FontSize="12"
+                                Foreground="#FFEDE2C6"
+                                TextAlignment="Center"
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Border>
                 </Border>
 
                 <!--  Fake playback scrubber  -->
@@ -943,9 +1014,10 @@
                         Margin="16,0,0,22"
                         HorizontalAlignment="Left"
                         VerticalAlignment="Bottom"
+                        CharacterSpacing="40"
                         FontFamily="Consolas"
-                        FontSize="10"
-                        Foreground="#80FFFFFF"
+                        FontSize="11"
+                        Foreground="#B3FFCC66"
                         Text="00:00 / 00:00" />
                     <Grid
                         x:Name="CrtScrubber"
@@ -961,30 +1033,31 @@
                         PointerReleased="CrtScrubber_PointerReleased"
                         SizeChanged="CrtScrubber_SizeChanged">
                         <Border
-                            Height="2"
+                            Height="6"
                             VerticalAlignment="Bottom"
-                            Background="#33FFFFFF" />
+                            Background="#33000000"
+                            BorderBrush="#66FFB000"
+                            BorderThickness="1" />
                         <Border
                             x:Name="CrtScrubFill"
                             Width="0"
-                            Height="2"
+                            Height="6"
                             HorizontalAlignment="Left"
                             VerticalAlignment="Bottom"
-                            Background="#B3FFCC66" />
+                            Background="#CCFFCC66" />
                         <Border
                             x:Name="CrtScrubThumb"
                             Width="8"
-                            Height="8"
+                            Height="14"
                             HorizontalAlignment="Left"
                             VerticalAlignment="Bottom"
-                            Background="White"
-                            CornerRadius="4"
-                            Opacity="0.35"
+                            Background="#FFFFCC66"
+                            Opacity="0.45"
                             RenderTransformOrigin="0.5,0.5">
                             <Border.RenderTransform>
                                 <TransformGroup>
-                                    <TranslateTransform x:Name="CrtScrubThumbTransform" X="-4" />
                                     <ScaleTransform x:Name="CrtScrubThumbScale" ScaleX="1" ScaleY="1" />
+                                    <TranslateTransform x:Name="CrtScrubThumbTransform" X="-4" />
                                 </TransformGroup>
                             </Border.RenderTransform>
                         </Border>
@@ -995,8 +1068,10 @@
                     Margin="0,0,16,24"
                     HorizontalAlignment="Right"
                     VerticalAlignment="Bottom"
+                    CharacterSpacing="80"
+                    FontFamily="Consolas"
                     FontSize="10"
-                    Foreground="#66FFFFFF"
+                    Foreground="#99FFCC66"
                     IsHitTestVisible="False" />
 
                 <!--  DVD screensaver end scene  -->
@@ -1062,9 +1137,23 @@
                         Margin="0,0,0,28"
                         HorizontalAlignment="Center"
                         VerticalAlignment="Bottom"
+                        CharacterSpacing="80"
+                        FontFamily="Consolas"
                         FontSize="11"
-                        Foreground="#55FFFFFF" />
+                        Foreground="#99FFCC66" />
                 </Grid>
+
+                <!--  CRT glass: scanlines + vignette  -->
+                <Grid x:Name="CrtGlassLayer" IsHitTestVisible="False" />
+
+                <Button
+                    x:Name="CloseCreditsButton"
+                    Margin="24,24,0,0"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Top"
+                    Click="CloseCreditsButton_Click"
+                    Content="◀ ESC"
+                    Style="{StaticResource CrtOsdButtonStyle}" />
             </Grid>
 
             <Border
@@ -1080,18 +1169,6 @@
                     <ScaleTransform x:Name="CrtCollapseLineScale" ScaleX="1" ScaleY="1" />
                 </Border.RenderTransform>
             </Border>
-
-            <Button
-                x:Name="CloseCreditsButton"
-                Margin="24,52,0,0"
-                HorizontalAlignment="Left"
-                VerticalAlignment="Top"
-                Click="CloseCreditsButton_Click"
-                Content="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons},
-                                      FontSize=12,
-                                      Glyph=&#xE72B;}"
-                Foreground="White"
-                Style="{ThemeResource GhostButtonStyle}" />
         </Grid>
     </Grid>
 </local:BaseUserControl>

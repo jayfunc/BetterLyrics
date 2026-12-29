@@ -1460,23 +1460,29 @@
   <data name="AboutControlCreditsOsdNowPlaying" xml:space="preserve"><value>Đang phát: {0}</value></data>
   <data name="AboutControlCreditsExitHint" xml:space="preserve"><value>Nhấp vào bất cứ đâu hoặc nhấn Esc để thoát</value></data>
   <data name="AboutControlCreditsNoSignal" xml:space="preserve"><value>MẤT TÍN HIỆU</value></data>
-  <data name="AboutControlCreditsPs" xml:space="preserve"><value>P.S. Nếu bạn đã cuộn tới tận đây, hãy xem mục "Phong cách hiển thị → Cài sẵn" trong cửa sổ lời bài hát nhé.</value></data>
-  <data name="AboutControlCreditsSecretLine" xml:space="preserve"><value>Mong từng dòng lời ca đều tìm được đường đến một trái tim biết lắng nghe.</value></data>
+  <data name="AboutControlCreditsPs" xml:space="preserve"><value>P.S. Nếu bạn đã đọc đến đây, hãy ghé "Phong cách hiển thị → Cài sẵn" trong cửa sổ lời bài hát và nhận món quà nhỏ này thay lời tri ân.</value></data>
+  <data name="AboutControlCreditsSecretLine" xml:space="preserve"><value>Mong mỗi câu lời ca đều gặp đôi tai lắng nghe dịu dàng; mong mỗi nỗi lòng lặng lẽ đều gặp người nâng niu trìu mến.</value></data>
   <data name="AboutControlCreditsDirectorHeader" xml:space="preserve"><value>Bản đạo diễn · Ghi công thêm</value></data>
-  <data name="AboutControlCreditsDirectorBody" xml:space="preserve"><value>Gửi lời cảm ơn đặc biệt đến 0,8 px/frame.&#10;NAudio — vì chưa bao giờ để tiếng bass nói dối.&#10;Mỗi lỗi đã dạy chúng tôi biết nên nhìn vào đâu.&#10;Con lăn chuột, vì sự cản nhẹ nhàng của nó.&#10;Và bạn — vì đã xem phần ghi công hai lần.</value></data>
+  <data name="AboutControlCreditsDirectorBody" xml:space="preserve"><value>Gửi đến ngọn đèn ấm còn sáng giữa đêm thâu, một lời tri ân.&#10;Gửi đến mỗi bài ca cũ, từng câu từng chữ làm xao lòng người, một lời tri ân.&#10;Gửi đến mỗi lỗi lầm từng chỉ cho ta lối đi, một lời tri ân.&#10;Gửi đến lực cản khẽ khàng của con lăn, như chạm vào thời gian đã qua, một lời tri ân.&#10;Và gửi đến bạn, người đã mở phần ghi công này và đọc đến trang cuối cùng.</value></data>
   <data name="AboutControlCreditsRoleCode" xml:space="preserve"><value>Mã nguồn</value></data>
   <data name="AboutControlCreditsRoleI18n" xml:space="preserve"><value>Bản địa hóa</value></data>
   <data name="AboutControlCreditsRoleQa" xml:space="preserve"><value>Kiểm thử</value></data>
   <data name="AboutControlCreditsRoleDocs" xml:space="preserve"><value>Tài liệu</value></data>
-  <data name="AboutControlCreditsContributorThanks" xml:space="preserve"><value>Cảm ơn bạn vì tất cả những gì bạn đã làm cho BetterLyrics.</value></data>
-  <data name="AboutControlCreditsAnonymousDonor" xml:space="preserve"><value>Người bạn này chọn giữ bí mật.</value></data>
-  <data name="AboutControlCreditsDonorThanks" xml:space="preserve"><value>Cảm ơn bạn đã ủng hộ!</value></data>
-  <data name="AboutControlCreditsCityTimes" xml:space="preserve"><value>Thunder Bay {0} · Vũ Hán {1} · chênh nhau {2} giờ</value></data>
-  <data name="AboutControlCreditsCityBetween" xml:space="preserve"><value>Giữa hai múi giờ, một trang lời ca.</value></data>
-  <data name="AboutControlCreditsGreetingNewYear" xml:space="preserve"><value>Chúc mừng năm mới từ Thunder Bay và Vũ Hán!</value></data>
-  <data name="AboutControlCreditsGreetingAnniversary" xml:space="preserve"><value>BetterLyrics tròn {0} năm — cảm ơn bạn đã lắng nghe.</value></data>
+  <data name="AboutControlCreditsContributorThanks" xml:space="preserve"><value>Cảm ơn từng nét bút bạn để lại cho BetterLyrics — giữa những dòng chữ ấy là cả tấm lòng bạn.</value></data>
+  <data name="AboutControlCreditsAnonymousDonor" xml:space="preserve"><value>Người bạn này không để lại tên, chỉ gửi một làn gió; lời cảm ơn lặng thầm được giữ trong một bài ca.</value></data>
+  <data name="AboutControlCreditsDonorThanks" xml:space="preserve"><value>Với một tia sáng bạn trao, trang lời ca này sẽ còn được cất lên.</value></data>
+  <data name="AboutControlCreditsGreetingNewYear" xml:space="preserve"><value>Chúc năm mới an yên, và những khúc ca mãi ngân vang.</value></data>
+  <data name="AboutControlCreditsGreetingAnniversary" xml:space="preserve"><value>BetterLyrics bước sang năm thứ {0} — cảm ơn bạn đã đồng hành, lắng nghe từng câu đến tận cùng.</value></data>
+  <data name="AboutControlCreditsGreetingHolidayLunarNewYear" xml:space="preserve"><value>Chúc năm mới luôn có một bài ca bên cạnh, sớm tối bình an và tươi sáng.</value></data>
+  <data name="AboutControlCreditsGreetingHolidayMidAutumn" xml:space="preserve"><value>Trăng rằm Trung thu, bài ca cũ vẫn ngân; mong người thương luôn ở bên, năm này qua năm khác.</value></data>
+  <data name="AboutControlCreditsGreetingHolidayChristmas" xml:space="preserve"><value>Chúc đèn Giáng sinh rực sáng, một bài ca sưởi ấm đêm dài của bạn.</value></data>
+  <data name="AboutControlCreditsGreetingHolidayEaster" xml:space="preserve"><value>Xuân trở lại, vạn vật sinh sôi; chúc ca trong và hy vọng đưa bạn đến chân trời sáng hơn.</value></data>
+  <data name="AboutControlCreditsGreetingHolidayThanksgiving" xml:space="preserve"><value>Đèn gần, mâm ấm; cảm ơn những bài ca năm nay và sự đồng hành của bạn.</value></data>
+  <data name="AboutControlCreditsGreetingHolidayNationalDay" xml:space="preserve"><value>Núi sông cùng mừng, tiếng hát chung nhịp; mong nhà và nước an yên, năm này qua năm khác.</value></data>
+  <data name="AboutControlCreditsGreetingHolidayTanabata" xml:space="preserve"><value>Sông Ngân làm thuyền, ca trong làm cầu; mong người bạn nhớ đêm nay gặp nhau.</value></data>
+  <data name="AboutControlCreditsGreetingHolidaySongkran" xml:space="preserve"><value>Nước văng, năm cũ qua; chúc năm mới trong sáng mát lành như ngày hè dài.</value></data>
   <data name="AboutControlCreditsUnlocked" xml:space="preserve"><value>Đã mở khóa giao diện lời bài hát ẩn: {0}</value></data>
   <data name="SettingsPageVisualStylePresetAmberCrt.Content" xml:space="preserve"><value>CRT Hổ phách</value></data>
-  <data name="AboutControlCreditsControlsHint" xml:space="preserve"><value>Space Tạm dừng · ↑↓ Tốc độ · ←→ Chương · R Tua lại · Esc Thoát</value></data>
+  <data name="AboutControlCreditsControlsHint" xml:space="preserve"><value>[Space] Tạm dừng  [↑↓] Tốc độ  [←→] Chương  [R] Tua lại  [Esc] Thoát</value></data>
   <data name="AboutControlCreditsDvdPerfect" xml:space="preserve"><value>HOÀN HẢO!</value></data>
 </root>

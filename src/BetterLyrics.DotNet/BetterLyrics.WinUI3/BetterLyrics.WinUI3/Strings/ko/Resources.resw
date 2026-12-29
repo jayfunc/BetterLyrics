@@ -1459,23 +1459,29 @@
   <data name="AboutControlCreditsOsdNowPlaying" xml:space="preserve"><value>재생 중: {0}</value></data>
   <data name="AboutControlCreditsExitHint" xml:space="preserve"><value>아무 곳이나 클릭하거나 Esc를 눌러 종료</value></data>
   <data name="AboutControlCreditsNoSignal" xml:space="preserve"><value>신호 없음</value></data>
-  <data name="AboutControlCreditsPs" xml:space="preserve"><value>P.S. 여기까지 내려온 당신, 가사 창의 '비주얼 스타일 → 프리셋'을 한번 살펴보세요.</value></data>
-  <data name="AboutControlCreditsSecretLine" xml:space="preserve"><value>모든 가사 한 줄이 듣는 이의 마음에 닿기를.</value></data>
+  <data name="AboutControlCreditsPs" xml:space="preserve"><value>P.S. 여기까지 읽었다면, 가사 창의 ‘비주얼 스타일 → 프리셋’에서 작은 감사 선물을 받아 가세요.</value></data>
+  <data name="AboutControlCreditsSecretLine" xml:space="preserve"><value>모든 가사 한 줄이, 누군가의 다정한 귀에 닿기를. 마음 깊이 담아 둔 이야기가, 누군가의 따뜻한 마음에 닿기를.</value></data>
   <data name="AboutControlCreditsDirectorHeader" xml:space="preserve"><value>감독판 컷 · 보너스 크레딧</value></data>
-  <data name="AboutControlCreditsDirectorBody" xml:space="preserve"><value>0.8 px/frame의 인내심에 감사하며.&#10;NAudio——베이스가 거짓말하지 않게 해줘서.&#10;우리가 어디를 봐야 할지 알려준 모든 버그에게.&#10;스크롤 휠과 그 은은한 저항감에게.&#10;그리고 크레딧을 두 번 봐준 당신에게.</value></data>
+  <data name="AboutControlCreditsDirectorBody" xml:space="preserve"><value>깊은 밤에도 남아 있는 따뜻한 노란 불빛에 감사를.&#10;한 구절마다 마음을 울리는 오래된 노래들에.&#10;한때 우리에게 길을 가리켜 준 실수들에.&#10;스크롤 휠의 작은 저항은, 지나간 시절의 감촉 같아.&#10;이 크레딧을 펼쳐 마지막 장까지 읽어 준 당신에게.</value></data>
   <data name="AboutControlCreditsRoleCode" xml:space="preserve"><value>코드</value></data>
   <data name="AboutControlCreditsRoleI18n" xml:space="preserve"><value>현지화</value></data>
   <data name="AboutControlCreditsRoleQa" xml:space="preserve"><value>테스트</value></data>
   <data name="AboutControlCreditsRoleDocs" xml:space="preserve"><value>문서</value></data>
-  <data name="AboutControlCreditsContributorThanks" xml:space="preserve"><value>BetterLyrics를 위해 애써주셔서 감사합니다.</value></data>
-  <data name="AboutControlCreditsAnonymousDonor" xml:space="preserve"><value>이분은 신비로움을 택하셨습니다.</value></data>
-  <data name="AboutControlCreditsDonorThanks" xml:space="preserve"><value>응원해 주셔서 감사합니다!</value></data>
-  <data name="AboutControlCreditsCityTimes" xml:space="preserve"><value>Thunder Bay {0} · 우한 {1} · 시차 {2}시간</value></data>
-  <data name="AboutControlCreditsCityBetween" xml:space="preserve"><value>두 시간대를 사이에 두고, 한 장의 가사.</value></data>
-  <data name="AboutControlCreditsGreetingNewYear" xml:space="preserve"><value>Thunder Bay와 우한에서 새해 복 많이 받으세요!</value></data>
-  <data name="AboutControlCreditsGreetingAnniversary" xml:space="preserve"><value>BetterLyrics {0}주년——들어주셔서 감사합니다.</value></data>
+  <data name="AboutControlCreditsContributorThanks" xml:space="preserve"><value>BetterLyrics에 남겨 준 한 획 한 획, 그 줄 사이에 당신의 마음이 담겨 있습니다.</value></data>
+  <data name="AboutControlCreditsAnonymousDonor" xml:space="preserve"><value>이름 대신 바람 한 줄을 남기고 갔습니다. 소리 없는 감사는 노래 속에 조용히 숨겨 두었습니다.</value></data>
+  <data name="AboutControlCreditsDonorThanks" xml:space="preserve"><value>당신이 건넨 작은 빛으로, 이 가사 페이지는 계속 노래됩니다.</value></data>
+  <data name="AboutControlCreditsGreetingNewYear" xml:space="preserve"><value>새해가 평안하길, 맑은 노래가 오래 울려 퍼지길 바랍니다.</value></data>
+  <data name="AboutControlCreditsGreetingAnniversary" xml:space="preserve"><value>BetterLyrics {0}년째로—함께해 준 당신에게, 한 구절 한 구절 들어 줘서 감사합니다.</value></data>
+  <data name="AboutControlCreditsGreetingHolidayLunarNewYear" xml:space="preserve"><value>새해에도 노래가 곁에 있기를. 아침에도 저녁에도 평안하고 환하기를.</value></data>
+  <data name="AboutControlCreditsGreetingHolidayMidAutumn" xml:space="preserve"><value>보름달 뜬 한가위, 노래는 그대로. 사랑하는 사람 오래 곁에 두고, 해마다 근심 없기를.</value></data>
+  <data name="AboutControlCreditsGreetingHolidayChristmas" xml:space="preserve"><value>크리스마스 불빛 환하게, 노래가 긴 밤을 따뜻하게 감싸 주기를.</value></data>
+  <data name="AboutControlCreditsGreetingHolidayEaster" xml:space="preserve"><value>봄이 돌아오고 만물이 자라네. 맑은 노래와 희망이 더 밝은 먼 곳으로 이끌기를.</value></data>
+  <data name="AboutControlCreditsGreetingHolidayThanksgiving" xml:space="preserve"><value>가까운 불빛, 따뜻한 식탁. 올 한 해의 노래와 함께해 준 이들에게 감사를.</value></data>
+  <data name="AboutControlCreditsGreetingHolidayNationalDay" xml:space="preserve"><value>산하가 함께 축복하고 노래가 같은 박자로 울리네. 집과 나라 평안하길, 해마다.</value></data>
+  <data name="AboutControlCreditsGreetingHolidayTanabata" xml:space="preserve"><value>은하수를 나루 삼아, 맑은 노래로 다리를 놓네. 그리운 사람과 오늘 밤 만나기를.</value></data>
+  <data name="AboutControlCreditsGreetingHolidaySongkran" xml:space="preserve"><value>물을 뿌리니 묵은 해가 가네. 새해는 긴 여름날처럼 밝고 시원하기를.</value></data>
   <data name="AboutControlCreditsUnlocked" xml:space="preserve"><value>숨겨진 가사 테마 해금: {0}</value></data>
   <data name="SettingsPageVisualStylePresetAmberCrt.Content" xml:space="preserve"><value>앰버 CRT</value></data>
-  <data name="AboutControlCreditsControlsHint" xml:space="preserve"><value>Space 일시정지 · ↑↓ 속도 · ←→ 챕터 · R 되감기 · Esc 종료</value></data>
+  <data name="AboutControlCreditsControlsHint" xml:space="preserve"><value>[Space] 일시정지  [↑↓] 속도  [←→] 챕터  [R] 되감기  [Esc] 종료</value></data>
   <data name="AboutControlCreditsDvdPerfect" xml:space="preserve"><value>퍼펙트!</value></data>
 </root>

@@ -1459,23 +1459,29 @@
   <data name="AboutControlCreditsOsdNowPlaying" xml:space="preserve"><value>Reproduciendo: {0}</value></data>
   <data name="AboutControlCreditsExitHint" xml:space="preserve"><value>Haz clic en cualquier parte o pulsa Esc para salir</value></data>
   <data name="AboutControlCreditsNoSignal" xml:space="preserve"><value>SIN SEÑAL</value></data>
-  <data name="AboutControlCreditsPs" xml:space="preserve"><value>P.D. Si has llegado hasta aquí, echa un vistazo a «Estilo visual → Preajustes» en la ventana de letras.</value></data>
-  <data name="AboutControlCreditsSecretLine" xml:space="preserve"><value>Que cada verso encuentre su camino hasta un corazón que escuche.</value></data>
+  <data name="AboutControlCreditsPs" xml:space="preserve"><value>P.D. Si has llegado hasta aquí, entra en «Estilo visual → Preajustes» de la ventana de letras y recibe este pequeño obsequio de agradecimiento.</value></data>
+  <data name="AboutControlCreditsSecretLine" xml:space="preserve"><value>Que cada verso encuentre oídos que lo escuchen con ternura; que cada pena callada encuentre a alguien que la guarde con cariño.</value></data>
   <data name="AboutControlCreditsDirectorHeader" xml:space="preserve"><value>Versión del director · Créditos extra</value></data>
-  <data name="AboutControlCreditsDirectorBody" xml:space="preserve"><value>Gracias especiales a 0,8 px/frame.&#10;A NAudio, por no dejar que el bajo mienta.&#10;A cada error que nos enseñó dónde mirar.&#10;A la rueda del ratón, por su suave resistencia.&#10;Y a ti, por ver los créditos dos veces.</value></data>
+  <data name="AboutControlCreditsDirectorBody" xml:space="preserve"><value>A una luz cálida que sigue encendida en plena noche, gracias.&#10;A cada canción antigua que, verso a verso, conmueve el corazón, gracias.&#10;A cada descuido que un día nos señaló el camino, gracias.&#10;A la leve resistencia de la rueda, como el tacto del tiempo ido, gracias.&#10;Y a ti, que abriste estos créditos y los leíste hasta la última página.</value></data>
   <data name="AboutControlCreditsRoleCode" xml:space="preserve"><value>Código</value></data>
   <data name="AboutControlCreditsRoleI18n" xml:space="preserve"><value>Localización</value></data>
   <data name="AboutControlCreditsRoleQa" xml:space="preserve"><value>Pruebas</value></data>
   <data name="AboutControlCreditsRoleDocs" xml:space="preserve"><value>Documentación</value></data>
-  <data name="AboutControlCreditsContributorThanks" xml:space="preserve"><value>Gracias por todo lo que has hecho por BetterLyrics.</value></data>
-  <data name="AboutControlCreditsAnonymousDonor" xml:space="preserve"><value>Esta persona prefirió quedarse en el anonimato.</value></data>
-  <data name="AboutControlCreditsDonorThanks" xml:space="preserve"><value>¡Gracias por tu apoyo!</value></data>
-  <data name="AboutControlCreditsCityTimes" xml:space="preserve"><value>Thunder Bay {0} · Wuhan {1} · {2} h de diferencia</value></data>
-  <data name="AboutControlCreditsCityBetween" xml:space="preserve"><value>Entre dos husos horarios, una sola letra.</value></data>
-  <data name="AboutControlCreditsGreetingNewYear" xml:space="preserve"><value>¡Feliz Año Nuevo desde Thunder Bay y Wuhan!</value></data>
-  <data name="AboutControlCreditsGreetingAnniversary" xml:space="preserve"><value>BetterLyrics cumple {0} — gracias por escuchar.</value></data>
+  <data name="AboutControlCreditsContributorThanks" xml:space="preserve"><value>Por cada trazo que diste a BetterLyrics: entre líneas vive tu corazón.</value></data>
+  <data name="AboutControlCreditsAnonymousDonor" xml:space="preserve"><value>Esta persona no dejó su nombre, solo un soplo de viento; el agradecimiento callado queda guardado en una canción.</value></data>
+  <data name="AboutControlCreditsDonorThanks" xml:space="preserve"><value>Por la luz que nos prestaste, esta página de letras seguirá cantándose.</value></data>
+  <data name="AboutControlCreditsGreetingNewYear" xml:space="preserve"><value>Que tengas un año nuevo sereno, con canciones que sigan resonando.</value></data>
+  <data name="AboutControlCreditsGreetingAnniversary" xml:space="preserve"><value>BetterLyrics llega a su año {0}: gracias por seguir a nuestro lado, escuchando cada verso hasta el final.</value></data>
+  <data name="AboutControlCreditsGreetingHolidayLunarNewYear" xml:space="preserve"><value>Que el año nuevo tenga una canción a tu lado, mañana y noche, sereno y luminoso.</value></data>
+  <data name="AboutControlCreditsGreetingHolidayMidAutumn" xml:space="preserve"><value>Luna llena en el Medio Otoño, canciones de siempre; que tus seres queridos sigan cerca, año tras año.</value></data>
+  <data name="AboutControlCreditsGreetingHolidayChristmas" xml:space="preserve"><value>Que las luces de Navidad brillen y una canción te abrigue la noche larga.</value></data>
+  <data name="AboutControlCreditsGreetingHolidayEaster" xml:space="preserve"><value>Vuelve la primavera, todo florece; que las canciones claras y la esperanza te lleven hacia un horizonte más luminoso.</value></data>
+  <data name="AboutControlCreditsGreetingHolidayThanksgiving" xml:space="preserve"><value>Luces cercanas, mesa caliente; gracias por las canciones de este año y por tu compañía.</value></data>
+  <data name="AboutControlCreditsGreetingHolidayNationalDay" xml:space="preserve"><value>Montes y ríos celebran juntos, las canciones al mismo compás; que nuestra casa y país sigan en paz, año tras año.</value></data>
+  <data name="AboutControlCreditsGreetingHolidayTanabata" xml:space="preserve"><value>El río de estrellas como barca, las canciones claras como puente; que quien extrañas te encuentre esta noche.</value></data>
+  <data name="AboutControlCreditsGreetingHolidaySongkran" xml:space="preserve"><value>El agua salpica, el año viejo se va; que el año nuevo sea claro y fresco como un largo día de verano.</value></data>
   <data name="AboutControlCreditsUnlocked" xml:space="preserve"><value>Tema oculto de letras desbloqueado: {0}</value></data>
   <data name="SettingsPageVisualStylePresetAmberCrt.Content" xml:space="preserve"><value>CRT ámbar</value></data>
-  <data name="AboutControlCreditsControlsHint" xml:space="preserve"><value>Espacio Pausa · ↑↓ Velocidad · ←→ Capítulos · R Rebobinar · Esc Salir</value></data>
+  <data name="AboutControlCreditsControlsHint" xml:space="preserve"><value>[Espacio] Pausa  [↑↓] Velocidad  [←→] Capítulos  [R] Rebobinar  [Esc] Salir</value></data>
   <data name="AboutControlCreditsDvdPerfect" xml:space="preserve"><value>¡PERFECTO!</value></data>
 </root>

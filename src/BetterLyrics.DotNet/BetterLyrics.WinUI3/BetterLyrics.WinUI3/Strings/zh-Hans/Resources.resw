@@ -1459,23 +1459,29 @@
   <data name="AboutControlCreditsOsdNowPlaying" xml:space="preserve"><value>正在播放：{0}</value></data>
   <data name="AboutControlCreditsExitHint" xml:space="preserve"><value>点击任意处或按 Esc 退出</value></data>
   <data name="AboutControlCreditsNoSignal" xml:space="preserve"><value>无信号</value></data>
-  <data name="AboutControlCreditsPs" xml:space="preserve"><value>P.S. 能滚到这里的你，去歌词窗口的「视觉风格 → 预设」里找点小惊喜吧。</value></data>
-  <data name="AboutControlCreditsSecretLine" xml:space="preserve"><value>愿每一句歌词，都能被温柔听见。</value></data>
+  <data name="AboutControlCreditsPs" xml:space="preserve"><value>P.S. 若你已读到这里，不妨移步歌词窗口的“视觉风格 → 预设”，收下这份小小的谢礼。</value></data>
+  <data name="AboutControlCreditsSecretLine" xml:space="preserve"><value>愿每一句歌词，都能被温柔听见；愿每一桩心事，都能被岁月轻念。</value></data>
   <data name="AboutControlCreditsDirectorHeader" xml:space="preserve"><value>导演剪辑版 · 彩蛋名单</value></data>
-  <data name="AboutControlCreditsDirectorBody" xml:space="preserve"><value>特别感谢 0.8 px/frame 的耐心。&#10;NAudio——从不让低音说谎。&#10;每一个 Bug，都教会我们该往哪里看。&#10;滚轮，以及它恰到好处的阻力。&#10;还有你——愿意把名单看第二遍。</value></data>
+  <data name="AboutControlCreditsDirectorBody" xml:space="preserve"><value>谢谢深夜里仍亮着的那一盏暖黄；&#10;谢谢每一首老歌，把心事唱得句句回肠；&#10;谢谢每一次疏漏，曾替我们指明方向；&#10;谢谢滚轮那一点微涩，像旧日时光；&#10;也谢谢你，翻开这份名单，再读到最后一章。</value></data>
   <data name="AboutControlCreditsRoleCode" xml:space="preserve"><value>代码</value></data>
   <data name="AboutControlCreditsRoleI18n" xml:space="preserve"><value>本地化</value></data>
   <data name="AboutControlCreditsRoleQa" xml:space="preserve"><value>测试</value></data>
   <data name="AboutControlCreditsRoleDocs" xml:space="preserve"><value>文档</value></data>
-  <data name="AboutControlCreditsContributorThanks" xml:space="preserve"><value>谢谢你为 BetterLyrics 所做的一切。</value></data>
-  <data name="AboutControlCreditsAnonymousDonor" xml:space="preserve"><value>这位朋友选择保持神秘。</value></data>
-  <data name="AboutControlCreditsDonorThanks" xml:space="preserve"><value>感谢你的支持！</value></data>
-  <data name="AboutControlCreditsCityTimes" xml:space="preserve"><value>Thunder Bay {0} · 武汉 {1} · 相距 {2} 小时</value></data>
-  <data name="AboutControlCreditsCityBetween" xml:space="preserve"><value>隔着两个时区，共写一页歌词。</value></data>
-  <data name="AboutControlCreditsGreetingNewYear" xml:space="preserve"><value>Thunder Bay 与武汉祝你新年快乐！</value></data>
-  <data name="AboutControlCreditsGreetingAnniversary" xml:space="preserve"><value>BetterLyrics 迎来 {0} 周年——谢谢你的倾听。</value></data>
+  <data name="AboutControlCreditsContributorThanks" xml:space="preserve"><value>谢谢你为 BetterLyrics 落下的每一笔，字里行间，都是你的心意。</value></data>
+  <data name="AboutControlCreditsAnonymousDonor" xml:space="preserve"><value>这位朋友，把名字交给了风；无声的谢意，都藏进歌中。</value></data>
+  <data name="AboutControlCreditsDonorThanks" xml:space="preserve"><value>谢谢你赠予的一点微光，让这一页歌词继续传唱。</value></data>
+  <data name="AboutControlCreditsGreetingNewYear" xml:space="preserve"><value>祝你新岁安康，清歌绕梁。</value></data>
+  <data name="AboutControlCreditsGreetingAnniversary" xml:space="preserve"><value>BetterLyrics 行至第 {0} 年——谢谢一路相伴，把每句歌词听完。</value></data>
+  <data name="AboutControlCreditsGreetingHolidayLunarNewYear" xml:space="preserve"><value>愿新岁有歌相伴，朝朝暮暮皆安然。</value></data>
+  <data name="AboutControlCreditsGreetingHolidayMidAutumn" xml:space="preserve"><value>月满中秋，歌声如旧；愿人长久，岁岁无忧。</value></data>
+  <data name="AboutControlCreditsGreetingHolidayChristmas" xml:space="preserve"><value>愿圣诞灯火明亮，歌声伴你长夜温凉。</value></data>
+  <data name="AboutControlCreditsGreetingHolidayEaster" xml:space="preserve"><value>春回大地，万物生长；愿清歌与希望，伴你去往更亮的远方。</value></data>
+  <data name="AboutControlCreditsGreetingHolidayThanksgiving" xml:space="preserve"><value>灯火可亲，餐桌正暖；谢谢这一年的歌，和一路陪伴。</value></data>
+  <data name="AboutControlCreditsGreetingHolidayNationalDay" xml:space="preserve"><value>山河同庆，歌声同频；愿家国安好，岁岁安宁。</value></data>
+  <data name="AboutControlCreditsGreetingHolidayTanabata" xml:space="preserve"><value>星河作渡，清歌为桥；愿所念之人，与你共赴今宵。</value></data>
+  <data name="AboutControlCreditsGreetingHolidaySongkran" xml:space="preserve"><value>清水泼洒，旧岁已往；愿新岁清亮，如夏日天长。</value></data>
   <data name="AboutControlCreditsUnlocked" xml:space="preserve"><value>已解锁隐藏歌词主题：{0}</value></data>
   <data name="SettingsPageVisualStylePresetAmberCrt.Content" xml:space="preserve"><value>琥珀 CRT</value></data>
-  <data name="AboutControlCreditsControlsHint" xml:space="preserve"><value>空格 暂停 · ↑↓ 速度 · ←→ 章节 · R 倒带 · Esc 退出</value></data>
+  <data name="AboutControlCreditsControlsHint" xml:space="preserve"><value>[空格] 暂停  [↑↓] 速度  [←→] 章节  [R] 倒带  [Esc] 退出</value></data>
   <data name="AboutControlCreditsDvdPerfect" xml:space="preserve"><value>正中靶心！</value></data>
 </root>

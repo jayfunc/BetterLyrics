@@ -1459,23 +1459,29 @@
   <data name="AboutControlCreditsOsdNowPlaying" xml:space="preserve"><value>Сейчас играет: {0}</value></data>
   <data name="AboutControlCreditsExitHint" xml:space="preserve"><value>Нажмите в любом месте или Esc, чтобы выйти</value></data>
   <data name="AboutControlCreditsNoSignal" xml:space="preserve"><value>НЕТ СИГНАЛА</value></data>
-  <data name="AboutControlCreditsPs" xml:space="preserve"><value>P.S. Если вы докрутили до сюда, загляните в «Визуальный стиль → Пресеты» в окне текстов.</value></data>
-  <data name="AboutControlCreditsSecretLine" xml:space="preserve"><value>Пусть каждая строка песни найдёт путь к слушающему сердцу.</value></data>
+  <data name="AboutControlCreditsPs" xml:space="preserve"><value>P.S. Если вы дочитали до сюда, загляните в окне текстов в «Визуальный стиль → Пресеты» — там ждёт маленький знак благодарности.</value></data>
+  <data name="AboutControlCreditsSecretLine" xml:space="preserve"><value>Пусть каждая строка песни найдёт слух, что слышит её нежно; пусть каждая тихая печаль найдёт того, кто бережно её сохранит.</value></data>
   <data name="AboutControlCreditsDirectorHeader" xml:space="preserve"><value>Режиссёрская версия · Бонусные титры</value></data>
-  <data name="AboutControlCreditsDirectorBody" xml:space="preserve"><value>Особая благодарность 0,8 px/frame.&#10;NAudio — за то, что бас никогда не врёт.&#10;Каждому багу, научившему нас, куда смотреть.&#10;Колесу прокрутки — за мягкое сопротивление.&#10;И вам — за то, что посмотрели титры дважды.</value></data>
+  <data name="AboutControlCreditsDirectorBody" xml:space="preserve"><value>Тёплому огоньку, что всё ещё светит в глубине ночи, — спасибо.&#10;Каждой старой песне, что строкой за строкой трогает сердце, — спасибо.&#10;Каждому промаху, что однажды указал нам путь, — спасибо.&#10;Лёгкому сопротивлению колеса прокрутки, как прикосновению ушедшего времени, — спасибо.&#10;И вам, кто открыл эти титры и прочёл их до последней страницы.</value></data>
   <data name="AboutControlCreditsRoleCode" xml:space="preserve"><value>Код</value></data>
   <data name="AboutControlCreditsRoleI18n" xml:space="preserve"><value>Локализация</value></data>
   <data name="AboutControlCreditsRoleQa" xml:space="preserve"><value>Тестирование</value></data>
   <data name="AboutControlCreditsRoleDocs" xml:space="preserve"><value>Документация</value></data>
-  <data name="AboutControlCreditsContributorThanks" xml:space="preserve"><value>Спасибо за всё, что вы сделали для BetterLyrics.</value></data>
-  <data name="AboutControlCreditsAnonymousDonor" xml:space="preserve"><value>Этот человек решил остаться загадкой.</value></data>
-  <data name="AboutControlCreditsDonorThanks" xml:space="preserve"><value>Спасибо за вашу поддержку!</value></data>
-  <data name="AboutControlCreditsCityTimes" xml:space="preserve"><value>Thunder Bay {0} · Ухань {1} · разница {2} ч</value></data>
-  <data name="AboutControlCreditsCityBetween" xml:space="preserve"><value>Между двумя часовыми поясами — один лист текста.</value></data>
-  <data name="AboutControlCreditsGreetingNewYear" xml:space="preserve"><value>С Новым годом от Thunder Bay и Уханя!</value></data>
-  <data name="AboutControlCreditsGreetingAnniversary" xml:space="preserve"><value>BetterLyrics исполняется {0} — спасибо, что слушаете.</value></data>
+  <data name="AboutControlCreditsContributorThanks" xml:space="preserve"><value>За каждый штрих, оставленный вами в BetterLyrics: между строк живёт ваше сердце.</value></data>
+  <data name="AboutControlCreditsAnonymousDonor" xml:space="preserve"><value>Этот человек не оставил имени, лишь дуновение ветра; безмолвная благодарность хранится в песне.</value></data>
+  <data name="AboutControlCreditsDonorThanks" xml:space="preserve"><value>За луч, которым вы с нами поделились, эта страница песен будет петься дальше.</value></data>
+  <data name="AboutControlCreditsGreetingNewYear" xml:space="preserve"><value>Мирного нового года и песен, что всё ещё звучат.</value></data>
+  <data name="AboutControlCreditsGreetingAnniversary" xml:space="preserve"><value>BetterLyrics вступает в {0}-й год — спасибо, что были рядом и дослушали каждую строку до конца.</value></data>
+  <data name="AboutControlCreditsGreetingHolidayLunarNewYear" xml:space="preserve"><value>Пусть в новом году рядом с тобой будет песня — утром и вечером, спокойно и светло.</value></data>
+  <data name="AboutControlCreditsGreetingHolidayMidAutumn" xml:space="preserve"><value>Полная луна в середине осени, старые песни всё звучат; пусть близкие остаются рядом год за годом.</value></data>
+  <data name="AboutControlCreditsGreetingHolidayChristmas" xml:space="preserve"><value>Пусть рождественские огни горят ярко, а песня согревает твою долгую ночь.</value></data>
+  <data name="AboutControlCreditsGreetingHolidayEaster" xml:space="preserve"><value>Весна возвращается, всё оживает; пусть светлые песни и надежда ведут тебя к более светлым далям.</value></data>
+  <data name="AboutControlCreditsGreetingHolidayThanksgiving" xml:space="preserve"><value>Тёплые огни, тёплый стол; спасибо за песни этого года и за то, что были рядом.</value></data>
+  <data name="AboutControlCreditsGreetingHolidayNationalDay" xml:space="preserve"><value>Горы и реки празднуют вместе, песни в одном такте; пусть дом и страна пребывают в мире год за годом.</value></data>
+  <data name="AboutControlCreditsGreetingHolidayTanabata" xml:space="preserve"><value>Звёздная река как лодка, светлые песни как мост; пусть тот, кого ты ждёшь, встретит тебя этой ночью.</value></data>
+  <data name="AboutControlCreditsGreetingHolidaySongkran" xml:space="preserve"><value>Брызги воды, старый год уходит; пусть новый год будет светлым и прохладным, как долгий летний день.</value></data>
   <data name="AboutControlCreditsUnlocked" xml:space="preserve"><value>Скрытая тема текстов открыта: {0}</value></data>
   <data name="SettingsPageVisualStylePresetAmberCrt.Content" xml:space="preserve"><value>Янтарный CRT</value></data>
-  <data name="AboutControlCreditsControlsHint" xml:space="preserve"><value>Пробел Пауза · ↑↓ Скорость · ←→ Главы · R Назад · Esc Выход</value></data>
+  <data name="AboutControlCreditsControlsHint" xml:space="preserve"><value>[Пробел] Пауза  [↑↓] Скорость  [←→] Главы  [R] Назад  [Esc] Выход</value></data>
   <data name="AboutControlCreditsDvdPerfect" xml:space="preserve"><value>ИДЕАЛЬНО!</value></data>
 </root>

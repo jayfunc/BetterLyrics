@@ -1459,23 +1459,29 @@
   <data name="AboutControlCreditsOsdNowPlaying" xml:space="preserve"><value>अभी चल रहा है: {0}</value></data>
   <data name="AboutControlCreditsExitHint" xml:space="preserve"><value>कहीं भी क्लिक करें या बाहर निकलने के लिए Esc दबाएँ</value></data>
   <data name="AboutControlCreditsNoSignal" xml:space="preserve"><value>कोई सिग्नल नहीं</value></data>
-  <data name="AboutControlCreditsPs" xml:space="preserve"><value>P.S. अगर आप यहाँ तक स्क्रॉल कर आए हैं, तो गीत विंडो में «विज़ुअल स्टाइल → प्रीसेट» ज़रूर देखें।</value></data>
-  <data name="AboutControlCreditsSecretLine" xml:space="preserve"><value>हर गीत पंक्ति किसी सुनते हुए दिल तक पहुँचे।</value></data>
+  <data name="AboutControlCreditsPs" xml:space="preserve"><value>P.S. अगर आप यहाँ तक पढ़ आए हैं, तो गीत विंडो में «विज़ुअल स्टाइल → प्रीसेट» में जाकर यह छोटा-सा कृतज्ञता-उपहार स्वीकार करें।</value></data>
+  <data name="AboutControlCreditsSecretLine" xml:space="preserve"><value>हर गीत पंक्ति को वह कान मिले जो उसे कोमलता से सुने; हर चुपचाप दुख को वह मन मिले जो उसे स्नेह से सँभाले।</value></data>
   <data name="AboutControlCreditsDirectorHeader" xml:space="preserve"><value>डायरेक्टर कट · बोनस क्रेडिट</value></data>
-  <data name="AboutControlCreditsDirectorBody" xml:space="preserve"><value>0.8 px/frame का विशेष आभार।&#10;NAudio — बास को कभी झूठ न बोलने देने के लिए।&#10;हर उस बग के लिए जिसने हमें बताया कि कहाँ देखना है।&#10;स्क्रॉल व्हील और उसके नरम प्रतिरोध के लिए।&#10;और आपका — क्रेडिट दो बार देखने के लिए।</value></data>
+  <data name="AboutControlCreditsDirectorBody" xml:space="preserve"><value>गहरी रात में भी जलती एक गर्म रोशनी को धन्यवाद।&#10;हर पुराने गीत को, जो पंक्ति-दर-पंक्ति दिल को छू जाता है, धन्यवाद।&#10;हर उस चूक को, जिसने कभी हमें राह दिखाई, धन्यवाद।&#10;स्क्रॉल व्हील के उस हल्के प्रतिरोध को, जैसे बीते समय का स्पर्श, धन्यवाद।&#10;और आपको, जो ये श्रेय खोलकर आखिरी पन्ने तक पढ़ते हैं।</value></data>
   <data name="AboutControlCreditsRoleCode" xml:space="preserve"><value>कोड</value></data>
   <data name="AboutControlCreditsRoleI18n" xml:space="preserve"><value>स्थानीयकरण</value></data>
   <data name="AboutControlCreditsRoleQa" xml:space="preserve"><value>परीक्षण</value></data>
   <data name="AboutControlCreditsRoleDocs" xml:space="preserve"><value>दस्तावेज़</value></data>
-  <data name="AboutControlCreditsContributorThanks" xml:space="preserve"><value>BetterLyrics के लिए आपके हर योगदान के लिए धन्यवाद।</value></data>
-  <data name="AboutControlCreditsAnonymousDonor" xml:space="preserve"><value>इन्होंने रहस्यमय बने रहना चुना।</value></data>
-  <data name="AboutControlCreditsDonorThanks" xml:space="preserve"><value>आपके समर्थन के लिए धन्यवाद!</value></data>
-  <data name="AboutControlCreditsCityTimes" xml:space="preserve"><value>Thunder Bay {0} · वुहान {1} · {2} घंटे का अंतर</value></data>
-  <data name="AboutControlCreditsCityBetween" xml:space="preserve"><value>दो समय क्षेत्रों के बीच, एक गीत पत्रक।</value></data>
-  <data name="AboutControlCreditsGreetingNewYear" xml:space="preserve"><value>Thunder Bay और वुहान की ओर से नववर्ष की शुभकामनाएँ!</value></data>
-  <data name="AboutControlCreditsGreetingAnniversary" xml:space="preserve"><value>BetterLyrics के {0} वर्ष पूरे — सुनने के लिए धन्यवाद।</value></data>
+  <data name="AboutControlCreditsContributorThanks" xml:space="preserve"><value>BetterLyrics पर आपके हर एक इशारे के लिए—पंक्तियों के बीच आपका हृदय बसता है।</value></data>
+  <data name="AboutControlCreditsAnonymousDonor" xml:space="preserve"><value>इन्होंने कोई नाम नहीं छोड़ा, बस हवा का एक झोंका भेजा; मौन धन्यवाद एक गीत में सुरक्षित है।</value></data>
+  <data name="AboutControlCreditsDonorThanks" xml:space="preserve"><value>आपकी दी हुई एक किरण से यह गीत-पृष्ठ गुनगुनाता रहेगा।</value></data>
+  <data name="AboutControlCreditsGreetingNewYear" xml:space="preserve"><value>नया वर्ष शांत रहे, और मीठे गीत गूँजते रहें।</value></data>
+  <data name="AboutControlCreditsGreetingAnniversary" xml:space="preserve"><value>BetterLyrics के {0} वर्ष पूरे—साथ खड़े रहने और हर पंक्ति को अंत तक सुनने के लिए धन्यवाद।</value></data>
+  <data name="AboutControlCreditsGreetingHolidayLunarNewYear" xml:space="preserve"><value>नया साल आपके साथ एक गीत रखे—सुबह-शाम, सुकून भरा और उजला।</value></data>
+  <data name="AboutControlCreditsGreetingHolidayMidAutumn" xml:space="preserve"><value>शरद मध्य की पूर्णिमा, पुराने गीत अब भी गूँजते हैं; अपने चाहने वाले साल-दर-साल पास रहें।</value></data>
+  <data name="AboutControlCreditsGreetingHolidayChristmas" xml:space="preserve"><value>क्रिसमस की रोशनी चमके और एक गीत आपकी लंबी रात को गर्म रखे।</value></data>
+  <data name="AboutControlCreditsGreetingHolidayEaster" xml:space="preserve"><value>बसंत लौटा, सब कुछ नया हुआ; साफ़ गीत और उम्मीद आपको और उजले किनारों तक ले जाएँ।</value></data>
+  <data name="AboutControlCreditsGreetingHolidayThanksgiving" xml:space="preserve"><value>पास की रोशनी, गरम मेज़; इस साल के गीतों और साथ देने के लिए धन्यवाद।</value></data>
+  <data name="AboutControlCreditsGreetingHolidayNationalDay" xml:space="preserve"><value>पर्वत और नदियाँ साथ मनाएँ, गीत एक ही ताल पर; हमारा घर और देश साल-दर-साल शांत रहे।</value></data>
+  <data name="AboutControlCreditsGreetingHolidayTanabata" xml:space="preserve"><value>तारों की नदी नाव, साफ़ गीत पुल; जिसे आप याद करते हैं, वह आज रात आपसे मिले।</value></data>
+  <data name="AboutControlCreditsGreetingHolidaySongkran" xml:space="preserve"><value>पानी की छहर, पुराना साल बीता; नया साल लंबी गर्मी की तरह उजला और ठंडा हो।</value></data>
   <data name="AboutControlCreditsUnlocked" xml:space="preserve"><value>छिपी गीत थीम अनलॉक हुई: {0}</value></data>
   <data name="SettingsPageVisualStylePresetAmberCrt.Content" xml:space="preserve"><value>एम्बर CRT</value></data>
-  <data name="AboutControlCreditsControlsHint" xml:space="preserve"><value>Space रोकें · ↑↓ गति · ←→ अध्याय · R पीछे · Esc बाहर</value></data>
+  <data name="AboutControlCreditsControlsHint" xml:space="preserve"><value>[Space] रोकें  [↑↓] गति  [←→] अध्याय  [R] पीछे  [Esc] बाहर</value></data>
   <data name="AboutControlCreditsDvdPerfect" xml:space="preserve"><value>बिल्कुल सही!</value></data>
 </root>

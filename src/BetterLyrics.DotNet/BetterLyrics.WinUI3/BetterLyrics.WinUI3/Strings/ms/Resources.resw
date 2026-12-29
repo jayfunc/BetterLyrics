@@ -1460,23 +1460,29 @@
   <data name="AboutControlCreditsOsdNowPlaying" xml:space="preserve"><value>Sedang dimainkan: {0}</value></data>
   <data name="AboutControlCreditsExitHint" xml:space="preserve"><value>Klik di mana-mana atau tekan Esc untuk keluar</value></data>
   <data name="AboutControlCreditsNoSignal" xml:space="preserve"><value>TIADA ISYARAT</value></data>
-  <data name="AboutControlCreditsPs" xml:space="preserve"><value>P.S. Jika anda telah menatal sejauh ini, lihat "Gaya visual → Praset" dalam tetingkap lirik.</value></data>
-  <data name="AboutControlCreditsSecretLine" xml:space="preserve"><value>Semoga setiap baris lirik menemukan jalannya ke hati yang mendengar.</value></data>
+  <data name="AboutControlCreditsPs" xml:space="preserve"><value>P.S. Jika anda sudah membaca sejauh ini, bukalah "Gaya visual → Praset" dalam tetingkap lirik dan terimalah cenderamata kecil ini.</value></data>
+  <data name="AboutControlCreditsSecretLine" xml:space="preserve"><value>Semoga setiap baris lirik menemui telinga yang mendengarnya dengan lembut; semoga setiap duka diam menemui hati yang menjaganya dengan kasih.</value></data>
   <data name="AboutControlCreditsDirectorHeader" xml:space="preserve"><value>Potongan Pengarah · Kredit bonus</value></data>
-  <data name="AboutControlCreditsDirectorBody" xml:space="preserve"><value>Terima kasih khas kepada 0,8 px/frame.&#10;NAudio — kerana tidak pernah membiarkan bes berbohong.&#10;Setiap pepijat yang mengajar kami ke mana perlu melihat.&#10;Roda tatal, atas rintangannya yang lembut.&#10;Dan anda — kerana menonton kredit dua kali.</value></data>
+  <data name="AboutControlCreditsDirectorBody" xml:space="preserve"><value>Untuk seberkas cahaya hangat yang masih menyala di tengah malam, terima kasih.&#10;Untuk setiap lagu lama yang menyentuh hati baris demi baris, terima kasih.&#10;Untuk setiap kekhilafan yang dahulu menunjukkan jalan, terima kasih.&#10;Untuk rintangan halus roda tatal, seperti sentuhan waktu yang telah pergi, terima kasih.&#10;Dan untukmu, yang membuka kredit ini dan membacanya hingga halaman terakhir.</value></data>
   <data name="AboutControlCreditsRoleCode" xml:space="preserve"><value>Kod</value></data>
   <data name="AboutControlCreditsRoleI18n" xml:space="preserve"><value>Penyetempatan</value></data>
   <data name="AboutControlCreditsRoleQa" xml:space="preserve"><value>Pengujian</value></data>
   <data name="AboutControlCreditsRoleDocs" xml:space="preserve"><value>Dokumen</value></data>
-  <data name="AboutControlCreditsContributorThanks" xml:space="preserve"><value>Terima kasih atas semua yang anda lakukan untuk BetterLyrics.</value></data>
-  <data name="AboutControlCreditsAnonymousDonor" xml:space="preserve"><value>Rakan ini memilih untuk kekal misteri.</value></data>
-  <data name="AboutControlCreditsDonorThanks" xml:space="preserve"><value>Terima kasih atas sokongan anda!</value></data>
-  <data name="AboutControlCreditsCityTimes" xml:space="preserve"><value>Thunder Bay {0} · Wuhan {1} · beza {2} jam</value></data>
-  <data name="AboutControlCreditsCityBetween" xml:space="preserve"><value>Antara dua zon waktu, satu helai lirik.</value></data>
-  <data name="AboutControlCreditsGreetingNewYear" xml:space="preserve"><value>Selamat Tahun Baru daripada Thunder Bay dan Wuhan!</value></data>
-  <data name="AboutControlCreditsGreetingAnniversary" xml:space="preserve"><value>BetterLyrics genap {0} tahun — terima kasih kerana mendengar.</value></data>
+  <data name="AboutControlCreditsContributorThanks" xml:space="preserve"><value>Untuk setiap sapuan yang anda tinggalkan pada BetterLyrics: antara barisnya hidup hatimu.</value></data>
+  <data name="AboutControlCreditsAnonymousDonor" xml:space="preserve"><value>Rakan ini tidak meninggalkan nama, hanya hembusan angin; terima kasih yang sunyi tersimpan dalam sebuah lagu.</value></data>
+  <data name="AboutControlCreditsDonorThanks" xml:space="preserve"><value>Dengan seberkas cahaya yang anda titipkan, halaman lirik ini akan terus dinyanyikan.</value></data>
+  <data name="AboutControlCreditsGreetingNewYear" xml:space="preserve"><value>Semoga tahun baharu tenang, dan lagu-lagunya terus bergema.</value></data>
+  <data name="AboutControlCreditsGreetingAnniversary" xml:space="preserve"><value>BetterLyrics melangkah ke tahun ke-{0} — terima kasih kerana berjalan di sisi kami, mendengar setiap baris hingga akhir.</value></data>
+  <data name="AboutControlCreditsGreetingHolidayLunarNewYear" xml:space="preserve"><value>Semoga tahun baharu menyimpan sebuah lagu di sisimu, pagi dan malam, tenang dan terang.</value></data>
+  <data name="AboutControlCreditsGreetingHolidayMidAutumn" xml:space="preserve"><value>Bulan purnama di pertengahan musim luruh, lagu lama masih berbunyi; semoga yang anda sayangi kekal dekat, tahun demi tahun.</value></data>
+  <data name="AboutControlCreditsGreetingHolidayChristmas" xml:space="preserve"><value>Semoga lampu Krismas bersinar terang dan sebuah lagu menghangatkan malammu yang panjang.</value></data>
+  <data name="AboutControlCreditsGreetingHolidayEaster" xml:space="preserve"><value>Musim bunga kembali, semua tumbuh; semoga lagu yang jernih dan harapan menuntunmu ke ufuk yang lebih terang.</value></data>
+  <data name="AboutControlCreditsGreetingHolidayThanksgiving" xml:space="preserve"><value>Lampu dekat, meja hangat; terima kasih untuk lagu tahun ini dan kebersamaanmu.</value></data>
+  <data name="AboutControlCreditsGreetingHolidayNationalDay" xml:space="preserve"><value>Gunung dan sungai menyambut bersama, lagu dalam rentak yang sama; semoga rumah dan negara kekal aman, tahun demi tahun.</value></data>
+  <data name="AboutControlCreditsGreetingHolidayTanabata" xml:space="preserve"><value>Sungai bintang jadi perahu, lagu jernih jadi jambatan; semoga yang anda rindukan bertemu denganmu malam ini.</value></data>
+  <data name="AboutControlCreditsGreetingHolidaySongkran" xml:space="preserve"><value>Percikan air, tahun lama berlalu; semoga tahun baharu terang dan sejuk seperti hari musim panas yang panjang.</value></data>
   <data name="AboutControlCreditsUnlocked" xml:space="preserve"><value>Tema lirik tersembunyi dibuka: {0}</value></data>
   <data name="SettingsPageVisualStylePresetAmberCrt.Content" xml:space="preserve"><value>CRT Ambar</value></data>
-  <data name="AboutControlCreditsControlsHint" xml:space="preserve"><value>Ruang Jeda · ↑↓ Kelajuan · ←→ Bab · R Undur · Esc Keluar</value></data>
+  <data name="AboutControlCreditsControlsHint" xml:space="preserve"><value>[Ruang] Jeda  [↑↓] Kelajuan  [←→] Bab  [R] Undur  [Esc] Keluar</value></data>
   <data name="AboutControlCreditsDvdPerfect" xml:space="preserve"><value>SEMPURNA!</value></data>
 </root>

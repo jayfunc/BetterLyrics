@@ -1459,23 +1459,29 @@
   <data name="AboutControlCreditsOsdNowPlaying" xml:space="preserve"><value>กำลังเล่น: {0}</value></data>
   <data name="AboutControlCreditsExitHint" xml:space="preserve"><value>คลิกที่ใดก็ได้หรือกด Esc เพื่อออก</value></data>
   <data name="AboutControlCreditsNoSignal" xml:space="preserve"><value>ไม่มีสัญญาณ</value></data>
-  <data name="AboutControlCreditsPs" xml:space="preserve"><value>P.S. ถ้าคุณเลื่อนมาถึงตรงนี้ ลองดูที่ "สไตล์ภาพ → พรีเซ็ต" ในหน้าต่างเนื้อเพลง</value></data>
-  <data name="AboutControlCreditsSecretLine" xml:space="preserve"><value>ขอให้ทุกบรรทัดของเนื้อเพลง ได้ไปถึงหัวใจที่กำลังฟัง</value></data>
+  <data name="AboutControlCreditsPs" xml:space="preserve"><value>P.S. ถ้าคุณอ่านมาถึงตรงนี้ เชิญที่ "สไตล์ภาพ → พรีเซ็ต" ในหน้าต่างเนื้อเพลง เพื่อรับของขวัญเล็ก ๆ แทนคำขอบคุณ</value></data>
+  <data name="AboutControlCreditsSecretLine" xml:space="preserve"><value>ขอให้ทุกวรรคของเนื้อเพลงได้พบหูที่ฟังอย่างอ่อนโยน ขอให้ทุกความในใจที่เงียบงันได้พบคนที่ดูแลอย่างอ่อนหวาน</value></data>
   <data name="AboutControlCreditsDirectorHeader" xml:space="preserve"><value>Director's Cut · เครดิตโบนัส</value></data>
-  <data name="AboutControlCreditsDirectorBody" xml:space="preserve"><value>ขอบคุณเป็นพิเศษแด่ 0.8 px/frame&#10;NAudio — ที่ไม่เคยปล่อยให้เบสโกหก&#10;ทุกบั๊กที่สอนให้เรารู้ว่าต้องมองตรงไหน&#10;ล้อเลื่อน และแรงต้านอันนุ่มนวลของมัน&#10;และคุณ — ที่ดูเครดิตซ้ำเป็นครั้งที่สอง</value></data>
+  <data name="AboutControlCreditsDirectorBody" xml:space="preserve"><value>แด่แสงอุ่นดวงหนึ่งที่ยังสว่างอยู่กลางดึก—ขอบคุณ&#10;แด่เพลงเก่าทุกเพลงที่แตะหัวใจทีละวรรค—ขอบคุณ&#10;แด่ความพลั้งเผลอทุกคราที่เคยชี้ทางให้เรา—ขอบคุณ&#10;แด่แรงต้านเบา ๆ ของล้อเลื่อน ราวสัมผัสแห่งกาลที่ผ่านไป—ขอบคุณ&#10;และแด่คุณ ผู้อ่านเครดิตนี้จนถึงหน้าสุดท้าย</value></data>
   <data name="AboutControlCreditsRoleCode" xml:space="preserve"><value>โค้ด</value></data>
   <data name="AboutControlCreditsRoleI18n" xml:space="preserve"><value>การแปลภาษา</value></data>
   <data name="AboutControlCreditsRoleQa" xml:space="preserve"><value>การทดสอบ</value></data>
   <data name="AboutControlCreditsRoleDocs" xml:space="preserve"><value>เอกสาร</value></data>
-  <data name="AboutControlCreditsContributorThanks" xml:space="preserve"><value>ขอบคุณสำหรับทุกสิ่งที่คุณทำให้กับ BetterLyrics</value></data>
-  <data name="AboutControlCreditsAnonymousDonor" xml:space="preserve"><value>คนนี้เลือกที่จะคงความเป็นปริศนา</value></data>
-  <data name="AboutControlCreditsDonorThanks" xml:space="preserve"><value>ขอบคุณสำหรับการสนับสนุน!</value></data>
-  <data name="AboutControlCreditsCityTimes" xml:space="preserve"><value>Thunder Bay {0} · อู่ฮั่น {1} · ต่างกัน {2} ชั่วโมง</value></data>
-  <data name="AboutControlCreditsCityBetween" xml:space="preserve"><value>ระหว่างสองเขตเวลา ด้วยเนื้อเพลงเพียงหน้าเดียว</value></data>
-  <data name="AboutControlCreditsGreetingNewYear" xml:space="preserve"><value>สวัสดีปีใหม่จาก Thunder Bay และอู่ฮั่น!</value></data>
-  <data name="AboutControlCreditsGreetingAnniversary" xml:space="preserve"><value>BetterLyrics ครบรอบ {0} ปี — ขอบคุณที่รับฟัง</value></data>
+  <data name="AboutControlCreditsContributorThanks" xml:space="preserve"><value>สำหรับทุกเส้นสายที่คุณทิ้งไว้ใน BetterLyrics ระหว่างบรรทัดนั้นมีหัวใจของคุณซ่อนอยู่</value></data>
+  <data name="AboutControlCreditsAnonymousDonor" xml:space="preserve"><value>คนนี้ไม่ได้ทิ้งชื่อไว้ เพียงฝากสายลมมาแทน คำขอบคุณที่เงียบงันถูกเก็บไว้ในบทเพลง</value></data>
+  <data name="AboutControlCreditsDonorThanks" xml:space="preserve"><value>ด้วยแสงหนึ่งลำที่คุณหยิบยื่น หน้าเนื้อเพลงนี้จะถูกขับขานต่อไป</value></data>
+  <data name="AboutControlCreditsGreetingNewYear" xml:space="preserve"><value>ขอให้ปีใหม่สงบงาม และมีเพลงก้องกังวานต่อไป</value></data>
+  <data name="AboutControlCreditsGreetingAnniversary" xml:space="preserve"><value>BetterLyrics ก้าวถึงปีที่ {0} — ขอบคุณที่เดินเคียงข้างเรา ฟังทุกวรรคจนจบ</value></data>
+  <data name="AboutControlCreditsGreetingHolidayLunarNewYear" xml:space="preserve"><value>ขอให้ปีใหม่มีเพลงอยู่ข้างคุณ ทั้งเช้าและค่ำ เงียบสงบและสว่างไสว</value></data>
+  <data name="AboutControlCreditsGreetingHolidayMidAutumn" xml:space="preserve"><value>จันทร์เต็มดวงในวันไหว้พระจันทร์ เพลงเก่ายังดังก้อง ขอให้คนที่คุณรักอยู่ใกล้กันทุกปี</value></data>
+  <data name="AboutControlCreditsGreetingHolidayChristmas" xml:space="preserve"><value>ขอให้แสงคริสต์มาสส่องสว่าง และมีเพลงหนึ่งทำให้คืนยาวของคุณอบอุ่น</value></data>
+  <data name="AboutControlCreditsGreetingHolidayEaster" xml:space="preserve"><value>ฤดูใบไม้ผลิหวนคืน ทุกสิ่งงอกงาม ขอให้เพลงใสบริสุทธิ์และความหวังนำคุณไปสู่ที่ไกลขึ้นอย่างสว่างไสว</value></data>
+  <data name="AboutControlCreditsGreetingHolidayThanksgiving" xml:space="preserve"><value>แสงไฟใกล้ตัว โต๊ะอาหารอบอุ่น ขอบคุณสำหรับเพลงของปีนี้ และที่อยู่เคียงข้างกัน</value></data>
+  <data name="AboutControlCreditsGreetingHolidayNationalDay" xml:space="preserve"><value>ภูเขาและสายน้ำร่วมฉลอง เพลงเดียวกันจังหวะเดียวกัน ขอให้บ้านและแผ่นดินสงบสุขทุกปี</value></data>
+  <data name="AboutControlCreditsGreetingHolidayTanabata" xml:space="preserve"><value>สายธารดวงดาวเป็นเรือ เพลงใสเป็นสะพาน ขอให้คนที่คุณคิดถึงได้พบคุณคืนนี้</value></data>
+  <data name="AboutControlCreditsGreetingHolidaySongkran" xml:space="preserve"><value>สาดน้ำรับปีใหม่ ปีเก่าผ่านไป ขอให้ปีใหม่สดใสเย็นสบายดั่งวันฤดูร้อนที่ยาวนาน</value></data>
   <data name="AboutControlCreditsUnlocked" xml:space="preserve"><value>ปลดล็อกธีมเนื้อเพลงลับแล้ว: {0}</value></data>
   <data name="SettingsPageVisualStylePresetAmberCrt.Content" xml:space="preserve"><value>CRT อัมเบอร์</value></data>
-  <data name="AboutControlCreditsControlsHint" xml:space="preserve"><value>Space หยุด · ↑↓ ความเร็ว · ←→ บท · R ย้อนกลับ · Esc ออก</value></data>
+  <data name="AboutControlCreditsControlsHint" xml:space="preserve"><value>[Space] หยุด  [↑↓] ความเร็ว  [←→] บท  [R] ย้อนกลับ  [Esc] ออก</value></data>
   <data name="AboutControlCreditsDvdPerfect" xml:space="preserve"><value>เพอร์เฟกต์!</value></data>
 </root>
