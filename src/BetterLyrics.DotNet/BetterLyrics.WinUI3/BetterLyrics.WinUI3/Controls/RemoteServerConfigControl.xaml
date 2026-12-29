@@ -6,7 +6,8 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    mc:Ignorable="d">
+    mc:Ignorable="d"
+    xmlns:ic="using:FluentIcons.WinUI">
 
     <UserControl.Resources>
         <SolidColorBrush x:Key="TextControlBorderBrush" Color="{ThemeResource ControlStrokeColorSecondary}" />
@@ -77,12 +78,11 @@
                         Padding="10,8"
                         Style="{StaticResource CardGridStyle}">
                         <StackPanel Orientation="Horizontal" Spacing="8">
-                            <FontIcon
+                            <ic:FluentIcon
                                 VerticalAlignment="Center"
-                                FontFamily="{StaticResource SegoeFluentIcons}"
-                                FontSize="14"
+                                FontSize="18"
                                 Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
-                                Glyph="&#xE8E5;" />
+                                Icon="DocumentArrowUp" />
                             <TextBlock
                                 x:Name="DropHintText"
                                 VerticalAlignment="Center"

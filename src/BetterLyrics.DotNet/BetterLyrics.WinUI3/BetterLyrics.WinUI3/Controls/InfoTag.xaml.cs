@@ -10,6 +10,7 @@ using Windows.System;
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
 
+using IconType = FluentIcons.Common.Icon;
 namespace BetterLyrics.WinUI3.Controls;
 
 public sealed partial class InfoTag : UserControl
@@ -18,9 +19,9 @@ public sealed partial class InfoTag : UserControl
         DependencyProperty.Register(nameof(Text), typeof(string), typeof(InfoTag),
             new PropertyMetadata(string.Empty, OnDependencyPropertyChanged));
 
-    public static readonly DependencyProperty GlyphProperty =
-        DependencyProperty.Register(nameof(Glyph), typeof(string), typeof(InfoTag),
-            new PropertyMetadata(string.Empty, OnDependencyPropertyChanged));
+    public static readonly DependencyProperty IconProperty =
+        DependencyProperty.Register(nameof(Icon), typeof(IconType?), typeof(InfoTag),
+            new PropertyMetadata(null, OnDependencyPropertyChanged));
 
     public static readonly DependencyProperty LinkProperty =
         DependencyProperty.Register(nameof(Link), typeof(string), typeof(InfoTag),
@@ -64,10 +65,10 @@ public sealed partial class InfoTag : UserControl
         set => SetValue(TextProperty, value);
     }
 
-    public string Glyph
+    public IconType? Icon
     {
-        get => (string)GetValue(GlyphProperty);
-        set => SetValue(GlyphProperty, value);
+        get => (IconType?)GetValue(IconProperty);
+        set => SetValue(IconProperty, value);
     }
 
     public string Link
@@ -88,7 +89,8 @@ public sealed partial class InfoTag : UserControl
         set => SetValue(IsInactiveProperty, value);
     }
 
-    public Visibility HasIcon => string.IsNullOrEmpty(Glyph) ? Visibility.Collapsed : Visibility.Visible;
+    public IconType DisplayIcon => Icon ?? default;
+    public Visibility HasIcon => Icon is null ? Visibility.Collapsed : Visibility.Visible;
     public Visibility HasText => string.IsNullOrEmpty(Text) ? Visibility.Collapsed : Visibility.Visible;
 
     private bool HasLink => !string.IsNullOrEmpty(Link);

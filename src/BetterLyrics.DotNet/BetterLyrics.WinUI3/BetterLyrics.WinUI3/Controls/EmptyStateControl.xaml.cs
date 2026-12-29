@@ -1,13 +1,14 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 
+using IconType = FluentIcons.Common.Icon;
 namespace BetterLyrics.WinUI3.Controls;
 
 public sealed partial class EmptyStateControl : UserControl
 {
-    public static readonly DependencyProperty GlyphProperty =
-        DependencyProperty.Register(nameof(Glyph), typeof(string), typeof(EmptyStateControl),
-            new PropertyMetadata(string.Empty));
+    public static readonly DependencyProperty IconProperty =
+        DependencyProperty.Register(nameof(Icon), typeof(IconType?), typeof(EmptyStateControl),
+            new PropertyMetadata(null));
 
     public static readonly DependencyProperty TextProperty =
         DependencyProperty.Register(nameof(Text), typeof(string), typeof(EmptyStateControl),
@@ -18,11 +19,15 @@ public sealed partial class EmptyStateControl : UserControl
         InitializeComponent();
     }
 
-    public string Glyph
+    public IconType? Icon
     {
-        get => (string)GetValue(GlyphProperty);
-        set => SetValue(GlyphProperty, value);
+        get => (IconType?)GetValue(IconProperty);
+        set => SetValue(IconProperty, value);
     }
+
+    public IconType DisplayIcon => Icon ?? default;
+
+    public Visibility HasIcon => Icon is null ? Visibility.Collapsed : Visibility.Visible;
 
     public string Text
     {

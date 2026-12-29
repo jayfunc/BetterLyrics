@@ -14,7 +14,9 @@
     xmlns:uc="using:BetterLyrics.WinUI3.Controls"
     xmlns:ui="using:CommunityToolkit.WinUI"
     xmlns:views="using:BetterLyrics.WinUI3.Views"
-    mc:Ignorable="d">
+    mc:Ignorable="d"
+    xmlns:ic="using:FluentIcons.WinUI"
+    xmlns:icx="using:FluentIcons.WinUI.Markup">
 
     <views:BasePage.Resources>
         <converters:EnumToBoolConverter x:Key="EnumToBoolConverter" />
@@ -306,11 +308,10 @@
                                                 <ColumnDefinition Width="Auto" />
                                                 <ColumnDefinition Width="*" />
                                             </Grid.ColumnDefinitions>
-                                            <FontIcon
+                                            <ic:FluentIcon
                                                 Grid.Column="0"
-                                                FontFamily="{StaticResource SegoeFluentIcons}"
-                                                FontSize="16"
-                                                Glyph="{x:Bind Icon}" />
+                                                FontSize="20"
+                                                Icon="{x:Bind IconValue}" />
                                             <TextBlock
                                                 Grid.Column="1"
                                                 Margin="0,8"
@@ -321,9 +322,7 @@
                                         </Grid>
                                         <Button
                                             Grid.Column="1"
-                                            Content="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons},
-                                                                  FontSize=16,
-                                                                  Glyph=&#xE712;}"
+                                            Content="{icx:FluentIcon Icon=MoreHorizontal, FontSize=20}"
                                             Style="{ThemeResource GhostButtonStyle}"
                                             Visibility="{x:Bind IsDefault, Converter={StaticResource BoolNegationToVisibilityConverter}}">
                                             <Button.Flyout>
@@ -358,10 +357,9 @@
                                             VerticalAlignment="Center"
                                             Orientation="Horizontal"
                                             Spacing="6">
-                                            <FontIcon
-                                                FontFamily="{StaticResource SegoeFluentIcons}"
-                                                FontSize="16"
-                                                Glyph="&#xE710;" />
+                                            <ic:FluentIcon
+                                                FontSize="20"
+                                                Icon="Add" />
                                             <TextBlock x:Uid="MusicGalleryPageNewPlaylist" />
                                         </StackPanel>
                                     </Button.Content>
@@ -379,10 +377,9 @@
                                             VerticalAlignment="Center"
                                             Orientation="Horizontal"
                                             Spacing="6">
-                                            <FontIcon
-                                                FontFamily="{StaticResource SegoeFluentIcons}"
-                                                FontSize="16"
-                                                Glyph="&#xE896;" />
+                                            <ic:FluentIcon
+                                                FontSize="20"
+                                                Icon="ArrowDownload" />
                                             <TextBlock x:Uid="MusicGalleryPageImportFromFile" />
                                         </StackPanel>
                                     </Button.Content>
@@ -399,9 +396,7 @@
                         <TextBlock x:Uid="MusicGalleryPageFolder" Style="{StaticResource BodyStrongTextBlockStyle}" />
                         <Button
                             Command="{x:Bind ViewModel.OpenMediaSettingsCommand}"
-                            Content="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons},
-                                                  FontSize=12,
-                                                  Glyph=&#xE713;}"
+                            Content="{icx:FluentIcon Icon=Settings, FontSize=15}"
                             Style="{ThemeResource GhostButtonStyle}" />
                     </StackPanel>
                     <TreeView
@@ -424,10 +419,10 @@
                                             <ColumnDefinition Width="Auto" />
                                             <ColumnDefinition Width="*" />
                                         </Grid.ColumnDefinitions>
-                                        <FontIcon
+                                        <ic:FluentIcon
                                             Grid.Column="0"
-                                            FontSize="16"
-                                            Glyph="{x:Bind SourceType, Converter={StaticResource FileSourceTypeToIconConverter}}" />
+                                            FontSize="20"
+                                            Icon="{x:Bind SourceType, Converter={StaticResource FileSourceTypeToIconConverter}}" />
                                         <TextBlock
                                             Grid.Column="1"
                                             VerticalAlignment="Center"
@@ -691,11 +686,10 @@
                                                     Height="120"
                                                     Background="{ThemeResource ControlFillColorDefaultBrush}"
                                                     CornerRadius="60">
-                                                    <FontIcon
-                                                        FontFamily="{StaticResource SegoeFluentIcons}"
-                                                        FontSize="48"
+                                                    <ic:FluentIcon
+                                                        FontSize="60"
                                                         Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                                        Glyph="&#xE77B;" />
+                                                        Icon="Person" />
                                                 </Grid>
                                                 <TextBlock
                                                     HorizontalAlignment="Center"
@@ -806,11 +800,10 @@
                                     Height="150"
                                     Background="{ThemeResource ControlFillColorDefaultBrush}"
                                     CornerRadius="75">
-                                    <FontIcon
-                                        FontFamily="{StaticResource SegoeFluentIcons}"
-                                        FontSize="60"
+                                    <ic:FluentIcon
+                                        FontSize="75"
                                         Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                        Glyph="&#xE77B;" />
+                                        Icon="Person" />
                                 </Grid>
                                 <StackPanel
                                     Grid.Column="1"
@@ -862,7 +855,7 @@
                     </controls:Case>
                 </controls:SwitchPresenter>
                 <Grid Grid.Row="3" Visibility="{x:Bind ViewModel.IsLocalMediaNotFound, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
-                    <uc:EmptyStateControl x:Uid="MusicGalleryPageFileNotFound" Glyph="&#xE8D6;" />
+                    <uc:EmptyStateControl x:Uid="MusicGalleryPageFileNotFound" Icon="MusicNote2" />
                 </Grid>
                 <NavigationViewItemSeparator Grid.Row="4" />
                 <!--  底部命令栏  -->
@@ -888,9 +881,7 @@
                             x:Name="SongListViewSelectionModeToggleButton"
                             Grid.Column="0"
                             Command="{x:Bind ViewModel.ToggleSongListViewSelectionModeCommand}"
-                            Content="{ui:FontIcon FontSize=16,
-                                                  FontFamily={StaticResource SegoeFluentIcons},
-                                                  Glyph=&#xE762;}"
+                            Content="{icx:FluentIcon Icon=TaskList, FontSize=20}"
                             Style="{ThemeResource GhostToggleButtonStyle}" />
                         <!--  为多选模式保留  -->
                         <CheckBox
@@ -966,12 +957,12 @@
                         HorizontalAlignment="Right"
                         VerticalAlignment="Bottom"
                         SelectedIndex="{x:Bind ViewModel.AppSettings.MusicGallerySettings.TrackInfoDisplayTarget, Mode=TwoWay, Converter={StaticResource EnumToIntConverter}}">
-                        <controls:SegmentedItem Icon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE962;}">
+                        <controls:SegmentedItem Icon="{icx:FluentIcon Icon=KeyboardMouse, FontSize=25}">
                             <ToolTipService.ToolTip>
                                 <ToolTip x:Uid="MusicGalleryPageSelectedTrackDetail" />
                             </ToolTipService.ToolTip>
                         </controls:SegmentedItem>
-                        <controls:SegmentedItem Icon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xEC4F;}">
+                        <controls:SegmentedItem Icon="{icx:FluentIcon Icon=MusicNote1, FontSize=25}">
                             <ToolTipService.ToolTip>
                                 <ToolTip x:Uid="MusicGalleryPagePlayingTrackDetail" />
                             </ToolTipService.ToolTip>

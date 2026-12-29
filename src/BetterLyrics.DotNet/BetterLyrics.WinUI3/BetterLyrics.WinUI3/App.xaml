@@ -68,6 +68,8 @@
             <ExponentialEase x:Key="EaseIn" EasingMode="EaseIn" />
 
             <x:Double x:Key="SettingsCardSpacing">4</x:Double>
+            <!--  Fluent System Icons glyph ink is ~0.8em, so enlarge the SettingsCard/SettingsExpander header icon box  -->
+            <x:Double x:Key="SettingsCardHeaderIconMaxSize">24</x:Double>
 
             <!--  TextBlock Styles  -->
             <Style TargetType="TextBlock">
@@ -199,9 +201,8 @@
             <!--  Dimensions  -->
 
             <!--  Fonts  -->
-            <FontFamily x:Key="SegoeFluentIcons">ms-appx:///Assets/Fonts/SegoeFluentIcons.ttf#Segoe Fluent Icons</FontFamily>
-            <FontFamily x:Key="SloganCNFont">ms-appx:///Assets/Fonts/SloganCNFont.ttf#LXGW WenKai Lite</FontFamily>
-            <FontFamily x:Key="SloganENFont">ms-appx:///Assets/Fonts/SloganENFont.ttf#Lora</FontFamily>
+            <FontFamily x:Key="LXGWWenKaiLite">ms-appx:///Assets/Fonts/LXGWWenKaiLite-Regular.ttf#LXGW WenKai Lite</FontFamily>
+            <FontFamily x:Key="Lora">ms-appx:///Assets/Fonts/Lora-Regular.ttf#Lora</FontFamily>
 
         </ResourceDictionary>
     </Application.Resources>

@@ -9,7 +9,8 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:settings="using:BetterLyrics.Core.Models.Settings"
     xmlns:views="using:BetterLyrics.WinUI3.Views"
-    mc:Ignorable="d">
+    mc:Ignorable="d"
+    xmlns:ic="using:FluentIcons.WinUI">
 
     <Grid>
         <Grid.RowDefinitions>
@@ -35,7 +36,7 @@
                                     Command="{x:Bind ViewModel.AddMediaSourceCommand}"
                                     CommandParameter="Local">
                                     <MenuFlyoutItem.Icon>
-                                        <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" Glyph="&#xE8B7;" />
+                                        <ic:FluentIcon FontSize="25" Icon="Folder" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
 
@@ -46,7 +47,7 @@
                                     CommandParameter="SMB"
                                     Text="SMB">
                                     <MenuFlyoutItem.Icon>
-                                        <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" Glyph="&#xE839;" />
+                                        <ic:FluentIcon FontSize="25" Icon="PlugConnected" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
 
@@ -55,7 +56,7 @@
                                     CommandParameter="FTP"
                                     Text="FTP">
                                     <MenuFlyoutItem.Icon>
-                                        <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" Glyph="&#xE838;" />
+                                        <ic:FluentIcon FontSize="25" Icon="FolderOpen" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
 
@@ -64,7 +65,7 @@
                                     CommandParameter="WebDAV"
                                     Text="WebDAV">
                                     <MenuFlyoutItem.Icon>
-                                        <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" Glyph="&#xE774;" />
+                                        <ic:FluentIcon FontSize="25" Icon="Globe" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
                             </MenuFlyout>
@@ -87,7 +88,7 @@
                                 <controls:SettingsExpander>
 
                                     <controls:SettingsExpander.HeaderIcon>
-                                        <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" Glyph="{x:Bind SourceType, Converter={StaticResource FileSourceTypeToIconConverter}, Mode=OneWay}" />
+                                        <ic:FluentIcon FontSize="25" Icon="{x:Bind SourceType, Converter={StaticResource FileSourceTypeToIconConverter}, Mode=OneWay}" />
                                     </controls:SettingsExpander.HeaderIcon>
                                     <controls:SettingsExpander.Header>
                                         <TextBlock IsTextSelectionEnabled="True" Text="{x:Bind Name, Mode=OneWay}" />
@@ -198,7 +199,7 @@
             x:Name="EmptyStatePanel"
             x:Uid="SettingsPageMusicLibEmpty"
             Grid.Row="1"
-            Glyph="&#xE8B7;"
+            Icon="Folder"
             Visibility="Collapsed" />
 
         <TextBlock

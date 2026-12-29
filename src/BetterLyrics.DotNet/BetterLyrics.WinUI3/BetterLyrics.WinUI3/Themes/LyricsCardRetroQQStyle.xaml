@@ -1,7 +1,8 @@
 <ResourceDictionary
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:uc="using:BetterLyrics.WinUI3.Controls">
+    xmlns:uc="using:BetterLyrics.WinUI3.Controls"
+    xmlns:ic="using:FluentIcons.WinUI">
 
     <Style x:Key="LyricsCardRetroQQStyle" TargetType="uc:LyricsCard">
         <Setter Property="Template">
@@ -325,11 +326,10 @@
                                                                     Width="6"
                                                                     Height="16"
                                                                     Fill="#cd9f12" />
-                                                                <FontIcon
-                                                                    FontFamily="{StaticResource SegoeFluentIcons}"
-                                                                    FontSize="16"
+                                                                <ic:FluentIcon
+                                                                    FontSize="20"
                                                                     Foreground="#6c6f65"
-                                                                    Glyph="&#xE8EA;" />
+                                                                    Icon="Phone" />
                                                             </Grid>
                                                             <TextBlock
                                                                 VerticalAlignment="Bottom"
@@ -352,22 +352,18 @@
                                                                 Width="16"
                                                                 Height="16"
                                                                 Fill="#767dd3" />
-                                                            <TextBlock
+                                                            <ic:FluentIcon
                                                                 Margin="0,0,4,1"
                                                                 HorizontalAlignment="Center"
                                                                 VerticalAlignment="Center"
-                                                                FontFamily="{StaticResource SegoeFluentIcons}"
-                                                                FontSize="10"
-                                                                FontWeight="Black"
-                                                                Text="&#xE76B;" />
-                                                            <TextBlock
+                                                                FontSize="12"
+                                                                Icon="ChevronLeft" />
+                                                            <ic:FluentIcon
                                                                 Margin="3,0,0,1"
                                                                 HorizontalAlignment="Center"
                                                                 VerticalAlignment="Center"
-                                                                FontFamily="{StaticResource SegoeFluentIcons}"
-                                                                FontSize="10"
-                                                                FontWeight="Black"
-                                                                Text="&#xE76B;" />
+                                                                FontSize="12"
+                                                                Icon="ChevronLeft" />
                                                         </Grid>
                                                     </Border>
                                                 </Grid>
@@ -508,14 +504,12 @@
                                                                 Width="16"
                                                                 Height="16"
                                                                 Fill="#767dd3" />
-                                                            <TextBlock
+                                                            <ic:FluentIcon
                                                                 Margin="0,0,0,1"
                                                                 HorizontalAlignment="Center"
                                                                 VerticalAlignment="Center"
-                                                                FontFamily="{StaticResource SegoeFluentIcons}"
-                                                                FontSize="10"
-                                                                FontWeight="Black"
-                                                                Text="&#xE70E;" />
+                                                                FontSize="12"
+                                                                Icon="ChevronUp" />
                                                         </Grid>
                                                     </Border>
                                                 </Grid>
@@ -553,14 +547,12 @@
                                                                 Width="16"
                                                                 Height="16"
                                                                 Fill="#767dd3" />
-                                                            <TextBlock
+                                                            <ic:FluentIcon
                                                                 Margin="0,0,0,1"
                                                                 HorizontalAlignment="Center"
                                                                 VerticalAlignment="Center"
-                                                                FontFamily="{StaticResource SegoeFluentIcons}"
-                                                                FontSize="10"
-                                                                FontWeight="Black"
-                                                                Text="&#xE70E;" />
+                                                                FontSize="12"
+                                                                Icon="ChevronUp" />
                                                         </Grid>
                                                     </Border>
                                                 </Grid>
@@ -573,12 +565,11 @@
                                                     </Grid.Background>
                                                 </Grid>
                                                 <StackPanel Padding="4" Orientation="Horizontal">
-                                                    <FontIcon
+                                                    <ic:FluentIcon
                                                         Margin="0,0,4,0"
-                                                        FontFamily="{StaticResource SegoeFluentIcons}"
-                                                        FontSize="10"
+                                                        FontSize="12"
                                                         Foreground="#c3c8c8"
-                                                        Glyph="&#xE722;" />
+                                                        Icon="Camera" />
                                                     <TextBlock
                                                         FontFamily="{Binding Config.FontFamily, RelativeSource={RelativeSource Mode=TemplatedParent}}"
                                                         FontSize="11"
@@ -586,12 +577,11 @@
                                                         Text="VQQ 视频聊天" />
                                                 </StackPanel>
                                                 <StackPanel Padding="4,0" Orientation="Horizontal">
-                                                    <FontIcon
+                                                    <ic:FluentIcon
                                                         Margin="0,0,4,0"
-                                                        FontFamily="{StaticResource SegoeFluentIcons}"
-                                                        FontSize="10"
+                                                        FontSize="12"
                                                         Foreground="#c3c8c8"
-                                                        Glyph="&#xEC71;" />
+                                                        Icon="Mic" IconVariant="Filled" />
                                                     <TextBlock
                                                         FontFamily="{Binding Config.FontFamily, RelativeSource={RelativeSource Mode=TemplatedParent}}"
                                                         FontSize="11"
@@ -606,12 +596,11 @@
                                                     Foreground="#FFFF00"
                                                     Text="申请QQ号码" />
                                                 <StackPanel Padding="4,0" Orientation="Horizontal">
-                                                    <FontIcon
+                                                    <ic:FluentIcon
                                                         Margin="0,0,4,0"
-                                                        FontFamily="{StaticResource SegoeFluentIcons}"
-                                                        FontSize="10"
+                                                        FontSize="12"
                                                         Foreground="#f1e358"
-                                                        Glyph="&#xE8D5;" />
+                                                        Icon="Folder" IconVariant="Filled" />
                                                     <TextBlock
                                                         FontFamily="{Binding Config.FontFamily, RelativeSource={RelativeSource Mode=TemplatedParent}}"
                                                         FontSize="11"

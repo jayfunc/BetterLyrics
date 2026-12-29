@@ -9,7 +9,8 @@
     xmlns:local="using:BetterLyrics.WinUI3.Controls"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:ui="using:CommunityToolkit.WinUI"
-    mc:Ignorable="d">
+    mc:Ignorable="d"
+    xmlns:icx="using:FluentIcons.WinUI.Markup">
 
     <Grid>
         <ScrollViewer Style="{StaticResource SettingsScrollViewerStyle}">
@@ -19,7 +20,7 @@
                     <TextBlock x:Uid="SettingsPageAlbumStyle" Style="{StaticResource SettingsSectionHeaderTextBlockStyle}" />
 
                     <!--  专辑圆角  -->
-                    <controls:SettingsCard x:Uid="SettingsPageAlbumRadius" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xEA3A;}">
+                    <controls:SettingsCard x:Uid="SettingsPageAlbumRadius" HeaderIcon="{icx:FluentIcon Icon=Circle, FontSize=25}">
                         <local:ExtendedSlider
                             Default="12"
                             Maximum="100"
@@ -29,7 +30,7 @@
                     </controls:SettingsCard>
 
                     <!--  专辑阴影  -->
-                    <controls:SettingsCard x:Uid="SettingsPageAlbumShadowAmount" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xF5EF;}">
+                    <controls:SettingsCard x:Uid="SettingsPageAlbumShadowAmount" HeaderIcon="{icx:FluentIcon Icon=SquareShadow, FontSize=25}">
                         <local:ExtendedSlider
                             Default="12"
                             Maximum="64"
@@ -39,14 +40,14 @@
 
                     <TextBlock x:Uid="SettingsPageAlbumEffect" Style="{StaticResource SettingsSectionHeaderTextBlockStyle}" />
 
-                    <controls:SettingsCard x:Uid="SettingsPageImageSwitchType" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE8EB;}">
+                    <controls:SettingsCard x:Uid="SettingsPageImageSwitchType" HeaderIcon="{icx:FluentIcon Icon=Share, FontSize=25}">
                         <ComboBox SelectedIndex="{x:Bind LyricsWindowStatus.AlbumArtAreaEffectSettings.ImageSwitchType, Mode=TwoWay, Converter={StaticResource EnumToIntConverter}}">
                             <ComboBoxItem x:Uid="SettingsPageCrossfade" />
                             <ComboBoxItem x:Uid="SettingsPageSlide" />
                         </ComboBox>
                     </controls:SettingsCard>
 
-                    <controls:SettingsExpander x:Uid="AlbumArtAreaSettingsControlFadeOut" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE89F;}">
+                    <controls:SettingsExpander x:Uid="AlbumArtAreaSettingsControlFadeOut" HeaderIcon="{icx:FluentIcon Icon=PanelRightContract, FontSize=25}">
                         <ToggleSwitch IsOn="{x:Bind LyricsWindowStatus.AlbumArtAreaEffectSettings.FadeOut, Mode=TwoWay}" />
                         <controls:SettingsExpander.Items>
                             <controls:SettingsCard x:Uid="AlbumArtAreaSettingsControlStartPoint" IsEnabled="{x:Bind LyricsWindowStatus.AlbumArtAreaEffectSettings.FadeOut, Mode=OneWay}">
@@ -84,13 +85,13 @@
                         </controls:SettingsExpander.Items>
                     </controls:SettingsExpander>
 
-                    <controls:SettingsCard x:Uid="SettingsPageParallaxTilt" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xECA5;}">
+                    <controls:SettingsCard x:Uid="SettingsPageParallaxTilt" HeaderIcon="{icx:FluentIcon Icon=Grid, FontSize=25}">
                         <ToggleSwitch IsOn="{x:Bind LyricsWindowStatus.AlbumArtAreaEffectSettings.IsParallaxEnabled, Mode=TwoWay}" />
                     </controls:SettingsCard>
 
                     <TextBlock x:Uid="SettingsPageSongInfoEffect" Style="{StaticResource SettingsSectionHeaderTextBlockStyle}" />
 
-                    <controls:SettingsCard x:Uid="SettingsPageSongInfoShadowAmount" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xF5EF;}">
+                    <controls:SettingsCard x:Uid="SettingsPageSongInfoShadowAmount" HeaderIcon="{icx:FluentIcon Icon=SquareShadow, FontSize=25}">
                         <local:ExtendedSlider
                             Default="0"
                             Maximum="64"
@@ -98,7 +99,7 @@
                             Value="{x:Bind LyricsWindowStatus.AlbumArtLayoutSettings.SongInfoShadowAmount, Mode=TwoWay}" />
                     </controls:SettingsCard>
 
-                    <controls:SettingsCard x:Uid="AlbumArtAreaEffectSettingsControlSongInfoAutoScroll" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xEC52;}">
+                    <controls:SettingsCard x:Uid="AlbumArtAreaEffectSettingsControlSongInfoAutoScroll" HeaderIcon="{icx:FluentIcon Icon=ArrowLeft, FontSize=25}">
                         <ToggleSwitch IsOn="{x:Bind LyricsWindowStatus.AlbumArtAreaEffectSettings.SongInfoAutoScroll, Mode=TwoWay}" />
                     </controls:SettingsCard>
 

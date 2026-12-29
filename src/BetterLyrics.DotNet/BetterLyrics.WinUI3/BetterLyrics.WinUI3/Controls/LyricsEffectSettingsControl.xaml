@@ -9,7 +9,8 @@
     xmlns:local="using:BetterLyrics.WinUI3.Controls"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:ui="using:CommunityToolkit.WinUI"
-    mc:Ignorable="d">
+    mc:Ignorable="d"
+    xmlns:icx="using:FluentIcons.WinUI.Markup">
 
     <Grid>
         <ScrollViewer Style="{StaticResource SettingsScrollViewerStyle}">
@@ -19,7 +20,7 @@
                     <!--  Effect  -->
                     <!--<TextBlock x:Uid="SettingsPageLyricsEffect" Style="{StaticResource SettingsSectionHeaderTextBlockStyle}" />-->
 
-                    <controls:SettingsCard x:Uid="SettingsPageLyricsWordByWordEffectMode" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xF714;}">
+                    <controls:SettingsCard x:Uid="SettingsPageLyricsWordByWordEffectMode" HeaderIcon="{icx:FluentIcon Icon=TextEffects, FontSize=25}">
                         <ComboBox SelectedIndex="{x:Bind LyricsEffectSettings.WordByWordEffectMode, Mode=TwoWay, Converter={StaticResource EnumToIntConverter}}">
                             <ComboBoxItem x:Uid="SettingsPageLyricsWordByWordEffectModeAuto" />
                             <ComboBoxItem x:Uid="SettingsPageLyricsWordByWordEffectModeNever" />
@@ -28,27 +29,27 @@
                     </controls:SettingsCard>
 
                     <!--  模糊效果  -->
-                    <controls:SettingsCard x:Uid="SettingsPageLyricsBlurEffect" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE727;}">
+                    <controls:SettingsCard x:Uid="SettingsPageLyricsBlurEffect" HeaderIcon="{icx:FluentIcon Icon=Incognito, FontSize=25}">
                         <ToggleSwitch IsOn="{x:Bind LyricsEffectSettings.IsLyricsBlurEffectEnabled, Mode=TwoWay}" />
                     </controls:SettingsCard>
 
                     <!--  淡出效果  -->
-                    <controls:SettingsCard x:Uid="SettingsPageLyricsFadeOutEffect" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE89F;}">
+                    <controls:SettingsCard x:Uid="SettingsPageLyricsFadeOutEffect" HeaderIcon="{icx:FluentIcon Icon=PanelRightContract, FontSize=25}">
                         <ToggleSwitch IsOn="{x:Bind LyricsEffectSettings.IsLyricsFadeOutEffectEnabled, Mode=TwoWay}" />
                     </controls:SettingsCard>
 
                     <!--  边缘羽化  -->
-                    <controls:SettingsCard x:Uid="WindowSettingsControlEdgeFeathering" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE799;}">
+                    <controls:SettingsCard x:Uid="WindowSettingsControlEdgeFeathering" HeaderIcon="{icx:FluentIcon Icon=ZoomFit, FontSize=25}">
                         <ToggleSwitch IsOn="{x:Bind LyricsEffectSettings.IsLyricsEdgeFeatheringEffectEnabled, Mode=TwoWay}" />
                     </controls:SettingsCard>
 
                     <!--  远离视野  -->
-                    <controls:SettingsCard x:Uid="SettingsPageLyricsOutOfSightEffect" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xF19D;}">
+                    <controls:SettingsCard x:Uid="SettingsPageLyricsOutOfSightEffect" HeaderIcon="{icx:FluentIcon Icon=EyeTracking, FontSize=25}">
                         <ToggleSwitch IsOn="{x:Bind LyricsEffectSettings.IsLyricsOutOfSightEffectEnabled, Mode=TwoWay}" />
                     </controls:SettingsCard>
 
                     <!--  阴影效果  -->
-                    <controls:SettingsExpander x:Uid="SettingsPageLyricsShadowEffect" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xF5EF;}">
+                    <controls:SettingsExpander x:Uid="SettingsPageLyricsShadowEffect" HeaderIcon="{icx:FluentIcon Icon=SquareShadow, FontSize=25}">
                         <ToggleSwitch IsOn="{x:Bind LyricsEffectSettings.IsLyricsShadowEffectEnabled, Mode=TwoWay}" />
                         <controls:SettingsExpander.Items>
                             <controls:SettingsCard x:Uid="SettingsPageLyricsShadowAmount" IsEnabled="{x:Bind LyricsEffectSettings.IsLyricsShadowEffectEnabled, Mode=OneWay}">
@@ -62,7 +63,7 @@
                     </controls:SettingsExpander>
 
                     <!--  呼吸效果  -->
-                    <controls:SettingsExpander x:Uid="SettingsPageSpectrumBrethingEffect" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xEA3F;}">
+                    <controls:SettingsExpander x:Uid="SettingsPageSpectrumBrethingEffect" HeaderIcon="{icx:FluentIcon Icon=Circle, FontSize=25}">
                         <ToggleSwitch IsOn="{x:Bind LyricsEffectSettings.IsLyricsBrethingEffectEnabled, Mode=TwoWay}" />
                         <controls:SettingsExpander.Items>
                             <controls:SettingsCard x:Uid="SettingsPageSpectrumBreathingIntensity" IsEnabled="{x:Bind LyricsEffectSettings.IsLyricsBrethingEffectEnabled, Mode=OneWay}">
@@ -77,7 +78,7 @@
                     </controls:SettingsExpander>
 
                     <!--  间奏呼吸点  -->
-                    <controls:SettingsExpander x:Uid="SettingsPageLyricsGapDots" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE712;}">
+                    <controls:SettingsExpander x:Uid="SettingsPageLyricsGapDots" HeaderIcon="{icx:FluentIcon Icon=MoreHorizontal, FontSize=25}">
                         <ToggleSwitch IsOn="{x:Bind LyricsEffectSettings.IsLyricsGapDotsEnabled, Mode=TwoWay}" />
                         <controls:SettingsExpander.Items>
                             <controls:SettingsCard x:Uid="SettingsPageLyricsGapDotsMinimumDuration" IsEnabled="{x:Bind LyricsEffectSettings.IsLyricsGapDotsEnabled, Mode=OneWay}">
@@ -93,7 +94,7 @@
                     </controls:SettingsExpander>
 
                     <!--  辉光效果  -->
-                    <controls:SettingsExpander x:Uid="SettingsPageLyricsGlowEffect" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE9A9;}">
+                    <controls:SettingsExpander x:Uid="SettingsPageLyricsGlowEffect" HeaderIcon="{icx:FluentIcon Icon=WeatherSunny, FontSize=25}">
                         <ToggleSwitch IsOn="{x:Bind LyricsEffectSettings.IsLyricsGlowEffectEnabled, Mode=TwoWay}" />
                         <controls:SettingsExpander.Items>
                             <controls:SettingsCard x:Uid="SettingsPageLyricsHdrGlow">
@@ -129,7 +130,7 @@
                     </controls:SettingsExpander>
 
                     <!--  缩放效果  -->
-                    <controls:SettingsExpander x:Uid="SettingsPageLyricsScaleEffect" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE8A3;}">
+                    <controls:SettingsExpander x:Uid="SettingsPageLyricsScaleEffect" HeaderIcon="{icx:FluentIcon Icon=ZoomIn, FontSize=25}">
                         <ToggleSwitch IsOn="{x:Bind LyricsEffectSettings.IsLyricsScaleEffectEnabled, Mode=TwoWay}" />
                         <controls:SettingsExpander.Items>
                             <controls:SettingsCard x:Uid="SettingsPageLongSyllableDuration">
@@ -155,7 +156,7 @@
                     </controls:SettingsExpander>
 
                     <!--  浮动动画  -->
-                    <controls:SettingsExpander x:Uid="SettingsPageLyricsFloatAnimation" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE8C5;}">
+                    <controls:SettingsExpander x:Uid="SettingsPageLyricsFloatAnimation" HeaderIcon="{icx:FluentIcon Icon=ArrowUpload, FontSize=25}">
                         <ToggleSwitch IsOn="{x:Bind LyricsEffectSettings.IsLyricsFloatAnimationEnabled, Mode=TwoWay}" />
                         <controls:SettingsExpander.Items>
                             <controls:SettingsCard x:Uid="SettingsPageAutoAdjust">
@@ -180,7 +181,7 @@
                     </controls:SettingsExpander>
 
                     <!--  扇形歌词  -->
-                    <controls:SettingsExpander x:Uid="SettingsPageFan" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xEBC5;}">
+                    <controls:SettingsExpander x:Uid="SettingsPageFan" HeaderIcon="{icx:FluentIcon Icon=SineWaveDots, FontSize=25}">
                         <ToggleSwitch IsOn="{x:Bind LyricsEffectSettings.IsFanLyricsEnabled, Mode=TwoWay}" />
                         <controls:SettingsExpander.Items>
                             <controls:SettingsCard IsEnabled="{x:Bind LyricsEffectSettings.IsFanLyricsEnabled, Mode=OneWay}">
@@ -196,7 +197,7 @@
                     </controls:SettingsExpander>
 
                     <!--  3D 歌词  -->
-                    <controls:SettingsExpander x:Uid="SettingsPageParallaxTilt" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xECA5;}">
+                    <controls:SettingsExpander x:Uid="SettingsPageParallaxTilt" HeaderIcon="{icx:FluentIcon Icon=Grid, FontSize=25}">
                         <ToggleSwitch IsOn="{x:Bind LyricsEffectSettings.Is3DLyricsEnabled, Mode=TwoWay}" />
                         <controls:SettingsExpander.Items>
                             <controls:SettingsCard x:Uid="SettingsPageAutoAdjust">
@@ -238,7 +239,7 @@
                     </controls:SettingsExpander>
 
                     <!--  歌词动画  -->
-                    <controls:SettingsExpander x:Uid="SettingsPageScrollEasing" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xECE7;}">
+                    <controls:SettingsExpander x:Uid="SettingsPageScrollEasing" HeaderIcon="{icx:FluentIcon Icon=ChevronUpDown, FontSize=25}">
                         <ComboBox SelectedIndex="{x:Bind LyricsEffectSettings.LyricsScrollEasingType, Mode=TwoWay, Converter={StaticResource EnumToIntConverter}}">
                             <ComboBoxItem x:Uid="SettingsPageEasingTypeLinear" />
                             <ComboBoxItem x:Uid="SettingsPageEasingTypeSmoothStep" />

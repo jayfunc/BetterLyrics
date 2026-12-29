@@ -9,7 +9,9 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:uc="using:BetterLyrics.WinUI3.Controls"
     xmlns:ui="using:CommunityToolkit.WinUI"
-    mc:Ignorable="d">
+    mc:Ignorable="d"
+    xmlns:ic="using:FluentIcons.WinUI"
+    xmlns:icx="using:FluentIcons.WinUI.Markup">
 
     <Grid
         x:Name="RootGrid"
@@ -50,10 +52,9 @@
                         x:Name="MusicGalleryButton"
                         Click="MusicGalleryButton_Click"
                         Style="{ThemeResource TitleBarButtonStyle}">
-                        <FontIcon
-                            FontFamily="{StaticResource SegoeFluentIcons}"
-                            FontSize="12"
-                            Glyph="&#xE8F1;" />
+                        <ic:FluentIcon
+                            FontSize="15"
+                            Icon="Library" />
                         <ToolTipService.ToolTip>
                             <ToolTip x:Uid="HostWindowMusicGalleryButtonToolTip" />
                         </ToolTipService.ToolTip>
@@ -63,10 +64,9 @@
                         x:Name="SettingsWindowButton"
                         Click="SettingsWindowButton_Click"
                         Style="{ThemeResource TitleBarButtonStyle}">
-                        <FontIcon
-                            FontFamily="{StaticResource SegoeFluentIcons}"
-                            FontSize="12"
-                            Glyph="&#xE713;" />
+                        <ic:FluentIcon
+                            FontSize="15"
+                            Icon="Settings" />
                         <ToolTipService.ToolTip>
                             <ToolTip x:Uid="HostWindowSettingsButtonToolTip" />
                         </ToolTipService.ToolTip>
@@ -76,10 +76,9 @@
                         x:Name="LyricsWindowSwitchButton"
                         Click="LyricsWindowSwitchButton_Click"
                         Style="{ThemeResource TitleBarButtonStyle}">
-                        <FontIcon
-                            FontFamily="{StaticResource SegoeFluentIcons}"
-                            FontSize="12"
-                            Glyph="&#xE8AB;" />
+                        <ic:FluentIcon
+                            FontSize="15"
+                            Icon="ArrowSwap" />
                         <ToolTipService.ToolTip>
                             <ToolTip x:Uid="LyricsWindowSwitchButtonToolTip" />
                         </ToolTipService.ToolTip>
@@ -103,9 +102,7 @@
                     <Button
                         x:Name="LockButton"
                         Click="LockButton_Click"
-                        Content="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons},
-                                              FontSize=12,
-                                              Glyph=&#xE72E;}"
+                        Content="{icx:FluentIcon Icon=LockClosed, FontSize=15}"
                         Style="{ThemeResource TitleBarButtonStyle}">
                         <Button.OpacityTransition>
                             <ScalarTransition />
@@ -117,19 +114,17 @@
                         Click="AOTButton_Click"
                         Style="{ThemeResource TitleBarButtonStyle}">
                         <Grid>
-                            <FontIcon
-                                FontFamily="{StaticResource SegoeFluentIcons}"
-                                FontSize="12"
-                                Glyph="&#xE840;" />
-                            <FontIcon
+                            <ic:FluentIcon
+                                FontSize="15"
+                                Icon="Pin" />
+                            <ic:FluentIcon
                                 x:Name="PinFillFontIcon"
-                                FontFamily="{StaticResource SegoeFluentIcons}"
-                                FontSize="12"
-                                Glyph="&#xE841;">
-                                <FontIcon.OpacityTransition>
+                                FontSize="15"
+                                Icon="Pin" IconVariant="Filled">
+                                <ic:FluentIcon.OpacityTransition>
                                     <ScalarTransition />
-                                </FontIcon.OpacityTransition>
-                            </FontIcon>
+                                </ic:FluentIcon.OpacityTransition>
+                            </ic:FluentIcon>
                         </Grid>
                     </Button>
 
@@ -138,25 +133,23 @@
                         Click="FullscreenButton_Click"
                         Style="{ThemeResource TitleBarButtonStyle}">
                         <Grid>
-                            <FontIcon
+                            <ic:FluentIcon
                                 x:Name="EnterFullscreenFontIcon"
-                                FontFamily="{StaticResource SegoeFluentIcons}"
-                                FontSize="12"
-                                Glyph="&#xE740;">
-                                <FontIcon.OpacityTransition>
+                                FontSize="15"
+                                Icon="ArrowMaximizeTopLeftBottomRight">
+                                <ic:FluentIcon.OpacityTransition>
                                     <ScalarTransition />
-                                </FontIcon.OpacityTransition>
-                            </FontIcon>
-                            <FontIcon
+                                </ic:FluentIcon.OpacityTransition>
+                            </ic:FluentIcon>
+                            <ic:FluentIcon
                                 x:Name="ExitFullscreenFontIcon"
-                                FontFamily="{StaticResource SegoeFluentIcons}"
-                                FontSize="12"
-                                Glyph="&#xE73F;"
+                                FontSize="15"
+                                Icon="ArrowMinimizeTopLeftBottomRight"
                                 Opacity="0">
-                                <FontIcon.OpacityTransition>
+                                <ic:FluentIcon.OpacityTransition>
                                     <ScalarTransition />
-                                </FontIcon.OpacityTransition>
-                            </FontIcon>
+                                </ic:FluentIcon.OpacityTransition>
+                            </ic:FluentIcon>
                         </Grid>
                     </Button>
 
@@ -164,10 +157,9 @@
                         x:Name="MinimizeButton"
                         Click="MinimizeButton_Click"
                         Style="{ThemeResource TitleBarButtonStyle}">
-                        <FontIcon
-                            FontFamily="{StaticResource SegoeFluentIcons}"
-                            FontSize="12"
-                            Glyph="&#xE738;" />
+                        <ic:FluentIcon
+                            FontSize="15"
+                            Icon="Subtract" />
                     </Button>
 
                     <Button
@@ -175,25 +167,23 @@
                         Click="MaximizeButton_Click"
                         Style="{ThemeResource TitleBarButtonStyle}">
                         <Grid>
-                            <FontIcon
+                            <ic:FluentIcon
                                 x:Name="EnterMaximizeFontIcon"
-                                FontFamily="{StaticResource SegoeFluentIcons}"
-                                FontSize="12"
-                                Glyph="&#xE71A;">
-                                <FontIcon.OpacityTransition>
+                                FontSize="15"
+                                Icon="Stop">
+                                <ic:FluentIcon.OpacityTransition>
                                     <ScalarTransition />
-                                </FontIcon.OpacityTransition>
-                            </FontIcon>
-                            <FontIcon
+                                </ic:FluentIcon.OpacityTransition>
+                            </ic:FluentIcon>
+                            <ic:FluentIcon
                                 x:Name="ExitMaximizeFontIcon"
-                                FontFamily="{StaticResource SegoeFluentIcons}"
-                                FontSize="12"
-                                Glyph="&#xE744;"
+                                FontSize="15"
+                                Icon="PictureInPicture"
                                 Opacity="0">
-                                <FontIcon.OpacityTransition>
+                                <ic:FluentIcon.OpacityTransition>
                                     <ScalarTransition />
-                                </FontIcon.OpacityTransition>
-                            </FontIcon>
+                                </ic:FluentIcon.OpacityTransition>
+                            </ic:FluentIcon>
                         </Grid>
                     </Button>
 
@@ -201,10 +191,9 @@
                         x:Name="CloseButton"
                         Click="CloseButton_Click"
                         Style="{ThemeResource TitleBarButtonStyle}">
-                        <FontIcon
-                            FontFamily="{StaticResource SegoeFluentIcons}"
-                            FontSize="12"
-                            Glyph="&#xE711;" />
+                        <ic:FluentIcon
+                            FontSize="15"
+                            Icon="Dismiss" />
                     </Button>
 
                 </StackPanel>
@@ -252,9 +241,7 @@
             <Button
                 x:Name="UnlockButton"
                 Click="UnlockButton_Click"
-                Content="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons},
-                                      FontSize=12,
-                                      Glyph=&#xE785;}"
+                Content="{icx:FluentIcon Icon=LockOpen, FontSize=15}"
                 IsHitTestVisible="True"
                 Opacity="0"
                 PointerEntered="UnlockButton_PointerEntered"

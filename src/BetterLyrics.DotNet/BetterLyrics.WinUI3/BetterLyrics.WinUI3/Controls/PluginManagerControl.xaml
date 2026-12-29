@@ -48,7 +48,7 @@
         <local:EmptyStateControl
             x:Uid="PluginManagerControlNoPluginsInstalled"
             Grid.Row="1"
-            Glyph="&#xE74C;"
+            Icon="Apps"
             Visibility="{x:Bind ViewModel.IsListEmpty, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
 
     </Grid>

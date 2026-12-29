@@ -1,6 +1,7 @@
 using Microsoft.UI.Xaml.Data;
 using System;
 
+using FluentIcons.Common;
 namespace BetterLyrics.WinUI3.Converters;
 
 public partial class BoolToSortDirectionIconConverter : IValueConverter
@@ -9,9 +10,9 @@ public partial class BoolToSortDirectionIconConverter : IValueConverter
     {
         if (value is bool isDescending)
         {
-            return isDescending ? "\uE74B" : "\uE74A";
+            return isDescending ? Icon.ArrowDown : Icon.ArrowUp;
         }
-        return "\uE74A";
+        return Icon.ArrowUp;
     }
 
     public object ConvertBack(object value, Type targetType, object parameter, string language)

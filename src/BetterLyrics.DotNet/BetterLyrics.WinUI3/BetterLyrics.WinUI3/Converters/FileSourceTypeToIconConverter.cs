@@ -2,6 +2,7 @@
 using Microsoft.UI.Xaml.Data;
 using System;
 
+using FluentIcons.Common;
 namespace BetterLyrics.WinUI3.Converters;
 
 public partial class FileSourceTypeToIconConverter : IValueConverter
@@ -11,13 +12,13 @@ public partial class FileSourceTypeToIconConverter : IValueConverter
         if (value is FileSourceType type)
             return type switch
             {
-                FileSourceType.Local => "\uE8B7", // Folder
-                FileSourceType.SMB => "\uE839", // Network
-                FileSourceType.FTP => "\uE838", // Globe
-                FileSourceType.WebDAV => "\uE753", // Cloud
-                _ => "\uE8B7"
+                FileSourceType.Local => Icon.Folder, // Folder
+                FileSourceType.SMB => Icon.PlugConnected, // Network
+                FileSourceType.FTP => Icon.FolderOpen, // Globe
+                FileSourceType.WebDAV => Icon.Cloud, // Cloud
+                _ => Icon.Folder
             };
-        return "\uE8B7";
+        return Icon.Folder;
     }
 
     public object ConvertBack(object value, Type targetType, object parameter, string language)

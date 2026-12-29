@@ -1,5 +1,7 @@
 using BetterLyrics.Core.Enums;
 using CommunityToolkit.Mvvm.ComponentModel;
+using System.Text.Json.Serialization;
+using IconType = FluentIcons.Common.Icon;
 
 namespace BetterLyrics.Core.Models.Settings;
 
@@ -13,5 +15,13 @@ public class SongsTabInfo : ObservableObject
 
     public string? FilterValue { get; set; } = "";
 
-    public bool IsDefault => Icon == "\uE8A9";
+    [JsonIgnore]
+    public IconType IconValue => Icon switch
+    {
+        "\uE8A9" => IconType.Grid, // legacy Segoe codepoint (ViewAll)
+        "\uE7BC" => IconType.ReadingList, // legacy Segoe codepoint (ReadingList)
+        _ => Enum.TryParse<IconType>(Icon, true, out var value) ? value : IconType.Home,
+    };
+
+    public bool IsDefault => Icon == nameof(IconType.Grid) || Icon == "\uE8A9";
 }

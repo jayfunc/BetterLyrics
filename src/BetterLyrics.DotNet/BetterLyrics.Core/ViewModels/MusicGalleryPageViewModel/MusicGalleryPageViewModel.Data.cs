@@ -357,7 +357,7 @@ public partial class MusicGalleryPageViewModel
         {
             FilterProperty = CommonSongProperty.M3UFilePath,
             FilterValue = filePath,
-            Icon = "\uE7BC",
+            Icon = nameof(FluentIcons.Common.Icon.ReadingList),
             Name = fileName
         });
     }

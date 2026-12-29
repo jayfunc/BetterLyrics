@@ -4,9 +4,12 @@ using System.Collections.Concurrent;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Drawing.Text;
+using System.IO;
 using Vanara.PInvoke;
 using Vanara.Windows.Shell;
 
+using FluentIcon = FluentIcons.Common.Icon;
+using FluentIconVariant = FluentIcons.Common.IconVariant;
 namespace BetterLyrics.WinUI3.Providers;
 
 /// <summary>
@@ -28,14 +31,31 @@ public partial class TaskbarThumbnailProvider : ITaskbarThumbnailProvider
     private readonly ConcurrentDictionary<IntPtr, bool> _buttonsAddedMap = new();
     private readonly ConcurrentDictionary<IntPtr, bool> _playingStateMap = new();
 
+    private static readonly PrivateFontCollection FluentIconFontCollection = new();
+
+    static TaskbarThumbnailProvider()
+    {
+        try
+        {
+            var fontPath = Path.Combine(AppContext.BaseDirectory, "FluentIcons.WinUI", "Assets", "FluentSystemIcons-Size20.otf");
+            if (File.Exists(fontPath))
+            {
+                FluentIconFontCollection.AddFontFile(fontPath);
+            }
+        }
+        catch
+        {
+        }
+    }
+
     public TaskbarThumbnailProvider()
     {
         try
         {
-            _hIconPrevious = GenerateIcon("\uE892");
-            _hIconPlay = GenerateIcon("\uE768");
-            _hIconPause = GenerateIcon("\uE769");
-            _hIconNext = GenerateIcon("\uE893");
+            _hIconPrevious = GenerateIcon(FluentIcon.Previous, FluentIconVariant.Filled);
+            _hIconPlay = GenerateIcon(FluentIcon.Play, FluentIconVariant.Regular);
+            _hIconPause = GenerateIcon(FluentIcon.Pause, FluentIconVariant.Regular);
+            _hIconNext = GenerateIcon(FluentIcon.Next, FluentIconVariant.Filled);
         }
         catch
         {
@@ -114,24 +134,19 @@ public partial class TaskbarThumbnailProvider : ITaskbarThumbnailProvider
         }
     }
 
-    private static IntPtr GenerateIcon(string glyph)
+    private static IntPtr GenerateIcon(FluentIcon icon, FluentIconVariant variant)
     {
         try
         {
+            if (FluentIconFontCollection.Families.Length == 0) return IntPtr.Zero;
+
             using var bmp = new Bitmap(32, 32);
             using var g = Graphics.FromImage(bmp);
             g.SmoothingMode = SmoothingMode.AntiAlias;
             g.TextRenderingHint = TextRenderingHint.AntiAliasGridFit;
 
-            Font? font = null;
-            try
-            {
-                font = new Font("Segoe Fluent Icons", 20, FontStyle.Bold, GraphicsUnit.Pixel);
-            }
-            catch
-            {
-                font = new Font("Segoe MDL2 Assets", 20, FontStyle.Bold, GraphicsUnit.Pixel);
-            }
+            using var font = new Font(FluentIconFontCollection.Families[0], 25, FontStyle.Regular, GraphicsUnit.Pixel);
+            var glyph = char.ConvertFromUtf32(0xF0000 + 4 * (int)icon + (int)variant);
 
             var format = new StringFormat
             {

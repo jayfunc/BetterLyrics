@@ -15,7 +15,7 @@
             <StackPanel Spacing="2">
                 <StackPanel Orientation="Horizontal" Spacing="6">
                     <TextBlock Text="{x:Bind PluginInfo.Plugin.Id, Mode=OneWay}" />
-                    <local:InfoTag Glyph="&#xE77B;" Text="{x:Bind PluginInfo.Plugin.Author, Mode=OneWay}" />
+                    <local:InfoTag Icon="Person" Text="{x:Bind PluginInfo.Plugin.Author, Mode=OneWay}" />
                 </StackPanel>
             </StackPanel>
         </controls:SettingsExpander.Header>
@@ -43,9 +43,9 @@
                     Spacing="4">
                     <local:InfoTag
                         HorizontalAlignment="Right"
-                        Glyph="&#xE787;"
+                        Icon="Calendar"
                         Text="{x:Bind PluginInfo.Plugin.LastUpdated, Mode=OneWay}" />
-                    <local:InfoTag Glyph="&#xE8EC;" Text="{x:Bind PluginInfo.Plugin.Version, Mode=OneWay}" />
+                    <local:InfoTag Icon="Tag" Text="{x:Bind PluginInfo.Plugin.Version, Mode=OneWay}" />
                 </StackPanel>
 
                 <StackPanel

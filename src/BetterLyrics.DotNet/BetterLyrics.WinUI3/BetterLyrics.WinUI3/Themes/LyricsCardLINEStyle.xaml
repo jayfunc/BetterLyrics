@@ -1,7 +1,8 @@
 <ResourceDictionary
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:uc="using:BetterLyrics.WinUI3.Controls">
+    xmlns:uc="using:BetterLyrics.WinUI3.Controls"
+    xmlns:ic="using:FluentIcons.WinUI">
 
     <Style x:Key="LyricsCardLINEStyle" TargetType="uc:LyricsCard">
         <Setter Property="Template">
@@ -36,10 +37,9 @@
                                 VerticalAlignment="Center"
                                 Orientation="Horizontal"
                                 Spacing="6">
-                                <FontIcon
-                                    FontFamily="{StaticResource SegoeFluentIcons}"
+                                <ic:FluentIcon FontSize="25"
                                     Foreground="#111111"
-                                    Glyph="&#xE76B;" />
+                                    Icon="ChevronLeft" />
                             </StackPanel>
 
                             <StackPanel Grid.Column="1" VerticalAlignment="Center">
@@ -62,16 +62,14 @@
                                 VerticalAlignment="Center"
                                 Orientation="Horizontal"
                                 Spacing="20">
-                                <FontIcon
-                                    FontFamily="{StaticResource SegoeFluentIcons}"
-                                    FontSize="16"
+                                <ic:FluentIcon
+                                    FontSize="20"
                                     Foreground="#111111"
-                                    Glyph="&#xE721;" />
-                                <FontIcon
-                                    FontFamily="{StaticResource SegoeFluentIcons}"
-                                    FontSize="16"
+                                    Icon="Search" />
+                                <ic:FluentIcon
+                                    FontSize="20"
                                     Foreground="#111111"
-                                    Glyph="&#xE700;" />
+                                    Icon="Navigation" />
                             </StackPanel>
                         </Grid>
 
@@ -138,11 +136,10 @@
                                                         BorderBrush="#F0F0F0"
                                                         BorderThickness="1"
                                                         CornerRadius="4">
-                                                        <FontIcon
-                                                            FontFamily="{StaticResource SegoeFluentIcons}"
-                                                            FontSize="14"
+                                                        <ic:FluentIcon
+                                                            FontSize="18"
                                                             Foreground="#888888"
-                                                            Glyph="&#xE8D6;" />
+                                                            Icon="MusicNote2" />
                                                     </Border>
                                                     <TextBlock
                                                         MaxWidth="200"
@@ -303,21 +300,18 @@
                                 VerticalAlignment="Center"
                                 Orientation="Horizontal"
                                 Spacing="16">
-                                <FontIcon
-                                    FontFamily="{StaticResource SegoeFluentIcons}"
-                                    FontSize="20"
+                                <ic:FluentIcon
+                                    FontSize="25"
                                     Foreground="#111111"
-                                    Glyph="&#xE710;" />
-                                <FontIcon
-                                    FontFamily="{StaticResource SegoeFluentIcons}"
-                                    FontSize="20"
+                                    Icon="Add" />
+                                <ic:FluentIcon
+                                    FontSize="25"
                                     Foreground="#111111"
-                                    Glyph="&#xE722;" />
-                                <FontIcon
-                                    FontFamily="{StaticResource SegoeFluentIcons}"
-                                    FontSize="20"
+                                    Icon="Camera" />
+                                <ic:FluentIcon
+                                    FontSize="25"
                                     Foreground="#111111"
-                                    Glyph="&#xE8B9;" />
+                                    Icon="Image" />
                             </StackPanel>
 
                             <Border
@@ -333,14 +327,13 @@
                                     Text="BetterLyrics" />
                             </Border>
 
-                            <FontIcon
+                            <ic:FluentIcon
                                 Grid.Column="1"
                                 Margin="0,0,16,0"
                                 HorizontalAlignment="Right"
-                                FontFamily="{StaticResource SegoeFluentIcons}"
-                                FontSize="20"
+                                FontSize="25"
                                 Foreground="#707070"
-                                Glyph="&#xE11D;" />
+                                Icon="Emoji" />
 
                             <StackPanel
                                 Grid.Column="2"
@@ -348,11 +341,10 @@
                                 VerticalAlignment="Center"
                                 Orientation="Horizontal"
                                 Spacing="16">
-                                <FontIcon
-                                    FontFamily="{StaticResource SegoeFluentIcons}"
-                                    FontSize="20"
+                                <ic:FluentIcon
+                                    FontSize="25"
                                     Foreground="#111111"
-                                    Glyph="&#xE720;" />
+                                    Icon="Mic" />
                             </StackPanel>
                         </Grid>
 

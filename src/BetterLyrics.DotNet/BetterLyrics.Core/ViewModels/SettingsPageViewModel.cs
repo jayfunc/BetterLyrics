@@ -16,6 +16,7 @@ using CommunityToolkit.Mvvm.Messaging;
 using Microsoft.Extensions.Logging;
 using System.Collections.ObjectModel;
 
+using IconType = FluentIcons.Common.Icon;
 namespace BetterLyrics.Core.ViewModels;
 
 /// <summary>
@@ -67,37 +68,37 @@ public partial class SettingsPageViewModel : ObservableRecipient, ISingletonView
         NavItems.Add(new SettingsNavMenuItem
         {
             Label = _localizationService.GetLocalizedString("SettingsPageApp"),
-            Glyph = "\uECAA",
+            Icon = IconType.AppsSettings,
             Section = SettingsSection.App
         });
         NavItems.Add(new SettingsNavMenuItem
         {
             Label = _localizationService.GetLocalizedString("SettingsPageLyricsWindowMgr"),
-            Glyph = "\uE61F",
+            Icon = IconType.WindowMultiple,
             Section = SettingsSection.LyricsWindowMgr
         });
         NavItems.Add(new SettingsNavMenuItem
         {
             Label = _localizationService.GetLocalizedString("SettingsPageMediaLib"),
-            Glyph = "\uE8B7",
+            Icon = IconType.Folder,
             Section = SettingsSection.MediaLib
         });
         NavItems.Add(new SettingsNavMenuItem
         {
             Label = _localizationService.GetLocalizedString("SettingsPagePlaybackLib"),
-            Glyph = "\uEA69",
+            Icon = IconType.FilmstripMusicNote2,
             Section = SettingsSection.PlaybackLib
         });
         NavItems.Add(new SettingsNavMenuItem
         {
             Label = _localizationService.GetLocalizedString("SettingsPagePlugins"),
-            Glyph = "\uE74C",
+            Icon = IconType.Apps,
             Section = SettingsSection.Plugins
         });
         NavItems.Add(new SettingsNavMenuItem
         {
             Label = _localizationService.GetLocalizedString("SettingsPageAbout"),
-            Glyph = "\uE946",
+            Icon = IconType.Info,
             Section = SettingsSection.About
         });
         SelectedNavItem = NavItems[0];

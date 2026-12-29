@@ -225,6 +225,20 @@
       "project": "https://github.com/robinrodricks/FluentFTP"
     },
     {
+      "id": "FluentIcons.Common",
+      "version": "2.1.345",
+      "license": "MIT",
+      "copyright": "Authors: davidxuang",
+      "project": ""
+    },
+    {
+      "id": "FluentIcons.WinUI",
+      "version": "2.2.345",
+      "license": "MIT",
+      "copyright": "Authors: davidxuang",
+      "project": ""
+    },
+    {
       "id": "H.GeneratedIcons.System.Drawing",
       "version": "2.4.1",
       "license": "MIT",

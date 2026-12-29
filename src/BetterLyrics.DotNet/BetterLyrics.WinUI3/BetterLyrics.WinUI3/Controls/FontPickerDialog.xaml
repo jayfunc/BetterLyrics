@@ -13,7 +13,9 @@
     DefaultButton="Primary"
     PrimaryButtonClick="ContentDialog_PrimaryButtonClick"
     Style="{StaticResource DefaultContentDialogStyle}"
-    mc:Ignorable="d">
+    mc:Ignorable="d"
+    xmlns:ic="using:FluentIcons.WinUI"
+    xmlns:icx="using:FluentIcons.WinUI.Markup">
 
     <ContentDialog.Resources>
         <SolidColorBrush x:Key="TextControlBorderBrush" Color="{ThemeResource ControlStrokeColorSecondary}" />
@@ -157,9 +159,7 @@
                                         <Button
                                             Padding="6"
                                             Click="RemoveFont_Click"
-                                            Content="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons},
-                                                                  FontSize=16,
-                                                                  Glyph=&#xE738;}" />
+                                            Content="{icx:FluentIcon Icon=Subtract, FontSize=20}" />
                                     </Grid>
                                 </Grid>
                             </Grid>
@@ -174,13 +174,12 @@
                                     <ColumnDefinition Width="Auto" />
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
-                                <FontIcon
+                                <ic:FluentIcon
                                     Margin="9,2,10,0"
                                     VerticalAlignment="Top"
-                                    FontFamily="{StaticResource SegoeFluentIcons}"
-                                    FontSize="12"
+                                    FontSize="15"
                                     Foreground="{ThemeResource SystemFillColorCautionBrush}"
-                                    Glyph="&#xE946;" />
+                                    Icon="Info" />
                                 <TextBlock
                                     x:Uid="FontPickerDialogFontNotFound"
                                     Grid.Column="1"

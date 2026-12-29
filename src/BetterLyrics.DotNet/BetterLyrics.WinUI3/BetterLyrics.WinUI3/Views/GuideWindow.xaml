@@ -10,7 +10,8 @@
     xmlns:local="using:BetterLyrics.WinUI3.Views"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     Title="GuideWindow"
-    mc:Ignorable="d">
+    mc:Ignorable="d"
+    xmlns:ic="using:FluentIcons.WinUI">
 
     <Grid x:Name="RootGrid">
         <Grid.Resources>
@@ -119,11 +120,10 @@
                                         CornerRadius="8"
                                         Background="#33FFFFFF">
                                         <Grid>
-                                            <FontIcon
-                                                FontFamily="{StaticResource SegoeFluentIcons}"
-                                                FontSize="14"
+                                            <ic:FluentIcon
+                                                FontSize="18"
                                                 Foreground="White"
-                                                Glyph="&#xE8D6;" />
+                                                Icon="MusicNote2" />
                                         </Grid>
                                     </Border>
                                     <StackPanel VerticalAlignment="Center" Spacing="5">
@@ -272,11 +272,10 @@
                                             <TranslateTransform x:Name="S1AlbumArtTransform" />
                                         </Border.RenderTransform>
                                         <Grid>
-                                            <FontIcon
-                                                FontFamily="{StaticResource SegoeFluentIcons}"
-                                                FontSize="20"
+                                            <ic:FluentIcon
+                                                FontSize="25"
                                                 Foreground="White"
-                                                Glyph="&#xE8D6;" />
+                                                Icon="MusicNote2" />
                                         </Grid>
                                     </Border>
                                 </Grid>
@@ -398,11 +397,10 @@
                                                     <ColumnDefinition Width="Auto" />
                                                     <ColumnDefinition Width="*" />
                                                 </Grid.ColumnDefinitions>
-                                                <FontIcon
-                                                    FontFamily="{StaticResource SegoeFluentIcons}"
+                                                <ic:FluentIcon
                                                     VerticalAlignment="Center"
-                                                    FontSize="14"
-                                                    Glyph="&#xE8AB;" />
+                                                    FontSize="18"
+                                                    Icon="ArrowSwap" />
                                                 <TextBlock
                                                     x:Uid="SystemTraySwitch"
                                                     Grid.Column="1"
@@ -420,11 +418,10 @@
                                                     <ColumnDefinition Width="Auto" />
                                                     <ColumnDefinition Width="*" />
                                                 </Grid.ColumnDefinitions>
-                                                <FontIcon
-                                                    FontFamily="{StaticResource SegoeFluentIcons}"
+                                                <ic:FluentIcon
                                                     VerticalAlignment="Center"
-                                                    FontSize="14"
-                                                    Glyph="&#xED1E;" />
+                                                    FontSize="18"
+                                                    Icon="Subtitles" />
                                                 <TextBlock
                                                     x:Uid="SystemTraySearch"
                                                     Grid.Column="1"
@@ -442,11 +439,10 @@
                                                     <ColumnDefinition Width="Auto" />
                                                     <ColumnDefinition Width="*" />
                                                 </Grid.ColumnDefinitions>
-                                                <FontIcon
-                                                    FontFamily="{StaticResource SegoeFluentIcons}"
+                                                <ic:FluentIcon
                                                     VerticalAlignment="Center"
-                                                    FontSize="14"
-                                                    Glyph="&#xE8F1;" />
+                                                    FontSize="18"
+                                                    Icon="Library" />
                                                 <TextBlock
                                                     x:Uid="SystemTrayMusicGallery"
                                                     Grid.Column="1"
@@ -464,11 +460,10 @@
                                                     <ColumnDefinition Width="Auto" />
                                                     <ColumnDefinition Width="*" />
                                                 </Grid.ColumnDefinitions>
-                                                <FontIcon
-                                                    FontFamily="{StaticResource SegoeFluentIcons}"
+                                                <ic:FluentIcon
                                                     VerticalAlignment="Center"
-                                                    FontSize="14"
-                                                    Glyph="&#xE9D2;" />
+                                                    FontSize="18"
+                                                    Icon="DataArea" />
                                                 <TextBlock
                                                     x:Uid="SystemTrayStats"
                                                     Grid.Column="1"
@@ -486,11 +481,10 @@
                                                     <ColumnDefinition Width="Auto" />
                                                     <ColumnDefinition Width="*" />
                                                 </Grid.ColumnDefinitions>
-                                                <FontIcon
-                                                    FontFamily="{StaticResource SegoeFluentIcons}"
+                                                <ic:FluentIcon
                                                     VerticalAlignment="Center"
-                                                    FontSize="14"
-                                                    Glyph="&#xE70B;" />
+                                                    FontSize="18"
+                                                    Icon="Note" />
                                                 <TextBlock
                                                     x:Uid="LyricsPageLyricsCard"
                                                     Grid.Column="1"
@@ -508,11 +502,10 @@
                                                     <ColumnDefinition Width="Auto" />
                                                     <ColumnDefinition Width="*" />
                                                 </Grid.ColumnDefinitions>
-                                                <FontIcon
-                                                    FontFamily="{StaticResource SegoeFluentIcons}"
+                                                <ic:FluentIcon
                                                     VerticalAlignment="Center"
-                                                    FontSize="14"
-                                                    Glyph="&#xE713;" />
+                                                    FontSize="18"
+                                                    Icon="Settings" />
                                                 <TextBlock
                                                     x:Uid="SystemTraySettings"
                                                     Grid.Column="1"
@@ -638,12 +631,11 @@
                                                             <ColumnDefinition Width="Auto" />
                                                             <ColumnDefinition Width="*" />
                                                         </Grid.ColumnDefinitions>
-                                                        <FontIcon
-                                                            FontFamily="{StaticResource SegoeFluentIcons}"
+                                                        <ic:FluentIcon
                                                             VerticalAlignment="Center"
-                                                            FontSize="11"
+                                                            FontSize="14"
                                                             Foreground="#99FFFFFF"
-                                                            Glyph="&#xED1E;" />
+                                                            Icon="Subtitles" />
                                                         <Border
                                                             Grid.Column="1"
                                                             Width="110"
@@ -665,11 +657,10 @@
                                                         Background="#33FFFFFF"
                                                         CornerRadius="5">
                                                         <Grid>
-                                                            <FontIcon
-                                                                FontFamily="{StaticResource SegoeFluentIcons}"
-                                                                FontSize="9"
+                                                            <ic:FluentIcon
+                                                                FontSize="11"
                                                                 Foreground="White"
-                                                                Glyph="&#xE8D6;" />
+                                                                Icon="MusicNote2" />
                                                         </Grid>
                                                     </Border>
                                                     <StackPanel
@@ -701,11 +692,10 @@
                                                         Background="{ThemeResource AccentFillColorDefaultBrush}"
                                                         CornerRadius="5">
                                                         <Grid>
-                                                            <FontIcon
-                                                                FontFamily="{StaticResource SegoeFluentIcons}"
-                                                                FontSize="9"
+                                                            <ic:FluentIcon
+                                                                FontSize="11"
                                                                 Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}"
-                                                                Glyph="&#xE8D6;" />
+                                                                Icon="MusicNote2" />
                                                         </Grid>
                                                     </Border>
                                                     <StackPanel
@@ -748,11 +738,10 @@
                                                     Background="#26FFFFFF"
                                                     CornerRadius="8">
                                                     <Grid>
-                                                        <FontIcon
-                                                            FontFamily="{StaticResource SegoeFluentIcons}"
-                                                            FontSize="13"
+                                                        <ic:FluentIcon
+                                                            FontSize="16"
                                                             Foreground="#99FFFFFF"
-                                                            Glyph="&#xE8D6;" />
+                                                            Icon="MusicNote2" />
                                                     </Grid>
                                                 </Border>
                                                 <Border
@@ -761,11 +750,10 @@
                                                     Background="{ThemeResource AccentFillColorDefaultBrush}"
                                                     CornerRadius="8">
                                                     <Grid>
-                                                        <FontIcon
-                                                            FontFamily="{StaticResource SegoeFluentIcons}"
-                                                            FontSize="13"
+                                                        <ic:FluentIcon
+                                                            FontSize="16"
                                                             Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}"
-                                                            Glyph="&#xE8F1;" />
+                                                            Icon="Library" />
                                                     </Grid>
                                                 </Border>
                                                 <Border
@@ -774,11 +762,10 @@
                                                     Background="#26FFFFFF"
                                                     CornerRadius="8">
                                                     <Grid>
-                                                        <FontIcon
-                                                            FontFamily="{StaticResource SegoeFluentIcons}"
-                                                            FontSize="13"
+                                                        <ic:FluentIcon
+                                                            FontSize="16"
                                                             Foreground="#99FFFFFF"
-                                                            Glyph="&#xE8D6;" />
+                                                            Icon="MusicNote2" />
                                                     </Grid>
                                                 </Border>
                                                 <Border
@@ -787,11 +774,10 @@
                                                     Background="#1AFFFFFF"
                                                     CornerRadius="8">
                                                     <Grid>
-                                                        <FontIcon
-                                                            FontFamily="{StaticResource SegoeFluentIcons}"
-                                                            FontSize="13"
+                                                        <ic:FluentIcon
+                                                            FontSize="16"
                                                             Foreground="#77FFFFFF"
-                                                            Glyph="&#xE8D6;" />
+                                                            Icon="MusicNote2" />
                                                     </Grid>
                                                 </Border>
                                                 <Border
@@ -800,11 +786,10 @@
                                                     Background="#26FFFFFF"
                                                     CornerRadius="8">
                                                     <Grid>
-                                                        <FontIcon
-                                                            FontFamily="{StaticResource SegoeFluentIcons}"
-                                                            FontSize="13"
+                                                        <ic:FluentIcon
+                                                            FontSize="16"
                                                             Foreground="#99FFFFFF"
-                                                            Glyph="&#xE8D6;" />
+                                                            Icon="MusicNote2" />
                                                     </Grid>
                                                 </Border>
                                                 <Border
@@ -813,11 +798,10 @@
                                                     Background="#1AFFFFFF"
                                                     CornerRadius="8">
                                                     <Grid>
-                                                        <FontIcon
-                                                            FontFamily="{StaticResource SegoeFluentIcons}"
-                                                            FontSize="13"
+                                                        <ic:FluentIcon
+                                                            FontSize="16"
                                                             Foreground="#77FFFFFF"
-                                                            Glyph="&#xE8D6;" />
+                                                            Icon="MusicNote2" />
                                                     </Grid>
                                                 </Border>
                                             </Grid>
@@ -952,11 +936,10 @@
                                                             Background="#4DFFFFFF"
                                                             CornerRadius="6">
                                                             <Grid>
-                                                                <FontIcon
-                                                                    FontFamily="{StaticResource SegoeFluentIcons}"
-                                                                    FontSize="11"
+                                                                <ic:FluentIcon
+                                                                    FontSize="14"
                                                                     Foreground="White"
-                                                                    Glyph="&#xE8D6;" />
+                                                                    Icon="MusicNote2" />
                                                             </Grid>
                                                         </Border>
                                                         <StackPanel
@@ -1002,11 +985,10 @@
                                                             Background="#33FFFFFF"
                                                             CornerRadius="6">
                                                             <Grid>
-                                                                <FontIcon
-                                                                    FontFamily="{StaticResource SegoeFluentIcons}"
-                                                                    FontSize="11"
+                                                                <ic:FluentIcon
+                                                                    FontSize="14"
                                                                     Foreground="White"
-                                                                    Glyph="&#xE790;" />
+                                                                    Icon="Color" />
                                                             </Grid>
                                                         </Border>
                                                         <Border
@@ -1051,11 +1033,10 @@
                                                             Background="#33FFFFFF"
                                                             CornerRadius="6">
                                                             <Grid>
-                                                                <FontIcon
-                                                                    FontFamily="{StaticResource SegoeFluentIcons}"
-                                                                    FontSize="11"
+                                                                <ic:FluentIcon
+                                                                    FontSize="14"
                                                                     Foreground="White"
-                                                                    Glyph="&#xE8D2;" />
+                                                                    Icon="TextFont" />
                                                             </Grid>
                                                         </Border>
                                                         <Border
@@ -1144,25 +1125,23 @@
                                                     Width="18"
                                                     Height="18"
                                                     VerticalAlignment="Center">
-                                                    <FontIcon
+                                                    <ic:FluentIcon
                                                         HorizontalAlignment="Center"
                                                         VerticalAlignment="Center"
-                                                        FontFamily="{StaticResource SegoeFluentIcons}"
-                                                        FontSize="14"
+                                                        FontSize="18"
                                                         Foreground="#CCFFFFFF"
-                                                        Glyph="&#xE701;" />
+                                                        Icon="WiFi1" />
                                                 </Grid>
                                                 <Grid
                                                     Width="18"
                                                     Height="18"
                                                     VerticalAlignment="Center">
-                                                    <FontIcon
+                                                    <ic:FluentIcon
                                                         HorizontalAlignment="Center"
                                                         VerticalAlignment="Center"
-                                                        FontFamily="{StaticResource SegoeFluentIcons}"
-                                                        FontSize="14"
+                                                        FontSize="18"
                                                         Foreground="#CCFFFFFF"
-                                                        Glyph="&#xE767;" />
+                                                        Icon="Speaker2" />
                                                 </Grid>
                                             </StackPanel>
                                         </Grid>
@@ -1372,7 +1351,7 @@
                                                             <StackPanel VerticalAlignment="Center" Spacing="4">
                                                                 <Border Width="44" Height="44" HorizontalAlignment="Left" Background="#4DFFFFFF" CornerRadius="9">
                                                         <Grid>
-                                                            <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" FontSize="18" Foreground="#FFFFFF" Glyph="&#xE8D6;" />
+                                                            <ic:FluentIcon FontSize="22" Foreground="#FFFFFF" Icon="MusicNote2" />
                                                         </Grid>
                                                     </Border>
                                                                 <Border Width="36" Height="5" HorizontalAlignment="Left" Background="#F0FFFFFF" CornerRadius="2.5" />
@@ -1388,9 +1367,9 @@
                                                         </Grid>
                                                         <StackPanel Grid.Row="1" Spacing="3">
                                                             <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="10">
-        <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" FontSize="8" Foreground="#CCFFFFFF" Glyph="&#xE622;" />
-        <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" FontSize="8" Foreground="#CCFFFFFF" Glyph="&#xF8AE;" />
-        <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" FontSize="8" Foreground="#CCFFFFFF" Glyph="&#xE623;" />
+        <ic:FluentIcon FontSize="10" Foreground="#CCFFFFFF" Icon="Previous" IconVariant="Filled" />
+        <ic:FluentIcon FontSize="10" Foreground="#CCFFFFFF" Icon="Pause" IconVariant="Filled" />
+        <ic:FluentIcon FontSize="10" Foreground="#CCFFFFFF" Icon="Next" IconVariant="Filled" />
     </StackPanel>
                                                             <Border Height="2" Background="#33FFFFFF" CornerRadius="1">
         <Border Width="86" Height="2" HorizontalAlignment="Left" Background="{ThemeResource AccentFillColorDefaultBrush}" CornerRadius="1" />
@@ -1432,7 +1411,7 @@
                                                             </Grid.ColumnDefinitions>
                                                             <Border Width="24" Height="24" HorizontalAlignment="Left" Background="#4DFFFFFF" CornerRadius="6">
                                                         <Grid>
-                                                            <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" FontSize="11" Foreground="#FFFFFF" Glyph="&#xE8D6;" />
+                                                            <ic:FluentIcon FontSize="14" Foreground="#FFFFFF" Icon="MusicNote2" />
                                                         </Grid>
                                                     </Border>
                                                             <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="3">
@@ -1450,9 +1429,9 @@
                                                         </StackPanel>
                                                         <StackPanel Grid.Row="2" Spacing="3">
                                                             <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="8">
-        <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" FontSize="7" Foreground="#CCFFFFFF" Glyph="&#xE622;" />
-        <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" FontSize="7" Foreground="#CCFFFFFF" Glyph="&#xF8AE;" />
-        <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" FontSize="7" Foreground="#CCFFFFFF" Glyph="&#xE623;" />
+        <ic:FluentIcon FontSize="9" Foreground="#CCFFFFFF" Icon="Previous" IconVariant="Filled" />
+        <ic:FluentIcon FontSize="9" Foreground="#CCFFFFFF" Icon="Pause" IconVariant="Filled" />
+        <ic:FluentIcon FontSize="9" Foreground="#CCFFFFFF" Icon="Next" IconVariant="Filled" />
     </StackPanel>
                                                             <Border Height="2" Background="#33FFFFFF" CornerRadius="1">
         <Border Width="36" Height="2" HorizontalAlignment="Left" Background="{ThemeResource AccentFillColorDefaultBrush}" CornerRadius="1" />
@@ -1481,7 +1460,7 @@
                                                     <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="9">
                                                         <Border Width="40" Height="40" HorizontalAlignment="Left" Background="#4DFFFFFF" CornerRadius="9">
                                                         <Grid>
-                                                            <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" FontSize="16" Foreground="#FFFFFF" Glyph="&#xE8D6;" />
+                                                            <ic:FluentIcon FontSize="20" Foreground="#FFFFFF" Icon="MusicNote2" />
                                                         </Grid>
                                                     </Border>
                                                         <StackPanel VerticalAlignment="Center" Spacing="4">
@@ -1498,9 +1477,9 @@
                                                     </StackPanel>
                                                     <StackPanel Grid.Row="2" Spacing="4">
                                                         <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="12">
-        <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" FontSize="9" Foreground="#CCFFFFFF" Glyph="&#xE622;" />
-        <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" FontSize="9" Foreground="#CCFFFFFF" Glyph="&#xF8AE;" />
-        <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" FontSize="9" Foreground="#CCFFFFFF" Glyph="&#xE623;" />
+        <ic:FluentIcon FontSize="11" Foreground="#CCFFFFFF" Icon="Previous" IconVariant="Filled" />
+        <ic:FluentIcon FontSize="11" Foreground="#CCFFFFFF" Icon="Pause" IconVariant="Filled" />
+        <ic:FluentIcon FontSize="11" Foreground="#CCFFFFFF" Icon="Next" IconVariant="Filled" />
     </StackPanel>
                                                         <Border Height="2" Background="#33FFFFFF" CornerRadius="1">
         <Border Width="130" Height="2" HorizontalAlignment="Left" Background="{ThemeResource AccentFillColorDefaultBrush}" CornerRadius="1" />
@@ -1546,9 +1525,9 @@
                                                 <StackPanel VerticalAlignment="Center" Spacing="3">
                                                     <Border Width="140" Height="7" HorizontalAlignment="Center" Background="{ThemeResource AccentFillColorDefaultBrush}" CornerRadius="3.5" />
                                                     <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="9">
-        <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" FontSize="8" Foreground="#CCFFFFFF" Glyph="&#xE622;" />
-        <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" FontSize="8" Foreground="#CCFFFFFF" Glyph="&#xF8AE;" />
-        <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" FontSize="8" Foreground="#CCFFFFFF" Glyph="&#xE623;" />
+        <ic:FluentIcon FontSize="10" Foreground="#CCFFFFFF" Icon="Previous" IconVariant="Filled" />
+        <ic:FluentIcon FontSize="10" Foreground="#CCFFFFFF" Icon="Pause" IconVariant="Filled" />
+        <ic:FluentIcon FontSize="10" Foreground="#CCFFFFFF" Icon="Next" IconVariant="Filled" />
     </StackPanel>
                                                     <Border Margin="10,0" Height="2" Background="#33FFFFFF" CornerRadius="1">
                                                         <Border Width="120" Height="2" HorizontalAlignment="Left" Background="{ThemeResource AccentFillColorDefaultBrush}" CornerRadius="1" />
@@ -1581,7 +1560,7 @@
                                                         </Grid.ColumnDefinitions>
                                                         <Border Width="24" Height="24" HorizontalAlignment="Left" Background="#4DFFFFFF" CornerRadius="6">
                                                         <Grid>
-                                                            <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" FontSize="11" Foreground="#FFFFFF" Glyph="&#xE8D6;" />
+                                                            <ic:FluentIcon FontSize="14" Foreground="#FFFFFF" Icon="MusicNote2" />
                                                         </Grid>
                                                     </Border>
                                                         <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="4">
@@ -1589,9 +1568,9 @@
                                                             <Border Width="76" Height="4" HorizontalAlignment="Left" Background="#5CFFFFFF" CornerRadius="2" />
                                                         </StackPanel>
                                                         <StackPanel Grid.Column="2" VerticalAlignment="Center" Orientation="Horizontal" Spacing="7">
-                                                            <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" FontSize="8" Foreground="#CCFFFFFF" Glyph="&#xE622;" />
-                                                            <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" FontSize="8" Foreground="#CCFFFFFF" Glyph="&#xF8AE;" />
-                                                            <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" FontSize="8" Foreground="#CCFFFFFF" Glyph="&#xE623;" />
+                                                            <ic:FluentIcon FontSize="10" Foreground="#CCFFFFFF" Icon="Previous" IconVariant="Filled" />
+                                                            <ic:FluentIcon FontSize="10" Foreground="#CCFFFFFF" Icon="Pause" IconVariant="Filled" />
+                                                            <ic:FluentIcon FontSize="10" Foreground="#CCFFFFFF" Icon="Next" IconVariant="Filled" />
                                                         </StackPanel>
                                                     </Grid>
                                                     <Border Grid.Row="1" Margin="10,0" Height="2" Background="#33FFFFFF" CornerRadius="1">
@@ -1620,7 +1599,7 @@
                                                     BorderThickness="1"
                                                     CornerRadius="7">
                                                     <Grid>
-                                                        <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" FontSize="12" Foreground="#FFFFFF" Glyph="&#xE7F4;" />
+                                                        <ic:FluentIcon FontSize="15" Foreground="#FFFFFF" Icon="Desktop" />
                                                     </Grid>
                                                 </Border>
                                             </Grid>
@@ -1654,7 +1633,7 @@
                                                 <ColumnDefinition Width="Auto" />
                                                 <ColumnDefinition Width="*" />
                                             </Grid.ColumnDefinitions>
-                                            <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" VerticalAlignment="Center" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Glyph="&#xE8AB;" />
+                                            <ic:FluentIcon VerticalAlignment="Center" FontSize="15" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Icon="ArrowSwap" />
                                             <TextBlock x:Uid="SettingsPageStandardMode" Grid.Column="1" VerticalAlignment="Center" FontSize="12" LineHeight="14" MaxLines="2" TextTrimming="CharacterEllipsis" TextWrapping="Wrap" />
                                         </Grid>
                                         <Grid x:Name="S3ChipFocus0" IsHitTestVisible="False" Opacity="0">
@@ -1673,7 +1652,7 @@
                                                 <ColumnDefinition Width="Auto" />
                                                 <ColumnDefinition Width="*" />
                                             </Grid.ColumnDefinitions>
-                                            <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" VerticalAlignment="Center" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Glyph="&#xE7F4;" />
+                                            <ic:FluentIcon VerticalAlignment="Center" FontSize="15" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Icon="Desktop" />
                                             <TextBlock x:Uid="SettingsPageNarrowMode" Grid.Column="1" VerticalAlignment="Center" FontSize="12" LineHeight="14" MaxLines="2" TextTrimming="CharacterEllipsis" TextWrapping="Wrap" />
                                         </Grid>
                                         <Grid x:Name="S3ChipFocus1" IsHitTestVisible="False" Opacity="0">
@@ -1692,7 +1671,7 @@
                                                 <ColumnDefinition Width="Auto" />
                                                 <ColumnDefinition Width="*" />
                                             </Grid.ColumnDefinitions>
-                                            <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" VerticalAlignment="Center" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Glyph="&#xE740;" />
+                                            <ic:FluentIcon VerticalAlignment="Center" FontSize="15" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Icon="ArrowMaximizeTopLeftBottomRight" />
                                             <TextBlock x:Uid="SettingsPageFullscreenMode" Grid.Column="1" VerticalAlignment="Center" FontSize="12" LineHeight="14" MaxLines="2" TextTrimming="CharacterEllipsis" TextWrapping="Wrap" />
                                         </Grid>
                                         <Grid x:Name="S3ChipFocus2" IsHitTestVisible="False" Opacity="0">
@@ -1711,7 +1690,7 @@
                                                 <ColumnDefinition Width="Auto" />
                                                 <ColumnDefinition Width="*" />
                                             </Grid.ColumnDefinitions>
-                                            <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" VerticalAlignment="Center" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Glyph="&#xE7F4;" />
+                                            <ic:FluentIcon VerticalAlignment="Center" FontSize="15" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Icon="Desktop" />
                                             <TextBlock x:Uid="SettingsPageDesktopMode" Grid.Column="1" VerticalAlignment="Center" FontSize="12" LineHeight="14" MaxLines="2" TextTrimming="CharacterEllipsis" TextWrapping="Wrap" />
                                         </Grid>
                                         <Grid x:Name="S3ChipFocus3" IsHitTestVisible="False" Opacity="0">
@@ -1730,7 +1709,7 @@
                                                 <ColumnDefinition Width="Auto" />
                                                 <ColumnDefinition Width="*" />
                                             </Grid.ColumnDefinitions>
-                                            <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" VerticalAlignment="Center" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Glyph="&#xE7F4;" />
+                                            <ic:FluentIcon VerticalAlignment="Center" FontSize="15" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Icon="Desktop" />
                                             <TextBlock x:Uid="SettingsPageDockedMode" Grid.Column="1" VerticalAlignment="Center" FontSize="12" LineHeight="14" MaxLines="2" TextTrimming="CharacterEllipsis" TextWrapping="Wrap" />
                                         </Grid>
                                         <Grid x:Name="S3ChipFocus4" IsHitTestVisible="False" Opacity="0">
@@ -1749,7 +1728,7 @@
                                                 <ColumnDefinition Width="Auto" />
                                                 <ColumnDefinition Width="*" />
                                             </Grid.ColumnDefinitions>
-                                            <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" VerticalAlignment="Center" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Glyph="&#xE7F4;" />
+                                            <ic:FluentIcon VerticalAlignment="Center" FontSize="15" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Icon="Desktop" />
                                             <TextBlock x:Uid="SettingsPageTaskbarMode" Grid.Column="1" VerticalAlignment="Center" FontSize="12" LineHeight="14" MaxLines="2" TextTrimming="CharacterEllipsis" TextWrapping="Wrap" />
                                         </Grid>
                                         <Grid x:Name="S3ChipFocus5" IsHitTestVisible="False" Opacity="0">
@@ -1768,7 +1747,7 @@
                                                 <ColumnDefinition Width="Auto" />
                                                 <ColumnDefinition Width="*" />
                                             </Grid.ColumnDefinitions>
-                                            <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" VerticalAlignment="Center" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Glyph="&#xE7F4;" />
+                                            <ic:FluentIcon VerticalAlignment="Center" FontSize="15" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Icon="Desktop" />
                                             <TextBlock x:Uid="SettingsPageWallpaperMode" Grid.Column="1" VerticalAlignment="Center" FontSize="12" LineHeight="14" MaxLines="2" TextTrimming="CharacterEllipsis" TextWrapping="Wrap" />
                                         </Grid>
                                         <Grid x:Name="S3ChipFocus6" IsHitTestVisible="False" Opacity="0">
@@ -1888,12 +1867,11 @@
                                             <ColumnDefinition Width="Auto" />
                                             <ColumnDefinition Width="*" />
                                         </Grid.ColumnDefinitions>
-                                        <FontIcon
-                                            FontFamily="{StaticResource SegoeFluentIcons}"
+                                        <ic:FluentIcon
                                             VerticalAlignment="Center"
-                                            FontSize="14"
+                                            FontSize="18"
                                             Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                            Glyph="&#xE8D6;" />
+                                            Icon="MusicNote2" />
                                         <TextBlock
                                             x:Uid="GuideIllustrationPlaybackSources"
                                             Grid.Column="1"
@@ -1926,12 +1904,11 @@
                                             <ColumnDefinition Width="Auto" />
                                             <ColumnDefinition Width="*" />
                                         </Grid.ColumnDefinitions>
-                                        <FontIcon
-                                            FontFamily="{StaticResource SegoeFluentIcons}"
+                                        <ic:FluentIcon
                                             VerticalAlignment="Center"
-                                            FontSize="14"
+                                            FontSize="18"
                                             Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                            Glyph="&#xE8B7;" />
+                                            Icon="Folder" />
                                         <TextBlock
                                             x:Uid="GuideIllustrationMediaLibrary"
                                             Grid.Column="1"
@@ -1959,18 +1936,17 @@
                                 Width="24"
                                 Height="16"
                                 HorizontalAlignment="Center">
-                                <FontIcon
+                                <ic:FluentIcon
                                     x:Name="S4Arrow1"
                                     HorizontalAlignment="Center"
                                     VerticalAlignment="Center"
-                                    FontFamily="{StaticResource SegoeFluentIcons}"
-                                    FontSize="12"
+                                    FontSize="15"
                                     Foreground="{ThemeResource TextFillColorTertiaryBrush}"
-                                    Glyph="&#xE70D;">
-                                    <FontIcon.RenderTransform>
+                                    Icon="ChevronDown">
+                                    <ic:FluentIcon.RenderTransform>
                                         <TranslateTransform x:Name="S4Arrow1Transform" />
-                                    </FontIcon.RenderTransform>
-                                </FontIcon>
+                                    </ic:FluentIcon.RenderTransform>
+                                </ic:FluentIcon>
                                 <Ellipse
                                     x:Name="S4Pulse1"
                                     Width="4"
@@ -2071,18 +2047,17 @@
                                 Width="24"
                                 Height="16"
                                 HorizontalAlignment="Center">
-                                <FontIcon
+                                <ic:FluentIcon
                                     x:Name="S4Arrow2"
                                     HorizontalAlignment="Center"
                                     VerticalAlignment="Center"
-                                    FontFamily="{StaticResource SegoeFluentIcons}"
-                                    FontSize="12"
+                                    FontSize="15"
                                     Foreground="{ThemeResource TextFillColorTertiaryBrush}"
-                                    Glyph="&#xE70D;">
-                                    <FontIcon.RenderTransform>
+                                    Icon="ChevronDown">
+                                    <ic:FluentIcon.RenderTransform>
                                         <TranslateTransform x:Name="S4Arrow2Transform" />
-                                    </FontIcon.RenderTransform>
-                                </FontIcon>
+                                    </ic:FluentIcon.RenderTransform>
+                                </ic:FluentIcon>
                                 <Ellipse
                                     x:Name="S4Pulse2"
                                     Width="4"
@@ -2276,7 +2251,7 @@
                                                     <Grid Padding="18">
                                                         <Border Width="52" Height="52" HorizontalAlignment="Left" VerticalAlignment="Top" Background="#4DFFFFFF" CornerRadius="10">
                                                             <Grid>
-                                                                <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" FontSize="20" Foreground="White" Glyph="&#xE8D6;" />
+                                                                <ic:FluentIcon FontSize="25" Foreground="White" Icon="MusicNote2" />
                                                             </Grid>
                                                         </Border>
                                                         <StackPanel Margin="0,26,0,0" VerticalAlignment="Center" Spacing="8">
@@ -2340,7 +2315,7 @@
                                                 </StackPanel>
                                                 <Border Width="30" Height="30" Margin="0,18,18,0" HorizontalAlignment="Right" VerticalAlignment="Top" Background="#22FFFFFF" BorderBrush="#33FFFFFF" BorderThickness="1" CornerRadius="8">
                                                     <Grid>
-                                                        <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" FontSize="13" Foreground="White" Glyph="&#xF2B7;" />
+                                                        <ic:FluentIcon FontSize="16" Foreground="White" Icon="LocalLanguage" />
                                                     </Grid>
                                                 </Border>
                                             </Grid>
@@ -2454,7 +2429,7 @@
                                             <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="7">
                                                 <Border Width="36" Height="36" Background="#33FFFFFF" CornerRadius="9">
                                                     <Grid>
-                                                        <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" FontSize="15" Foreground="White" Glyph="&#xE74C;" />
+                                                        <ic:FluentIcon FontSize="19" Foreground="White" Icon="Apps" />
                                                     </Grid>
                                                 </Border>
                                                 <Border Width="48" Height="5" Background="#44FFFFFF" CornerRadius="2.5" />
@@ -2464,7 +2439,7 @@
                                             <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="7">
                                                 <Border Width="36" Height="36" Background="#33FFFFFF" CornerRadius="9">
                                                     <Grid>
-                                                        <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" FontSize="15" Foreground="White" Glyph="&#xE8D6;" />
+                                                        <ic:FluentIcon FontSize="19" Foreground="White" Icon="MusicNote2" />
                                                     </Grid>
                                                 </Border>
                                                 <Border Width="48" Height="5" Background="#44FFFFFF" CornerRadius="2.5" />
@@ -2474,7 +2449,7 @@
                                             <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="7">
                                                 <Border Width="36" Height="36" Background="#33FFFFFF" CornerRadius="9">
                                                     <Grid>
-                                                        <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" FontSize="15" Foreground="White" Glyph="&#xF2B7;" />
+                                                        <ic:FluentIcon FontSize="19" Foreground="White" Icon="LocalLanguage" />
                                                     </Grid>
                                                 </Border>
                                                 <Border Width="48" Height="5" Background="#44FFFFFF" CornerRadius="2.5" />
@@ -2484,7 +2459,7 @@
                                             <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="7">
                                                 <Border Width="36" Height="36" Background="#33FFFFFF" CornerRadius="9">
                                                     <Grid>
-                                                        <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" FontSize="15" Foreground="White" Glyph="&#xE70B;" />
+                                                        <ic:FluentIcon FontSize="19" Foreground="White" Icon="Note" />
                                                     </Grid>
                                                 </Border>
                                                 <Border Width="48" Height="5" Background="#44FFFFFF" CornerRadius="2.5" />
@@ -2519,7 +2494,7 @@
                                                 <ColumnDefinition Width="Auto" />
                                                 <ColumnDefinition Width="*" />
                                             </Grid.ColumnDefinitions>
-                                            <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" VerticalAlignment="Center" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Glyph="&#xE70B;" />
+                                            <ic:FluentIcon VerticalAlignment="Center" FontSize="15" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Icon="Note" />
                                             <TextBlock x:Uid="GuideFeatureLyricsCard" Grid.Column="1" VerticalAlignment="Center" FontSize="12" LineHeight="14" MaxLines="2" TextTrimming="CharacterEllipsis" TextWrapping="Wrap" />
                                         </Grid>
                                         <Grid x:Name="S5ChipFocus0" IsHitTestVisible="False" Opacity="0">
@@ -2538,7 +2513,7 @@
                                                 <ColumnDefinition Width="Auto" />
                                                 <ColumnDefinition Width="*" />
                                             </Grid.ColumnDefinitions>
-                                            <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" VerticalAlignment="Center" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Glyph="&#xE9D2;" />
+                                            <ic:FluentIcon VerticalAlignment="Center" FontSize="15" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Icon="DataArea" />
                                             <TextBlock x:Uid="GuideFeatureStats" Grid.Column="1" VerticalAlignment="Center" FontSize="12" LineHeight="14" MaxLines="2" TextTrimming="CharacterEllipsis" TextWrapping="Wrap" />
                                         </Grid>
                                         <Grid x:Name="S5ChipFocus1" IsHitTestVisible="False" Opacity="0">
@@ -2557,7 +2532,7 @@
                                                 <ColumnDefinition Width="Auto" />
                                                 <ColumnDefinition Width="*" />
                                             </Grid.ColumnDefinitions>
-                                            <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" VerticalAlignment="Center" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Glyph="&#xF2B7;" />
+                                            <ic:FluentIcon VerticalAlignment="Center" FontSize="15" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Icon="LocalLanguage" />
                                             <TextBlock x:Uid="GuideFeatureTranslation" Grid.Column="1" VerticalAlignment="Center" FontSize="12" LineHeight="14" MaxLines="2" TextTrimming="CharacterEllipsis" TextWrapping="Wrap" />
                                         </Grid>
                                         <Grid x:Name="S5ChipFocus2" IsHitTestVisible="False" Opacity="0">
@@ -2576,7 +2551,7 @@
                                                 <ColumnDefinition Width="Auto" />
                                                 <ColumnDefinition Width="*" />
                                             </Grid.ColumnDefinitions>
-                                            <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" VerticalAlignment="Center" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Glyph="&#xE890;" />
+                                            <ic:FluentIcon VerticalAlignment="Center" FontSize="15" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Icon="Eye" />
                                             <TextBlock x:Uid="GuideFeatureShortcut" Grid.Column="1" VerticalAlignment="Center" FontSize="12" LineHeight="14" MaxLines="2" TextTrimming="CharacterEllipsis" TextWrapping="Wrap" />
                                         </Grid>
                                         <Grid x:Name="S5ChipFocus3" IsHitTestVisible="False" Opacity="0">
@@ -2595,7 +2570,7 @@
                                                 <ColumnDefinition Width="Auto" />
                                                 <ColumnDefinition Width="*" />
                                             </Grid.ColumnDefinitions>
-                                            <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" VerticalAlignment="Center" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Glyph="&#xF61F;" />
+                                            <ic:FluentIcon VerticalAlignment="Center" FontSize="15" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Icon="DataBarVertical" />
                                             <TextBlock x:Uid="GuideFeatureSpectrum" Grid.Column="1" VerticalAlignment="Center" FontSize="12" LineHeight="14" MaxLines="2" TextTrimming="CharacterEllipsis" TextWrapping="Wrap" />
                                         </Grid>
                                         <Grid x:Name="S5ChipFocus4" IsHitTestVisible="False" Opacity="0">
@@ -2614,7 +2589,7 @@
                                                 <ColumnDefinition Width="Auto" />
                                                 <ColumnDefinition Width="*" />
                                             </Grid.ColumnDefinitions>
-                                            <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" VerticalAlignment="Center" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Glyph="&#xE74C;" />
+                                            <ic:FluentIcon VerticalAlignment="Center" FontSize="15" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Icon="Apps" />
                                             <TextBlock x:Uid="GuideFeaturePlugins" Grid.Column="1" VerticalAlignment="Center" FontSize="12" LineHeight="14" MaxLines="2" TextTrimming="CharacterEllipsis" TextWrapping="Wrap" />
                                         </Grid>
                                         <Grid x:Name="S5ChipFocus5" IsHitTestVisible="False" Opacity="0">

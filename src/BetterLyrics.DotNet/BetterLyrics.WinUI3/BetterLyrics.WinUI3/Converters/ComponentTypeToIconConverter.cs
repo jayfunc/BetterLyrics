@@ -2,6 +2,7 @@ using BetterLyrics.Core.Enums;
 using Microsoft.UI.Xaml.Data;
 using System;
 
+using FluentIcons.Common;
 namespace BetterLyrics.WinUI3.Converters;
 
 public partial class ComponentTypeToIconConverter : IValueConverter
@@ -11,16 +12,16 @@ public partial class ComponentTypeToIconConverter : IValueConverter
         if (value is ComponentType type)
             return type switch
             {
-                ComponentType.AlbumArt => "\uE93C",
-                ComponentType.SongTitle => "\uE8D2",
-                ComponentType.SongArtist => "\uE8D2",
-                ComponentType.SongAlbum => "\uE8D2",
-                ComponentType.Lyrics => "\uE8E3",
-                ComponentType.LyricsCard => "\uE7FB",
-                ComponentType.PlaybackControl => "\uE768",
-                _ => "\uE12B"
+                ComponentType.AlbumArt => Icon.Album,
+                ComponentType.SongTitle => Icon.TextFont,
+                ComponentType.SongArtist => Icon.TextFont,
+                ComponentType.SongAlbum => Icon.TextFont,
+                ComponentType.Lyrics => Icon.TextAlignCenter,
+                ComponentType.LyricsCard => Icon.Tablet,
+                ComponentType.PlaybackControl => Icon.Play,
+                _ => Icon.Globe
             };
-        return "\uE12B";
+        return Icon.Globe;
     }
 
     public object ConvertBack(object value, Type targetType, object parameter, string language)

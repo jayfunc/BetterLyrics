@@ -13,7 +13,8 @@
     xmlns:selectors="using:BetterLyrics.WinUI3.Selectors"
     xmlns:uc="using:BetterLyrics.WinUI3.Controls"
     xmlns:views="using:BetterLyrics.WinUI3.Views"
-    mc:Ignorable="d">
+    mc:Ignorable="d"
+    xmlns:ic="using:FluentIcons.WinUI">
 
     <Grid x:Name="RootGrid" SizeChanged="RootGrid_SizeChanged">
         <Grid.RowDefinitions>
@@ -55,11 +56,10 @@
                     <ToolTipService.ToolTip>
                         <ToolTip x:Name="SearchButtonToolTip" x:Uid="SettingsPageSearchButtonToolTip" />
                     </ToolTipService.ToolTip>
-                    <FontIcon
+                    <ic:FluentIcon
                         x:Name="SearchButtonIcon"
-                        FontFamily="{StaticResource SegoeFluentIcons}"
-                        FontSize="14"
-                        Glyph="&#xE721;" />
+                        FontSize="18"
+                        Icon="Search" />
                 </Button>
             </StackPanel>
             <AutoSuggestBox
@@ -136,7 +136,7 @@
                 <DataTemplate x:DataType="models:SettingsNavMenuItem">
                     <NavigationViewItem Content="{x:Bind Label}">
                         <NavigationViewItem.Icon>
-                            <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" Glyph="{x:Bind Glyph}" />
+                            <ic:FluentIcon FontSize="25" Icon="{x:Bind Icon}" />
                         </NavigationViewItem.Icon>
                     </NavigationViewItem>
                 </DataTemplate>
@@ -199,11 +199,10 @@
                             <ToolTipService.ToolTip>
                                 <TextBlock x:Uid="SettingsPageCopyDeepLink" />
                             </ToolTipService.ToolTip>
-                            <FontIcon
-                                FontFamily="{StaticResource SegoeFluentIcons}"
-                                FontSize="12"
+                            <ic:FluentIcon
+                                FontSize="15"
                                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                Glyph="&#xE62F;" />
+                                Icon="Image" />
                         </Button>
                         <BreadcrumbBar
                             x:Name="PathBreadcrumbBar"

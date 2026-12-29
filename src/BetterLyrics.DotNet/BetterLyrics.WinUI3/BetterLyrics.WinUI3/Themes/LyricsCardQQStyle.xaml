@@ -3,7 +3,8 @@
 <ResourceDictionary
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:uc="using:BetterLyrics.WinUI3.Controls">
+    xmlns:uc="using:BetterLyrics.WinUI3.Controls"
+    xmlns:ic="using:FluentIcons.WinUI">
 
     <Style x:Key="LyricsCardQQStyle" TargetType="uc:LyricsCard">
         <Setter Property="Template">
@@ -48,36 +49,30 @@
                                 VerticalAlignment="Center"
                                 Orientation="Horizontal"
                                 Spacing="16">
-                                <FontIcon
-                                    FontFamily="{StaticResource SegoeFluentIcons}"
-                                    FontSize="13"
+                                <ic:FluentIcon
+                                    FontSize="16"
                                     Foreground="#333333"
-                                    Glyph="&#xE717;" />
-                                <FontIcon
-                                    FontFamily="{StaticResource SegoeFluentIcons}"
-                                    FontSize="13"
+                                    Icon="Call" />
+                                <ic:FluentIcon
+                                    FontSize="16"
                                     Foreground="#333333"
-                                    Glyph="&#xE714;" />
-                                <FontIcon
-                                    FontFamily="{StaticResource SegoeFluentIcons}"
-                                    FontSize="13"
+                                    Icon="Video" />
+                                <ic:FluentIcon
+                                    FontSize="16"
                                     Foreground="#333333"
-                                    Glyph="&#xE72D;" />
-                                <FontIcon
-                                    FontFamily="{StaticResource SegoeFluentIcons}"
-                                    FontSize="13"
+                                    Icon="Share" />
+                                <ic:FluentIcon
+                                    FontSize="16"
                                     Foreground="#333333"
-                                    Glyph="&#xE975;" />
-                                <FontIcon
-                                    FontFamily="{StaticResource SegoeFluentIcons}"
-                                    FontSize="13"
+                                    Icon="PhoneDesktop" />
+                                <ic:FluentIcon
+                                    FontSize="16"
                                     Foreground="#333333"
-                                    Glyph="&#xE8F2;" />
-                                <FontIcon
-                                    FontFamily="{StaticResource SegoeFluentIcons}"
-                                    FontSize="13"
+                                    Icon="ChatMultiple" />
+                                <ic:FluentIcon
+                                    FontSize="16"
                                     Foreground="#333333"
-                                    Glyph="&#xE712;" />
+                                    Icon="MoreHorizontal" />
                             </StackPanel>
                         </Grid>
 
@@ -154,11 +149,10 @@
                                                 Background="#F0F0F0" />
 
                                             <StackPanel Orientation="Horizontal" Spacing="4">
-                                                <FontIcon
-                                                    FontFamily="{StaticResource SegoeFluentIcons}"
-                                                    FontSize="10"
+                                                <ic:FluentIcon
+                                                    FontSize="12"
                                                     Foreground="#A0A0A0"
-                                                    Glyph="&#xE8D6;" />
+                                                    Icon="MusicNote2" />
                                                 <TextBlock
                                                     FontSize="10"
                                                     Foreground="#A0A0A0"
@@ -248,41 +242,34 @@
                                 Padding="16,10"
                                 Orientation="Horizontal"
                                 Spacing="16">
-                                <FontIcon
-                                    FontFamily="{StaticResource SegoeFluentIcons}"
-                                    FontSize="13"
+                                <ic:FluentIcon
+                                    FontSize="16"
                                     Foreground="#333333"
-                                    Glyph="&#xED54;" />
-                                <FontIcon
-                                    FontFamily="{StaticResource SegoeFluentIcons}"
-                                    FontSize="13"
+                                    Icon="Emoji" />
+                                <ic:FluentIcon
+                                    FontSize="16"
                                     Foreground="#333333"
-                                    Glyph="&#xE8C6;" />
-                                <FontIcon
-                                    FontFamily="{StaticResource SegoeFluentIcons}"
-                                    FontSize="13"
+                                    Icon="Cut" />
+                                <ic:FluentIcon
+                                    FontSize="16"
                                     Foreground="#333333"
-                                    Glyph="&#xE8B7;" />
-                                <FontIcon
-                                    FontFamily="{StaticResource SegoeFluentIcons}"
-                                    FontSize="13"
+                                    Icon="Folder" />
+                                <ic:FluentIcon
+                                    FontSize="16"
                                     Foreground="#333333"
-                                    Glyph="&#xE8B9;" />
-                                <FontIcon
-                                    FontFamily="{StaticResource SegoeFluentIcons}"
-                                    FontSize="13"
+                                    Icon="Image" />
+                                <ic:FluentIcon
+                                    FontSize="16"
                                     Foreground="#333333"
-                                    Glyph="&#xE8EA;" />
-                                <FontIcon
-                                    FontFamily="{StaticResource SegoeFluentIcons}"
-                                    FontSize="13"
+                                    Icon="Phone" />
+                                <ic:FluentIcon
+                                    FontSize="16"
                                     Foreground="#333333"
-                                    Glyph="&#xF592;" />
-                                <FontIcon
-                                    FontFamily="{StaticResource SegoeFluentIcons}"
-                                    FontSize="13"
+                                    Icon="SpeakerBox" />
+                                <ic:FluentIcon
+                                    FontSize="16"
                                     Foreground="#333333"
-                                    Glyph="&#xE720;" />
+                                    Icon="Mic" />
                             </StackPanel>
 
                             <StackPanel
@@ -291,11 +278,10 @@
                                 HorizontalAlignment="Right"
                                 Orientation="Horizontal"
                                 Spacing="16">
-                                <FontIcon
-                                    FontFamily="{StaticResource SegoeFluentIcons}"
-                                    FontSize="13"
+                                <ic:FluentIcon
+                                    FontSize="16"
                                     Foreground="#333333"
-                                    Glyph="&#xE81C;" />
+                                    Icon="History" />
                             </StackPanel>
 
                             <StackPanel
@@ -332,11 +318,10 @@
                                             Width="1"
                                             VerticalAlignment="Stretch"
                                             Background="#12a0ff" />
-                                        <FontIcon
-                                            FontFamily="{StaticResource SegoeFluentIcons}"
-                                            FontSize="10"
+                                        <ic:FluentIcon
+                                            FontSize="12"
                                             Foreground="#c5e8ff"
-                                            Glyph="&#xE70D;" />
+                                            Icon="ChevronDown" />
                                     </StackPanel>
                                 </Border>
                             </StackPanel>

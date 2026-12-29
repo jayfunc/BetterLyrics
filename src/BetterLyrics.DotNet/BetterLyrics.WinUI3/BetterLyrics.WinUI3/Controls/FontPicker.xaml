@@ -8,7 +8,8 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:models="using:BetterLyrics.Core.Models"
-    mc:Ignorable="d">
+    mc:Ignorable="d"
+    xmlns:ic="using:FluentIcons.WinUI">
 
     <Button
         x:Name="TriggerButton"
@@ -65,12 +66,11 @@
                     Style="{StaticResource CaptionTextBlockStyle}" />
             </StackPanel>
 
-            <FontIcon
+            <ic:FluentIcon
                 Grid.Column="1"
                 Margin="0,0,4,0"
-                FontFamily="{StaticResource SegoeFluentIcons}"
-                FontSize="10"
-                Glyph="&#xE70D;"
+                FontSize="12"
+                Icon="ChevronDown"
                 Opacity="0.6" />
         </Grid>
     </Button>

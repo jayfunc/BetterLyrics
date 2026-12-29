@@ -8,7 +8,9 @@
     xmlns:local="using:BetterLyrics.WinUI3.Views"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:ui="using:CommunityToolkit.WinUI"
-    mc:Ignorable="d">
+    mc:Ignorable="d"
+    xmlns:ic="using:FluentIcons.WinUI"
+    xmlns:icx="using:FluentIcons.WinUI.Markup">
 
     <Grid x:Name="RootGrid">
         <local:SettingsPage x:Name="SettingsPageView" />
@@ -20,10 +22,9 @@
             Orientation="Horizontal">
 
             <Button Click="LyricsWindowSwitchButton_Click" Style="{StaticResource TitleBarButtonStyle}">
-                <FontIcon
-                    FontFamily="{StaticResource SegoeFluentIcons}"
-                    FontSize="12"
-                    Glyph="&#xE8AB;" />
+                <ic:FluentIcon
+                    FontSize="15"
+                    Icon="ArrowSwap" />
                 <ToolTipService.ToolTip>
                     <ToolTip x:Uid="LyricsWindowSwitchButtonToolTip" />
                 </ToolTipService.ToolTip>
@@ -31,9 +32,7 @@
 
             <Button
                 Click="MusicGalleryButton_Click"
-                Content="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons},
-                                      FontSize=12,
-                                      Glyph=&#xE8F1;}"
+                Content="{icx:FluentIcon Icon=Library, FontSize=15}"
                 Style="{ThemeResource TitleBarButtonStyle}">
                 <ToolTipService.ToolTip>
                     <ToolTip x:Uid="HostWindowMusicGalleryButtonToolTip" />

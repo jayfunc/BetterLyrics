@@ -22,6 +22,7 @@
         <PackageReference Include="DiscordRichPresence" Version="1.6.1.70" />
         <PackageReference Include="F23.StringSimilarity" Version="7.0.1" />
         <PackageReference Include="FluentFTP" Version="55.1.0" />
+        <PackageReference Include="FluentIcons.Common" Version="2.1.345" />
         <PackageReference Include="Hqub.Last.fm" Version="2.5.1" />
         <PackageReference Include="Impressionist.Next.Jayfunc" Version="1.0.0" />
         <PackageReference Include="Lyricify.Lyrics.Helper.Jayfunc" Version="0.1.4" />

@@ -9,14 +9,15 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:uc="using:BetterLyrics.WinUI3.Controls"
     xmlns:ui="using:CommunityToolkit.WinUI"
-    mc:Ignorable="d">
+    mc:Ignorable="d"
+    xmlns:icx="using:FluentIcons.WinUI.Markup">
 
     <Grid>
         <ScrollViewer Style="{StaticResource SettingsScrollViewerStyle}">
             <Grid Style="{StaticResource SettingsGridStyle}">
                 <StackPanel Spacing="{StaticResource SettingsCardSpacing}">
 
-                    <controls:SettingsCard x:Uid="SettingsPageVisualStylePreset" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE71D;}">
+                    <controls:SettingsCard x:Uid="SettingsPageVisualStylePreset" HeaderIcon="{icx:FluentIcon Icon=AppsList, FontSize=25}">
                         <ComboBox x:Name="PresetComboBox" MinWidth="180" SelectionChanged="PresetComboBox_SelectionChanged">
                             <ComboBoxItem x:Uid="SettingsPageVisualStylePresetOff" />
                             <ComboBoxItem x:Uid="SettingsPageVisualStylePresetRetroCrt" />
@@ -27,7 +28,7 @@
                         </ComboBox>
                     </controls:SettingsCard>
 
-                    <controls:SettingsExpander x:Uid="SettingsPagePixelation" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE621;}">
+                    <controls:SettingsExpander x:Uid="SettingsPagePixelation" HeaderIcon="{icx:FluentIcon Icon=SlideGrid, FontSize=25}">
                         <ToggleSwitch IsOn="{x:Bind VisualStyleSettings.IsPixelationEnabled, Mode=TwoWay}" />
                         <controls:SettingsExpander.Items>
                             <controls:SettingsCard x:Uid="SettingsPagePixelationBlockSize" IsEnabled="{x:Bind VisualStyleSettings.IsPixelationEnabled, Mode=OneWay}">
@@ -42,7 +43,7 @@
                         </controls:SettingsExpander.Items>
                     </controls:SettingsExpander>
 
-                    <controls:SettingsExpander x:Uid="SettingsPagePaletteQuantization" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE790;}">
+                    <controls:SettingsExpander x:Uid="SettingsPagePaletteQuantization" HeaderIcon="{icx:FluentIcon Icon=Color, FontSize=25}">
                         <ToggleSwitch IsOn="{x:Bind VisualStyleSettings.IsPaletteQuantizationEnabled, Mode=TwoWay}" />
                         <controls:SettingsExpander.Items>
                             <controls:SettingsCard x:Uid="SettingsPageQuantizationLevels" IsEnabled="{x:Bind VisualStyleSettings.IsPaletteQuantizationEnabled, Mode=OneWay}">
@@ -59,7 +60,7 @@
                         </controls:SettingsExpander.Items>
                     </controls:SettingsExpander>
 
-                    <controls:SettingsExpander x:Uid="SettingsPageScanlines" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE7F4;}">
+                    <controls:SettingsExpander x:Uid="SettingsPageScanlines" HeaderIcon="{icx:FluentIcon Icon=Desktop, FontSize=25}">
                         <ToggleSwitch IsOn="{x:Bind VisualStyleSettings.IsScanlineEnabled, Mode=TwoWay}" />
                         <controls:SettingsExpander.Items>
                             <controls:SettingsCard x:Uid="SettingsPageStyleStrength" IsEnabled="{x:Bind VisualStyleSettings.IsScanlineEnabled, Mode=OneWay}">
@@ -83,7 +84,7 @@
                         </controls:SettingsExpander.Items>
                     </controls:SettingsExpander>
 
-                    <controls:SettingsExpander x:Uid="SettingsPageCrtCurvature" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE7F4;}">
+                    <controls:SettingsExpander x:Uid="SettingsPageCrtCurvature" HeaderIcon="{icx:FluentIcon Icon=Desktop, FontSize=25}">
                         <ToggleSwitch IsOn="{x:Bind VisualStyleSettings.IsCrtCurvatureEnabled, Mode=TwoWay}" />
                         <controls:SettingsExpander.Items>
                             <controls:SettingsCard x:Uid="SettingsPageStyleStrength" IsEnabled="{x:Bind VisualStyleSettings.IsCrtCurvatureEnabled, Mode=OneWay}">
@@ -107,7 +108,7 @@
                         </controls:SettingsExpander.Items>
                     </controls:SettingsExpander>
 
-                    <controls:SettingsExpander x:Uid="SettingsPagePhosphorMask" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE7F4;}">
+                    <controls:SettingsExpander x:Uid="SettingsPagePhosphorMask" HeaderIcon="{icx:FluentIcon Icon=Desktop, FontSize=25}">
                         <ToggleSwitch IsOn="{x:Bind VisualStyleSettings.IsPhosphorMaskEnabled, Mode=TwoWay}" />
                         <controls:SettingsExpander.Items>
                             <controls:SettingsCard x:Uid="SettingsPageStyleStrength" IsEnabled="{x:Bind VisualStyleSettings.IsPhosphorMaskEnabled, Mode=OneWay}">
@@ -122,7 +123,7 @@
                         </controls:SettingsExpander.Items>
                     </controls:SettingsExpander>
 
-                    <controls:SettingsExpander x:Uid="SettingsPageScreenFlicker" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE7F4;}">
+                    <controls:SettingsExpander x:Uid="SettingsPageScreenFlicker" HeaderIcon="{icx:FluentIcon Icon=Desktop, FontSize=25}">
                         <ToggleSwitch IsOn="{x:Bind VisualStyleSettings.IsScreenFlickerEnabled, Mode=TwoWay}" />
                         <controls:SettingsExpander.Items>
                             <controls:SettingsCard x:Uid="SettingsPageStyleStrength" IsEnabled="{x:Bind VisualStyleSettings.IsScreenFlickerEnabled, Mode=OneWay}">
@@ -137,7 +138,7 @@
                         </controls:SettingsExpander.Items>
                     </controls:SettingsExpander>
 
-                    <controls:SettingsExpander x:Uid="SettingsPageChromaticAberration" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE7F4;}">
+                    <controls:SettingsExpander x:Uid="SettingsPageChromaticAberration" HeaderIcon="{icx:FluentIcon Icon=Desktop, FontSize=25}">
                         <ToggleSwitch IsOn="{x:Bind VisualStyleSettings.IsChromaticAberrationEnabled, Mode=TwoWay}" />
                         <controls:SettingsExpander.Items>
                             <controls:SettingsCard x:Uid="SettingsPageStyleStrength" IsEnabled="{x:Bind VisualStyleSettings.IsChromaticAberrationEnabled, Mode=OneWay}">
@@ -155,7 +156,7 @@
                         </controls:SettingsExpander.Items>
                     </controls:SettingsExpander>
 
-                    <controls:SettingsExpander x:Uid="SettingsPageVhsJitter" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE714;}">
+                    <controls:SettingsExpander x:Uid="SettingsPageVhsJitter" HeaderIcon="{icx:FluentIcon Icon=Video, FontSize=25}">
                         <ToggleSwitch IsOn="{x:Bind VisualStyleSettings.IsVhsJitterEnabled, Mode=TwoWay}" />
                         <controls:SettingsExpander.Items>
                             <controls:SettingsCard x:Uid="SettingsPageStyleStrength" IsEnabled="{x:Bind VisualStyleSettings.IsVhsJitterEnabled, Mode=OneWay}">
@@ -170,7 +171,7 @@
                         </controls:SettingsExpander.Items>
                     </controls:SettingsExpander>
 
-                    <controls:SettingsExpander x:Uid="SettingsPageFilmLook" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE714;}">
+                    <controls:SettingsExpander x:Uid="SettingsPageFilmLook" HeaderIcon="{icx:FluentIcon Icon=Video, FontSize=25}">
                         <ToggleSwitch IsOn="{x:Bind VisualStyleSettings.IsFilmGrainEnabled, Mode=TwoWay}" />
                         <controls:SettingsExpander.Items>
                             <controls:SettingsCard x:Uid="SettingsPageStyleStrength" IsEnabled="{x:Bind VisualStyleSettings.IsFilmGrainEnabled, Mode=OneWay}">
@@ -218,7 +219,7 @@
                         </controls:SettingsExpander.Items>
                     </controls:SettingsExpander>
 
-                    <controls:SettingsExpander x:Uid="SettingsPageVignette" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE706;}">
+                    <controls:SettingsExpander x:Uid="SettingsPageVignette" HeaderIcon="{icx:FluentIcon Icon=BrightnessHigh, FontSize=25}">
                         <ToggleSwitch IsOn="{x:Bind VisualStyleSettings.IsVignetteEnabled, Mode=TwoWay}" />
                         <controls:SettingsExpander.Items>
                             <controls:SettingsCard x:Uid="SettingsPageStyleStrength" IsEnabled="{x:Bind VisualStyleSettings.IsVignetteEnabled, Mode=OneWay}">
@@ -233,7 +234,7 @@
                         </controls:SettingsExpander.Items>
                     </controls:SettingsExpander>
 
-                    <controls:SettingsExpander x:Uid="SettingsPageBloom" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE706;}">
+                    <controls:SettingsExpander x:Uid="SettingsPageBloom" HeaderIcon="{icx:FluentIcon Icon=BrightnessHigh, FontSize=25}">
                         <ToggleSwitch IsOn="{x:Bind VisualStyleSettings.IsBloomEnabled, Mode=TwoWay}" />
                         <controls:SettingsExpander.Items>
                             <controls:SettingsCard x:Uid="SettingsPageStyleStrength" IsEnabled="{x:Bind VisualStyleSettings.IsBloomEnabled, Mode=OneWay}">
@@ -248,7 +249,7 @@
                         </controls:SettingsExpander.Items>
                     </controls:SettingsExpander>
 
-                    <controls:SettingsExpander x:Uid="SettingsPageColorGrade" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE771;}">
+                    <controls:SettingsExpander x:Uid="SettingsPageColorGrade" HeaderIcon="{icx:FluentIcon Icon=PaintBrush, FontSize=25}">
                         <ComboBox SelectedIndex="{x:Bind VisualStyleSettings.ColorGrade, Mode=TwoWay, Converter={StaticResource EnumToIntConverter}}">
                             <ComboBoxItem x:Uid="SettingsPageColorGradeNone" />
                             <ComboBoxItem x:Uid="SettingsPageColorGradeWarm" />

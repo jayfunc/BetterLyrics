@@ -11,7 +11,8 @@
     xmlns:uc="using:BetterLyrics.WinUI3.Controls"
     xmlns:views="using:BetterLyrics.WinUI3.Views"
     NavigationCacheMode="Disabled"
-    mc:Ignorable="d">
+    mc:Ignorable="d"
+    xmlns:ic="using:FluentIcons.WinUI">
 
     <Grid
         x:Name="RootGrid"
@@ -62,22 +63,22 @@
                         <MenuFlyoutSeparator />
                         <MenuFlyoutItem x:Name="OpenAlbumArtMenuItem" x:Uid="NowPlayingPageOpenAlbumArt" Click="OpenAlbumArtButton_Click">
                             <MenuFlyoutItem.Icon>
-                                <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" Glyph="&#xE8A7;" />
+                                <ic:FluentIcon FontSize="25" Icon="Open" />
                             </MenuFlyoutItem.Icon>
                         </MenuFlyoutItem>
                         <MenuFlyoutItem x:Name="SaveAlbumArtMenuItem" x:Uid="NowPlayingPageSaveAlbumArt" Click="SaveAlbumArtButton_Click">
                             <MenuFlyoutItem.Icon>
-                                <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" Glyph="&#xE74E;" />
+                                <ic:FluentIcon FontSize="25" Icon="Save" />
                             </MenuFlyoutItem.Icon>
                         </MenuFlyoutItem>
                         <MenuFlyoutItem x:Name="CopyAlbumArtMenuItem" x:Uid="NowPlayingPageCopyAlbumArt" Click="CopyAlbumArtButton_Click">
                             <MenuFlyoutItem.Icon>
-                                <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" Glyph="&#xE8C8;" />
+                                <ic:FluentIcon FontSize="25" Icon="Copy" />
                             </MenuFlyoutItem.Icon>
                         </MenuFlyoutItem>
                         <MenuFlyoutItem x:Uid="NowPlayingPageOpenAlbumArtFolder" Click="OpenAlbumArtFolderButton_Click">
                             <MenuFlyoutItem.Icon>
-                                <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" Glyph="&#xE838;" />
+                                <ic:FluentIcon FontSize="25" Icon="FolderOpen" />
                             </MenuFlyoutItem.Icon>
                         </MenuFlyoutItem>
                     </MenuFlyout>

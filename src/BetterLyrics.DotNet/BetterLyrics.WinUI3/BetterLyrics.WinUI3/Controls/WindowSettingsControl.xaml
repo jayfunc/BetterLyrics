@@ -11,7 +11,9 @@
     xmlns:models="using:BetterLyrics.Core.Models"
     xmlns:ui="using:CommunityToolkit.WinUI"
     xmlns:views="using:BetterLyrics.WinUI3.Views"
-    mc:Ignorable="d">
+    mc:Ignorable="d"
+    xmlns:ic="using:FluentIcons.WinUI"
+    xmlns:icx="using:FluentIcons.WinUI.Markup">
 
     <Grid>
         <ScrollViewer Style="{StaticResource SettingsScrollViewerStyle}">
@@ -23,16 +25,14 @@
                     <!--  配置名称  -->
                     <controls:SettingsCard
                         x:Uid="SettingsPageConfigName"
-                        HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons},
-                                                 Glyph=&#xE8AC;}"
+                        HeaderIcon="{icx:FluentIcon Icon=Rename, FontSize=25}"
                         Visibility="{x:Bind IsConfigNameVisible, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
                         <TextBox Text="{x:Bind LyricsWindowStatus.Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TextWrapping="Wrap" />
                     </controls:SettingsCard>
                     <!--  目标显示器（所有模式均可改绑）  -->
                     <controls:SettingsCard
                         x:Uid="SettingsPageDockMonitor"
-                        HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons},
-                                                 Glyph=&#xE7F4;}"
+                        HeaderIcon="{icx:FluentIcon Icon=Desktop, FontSize=25}"
                         Visibility="{x:Bind ViewModel.IsManaged, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <ComboBox
@@ -43,17 +43,14 @@
                                 SelectionChanged="MonitorComboBox_SelectionChanged" />
                             <Button
                                 Click="RefreshMonitorButton_Click"
-                                Content="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons},
-                                                      FontSize=12,
-                                                      Glyph=&#xE72C;}"
+                                Content="{icx:FluentIcon Icon=ArrowClockwise, FontSize=15}"
                                 Style="{ThemeResource GhostButtonStyle}" />
                         </StackPanel>
                     </controls:SettingsCard>
                     <!--  工作区  -->
                     <controls:SettingsExpander
                         x:Uid="SettingsPageWorkArea"
-                        HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons},
-                                                 Glyph=&#xE78B;}"
+                        HeaderIcon="{icx:FluentIcon Icon=WindowNew, FontSize=25}"
                         IsExpanded="{x:Bind LyricsWindowStatus.IsWorkArea, Mode=OneWay}"
                         Visibility="{x:Bind LyricsWindowStatus.IsWorkArea, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
                         <controls:SettingsExpander.Items>
@@ -78,8 +75,7 @@
                     <!--  任务栏固定位置  -->
                     <controls:SettingsCard
                         x:Uid="SettingsPageTaskbarPlacement"
-                        HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons},
-                                                 Glyph=&#xE8E3;}"
+                        HeaderIcon="{icx:FluentIcon Icon=TextAlignCenter, FontSize=25}"
                         Visibility="{x:Bind LyricsWindowStatus.IsPinToTaskbar, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
                         <ComboBox SelectedIndex="{x:Bind LyricsWindowStatus.TaskbarPlacement, Mode=TwoWay, Converter={StaticResource EnumToIntConverter}}">
                             <ComboBoxItem x:Uid="SettingsPageAuto" />
@@ -91,8 +87,7 @@
                     <!--  置顶  -->
                     <controls:SettingsExpander
                         x:Uid="SettingsPageAOT"
-                        HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons},
-                                                 Glyph=&#xE718;}"
+                        HeaderIcon="{icx:FluentIcon Icon=Pin, FontSize=25}"
                         IsExpanded="True"
                         Visibility="{x:Bind ViewModel.IsManaged, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
                         <ToggleSwitch IsOn="{x:Bind LyricsWindowStatus.IsAlwaysOnTop, Mode=TwoWay}" />
@@ -105,24 +100,21 @@
                     <!--  保持屏幕常亮  -->
                     <controls:SettingsCard
                         x:Uid="SettingsPageKeepScreenOpen"
-                        HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons},
-                                                 Glyph=&#xEA80;}"
+                        HeaderIcon="{icx:FluentIcon Icon=Lightbulb, FontSize=25}"
                         Visibility="{x:Bind ViewModel.IsManaged, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
                         <ToggleSwitch IsOn="{x:Bind LyricsWindowStatus.IsKeepScreenOpen, Mode=TwoWay}" />
                     </controls:SettingsCard>
                     <!--  在系统环境中显示  -->
                     <controls:SettingsCard
                         x:Uid="SettingsPageShowInSwitchers"
-                        HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons},
-                                                 Glyph=&#xE7C4;}"
+                        HeaderIcon="{icx:FluentIcon Icon=WindowMultiple, FontSize=25}"
                         Visibility="{x:Bind ViewModel.IsManaged, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
                         <ToggleSwitch IsOn="{x:Bind LyricsWindowStatus.IsShownInSwitchers, Mode=TwoWay}" />
                     </controls:SettingsCard>
                     <!--  可拖动区域  -->
                     <controls:SettingsCard
                         x:Uid="SettingsPageDragArea"
-                        HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons},
-                                                 Glyph=&#xEB41;}"
+                        HeaderIcon="{icx:FluentIcon Icon=WebAsset, FontSize=25}"
                         Visibility="{x:Bind ViewModel.IsManaged, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
                         <ComboBox SelectedIndex="{x:Bind LyricsWindowStatus.TitleBarArea, Mode=TwoWay, Converter={StaticResource EnumToIntConverter}}">
                             <ComboBoxItem x:Uid="SettingsPageTitleBarAreaNone" />
@@ -131,7 +123,7 @@
                         </ComboBox>
                     </controls:SettingsCard>
                     <!--  边缘羽化  -->
-                    <controls:SettingsExpander x:Uid="WindowSettingsControlEdgeFeathering" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE799;}">
+                    <controls:SettingsExpander x:Uid="WindowSettingsControlEdgeFeathering" HeaderIcon="{icx:FluentIcon Icon=ZoomFit, FontSize=25}">
                         <ToggleSwitch IsOn="{x:Bind LyricsWindowStatus.IsEdgeFeatheringEnabled, Mode=TwoWay}" />
                         <controls:SettingsExpander.Items>
                             <controls:SettingsCard x:Uid="WindowSettingsControlEdgeFeatheringLeft" IsEnabled="{x:Bind LyricsWindowStatus.IsEdgeFeatheringEnabled, Mode=OneWay}">
@@ -170,7 +162,7 @@
                     </controls:SettingsExpander>
 
                     <!--  鼠标进入时更改不透明度  -->
-                    <controls:SettingsExpander x:Uid="WindowSettingsControlMouseEnterOpacity" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE7B3;}">
+                    <controls:SettingsExpander x:Uid="WindowSettingsControlMouseEnterOpacity" HeaderIcon="{icx:FluentIcon Icon=Eye, FontSize=25}">
                         <ToggleSwitch IsOn="{x:Bind LyricsWindowStatus.IsMouseEnterOpacityEnabled, Mode=TwoWay}" />
                         <controls:SettingsExpander.Items>
                             <controls:SettingsCard x:Uid="WindowSettingsControlMouseEnterOpacityValue" IsEnabled="{x:Bind LyricsWindowStatus.IsMouseEnterOpacityEnabled, Mode=OneWay}">
@@ -185,11 +177,11 @@
                         </controls:SettingsExpander.Items>
                     </controls:SettingsExpander>
 
-                    <controls:SettingsCard x:Uid="WindowSettingsControlSpoutOutput" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE8AD;}">
+                    <controls:SettingsCard x:Uid="WindowSettingsControlSpoutOutput" HeaderIcon="{icx:FluentIcon Icon=ArrowUpRight, FontSize=25}">
                         <ToggleSwitch IsOn="{x:Bind LyricsWindowStatus.IsSpoutOutputEnabled, Mode=TwoWay}" />
                     </controls:SettingsCard>
 
-                    <controls:SettingsCard x:Uid="WindowSettingsControlNdiOutput" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE774;}">
+                    <controls:SettingsCard x:Uid="WindowSettingsControlNdiOutput" HeaderIcon="{icx:FluentIcon Icon=Globe, FontSize=25}">
                         <StackPanel
                             VerticalAlignment="Center"
                             Orientation="Horizontal"
@@ -207,23 +199,20 @@
                     <!--  隐藏窗口（暂停时）  -->
                     <controls:SettingsCard
                         x:Uid="SettingsPageHideWindow"
-                        HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons},
-                                                 Glyph=&#xED1A;}"
+                        HeaderIcon="{icx:FluentIcon Icon=EyeOff, FontSize=25}"
                         Visibility="{x:Bind ViewModel.IsManaged, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
                         <ToggleSwitch IsOn="{x:Bind LyricsWindowStatus.HideWindowWhenPaused, Mode=TwoWay}" />
                     </controls:SettingsCard>
                     <!--  隐藏窗口（媒体会话为空时）  -->
                     <controls:SettingsCard
                         x:Uid="SettingsPageHideWindowWhenNullSession"
-                        HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons},
-                                                 Glyph=&#xED1A;}"
+                        HeaderIcon="{icx:FluentIcon Icon=EyeOff, FontSize=25}"
                         Visibility="{x:Bind ViewModel.IsManaged, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
                         <ToggleSwitch IsOn="{x:Bind LyricsWindowStatus.HideWindowWhenNullSession, Mode=TwoWay}" />
                     </controls:SettingsCard>
                     <controls:SettingsCard
                         x:Uid="SettingsPageHideWindowDelay"
-                        HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons},
-                                                 Glyph=&#xECC5;}"
+                        HeaderIcon="{icx:FluentIcon Icon=ArrowSync, FontSize=25}"
                         Visibility="{x:Bind ViewModel.IsManaged, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
                         <local:ExtendedSlider
                             Default="250"
@@ -242,8 +231,7 @@
                     <!--  跟随 Wallpaper Engine 壁纸显示/隐藏  -->
                     <controls:SettingsExpander
                         x:Uid="WindowSettingsControlWallpaperEngineBinding"
-                        HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons},
-                                                 Glyph=&#xE7F4;}"
+                        HeaderIcon="{icx:FluentIcon Icon=Desktop, FontSize=25}"
                         IsExpanded="True"
                         Visibility="{x:Bind ViewModel.IsManaged, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
                         <controls:SettingsExpander.Items>
@@ -274,13 +262,12 @@
                                                         BorderThickness="1"
                                                         CornerRadius="4">
                                                         <Grid>
-                                                            <FontIcon
+                                                            <ic:FluentIcon
                                                                 HorizontalAlignment="Center"
                                                                 VerticalAlignment="Center"
-                                                                FontFamily="{StaticResource SegoeFluentIcons}"
-                                                                FontSize="16"
+                                                                FontSize="20"
                                                                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                                                Glyph="&#xE7F4;" />
+                                                                Icon="Desktop" />
                                                             <Image
                                                                 Source="{x:Bind PreviewImagePath, Converter={StaticResource PathToImageConverter}, ConverterParameter=160}"
                                                                 Stretch="UniformToFill"
@@ -296,9 +283,7 @@
                                                         Grid.Column="2"
                                                         VerticalAlignment="Center"
                                                         Click="CopyWallpaperName_Click"
-                                                        Content="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons},
-                                                                              FontSize=14,
-                                                                              Glyph=&#xE8C8;}"
+                                                        Content="{icx:FluentIcon Icon=Copy, FontSize=18}"
                                                         Style="{ThemeResource GhostButtonStyle}"
                                                         Tag="{x:Bind CopyName}">
                                                         <ToolTipService.ToolTip>
@@ -312,9 +297,7 @@
                                     <Button
                                         Grid.Column="1"
                                         Click="RefreshWallpaperButton_Click"
-                                        Content="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons},
-                                                              FontSize=14,
-                                                              Glyph=&#xE72C;}"
+                                        Content="{icx:FluentIcon Icon=ArrowClockwise, FontSize=18}"
                                         Style="{ThemeResource GhostButtonStyle}">
                                         <ToolTipService.ToolTip>
                                             <TextBlock x:Uid="WindowSettingsControlWallpaperEngineRefresh" />
@@ -332,9 +315,7 @@
                                     <Button
                                         Margin="0,4,0,0"
                                         Click="CopyCurrentWallpaperName_Click"
-                                        Content="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons},
-                                                              FontSize=14,
-                                                              Glyph=&#xE8C8;}"
+                                        Content="{icx:FluentIcon Icon=Copy, FontSize=18}"
                                         Style="{ThemeResource GhostButtonStyle}"
                                         Visibility="{x:Bind ViewModel.CurrentWallpaperNames, Mode=OneWay, Converter={StaticResource StringToVisibilityConverter}}">
                                         <ToolTipService.ToolTip>
@@ -351,8 +332,7 @@
                     <!--  窗口主题色  -->
                     <controls:SettingsCard
                         x:Uid="WindowSettingsControlTheme"
-                        HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons},
-                                                 Glyph=&#xE790;}"
+                        HeaderIcon="{icx:FluentIcon Icon=Color, FontSize=25}"
                         IsEnabled="{x:Bind LyricsWindowStatus.IsWindowThemeAdjustable, Mode=OneWay}">
                         <ComboBox SelectedIndex="{x:Bind LyricsWindowStatus.WindowTheme, Mode=TwoWay, Converter={StaticResource EnumToIntConverter}}">
                             <ComboBoxItem x:Uid="SettingsPageFollowSystem" />
@@ -363,8 +343,7 @@
                     <!--  适应环境颜色  -->
                     <controls:SettingsExpander
                         x:Uid="SettingsPageAdaptEnvColor"
-                        HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons},
-                                                 Glyph=&#xE88F;}"
+                        HeaderIcon="{icx:FluentIcon Icon=InkingTool, IconVariant=Filled, FontSize=25}"
                         IsEnabled="{x:Bind LyricsWindowStatus.IsAdaptToEnvironmentAdjustable, Mode=OneWay}">
                         <ToggleSwitch IsOn="{x:Bind LyricsWindowStatus.IsAdaptToEnvironment, Mode=TwoWay}" />
                         <controls:SettingsExpander.Items>
@@ -385,13 +364,12 @@
                     <!--  适应专辑封面主题色  -->
                     <controls:SettingsCard
                         x:Uid="SettingsPageAdaptAlbumArtAccentColor"
-                        HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons},
-                                                 Glyph=&#xE88F;}"
+                        HeaderIcon="{icx:FluentIcon Icon=InkingTool, IconVariant=Filled, FontSize=25}"
                         IsEnabled="{x:Bind LyricsWindowStatus.IsAdaptToAlbumArtAdjustable, Mode=OneWay}">
                         <ToggleSwitch IsOn="{x:Bind LyricsWindowStatus.IsAdaptToAlbumArt, Mode=TwoWay}" />
                     </controls:SettingsCard>
                     <!--  取色风格  -->
-                    <controls:SettingsExpander x:Uid="SettingsPagePaletteGeneratorType" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE771;}">
+                    <controls:SettingsExpander x:Uid="SettingsPagePaletteGeneratorType" HeaderIcon="{icx:FluentIcon Icon=PaintBrush, FontSize=25}">
                         <ComboBox SelectedIndex="{x:Bind LyricsWindowStatus.PaletteGeneratorType, Mode=TwoWay, Converter={StaticResource EnumToIntConverter}}">
                             <ComboBoxItem Content="CelebiQuantizer" />
                             <ComboBoxItem Content="WuQuantizer" />
@@ -445,7 +423,7 @@
                         </controls:SettingsExpander.Items>
                     </controls:SettingsExpander>
                     <!--  取色结果  -->
-                    <controls:SettingsExpander x:Uid="WindowSettingsControlRealTimePalette" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE80A;}">
+                    <controls:SettingsExpander x:Uid="WindowSettingsControlRealTimePalette" HeaderIcon="{icx:FluentIcon Icon=Grid, FontSize=25}">
                         <controls:SettingsExpander.Items>
                             <controls:SettingsCard x:Uid="WindowSettingsControlRealTimePaletteAccentColor1">
                                 <local:PaletteItemControl Color="{x:Bind LyricsWindowStatus.WindowPalette.AccentColor1, Converter={StaticResource AppColorToColorConverter}, Mode=OneWay}" />
@@ -473,8 +451,7 @@
                     <!--  隐藏解锁键  -->
                     <controls:SettingsCard
                         x:Uid="SettingsPageAlwaysHideUnlockButton"
-                        HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons},
-                                                 Glyph=&#xE785;}"
+                        HeaderIcon="{icx:FluentIcon Icon=LockOpen, FontSize=25}"
                         IsEnabled="{x:Bind LyricsWindowStatus.IsLocked, Mode=OneWay}"
                         Visibility="{x:Bind ViewModel.IsManaged, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
                         <ToggleSwitch IsOn="{x:Bind LyricsWindowStatus.IsAlwaysHideUnlockButton, Mode=TwoWay}" />
@@ -482,8 +459,7 @@
                     <!--  无边框  -->
                     <controls:SettingsCard
                         x:Uid="WindowSettingsControlRemoveBorder"
-                        HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons},
-                                                 Glyph=&#xEA48;}"
+                        HeaderIcon="{icx:FluentIcon Icon=SelectObject, FontSize=25}"
                         IsEnabled="{x:Bind LyricsWindowStatus.IsLocked, Mode=OneWay, Converter={StaticResource BoolNegationConverter}}"
                         Visibility="{x:Bind ViewModel.IsManaged, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
                         <ToggleSwitch IsOn="{x:Bind LyricsWindowStatus.IsBorderlessWhenLocked, Mode=TwoWay}" />
@@ -494,18 +470,17 @@
                     <!--  保持控制栏可交互  -->
                     <controls:SettingsCard
                         x:Uid="SettingsPageKeepNowPlayingBarInteractive"
-                        HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons},
-                                                 Glyph=&#xE76F;}"
+                        HeaderIcon="{icx:FluentIcon Icon=ReOrder, FontSize=25}"
                         IsEnabled="{x:Bind LyricsWindowStatus.IsWallpaper, Mode=OneWay, Converter={StaticResource BoolNegationConverter}}"
                         Visibility="{x:Bind ViewModel.IsManaged, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
                         <ToggleSwitch IsOn="{x:Bind LyricsWindowStatus.KeepNowPlayingBarInteractiveWhenLocked, Mode=TwoWay}" />
                     </controls:SettingsCard>
                     <!--  进度条歌词预览  -->
-                    <controls:SettingsCard x:Uid="SettingsPageKeepNowPlayingBarLyricsPreview" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE8C5;}">
+                    <controls:SettingsCard x:Uid="SettingsPageKeepNowPlayingBarLyricsPreview" HeaderIcon="{icx:FluentIcon Icon=ArrowUpload, FontSize=25}">
                         <ToggleSwitch IsOn="{x:Bind LyricsWindowStatus.IsTimelineLyricsPreviewEnabled, Mode=TwoWay}" />
                     </controls:SettingsCard>
                     <!--  自动适应窗口与组件宽度  -->
-                    <controls:SettingsExpander x:Uid="WindowSettingsControlNowPlayingBarAutoAdaptive" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE784;}">
+                    <controls:SettingsExpander x:Uid="WindowSettingsControlNowPlayingBarAutoAdaptive" HeaderIcon="{icx:FluentIcon Icon=ReOrder, FontSize=25}">
                         <ToggleSwitch IsOn="{x:Bind LyricsWindowStatus.IsNowPlayingBarAutoAdaptive, Mode=TwoWay}" />
 
                         <controls:SettingsExpander.Items>
@@ -528,11 +503,11 @@
                         </controls:SettingsExpander.Items>
                     </controls:SettingsExpander>
                     <!--  常驻显示控制栏  -->
-                    <controls:SettingsCard x:Uid="WindowSettingsControlNowPlayingBarResident" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE8A1;}">
+                    <controls:SettingsCard x:Uid="WindowSettingsControlNowPlayingBarResident" HeaderIcon="{icx:FluentIcon Icon=PreviewLink, FontSize=25}">
                         <ToggleSwitch IsOn="{x:Bind LyricsWindowStatus.IsNowPlayingBarResident, Mode=TwoWay}" />
                     </controls:SettingsCard>
                     <!--  控制栏背景样式  -->
-                    <controls:SettingsCard x:Uid="WindowSettingsControlNowPlayingBarBackgroundStyle" HeaderIcon="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, Glyph=&#xE790;}">
+                    <controls:SettingsCard x:Uid="WindowSettingsControlNowPlayingBarBackgroundStyle" HeaderIcon="{icx:FluentIcon Icon=Color, FontSize=25}">
                         <ComboBox SelectedIndex="{x:Bind LyricsWindowStatus.NowPlayingBarBackgroundStyle, Mode=TwoWay, Converter={StaticResource EnumToIntConverter}}">
                             <ComboBoxItem x:Uid="WindowSettingsControlNowPlayingBarBackgroundStyleTransparent" />
                             <ComboBoxItem x:Uid="WindowSettingsControlNowPlayingBarBackgroundStyleTranslucent" />

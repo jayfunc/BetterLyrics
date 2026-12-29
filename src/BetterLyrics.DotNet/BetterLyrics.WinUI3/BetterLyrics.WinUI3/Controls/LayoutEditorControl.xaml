@@ -12,7 +12,8 @@
     IsTabStop="True"
     PreviewKeyDown="UserControl_PreviewKeyDown"
     PreviewKeyUp="UserControl_PreviewKeyUp"
-    mc:Ignorable="d">
+    mc:Ignorable="d"
+    xmlns:ic="using:FluentIcons.WinUI">
 
     <UserControl.Resources>
 
@@ -439,12 +440,11 @@
                                                     <ColumnDefinition Width="Auto" />
                                                     <ColumnDefinition Width="*" />
                                                 </Grid.ColumnDefinitions>
-                                                <FontIcon
+                                                <ic:FluentIcon
                                                     Grid.Column="0"
-                                                    FontFamily="{StaticResource SegoeFluentIcons}"
-                                                    FontSize="16"
+                                                    FontSize="20"
                                                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                                    Glyph="{Binding ComponentType, Converter={StaticResource ComponentTypeToIconConverter}}" />
+                                                    Icon="{Binding ComponentType, Converter={StaticResource ComponentTypeToIconConverter}}" />
                                                 <TextBlock
                                                     Grid.Column="1"
                                                     VerticalAlignment="Center"
@@ -723,12 +723,11 @@
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
-                <FontIcon
+                <ic:FluentIcon
                     Grid.Column="0"
                     Margin="42,0,0,0"
-                    FontFamily="{StaticResource SegoeFluentIcons}"
-                    FontSize="16"
-                    Glyph="&#xE8AC;" />
+                    FontSize="20"
+                    Icon="Rename" />
                 <TextBox
                     x:Uid="LayoutSettingsControlLayoutNameTextBox"
                     Grid.Column="1"
@@ -745,10 +744,9 @@
                 Click="HandToolToggle_Click"
                 Style="{ThemeResource GhostToggleButtonStyle}">
                 <ToggleButton.Content>
-                    <FontIcon
-                        FontFamily="{StaticResource SegoeFluentIcons}"
-                        FontSize="16"
-                        Glyph="&#xECE9;" />
+                    <ic:FluentIcon
+                        FontSize="20"
+                        Icon="ArrowMove" />
                 </ToggleButton.Content>
                 <ToolTipService.ToolTip>
                     <ToolTip x:Uid="LayoutEditorControlHandToolToggle" />
@@ -760,10 +758,9 @@
                 Click="ZoomIn_Click"
                 Style="{ThemeResource GhostButtonStyle}">
                 <Button.Content>
-                    <FontIcon
-                        FontFamily="{StaticResource SegoeFluentIcons}"
-                        FontSize="16"
-                        Glyph="&#xE8A3;" />
+                    <ic:FluentIcon
+                        FontSize="20"
+                        Icon="ZoomIn" />
                 </Button.Content>
                 <ToolTipService.ToolTip>
                     <ToolTip x:Uid="LayoutEditorControlZoomInButton" />
@@ -774,10 +771,9 @@
                 Click="ZoomOut_Click"
                 Style="{ThemeResource GhostButtonStyle}">
                 <Button.Content>
-                    <FontIcon
-                        FontFamily="{StaticResource SegoeFluentIcons}"
-                        FontSize="16"
-                        Glyph="&#xE71F;" />
+                    <ic:FluentIcon
+                        FontSize="20"
+                        Icon="ZoomOut" />
                 </Button.Content>
                 <ToolTipService.ToolTip>
                     <ToolTip x:Uid="LayoutEditorControlZoomOutButton" />
@@ -788,10 +784,9 @@
                 Click="ZoomReset_Click"
                 Style="{ThemeResource GhostButtonStyle}">
                 <Button.Content>
-                    <FontIcon
-                        FontFamily="{StaticResource SegoeFluentIcons}"
-                        FontSize="16"
-                        Glyph="&#xE740;" />
+                    <ic:FluentIcon
+                        FontSize="20"
+                        Icon="ArrowMaximizeTopLeftBottomRight" />
                 </Button.Content>
                 <ToolTipService.ToolTip>
                     <ToolTip x:Uid="LayoutEditorControlZoomResetButton" />
@@ -811,10 +806,9 @@
                 Grid.Column="8"
                 Style="{ThemeResource GhostButtonStyle}">
                 <Button.Content>
-                    <FontIcon
-                        FontFamily="{StaticResource SegoeFluentIcons}"
-                        FontSize="16"
-                        Glyph="&#xE897;" />
+                    <ic:FluentIcon
+                        FontSize="20"
+                        Icon="QuestionCircle" />
                 </Button.Content>
                 <ToolTipService.ToolTip>
                     <ToolTip x:Uid="LayoutEditorControlHelpButton" />
@@ -1233,12 +1227,11 @@
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
-                            <FontIcon
+                            <ic:FluentIcon
                                 Grid.Column="0"
-                                FontFamily="{StaticResource SegoeFluentIcons}"
-                                FontSize="16"
+                                FontSize="20"
                                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                Glyph="{Binding ComponentType, Converter={StaticResource ComponentTypeToIconConverter}}" />
+                                Icon="{Binding ComponentType, Converter={StaticResource ComponentTypeToIconConverter}}" />
                             <TextBlock
                                 Grid.Column="1"
                                 VerticalAlignment="Center"

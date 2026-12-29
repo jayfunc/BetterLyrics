@@ -10,7 +10,8 @@
     xmlns:models="using:BetterLyrics.Core.Models"
     PrimaryButtonClick="Dialog_PrimaryButtonClick"
     Style="{StaticResource DefaultContentDialogStyle}"
-    mc:Ignorable="d">
+    mc:Ignorable="d"
+    xmlns:ic="using:FluentIcons.WinUI">
 
     <!--  ContentDialog 的 MinWidth/MaxWidth 属性会被模板忽略且破坏定位，只能覆盖模板用到的主题资源  -->
     <ContentDialog.Resources>
@@ -68,10 +69,9 @@
                     BorderThickness="0"
                     Click="ModePickButton_Click">
                     <StackPanel HorizontalAlignment="Center" Spacing="8">
-                        <FontIcon
-                            FontFamily="{StaticResource SegoeFluentIcons}"
-                            FontSize="24"
-                            Glyph="&#xE8E5;" />
+                        <ic:FluentIcon
+                            FontSize="30"
+                            Icon="DocumentArrowUp" />
                         <TextBlock
                             x:Uid="LyricsWindowImportDialogModeDropHint"
                             Foreground="{ThemeResource TextFillColorSecondaryBrush}"
@@ -89,10 +89,9 @@
                         HorizontalAlignment="Center"
                         VerticalAlignment="Center"
                         Spacing="8">
-                        <FontIcon
-                            FontFamily="{StaticResource SegoeFluentIcons}"
-                            FontSize="24"
-                            Glyph="&#xE8A5;" />
+                        <ic:FluentIcon
+                            FontSize="30"
+                            Icon="Document" />
                         <TextBlock
                             x:Name="ModeFileNameText"
                             MaxWidth="220"
@@ -102,10 +101,9 @@
                             TextWrapping="Wrap" />
                         <Button HorizontalAlignment="Center" Click="ModeClearButton_Click">
                             <StackPanel Orientation="Horizontal" Spacing="6">
-                                <FontIcon
-                                    FontFamily="{StaticResource SegoeFluentIcons}"
-                                    FontSize="12"
-                                    Glyph="&#xE711;" />
+                                <ic:FluentIcon
+                                    FontSize="15"
+                                    Icon="Dismiss" />
                                 <TextBlock x:Uid="LyricsWindowImportDialogRemoveFile" />
                             </StackPanel>
                         </Button>
@@ -173,10 +171,9 @@
                     VerticalAlignment="Center"
                     Spacing="8"
                     Visibility="Collapsed">
-                    <FontIcon
-                        FontFamily="{StaticResource SegoeFluentIcons}"
-                        FontSize="24"
-                        Glyph="&#xE8A5;" />
+                    <ic:FluentIcon
+                        FontSize="30"
+                        Icon="Document" />
                     <TextBlock
                         x:Name="LayoutFileNameText"
                         MaxWidth="220"
@@ -187,10 +184,9 @@
                     <local:LayoutPreviewControl x:Name="LayoutFilePreview" HorizontalAlignment="Center" />
                     <Button HorizontalAlignment="Center" Click="LayoutClearButton_Click">
                         <StackPanel Orientation="Horizontal" Spacing="6">
-                            <FontIcon
-                                FontFamily="{StaticResource SegoeFluentIcons}"
-                                FontSize="12"
-                                Glyph="&#xE711;" />
+                            <ic:FluentIcon
+                                FontSize="15"
+                                Icon="Dismiss" />
                             <TextBlock x:Uid="LyricsWindowImportDialogRemoveFile" />
                         </StackPanel>
                     </Button>

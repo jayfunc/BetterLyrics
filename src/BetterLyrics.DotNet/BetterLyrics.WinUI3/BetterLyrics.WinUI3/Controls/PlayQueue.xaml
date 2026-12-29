@@ -9,7 +9,8 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:ui="using:CommunityToolkit.WinUI"
     xmlns:views="using:BetterLyrics.WinUI3.Views"
-    mc:Ignorable="d">
+    mc:Ignorable="d"
+    xmlns:icx="using:FluentIcons.WinUI.Markup">
 
     <Grid Style="{StaticResource CardGridStyle}">
         <Grid.TranslationTransition>
@@ -51,9 +52,7 @@
                 Grid.Column="1"
                 HorizontalAlignment="Right"
                 Click="ScrollToPlayingItemButton_Click"
-                Content="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons},
-                                      FontSize=16,
-                                      Glyph=&#xE7B7;}"
+                Content="{icx:FluentIcon Icon=MapPin, FontSize=20}"
                 Style="{ThemeResource GhostButtonStyle}">
                 <ToolTipService.ToolTip>
                     <TextBlock x:Uid="MusicGalleryPageScrollToPlayingItem" />
@@ -64,9 +63,7 @@
                 Grid.Column="2"
                 HorizontalAlignment="Right"
                 Click="EmptyPlayingQueueButton_Click"
-                Content="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons},
-                                      FontSize=16,
-                                      Glyph=&#xE738;}"
+                Content="{icx:FluentIcon Icon=Subtract, FontSize=20}"
                 Style="{ThemeResource GhostButtonStyle}">
                 <ToolTipService.ToolTip>
                     <TextBlock x:Uid="MusicGalleryPageEmptyPlayingQueue" />
@@ -81,7 +78,7 @@
             <local:EmptyStateControl
                 x:Uid="MusicGalleryPagePlayingQueueEmpty"
                 Margin="0,24"
-                Glyph="&#xE8FD;" />
+                Icon="TextBulletList" />
         </Grid>
 
         <ListView
@@ -128,9 +125,7 @@
                             Orientation="Horizontal">
                             <Button
                                 Click="AddToPlaylistButton_Click"
-                                Content="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons},
-                                                      FontSize=16,
-                                                      Glyph=&#xE710;}"
+                                Content="{icx:FluentIcon Icon=Add, FontSize=20}"
                                 Style="{ThemeResource GhostButtonStyle}">
                                 <ToolTipService.ToolTip>
                                     <TextBlock x:Uid="MusicGalleryPageAddToCustomList" />
@@ -138,9 +133,7 @@
                             </Button>
                             <Button
                                 Click="RemoveFromPlayingQueueButton_Click"
-                                Content="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons},
-                                                      FontSize=16,
-                                                      Glyph=&#xE738;}"
+                                Content="{icx:FluentIcon Icon=Subtract, FontSize=20}"
                                 Style="{ThemeResource GhostButtonStyle}">
                                 <ToolTipService.ToolTip>
                                     <TextBlock x:Uid="MusicGalleryPageRemoveFromPlayingQueue" />

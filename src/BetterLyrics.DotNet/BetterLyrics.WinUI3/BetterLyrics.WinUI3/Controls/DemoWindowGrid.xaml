@@ -10,7 +10,9 @@
     xmlns:ui="using:CommunityToolkit.WinUI"
     Loaded="UserControl_Loaded"
     Unloaded="UserControl_Unloaded"
-    mc:Ignorable="d">
+    mc:Ignorable="d"
+    xmlns:ic="using:FluentIcons.WinUI"
+    xmlns:icx="using:FluentIcons.WinUI.Markup">
 
     <Grid Background="{ThemeResource AcrylicBackgroundFillColorBaseBrush}" CornerRadius="4">
         <Border Margin="16">
@@ -59,14 +61,12 @@
             CornerRadius="4"
             Opacity="0.7"
             Visibility="{x:Bind LyricsWindowStatus.IsAlwaysOnTop, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}">
-            <FontIcon
-                FontFamily="{StaticResource SegoeFluentIcons}"
-                FontSize="12"
-                Glyph="&#xE718;" />
-            <FontIcon
-                FontFamily="{StaticResource SegoeFluentIcons}"
-                FontSize="12"
-                Glyph="&#xE841;"
+            <ic:FluentIcon
+                FontSize="15"
+                Icon="Pin" />
+            <ic:FluentIcon
+                FontSize="15"
+                Icon="Pin" IconVariant="Filled"
                 Visibility="{x:Bind LyricsWindowStatus.IsAlwaysOnTopPolling, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}" />
         </Grid>
         <!--  Is locked  -->
@@ -79,10 +79,9 @@
             CornerRadius="4"
             Opacity="0.7"
             Visibility="{x:Bind LyricsWindowStatus.IsLocked, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}">
-            <FontIcon
-                FontFamily="{StaticResource SegoeFluentIcons}"
-                FontSize="12"
-                Glyph="&#xE72E;" />
+            <ic:FluentIcon
+                FontSize="15"
+                Icon="LockClosed" />
         </Grid>
 
         <!--  命令区域  -->
@@ -121,9 +120,7 @@
                     HorizontalAlignment="Stretch"
                     VerticalAlignment="Stretch"
                     Click="OpenButton_Click"
-                    Content="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons},
-                                          FontSize=16,
-                                          Glyph=&#xE78B;}">
+                    Content="{icx:FluentIcon Icon=WindowNew, FontSize=20}">
                     <ToolTipService.ToolTip>
                         <TextBlock x:Uid="SystemTrayLyrics" />
                     </ToolTipService.ToolTip>
@@ -133,9 +130,7 @@
                     HorizontalAlignment="Stretch"
                     VerticalAlignment="Stretch"
                     Click="CloseButton_Click"
-                    Content="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons},
-                                          FontSize=16,
-                                          Glyph=&#xE711;}"
+                    Content="{icx:FluentIcon Icon=Dismiss, FontSize=20}"
                     IsEnabled="{x:Bind LyricsWindowStatus.WindowState, Mode=OneWay, Converter={StaticResource EnumToBoolConverter}, ConverterParameter=1}">
                     <ToolTipService.ToolTip>
                         <TextBlock x:Uid="SettingsPageCloseStatus" />
@@ -151,9 +146,7 @@
                 <ToggleButton
                     Grid.Column="0"
                     HorizontalAlignment="Stretch"
-                    Content="{ui:FontIcon FontSize=16,
-                                          FontFamily={StaticResource SegoeFluentIcons},
-                                          Glyph=&#xE80F;}"
+                    Content="{icx:FluentIcon Icon=Home, FontSize=20}"
                     IsChecked="{x:Bind LyricsWindowStatus.IsDefault, Mode=TwoWay}">
                     <ToolTipService.ToolTip>
                         <TextBlock x:Uid="LyricsWindowSettingsControlSetDefault" />
@@ -162,23 +155,19 @@
                 <ToggleButton
                     Grid.Column="1"
                     HorizontalAlignment="Stretch"
-                    Content="{ui:FontIcon FontSize=16,
-                                          FontFamily={StaticResource SegoeFluentIcons},
-                                          Glyph=&#xE72E;}"
+                    Content="{icx:FluentIcon Icon=LockClosed, FontSize=20}"
                     IsChecked="{x:Bind LyricsWindowStatus.IsLocked, Mode=TwoWay}" />
                 <ToggleButton
                     Grid.Column="2"
                     HorizontalAlignment="Stretch"
                     IsChecked="{x:Bind LyricsWindowStatus.IsAlwaysOnTop, Mode=TwoWay}">
                     <Grid>
-                        <FontIcon
-                            FontFamily="{StaticResource SegoeFluentIcons}"
-                            FontSize="16"
-                            Glyph="&#xE840;" />
-                        <FontIcon
-                            FontFamily="{StaticResource SegoeFluentIcons}"
-                            FontSize="16"
-                            Glyph="&#xE841;" />
+                        <ic:FluentIcon
+                            FontSize="20"
+                            Icon="Pin" />
+                        <ic:FluentIcon
+                            FontSize="20"
+                            Icon="Pin" IconVariant="Filled" />
                     </Grid>
                 </ToggleButton>
             </Grid>
@@ -212,13 +201,12 @@
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
-                    <FontIcon
+                    <ic:FluentIcon
                         x:Name="MonitorWarningIcon"
                         Grid.Column="0"
-                        FontFamily="{StaticResource SegoeFluentIcons}"
-                        FontSize="16"
+                        FontSize="20"
                         Foreground="{ThemeResource SystemFillColorCriticalBrush}"
-                        Glyph="&#xE7BA;" />
+                        Icon="Warning" />
                     <TextBlock
                         x:Name="MonitorWarningDisconnectedText"
                         x:Uid="DemoWindowGridMonitorDisconnected"
