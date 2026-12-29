@@ -71,8 +71,8 @@ public partial class SystemTrayViewModel : ObservableRecipient, ISingletonViewMo
     private static string GetDefaultTrayIconPath()
     {
         return PackageHelper.IsDevPackage
-            ? "ms-appx:///Assets/Logo.Dev.ico"
-            : "ms-appx:///Assets/Logo.ico";
+            ? "ms-appx:///Assets/Logos/Logo.Dev.ico"
+            : "ms-appx:///Assets/Logos/Logo.ico";
     }
 
     public void UpdateSystemTrayIcon()
@@ -81,12 +81,12 @@ public partial class SystemTrayViewModel : ObservableRecipient, ISingletonViewMo
 
         if (_settingsService.AppSettings.SystemTraySettings.ColorfulSystemTrayIcon)
         {
-            TrayIconPath = $"ms-appx:///Assets/Logo{suffix}.ico";
+            TrayIconPath = $"ms-appx:///Assets/Logos/Logo{suffix}.ico";
         }
         else
         {
             var isDark = _systemUiProvider.GetSystemTheme() == AppTheme.Dark;
-            TrayIconPath = $"ms-appx:///Assets/Logo{(isDark ? "White" : "Black")}{suffix}.ico";
+            TrayIconPath = $"ms-appx:///Assets/Logos/Logo{(isDark ? "White" : "Black")}{suffix}.ico";
         }
     }
 

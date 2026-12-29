@@ -78,17 +78,10 @@
         <NavigationViewItemSeparator Grid.Row="2" />
 
         <Grid Grid.Row="3" Visibility="{x:Bind ViewModel.SMTCService.TrackPlayingQueue.Count, Mode=OneWay, Converter={StaticResource IntNegationToVisibilityConverter}}">
-            <StackPanel
+            <local:EmptyStateControl
+                x:Uid="MusicGalleryPagePlayingQueueEmpty"
                 Margin="0,24"
-                HorizontalAlignment="Center"
-                VerticalAlignment="Center"
-                Spacing="12">
-                <Image MaxWidth="100" Source="/Assets/EmptyBox.png" />
-                <TextBlock
-                    x:Uid="MusicGalleryPagePlayingQueueEmpty"
-                    HorizontalAlignment="Center"
-                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-            </StackPanel>
+                Glyph="&#xE8FD;" />
         </Grid>
 
         <ListView

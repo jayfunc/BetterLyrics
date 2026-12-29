@@ -37,7 +37,7 @@
                         <ToolTip x:Uid="SettingsPagePaneToggleButtonToolTip" />
                     </ToolTipService.ToolTip>
                     <StackPanel Orientation="Horizontal" Spacing="16">
-                        <Image Height="16" Source="/Assets/Logo.png" />
+                        <Image Height="16" Source="/Assets/Logos/Logo.png" />
                         <TextBlock
                             VerticalAlignment="Center"
                             Style="{ThemeResource CaptionTextBlockStyle}"
@@ -152,7 +152,7 @@
                     x:Name="ContentSwitch"
                     Grid.Row="0"
                     Background="{ThemeResource LayerFillColorDefaultBrush}"
-                    CornerRadius="{StaticResource ControlCornerRadius}"
+                    CornerRadius="4,0,0,4"
                     Value="{x:Bind ViewModel.SelectedNavItem.Section, Mode=OneWay}">
                     <controls:SwitchPresenter.ContentTransitions>
                         <TransitionCollection>

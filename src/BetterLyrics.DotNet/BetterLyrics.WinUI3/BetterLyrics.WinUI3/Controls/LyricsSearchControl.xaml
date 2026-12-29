@@ -437,21 +437,15 @@
                                         HorizontalAlignment="Center"
                                         VerticalAlignment="Center"
                                         Opacity="{x:Bind IsSearching, Converter={StaticResource BoolNegationToOpacityConverter}, Mode=OneWay}"
-                                        Spacing="6"
+                                        Spacing="12"
                                         Visibility="{x:Bind IsFound, Converter={StaticResource BoolNegationToVisibilityConverter}, Mode=OneWay}">
-                                        <Image
-                                            MaxWidth="48"
-                                            HorizontalAlignment="Center"
-                                            Source="/Assets/Empty.png" />
-                                        <TextBlock
+                                        <local:EmptyStateControl
                                             x:Uid="LyricsSearchControlNotFound"
-                                            HorizontalAlignment="Center"
-                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                            Glyph="&#xE721;"
                                             Visibility="{x:Bind IsSearchStopped, Mode=OneWay, Converter={StaticResource BoolNegationToVisibilityConverter}}" />
-                                        <TextBlock
+                                        <local:EmptyStateControl
                                             x:Uid="LyricsSearchControlSearchStopped"
-                                            HorizontalAlignment="Center"
-                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                            Glyph="&#xE721;"
                                             Visibility="{x:Bind IsSearchStopped, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
                                         <Button
                                             HorizontalAlignment="Center"
@@ -503,13 +497,7 @@
                         </interactivity:DataTriggerBehavior>
                     </interactivity:Interaction.Behaviors>
                 </ListView>
-                <StackPanel
-                    Grid.Row="1"
-                    Padding="0,36"
-                    HorizontalAlignment="Center"
-                    VerticalAlignment="Center"
-                    Spacing="12">
-                    <Image MaxWidth="100" Source="/Assets/Empty.png" />
+                <local:EmptyStateControl Grid.Row="1" Glyph="&#xE721;">
                     <interactivity:Interaction.Behaviors>
                         <interactivity:DataTriggerBehavior
                             Binding="{x:Bind ViewModel.LyricsSearchResults.Count, Mode=OneWay}"
@@ -524,7 +512,7 @@
                             <interactivity:ChangePropertyAction PropertyName="Visibility" Value="Visible" />
                         </interactivity:DataTriggerBehavior>
                     </interactivity:Interaction.Behaviors>
-                </StackPanel>
+                </local:EmptyStateControl>
                 <controls:SettingsCard
                     x:Uid="LyricsSearchControlSortByMatch"
                     Grid.Row="2"
@@ -662,13 +650,7 @@
                         </ListView.ItemTemplate>
                     </ListView>
                 </Grid>
-                <StackPanel
-                    Grid.Row="1"
-                    Padding="0,36"
-                    HorizontalAlignment="Center"
-                    VerticalAlignment="Center"
-                    Spacing="12">
-                    <Image MaxWidth="100" Source="/Assets/Page.png" />
+                <local:EmptyStateControl Grid.Row="1" Glyph="&#xE8A5;">
                     <interactivity:Interaction.Behaviors>
                         <interactivity:DataTriggerBehavior
                             Binding="{x:Bind ViewModel.LyricsDataArr, Mode=OneWay}"
@@ -683,7 +665,7 @@
                             <interactivity:ChangePropertyAction PropertyName="Visibility" Value="Visible" />
                         </interactivity:DataTriggerBehavior>
                     </interactivity:Interaction.Behaviors>
-                </StackPanel>
+                </local:EmptyStateControl>
             </Grid>
         </Grid>
         <!--  操作栏  -->

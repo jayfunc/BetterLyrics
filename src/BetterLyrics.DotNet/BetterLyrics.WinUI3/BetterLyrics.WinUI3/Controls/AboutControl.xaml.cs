@@ -196,8 +196,8 @@ public sealed partial class AboutControl : BaseUserControl
         Ioc.Default.GetRequiredService<IGsmtcService>();
 
     private static readonly Uri AppLogoUri = new(PackageHelper.IsDevPackage
-        ? "ms-appx:///Assets/Logo.Dev.png"
-        : "ms-appx:///Assets/Logo.png");
+        ? "ms-appx:///Assets/Logos/Logo.Dev.png"
+        : "ms-appx:///Assets/Logos/Logo.png");
 
     public ImageSource AppLogoSource { get; } = new BitmapImage(AppLogoUri);
 

@@ -46,7 +46,7 @@ public static class PathHelper
     public static string SettingsDirectory => Path.Combine(LocalFolderPath, "settings");
     public static string SettingsFilePath => Path.Combine(SettingsDirectory, "settings.json");
 
-    public static string AlbumArtPlaceholderPath => Path.Combine(AssetsFolderPath, "AlbumArtPlaceholder.png");
+    public static string AlbumArtPlaceholderPath => Path.Combine(AssetsFolderPath, "Images", "AlbumArtPlaceholder.png");
 
     public static string LogDirectory => Path.Combine(CacheFolderPath, "logs");
     public static string LogFilePattern => Path.Combine(LogDirectory, "log-.txt");

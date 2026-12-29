@@ -1,7 +1,7 @@
 <#
     Generates the dev-channel tile assets, window icon, About logo and tray icons by
     stamping a DEV badge on the release artwork. Run it after the release logos change,
-    then commit Images/Dev, Logo.Dev.ico and Assets/Logo*.Dev.*.
+    then commit Images/Dev, Logo.Dev.ico and Assets/Logos/Logo*.Dev.*.
 #>
 [CmdletBinding()]
 param(
@@ -255,7 +255,7 @@ Get-ChildItem -LiteralPath $SourceDir -Filter '*.png' |
 New-DevIco $IconSource $IconOutput
 
 # About page logo.
-$assetsDir = Join-Path $appDir 'Assets'
+$assetsDir = Join-Path $appDir 'Assets/Logos'
 New-DevAboutImage (Join-Path $assetsDir 'Logo.png') (Join-Path $assetsDir 'Logo.Dev.png')
 
 # System tray: same badge, monochrome variants included.

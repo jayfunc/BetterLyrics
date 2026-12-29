@@ -45,21 +45,11 @@
             </ListView.ItemTemplate>
         </ListView>
 
-        <StackPanel
+        <local:EmptyStateControl
+            x:Uid="PluginManagerControlNoPluginsInstalled"
             Grid.Row="1"
-            HorizontalAlignment="Center"
-            VerticalAlignment="Center"
-            Visibility="{x:Bind ViewModel.IsListEmpty, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
-            <FontIcon
-                FontFamily="{StaticResource SegoeFluentIcons}"
-                FontSize="48"
-                Glyph="&#xE74C;"
-                Opacity="0.3" />
-            <TextBlock
-                x:Uid="PluginManagerControlNoPluginsInstalled"
-                Margin="0,12,0,0"
-                Opacity="0.5" />
-        </StackPanel>
+            Glyph="&#xE74C;"
+            Visibility="{x:Bind ViewModel.IsListEmpty, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
 
     </Grid>
 

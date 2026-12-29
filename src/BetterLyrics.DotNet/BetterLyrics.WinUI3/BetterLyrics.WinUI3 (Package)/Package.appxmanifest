@@ -74,7 +74,7 @@
                 </uap5:Extension>
                 <uap:Extension Category="windows.fileTypeAssociation">
                     <uap:FileTypeAssociation Name="blp">
-                        <uap:Logo>Assets\LogoPlugin.png</uap:Logo>
+                        <uap:Logo>Assets\Logos\LogoPlugin.png</uap:Logo>
                         <uap:DisplayName>BetterLyrics Plugin</uap:DisplayName>
                         <uap:SupportedFileTypes>
                             <uap:FileType>.blp</uap:FileType>
@@ -85,7 +85,7 @@
                 </uap:Extension>
                 <uap:Extension Category="windows.fileTypeAssociation">
                     <uap:FileTypeAssociation Name="blm">
-                        <uap:Logo>Assets\LogoMode.png</uap:Logo>
+                        <uap:Logo>Assets\Logos\LogoMode.png</uap:Logo>
                         <uap:DisplayName>BetterLyrics Mode</uap:DisplayName>
                         <uap:SupportedFileTypes>
                             <uap:FileType>.blm</uap:FileType>
@@ -97,7 +97,7 @@
                 <uap:Extension Category="windows.protocol">
                     <uap:Protocol Name="betterlyrics">
                         <uap:DisplayName>Open with BetterLyrics</uap:DisplayName>
-                        <uap:Logo>Assets\Logo.png</uap:Logo>
+                        <uap:Logo>Assets\Logos\Logo.png</uap:Logo>
                     </uap:Protocol>
                 </uap:Extension>
                 <com:Extension Category="windows.comServer">

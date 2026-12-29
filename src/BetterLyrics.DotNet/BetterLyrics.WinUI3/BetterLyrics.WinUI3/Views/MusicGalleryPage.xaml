@@ -862,16 +862,7 @@
                     </controls:Case>
                 </controls:SwitchPresenter>
                 <Grid Grid.Row="3" Visibility="{x:Bind ViewModel.IsLocalMediaNotFound, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
-                    <StackPanel
-                        HorizontalAlignment="Center"
-                        VerticalAlignment="Center"
-                        Spacing="12">
-                        <Image MaxWidth="200" Source="/Assets/EmptyState.png" />
-                        <TextBlock
-                            x:Uid="MusicGalleryPageFileNotFound"
-                            HorizontalAlignment="Center"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                    </StackPanel>
+                    <uc:EmptyStateControl x:Uid="MusicGalleryPageFileNotFound" Glyph="&#xE8D6;" />
                 </Grid>
                 <NavigationViewItemSeparator Grid.Row="4" />
                 <!--  底部命令栏  -->

@@ -58,7 +58,7 @@
                 </Rectangle>
             </controls:OpacityMaskView.OpacityMask>
             <Grid>
-                <Image Source="ms-appx:///Assets/Banner.png" Stretch="UniformToFill" />
+                <Image Source="ms-appx:///Assets/Images/Banner.png" Stretch="UniformToFill" />
                 <Border>
                     <Border.Background>
                         <media:AcrylicBrush
@@ -235,7 +235,7 @@
                                     </StackPanel>
                                     <HyperlinkButton.ContextFlyout>
                                         <Flyout x:Name="AlipayWeChatPayFlyout" FlyoutPresenterStyle="{StaticResource FlyoutGhostStyle}">
-                                            <Image Height="280" Source="/Assets/AlipayWeChatPay.png" />
+                                            <Image Height="280" Source="/Assets/Images/AlipayWeChatPay.png" />
                                         </Flyout>
                                     </HyperlinkButton.ContextFlyout>
                                 </HyperlinkButton>

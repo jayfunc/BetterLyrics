@@ -6,8 +6,8 @@
 //   node tools/contributors/generate.mjs --check  # fail if the files are stale
 //
 // The CSV files are the single source of truth:
-//   src/BetterLyrics.DotNet/BetterLyrics.WinUI3/BetterLyrics.WinUI3/Assets/Contributors.csv
-//   src/BetterLyrics.DotNet/BetterLyrics.WinUI3/BetterLyrics.WinUI3/Assets/Donors.csv
+//   src/BetterLyrics.DotNet/BetterLyrics.WinUI3/BetterLyrics.WinUI3/Assets/Data/Contributors.csv
+//   src/BetterLyrics.DotNet/BetterLyrics.WinUI3/BetterLyrics.WinUI3/Assets/Data/Donors.csv
 
 import fs from "node:fs";
 import path from "node:path";
@@ -17,7 +17,7 @@ const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(scriptDir, "../..");
 const assetsDir = path.join(
   repoRoot,
-  "src/BetterLyrics.DotNet/BetterLyrics.WinUI3/BetterLyrics.WinUI3/Assets",
+  "src/BetterLyrics.DotNet/BetterLyrics.WinUI3/BetterLyrics.WinUI3/Assets/Data",
 );
 const config = JSON.parse(fs.readFileSync(path.join(scriptDir, "config.json"), "utf8"));
 const checkOnly = process.argv.includes("--check");

@@ -23,8 +23,8 @@ public sealed partial class GuideWindow : BaseWindow
     private const int StepCount = 5;
 
     private static readonly Uri AppLogoUri = new(PackageHelper.IsDevPackage
-        ? "ms-appx:///Assets/Logo.Dev.png"
-        : "ms-appx:///Assets/Logo.png");
+        ? "ms-appx:///Assets/Logos/Logo.Dev.png"
+        : "ms-appx:///Assets/Logos/Logo.png");
 
     private readonly Border[] _stepDots;
     private readonly bool _animationsEnabled;

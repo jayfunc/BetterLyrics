@@ -156,20 +156,11 @@
                                     </ItemsPanelTemplate>
                                 </ListView.ItemsPanel>
                             </ListView>
-                            <Grid Visibility="{x:Bind CustomProfiles.Count, Mode=OneWay, Converter={StaticResource IntNegationToVisibilityConverter}}">
-                                <StackPanel
-                                    Margin="0,24"
-                                    HorizontalAlignment="Center"
-                                    VerticalAlignment="Center"
-                                    Spacing="12">
-                                    <Image MaxWidth="100" Source="/Assets/EmptyBox.png" />
-                                    <TextBlock
-                                        x:Uid="LayoutSettingsControlCustomProfilesEmpty"
-                                        HorizontalAlignment="Center"
-                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                        TextWrapping="Wrap" />
-                                </StackPanel>
-                            </Grid>
+                            <uc:EmptyStateControl
+                                x:Uid="LayoutSettingsControlCustomProfilesEmpty"
+                                Margin="0,24"
+                                Glyph="&#xE8A5;"
+                                Visibility="{x:Bind CustomProfiles.Count, Mode=OneWay, Converter={StaticResource IntNegationToVisibilityConverter}}" />
                         </Grid>
                     </Expander>
                 </StackPanel>

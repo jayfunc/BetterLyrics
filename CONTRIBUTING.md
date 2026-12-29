@@ -18,9 +18,9 @@ We welcome code contributions through GitHub Pull Requests:
 
 ### Contributors / 贡献者名单
 
-- Contributor and donor lists live in `Assets/Contributors.csv` and `Assets/Donors.csv`; the app reads them directly.
+- Contributor and donor lists live in `Assets/Data/Contributors.csv` and `Assets/Data/Donors.csv`; the app reads them directly.
 - After editing either CSV, run `node tools/contributors/generate.mjs`. It rewrites the contributor tables in both READMEs and the donor table in `docs/SPONSORS.md`; `config.json` maps badge emoji and the core maintainer role.
-- 贡献者与赞助者名单以 `Assets/Contributors.csv`、`Assets/Donors.csv` 为唯一来源；修改任一 CSV 后运行上述脚本同步 README 与 `docs/SPONSORS.md`（徽章与核心维护者文案在 `tools/contributors/config.json`）。
+- 贡献者与赞助者名单以 `Assets/Data/Contributors.csv`、`Assets/Data/Donors.csv` 为唯一来源；修改任一 CSV 后运行上述脚本同步 README 与 `docs/SPONSORS.md`（徽章与核心维护者文案在 `tools/contributors/config.json`）。
 
 ### Third-party notices / 第三方许可
 

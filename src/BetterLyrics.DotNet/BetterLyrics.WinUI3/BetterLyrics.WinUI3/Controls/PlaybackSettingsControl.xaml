@@ -179,32 +179,18 @@
                         </Grid>
 
                         <!--  播放源空白占位  -->
-                        <StackPanel
+                        <local:EmptyStateControl
+                            x:Uid="SettingsPagePlaybackNotFound"
                             Grid.Row="1"
-                            HorizontalAlignment="Center"
-                            VerticalAlignment="Center"
-                            Spacing="12"
-                            Visibility="{x:Bind ViewModel.HasProviders, Mode=OneWay, Converter={StaticResource BoolNegationToVisibilityConverter}}">
-                            <Image MaxWidth="200" Source="/Assets/Leaf.png" />
-                            <TextBlock
-                                x:Uid="SettingsPagePlaybackNotFound"
-                                HorizontalAlignment="Center"
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                        </StackPanel>
+                            Glyph="&#xEA69;"
+                            Visibility="{x:Bind ViewModel.HasProviders, Mode=OneWay, Converter={StaticResource BoolNegationToVisibilityConverter}}" />
 
                         <!--  搜索无结果占位  -->
-                        <StackPanel
+                        <local:EmptyStateControl
+                            x:Uid="SettingsPageSearchNotFound"
                             Grid.Row="1"
-                            HorizontalAlignment="Center"
-                            VerticalAlignment="Center"
-                            Spacing="12"
-                            Visibility="{x:Bind ViewModel.HasNoMatchingProviders, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
-                            <Image MaxWidth="100" Source="/Assets/Empty.png" />
-                            <TextBlock
-                                x:Uid="SettingsPageSearchNotFound"
-                                HorizontalAlignment="Center"
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                        </StackPanel>
+                            Glyph="&#xE721;"
+                            Visibility="{x:Bind ViewModel.HasNoMatchingProviders, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
 
                         <!--  Playback source config panel  -->
                         <local:FloatSidePanel
@@ -895,7 +881,7 @@
                                 <TextBlock Style="{StaticResource SettingsSectionHeaderTextBlockStyle}" Text="Last.fm" />
                                 <controls:SettingsExpander
                                     Header="Last.fm"
-                                    HeaderIcon="{ui:BitmapIcon Source=ms-appx:///Assets/LastFM.png}"
+                                    HeaderIcon="{ui:BitmapIcon Source=ms-appx:///Assets/Icons/LastFM.png}"
                                     IsExpanded="True">
                                     <StackPanel Orientation="Horizontal" Spacing="6">
                                         <local:ExternalLinkButton x:Uid="Help" NavigateUri="{x:Bind constants:Link.LastFmApiAccounts}" />
@@ -975,7 +961,7 @@
                                 <TextBlock Style="{StaticResource SettingsSectionHeaderTextBlockStyle}" Text="ListenBrainz" />
                                 <controls:SettingsExpander
                                     Header="ListenBrainz"
-                                    HeaderIcon="{ui:BitmapIcon Source=ms-appx:///Assets/ListenBrainz.png}"
+                                    HeaderIcon="{ui:BitmapIcon Source=ms-appx:///Assets/Icons/ListenBrainz.png}"
                                     IsExpanded="True">
                                     <StackPanel Orientation="Horizontal" Spacing="6">
                                         <local:ExternalLinkButton x:Uid="Help" NavigateUri="{x:Bind constants:Link.ListenBrainzSettings}" />
@@ -1012,7 +998,7 @@
                                 <TextBlock Style="{StaticResource SettingsSectionHeaderTextBlockStyle}" Text="Discord" />
                                 <controls:SettingsExpander
                                     Header="Discord"
-                                    HeaderIcon="{ui:BitmapIcon Source=ms-appx:///Assets/Discord.png}"
+                                    HeaderIcon="{ui:BitmapIcon Source=ms-appx:///Assets/Icons/Discord.png}"
                                     IsExpanded="{x:Bind ViewModel.IsDiscordConnected, Mode=OneWay}">
                                     <controls:SettingsExpander.Items>
                                         <controls:SettingsCard x:Uid="SettingsPageDiscordUsername" IsEnabled="{x:Bind ViewModel.IsDiscordConnected, Mode=OneWay}">

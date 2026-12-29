@@ -102,7 +102,7 @@ public partial class AboutControlViewModel : ObservableObject, ITransientViewMod
 
     private async Task LoadContributorsAsync()
     {
-        var lines = await _assetReaderProvider.ReadAllLinesAsync("Contributors.csv");
+        var lines = await _assetReaderProvider.ReadAllLinesAsync("Data/Contributors.csv");
 
         for (var i = 1; i < lines.Count; i++)
         {
@@ -124,7 +124,7 @@ public partial class AboutControlViewModel : ObservableObject, ITransientViewMod
 
     private async Task LoadDonorsAsync()
     {
-        var lines = await _assetReaderProvider.ReadAllLinesAsync("Donors.csv");
+        var lines = await _assetReaderProvider.ReadAllLinesAsync("Data/Donors.csv");
 
         for (var i = 1; i < lines.Count; i++)
         {

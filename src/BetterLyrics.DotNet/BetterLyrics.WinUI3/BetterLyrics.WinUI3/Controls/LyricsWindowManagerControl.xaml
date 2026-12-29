@@ -310,7 +310,7 @@
         </Grid>
 
         <local:FloatSidePanel x:Name="ConfigPanel" IsOpen="{x:Bind ViewModel.IsConfigPanelOpen, Mode=TwoWay}">
-            <Grid>
+            <Grid Background="{ThemeResource LayerFillColorDefaultBrush}">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="*" />
