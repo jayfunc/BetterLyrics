@@ -828,6 +828,7 @@
   <data name="SettingsPageMusicGallery.Text" xml:space="preserve"><value>Galeri musik</value></data>
   <data name="SettingsPageMusicLib.Description" xml:space="preserve"><value>Tambahkan folder yang berisi musik atau lirik</value></data>
   <data name="SettingsPageMusicLib.Header" xml:space="preserve"><value>Pustaka media lokal</value></data>
+  <data name="SettingsPageMusicLibEmpty.Text" xml:space="preserve"><value>Belum ada folder media yang ditambahkan</value></data>
   <data name="SettingsPageNarrowMode.Text" xml:space="preserve"><value>Mode sempit</value></data>
   <data name="SettingsPageNextSongHotKey.Header" xml:space="preserve"><value>Pintasan trek berikutnya</value></data>
   <data name="SettingsPageOpacity.Header" xml:space="preserve"><value>Opasitas</value></data>
@@ -874,6 +875,7 @@
   <data name="SettingsPageShadowIntensity.Header" xml:space="preserve"><value>Intensitas bayangan</value></data>
   <data name="SettingsPageLayoutsStore.Content" xml:space="preserve"><value>Kunjungi toko tata letak</value></data>
   <data name="SettingsPageModesStore.Content" xml:space="preserve"><value>Kunjungi toko mode</value></data>
+  <data name="SettingsPageMoreActions.Content" xml:space="preserve"><value>Tindakan lainnya</value></data>
   <data name="SettingsPageShortcut.Text" xml:space="preserve"><value>Pintasan</value></data>
   <data name="SettingsPageShortcutRegFailInfo" xml:space="preserve"><value>Pendaftaran tombol pintas gagal</value></data>
   <data name="SettingsPageShortcutRegSuccessInfo" xml:space="preserve"><value>Pendaftaran tombol pintas berhasil</value></data>

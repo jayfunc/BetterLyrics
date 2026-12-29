@@ -46,6 +46,9 @@ public sealed partial class LyricsWindowManagerControl : BaseUserControl
     {
         InitializeComponent();
         DataContext = Ioc.Default.GetRequiredService<LyricsWindowManagerControlViewModel>();
+
+        PageHeader.Title = _localizationService.GetLocalizedString("SettingsPageRecordedWindowStatus/Text");
+        ModesStoreMenuItem.Text = _localizationService.GetLocalizedString("SettingsPageModesStore/Content");
     }
 
     protected override void BindGeneratedControls()
@@ -243,6 +246,11 @@ public sealed partial class LyricsWindowManagerControl : BaseUserControl
     private async void ImportButton_Click(object sender, RoutedEventArgs e)
     {
         await ShowImportDialogAsync();
+    }
+
+    private async void ModesStoreMenuItem_Click(object sender, RoutedEventArgs e)
+    {
+        await _launcherProvider.LaunchUriAsync(new Uri(BetterLyrics.Core.Constants.Link.ModesStore));
     }
 
     protected override void OnLoaded()

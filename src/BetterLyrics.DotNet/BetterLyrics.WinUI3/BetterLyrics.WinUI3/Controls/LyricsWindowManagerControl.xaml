@@ -4,7 +4,6 @@
     x:Class="BetterLyrics.WinUI3.Controls.LyricsWindowManagerControl"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:constants="using:BetterLyrics.Core.Constants"
     xmlns:controls="using:CommunityToolkit.WinUI.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:enums="using:BetterLyrics.Core.Enums"
@@ -21,133 +20,111 @@
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
                     <RowDefinition Height="*" />
                 </Grid.RowDefinitions>
 
-                <TextBlock
-                    x:Uid="SettingsPageRecordedWindowStatus"
-                    Grid.Row="0"
-                    Margin="36,12,36,0"
-                    Style="{StaticResource BodyStrongTextBlockStyle}" />
+                <local:SettingsPageHeader x:Name="PageHeader" Grid.Row="0">
+                    <local:SettingsPageHeader.Actions>
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Button VerticalAlignment="Center" Content="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, FontSize=16, Glyph=&#xE7F4;}">
+                                <ToolTipService.ToolTip>
+                                    <TextBlock x:Uid="SettingsPageMonitorLayoutButton" />
+                                </ToolTipService.ToolTip>
+                                <Button.Flyout>
+                                    <Flyout Placement="BottomEdgeAlignedRight" ShouldConstrainToRootBounds="False">
+                                        <Grid Width="320" RowSpacing="10">
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                            </Grid.RowDefinitions>
+                                            <TextBlock x:Uid="SettingsPageMonitorLayoutButton" Style="{ThemeResource BodyStrongTextBlockStyle}" />
+                                            <local:MonitorLayoutControl
+                                                Grid.Row="1"
+                                                MinHeight="120"
+                                                HorizontalAlignment="Stretch" />
+                                            <Button
+                                                x:Uid="SettingsPageOpenDisplaySettingsButton"
+                                                Grid.Row="2"
+                                                HorizontalAlignment="Stretch"
+                                                Command="{x:Bind ViewModel.OpenSystemDisplaySettingsCommand}" />
+                                        </Grid>
+                                    </Flyout>
+                                </Button.Flyout>
+                            </Button>
 
-                <Grid
-                    Grid.Row="1"
-                    Margin="36,6,36,0"
-                    ColumnSpacing="8">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
+                            <!--  Import  -->
+                            <Button
+                                x:Uid="SettingsPageImport"
+                                VerticalAlignment="Center"
+                                Click="ImportButton_Click" />
 
-                    <Button
-                        Grid.Column="0"
-                        VerticalAlignment="Center"
-                        Content="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons},
-                                              FontSize=16,
-                                              Glyph=&#xE7F4;}">
-                        <ToolTipService.ToolTip>
-                            <TextBlock x:Uid="SettingsPageMonitorLayoutButton" />
-                        </ToolTipService.ToolTip>
-                        <Button.Flyout>
-                            <Flyout Placement="BottomEdgeAlignedRight" ShouldConstrainToRootBounds="False">
-                                <Grid Width="320" RowSpacing="10">
-                                    <Grid.RowDefinitions>
-                                        <RowDefinition Height="Auto" />
-                                        <RowDefinition Height="Auto" />
-                                        <RowDefinition Height="Auto" />
-                                    </Grid.RowDefinitions>
-                                    <TextBlock x:Uid="SettingsPageMonitorLayoutButton" Style="{ThemeResource BodyStrongTextBlockStyle}" />
-                                    <local:MonitorLayoutControl
-                                        Grid.Row="1"
-                                        MinHeight="120"
-                                        HorizontalAlignment="Stretch" />
-                                    <Button
-                                        x:Uid="SettingsPageOpenDisplaySettingsButton"
-                                        Grid.Row="2"
-                                        HorizontalAlignment="Stretch"
-                                        Command="{x:Bind ViewModel.OpenSystemDisplaySettingsCommand}" />
-                                </Grid>
-                            </Flyout>
-                        </Button.Flyout>
-                    </Button>
+                            <!--  Create from templates  -->
+                            <Button
+                                x:Uid="SettingsPageCreateFromTemplates"
+                                VerticalAlignment="Center"
+                                Style="{ThemeResource AccentButtonStyle}">
+                                <Button.Flyout>
+                                    <MenuFlyout ShouldConstrainToRootBounds="False">
+                                        <MenuFlyoutItem
+                                            x:Uid="SettingsPageStandardMode"
+                                            Command="{x:Bind ViewModel.CreateLyricsWindowStatusCommand}"
+                                            CommandParameter="{x:Bind enums:LyricsWindowMode.Standard}" />
+                                        <MenuFlyoutItem
+                                            x:Uid="SettingsPageDesktopMode"
+                                            Command="{x:Bind ViewModel.CreateLyricsWindowStatusCommand}"
+                                            CommandParameter="{x:Bind enums:LyricsWindowMode.Desktop}" />
+                                        <MenuFlyoutItem
+                                            x:Uid="SettingsPageDockedMode"
+                                            Command="{x:Bind ViewModel.CreateLyricsWindowStatusCommand}"
+                                            CommandParameter="{x:Bind enums:LyricsWindowMode.Docked}" />
+                                        <MenuFlyoutItem
+                                            x:Uid="SettingsPageFullscreenMode"
+                                            Command="{x:Bind ViewModel.CreateLyricsWindowStatusCommand}"
+                                            CommandParameter="{x:Bind enums:LyricsWindowMode.Fullscreen}" />
+                                        <MenuFlyoutItem
+                                            x:Uid="SettingsPageNarrowMode"
+                                            Command="{x:Bind ViewModel.CreateLyricsWindowStatusCommand}"
+                                            CommandParameter="{x:Bind enums:LyricsWindowMode.Narrow}" />
+                                        <MenuFlyoutItem
+                                            x:Uid="SettingsPageTaskbarMode"
+                                            Command="{x:Bind ViewModel.CreateLyricsWindowStatusCommand}"
+                                            CommandParameter="{x:Bind enums:LyricsWindowMode.Taskbar}" />
+                                        <MenuFlyoutItem
+                                            x:Uid="SettingsPageWallpaperMode"
+                                            Command="{x:Bind ViewModel.CreateLyricsWindowStatusCommand}"
+                                            CommandParameter="{x:Bind enums:LyricsWindowMode.Wallpaper}" />
+                                    </MenuFlyout>
+                                </Button.Flyout>
+                            </Button>
 
-                    <Button
-                        Grid.Column="1"
-                        VerticalAlignment="Center"
-                        Command="{x:Bind ViewModel.ShowEmbeddedConfigPanelCommand}">
-                        <TextBlock x:Uid="LyricsWindowSettingsControlConfigMusicGalleryLyrics" TextWrapping="Wrap" />
-                    </Button>
+                            <Button VerticalAlignment="Center" Content="{ui:FontIcon FontFamily={StaticResource SegoeFluentIcons}, FontSize=16, Glyph=&#xE712;}">
+                                <ToolTipService.ToolTip>
+                                    <ToolTip x:Uid="SettingsPageMoreActions" />
+                                </ToolTipService.ToolTip>
+                                <Button.Flyout>
+                                    <MenuFlyout Placement="BottomEdgeAlignedRight">
+                                        <ToggleMenuFlyoutItem x:Uid="SettingsPageMultiNowPlayingWindows" IsChecked="{x:Bind ViewModel.AppSettings.GeneralSettings.MultiNowPlayingWindowMode, Mode=TwoWay}" />
+                                        <MenuFlyoutSeparator />
+                                        <MenuFlyoutItem x:Uid="LyricsWindowSettingsControlConfigMusicGalleryLyrics" Command="{x:Bind ViewModel.ShowEmbeddedConfigPanelCommand}">
+                                            <MenuFlyoutItem.Icon>
+                                                <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" Glyph="&#xE90F;" />
+                                            </MenuFlyoutItem.Icon>
+                                        </MenuFlyoutItem>
+                                        <MenuFlyoutSeparator />
+                                        <MenuFlyoutItem x:Name="ModesStoreMenuItem" Click="ModesStoreMenuItem_Click">
+                                            <MenuFlyoutItem.Icon>
+                                                <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" Glyph="&#xE8A7;" />
+                                            </MenuFlyoutItem.Icon>
+                                        </MenuFlyoutItem>
+                                    </MenuFlyout>
+                                </Button.Flyout>
+                            </Button>
+                        </StackPanel>
+                    </local:SettingsPageHeader.Actions>
+                </local:SettingsPageHeader>
 
-                    <StackPanel
-                        Grid.Column="2"
-                        VerticalAlignment="Center"
-                        Orientation="Horizontal"
-                        Spacing="8">
-                        <CheckBox
-                            MinWidth="0"
-                            MaxWidth="20"
-                            VerticalAlignment="Center"
-                            IsChecked="{x:Bind ViewModel.AppSettings.GeneralSettings.MultiNowPlayingWindowMode, Mode=TwoWay}" />
-                        <TextBlock x:Uid="SettingsPageMultiNowPlayingWindows" VerticalAlignment="Center" />
-                    </StackPanel>
-
-                    <!--  Modes store  -->
-                    <local:ExternalLinkButton
-                        x:Uid="SettingsPageModesStore"
-                        Grid.Column="4"
-                        VerticalAlignment="Center"
-                        NavigateUri="{x:Bind constants:Link.ModesStore}" />
-
-                    <!--  Import  -->
-                    <Button
-                        x:Uid="SettingsPageImport"
-                        Grid.Column="5"
-                        Click="ImportButton_Click" />
-
-                    <!--  Create from templates  -->
-                    <Button x:Uid="SettingsPageCreateFromTemplates" Grid.Column="6">
-                        <Button.Flyout>
-                            <MenuFlyout ShouldConstrainToRootBounds="False">
-                                <MenuFlyoutItem
-                                    x:Uid="SettingsPageStandardMode"
-                                    Command="{x:Bind ViewModel.CreateLyricsWindowStatusCommand}"
-                                    CommandParameter="{x:Bind enums:LyricsWindowMode.Standard}" />
-                                <MenuFlyoutItem
-                                    x:Uid="SettingsPageDesktopMode"
-                                    Command="{x:Bind ViewModel.CreateLyricsWindowStatusCommand}"
-                                    CommandParameter="{x:Bind enums:LyricsWindowMode.Desktop}" />
-                                <MenuFlyoutItem
-                                    x:Uid="SettingsPageDockedMode"
-                                    Command="{x:Bind ViewModel.CreateLyricsWindowStatusCommand}"
-                                    CommandParameter="{x:Bind enums:LyricsWindowMode.Docked}" />
-                                <MenuFlyoutItem
-                                    x:Uid="SettingsPageFullscreenMode"
-                                    Command="{x:Bind ViewModel.CreateLyricsWindowStatusCommand}"
-                                    CommandParameter="{x:Bind enums:LyricsWindowMode.Fullscreen}" />
-                                <MenuFlyoutItem
-                                    x:Uid="SettingsPageNarrowMode"
-                                    Command="{x:Bind ViewModel.CreateLyricsWindowStatusCommand}"
-                                    CommandParameter="{x:Bind enums:LyricsWindowMode.Narrow}" />
-                                <MenuFlyoutItem
-                                    x:Uid="SettingsPageTaskbarMode"
-                                    Command="{x:Bind ViewModel.CreateLyricsWindowStatusCommand}"
-                                    CommandParameter="{x:Bind enums:LyricsWindowMode.Taskbar}" />
-                                <MenuFlyoutItem
-                                    x:Uid="SettingsPageWallpaperMode"
-                                    Command="{x:Bind ViewModel.CreateLyricsWindowStatusCommand}"
-                                    CommandParameter="{x:Bind enums:LyricsWindowMode.Wallpaper}" />
-                            </MenuFlyout>
-                        </Button.Flyout>
-                    </Button>
-                </Grid>
-
-                <ScrollViewer Grid.Row="2">
+                <ScrollViewer Grid.Row="1">
                     <ListView
                         x:Name="WindowStatusListView"
                         Margin="36,6"

@@ -828,6 +828,7 @@
   <data name="SettingsPageMusicGallery.Text" xml:space="preserve"><value>แกลเลอรีเพลง</value></data>
   <data name="SettingsPageMusicLib.Description" xml:space="preserve"><value>เพิ่มโฟลเดอร์ที่มีเพลงหรือเนื้อเพลง</value></data>
   <data name="SettingsPageMusicLib.Header" xml:space="preserve"><value>คลังสื่อในเครื่อง</value></data>
+  <data name="SettingsPageMusicLibEmpty.Text" xml:space="preserve"><value>ยังไม่ได้เพิ่มโฟลเดอร์สื่อ</value></data>
   <data name="SettingsPageNarrowMode.Text" xml:space="preserve"><value>โหมดแคบ</value></data>
   <data name="SettingsPageNextSongHotKey.Header" xml:space="preserve"><value>ทางลัดแทร็กถัดไป</value></data>
   <data name="SettingsPageOpacity.Header" xml:space="preserve"><value>ความทึบ</value></data>
@@ -874,6 +875,7 @@
   <data name="SettingsPageShadowIntensity.Header" xml:space="preserve"><value>ความเข้มของเงา</value></data>
   <data name="SettingsPageLayoutsStore.Content" xml:space="preserve"><value>ไปที่ร้านค้าเลย์เอาต์</value></data>
   <data name="SettingsPageModesStore.Content" xml:space="preserve"><value>ไปที่ร้านค้าโหมด</value></data>
+  <data name="SettingsPageMoreActions.Content" xml:space="preserve"><value>การดำเนินการเพิ่มเติม</value></data>
   <data name="SettingsPageShortcut.Text" xml:space="preserve"><value>ทางลัด</value></data>
   <data name="SettingsPageShortcutRegFailInfo" xml:space="preserve"><value>ลงทะเบียนปุ่มลัดไม่สำเร็จ</value></data>
   <data name="SettingsPageShortcutRegSuccessInfo" xml:space="preserve"><value>ลงทะเบียนปุ่มลัดสำเร็จ</value></data>

@@ -18,6 +18,9 @@ public sealed partial class PluginManagerControl : BaseUserControl
     {
         InitializeComponent();
         DataContext = Ioc.Default.GetRequiredService<PluginManagerControlViewModel>();
+
+        var localizationService = Ioc.Default.GetRequiredService<ILocalizationService>();
+        PageHeader.Title = localizationService.GetLocalizedString("PluginManagerControlTitle/Text");
     }
 
     protected override void BindGeneratedControls()

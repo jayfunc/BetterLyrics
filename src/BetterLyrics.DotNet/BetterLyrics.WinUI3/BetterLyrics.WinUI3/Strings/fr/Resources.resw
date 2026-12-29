@@ -828,6 +828,7 @@
   <data name="SettingsPageMusicGallery.Text" xml:space="preserve"><value>Galerie musicale</value></data>
   <data name="SettingsPageMusicLib.Description" xml:space="preserve"><value>Ajouter des dossiers contenant de la musique ou des paroles</value></data>
   <data name="SettingsPageMusicLib.Header" xml:space="preserve"><value>Médiathèque locale</value></data>
+  <data name="SettingsPageMusicLibEmpty.Text" xml:space="preserve"><value>Aucun dossier multimédia ajouté</value></data>
   <data name="SettingsPageNarrowMode.Text" xml:space="preserve"><value>Mode étroit</value></data>
   <data name="SettingsPageNextSongHotKey.Header" xml:space="preserve"><value>Raccourci de piste suivante</value></data>
   <data name="SettingsPageOpacity.Header" xml:space="preserve"><value>Opacité</value></data>
@@ -874,6 +875,7 @@
   <data name="SettingsPageShadowIntensity.Header" xml:space="preserve"><value>Intensité de l’ombre</value></data>
   <data name="SettingsPageLayoutsStore.Content" xml:space="preserve"><value>Consulter la boutique de dispositions</value></data>
   <data name="SettingsPageModesStore.Content" xml:space="preserve"><value>Consulter la boutique de modes</value></data>
+  <data name="SettingsPageMoreActions.Content" xml:space="preserve"><value>Plus d’actions</value></data>
   <data name="SettingsPageShortcut.Text" xml:space="preserve"><value>Raccourcis</value></data>
   <data name="SettingsPageShortcutRegFailInfo" xml:space="preserve"><value>Échec de l’enregistrement du raccourci clavier</value></data>
   <data name="SettingsPageShortcutRegSuccessInfo" xml:space="preserve"><value>Raccourci clavier enregistré avec succès</value></data>

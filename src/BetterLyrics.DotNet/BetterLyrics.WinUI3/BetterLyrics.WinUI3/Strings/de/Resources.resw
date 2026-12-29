@@ -828,6 +828,7 @@
   <data name="SettingsPageMusicGallery.Text" xml:space="preserve"><value>Musikgalerie</value></data>
   <data name="SettingsPageMusicLib.Description" xml:space="preserve"><value>Ordner mit Musik oder Songtexten hinzufügen</value></data>
   <data name="SettingsPageMusicLib.Header" xml:space="preserve"><value>Lokale Mediathek</value></data>
+  <data name="SettingsPageMusicLibEmpty.Text" xml:space="preserve"><value>Noch keine Medienordner hinzugefügt</value></data>
   <data name="SettingsPageNarrowMode.Text" xml:space="preserve"><value>Schmaler Modus</value></data>
   <data name="SettingsPageNextSongHotKey.Header" xml:space="preserve"><value>Tastenkombination für nächsten Titel</value></data>
   <data name="SettingsPageOpacity.Header" xml:space="preserve"><value>Deckkraft</value></data>
@@ -874,6 +875,7 @@
   <data name="SettingsPageShadowIntensity.Header" xml:space="preserve"><value>Schattenintensität</value></data>
   <data name="SettingsPageLayoutsStore.Content" xml:space="preserve"><value>Layout-Shop aufrufen</value></data>
   <data name="SettingsPageModesStore.Content" xml:space="preserve"><value>Modus-Shop aufrufen</value></data>
+  <data name="SettingsPageMoreActions.Content" xml:space="preserve"><value>Weitere Aktionen</value></data>
   <data name="SettingsPageShortcut.Text" xml:space="preserve"><value>Tastenkombinationen</value></data>
   <data name="SettingsPageShortcutRegFailInfo" xml:space="preserve"><value>Registrierung der Tastenkombination fehlgeschlagen</value></data>
   <data name="SettingsPageShortcutRegSuccessInfo" xml:space="preserve"><value>Registrierung der Tastenkombination erfolgreich</value></data>

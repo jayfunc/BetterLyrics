@@ -2234,6 +2234,9 @@
   <data name="SettingsPageMusicLib.Header" xml:space="preserve">
     <value>Local Media Library</value>
   </data>
+  <data name="SettingsPageMusicLibEmpty.Text" xml:space="preserve">
+    <value>No media folders added yet</value>
+  </data>
   <data name="SettingsPageNarrowMode.Text" xml:space="preserve">
     <value>Narrow Mode</value>
   </data>
@@ -2371,6 +2374,9 @@
   </data>
   <data name="SettingsPageModesStore.Content" xml:space="preserve">
     <value>Visit Modes Store</value>
+  </data>
+  <data name="SettingsPageMoreActions.Content" xml:space="preserve">
+    <value>More actions</value>
   </data>
   <data name="SettingsPageShortcut.Text" xml:space="preserve">
     <value>Shortcuts</value>

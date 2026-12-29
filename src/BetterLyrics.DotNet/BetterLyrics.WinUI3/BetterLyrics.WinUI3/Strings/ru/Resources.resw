@@ -828,6 +828,7 @@
   <data name="SettingsPageMusicGallery.Text" xml:space="preserve"><value>Музыкальная галерея</value></data>
   <data name="SettingsPageMusicLib.Description" xml:space="preserve"><value>Добавьте папки, содержащие музыку или тексты песен</value></data>
   <data name="SettingsPageMusicLib.Header" xml:space="preserve"><value>Локальная медиатека</value></data>
+  <data name="SettingsPageMusicLibEmpty.Text" xml:space="preserve"><value>Папки медиатеки ещё не добавлены</value></data>
   <data name="SettingsPageNarrowMode.Text" xml:space="preserve"><value>Узкий режим</value></data>
   <data name="SettingsPageNextSongHotKey.Header" xml:space="preserve"><value>Сочетание клавиш для следующего трека</value></data>
   <data name="SettingsPageOpacity.Header" xml:space="preserve"><value>Непрозрачность</value></data>
@@ -874,6 +875,7 @@
   <data name="SettingsPageShadowIntensity.Header" xml:space="preserve"><value>Интенсивность тени</value></data>
   <data name="SettingsPageLayoutsStore.Content" xml:space="preserve"><value>Перейти в магазин макетов</value></data>
   <data name="SettingsPageModesStore.Content" xml:space="preserve"><value>Перейти в магазин режимов</value></data>
+  <data name="SettingsPageMoreActions.Content" xml:space="preserve"><value>Другие действия</value></data>
   <data name="SettingsPageShortcut.Text" xml:space="preserve"><value>Сочетания клавиш</value></data>
   <data name="SettingsPageShortcutRegFailInfo" xml:space="preserve"><value>Не удалось зарегистрировать сочетание клавиш</value></data>
   <data name="SettingsPageShortcutRegSuccessInfo" xml:space="preserve"><value>Сочетание клавиш зарегистрировано</value></data>

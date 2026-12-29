@@ -828,6 +828,7 @@
   <data name="SettingsPageMusicGallery.Text" xml:space="preserve"><value>ミュージック ギャラリー</value></data>
   <data name="SettingsPageMusicLib.Description" xml:space="preserve"><value>音楽または歌詞を含むフォルダーを追加します</value></data>
   <data name="SettingsPageMusicLib.Header" xml:space="preserve"><value>ローカル メディア ライブラリ</value></data>
+  <data name="SettingsPageMusicLibEmpty.Text" xml:space="preserve"><value>メディア フォルダーはまだ追加されていません</value></data>
   <data name="SettingsPageNarrowMode.Text" xml:space="preserve"><value>ナロウ モード</value></data>
   <data name="SettingsPageNextSongHotKey.Header" xml:space="preserve"><value>次のトラックのショートカット</value></data>
   <data name="SettingsPageOpacity.Header" xml:space="preserve"><value>不透明度</value></data>
@@ -874,6 +875,7 @@
   <data name="SettingsPageShadowIntensity.Header" xml:space="preserve"><value>影の強さ</value></data>
   <data name="SettingsPageLayoutsStore.Content" xml:space="preserve"><value>レイアウト ストアを参照</value></data>
   <data name="SettingsPageModesStore.Content" xml:space="preserve"><value>モード ストアを参照</value></data>
+  <data name="SettingsPageMoreActions.Content" xml:space="preserve"><value>その他の操作</value></data>
   <data name="SettingsPageShortcut.Text" xml:space="preserve"><value>ショートカット</value></data>
   <data name="SettingsPageShortcutRegFailInfo" xml:space="preserve"><value>ホットキーの登録に失敗しました</value></data>
   <data name="SettingsPageShortcutRegSuccessInfo" xml:space="preserve"><value>ホットキーの登録に成功しました</value></data>

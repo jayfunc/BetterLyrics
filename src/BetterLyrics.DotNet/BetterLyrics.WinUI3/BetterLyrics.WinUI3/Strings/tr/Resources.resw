@@ -828,6 +828,7 @@
   <data name="SettingsPageMusicGallery.Text" xml:space="preserve"><value>Müzik galerisi</value></data>
   <data name="SettingsPageMusicLib.Description" xml:space="preserve"><value>Müzik veya şarkı sözü içeren klasörler ekleyin</value></data>
   <data name="SettingsPageMusicLib.Header" xml:space="preserve"><value>Yerel medya kitaplığı</value></data>
+  <data name="SettingsPageMusicLibEmpty.Text" xml:space="preserve"><value>Henüz medya klasörü eklenmedi</value></data>
   <data name="SettingsPageNarrowMode.Text" xml:space="preserve"><value>Dar mod</value></data>
   <data name="SettingsPageNextSongHotKey.Header" xml:space="preserve"><value>Sonraki parça kısayolu</value></data>
   <data name="SettingsPageOpacity.Header" xml:space="preserve"><value>Opaklık</value></data>
@@ -874,6 +875,7 @@
   <data name="SettingsPageShadowIntensity.Header" xml:space="preserve"><value>Gölge yoğunluğu</value></data>
   <data name="SettingsPageLayoutsStore.Content" xml:space="preserve"><value>Düzen mağazasını ziyaret et</value></data>
   <data name="SettingsPageModesStore.Content" xml:space="preserve"><value>Mod mağazasını ziyaret et</value></data>
+  <data name="SettingsPageMoreActions.Content" xml:space="preserve"><value>Diğer eylemler</value></data>
   <data name="SettingsPageShortcut.Text" xml:space="preserve"><value>Kısayollar</value></data>
   <data name="SettingsPageShortcutRegFailInfo" xml:space="preserve"><value>Kısayol tuşu kaydı başarısız</value></data>
   <data name="SettingsPageShortcutRegSuccessInfo" xml:space="preserve"><value>Kısayol tuşu kaydı başarılı</value></data>

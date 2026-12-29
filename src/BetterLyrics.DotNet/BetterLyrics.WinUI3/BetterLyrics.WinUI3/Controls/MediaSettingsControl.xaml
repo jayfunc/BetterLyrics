@@ -14,74 +14,67 @@
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <StackPanel Grid.Row="0" Margin="36,12,36,0">
-            <TextBlock x:Name="TitleTextBlock" Style="{StaticResource BodyStrongTextBlockStyle}" />
-            <TextBlock
-                x:Name="DescriptionTextBlock"
-                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                Style="{StaticResource CaptionTextBlockStyle}" />
-        </StackPanel>
+        <local:SettingsPageHeader x:Name="PageHeader" Grid.Row="0">
+            <local:SettingsPageHeader.Actions>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button Command="{x:Bind ViewModel.NavigationService.OpenMusicGalleryWindowCommand}">
+                        <TextBlock x:Uid="SystemTrayMusicGallery" />
+                    </Button>
+                    <SplitButton
+                        x:Uid="SettingsPageAddFolderButton"
+                        Click="AddLocalFolderButton_Click"
+                        Style="{ThemeResource AccentSplitButtonStyle}">
+                        <SplitButton.Flyout>
+                            <MenuFlyout>
+                                <MenuFlyoutItem
+                                    x:Uid="SettingsPageLocalFolder"
+                                    Command="{x:Bind ViewModel.AddMediaSourceCommand}"
+                                    CommandParameter="Local">
+                                    <MenuFlyoutItem.Icon>
+                                        <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" Glyph="&#xE8B7;" />
+                                    </MenuFlyoutItem.Icon>
+                                </MenuFlyoutItem>
 
-        <StackPanel
-            Grid.Row="1"
-            Margin="36,6,36,0"
-            Orientation="Horizontal"
-            Spacing="8">
-            <Button VerticalAlignment="Center" Command="{x:Bind ViewModel.NavigationService.OpenMusicGalleryWindowCommand}">
-                <TextBlock x:Uid="SystemTrayMusicGallery" />
-            </Button>
-            <DropDownButton x:Uid="SettingsPageAddFolderButton" VerticalAlignment="Center">
-                <DropDownButton.Flyout>
-                    <MenuFlyout>
-                        <MenuFlyoutItem
-                            x:Uid="SettingsPageLocalFolder"
-                            Command="{x:Bind ViewModel.AddMediaSourceCommand}"
-                            CommandParameter="Local">
-                            <MenuFlyoutItem.Icon>
-                                <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" Glyph="&#xE8B7;" />
-                            </MenuFlyoutItem.Icon>
-                        </MenuFlyoutItem>
+                                <MenuFlyoutSeparator />
 
-                        <MenuFlyoutSeparator />
+                                <MenuFlyoutItem
+                                    Command="{x:Bind ViewModel.AddMediaSourceCommand}"
+                                    CommandParameter="SMB"
+                                    Text="SMB">
+                                    <MenuFlyoutItem.Icon>
+                                        <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" Glyph="&#xE839;" />
+                                    </MenuFlyoutItem.Icon>
+                                </MenuFlyoutItem>
 
-                        <MenuFlyoutItem
-                            Command="{x:Bind ViewModel.AddMediaSourceCommand}"
-                            CommandParameter="SMB"
-                            Text="SMB">
-                            <MenuFlyoutItem.Icon>
-                                <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" Glyph="&#xE839;" />
-                            </MenuFlyoutItem.Icon>
-                        </MenuFlyoutItem>
+                                <MenuFlyoutItem
+                                    Command="{x:Bind ViewModel.AddMediaSourceCommand}"
+                                    CommandParameter="FTP"
+                                    Text="FTP">
+                                    <MenuFlyoutItem.Icon>
+                                        <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" Glyph="&#xE838;" />
+                                    </MenuFlyoutItem.Icon>
+                                </MenuFlyoutItem>
 
-                        <MenuFlyoutItem
-                            Command="{x:Bind ViewModel.AddMediaSourceCommand}"
-                            CommandParameter="FTP"
-                            Text="FTP">
-                            <MenuFlyoutItem.Icon>
-                                <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" Glyph="&#xE838;" />
-                            </MenuFlyoutItem.Icon>
-                        </MenuFlyoutItem>
+                                <MenuFlyoutItem
+                                    Command="{x:Bind ViewModel.AddMediaSourceCommand}"
+                                    CommandParameter="WebDAV"
+                                    Text="WebDAV">
+                                    <MenuFlyoutItem.Icon>
+                                        <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" Glyph="&#xE774;" />
+                                    </MenuFlyoutItem.Icon>
+                                </MenuFlyoutItem>
+                            </MenuFlyout>
+                        </SplitButton.Flyout>
+                    </SplitButton>
+                </StackPanel>
+            </local:SettingsPageHeader.Actions>
+        </local:SettingsPageHeader>
 
-                        <MenuFlyoutItem
-                            Command="{x:Bind ViewModel.AddMediaSourceCommand}"
-                            CommandParameter="WebDAV"
-                            Text="WebDAV">
-                            <MenuFlyoutItem.Icon>
-                                <FontIcon FontFamily="{StaticResource SegoeFluentIcons}" Glyph="&#xE774;" />
-                            </MenuFlyoutItem.Icon>
-                        </MenuFlyoutItem>
-
-                    </MenuFlyout>
-                </DropDownButton.Flyout>
-            </DropDownButton>
-        </StackPanel>
-
-        <ScrollViewer Grid.Row="2" Style="{StaticResource SettingsScrollViewerStyle}">
+        <ScrollViewer Grid.Row="1" Style="{StaticResource SettingsScrollViewerStyle}">
             <Grid Style="{StaticResource SettingsGridStyle}">
                 <StackPanel Margin="0,6,0,0">
 
@@ -201,9 +194,26 @@
             </Grid>
         </ScrollViewer>
 
+        <StackPanel
+            x:Name="EmptyStatePanel"
+            Grid.Row="1"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            Visibility="Collapsed">
+            <FontIcon
+                FontFamily="{StaticResource SegoeFluentIcons}"
+                FontSize="48"
+                Glyph="&#xE8B7;"
+                Opacity="0.3" />
+            <TextBlock
+                x:Uid="SettingsPageMusicLibEmpty"
+                Margin="0,12,0,0"
+                Opacity="0.5" />
+        </StackPanel>
+
         <TextBlock
             x:Name="FooterHintTextBlock"
-            Grid.Row="3"
+            Grid.Row="2"
             Margin="36,8,36,12"
             Foreground="{ThemeResource TextFillColorSecondaryBrush}"
             Style="{StaticResource CaptionTextBlockStyle}"

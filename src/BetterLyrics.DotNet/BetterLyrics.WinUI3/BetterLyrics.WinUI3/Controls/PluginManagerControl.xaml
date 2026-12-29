@@ -12,46 +12,29 @@
     xmlns:views="using:BetterLyrics.WinUI3.Views"
     mc:Ignorable="d">
 
-    <Grid Padding="36,0">
+    <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <TextBlock
-            x:Uid="PluginManagerControlTitle"
-            Grid.Row="0"
-            Margin="0,12,0,0"
-            Style="{StaticResource BodyStrongTextBlockStyle}" />
-
-        <Grid
-            Grid.Row="1"
-            Margin="0,6,0,0"
-            ColumnSpacing="12">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
-
-            <Button
-                x:Uid="PluginManagerControlInstall"
-                Grid.Column="0"
-                HorizontalAlignment="Left"
-                Command="{x:Bind ViewModel.InstallPluginCommand}" />
-
-            <StackPanel
-                Grid.Column="1"
-                Orientation="Horizontal"
-                Spacing="8">
-                <local:ExternalLinkButton x:Uid="PluginManagerControlVisitPluginDevGuide" NavigateUri="{x:Bind constants:Link.PluginDevGuide}" />
-                <local:ExternalLinkButton x:Uid="PluginManagerControlVisitPluginStore" NavigateUri="{x:Bind constants:Link.PluginsStore}" />
-            </StackPanel>
-        </Grid>
+        <local:SettingsPageHeader x:Name="PageHeader" Grid.Row="0">
+            <local:SettingsPageHeader.Actions>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <local:ExternalLinkButton x:Uid="PluginManagerControlVisitPluginDevGuide" NavigateUri="{x:Bind constants:Link.PluginDevGuide}" />
+                    <local:ExternalLinkButton x:Uid="PluginManagerControlVisitPluginStore" NavigateUri="{x:Bind constants:Link.PluginsStore}" />
+                    <Button
+                        x:Uid="PluginManagerControlInstall"
+                        VerticalAlignment="Center"
+                        Command="{x:Bind ViewModel.InstallPluginCommand}"
+                        Style="{ThemeResource AccentButtonStyle}" />
+                </StackPanel>
+            </local:SettingsPageHeader.Actions>
+        </local:SettingsPageHeader>
 
         <ListView
-            Grid.Row="2"
-            Margin="0,6,0,0"
+            Grid.Row="1"
+            Margin="36,6,36,0"
             ItemContainerStyle="{ThemeResource ListViewStretchedItemContainerStyle}"
             ItemsSource="{x:Bind ViewModel.AppSettings.PluginsInfo, Mode=OneWay}"
             SelectionMode="None">
@@ -63,7 +46,7 @@
         </ListView>
 
         <StackPanel
-            Grid.Row="2"
+            Grid.Row="1"
             HorizontalAlignment="Center"
             VerticalAlignment="Center"
             Visibility="{x:Bind ViewModel.IsListEmpty, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">

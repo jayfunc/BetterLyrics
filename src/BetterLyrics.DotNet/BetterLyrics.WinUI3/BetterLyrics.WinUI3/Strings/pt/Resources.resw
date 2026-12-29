@@ -828,6 +828,7 @@
   <data name="SettingsPageMusicGallery.Text" xml:space="preserve"><value>Galeria de músicas</value></data>
   <data name="SettingsPageMusicLib.Description" xml:space="preserve"><value>Adicionar pastas que contenham músicas ou letras</value></data>
   <data name="SettingsPageMusicLib.Header" xml:space="preserve"><value>Biblioteca de mídia local</value></data>
+  <data name="SettingsPageMusicLibEmpty.Text" xml:space="preserve"><value>Nenhuma pasta de mídia adicionada ainda</value></data>
   <data name="SettingsPageNarrowMode.Text" xml:space="preserve"><value>Modo estreito</value></data>
   <data name="SettingsPageNextSongHotKey.Header" xml:space="preserve"><value>Atalho para a próxima faixa</value></data>
   <data name="SettingsPageOpacity.Header" xml:space="preserve"><value>Opacidade</value></data>
@@ -874,6 +875,7 @@
   <data name="SettingsPageShadowIntensity.Header" xml:space="preserve"><value>Intensidade da sombra</value></data>
   <data name="SettingsPageLayoutsStore.Content" xml:space="preserve"><value>Visitar a loja de layouts</value></data>
   <data name="SettingsPageModesStore.Content" xml:space="preserve"><value>Visitar a loja de modos</value></data>
+  <data name="SettingsPageMoreActions.Content" xml:space="preserve"><value>Mais ações</value></data>
   <data name="SettingsPageShortcut.Text" xml:space="preserve"><value>Atalhos</value></data>
   <data name="SettingsPageShortcutRegFailInfo" xml:space="preserve"><value>Falha ao registrar o atalho de teclado</value></data>
   <data name="SettingsPageShortcutRegSuccessInfo" xml:space="preserve"><value>Atalho de teclado registrado</value></data>

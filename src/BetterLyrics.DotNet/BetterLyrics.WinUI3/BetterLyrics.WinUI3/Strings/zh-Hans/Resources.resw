@@ -828,6 +828,7 @@
   <data name="SettingsPageMusicGallery.Text" xml:space="preserve"><value>音乐库</value></data>
   <data name="SettingsPageMusicLib.Description" xml:space="preserve"><value>添加包含音乐或歌词的文件夹</value></data>
   <data name="SettingsPageMusicLib.Header" xml:space="preserve"><value>本地媒体库</value></data>
+  <data name="SettingsPageMusicLibEmpty.Text" xml:space="preserve"><value>尚未添加媒体文件夹</value></data>
   <data name="SettingsPageNarrowMode.Text" xml:space="preserve"><value>窄窗模式</value></data>
   <data name="SettingsPageNextSongHotKey.Header" xml:space="preserve"><value>下一曲快捷键</value></data>
   <data name="SettingsPageOpacity.Header" xml:space="preserve"><value>不透明度</value></data>
@@ -874,6 +875,7 @@
   <data name="SettingsPageShadowIntensity.Header" xml:space="preserve"><value>阴影强度</value></data>
   <data name="SettingsPageLayoutsStore.Content" xml:space="preserve"><value>访问布局商店</value></data>
   <data name="SettingsPageModesStore.Content" xml:space="preserve"><value>访问模式商店</value></data>
+  <data name="SettingsPageMoreActions.Content" xml:space="preserve"><value>更多操作</value></data>
   <data name="SettingsPageShortcut.Text" xml:space="preserve"><value>快捷键</value></data>
   <data name="SettingsPageShortcutRegFailInfo" xml:space="preserve"><value>热键注册失败</value></data>
   <data name="SettingsPageShortcutRegSuccessInfo" xml:space="preserve"><value>热键注册成功</value></data>

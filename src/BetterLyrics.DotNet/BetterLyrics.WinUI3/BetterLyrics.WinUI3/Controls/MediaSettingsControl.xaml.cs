@@ -25,8 +25,8 @@ public sealed partial class MediaSettingsControl : BaseUserControl
         DataContext = Ioc.Default.GetRequiredService<MediaSettingsControlViewModel>();
 
         var localizationService = Ioc.Default.GetRequiredService<ILocalizationService>();
-        TitleTextBlock.Text = localizationService.GetLocalizedString("SettingsPageMusicLib/Header");
-        DescriptionTextBlock.Text = localizationService.GetLocalizedString("SettingsPageMusicLib/Description");
+        PageHeader.Title = localizationService.GetLocalizedString("SettingsPageMusicLib/Header");
+        PageHeader.Description = localizationService.GetLocalizedString("SettingsPageMusicLib/Description");
         _fullFooterHint = localizationService.GetLocalizedString("SettingsPageRemoveInfo/Title");
         _ruleOnlyFooterHint = localizationService.GetLocalizedString("SettingsPageFileNamePatternChangeHintInfoBar/Message");
         UpdateFooterHint();
@@ -50,9 +50,14 @@ public sealed partial class MediaSettingsControl : BaseUserControl
 
     private void UpdateFooterHint()
     {
-        FooterHintTextBlock.Text = ViewModel.AppSettings.LocalMediaFolders.Count > 0
-            ? _fullFooterHint
-            : _ruleOnlyFooterHint;
+        var hasFolders = ViewModel.AppSettings.LocalMediaFolders.Count > 0;
+        FooterHintTextBlock.Text = hasFolders ? _fullFooterHint : _ruleOnlyFooterHint;
+        EmptyStatePanel.Visibility = hasFolders ? Visibility.Collapsed : Visibility.Visible;
+    }
+
+    private void AddLocalFolderButton_Click(SplitButton sender, SplitButtonClickEventArgs args)
+    {
+        ViewModel.AddMediaSourceCommand.Execute("Local");
     }
 
     protected override void BindGeneratedControls()
