@@ -28,33 +28,33 @@
                 AreOpenCloseAnimationsEnabled="True"
                 LightDismissOverlayMode="On"
                 ShowMode="TransientWithDismissOnPointerMoveAway">
-                <MenuFlyout.MenuFlyoutPresenterStyle>
-                    <Style BasedOn="{StaticResource DefaultMenuFlyoutPresenterStyle}" TargetType="MenuFlyoutPresenter">
-                        <Setter Property="MinWidth" Value="600" />
-                    </Style>
-                </MenuFlyout.MenuFlyoutPresenterStyle>
-
                 <MenuFlyoutItem
+                    x:Name="SwitchMenuItem"
                     x:Uid="SystemTraySwitch"
                     Command="{x:Bind ViewModel.NavigationService.OpenLyricsWindowSwitchWindowCommand}"
                     Icon="{icx:SymbolIcon Symbol=ArrowSwap}" />
                 <MenuFlyoutItem
+                    x:Name="SearchMenuItem"
                     x:Uid="SystemTraySearch"
                     Command="{x:Bind ViewModel.NavigationService.OpenLyricsSearchWindowCommand}"
                     Icon="{icx:SymbolIcon Symbol=Subtitles}" />
                 <MenuFlyoutItem
+                    x:Name="MusicGalleryMenuItem"
                     x:Uid="SystemTrayMusicGallery"
                     Command="{x:Bind ViewModel.NavigationService.OpenMusicGalleryWindowCommand}"
                     Icon="{icx:SymbolIcon Symbol=Library}" />
                 <MenuFlyoutItem
+                    x:Name="StatsMenuItem"
                     x:Uid="SystemTrayStats"
                     Command="{x:Bind ViewModel.NavigationService.OpenStatsDashboardWindowCommand}"
                     Icon="{icx:SymbolIcon Symbol=DataArea}" />
                 <MenuFlyoutItem
+                    x:Name="LyricsCardMenuItem"
                     x:Uid="LyricsPageLyricsCard"
                     Command="{x:Bind ViewModel.NavigationService.OpenLyricsShareWindowCommand}"
                     Icon="{icx:SymbolIcon Symbol=Note}" />
                 <MenuFlyoutItem
+                    x:Name="SettingsMenuItem"
                     x:Uid="SystemTraySettings"
                     Command="{x:Bind ViewModel.NavigationService.OpenSettingsWindowCommand}"
                     Icon="{icx:SymbolIcon Symbol=Settings}" />
@@ -62,10 +62,12 @@
                 <MenuFlyoutSeparator />
 
                 <MenuFlyoutItem
+                    x:Name="RestartMenuItem"
                     x:Uid="SystemTrayRestart"
                     Command="{x:Bind ViewModel.AppLifecycleService.RestartAppCommand}"
                     Icon="{icx:SymbolIcon Symbol=ArrowClockwise}" />
                 <MenuFlyoutItem
+                    x:Name="ExitMenuItem"
                     x:Uid="SystemTrayExit"
                     Command="{x:Bind ViewModel.AppLifecycleService.ExitAppCommand}"
                     Icon="{icx:SymbolIcon Symbol=Power}" />
