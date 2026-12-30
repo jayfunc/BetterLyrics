@@ -32,7 +32,8 @@ internal enum CrtScreenMode
 internal enum CrtControlHover
 {
     None,
-    CloseButton
+    CloseButton,
+    HelpButton
 }
 
 internal sealed class CrtDrawState
@@ -59,7 +60,6 @@ internal sealed class CrtDrawState
     public float OsdOpacity = 1f;
     public float ScrubProgress;
     public string TimeText = "00:00 / 00:00";
-    public string ControlsHint = "";
     public bool ScrubberHovered;
     public bool InfoCardVisible;
     public string InfoCardTitle = "";
@@ -97,16 +97,21 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
 
     public static readonly Rect CloseButtonRect = new(12, 12, 78, 24);
 
+    public const float HelpButtonSize = 22f;
+
     public static float VirtualHeightFor(float width, float height) =>
         width <= 1f || height <= 1f
             ? DefaultVirtualHeight
             : VirtualWidth * Math.Clamp(height / width, 0.25f, 4f);
 
     public static Rect GetScrubberBarRect(float virtualHeight) =>
-        new(16, virtualHeight - 28, VirtualWidth - 32, 6);
+        new(0, virtualHeight - 6, VirtualWidth, 6);
 
     public static Rect GetScrubberHitRect(float virtualHeight) =>
-        new(12, virtualHeight - 42, VirtualWidth - 24, 30);
+        new(0, virtualHeight - 16, VirtualWidth, 16);
+
+    public static Rect GetHelpButtonRect(float virtualHeight) =>
+        new(VirtualWidth - 12f - HelpButtonSize, virtualHeight - 16f - HelpButtonSize, HelpButtonSize, HelpButtonSize);
 
     private static readonly Color Amber = Color.FromArgb(255, 255, 204, 102);
     private static readonly Color Cream = Color.FromArgb(255, 240, 234, 220);
@@ -224,6 +229,9 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
     public static bool HitTestCloseButton(float vx, float vy) =>
         CloseButtonRect.Contains(new Point(vx, vy));
 
+    public static bool HitTestHelpButton(float vx, float vy, float virtualHeight) =>
+        GetHelpButtonRect(virtualHeight).Contains(new Point(vx, vy));
+
     public static bool HitTestScrubber(float vx, float vy, float virtualHeight) =>
         GetScrubberHitRect(virtualHeight).Contains(new Point(vx, vy));
 
@@ -270,7 +278,6 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
     private CanvasTextFormat? _fmtCenter24;
     private CanvasTextFormat? _fmtCenter36;
     private CanvasTextFormat? _fmtLeft24;
-    private CanvasTextFormat? _fmtRight12;
     private CanvasTextFormat? _fmtLeft12Space;
     private CanvasTextFormat? _fmtDvdTitle;
     private CanvasTextFormat? _fmtDvdBadge;
@@ -385,12 +392,11 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
         _fmtCenter24?.Dispose();
         _fmtCenter36?.Dispose();
         _fmtLeft24?.Dispose();
-        _fmtRight12?.Dispose();
         _fmtLeft12Space?.Dispose();
         _fmtDvdTitle?.Dispose();
         _fmtDvdBadge?.Dispose();
         _fmtLeft12 = _fmtCenter12 = _fmtCenterWrap12 = _fmtCenter24 = _fmtCenter36 = null;
-        _fmtLeft24 = _fmtRight12 = _fmtLeft12Space = _fmtDvdTitle = _fmtDvdBadge = null;
+        _fmtLeft24 = _fmtLeft12Space = _fmtDvdTitle = _fmtDvdBadge = null;
         _formatsReady = false;
     }
 
@@ -418,7 +424,6 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
         _fmtCenter24 = Make(24f, CanvasHorizontalAlignment.Center, CanvasWordWrapping.NoWrap);
         _fmtCenter36 = Make(36f, CanvasHorizontalAlignment.Center, CanvasWordWrapping.NoWrap);
         _fmtLeft24 = Make(24f, CanvasHorizontalAlignment.Left, CanvasWordWrapping.NoWrap);
-        _fmtRight12 = Make(12f, CanvasHorizontalAlignment.Right, CanvasWordWrapping.NoWrap);
 
         _fmtDvdTitle = new CanvasTextFormat
         {
@@ -770,7 +775,7 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
                 flicker += 0.025f * st.GlitchIntensity * MathF.Sin(t * 93f);
         }
 
-        var brightness = 1.24f;
+        var brightness = 1.16f;
         var scanline = 0.23f;
         var mask = 0.17f;
         var vignette = 0.30f;
@@ -945,7 +950,7 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
             var prox = Math.Clamp(1f - MathF.Abs(centerY - focusY) / falloff, 0f, 1f);
             var hovered = st.HoveredCreditIndex == item.Index;
 
-            var alpha = hovered ? 1f : 0.42f + 0.58f * prox;
+            var alpha = hovered ? 1f : 0.52f + 0.48f * prox;
             var color = hovered ? Amber : Cream;
             alpha *= EdgeFade(screenY, item.Height);
 
@@ -974,7 +979,7 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
         DrawTransport(ds, rc, st);
         DrawCloseButton(ds, st);
         DrawInfoCard(ds, rc, st);
-        DrawHint(ds, st);
+        DrawHelpButton(ds, st);
     }
 
     private float EdgeFade(float top, float height)
@@ -1030,18 +1035,18 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
         var progress = Math.Clamp(st.ScrubProgress, 0f, 1f);
         var bar = GetScrubberBarRect(_virtualH);
 
-        ds.DrawText(st.TimeText, 16f, _virtualH - 46f, Color.FromArgb(190, 255, 204, 102), _fmtLeft12!);
+        ds.DrawText(st.TimeText, 16f, _virtualH - 36f, Color.FromArgb(190, 255, 204, 102), _fmtLeft12!);
 
         ds.FillRectangle(bar, Color.FromArgb(150, 0, 0, 0));
-        ds.DrawRectangle(bar, Color.FromArgb(140, 255, 176, 0), 1f);
+        ds.FillRectangle(new Rect(bar.X, bar.Y, (float)bar.Width, 1f), Color.FromArgb(140, 255, 176, 0));
         var fillW = MathF.Round(progress * (float)bar.Width);
         if (fillW > 0f)
             ds.FillRectangle(new Rect(bar.X, bar.Y, fillW, bar.Height), Color.FromArgb(230, 255, 204, 102));
 
         var thumbW = 6f;
-        var thumbX = MathF.Round((float)(bar.X + progress * bar.Width - thumbW * 0.5));
+        var thumbX = Math.Clamp(MathF.Round((float)(bar.X + progress * bar.Width - thumbW * 0.5)), 0f, VirtualWidth - thumbW);
         var thumbAlpha = st.ScrubberHovered ? 255 : 130;
-        ds.FillRectangle(new Rect(thumbX, bar.Y - 4f, thumbW, bar.Height + 8f), Color.FromArgb((byte)thumbAlpha, 255, 204, 102));
+        ds.FillRectangle(new Rect(thumbX, bar.Y - 4f, thumbW, bar.Height + 4f), Color.FromArgb((byte)thumbAlpha, 255, 204, 102));
     }
 
     private void DrawCloseButton(CanvasDrawingSession ds, CrtDrawState st)
@@ -1068,7 +1073,7 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
         }
         var titleH = 20f;
         var boxH = 12f + titleH + (bodyH > 0f ? 8f + bodyH : 0f) + 10f;
-        var box = new Rect((VirtualWidth - maxW) * 0.5f, _virtualH - 62f - boxH, maxW, boxH);
+        var box = new Rect((VirtualWidth - maxW) * 0.5f, _virtualH - 50f - boxH, maxW, boxH);
 
         ds.FillRectangle(box, Color.FromArgb(232, 0, 0, 0));
         ds.DrawRectangle(box, Color.FromArgb(200, 255, 176, 0), 2f);
@@ -1083,20 +1088,13 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
         }
     }
 
-    private void DrawHint(CanvasDrawingSession ds, CrtDrawState st)
+    private void DrawHelpButton(CanvasDrawingSession ds, CrtDrawState st)
     {
-        if (string.IsNullOrWhiteSpace(st.ControlsHint)) return;
-        var prevWrap = _fmtRight12!.WordWrapping;
-        var prevTrim = _fmtRight12.TrimmingGranularity;
-        var prevSign = _fmtRight12.TrimmingSign;
-        _fmtRight12.WordWrapping = CanvasWordWrapping.NoWrap;
-        _fmtRight12.TrimmingGranularity = CanvasTextTrimmingGranularity.Character;
-        _fmtRight12.TrimmingSign = CanvasTrimmingSign.Ellipsis;
-        ds.DrawText(st.ControlsHint, new Rect(110f, _virtualH - 46f, VirtualWidth - 126f, 18f),
-            Color.FromArgb(150, 255, 204, 102), _fmtRight12);
-        _fmtRight12.WordWrapping = prevWrap;
-        _fmtRight12.TrimmingGranularity = prevTrim;
-        _fmtRight12.TrimmingSign = prevSign;
+        var hovered = st.HoverControl == CrtControlHover.HelpButton;
+        var rect = GetHelpButtonRect(_virtualH);
+        ds.FillRectangle(rect, hovered ? Color.FromArgb(230, 80, 55, 10) : Color.FromArgb(205, 0, 0, 0));
+        ds.DrawRectangle(rect, hovered ? Amber : Color.FromArgb(150, 255, 176, 0), 1f);
+        ds.DrawText("?", new Rect(rect.X, rect.Y + 4f, rect.Width, 20f), hovered ? Cream : Amber, _fmtCenter12!);
     }
 
     private void RenderNoSignal(CanvasDrawingSession ds, ICanvasResourceCreator rc, CrtDrawState st)

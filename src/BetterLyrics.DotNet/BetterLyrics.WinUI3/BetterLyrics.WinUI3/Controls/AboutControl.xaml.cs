@@ -175,6 +175,7 @@ public sealed partial class AboutControl : BaseUserControl
     private string _secretLine = "";
     private string _psLine = "";
     private string _controlsHintText = "";
+    private string _controlsHintTitle = "";
     private string _exitHintText = "";
     private string _noSignalTitle = "";
     private string _noSignalUnlockText = "";
@@ -308,6 +309,7 @@ public sealed partial class AboutControl : BaseUserControl
         _directorHeader = L("AboutControlCreditsDirectorHeader");
         _directorBody = L("AboutControlCreditsDirectorBody");
         _controlsHintText = L("AboutControlCreditsControlsHint");
+        _controlsHintTitle = L("LayoutEditorControlHelpButton/Content");
         _dvdPerfectText = L("AboutControlCreditsDvdPerfect");
         _contributorsHeader = L("SetingsPageContributors/Text");
         _patronsHeader = L("SettingsPagePatrons/Text");
@@ -964,9 +966,12 @@ public sealed partial class AboutControl : BaseUserControl
 
     private CrtControlHover HitTestControls(Point p)
     {
-        if (_overlayState == CreditsOverlayState.Rolling && TryMapToVirtual(p, out var vp) &&
-            CrtCreditsRenderer.HitTestCloseButton((float)vp.X, (float)vp.Y))
+        if (_overlayState != CreditsOverlayState.Rolling || !TryMapToVirtual(p, out var vp))
+            return CrtControlHover.None;
+        if (CrtCreditsRenderer.HitTestCloseButton((float)vp.X, (float)vp.Y))
             return CrtControlHover.CloseButton;
+        if (CrtCreditsRenderer.HitTestHelpButton((float)vp.X, (float)vp.Y, CurrentVirtualHeight()))
+            return CrtControlHover.HelpButton;
         return CrtControlHover.None;
     }
 
@@ -984,12 +989,13 @@ public sealed partial class AboutControl : BaseUserControl
             var overScrubber = overGlass && _overlayState == CreditsOverlayState.Rolling &&
                                CrtCreditsRenderer.HitTestScrubber((float)vp.X, (float)vp.Y, CurrentVirtualHeight());
             var overClose = _hoverControl == CrtControlHover.CloseButton;
+            var overHelp = _hoverControl == CrtControlHover.HelpButton;
 
             _isScrubberHovered = overScrubber;
 
             if (_overlayState == CreditsOverlayState.Rolling)
             {
-                var overCredits = overGlass && !overScrubber && !overClose;
+                var overCredits = overGlass && !overScrubber && !overClose && !overHelp;
                 if (overCredits)
                 {
                     var hit = _crtRenderer.HitTestCredits((float)vp.X, (float)vp.Y, (float)_creditsOffset);
@@ -1146,6 +1152,12 @@ public sealed partial class AboutControl : BaseUserControl
         if (!TryMapToVirtual(e.GetPosition(CrtCanvas), out var vp)) return;
         if (CrtCreditsRenderer.HitTestCloseButton((float)vp.X, (float)vp.Y)) return;
         if (CrtCreditsRenderer.HitTestScrubber((float)vp.X, (float)vp.Y, CurrentVirtualHeight())) return;
+        if (CrtCreditsRenderer.HitTestHelpButton((float)vp.X, (float)vp.Y, CurrentVirtualHeight()))
+        {
+            ShowInfoCard(_controlsHintTitle, _controlsHintText);
+            e.Handled = true;
+            return;
+        }
 
         var hit = _crtRenderer.HitTestCredits((float)vp.X, (float)vp.Y, (float)_creditsOffset);
         if (hit is not { } h) return;
@@ -1558,7 +1570,6 @@ public sealed partial class AboutControl : BaseUserControl
         s.OsdOpacity = now < _osdFlashUntil ? 0.35f : 1f;
         s.ScrubProgress = _scrubProgress;
         s.TimeText = _timeText;
-        s.ControlsHint = _controlsHintText;
         s.ScrubberHovered = _isScrubberHovered || _isScrubbing;
         s.InfoCardVisible = _infoCardVisible && now < _infoCardUntil;
         s.InfoCardTitle = _infoCardTitle;

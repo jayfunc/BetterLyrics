@@ -34,6 +34,14 @@ public readonly partial struct CrtScreenEffect(
         return Hlsl.Frac(Hlsl.Sin(Hlsl.Dot(p, new float2(127.1f, 311.7f))) * 43758.5453f);
     }
 
+    // The band center sweeps from fully off one edge to fully off the other, so the wrap
+    // between cycles happens while the band is completely outside the tube.
+    private static float LoopBand(float position, float phase, float width)
+    {
+        var center = -width + Hlsl.Frac(phase) * (1f + 2f * width);
+        return Hlsl.Saturate(1f - Hlsl.Abs(position - center) / width);
+    }
+
     public float4 Execute()
     {
         var local = D2D.GetScenePosition().XY - origin;
@@ -91,11 +99,12 @@ public readonly partial struct CrtScreenEffect(
             m = new float3(0.84f, 0.84f, 1.08f);
         rgb = rgb * Hlsl.Lerp(new float3(1f, 1f, 1f), m, mask);
 
-        // Curved glass reflections: one broad diagonal sheen and a thin second highlight.
-        var diag = uv.X * 0.72f + uv.Y * 0.68f;
-        var sheen = Hlsl.Saturate(1f - Hlsl.Abs(diag - 0.24f) / 0.08f);
+        // Curved glass reflections: a broad sheen and a thin highlight loop across the tube diagonally.
+        // Phases are offset so both bands sit where the static ones used to be when time stands still.
+        var diag = (uv.X * 0.72f + uv.Y * 0.68f) / 1.4f;
+        var sheen = LoopBand(diag, 0.20513f + snowTime * 0.09f, 0.05714f);
         rgb = rgb + new float3(0.86f, 0.93f, 1f) * (sheen * sheen * 0.078f);
-        var sheen2 = Hlsl.Saturate(1f - Hlsl.Abs(diag - 0.83f) / 0.045f);
+        var sheen2 = LoopBand(diag, 0.58725f - snowTime * 0.13f, 0.03214f);
         rgb = rgb + new float3(0.86f, 0.93f, 1f) * (sheen2 * sheen2 * 0.04f);
 
         // Rounded tube aperture with soft edge and edge falloff.
@@ -104,7 +113,8 @@ public readonly partial struct CrtScreenEffect(
         var positive = Hlsl.Max(q, new float2(0f, 0f));
         var sdf = Hlsl.Length(positive) + Hlsl.Min(Hlsl.Max(q.X, q.Y), 0f) - cornerRadius;
         var aperture = Hlsl.Saturate(1f - sdf / 1.25f);
-        var edge = Hlsl.Saturate(1f + sdf / 16f);
+        // sdf is negative inside the tube, so the falloff has to grow with depth inward.
+        var edge = Hlsl.Saturate(-sdf / 16f);
         edge = edge * edge * (3f - 2f * edge);
         rgb = rgb * Hlsl.Lerp(0.62f, 1f, edge);
 
