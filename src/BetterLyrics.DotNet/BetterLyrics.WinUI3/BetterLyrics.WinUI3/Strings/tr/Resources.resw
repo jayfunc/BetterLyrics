@@ -486,6 +486,7 @@
   <data name="MediaSettingsControlLastSyncTime.Header" xml:space="preserve"><value>Son eşitleme</value></data>
   <data name="MediaSettingsControlLocalFolder" xml:space="preserve"><value>Yerel klasör</value></data>
   <data name="MediaSettingsControlNameSetting.Header" xml:space="preserve"><value>Ad</value></data>
+  <data name="MediaSettingsControlOpenMusicGallery.Text" xml:space="preserve"><value>Müzik galerisini aç</value></data>
   <data name="MediaSettingsControlSyncNow.Content" xml:space="preserve"><value>Şimdi eşitle</value></data>
   <data name="MediaSettingsForceSyncButton.Content" xml:space="preserve"><value>Zorunlu eşitleme gerçekleştir</value></data>
   <data name="MediaSettingsForceSyncHint.Text" xml:space="preserve"><value>Bu seçenek, üst verilerin uzak veritabanından zorla yeniden çözümlenmesini sağlar. Yerel veritabanıyla ilgili sorunlar olduğunda veya herhangi bir nedenle tam yenileme gerektiğinde yararlıdır.</value></data>
@@ -973,10 +974,10 @@
   <data name="StatsDashboardControlTracksPlayed.Text" xml:space="preserve"><value>Çalınan parçalar</value></data>
   <data name="SystemTrayExit.Text" xml:space="preserve"><value>Çıkış</value></data>
   <data name="SystemTrayLyrics.Text" xml:space="preserve"><value>Şarkı sözü penceresini aç</value></data>
-  <data name="SystemTrayMusicGallery.Text" xml:space="preserve"><value>Müzik galerisini aç</value></data>
+  <data name="SystemTrayMusicGallery.Text" xml:space="preserve"><value>Müzik galerisi</value></data>
   <data name="SystemTrayRestart.Text" xml:space="preserve"><value>Yeniden başlat</value></data>
   <data name="SystemTraySearch.Text" xml:space="preserve"><value>Şarkı ve Sözler</value></data>
-  <data name="SystemTraySettings.Text" xml:space="preserve"><value>Ayarları aç</value></data>
+  <data name="SystemTraySettings.Text" xml:space="preserve"><value>Ayarlar</value></data>
   <data name="SystemTrayStats.Text" xml:space="preserve"><value>İstatistikler</value></data>
   <data name="SystemTraySwitch.Text" xml:space="preserve"><value>Şarkı sözü penceresi değiştirici</value></data>
   <data name="TaskbarMode" xml:space="preserve"><value>Görev çubuğu modu</value></data>
@@ -1017,6 +1018,7 @@
   <data name="WindowSettingsControlWallpaperEngine.Text" xml:space="preserve"><value>Wallpaper Engine tümleştirmesi</value></data>
   <data name="WindowSettingsControlWallpaperEngineBinding.Header" xml:space="preserve"><value>Bir Wallpaper Engine duvar kağıdına bağla</value></data>
   <data name="WindowSettingsControlWallpaperEngineBinding.Description" xml:space="preserve"><value>Bağlı duvar kağıdı etkin olduğunda bu şarkı sözü penceresini otomatik olarak gösterir, başka bir bağlı duvar kağıdı etkin olduğunda gizler. Duraklatma ve oturum yokluğunda otomatik gizleme yine de geçerlidir. Bağlanmamış pencereler etkilenmez.</value></data>
+  <data name="WindowSettingsControlRefreshMonitor.Text" xml:space="preserve"><value>Ekran listesini yenile</value></data>
   <data name="WindowSettingsControlWallpaperEngineRefresh.Text" xml:space="preserve"><value>Duvar kağıdı listesini yenile</value></data>
   <data name="WallpaperEngineNotLinked" xml:space="preserve"><value>Bağlı değil</value></data>
   <data name="WallpaperEngineMissing" xml:space="preserve"><value>Yüklü değil</value></data>
@@ -1438,6 +1440,7 @@
   <data name="GuideStep2Description.Text" xml:space="preserve"><value>BetterLyrics sistem tepsisinde çalışır. Şarkı sözü penceresi değiştirici, Şarkı ve Sözler, Müzik galerisi, İstatistikler, Şarkı sözü kartı ve Ayarlar'ı açmak için tepsi simgesine sağ tıklayın.</value></data>
   <data name="GuideStep2Bullet1.Text" xml:space="preserve"><value>İlk başlatmada varsayılan bir şarkı sözü penceresi otomatik olarak oluşturulur. Sonrasında şarkı sözü penceresi değiştiricide pencereleri değiştirebilir, oluşturabilir ve yönetebilirsiniz.</value></data>
   <data name="GuideStep2Bullet2.Text" xml:space="preserve"><value>Şarkı sözü penceresi değiştiriciyi istediğiniz zaman açmak için tepsi simgesine tıklayın veya Ctrl+Alt+S tuşlarına basın (kısayol {0}'dan değiştirilebilir).</value></data>
+  <data name="GuideOpenSettingsButton" xml:space="preserve"><value>Ayarları aç</value></data>
   <data name="GuideOpenSwitcherButton.Content" xml:space="preserve"><value>Şarkı sözü penceresi değiştiriciyi aç</value></data>
   <data name="GuideStep3Title.Text" xml:space="preserve"><value>Masaüstünüze uyan şarkı sözü pencereleri</value></data>
   <data name="GuideStep3Description.Text" xml:space="preserve"><value>Şarkı sözü pencereleri masaüstünüzde serbestçe düzenlenebilir.</value></data>
@@ -1462,6 +1465,10 @@
   <data name="GuideFeatureShortcut.Text" xml:space="preserve"><value>Kısayollar</value></data>
   <data name="GuideFeatureSpectrum.Text" xml:space="preserve"><value>Spektrum</value></data>
   <data name="GuideFeaturePlugins.Text" xml:space="preserve"><value>Eklentiler</value></data>
+  <data name="AboutControlOpenInStoreToolTip.Text" xml:space="preserve"><value>Microsoft Store'da açılır</value></data>
+  <data name="AboutControlPaymentQrCodeToolTip.Text" xml:space="preserve"><value>Ödeme QR kodlarını bu sayfada gösterir</value></data>
+  <data name="AboutControlQQGroupToolTip.Text" xml:space="preserve"><value>QQ gruplarını bu sayfada gösterir</value></data>
+  <data name="ExternalLinkButtonToolTip" xml:space="preserve"><value>Tarayıcınızda açılır</value></data>
   <data name="AboutControlGuide.Header" xml:space="preserve"><value>Başlarken</value></data>
   <data name="AboutControlGuide.Description" xml:space="preserve"><value>BetterLyrics'in temel özelliklerini ve esaslarını öğrenin</value></data>
   <data name="AboutControlReplayGuideButton.Content" xml:space="preserve"><value>Rehberi yeniden oynat</value></data>

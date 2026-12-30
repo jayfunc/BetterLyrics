@@ -237,7 +237,7 @@ public sealed partial class GuideWindow : BaseWindow
                 Style = (Style?)Application.Current.Resources["DefaultContentDialogStyle"],
                 Title = localizationService.GetLocalizedString("GuideWindowTitle"),
                 Content = string.Format(localizationService.GetLocalizedString("GuideStep5Bullet3/Text"), gettingStartedPath),
-                PrimaryButtonText = localizationService.GetLocalizedString("SystemTraySettings/Text"),
+                PrimaryButtonText = localizationService.GetLocalizedString("GuideOpenSettingsButton"),
                 CloseButtonText = localizationService.GetLocalizedString("Close"),
                 DefaultButton = ContentDialogButton.Primary,
             };

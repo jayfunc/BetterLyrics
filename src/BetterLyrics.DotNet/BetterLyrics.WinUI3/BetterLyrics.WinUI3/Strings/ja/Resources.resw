@@ -486,6 +486,7 @@
   <data name="MediaSettingsControlLastSyncTime.Header" xml:space="preserve"><value>前回の同期日時</value></data>
   <data name="MediaSettingsControlLocalFolder" xml:space="preserve"><value>ローカル フォルダー</value></data>
   <data name="MediaSettingsControlNameSetting.Header" xml:space="preserve"><value>名前</value></data>
+  <data name="MediaSettingsControlOpenMusicGallery.Text" xml:space="preserve"><value>ミュージック ギャラリーを開く</value></data>
   <data name="MediaSettingsControlSyncNow.Content" xml:space="preserve"><value>今すぐ同期</value></data>
   <data name="MediaSettingsForceSyncButton.Content" xml:space="preserve"><value>強制同期を実行</value></data>
   <data name="MediaSettingsForceSyncHint.Text" xml:space="preserve"><value>このオプションは、リモート データベースからメタデータを強制的に再解決します。ローカル データベースに問題がある場合や、何らかの理由で完全な更新が必要な場合に役立ちます。</value></data>
@@ -973,10 +974,10 @@
   <data name="StatsDashboardControlTracksPlayed.Text" xml:space="preserve"><value>再生したトラック</value></data>
   <data name="SystemTrayExit.Text" xml:space="preserve"><value>終了</value></data>
   <data name="SystemTrayLyrics.Text" xml:space="preserve"><value>歌詞ウィンドウを開く</value></data>
-  <data name="SystemTrayMusicGallery.Text" xml:space="preserve"><value>ミュージック ギャラリーを開く</value></data>
+  <data name="SystemTrayMusicGallery.Text" xml:space="preserve"><value>ミュージック ギャラリー</value></data>
   <data name="SystemTrayRestart.Text" xml:space="preserve"><value>再起動</value></data>
   <data name="SystemTraySearch.Text" xml:space="preserve"><value>曲と歌詞</value></data>
-  <data name="SystemTraySettings.Text" xml:space="preserve"><value>設定を開く</value></data>
+  <data name="SystemTraySettings.Text" xml:space="preserve"><value>設定</value></data>
   <data name="SystemTrayStats.Text" xml:space="preserve"><value>統計</value></data>
   <data name="SystemTraySwitch.Text" xml:space="preserve"><value>歌詞ウィンドウ スイッチャー</value></data>
   <data name="TaskbarMode" xml:space="preserve"><value>タスク バー モード</value></data>
@@ -1017,6 +1018,7 @@
   <data name="WindowSettingsControlWallpaperEngine.Text" xml:space="preserve"><value>Wallpaper Engine との統合</value></data>
   <data name="WindowSettingsControlWallpaperEngineBinding.Header" xml:space="preserve"><value>Wallpaper Engine の壁紙にリンクする</value></data>
   <data name="WindowSettingsControlWallpaperEngineBinding.Description" xml:space="preserve"><value>リンクした壁紙がアクティブになると、この歌詞ウィンドウが自動的に表示され、別のリンクした壁紙がアクティブになると非表示になります。一時停止時およびセッションがない場合の自動非表示は引き続き適用されます。リンクしていないウィンドウは影響を受けません。</value></data>
+  <data name="WindowSettingsControlRefreshMonitor.Text" xml:space="preserve"><value>ディスプレイの一覧を更新</value></data>
   <data name="WindowSettingsControlWallpaperEngineRefresh.Text" xml:space="preserve"><value>壁紙の一覧を更新</value></data>
   <data name="WallpaperEngineNotLinked" xml:space="preserve"><value>未リンク</value></data>
   <data name="WallpaperEngineMissing" xml:space="preserve"><value>未インストール</value></data>
@@ -1438,6 +1440,7 @@
   <data name="GuideStep2Description.Text" xml:space="preserve"><value>BetterLyrics はシステム トレイに常駐します。トレイのアイコンを右クリックすると、歌詞ウィンドウ スイッチャー、曲と歌詞、ミュージック ギャラリー、統計、歌詞カード、設定を開けます。</value></data>
   <data name="GuideStep2Bullet1.Text" xml:space="preserve"><value>初回起動時には既定の歌詞ウィンドウが自動で作成されます。その後は歌詞ウィンドウ スイッチャーでウィンドウの切り替え、作成、管理ができます。</value></data>
   <data name="GuideStep2Bullet2.Text" xml:space="preserve"><value>トレイのアイコンをクリックするか Ctrl+Alt+S を押すと、いつでも歌詞ウィンドウ スイッチャーを開けます（ショートカットは{0}で変更できます）。</value></data>
+  <data name="GuideOpenSettingsButton" xml:space="preserve"><value>設定を開く</value></data>
   <data name="GuideOpenSwitcherButton.Content" xml:space="preserve"><value>歌詞ウィンドウ スイッチャーを開く</value></data>
   <data name="GuideStep3Title.Text" xml:space="preserve"><value>デスクトップに合わせた歌詞ウィンドウ</value></data>
   <data name="GuideStep3Description.Text" xml:space="preserve"><value>歌詞ウィンドウはデスクトップ上に自由に配置できます。</value></data>
@@ -1462,6 +1465,10 @@
   <data name="GuideFeatureShortcut.Text" xml:space="preserve"><value>ショートカット</value></data>
   <data name="GuideFeatureSpectrum.Text" xml:space="preserve"><value>スペクトラム</value></data>
   <data name="GuideFeaturePlugins.Text" xml:space="preserve"><value>プラグイン</value></data>
+  <data name="AboutControlOpenInStoreToolTip.Text" xml:space="preserve"><value>Microsoft Store で開きます</value></data>
+  <data name="AboutControlPaymentQrCodeToolTip.Text" xml:space="preserve"><value>このページに支払い用 QR コードを表示します</value></data>
+  <data name="AboutControlQQGroupToolTip.Text" xml:space="preserve"><value>このページに QQ グループを表示します</value></data>
+  <data name="ExternalLinkButtonToolTip" xml:space="preserve"><value>ブラウザーで開きます</value></data>
   <data name="AboutControlGuide.Header" xml:space="preserve"><value>はじめに</value></data>
   <data name="AboutControlGuide.Description" xml:space="preserve"><value>BetterLyrics の主な機能と基本を紹介します</value></data>
   <data name="AboutControlReplayGuideButton.Content" xml:space="preserve"><value>ガイドをもう一度見る</value></data>

@@ -486,6 +486,7 @@
   <data name="MediaSettingsControlLastSyncTime.Header" xml:space="preserve"><value>上次同步時間</value></data>
   <data name="MediaSettingsControlLocalFolder" xml:space="preserve"><value>本機資料夾</value></data>
   <data name="MediaSettingsControlNameSetting.Header" xml:space="preserve"><value>名稱</value></data>
+  <data name="MediaSettingsControlOpenMusicGallery.Text" xml:space="preserve"><value>開啟音樂庫</value></data>
   <data name="MediaSettingsControlSyncNow.Content" xml:space="preserve"><value>立即同步</value></data>
   <data name="MediaSettingsForceSyncButton.Content" xml:space="preserve"><value>執行強制同步</value></data>
   <data name="MediaSettingsForceSyncHint.Text" xml:space="preserve"><value>此選項將強制從遠端資料庫重新解析中繼資料。當本機資料庫發生異常，或因故需要完整重新整理時，此選項相當實用。</value></data>
@@ -973,10 +974,10 @@
   <data name="StatsDashboardControlTracksPlayed.Text" xml:space="preserve"><value>已播放曲目</value></data>
   <data name="SystemTrayExit.Text" xml:space="preserve"><value>結束</value></data>
   <data name="SystemTrayLyrics.Text" xml:space="preserve"><value>開啟歌詞視窗</value></data>
-  <data name="SystemTrayMusicGallery.Text" xml:space="preserve"><value>開啟音樂庫</value></data>
+  <data name="SystemTrayMusicGallery.Text" xml:space="preserve"><value>音樂庫</value></data>
   <data name="SystemTrayRestart.Text" xml:space="preserve"><value>重新啟動</value></data>
   <data name="SystemTraySearch.Text" xml:space="preserve"><value>歌曲與歌詞</value></data>
-  <data name="SystemTraySettings.Text" xml:space="preserve"><value>開啟設定</value></data>
+  <data name="SystemTraySettings.Text" xml:space="preserve"><value>設定</value></data>
   <data name="SystemTrayStats.Text" xml:space="preserve"><value>統計資料</value></data>
   <data name="SystemTraySwitch.Text" xml:space="preserve"><value>歌詞視窗切換器</value></data>
   <data name="TaskbarMode" xml:space="preserve"><value>工作列模式</value></data>
@@ -1017,6 +1018,7 @@
   <data name="WindowSettingsControlWallpaperEngine.Text" xml:space="preserve"><value>Wallpaper Engine 整合</value></data>
   <data name="WindowSettingsControlWallpaperEngineBinding.Header" xml:space="preserve"><value>連結 Wallpaper Engine 桌布</value></data>
   <data name="WindowSettingsControlWallpaperEngineBinding.Description" xml:space="preserve"><value>當連結的桌布為使用中狀態時，自動顯示此歌詞視窗，並在另一張連結桌布啟用時將其隱藏。暫停與無工作階段自動隱藏仍會生效。未連結的視窗不受影響。</value></data>
+  <data name="WindowSettingsControlRefreshMonitor.Text" xml:space="preserve"><value>重新整理顯示器清單</value></data>
   <data name="WindowSettingsControlWallpaperEngineRefresh.Text" xml:space="preserve"><value>重新整理桌布清單</value></data>
   <data name="WallpaperEngineNotLinked" xml:space="preserve"><value>未連結</value></data>
   <data name="WallpaperEngineMissing" xml:space="preserve"><value>未安裝</value></data>
@@ -1438,6 +1440,7 @@
   <data name="GuideStep2Description.Text" xml:space="preserve"><value>BetterLyrics 常駐系統匣。以滑鼠右鍵點擊圖示，可以開啟歌詞視窗切換器、歌曲與歌詞、音樂庫、統計資料、歌詞卡片和設定。</value></data>
   <data name="GuideStep2Bullet1.Text" xml:space="preserve"><value>首次啟動時會自動建立一個預設歌詞視窗；之後可以在歌詞視窗切換器中切換、新增和管理視窗。</value></data>
   <data name="GuideStep2Bullet2.Text" xml:space="preserve"><value>點擊系統匣圖示或按 Ctrl+Alt+S 可以隨時開啟歌詞視窗切換器（快速鍵可在{0}中修改）。</value></data>
+  <data name="GuideOpenSettingsButton" xml:space="preserve"><value>開啟設定</value></data>
   <data name="GuideOpenSwitcherButton.Content" xml:space="preserve"><value>開啟歌詞視窗切換器</value></data>
   <data name="GuideStep3Title.Text" xml:space="preserve"><value>隨心安排歌詞視窗</value></data>
   <data name="GuideStep3Description.Text" xml:space="preserve"><value>歌詞視窗可以依你的桌面配置自由安排。</value></data>
@@ -1462,6 +1465,10 @@
   <data name="GuideFeatureShortcut.Text" xml:space="preserve"><value>快速鍵</value></data>
   <data name="GuideFeatureSpectrum.Text" xml:space="preserve"><value>頻譜</value></data>
   <data name="GuideFeaturePlugins.Text" xml:space="preserve"><value>外掛</value></data>
+  <data name="AboutControlOpenInStoreToolTip.Text" xml:space="preserve"><value>在 Microsoft Store 中開啟</value></data>
+  <data name="AboutControlPaymentQrCodeToolTip.Text" xml:space="preserve"><value>在目前頁面顯示收款碼</value></data>
+  <data name="AboutControlQQGroupToolTip.Text" xml:space="preserve"><value>在目前頁面顯示 QQ 群</value></data>
+  <data name="ExternalLinkButtonToolTip" xml:space="preserve"><value>在瀏覽器中開啟</value></data>
   <data name="AboutControlGuide.Header" xml:space="preserve"><value>使用引導</value></data>
   <data name="AboutControlGuide.Description" xml:space="preserve"><value>了解 BetterLyrics 的主要功能與基本用法</value></data>
   <data name="AboutControlReplayGuideButton.Content" xml:space="preserve"><value>重新播放引導</value></data>

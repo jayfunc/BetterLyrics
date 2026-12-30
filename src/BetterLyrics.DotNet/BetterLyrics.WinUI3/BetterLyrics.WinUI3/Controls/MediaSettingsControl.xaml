@@ -23,7 +23,7 @@
             <local:SettingsPageHeader.Actions>
                 <StackPanel Orientation="Horizontal" Spacing="8">
                     <Button Command="{x:Bind ViewModel.NavigationService.OpenMusicGalleryWindowCommand}">
-                        <TextBlock x:Uid="SystemTrayMusicGallery" />
+                        <TextBlock x:Uid="MediaSettingsControlOpenMusicGallery" />
                     </Button>
                     <SplitButton
                         x:Uid="SettingsPageAddFolderButton"

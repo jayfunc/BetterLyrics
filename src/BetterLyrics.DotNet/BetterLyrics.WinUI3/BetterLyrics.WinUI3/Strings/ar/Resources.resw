@@ -486,6 +486,7 @@
   <data name="MediaSettingsControlLastSyncTime.Header" xml:space="preserve"><value>وقت آخر مزامنة</value></data>
   <data name="MediaSettingsControlLocalFolder" xml:space="preserve"><value>مجلد محلي</value></data>
   <data name="MediaSettingsControlNameSetting.Header" xml:space="preserve"><value>الاسم</value></data>
+  <data name="MediaSettingsControlOpenMusicGallery.Text" xml:space="preserve"><value>فتح معرض الموسيقى</value></data>
   <data name="MediaSettingsControlSyncNow.Content" xml:space="preserve"><value>مزامنة الآن</value></data>
   <data name="MediaSettingsForceSyncButton.Content" xml:space="preserve"><value>تنفيذ مزامنة قسرية</value></data>
   <data name="MediaSettingsForceSyncHint.Text" xml:space="preserve"><value>يفرض هذا الخيار إعادة تحليل البيانات الوصفية من قاعدة البيانات البعيدة. وهو مفيد عند وجود مشكلات في قاعدة البيانات المحلية أو عند الحاجة إلى تحديث كامل لأي سبب.</value></data>
@@ -973,10 +974,10 @@
   <data name="StatsDashboardControlTracksPlayed.Text" xml:space="preserve"><value>المقاطع المُشغّلة</value></data>
   <data name="SystemTrayExit.Text" xml:space="preserve"><value>خروج</value></data>
   <data name="SystemTrayLyrics.Text" xml:space="preserve"><value>فتح نافذة الكلمات</value></data>
-  <data name="SystemTrayMusicGallery.Text" xml:space="preserve"><value>فتح معرض الموسيقى</value></data>
+  <data name="SystemTrayMusicGallery.Text" xml:space="preserve"><value>معرض الموسيقى</value></data>
   <data name="SystemTrayRestart.Text" xml:space="preserve"><value>إعادة التشغيل</value></data>
   <data name="SystemTraySearch.Text" xml:space="preserve"><value>الأغنية والكلمات</value></data>
-  <data name="SystemTraySettings.Text" xml:space="preserve"><value>فتح الإعدادات</value></data>
+  <data name="SystemTraySettings.Text" xml:space="preserve"><value>الإعدادات</value></data>
   <data name="SystemTrayStats.Text" xml:space="preserve"><value>الإحصاءات</value></data>
   <data name="SystemTraySwitch.Text" xml:space="preserve"><value>مبدّل نوافذ الكلمات</value></data>
   <data name="TaskbarMode" xml:space="preserve"><value>وضع شريط المهام</value></data>
@@ -1017,6 +1018,7 @@
   <data name="WindowSettingsControlWallpaperEngine.Text" xml:space="preserve"><value>التكامل مع Wallpaper Engine</value></data>
   <data name="WindowSettingsControlWallpaperEngineBinding.Header" xml:space="preserve"><value>الربط بخلفية من Wallpaper Engine</value></data>
   <data name="WindowSettingsControlWallpaperEngineBinding.Description" xml:space="preserve"><value>يعرض نافذة الكلمات هذه تلقائيًا عند تنشيط الخلفية المرتبطة، ويخفيها عند تنشيط خلفية أخرى مرتبطة. ويظل الإخفاء التلقائي عند الإيقاف المؤقت وعند عدم وجود جلسة ساريًا. ولا تتأثّر النوافذ غير المرتبطة.</value></data>
+  <data name="WindowSettingsControlRefreshMonitor.Text" xml:space="preserve"><value>تحديث قائمة الشاشات</value></data>
   <data name="WindowSettingsControlWallpaperEngineRefresh.Text" xml:space="preserve"><value>تحديث قائمة الخلفيات</value></data>
   <data name="WallpaperEngineNotLinked" xml:space="preserve"><value>غير مرتبط</value></data>
   <data name="WallpaperEngineMissing" xml:space="preserve"><value>غير مثبّت</value></data>
@@ -1438,6 +1440,7 @@
   <data name="GuideStep2Description.Text" xml:space="preserve"><value>يبقى BetterLyrics في شريط النظام. انقر بزر الفأرة الأيمن على أيقونته لفتح مبدّل نوافذ الكلمات، والأغنية والكلمات، ومعرض الموسيقى، والإحصاءات، وبطاقة الكلمات، والإعدادات.</value></data>
   <data name="GuideStep2Bullet1.Text" xml:space="preserve"><value>يتم إنشاء نافذة كلمات افتراضية تلقائيًا عند أول تشغيل. بعد ذلك يمكنك تبديل النوافذ وإنشاءها وإدارتها من مبدّل نوافذ الكلمات.</value></data>
   <data name="GuideStep2Bullet2.Text" xml:space="preserve"><value>انقر على أيقونة شريط النظام أو اضغط Ctrl+Alt+S لفتح مبدّل نوافذ الكلمات في أي وقت (يمكن تغيير الاختصار من {0}).</value></data>
+  <data name="GuideOpenSettingsButton" xml:space="preserve"><value>فتح الإعدادات</value></data>
   <data name="GuideOpenSwitcherButton.Content" xml:space="preserve"><value>فتح مبدّل نوافذ الكلمات</value></data>
   <data name="GuideStep3Title.Text" xml:space="preserve"><value>نوافذ كلمات تناسب سطح مكتبك</value></data>
   <data name="GuideStep3Description.Text" xml:space="preserve"><value>يمكن ترتيب نوافذ الكلمات بحرية على سطح المكتب.</value></data>
@@ -1462,6 +1465,10 @@
   <data name="GuideFeatureShortcut.Text" xml:space="preserve"><value>الاختصارات</value></data>
   <data name="GuideFeatureSpectrum.Text" xml:space="preserve"><value>الطيف</value></data>
   <data name="GuideFeaturePlugins.Text" xml:space="preserve"><value>الإضافات</value></data>
+  <data name="AboutControlOpenInStoreToolTip.Text" xml:space="preserve"><value>يفتح في Microsoft Store</value></data>
+  <data name="AboutControlPaymentQrCodeToolTip.Text" xml:space="preserve"><value>يعرض رموز QR للدفع في هذه الصفحة</value></data>
+  <data name="AboutControlQQGroupToolTip.Text" xml:space="preserve"><value>يعرض مجموعات QQ في هذه الصفحة</value></data>
+  <data name="ExternalLinkButtonToolTip" xml:space="preserve"><value>يُفتح في المتصفح</value></data>
   <data name="AboutControlGuide.Header" xml:space="preserve"><value>بدء الاستخدام</value></data>
   <data name="AboutControlGuide.Description" xml:space="preserve"><value>تعرّف على الميزات الرئيسية وأساسيات BetterLyrics</value></data>
   <data name="AboutControlReplayGuideButton.Content" xml:space="preserve"><value>إعادة عرض الدليل</value></data>

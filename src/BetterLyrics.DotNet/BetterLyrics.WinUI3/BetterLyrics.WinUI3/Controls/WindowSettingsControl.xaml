@@ -45,7 +45,11 @@
                                 Click="RefreshMonitorButton_Click"
                                 Content="{icx:SymbolIcon Symbol=ArrowClockwise,
                                                          FontSize=12}"
-                                Style="{ThemeResource GhostButtonStyle}" />
+                                Style="{ThemeResource GhostButtonStyle}">
+                                <ToolTipService.ToolTip>
+                                    <TextBlock x:Uid="WindowSettingsControlRefreshMonitor" />
+                                </ToolTipService.ToolTip>
+                            </Button>
                         </StackPanel>
                     </controls:SettingsCard>
                     <!--  工作区  -->

@@ -486,6 +486,7 @@
   <data name="MediaSettingsControlLastSyncTime.Header" xml:space="preserve"><value>마지막 동기화 시간</value></data>
   <data name="MediaSettingsControlLocalFolder" xml:space="preserve"><value>로컬 폴더</value></data>
   <data name="MediaSettingsControlNameSetting.Header" xml:space="preserve"><value>이름</value></data>
+  <data name="MediaSettingsControlOpenMusicGallery.Text" xml:space="preserve"><value>뮤직 갤러리 열기</value></data>
   <data name="MediaSettingsControlSyncNow.Content" xml:space="preserve"><value>지금 동기화</value></data>
   <data name="MediaSettingsForceSyncButton.Content" xml:space="preserve"><value>강제 동기화 실행</value></data>
   <data name="MediaSettingsForceSyncHint.Text" xml:space="preserve"><value>이 옵션은 원격 데이터베이스에서 메타데이터를 강제로 다시 확인합니다. 로컬 데이터베이스에 문제가 있거나 어떤 이유로 전체 새로 고침이 필요할 때 유용합니다.</value></data>
@@ -973,10 +974,10 @@
   <data name="StatsDashboardControlTracksPlayed.Text" xml:space="preserve"><value>재생한 트랙</value></data>
   <data name="SystemTrayExit.Text" xml:space="preserve"><value>종료</value></data>
   <data name="SystemTrayLyrics.Text" xml:space="preserve"><value>가사 창 열기</value></data>
-  <data name="SystemTrayMusicGallery.Text" xml:space="preserve"><value>뮤직 갤러리 열기</value></data>
+  <data name="SystemTrayMusicGallery.Text" xml:space="preserve"><value>뮤직 갤러리</value></data>
   <data name="SystemTrayRestart.Text" xml:space="preserve"><value>다시 시작</value></data>
   <data name="SystemTraySearch.Text" xml:space="preserve"><value>노래 및 가사</value></data>
-  <data name="SystemTraySettings.Text" xml:space="preserve"><value>설정 열기</value></data>
+  <data name="SystemTraySettings.Text" xml:space="preserve"><value>설정</value></data>
   <data name="SystemTrayStats.Text" xml:space="preserve"><value>통계</value></data>
   <data name="SystemTraySwitch.Text" xml:space="preserve"><value>가사 창 전환기</value></data>
   <data name="TaskbarMode" xml:space="preserve"><value>작업 표시줄 모드</value></data>
@@ -1017,6 +1018,7 @@
   <data name="WindowSettingsControlWallpaperEngine.Text" xml:space="preserve"><value>Wallpaper Engine 통합</value></data>
   <data name="WindowSettingsControlWallpaperEngineBinding.Header" xml:space="preserve"><value>Wallpaper Engine 배경 화면에 연결</value></data>
   <data name="WindowSettingsControlWallpaperEngineBinding.Description" xml:space="preserve"><value>연결한 배경 화면이 활성화되면 이 가사 창이 자동으로 표시되고, 다른 연결된 배경 화면이 활성화되면 숨겨집니다. 일시 중지 및 세션 없음 자동 숨기기는 계속 적용됩니다. 연결하지 않은 창은 영향을 받지 않습니다.</value></data>
+  <data name="WindowSettingsControlRefreshMonitor.Text" xml:space="preserve"><value>디스플레이 목록 새로 고침</value></data>
   <data name="WindowSettingsControlWallpaperEngineRefresh.Text" xml:space="preserve"><value>배경 화면 목록 새로 고침</value></data>
   <data name="WallpaperEngineNotLinked" xml:space="preserve"><value>연결 안 됨</value></data>
   <data name="WallpaperEngineMissing" xml:space="preserve"><value>설치되지 않음</value></data>
@@ -1438,6 +1440,7 @@
   <data name="GuideStep2Description.Text" xml:space="preserve"><value>BetterLyrics는 시스템 트레이에 상주합니다. 트레이 아이콘을 마우스 오른쪽 버튼으로 클릭하면 가사 창 전환기, 노래 및 가사, 뮤직 갤러리, 통계, 가사 카드, 설정을 열 수 있습니다.</value></data>
   <data name="GuideStep2Bullet1.Text" xml:space="preserve"><value>첫 실행 시 기본 가사 창이 자동으로 만들어집니다. 이후에는 가사 창 전환기에서 창을 전환하고 새로 만들고 관리할 수 있습니다.</value></data>
   <data name="GuideStep2Bullet2.Text" xml:space="preserve"><value>트레이 아이콘을 클릭하거나 Ctrl+Alt+S를 누르면 언제든지 가사 창 전환기를 열 수 있습니다(단축키는 {0}에서 변경 가능).</value></data>
+  <data name="GuideOpenSettingsButton" xml:space="preserve"><value>설정 열기</value></data>
   <data name="GuideOpenSwitcherButton.Content" xml:space="preserve"><value>가사 창 전환기 열기</value></data>
   <data name="GuideStep3Title.Text" xml:space="preserve"><value>데스크톱에 맞는 가사 창</value></data>
   <data name="GuideStep3Description.Text" xml:space="preserve"><value>가사 창은 데스크톱에 자유롭게 배치할 수 있습니다.</value></data>
@@ -1462,6 +1465,10 @@
   <data name="GuideFeatureShortcut.Text" xml:space="preserve"><value>단축키</value></data>
   <data name="GuideFeatureSpectrum.Text" xml:space="preserve"><value>스펙트럼</value></data>
   <data name="GuideFeaturePlugins.Text" xml:space="preserve"><value>플러그인</value></data>
+  <data name="AboutControlOpenInStoreToolTip.Text" xml:space="preserve"><value>Microsoft Store에서 열립니다</value></data>
+  <data name="AboutControlPaymentQrCodeToolTip.Text" xml:space="preserve"><value>이 페이지에서 결제 QR 코드를 표시합니다</value></data>
+  <data name="AboutControlQQGroupToolTip.Text" xml:space="preserve"><value>이 페이지에서 QQ 그룹을 표시합니다</value></data>
+  <data name="ExternalLinkButtonToolTip" xml:space="preserve"><value>브라우저에서 열립니다</value></data>
   <data name="AboutControlGuide.Header" xml:space="preserve"><value>시작하기</value></data>
   <data name="AboutControlGuide.Description" xml:space="preserve"><value>BetterLyrics의 주요 기능과 기본 사용법을 알아보세요</value></data>
   <data name="AboutControlReplayGuideButton.Content" xml:space="preserve"><value>가이드 다시 보기</value></data>

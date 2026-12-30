@@ -486,6 +486,7 @@
   <data name="MediaSettingsControlLastSyncTime.Header" xml:space="preserve"><value>Waktu sinkronisasi terakhir</value></data>
   <data name="MediaSettingsControlLocalFolder" xml:space="preserve"><value>Folder lokal</value></data>
   <data name="MediaSettingsControlNameSetting.Header" xml:space="preserve"><value>Nama</value></data>
+  <data name="MediaSettingsControlOpenMusicGallery.Text" xml:space="preserve"><value>Buka galeri musik</value></data>
   <data name="MediaSettingsControlSyncNow.Content" xml:space="preserve"><value>Sinkronkan sekarang</value></data>
   <data name="MediaSettingsForceSyncButton.Content" xml:space="preserve"><value>Lakukan sinkronisasi paksa</value></data>
   <data name="MediaSettingsForceSyncHint.Text" xml:space="preserve"><value>Opsi ini memaksa penyelesaian ulang metadata dari basis data jarak jauh. Opsi ini berguna ketika ada masalah dengan basis data lokal atau ketika penyegaran penuh diperlukan karena alasan tertentu.</value></data>
@@ -973,10 +974,10 @@
   <data name="StatsDashboardControlTracksPlayed.Text" xml:space="preserve"><value>Trek yang diputar</value></data>
   <data name="SystemTrayExit.Text" xml:space="preserve"><value>Keluar</value></data>
   <data name="SystemTrayLyrics.Text" xml:space="preserve"><value>Buka jendela lirik</value></data>
-  <data name="SystemTrayMusicGallery.Text" xml:space="preserve"><value>Buka galeri musik</value></data>
+  <data name="SystemTrayMusicGallery.Text" xml:space="preserve"><value>Galeri musik</value></data>
   <data name="SystemTrayRestart.Text" xml:space="preserve"><value>Mulai ulang</value></data>
   <data name="SystemTraySearch.Text" xml:space="preserve"><value>Lagu &amp; Lirik</value></data>
-  <data name="SystemTraySettings.Text" xml:space="preserve"><value>Buka pengaturan</value></data>
+  <data name="SystemTraySettings.Text" xml:space="preserve"><value>Pengaturan</value></data>
   <data name="SystemTrayStats.Text" xml:space="preserve"><value>Statistik</value></data>
   <data name="SystemTraySwitch.Text" xml:space="preserve"><value>Pengalih jendela lirik</value></data>
   <data name="TaskbarMode" xml:space="preserve"><value>Mode bilah tugas</value></data>
@@ -1017,6 +1018,7 @@
   <data name="WindowSettingsControlWallpaperEngine.Text" xml:space="preserve"><value>Integrasi Wallpaper Engine</value></data>
   <data name="WindowSettingsControlWallpaperEngineBinding.Header" xml:space="preserve"><value>Tautkan ke wallpaper Wallpaper Engine</value></data>
   <data name="WindowSettingsControlWallpaperEngineBinding.Description" xml:space="preserve"><value>Otomatis menampilkan jendela lirik ini saat wallpaper yang ditautkan aktif, dan menyembunyikannya saat wallpaper tertaut lain aktif. Penyembunyian otomatis saat dijeda dan saat tidak ada sesi tetap berlaku. Jendela yang tidak ditautkan tidak terpengaruh.</value></data>
+  <data name="WindowSettingsControlRefreshMonitor.Text" xml:space="preserve"><value>Segarkan daftar layar</value></data>
   <data name="WindowSettingsControlWallpaperEngineRefresh.Text" xml:space="preserve"><value>Segarkan daftar wallpaper</value></data>
   <data name="WallpaperEngineNotLinked" xml:space="preserve"><value>Tidak tertaut</value></data>
   <data name="WallpaperEngineMissing" xml:space="preserve"><value>Tidak terpasang</value></data>
@@ -1439,6 +1441,7 @@
   <data name="GuideStep2Description.Text" xml:space="preserve"><value>BetterLyrics tetap berjalan di baki sistem. Klik kanan ikonnya untuk membuka Pengalih jendela lirik, Lagu &amp; Lirik, Galeri musik, Statistik, Kartu lirik, dan Pengaturan.</value></data>
   <data name="GuideStep2Bullet1.Text" xml:space="preserve"><value>Jendela lirik bawaan dibuat otomatis saat pertama kali diluncurkan. Setelah itu, Anda dapat beralih, membuat, dan mengelola jendela di Pengalih jendela lirik.</value></data>
   <data name="GuideStep2Bullet2.Text" xml:space="preserve"><value>Klik ikon baki atau tekan Ctrl+Alt+S untuk membuka Pengalih jendela lirik kapan saja (pintasannya dapat diubah di {0}).</value></data>
+  <data name="GuideOpenSettingsButton" xml:space="preserve"><value>Buka pengaturan</value></data>
   <data name="GuideOpenSwitcherButton.Content" xml:space="preserve"><value>Buka Pengalih jendela lirik</value></data>
   <data name="GuideStep3Title.Text" xml:space="preserve"><value>Jendela lirik yang pas untuk desktop Anda</value></data>
   <data name="GuideStep3Description.Text" xml:space="preserve"><value>Jendela lirik dapat ditata dengan bebas di desktop.</value></data>
@@ -1463,6 +1466,10 @@
   <data name="GuideFeatureShortcut.Text" xml:space="preserve"><value>Pintasan</value></data>
   <data name="GuideFeatureSpectrum.Text" xml:space="preserve"><value>Spektrum</value></data>
   <data name="GuideFeaturePlugins.Text" xml:space="preserve"><value>Plugin</value></data>
+  <data name="AboutControlOpenInStoreToolTip.Text" xml:space="preserve"><value>Terbuka di Microsoft Store</value></data>
+  <data name="AboutControlPaymentQrCodeToolTip.Text" xml:space="preserve"><value>Menampilkan kode QR pembayaran di halaman ini</value></data>
+  <data name="AboutControlQQGroupToolTip.Text" xml:space="preserve"><value>Menampilkan grup QQ di halaman ini</value></data>
+  <data name="ExternalLinkButtonToolTip" xml:space="preserve"><value>Terbuka di peramban</value></data>
   <data name="AboutControlGuide.Header" xml:space="preserve"><value>Mulai</value></data>
   <data name="AboutControlGuide.Description" xml:space="preserve"><value>Pelajari fitur utama dan dasar-dasar BetterLyrics</value></data>
   <data name="AboutControlReplayGuideButton.Content" xml:space="preserve"><value>Tampilkan ulang panduan</value></data>

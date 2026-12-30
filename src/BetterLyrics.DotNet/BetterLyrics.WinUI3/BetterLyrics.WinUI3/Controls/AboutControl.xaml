@@ -164,7 +164,11 @@
                                     <uc:ExternalLinkButton
                                         x:Uid="AppUpdateStoreButton"
                                         Margin="-12,0,0,12"
-                                        Command="{x:Bind ViewModel.OpenAppStorePageCommand}" />
+                                        Command="{x:Bind ViewModel.OpenAppStorePageCommand}">
+                                        <ToolTipService.ToolTip>
+                                            <TextBlock x:Uid="AboutControlOpenInStoreToolTip" />
+                                        </ToolTipService.ToolTip>
+                                    </uc:ExternalLinkButton>
                                 </InfoBar>
                                 <InfoBar
                                     x:Uid="AboutControlCheckUpdateError"
@@ -192,7 +196,11 @@
                         <StackPanel Margin="58,6" Spacing="6">
 
                             <controls:WrapPanel Orientation="Horizontal">
-                                <uc:ExternalLinkButton Command="{x:Bind ViewModel.OpenAppStorePageCommand}" Content="Microsoft Store" />
+                                <uc:ExternalLinkButton Command="{x:Bind ViewModel.OpenAppStorePageCommand}" Content="Microsoft Store">
+                                    <ToolTipService.ToolTip>
+                                        <TextBlock x:Uid="AboutControlOpenInStoreToolTip" />
+                                    </ToolTipService.ToolTip>
+                                </uc:ExternalLinkButton>
                                 <uc:ExternalLinkButton Content="GitHub" NavigateUri="{x:Bind constants:Link.BetterLyricsGitHub}" />
                                 <uc:ExternalLinkButton x:Uid="UserGuide" NavigateUri="{x:Bind constants:Link.UserGuide}" />
                                 <uc:ExternalLinkButton x:Uid="PrivacyPolicy" NavigateUri="{x:Bind constants:Link.PrivacyPolicy}" />
@@ -203,6 +211,9 @@
                             <controls:WrapPanel Orientation="Horizontal">
                                 <HyperlinkButton x:Name="QQGroupButton" Click="QQGroupButton_Click">
                                     <TextBlock Text="QQ 群" />
+                                    <ToolTipService.ToolTip>
+                                        <TextBlock x:Uid="AboutControlQQGroupToolTip" />
+                                    </ToolTipService.ToolTip>
                                     <HyperlinkButton.ContextFlyout>
                                         <Flyout x:Name="QQGroupFlyout" FlyoutPresenterStyle="{StaticResource FlyoutGhostStyle}">
                                             <StackPanel>
@@ -236,6 +247,9 @@
                                         <Border Width="10" />
                                         <TextBlock Text="微信支付" />
                                     </StackPanel>
+                                    <ToolTipService.ToolTip>
+                                        <TextBlock x:Uid="AboutControlPaymentQrCodeToolTip" />
+                                    </ToolTipService.ToolTip>
                                     <HyperlinkButton.ContextFlyout>
                                         <Flyout x:Name="AlipayWeChatPayFlyout" FlyoutPresenterStyle="{StaticResource FlyoutGhostStyle}">
                                             <Image Height="280" Source="/Assets/Images/AlipayWeChatPay.png" />

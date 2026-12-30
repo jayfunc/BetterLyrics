@@ -486,6 +486,7 @@
   <data name="MediaSettingsControlLastSyncTime.Header" xml:space="preserve"><value>Última sincronização</value></data>
   <data name="MediaSettingsControlLocalFolder" xml:space="preserve"><value>Pasta local</value></data>
   <data name="MediaSettingsControlNameSetting.Header" xml:space="preserve"><value>Nome</value></data>
+  <data name="MediaSettingsControlOpenMusicGallery.Text" xml:space="preserve"><value>Abrir a galeria de músicas</value></data>
   <data name="MediaSettingsControlSyncNow.Content" xml:space="preserve"><value>Sincronizar agora</value></data>
   <data name="MediaSettingsForceSyncButton.Content" xml:space="preserve"><value>Executar sincronização forçada</value></data>
   <data name="MediaSettingsForceSyncHint.Text" xml:space="preserve"><value>Esta opção força uma nova resolução dos metadados a partir do banco de dados remoto. É útil quando há problemas com o banco de dados local ou quando, por algum motivo, é necessária uma atualização completa.</value></data>
@@ -973,10 +974,10 @@
   <data name="StatsDashboardControlTracksPlayed.Text" xml:space="preserve"><value>Faixas reproduzidas</value></data>
   <data name="SystemTrayExit.Text" xml:space="preserve"><value>Sair</value></data>
   <data name="SystemTrayLyrics.Text" xml:space="preserve"><value>Abrir a janela de letras</value></data>
-  <data name="SystemTrayMusicGallery.Text" xml:space="preserve"><value>Abrir a galeria de músicas</value></data>
+  <data name="SystemTrayMusicGallery.Text" xml:space="preserve"><value>Galeria de músicas</value></data>
   <data name="SystemTrayRestart.Text" xml:space="preserve"><value>Reiniciar</value></data>
   <data name="SystemTraySearch.Text" xml:space="preserve"><value>Música e letras</value></data>
-  <data name="SystemTraySettings.Text" xml:space="preserve"><value>Abrir as configurações</value></data>
+  <data name="SystemTraySettings.Text" xml:space="preserve"><value>Configurações</value></data>
   <data name="SystemTrayStats.Text" xml:space="preserve"><value>Estatísticas</value></data>
   <data name="SystemTraySwitch.Text" xml:space="preserve"><value>Seletor de janelas de letras</value></data>
   <data name="TaskbarMode" xml:space="preserve"><value>Modo barra de tarefas</value></data>
@@ -1017,6 +1018,7 @@
   <data name="WindowSettingsControlWallpaperEngine.Text" xml:space="preserve"><value>Integração com o Wallpaper Engine</value></data>
   <data name="WindowSettingsControlWallpaperEngineBinding.Header" xml:space="preserve"><value>Vincular a um papel de parede do Wallpaper Engine</value></data>
   <data name="WindowSettingsControlWallpaperEngineBinding.Description" xml:space="preserve"><value>Mostra automaticamente esta janela de letras quando o papel de parede vinculado fica ativo e a oculta quando outro papel de parede vinculado fica ativo. A ocultação automática por pausa e por ausência de sessão continua valendo. As janelas não vinculadas não são afetadas.</value></data>
+  <data name="WindowSettingsControlRefreshMonitor.Text" xml:space="preserve"><value>Atualizar a lista de telas</value></data>
   <data name="WindowSettingsControlWallpaperEngineRefresh.Text" xml:space="preserve"><value>Atualizar a lista de papéis de parede</value></data>
   <data name="WallpaperEngineNotLinked" xml:space="preserve"><value>Não vinculado</value></data>
   <data name="WallpaperEngineMissing" xml:space="preserve"><value>Não instalado</value></data>
@@ -1438,6 +1440,7 @@
   <data name="GuideStep2Description.Text" xml:space="preserve"><value>O BetterLyrics fica na bandeja do sistema. Clique com o botão direito no ícone para abrir Seletor de janelas de letras, Música e letras, Galeria de músicas, Estatísticas, Cartão de letras e Configurações.</value></data>
   <data name="GuideStep2Bullet1.Text" xml:space="preserve"><value>Uma janela de letras padrão é criada na primeira inicialização. Depois, você pode alternar, criar e gerenciar janelas no Seletor de janelas de letras.</value></data>
   <data name="GuideStep2Bullet2.Text" xml:space="preserve"><value>Clique no ícone da bandeja ou pressione Ctrl+Alt+S para abrir o Seletor de janelas de letras a qualquer momento (o atalho pode ser alterado nas {0}).</value></data>
+  <data name="GuideOpenSettingsButton" xml:space="preserve"><value>Abrir as configurações</value></data>
   <data name="GuideOpenSwitcherButton.Content" xml:space="preserve"><value>Abrir o Seletor de janelas de letras</value></data>
   <data name="GuideStep3Title.Text" xml:space="preserve"><value>Janelas de letras do seu jeito</value></data>
   <data name="GuideStep3Description.Text" xml:space="preserve"><value>As janelas de letras podem ser organizadas livremente pela área de trabalho.</value></data>
@@ -1462,6 +1465,10 @@
   <data name="GuideFeatureShortcut.Text" xml:space="preserve"><value>Atalhos</value></data>
   <data name="GuideFeatureSpectrum.Text" xml:space="preserve"><value>Espectro</value></data>
   <data name="GuideFeaturePlugins.Text" xml:space="preserve"><value>Complementos</value></data>
+  <data name="AboutControlOpenInStoreToolTip.Text" xml:space="preserve"><value>Abre no Microsoft Store</value></data>
+  <data name="AboutControlPaymentQrCodeToolTip.Text" xml:space="preserve"><value>Mostra os códigos QR de pagamento nesta página</value></data>
+  <data name="AboutControlQQGroupToolTip.Text" xml:space="preserve"><value>Mostra os grupos de QQ nesta página</value></data>
+  <data name="ExternalLinkButtonToolTip" xml:space="preserve"><value>Abre no navegador</value></data>
   <data name="AboutControlGuide.Header" xml:space="preserve"><value>Primeiros passos</value></data>
   <data name="AboutControlGuide.Description" xml:space="preserve"><value>Conheça os principais recursos e o básico do BetterLyrics</value></data>
   <data name="AboutControlReplayGuideButton.Content" xml:space="preserve"><value>Rever o guia</value></data>

@@ -486,6 +486,7 @@
   <data name="MediaSettingsControlLastSyncTime.Header" xml:space="preserve"><value>Последняя синхронизация</value></data>
   <data name="MediaSettingsControlLocalFolder" xml:space="preserve"><value>Локальная папка</value></data>
   <data name="MediaSettingsControlNameSetting.Header" xml:space="preserve"><value>Название</value></data>
+  <data name="MediaSettingsControlOpenMusicGallery.Text" xml:space="preserve"><value>Открыть музыкальную галерею</value></data>
   <data name="MediaSettingsControlSyncNow.Content" xml:space="preserve"><value>Синхронизировать сейчас</value></data>
   <data name="MediaSettingsForceSyncButton.Content" xml:space="preserve"><value>Выполнить принудительную синхронизацию</value></data>
   <data name="MediaSettingsForceSyncHint.Text" xml:space="preserve"><value>Этот параметр принудительно выполняет повторное определение метаданных из удалённой базы данных. Он полезен при проблемах с локальной базой данных или когда по какой-либо причине требуется полное обновление.</value></data>
@@ -973,10 +974,10 @@
   <data name="StatsDashboardControlTracksPlayed.Text" xml:space="preserve"><value>Прослушано треков</value></data>
   <data name="SystemTrayExit.Text" xml:space="preserve"><value>Выход</value></data>
   <data name="SystemTrayLyrics.Text" xml:space="preserve"><value>Открыть окно текста</value></data>
-  <data name="SystemTrayMusicGallery.Text" xml:space="preserve"><value>Открыть музыкальную галерею</value></data>
+  <data name="SystemTrayMusicGallery.Text" xml:space="preserve"><value>Музыкальная галерея</value></data>
   <data name="SystemTrayRestart.Text" xml:space="preserve"><value>Перезапустить</value></data>
   <data name="SystemTraySearch.Text" xml:space="preserve"><value>Песня и текст</value></data>
-  <data name="SystemTraySettings.Text" xml:space="preserve"><value>Открыть параметры</value></data>
+  <data name="SystemTraySettings.Text" xml:space="preserve"><value>Параметры</value></data>
   <data name="SystemTrayStats.Text" xml:space="preserve"><value>Статистика</value></data>
   <data name="SystemTraySwitch.Text" xml:space="preserve"><value>Переключатель окон текста</value></data>
   <data name="TaskbarMode" xml:space="preserve"><value>Режим панели задач</value></data>
@@ -1017,6 +1018,7 @@
   <data name="WindowSettingsControlWallpaperEngine.Text" xml:space="preserve"><value>Интеграция с Wallpaper Engine</value></data>
   <data name="WindowSettingsControlWallpaperEngineBinding.Header" xml:space="preserve"><value>Связать с обоями Wallpaper Engine</value></data>
   <data name="WindowSettingsControlWallpaperEngineBinding.Description" xml:space="preserve"><value>Автоматически показывает это окно текста, когда связанные обои становятся активными, и скрывает его, когда активными становятся другие связанные обои. Автоматическое скрытие при паузе и при отсутствии сеанса по-прежнему действует. Несвязанные окна не затрагиваются.</value></data>
+  <data name="WindowSettingsControlRefreshMonitor.Text" xml:space="preserve"><value>Обновить список мониторов</value></data>
   <data name="WindowSettingsControlWallpaperEngineRefresh.Text" xml:space="preserve"><value>Обновить список обоев</value></data>
   <data name="WallpaperEngineNotLinked" xml:space="preserve"><value>Не связано</value></data>
   <data name="WallpaperEngineMissing" xml:space="preserve"><value>Не установлено</value></data>
@@ -1438,6 +1440,7 @@
   <data name="GuideStep2Description.Text" xml:space="preserve"><value>BetterLyrics работает в системном трее. Щёлкните правой кнопкой мыши по значку в трее, чтобы открыть Переключатель окон текста, Песня и текст, Музыкальную галерею, Статистику, Карточку текста и Параметры.</value></data>
   <data name="GuideStep2Bullet1.Text" xml:space="preserve"><value>При первом запуске автоматически создаётся окно текста по умолчанию. После этого окнами можно переключаться, создавать их и управлять ими в Переключателе окон текста.</value></data>
   <data name="GuideStep2Bullet2.Text" xml:space="preserve"><value>Нажмите на значок в трее или сочетание Ctrl+Alt+S, чтобы в любой момент открыть Переключатель окон текста (сочетание можно изменить в {0}).</value></data>
+  <data name="GuideOpenSettingsButton" xml:space="preserve"><value>Открыть параметры</value></data>
   <data name="GuideOpenSwitcherButton.Content" xml:space="preserve"><value>Открыть Переключатель окон текста</value></data>
   <data name="GuideStep3Title.Text" xml:space="preserve"><value>Окна текста под ваш рабочий стол</value></data>
   <data name="GuideStep3Description.Text" xml:space="preserve"><value>Окна текста можно свободно расположить на рабочем столе.</value></data>
@@ -1462,6 +1465,10 @@
   <data name="GuideFeatureShortcut.Text" xml:space="preserve"><value>Сочетания клавиш</value></data>
   <data name="GuideFeatureSpectrum.Text" xml:space="preserve"><value>Спектр</value></data>
   <data name="GuideFeaturePlugins.Text" xml:space="preserve"><value>Плагины</value></data>
+  <data name="AboutControlOpenInStoreToolTip.Text" xml:space="preserve"><value>Открывается в Microsoft Store</value></data>
+  <data name="AboutControlPaymentQrCodeToolTip.Text" xml:space="preserve"><value>Показывает QR-коды для оплаты на этой странице</value></data>
+  <data name="AboutControlQQGroupToolTip.Text" xml:space="preserve"><value>Показывает группы QQ на этой странице</value></data>
+  <data name="ExternalLinkButtonToolTip" xml:space="preserve"><value>Открывается в браузере</value></data>
   <data name="AboutControlGuide.Header" xml:space="preserve"><value>Первые шаги</value></data>
   <data name="AboutControlGuide.Description" xml:space="preserve"><value>Узнайте основные возможности и принципы работы BetterLyrics</value></data>
   <data name="AboutControlReplayGuideButton.Content" xml:space="preserve"><value>Показать подсказку снова</value></data>

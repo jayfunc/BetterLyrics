@@ -486,6 +486,7 @@
   <data name="MediaSettingsControlLastSyncTime.Header" xml:space="preserve"><value>Dernière synchronisation</value></data>
   <data name="MediaSettingsControlLocalFolder" xml:space="preserve"><value>Dossier local</value></data>
   <data name="MediaSettingsControlNameSetting.Header" xml:space="preserve"><value>Nom</value></data>
+  <data name="MediaSettingsControlOpenMusicGallery.Text" xml:space="preserve"><value>Ouvrir la galerie musicale</value></data>
   <data name="MediaSettingsControlSyncNow.Content" xml:space="preserve"><value>Synchroniser maintenant</value></data>
   <data name="MediaSettingsForceSyncButton.Content" xml:space="preserve"><value>Lancer une synchronisation forcée</value></data>
   <data name="MediaSettingsForceSyncHint.Text" xml:space="preserve"><value>Cette option force une nouvelle résolution des métadonnées à partir de la base de données distante. Elle est utile en cas de problème avec la base de données locale ou lorsqu’une actualisation complète s’avère nécessaire.</value></data>
@@ -973,10 +974,10 @@
   <data name="StatsDashboardControlTracksPlayed.Text" xml:space="preserve"><value>Pistes lues</value></data>
   <data name="SystemTrayExit.Text" xml:space="preserve"><value>Quitter</value></data>
   <data name="SystemTrayLyrics.Text" xml:space="preserve"><value>Ouvrir la fenêtre de paroles</value></data>
-  <data name="SystemTrayMusicGallery.Text" xml:space="preserve"><value>Ouvrir la galerie musicale</value></data>
+  <data name="SystemTrayMusicGallery.Text" xml:space="preserve"><value>Galerie musicale</value></data>
   <data name="SystemTrayRestart.Text" xml:space="preserve"><value>Redémarrer</value></data>
   <data name="SystemTraySearch.Text" xml:space="preserve"><value>Chanson et paroles</value></data>
-  <data name="SystemTraySettings.Text" xml:space="preserve"><value>Ouvrir les paramètres</value></data>
+  <data name="SystemTraySettings.Text" xml:space="preserve"><value>Paramètres</value></data>
   <data name="SystemTrayStats.Text" xml:space="preserve"><value>Statistiques</value></data>
   <data name="SystemTraySwitch.Text" xml:space="preserve"><value>Commutateur de fenêtres de paroles</value></data>
   <data name="TaskbarMode" xml:space="preserve"><value>Mode barre des tâches</value></data>
@@ -1017,6 +1018,7 @@
   <data name="WindowSettingsControlWallpaperEngine.Text" xml:space="preserve"><value>Intégration de Wallpaper Engine</value></data>
   <data name="WindowSettingsControlWallpaperEngineBinding.Header" xml:space="preserve"><value>Lier à un fond d’écran Wallpaper Engine</value></data>
   <data name="WindowSettingsControlWallpaperEngineBinding.Description" xml:space="preserve"><value>Affiche automatiquement cette fenêtre de paroles lorsque le fond d’écran lié devient actif, et la masque lorsqu’un autre fond d’écran lié devient actif. Le masquage automatique en cas de pause ou d’absence de session reste applicable. Les fenêtres non liées ne sont pas affectées.</value></data>
+  <data name="WindowSettingsControlRefreshMonitor.Text" xml:space="preserve"><value>Actualiser la liste des écrans</value></data>
   <data name="WindowSettingsControlWallpaperEngineRefresh.Text" xml:space="preserve"><value>Actualiser la liste des fonds d’écran</value></data>
   <data name="WallpaperEngineNotLinked" xml:space="preserve"><value>Non lié</value></data>
   <data name="WallpaperEngineMissing" xml:space="preserve"><value>Non installé</value></data>
@@ -1438,6 +1440,7 @@
   <data name="GuideStep2Description.Text" xml:space="preserve"><value>BetterLyrics reste dans la zone de notification. Faites un clic droit sur son icône pour ouvrir le Commutateur de fenêtres de paroles, Chanson et paroles, la Galerie musicale, les Statistiques, la Fiche de paroles et les Paramètres.</value></data>
   <data name="GuideStep2Bullet1.Text" xml:space="preserve"><value>Une fenêtre de paroles par défaut est créée au premier lancement. Ensuite, vous pouvez changer, créer et gérer les fenêtres dans le Commutateur de fenêtres de paroles.</value></data>
   <data name="GuideStep2Bullet2.Text" xml:space="preserve"><value>Cliquez sur l’icône de la zone de notification ou appuyez sur Ctrl+Alt+S pour ouvrir le Commutateur de fenêtres de paroles à tout moment (le raccourci se modifie dans les {0}).</value></data>
+  <data name="GuideOpenSettingsButton" xml:space="preserve"><value>Ouvrir les paramètres</value></data>
   <data name="GuideOpenSwitcherButton.Content" xml:space="preserve"><value>Ouvrir le Commutateur de fenêtres de paroles</value></data>
   <data name="GuideStep3Title.Text" xml:space="preserve"><value>Des fenêtres de paroles à votre goût</value></data>
   <data name="GuideStep3Description.Text" xml:space="preserve"><value>Les fenêtres de paroles s’arrangent librement sur votre bureau.</value></data>
@@ -1462,6 +1465,10 @@
   <data name="GuideFeatureShortcut.Text" xml:space="preserve"><value>Raccourcis</value></data>
   <data name="GuideFeatureSpectrum.Text" xml:space="preserve"><value>Spectre</value></data>
   <data name="GuideFeaturePlugins.Text" xml:space="preserve"><value>Extensions</value></data>
+  <data name="AboutControlOpenInStoreToolTip.Text" xml:space="preserve"><value>S’ouvre dans le Microsoft Store</value></data>
+  <data name="AboutControlPaymentQrCodeToolTip.Text" xml:space="preserve"><value>Affiche les codes QR de paiement sur cette page</value></data>
+  <data name="AboutControlQQGroupToolTip.Text" xml:space="preserve"><value>Affiche les groupes QQ sur cette page</value></data>
+  <data name="ExternalLinkButtonToolTip" xml:space="preserve"><value>S’ouvre dans votre navigateur</value></data>
   <data name="AboutControlGuide.Header" xml:space="preserve"><value>Premiers pas</value></data>
   <data name="AboutControlGuide.Description" xml:space="preserve"><value>Découvrez les fonctions principales et les bases de BetterLyrics</value></data>
   <data name="AboutControlReplayGuideButton.Content" xml:space="preserve"><value>Revoir la visite guidée</value></data>

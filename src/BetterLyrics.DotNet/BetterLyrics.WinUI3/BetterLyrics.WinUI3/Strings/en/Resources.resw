@@ -1216,6 +1216,9 @@
   <data name="MediaSettingsControlNameSetting.Header" xml:space="preserve">
     <value>Name</value>
   </data>
+  <data name="MediaSettingsControlOpenMusicGallery.Text" xml:space="preserve">
+    <value>Open Music Gallery</value>
+  </data>
   <data name="MediaSettingsControlSyncNow.Content" xml:space="preserve">
     <value>Sync now</value>
   </data>
@@ -2670,7 +2673,7 @@
     <value>Open Lyrics Window</value>
   </data>
   <data name="SystemTrayMusicGallery.Text" xml:space="preserve">
-    <value>Open Music Gallery</value>
+    <value>Music Gallery</value>
   </data>
   <data name="SystemTrayRestart.Text" xml:space="preserve">
     <value>Restart</value>
@@ -2679,7 +2682,7 @@
     <value>Song &amp; Lyrics</value>
   </data>
   <data name="SystemTraySettings.Text" xml:space="preserve">
-    <value>Open Settings</value>
+    <value>Settings</value>
   </data>
   <data name="SystemTrayStats.Text" xml:space="preserve">
     <value>Statistics</value>
@@ -2800,6 +2803,9 @@
   </data>
   <data name="WindowSettingsControlWallpaperEngineBinding.Description" xml:space="preserve">
     <value>Automatically show this lyrics window when the linked wallpaper becomes active, and hide it when another linked wallpaper becomes active. Pause and no-session auto-hide still apply. Unlinked windows are not affected.</value>
+  </data>
+  <data name="WindowSettingsControlRefreshMonitor.Text" xml:space="preserve">
+    <value>Refresh display list</value>
   </data>
   <data name="WindowSettingsControlWallpaperEngineRefresh.Text" xml:space="preserve">
     <value>Refresh wallpaper list</value>
@@ -3854,6 +3860,9 @@
   <data name="GuideStep2Bullet2.Text" xml:space="preserve">
     <value>Click the tray icon or press Ctrl+Alt+S to open the Lyrics Window Switcher at any time (the shortcut can be changed in {0}).</value>
   </data>
+  <data name="GuideOpenSettingsButton" xml:space="preserve">
+    <value>Open Settings</value>
+  </data>
   <data name="GuideOpenSwitcherButton.Content" xml:space="preserve">
     <value>Open Lyrics Window Switcher</value>
   </data>
@@ -3925,6 +3934,18 @@
   </data>
   <data name="GuideFeaturePlugins.Text" xml:space="preserve">
     <value>Plugins</value>
+  </data>
+  <data name="AboutControlOpenInStoreToolTip.Text" xml:space="preserve">
+    <value>Opens in Microsoft Store</value>
+  </data>
+  <data name="AboutControlPaymentQrCodeToolTip.Text" xml:space="preserve">
+    <value>Shows the payment QR codes on this page</value>
+  </data>
+  <data name="AboutControlQQGroupToolTip.Text" xml:space="preserve">
+    <value>Shows QQ groups on this page</value>
+  </data>
+  <data name="ExternalLinkButtonToolTip" xml:space="preserve">
+    <value>Opens in your browser</value>
   </data>
   <data name="AboutControlGuide.Header" xml:space="preserve">
     <value>Getting Started</value>

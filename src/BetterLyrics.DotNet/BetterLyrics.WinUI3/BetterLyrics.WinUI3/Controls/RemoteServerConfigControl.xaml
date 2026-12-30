@@ -81,7 +81,7 @@
                             <ic:SymbolIcon
                                 VerticalAlignment="Center"
                                 FontSize="14"
-                                Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                 Symbol="DocumentArrowUp" />
                             <TextBlock
                                 x:Name="DropHintText"

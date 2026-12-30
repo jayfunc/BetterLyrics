@@ -486,6 +486,7 @@
   <data name="MediaSettingsControlLastSyncTime.Header" xml:space="preserve"><value>Letzte Synchronisierung</value></data>
   <data name="MediaSettingsControlLocalFolder" xml:space="preserve"><value>Lokaler Ordner</value></data>
   <data name="MediaSettingsControlNameSetting.Header" xml:space="preserve"><value>Name</value></data>
+  <data name="MediaSettingsControlOpenMusicGallery.Text" xml:space="preserve"><value>Musikgalerie öffnen</value></data>
   <data name="MediaSettingsControlSyncNow.Content" xml:space="preserve"><value>Jetzt synchronisieren</value></data>
   <data name="MediaSettingsForceSyncButton.Content" xml:space="preserve"><value>Erzwungene Synchronisierung ausführen</value></data>
   <data name="MediaSettingsForceSyncHint.Text" xml:space="preserve"><value>Diese Option erzwingt eine erneute Auflösung der Metadaten aus der Remotedatenbank. Sie ist hilfreich, wenn Probleme mit der lokalen Datenbank vorliegen oder aus bestimmten Gründen eine vollständige Aktualisierung erforderlich ist.</value></data>
@@ -973,10 +974,10 @@
   <data name="StatsDashboardControlTracksPlayed.Text" xml:space="preserve"><value>Wiedergegebene Titel</value></data>
   <data name="SystemTrayExit.Text" xml:space="preserve"><value>Beenden</value></data>
   <data name="SystemTrayLyrics.Text" xml:space="preserve"><value>Songtextfenster öffnen</value></data>
-  <data name="SystemTrayMusicGallery.Text" xml:space="preserve"><value>Musikgalerie öffnen</value></data>
+  <data name="SystemTrayMusicGallery.Text" xml:space="preserve"><value>Musikgalerie</value></data>
   <data name="SystemTrayRestart.Text" xml:space="preserve"><value>Neu starten</value></data>
   <data name="SystemTraySearch.Text" xml:space="preserve"><value>Titel und Songtext</value></data>
-  <data name="SystemTraySettings.Text" xml:space="preserve"><value>Einstellungen öffnen</value></data>
+  <data name="SystemTraySettings.Text" xml:space="preserve"><value>Einstellungen</value></data>
   <data name="SystemTrayStats.Text" xml:space="preserve"><value>Statistiken</value></data>
   <data name="SystemTraySwitch.Text" xml:space="preserve"><value>Songtextfenster-Wechsler</value></data>
   <data name="TaskbarMode" xml:space="preserve"><value>Taskleistenmodus</value></data>
@@ -1017,6 +1018,7 @@
   <data name="WindowSettingsControlWallpaperEngine.Text" xml:space="preserve"><value>Wallpaper Engine-Integration</value></data>
   <data name="WindowSettingsControlWallpaperEngineBinding.Header" xml:space="preserve"><value>Mit einem Wallpaper Engine-Hintergrundbild verknüpfen</value></data>
   <data name="WindowSettingsControlWallpaperEngineBinding.Description" xml:space="preserve"><value>Dieses Songtextfenster wird automatisch angezeigt, wenn das verknüpfte Hintergrundbild aktiv wird, und ausgeblendet, wenn ein anderes verknüpftes Hintergrundbild aktiv wird. Automatisches Ausblenden bei Pause und ohne Sitzung gilt weiterhin. Nicht verknüpfte Fenster sind nicht betroffen.</value></data>
+  <data name="WindowSettingsControlRefreshMonitor.Text" xml:space="preserve"><value>Anzeigeliste aktualisieren</value></data>
   <data name="WindowSettingsControlWallpaperEngineRefresh.Text" xml:space="preserve"><value>Hintergrundbildliste aktualisieren</value></data>
   <data name="WallpaperEngineNotLinked" xml:space="preserve"><value>Nicht verknüpft</value></data>
   <data name="WallpaperEngineMissing" xml:space="preserve"><value>Nicht installiert</value></data>
@@ -1439,6 +1441,7 @@
   <data name="GuideStep2Description.Text" xml:space="preserve"><value>BetterLyrics läuft im Systemtray. Klicke mit der rechten Maustaste auf das Traysymbol, um Songtextfenster-Wechsler, Titel und Songtext, Musikgalerie, Statistiken, Songtextkarte und Einstellungen zu öffnen.</value></data>
   <data name="GuideStep2Bullet1.Text" xml:space="preserve"><value>Beim ersten Start wird automatisch ein Standardsongtextfenster erstellt. Danach kannst du Fenster im Songtextfenster-Wechsler wechseln, neu anlegen und verwalten.</value></data>
   <data name="GuideStep2Bullet2.Text" xml:space="preserve"><value>Klicke auf das Traysymbol oder drücke jederzeit Ctrl+Alt+S, um den Songtextfenster-Wechsler zu öffnen (das Tastenkürzel lässt sich in den {0} ändern).</value></data>
+  <data name="GuideOpenSettingsButton" xml:space="preserve"><value>Einstellungen öffnen</value></data>
   <data name="GuideOpenSwitcherButton.Content" xml:space="preserve"><value>Songtextfenster-Wechsler öffnen</value></data>
   <data name="GuideStep3Title.Text" xml:space="preserve"><value>Songtextfenster für deinen Desktop</value></data>
   <data name="GuideStep3Description.Text" xml:space="preserve"><value>Songtextfenster lassen sich frei auf deinem Desktop anordnen.</value></data>
@@ -1463,6 +1466,10 @@
   <data name="GuideFeatureShortcut.Text" xml:space="preserve"><value>Tastenkürzel</value></data>
   <data name="GuideFeatureSpectrum.Text" xml:space="preserve"><value>Spektrum</value></data>
   <data name="GuideFeaturePlugins.Text" xml:space="preserve"><value>Plug-Ins</value></data>
+  <data name="AboutControlOpenInStoreToolTip.Text" xml:space="preserve"><value>Wird im Microsoft Store geöffnet</value></data>
+  <data name="AboutControlPaymentQrCodeToolTip.Text" xml:space="preserve"><value>Zeigt die Zahlungs-QR-Codes auf dieser Seite an</value></data>
+  <data name="AboutControlQQGroupToolTip.Text" xml:space="preserve"><value>Zeigt die QQ-Gruppen auf dieser Seite an</value></data>
+  <data name="ExternalLinkButtonToolTip" xml:space="preserve"><value>Wird im Browser geöffnet</value></data>
   <data name="AboutControlGuide.Header" xml:space="preserve"><value>Erste Schritte</value></data>
   <data name="AboutControlGuide.Description" xml:space="preserve"><value>Die wichtigsten Funktionen und Grundlagen von BetterLyrics kennenlernen</value></data>
   <data name="AboutControlReplayGuideButton.Content" xml:space="preserve"><value>Tour erneut starten</value></data>

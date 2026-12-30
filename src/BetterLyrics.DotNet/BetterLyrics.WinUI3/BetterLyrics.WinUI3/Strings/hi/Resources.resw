@@ -486,6 +486,7 @@
   <data name="MediaSettingsControlLastSyncTime.Header" xml:space="preserve"><value>पिछला सिंक समय</value></data>
   <data name="MediaSettingsControlLocalFolder" xml:space="preserve"><value>स्थानीय फ़ोल्डर</value></data>
   <data name="MediaSettingsControlNameSetting.Header" xml:space="preserve"><value>नाम</value></data>
+  <data name="MediaSettingsControlOpenMusicGallery.Text" xml:space="preserve"><value>संगीत गैलरी खोलें</value></data>
   <data name="MediaSettingsControlSyncNow.Content" xml:space="preserve"><value>अभी सिंक करें</value></data>
   <data name="MediaSettingsForceSyncButton.Content" xml:space="preserve"><value>बलपूर्वक सिंक करें</value></data>
   <data name="MediaSettingsForceSyncHint.Text" xml:space="preserve"><value>यह विकल्प दूरस्थ डेटाबेस से मेटाडेटा का पुनः विश्लेषण बलपूर्वक करता है। यह तब सहायक होता है जब स्थानीय डेटाबेस में समस्या हो या किसी कारण से पूर्ण रीफ़्रेश आवश्यक हो।</value></data>
@@ -973,10 +974,10 @@
   <data name="StatsDashboardControlTracksPlayed.Text" xml:space="preserve"><value>चलाए गए ट्रैक</value></data>
   <data name="SystemTrayExit.Text" xml:space="preserve"><value>बाहर निकलें</value></data>
   <data name="SystemTrayLyrics.Text" xml:space="preserve"><value>बोल विंडो खोलें</value></data>
-  <data name="SystemTrayMusicGallery.Text" xml:space="preserve"><value>संगीत गैलरी खोलें</value></data>
+  <data name="SystemTrayMusicGallery.Text" xml:space="preserve"><value>संगीत गैलरी</value></data>
   <data name="SystemTrayRestart.Text" xml:space="preserve"><value>पुनः आरंभ करें</value></data>
   <data name="SystemTraySearch.Text" xml:space="preserve"><value>गाना और बोल</value></data>
-  <data name="SystemTraySettings.Text" xml:space="preserve"><value>सेटिंग्स खोलें</value></data>
+  <data name="SystemTraySettings.Text" xml:space="preserve"><value>सेटिंग्स</value></data>
   <data name="SystemTrayStats.Text" xml:space="preserve"><value>आँकड़े</value></data>
   <data name="SystemTraySwitch.Text" xml:space="preserve"><value>बोल विंडो स्विचर</value></data>
   <data name="TaskbarMode" xml:space="preserve"><value>टास्कबार मोड</value></data>
@@ -1017,6 +1018,7 @@
   <data name="WindowSettingsControlWallpaperEngine.Text" xml:space="preserve"><value>Wallpaper Engine एकीकरण</value></data>
   <data name="WindowSettingsControlWallpaperEngineBinding.Header" xml:space="preserve"><value>Wallpaper Engine वॉलपेपर से लिंक करें</value></data>
   <data name="WindowSettingsControlWallpaperEngineBinding.Description" xml:space="preserve"><value>लिंक किया गया वॉलपेपर सक्रिय होने पर यह बोल विंडो स्वतः दिखाता है, और कोई अन्य लिंक किया गया वॉलपेपर सक्रिय होने पर इसे छिपा देता है। पॉज़ और सत्र न होने पर स्वतः छिपाना अभी भी लागू रहता है। लिंक न किए गए विंडो प्रभावित नहीं होते।</value></data>
+  <data name="WindowSettingsControlRefreshMonitor.Text" xml:space="preserve"><value>डिस्प्ले सूची रीफ़्रेश करें</value></data>
   <data name="WindowSettingsControlWallpaperEngineRefresh.Text" xml:space="preserve"><value>वॉलपेपर सूची रीफ़्रेश करें</value></data>
   <data name="WallpaperEngineNotLinked" xml:space="preserve"><value>लिंक नहीं है</value></data>
   <data name="WallpaperEngineMissing" xml:space="preserve"><value>इंस्टॉल नहीं है</value></data>
@@ -1438,6 +1440,7 @@
   <data name="GuideStep2Description.Text" xml:space="preserve"><value>BetterLyrics सिस्टम ट्रे में रहता है। बोल विंडो स्विचर, गाना और बोल, संगीत गैलरी, आँकड़े, बोल कार्ड और सेटिंग्स खोलने के लिए ट्रे आइकन पर राइट-क्लिक करें।</value></data>
   <data name="GuideStep2Bullet1.Text" xml:space="preserve"><value>पहली बार लॉन्च होने पर एक डिफ़ॉल्ट बोल विंडो अपने आप बन जाती है। उसके बाद आप बोल विंडो स्विचर में विंडो बदल, बना और प्रबंधित कर सकते हैं।</value></data>
   <data name="GuideStep2Bullet2.Text" xml:space="preserve"><value>किसी भी समय बोल विंडो स्विचर खोलने के लिए ट्रे आइकन पर क्लिक करें या Ctrl+Alt+S दबाएँ (शॉर्टकट {0} में बदला जा सकता है)।</value></data>
+  <data name="GuideOpenSettingsButton" xml:space="preserve"><value>सेटिंग्स खोलें</value></data>
   <data name="GuideOpenSwitcherButton.Content" xml:space="preserve"><value>बोल विंडो स्विचर खोलें</value></data>
   <data name="GuideStep3Title.Text" xml:space="preserve"><value>आपके डेस्कटॉप के अनुरूप बोल विंडो</value></data>
   <data name="GuideStep3Description.Text" xml:space="preserve"><value>बोल विंडो को डेस्कटॉप पर मनचाहे ढंग से रखा जा सकता है।</value></data>
@@ -1462,6 +1465,10 @@
   <data name="GuideFeatureShortcut.Text" xml:space="preserve"><value>शॉर्टकट</value></data>
   <data name="GuideFeatureSpectrum.Text" xml:space="preserve"><value>स्पेक्ट्रम</value></data>
   <data name="GuideFeaturePlugins.Text" xml:space="preserve"><value>प्लगइन</value></data>
+  <data name="AboutControlOpenInStoreToolTip.Text" xml:space="preserve"><value>Microsoft Store में खुलता है</value></data>
+  <data name="AboutControlPaymentQrCodeToolTip.Text" xml:space="preserve"><value>इस पृष्ठ पर भुगतान QR कोड दिखाता है</value></data>
+  <data name="AboutControlQQGroupToolTip.Text" xml:space="preserve"><value>इस पृष्ठ पर QQ समूह दिखाता है</value></data>
+  <data name="ExternalLinkButtonToolTip" xml:space="preserve"><value>ब्राउज़र में खुलता है</value></data>
   <data name="AboutControlGuide.Header" xml:space="preserve"><value>शुरुआत करें</value></data>
   <data name="AboutControlGuide.Description" xml:space="preserve"><value>BetterLyrics की मुख्य सुविधाएँ और बुनियादी बातें जानें</value></data>
   <data name="AboutControlReplayGuideButton.Content" xml:space="preserve"><value>गाइड फिर से देखें</value></data>
