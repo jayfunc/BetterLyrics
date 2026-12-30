@@ -7,11 +7,11 @@
     xmlns:constants="using:BetterLyrics.Core.Constants"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:helpers="using:BetterLyrics.WinUI3.Helpers"
+    xmlns:icx="using:FluentIcons.WinUI.Markup"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:tb="using:H.NotifyIcon"
     xmlns:ui="using:CommunityToolkit.WinUI"
-    mc:Ignorable="d"
-    xmlns:icx="using:FluentIcons.WinUI.Markup">
+    mc:Ignorable="d">
 
     <tb:TaskbarIcon
         x:Name="TrayIcon"
