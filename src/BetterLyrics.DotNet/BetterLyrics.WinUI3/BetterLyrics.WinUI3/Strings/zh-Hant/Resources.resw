@@ -381,6 +381,7 @@
   <data name="LyricsSearchControlMarkAsPureMusic.Header" xml:space="preserve"><value>標記為純音樂</value></data>
   <data name="LyricsSearchControlNotFound.Text" xml:space="preserve"><value>找不到</value></data>
   <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>重設對應</value></data>
+  <data name="LyricsSearchControlResetField.Text" xml:space="preserve"><value>還原為原始值</value></data>
   <data name="LyricsSearchControlSaveChanges.Content" xml:space="preserve"><value>儲存並套用</value></data>
   <data name="LyricsSearchControlSearch.Content" xml:space="preserve"><value>搜尋歌詞</value></data>
   <data name="LyricsSearchControlSongInfoMapping.Text" xml:space="preserve"><value>歌曲資訊對應</value></data>
@@ -1217,6 +1218,7 @@
   <data name="MediaFieldCorrectionImport.Text" xml:space="preserve"><value>匯入規則</value></data>
   <data name="MediaFieldCorrectionExport.Text" xml:space="preserve"><value>匯出規則</value></data>
   <data name="MediaFieldCorrectionReset.Text" xml:space="preserve"><value>還原預設值</value></data>
+  <data name="ExtendedSliderReset.Content" xml:space="preserve"><value>還原為預設值</value></data>
   <data name="MediaFieldCorrectionClear.Text" xml:space="preserve"><value>移除所有規則</value></data>
   <data name="MediaFieldCorrectionEditRule.Content" xml:space="preserve"><value>編輯規則</value></data>
   <data name="MediaFieldCorrectionDeleteRule.Content" xml:space="preserve"><value>刪除規則</value></data>
@@ -1358,6 +1360,8 @@
   <data name="LyricsOffsetToastUnavailable" xml:space="preserve"><value>請先播放帶有同步歌詞的歌曲。</value></data>
   <data name="LyricsSearchControlSourcesHeader.Text" xml:space="preserve"><value>歌詞來源</value></data>
   <data name="LyricsSearchControlPreviewHeader.Text" xml:space="preserve"><value>歌詞預覽</value></data>
+  <data name="LyricsSearchControlPreviewEmpty.Text" xml:space="preserve"><value>暫無可預覽的歌詞。選擇一筆搜尋結果即可在此檢視。</value></data>
+  <data name="LyricsSearchControlResultsEmpty.Text" xml:space="preserve"><value>尚未搜尋歌詞。點擊「搜尋歌詞」開始尋找。</value></data>
   <data name="LyricsSearchControlOffset.Header" xml:space="preserve"><value>單曲歌詞偏移</value></data>
   <data name="LyricsSearchControlOffset.Description" xml:space="preserve"><value>跟隨目前歌詞來源。正值讓歌詞提前顯示，負值讓歌詞延後顯示；修改會自動儲存。 僅在歌詞來源已固定時可調整。</value></data>
   <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>手動指定</value></data>
@@ -1486,4 +1490,8 @@
   <data name="SettingsPageVisualStylePresetAmberCrt.Content" xml:space="preserve"><value>琥珀 CRT</value></data>
   <data name="AboutControlCreditsControlsHint" xml:space="preserve"><value>[空格] 暫停  [↑↓] 速度  [←→] 章節  [R] 倒帶  [Esc] 退出</value></data>
   <data name="AboutControlCreditsDvdPerfect" xml:space="preserve"><value>正中靶心！</value></data>
+  <data name="Cut" xml:space="preserve"><value>剪下</value></data>
+  <data name="Paste" xml:space="preserve"><value>貼上</value></data>
+  <data name="SelectAll" xml:space="preserve"><value>全選</value></data>
+  <data name="Undo" xml:space="preserve"><value>復原</value></data>
 </root>

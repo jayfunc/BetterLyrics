@@ -381,6 +381,7 @@
   <data name="LyricsSearchControlMarkAsPureMusic.Header" xml:space="preserve"><value>Marcar como instrumental</value></data>
   <data name="LyricsSearchControlNotFound.Text" xml:space="preserve"><value>No encontrado</value></data>
   <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>Restablecer asignación</value></data>
+  <data name="LyricsSearchControlResetField.Text" xml:space="preserve"><value>Restablecer al valor original</value></data>
   <data name="LyricsSearchControlSaveChanges.Content" xml:space="preserve"><value>Guardar y aplicar</value></data>
   <data name="LyricsSearchControlSearch.Content" xml:space="preserve"><value>Buscar letras</value></data>
   <data name="LyricsSearchControlSongInfoMapping.Text" xml:space="preserve"><value>Asignación de información de la canción</value></data>
@@ -1217,6 +1218,7 @@
   <data name="MediaFieldCorrectionImport.Text" xml:space="preserve"><value>Importar reglas</value></data>
   <data name="MediaFieldCorrectionExport.Text" xml:space="preserve"><value>Exportar reglas</value></data>
   <data name="MediaFieldCorrectionReset.Text" xml:space="preserve"><value>Restaurar los valores predeterminados</value></data>
+  <data name="ExtendedSliderReset.Content" xml:space="preserve"><value>Restablecer al valor predeterminado</value></data>
   <data name="MediaFieldCorrectionClear.Text" xml:space="preserve"><value>Quitar todas las reglas</value></data>
   <data name="MediaFieldCorrectionEditRule.Content" xml:space="preserve"><value>Editar regla</value></data>
   <data name="MediaFieldCorrectionDeleteRule.Content" xml:space="preserve"><value>Eliminar regla</value></data>
@@ -1358,6 +1360,8 @@
   <data name="LyricsOffsetToastUnavailable" xml:space="preserve"><value>Reproduce primero una canción con letras sincronizadas.</value></data>
   <data name="LyricsSearchControlSourcesHeader.Text" xml:space="preserve"><value>Fuentes de letras</value></data>
   <data name="LyricsSearchControlPreviewHeader.Text" xml:space="preserve"><value>Vista previa de letras</value></data>
+  <data name="LyricsSearchControlPreviewEmpty.Text" xml:space="preserve"><value>Aún no hay letras para previsualizar. Seleccione un resultado de búsqueda para verlo aquí.</value></data>
+  <data name="LyricsSearchControlResultsEmpty.Text" xml:space="preserve"><value>Aún no se han buscado letras. Haga clic en «Buscar letras» para empezar.</value></data>
   <data name="LyricsSearchControlOffset.Header" xml:space="preserve"><value>Desfase de letras por canción</value></data>
   <data name="LyricsSearchControlOffset.Description" xml:space="preserve"><value>Sigue la fuente de letras actual. Los valores positivos muestran las letras antes y los negativos, después; los cambios se guardan automáticamente. Solo disponible cuando la fuente de letras está fijada.</value></data>
   <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>Manual</value></data>
@@ -1486,4 +1490,8 @@
   <data name="SettingsPageVisualStylePresetAmberCrt.Content" xml:space="preserve"><value>CRT ámbar</value></data>
   <data name="AboutControlCreditsControlsHint" xml:space="preserve"><value>[Espacio] Pausa  [↑↓] Velocidad  [←→] Capítulos  [R] Rebobinar  [Esc] Salir</value></data>
   <data name="AboutControlCreditsDvdPerfect" xml:space="preserve"><value>¡PERFECTO!</value></data>
+  <data name="Cut" xml:space="preserve"><value>Cortar</value></data>
+  <data name="Paste" xml:space="preserve"><value>Pegar</value></data>
+  <data name="SelectAll" xml:space="preserve"><value>Seleccionar todo</value></data>
+  <data name="Undo" xml:space="preserve"><value>Deshacer</value></data>
 </root>

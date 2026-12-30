@@ -381,6 +381,7 @@
   <data name="LyricsSearchControlMarkAsPureMusic.Header" xml:space="preserve"><value>Enstrümantal olarak işaretle</value></data>
   <data name="LyricsSearchControlNotFound.Text" xml:space="preserve"><value>Bulunamadı</value></data>
   <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>Eşlemeyi sıfırla</value></data>
+  <data name="LyricsSearchControlResetField.Text" xml:space="preserve"><value>Orijinal değere sıfırla</value></data>
   <data name="LyricsSearchControlSaveChanges.Content" xml:space="preserve"><value>Kaydet ve uygula</value></data>
   <data name="LyricsSearchControlSearch.Content" xml:space="preserve"><value>Şarkı sözü ara</value></data>
   <data name="LyricsSearchControlSongInfoMapping.Text" xml:space="preserve"><value>Şarkı bilgisi eşleme</value></data>
@@ -1217,6 +1218,7 @@
   <data name="MediaFieldCorrectionImport.Text" xml:space="preserve"><value>Kuralları içe aktar</value></data>
   <data name="MediaFieldCorrectionExport.Text" xml:space="preserve"><value>Kuralları dışarı aktar</value></data>
   <data name="MediaFieldCorrectionReset.Text" xml:space="preserve"><value>Varsayılanları geri yükle</value></data>
+  <data name="ExtendedSliderReset.Content" xml:space="preserve"><value>Varsayılana sıfırla</value></data>
   <data name="MediaFieldCorrectionClear.Text" xml:space="preserve"><value>Tüm kuralları kaldır</value></data>
   <data name="MediaFieldCorrectionEditRule.Content" xml:space="preserve"><value>Kuralı düzenle</value></data>
   <data name="MediaFieldCorrectionDeleteRule.Content" xml:space="preserve"><value>Kuralı sil</value></data>
@@ -1358,6 +1360,8 @@
   <data name="LyricsOffsetToastUnavailable" xml:space="preserve"><value>Önce eşzamanlı şarkı sözleri olan bir şarkı çalın.</value></data>
   <data name="LyricsSearchControlSourcesHeader.Text" xml:space="preserve"><value>Şarkı sözü kaynakları</value></data>
   <data name="LyricsSearchControlPreviewHeader.Text" xml:space="preserve"><value>Şarkı sözü önizlemesi</value></data>
+  <data name="LyricsSearchControlPreviewEmpty.Text" xml:space="preserve"><value>Önizlenecek şarkı sözü yok. Burada görmek için bir arama sonucu seçin.</value></data>
+  <data name="LyricsSearchControlResultsEmpty.Text" xml:space="preserve"><value>Henüz şarkı sözü aranmadı. Aramaya başlamak için "Şarkı sözü ara" düğmesine tıklayın.</value></data>
   <data name="LyricsSearchControlOffset.Header" xml:space="preserve"><value>Şarkıya özel şarkı sözü kayması</value></data>
   <data name="LyricsSearchControlOffset.Description" xml:space="preserve"><value>Geçerli şarkı sözü kaynağını takip eder. Pozitif değerler sözleri daha erken, negatif değerler daha geç gösterir; değişiklikler otomatik kaydedilir. Yalnızca şarkı sözü kaynağı sabitlendiğinde kullanılabilir.</value></data>
   <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>Elle</value></data>
@@ -1486,4 +1490,8 @@
   <data name="SettingsPageVisualStylePresetAmberCrt.Content" xml:space="preserve"><value>Kehribar CRT</value></data>
   <data name="AboutControlCreditsControlsHint" xml:space="preserve"><value>[Boşluk] Duraklat  [↑↓] Hız  [←→] Bölüm  [R] Geri sar  [Esc] Çıkış</value></data>
   <data name="AboutControlCreditsDvdPerfect" xml:space="preserve"><value>MÜKEMMEL!</value></data>
+  <data name="Cut" xml:space="preserve"><value>Kes</value></data>
+  <data name="Paste" xml:space="preserve"><value>Yapıştır</value></data>
+  <data name="SelectAll" xml:space="preserve"><value>Tümünü seç</value></data>
+  <data name="Undo" xml:space="preserve"><value>Geri al</value></data>
 </root>

@@ -37,9 +37,14 @@
                 Click="ResetButton_Click"
                 Style="{ThemeResource GhostButtonStyle}"
                 Visibility="{x:Bind ResetButtonVisibility, Mode=OneWay}">
-                <ic:SymbolIcon
-                    FontSize="12"
-                    Symbol="History" />
+                <Button.Content>
+                    <ic:SymbolIcon
+                        FontSize="12"
+                        Symbol="ArrowReset" />
+                </Button.Content>
+                <ToolTipService.ToolTip>
+                    <ToolTip x:Uid="ExtendedSliderReset" />
+                </ToolTipService.ToolTip>
             </Button>
 
             <Border

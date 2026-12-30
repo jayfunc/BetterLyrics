@@ -381,6 +381,7 @@
   <data name="LyricsSearchControlMarkAsPureMusic.Header" xml:space="preserve"><value>Tandai sebagai instrumental</value></data>
   <data name="LyricsSearchControlNotFound.Text" xml:space="preserve"><value>Tidak ditemukan</value></data>
   <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>Atur ulang pemetaan</value></data>
+  <data name="LyricsSearchControlResetField.Text" xml:space="preserve"><value>Kembalikan ke nilai asli</value></data>
   <data name="LyricsSearchControlSaveChanges.Content" xml:space="preserve"><value>Simpan &amp; terapkan</value></data>
   <data name="LyricsSearchControlSearch.Content" xml:space="preserve"><value>Cari lirik</value></data>
   <data name="LyricsSearchControlSongInfoMapping.Text" xml:space="preserve"><value>Pemetaan info lagu</value></data>
@@ -1217,6 +1218,7 @@
   <data name="MediaFieldCorrectionImport.Text" xml:space="preserve"><value>Impor aturan</value></data>
   <data name="MediaFieldCorrectionExport.Text" xml:space="preserve"><value>Ekspor aturan</value></data>
   <data name="MediaFieldCorrectionReset.Text" xml:space="preserve"><value>Pulihkan default</value></data>
+  <data name="ExtendedSliderReset.Content" xml:space="preserve"><value>Kembalikan ke default</value></data>
   <data name="MediaFieldCorrectionClear.Text" xml:space="preserve"><value>Hapus semua aturan</value></data>
   <data name="MediaFieldCorrectionEditRule.Content" xml:space="preserve"><value>Edit aturan</value></data>
   <data name="MediaFieldCorrectionDeleteRule.Content" xml:space="preserve"><value>Hapus aturan</value></data>
@@ -1358,6 +1360,8 @@
   <data name="LyricsOffsetToastUnavailable" xml:space="preserve"><value>Putar lagu dengan lirik tersinkron terlebih dahulu.</value></data>
   <data name="LyricsSearchControlSourcesHeader.Text" xml:space="preserve"><value>Sumber lirik</value></data>
   <data name="LyricsSearchControlPreviewHeader.Text" xml:space="preserve"><value>Pratinjau lirik</value></data>
+  <data name="LyricsSearchControlPreviewEmpty.Text" xml:space="preserve"><value>Belum ada lirik untuk dipratinjau. Pilih hasil pencarian untuk melihatnya di sini.</value></data>
+  <data name="LyricsSearchControlResultsEmpty.Text" xml:space="preserve"><value>Belum ada pencarian lirik. Klik "Cari lirik" untuk mulai mencari.</value></data>
   <data name="LyricsSearchControlOffset.Header" xml:space="preserve"><value>Offset lirik per lagu</value></data>
   <data name="LyricsSearchControlOffset.Description" xml:space="preserve"><value>Mengikuti sumber lirik saat ini. Nilai positif menampilkan lirik lebih awal dan nilai negatif lebih lambat; perubahan disimpan otomatis. Hanya tersedia saat sumber lirik ditetapkan.</value></data>
   <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>Manual</value></data>
@@ -1487,4 +1491,8 @@
   <data name="SettingsPageVisualStylePresetAmberCrt.Content" xml:space="preserve"><value>CRT Kuning</value></data>
   <data name="AboutControlCreditsControlsHint" xml:space="preserve"><value>[Spasi] Jeda  [↑↓] Kecepatan  [←→] Bab  [R] Mundur  [Esc] Keluar</value></data>
   <data name="AboutControlCreditsDvdPerfect" xml:space="preserve"><value>SEMPURNA!</value></data>
+  <data name="Cut" xml:space="preserve"><value>Potong</value></data>
+  <data name="Paste" xml:space="preserve"><value>Tempel</value></data>
+  <data name="SelectAll" xml:space="preserve"><value>Pilih semua</value></data>
+  <data name="Undo" xml:space="preserve"><value>Batalkan</value></data>
 </root>

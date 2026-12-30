@@ -14,6 +14,7 @@ using Microsoft.UI.Xaml.Controls;
 using System;
 using System.Linq;
 using System.Threading.Tasks;
+using Windows.ApplicationModel.DataTransfer;
 using Windows.Storage;
 
 // To learn more about WinUI, the WinUI project structure,
@@ -32,6 +33,9 @@ public sealed partial class LyricsSearchControl : BaseUserControl
     {
         InitializeComponent();
         DataContext = Ioc.Default.GetRequiredService<LyricsSearchControlViewModel>();
+        AttachTextContextFlyout(MappedTitleTextBox);
+        AttachTextContextFlyout(MappedArtistTextBox);
+        AttachTextContextFlyout(MappedAlbumTextBox);
     }
 
     protected override void OnLoaded()
@@ -64,6 +68,68 @@ public sealed partial class LyricsSearchControl : BaseUserControl
         textBox.SelectionLength = kanji.Length;
     }
 
+    private void AttachTextContextFlyout(TextBox textBox)
+    {
+        var cutItem = CreateContextMenuItem("Cut", "Ctrl+X", Symbol.Cut, () => textBox.CutSelectionToClipboard());
+        var copyItem = CreateContextMenuItem("Copy/Content", "Ctrl+C", Symbol.Copy, () => textBox.CopySelectionToClipboard());
+        var pasteItem = CreateContextMenuItem("Paste", "Ctrl+V", Symbol.Paste, () => textBox.PasteFromClipboard());
+        var undoItem = CreateContextMenuItem("Undo", "Ctrl+Z", Symbol.Undo, () => textBox.Undo());
+        var selectAllItem = CreateContextMenuItem("SelectAll", "Ctrl+A", null, () => textBox.SelectAll());
+
+        var convertItem = new MenuFlyoutItem
+        {
+            Text = _localizationService.GetLocalizedString("LyricsSearchControlConvertToKanji/Text"),
+        };
+        convertItem.Click += (_, _) => ConvertRomajiToKanji(textBox);
+
+        var flyout = new MenuFlyout();
+        flyout.Items.Add(cutItem);
+        flyout.Items.Add(copyItem);
+        flyout.Items.Add(pasteItem);
+        flyout.Items.Add(undoItem);
+        flyout.Items.Add(new MenuFlyoutSeparator());
+        flyout.Items.Add(selectAllItem);
+        flyout.Items.Add(new MenuFlyoutSeparator());
+        flyout.Items.Add(convertItem);
+
+        flyout.Opening += (_, _) =>
+        {
+            var hasSelection = textBox.SelectionLength > 0;
+            cutItem.IsEnabled = hasSelection;
+            copyItem.IsEnabled = hasSelection;
+            undoItem.IsEnabled = textBox.CanUndo;
+            selectAllItem.IsEnabled = !string.IsNullOrEmpty(textBox.Text);
+            convertItem.IsEnabled = hasSelection;
+            pasteItem.Visibility = HasClipboardText() ? Visibility.Visible : Visibility.Collapsed;
+        };
+
+        textBox.ContextFlyout = flyout;
+    }
+
+    private MenuFlyoutItem CreateContextMenuItem(string resourceKey, string accelerator, Symbol? icon, Action action)
+    {
+        var item = new MenuFlyoutItem
+        {
+            Text = _localizationService.GetLocalizedString(resourceKey),
+            KeyboardAcceleratorTextOverride = accelerator,
+        };
+        if (icon is { } symbol) item.Icon = new SymbolIcon(symbol);
+        item.Click += (_, _) => action();
+        return item;
+    }
+
+    private static bool HasClipboardText()
+    {
+        try
+        {
+            return Clipboard.GetContent().Contains(StandardDataFormats.Text);
+        }
+        catch
+        {
+            return false;
+        }
+    }
+
     private void PlayLyricsLineButton_Click(object sender, RoutedEventArgs e)
     {
         var lyricsLine = (LyricsLine)((Button)sender).DataContext;
@@ -80,21 +146,6 @@ public sealed partial class LyricsSearchControl : BaseUserControl
     {
         if ((sender as FrameworkElement)?.DataContext is LyricsCacheItem item)
             ViewModel.StopSearchForProvider(item.Provider);
-    }
-
-    private void ConvertMappedAlbumToKanjiButton_Click(object sender, RoutedEventArgs e)
-    {
-        ConvertRomajiToKanji(MappedAlbumTextBox);
-    }
-
-    private void ConvertMappedArtistToKanjiButton_Click(object sender, RoutedEventArgs e)
-    {
-        ConvertRomajiToKanji(MappedArtistTextBox);
-    }
-
-    private void ConvertMappedTitleToKanjiButton_Click(object sender, RoutedEventArgs e)
-    {
-        ConvertRomajiToKanji(MappedTitleTextBox);
     }
 
     public static InfoTagTheme GetInfoTagTheme(bool isIntrinsic)

@@ -9,14 +9,14 @@
     xmlns:converters="using:BetterLyrics.WinUI3.Converters"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:entities="using:BetterLyrics.Core.Models.Entities"
+    xmlns:ic="using:FluentIcons.WinUI"
+    xmlns:icx="using:FluentIcons.WinUI.Markup"
     xmlns:interactivity="using:Microsoft.Xaml.Interactivity"
     xmlns:local="using:BetterLyrics.WinUI3.Controls"
     xmlns:lyrics="using:BetterLyrics.Core.Models.Lyrics"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:ui="using:CommunityToolkit.WinUI"
-    mc:Ignorable="d"
-    xmlns:ic="using:FluentIcons.WinUI"
-    xmlns:icx="using:FluentIcons.WinUI.Markup">
+    mc:Ignorable="d">
 
     <Grid Padding="16" RowSpacing="6">
         <Grid.RowDefinitions>
@@ -42,7 +42,8 @@
                                 Style="{StaticResource BodyStrongTextBlockStyle}" />
                             <Button
                                 Command="{x:Bind ViewModel.CopySearchLinkCommand}"
-                                Content="{icx:SymbolIcon Symbol=Link, FontSize=14}"
+                                Content="{icx:SymbolIcon Symbol=Link,
+                                                         FontSize=14}"
                                 Style="{ThemeResource GhostButtonStyle}">
                                 <ToolTipService.ToolTip>
                                     <ToolTip x:Uid="LyricsSearchControlCopySearchLink" />
@@ -67,7 +68,6 @@
                                         <ColumnDefinition Width="Auto" />
                                         <ColumnDefinition Width="*" />
                                         <ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition Width="Auto" />
                                     </Grid.ColumnDefinitions>
                                     <TextBlock
                                         x:Uid="LyricsSearchControlMappedAs"
@@ -81,21 +81,16 @@
                                     <Button
                                         Grid.Column="2"
                                         VerticalAlignment="Center"
-                                        Click="ConvertMappedTitleToKanjiButton_Click"
-                                        Content="{icx:SymbolIcon Symbol=ArrowSwap, FontSize=12}"
+                                        Command="{x:Bind ViewModel.ResetMappedTitleCommand}"
+                                        Content="{icx:SymbolIcon Symbol=ArrowReset,
+                                                                 FontSize=12}"
                                         Style="{ThemeResource GhostButtonStyle}">
                                         <ToolTipService.ToolTip>
                                             <ToolTip>
-                                                <TextBlock x:Uid="LyricsSearchControlConvertToKanji" />
+                                                <TextBlock x:Uid="LyricsSearchControlResetField" />
                                             </ToolTip>
                                         </ToolTipService.ToolTip>
                                     </Button>
-                                    <Button
-                                        Grid.Column="3"
-                                        VerticalAlignment="Center"
-                                        Command="{x:Bind ViewModel.ResetMappedTitleCommand}"
-                                        Content="{icx:SymbolIcon Symbol=History, FontSize=12}"
-                                        Style="{ThemeResource GhostButtonStyle}" />
                                 </Grid>
 
                             </StackPanel>
@@ -111,7 +106,6 @@
                                         <ColumnDefinition Width="Auto" />
                                         <ColumnDefinition Width="*" />
                                         <ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition Width="Auto" />
                                     </Grid.ColumnDefinitions>
                                     <TextBlock
                                         x:Uid="LyricsSearchControlMappedAs"
@@ -125,21 +119,16 @@
                                     <Button
                                         Grid.Column="2"
                                         VerticalAlignment="Center"
-                                        Click="ConvertMappedArtistToKanjiButton_Click"
-                                        Content="{icx:SymbolIcon Symbol=ArrowSwap, FontSize=12}"
+                                        Command="{x:Bind ViewModel.ResetMappedArtistCommand}"
+                                        Content="{icx:SymbolIcon Symbol=ArrowReset,
+                                                                 FontSize=12}"
                                         Style="{ThemeResource GhostButtonStyle}">
                                         <ToolTipService.ToolTip>
                                             <ToolTip>
-                                                <TextBlock x:Uid="LyricsSearchControlConvertToKanji" />
+                                                <TextBlock x:Uid="LyricsSearchControlResetField" />
                                             </ToolTip>
                                         </ToolTipService.ToolTip>
                                     </Button>
-                                    <Button
-                                        Grid.Column="3"
-                                        VerticalAlignment="Center"
-                                        Command="{x:Bind ViewModel.ResetMappedArtistCommand}"
-                                        Content="{icx:SymbolIcon Symbol=History, FontSize=12}"
-                                        Style="{ThemeResource GhostButtonStyle}" />
                                 </Grid>
 
                             </StackPanel>
@@ -155,7 +144,6 @@
                                         <ColumnDefinition Width="Auto" />
                                         <ColumnDefinition Width="*" />
                                         <ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition Width="Auto" />
                                     </Grid.ColumnDefinitions>
 
                                     <TextBlock
@@ -170,21 +158,16 @@
                                     <Button
                                         Grid.Column="2"
                                         VerticalAlignment="Center"
-                                        Click="ConvertMappedAlbumToKanjiButton_Click"
-                                        Content="{icx:SymbolIcon Symbol=ArrowSwap, FontSize=12}"
+                                        Command="{x:Bind ViewModel.ResetMappedAlbumCommand}"
+                                        Content="{icx:SymbolIcon Symbol=ArrowReset,
+                                                                 FontSize=12}"
                                         Style="{ThemeResource GhostButtonStyle}">
                                         <ToolTipService.ToolTip>
                                             <ToolTip>
-                                                <TextBlock x:Uid="LyricsSearchControlConvertToKanji" />
+                                                <TextBlock x:Uid="LyricsSearchControlResetField" />
                                             </ToolTip>
                                         </ToolTipService.ToolTip>
                                     </Button>
-                                    <Button
-                                        Grid.Column="3"
-                                        VerticalAlignment="Center"
-                                        Command="{x:Bind ViewModel.ResetMappedAlbumCommand}"
-                                        Content="{icx:SymbolIcon Symbol=History, FontSize=12}"
-                                        Style="{ThemeResource GhostButtonStyle}" />
                                 </Grid>
 
                             </StackPanel>
@@ -439,9 +422,7 @@
                                             Click="RetrySearchButton_Click"
                                             Visibility="{x:Bind IsSearching, Mode=OneWay, Converter={StaticResource BoolNegationToVisibilityConverter}}">
                                             <StackPanel Orientation="Horizontal" Spacing="4">
-                                                <ic:SymbolIcon
-                                                    FontSize="12"
-                                                    Symbol="ArrowClockwise" />
+                                                <ic:SymbolIcon FontSize="12" Symbol="ArrowClockwise" />
                                                 <TextBlock x:Uid="LyricsSearchControlRetrySearch" />
                                             </StackPanel>
                                         </Button>
@@ -455,9 +436,7 @@
                                             <ProgressRing HorizontalAlignment="Center" IsActive="{x:Bind IsSearching, Mode=OneWay}" />
                                             <Button Click="StopProviderSearchButton_Click">
                                                 <StackPanel Orientation="Horizontal" Spacing="4">
-                                                    <ic:SymbolIcon
-                                                        FontSize="12"
-                                                        Symbol="Dismiss" />
+                                                    <ic:SymbolIcon FontSize="12" Symbol="Dismiss" />
                                                     <TextBlock x:Uid="LyricsSearchControlStopItemSearch" />
                                                 </StackPanel>
                                             </Button>
@@ -482,7 +461,10 @@
                         </interactivity:DataTriggerBehavior>
                     </interactivity:Interaction.Behaviors>
                 </ListView>
-                <local:EmptyStateControl Grid.Row="1" Icon="Search">
+                <local:EmptyStateControl
+                    x:Uid="LyricsSearchControlResultsEmpty"
+                    Grid.Row="1"
+                    Icon="Search">
                     <interactivity:Interaction.Behaviors>
                         <interactivity:DataTriggerBehavior
                             Binding="{x:Bind ViewModel.LyricsSearchResults.Count, Mode=OneWay}"
@@ -532,9 +514,7 @@
                             <TextBlock x:Uid="LyricsSearchControlSaveLyrics" />
                         </ToolTipService.ToolTip>
                         <DropDownButton.Content>
-                            <ic:SymbolIcon
-                                FontSize="16"
-                                Symbol="Save" />
+                            <ic:SymbolIcon FontSize="16" Symbol="Save" />
                         </DropDownButton.Content>
                         <DropDownButton.Flyout>
                             <MenuFlyout>
@@ -610,7 +590,8 @@
                                             HorizontalAlignment="Center"
                                             VerticalAlignment="Center"
                                             Click="PlayLyricsLineButton_Click"
-                                            Content="{icx:SymbolIcon Symbol=Play, FontSize=16}"
+                                            Content="{icx:SymbolIcon Symbol=Play,
+                                                                     FontSize=16}"
                                             Opacity="0"
                                             Style="{ThemeResource AccentButtonStyle}">
                                             <Button.OpacityTransition>
@@ -632,7 +613,10 @@
                         </ListView.ItemTemplate>
                     </ListView>
                 </Grid>
-                <local:EmptyStateControl Grid.Row="1" Icon="Document">
+                <local:EmptyStateControl
+                    x:Uid="LyricsSearchControlPreviewEmpty"
+                    Grid.Row="1"
+                    Icon="Document">
                     <interactivity:Interaction.Behaviors>
                         <interactivity:DataTriggerBehavior
                             Binding="{x:Bind ViewModel.LyricsDataArr, Mode=OneWay}"

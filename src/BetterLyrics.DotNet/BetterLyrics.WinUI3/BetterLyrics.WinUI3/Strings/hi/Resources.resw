@@ -381,6 +381,7 @@
   <data name="LyricsSearchControlMarkAsPureMusic.Header" xml:space="preserve"><value>वाद्य के रूप में चिह्नित करें</value></data>
   <data name="LyricsSearchControlNotFound.Text" xml:space="preserve"><value>नहीं मिला</value></data>
   <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>मैपिंग रीसेट करें</value></data>
+  <data name="LyricsSearchControlResetField.Text" xml:space="preserve"><value>मूल मान पर रीसेट करें</value></data>
   <data name="LyricsSearchControlSaveChanges.Content" xml:space="preserve"><value>सहेजें और लागू करें</value></data>
   <data name="LyricsSearchControlSearch.Content" xml:space="preserve"><value>बोल खोजें</value></data>
   <data name="LyricsSearchControlSongInfoMapping.Text" xml:space="preserve"><value>गाने की जानकारी मैपिंग</value></data>
@@ -1217,6 +1218,7 @@
   <data name="MediaFieldCorrectionImport.Text" xml:space="preserve"><value>नियम आयात करें</value></data>
   <data name="MediaFieldCorrectionExport.Text" xml:space="preserve"><value>नियम निर्यात करें</value></data>
   <data name="MediaFieldCorrectionReset.Text" xml:space="preserve"><value>डिफ़ॉल्ट बहाल करें</value></data>
+  <data name="ExtendedSliderReset.Content" xml:space="preserve"><value>डिफ़ॉल्ट पर रीसेट करें</value></data>
   <data name="MediaFieldCorrectionClear.Text" xml:space="preserve"><value>सभी नियम हटाएँ</value></data>
   <data name="MediaFieldCorrectionEditRule.Content" xml:space="preserve"><value>नियम संपादित करें</value></data>
   <data name="MediaFieldCorrectionDeleteRule.Content" xml:space="preserve"><value>नियम हटाएँ</value></data>
@@ -1358,6 +1360,8 @@
   <data name="LyricsOffsetToastUnavailable" xml:space="preserve"><value>पहले सिंक किए गए बोल वाला गाना चलाएँ।</value></data>
   <data name="LyricsSearchControlSourcesHeader.Text" xml:space="preserve"><value>बोल स्रोत</value></data>
   <data name="LyricsSearchControlPreviewHeader.Text" xml:space="preserve"><value>बोल पूर्वावलोकन</value></data>
+  <data name="LyricsSearchControlPreviewEmpty.Text" xml:space="preserve"><value>अभी पूर्वावलोकन के लिए कोई बोल नहीं हैं। यहाँ देखने के लिए कोई खोज परिणाम चुनें।</value></data>
+  <data name="LyricsSearchControlResultsEmpty.Text" xml:space="preserve"><value>अभी तक कोई बोल खोजे नहीं गए। शुरू करने के लिए “बोल खोजें” पर क्लिक करें।</value></data>
   <data name="LyricsSearchControlOffset.Header" xml:space="preserve"><value>प्रति-गीत बोल ऑफ़सेट</value></data>
   <data name="LyricsSearchControlOffset.Description" xml:space="preserve"><value>वर्तमान बोल स्रोत का अनुसरण करता है। धनात्मक मान बोल को पहले और ऋणात्मक मान बोल को बाद में दिखाते हैं; बदलाव अपने-आप सहेजे जाते हैं। केवल तब उपलब्ध जब गीत स्रोत स्थिर हो।</value></data>
   <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>मैन्युअल</value></data>
@@ -1486,4 +1490,8 @@
   <data name="SettingsPageVisualStylePresetAmberCrt.Content" xml:space="preserve"><value>एम्बर CRT</value></data>
   <data name="AboutControlCreditsControlsHint" xml:space="preserve"><value>[Space] रोकें  [↑↓] गति  [←→] अध्याय  [R] पीछे  [Esc] बाहर</value></data>
   <data name="AboutControlCreditsDvdPerfect" xml:space="preserve"><value>बिल्कुल सही!</value></data>
+  <data name="Cut" xml:space="preserve"><value>कट करें</value></data>
+  <data name="Paste" xml:space="preserve"><value>पेस्ट करें</value></data>
+  <data name="SelectAll" xml:space="preserve"><value>सभी चुनें</value></data>
+  <data name="Undo" xml:space="preserve"><value>पूर्ववत करें</value></data>
 </root>

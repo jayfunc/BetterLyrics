@@ -381,6 +381,7 @@
   <data name="LyricsSearchControlMarkAsPureMusic.Header" xml:space="preserve"><value>Отметить как инструментальную композицию</value></data>
   <data name="LyricsSearchControlNotFound.Text" xml:space="preserve"><value>Не найдено</value></data>
   <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>Сбросить сопоставление</value></data>
+  <data name="LyricsSearchControlResetField.Text" xml:space="preserve"><value>Сбросить до исходного значения</value></data>
   <data name="LyricsSearchControlSaveChanges.Content" xml:space="preserve"><value>Сохранить и применить</value></data>
   <data name="LyricsSearchControlSearch.Content" xml:space="preserve"><value>Найти текст</value></data>
   <data name="LyricsSearchControlSongInfoMapping.Text" xml:space="preserve"><value>Сопоставление сведений о песне</value></data>
@@ -1217,6 +1218,7 @@
   <data name="MediaFieldCorrectionImport.Text" xml:space="preserve"><value>Импорт правил</value></data>
   <data name="MediaFieldCorrectionExport.Text" xml:space="preserve"><value>Экспорт правил</value></data>
   <data name="MediaFieldCorrectionReset.Text" xml:space="preserve"><value>Восстановить значения по умолчанию</value></data>
+  <data name="ExtendedSliderReset.Content" xml:space="preserve"><value>Сбросить до значения по умолчанию</value></data>
   <data name="MediaFieldCorrectionClear.Text" xml:space="preserve"><value>Удалить все правила</value></data>
   <data name="MediaFieldCorrectionEditRule.Content" xml:space="preserve"><value>Изменить правило</value></data>
   <data name="MediaFieldCorrectionDeleteRule.Content" xml:space="preserve"><value>Удалить правило</value></data>
@@ -1358,6 +1360,8 @@
   <data name="LyricsOffsetToastUnavailable" xml:space="preserve"><value>Сначала включите трек с синхронизированным текстом.</value></data>
   <data name="LyricsSearchControlSourcesHeader.Text" xml:space="preserve"><value>Источники текста</value></data>
   <data name="LyricsSearchControlPreviewHeader.Text" xml:space="preserve"><value>Предпросмотр текста</value></data>
+  <data name="LyricsSearchControlPreviewEmpty.Text" xml:space="preserve"><value>Нет текста для предпросмотра. Выберите результат поиска, чтобы увидеть его здесь.</value></data>
+  <data name="LyricsSearchControlResultsEmpty.Text" xml:space="preserve"><value>Текст ещё не искали. Нажмите «Найти текст», чтобы начать поиск.</value></data>
   <data name="LyricsSearchControlOffset.Header" xml:space="preserve"><value>Смещение текста отдельной песни</value></data>
   <data name="LyricsSearchControlOffset.Description" xml:space="preserve"><value>Соответствует текущему источнику текста. Положительные значения показывают текст раньше, отрицательные — позже; изменения сохраняются автоматически. Доступно только при закреплённом источнике текста.</value></data>
   <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>Вручную</value></data>
@@ -1486,4 +1490,8 @@
   <data name="SettingsPageVisualStylePresetAmberCrt.Content" xml:space="preserve"><value>Янтарный CRT</value></data>
   <data name="AboutControlCreditsControlsHint" xml:space="preserve"><value>[Пробел] Пауза  [↑↓] Скорость  [←→] Главы  [R] Назад  [Esc] Выход</value></data>
   <data name="AboutControlCreditsDvdPerfect" xml:space="preserve"><value>ИДЕАЛЬНО!</value></data>
+  <data name="Cut" xml:space="preserve"><value>Вырезать</value></data>
+  <data name="Paste" xml:space="preserve"><value>Вставить</value></data>
+  <data name="SelectAll" xml:space="preserve"><value>Выделить всё</value></data>
+  <data name="Undo" xml:space="preserve"><value>Отменить</value></data>
 </root>

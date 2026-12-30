@@ -381,6 +381,7 @@
   <data name="LyricsSearchControlMarkAsPureMusic.Header" xml:space="preserve"><value>Marquer comme instrumental</value></data>
   <data name="LyricsSearchControlNotFound.Text" xml:space="preserve"><value>Introuvable</value></data>
   <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>Réinitialiser le mappage</value></data>
+  <data name="LyricsSearchControlResetField.Text" xml:space="preserve"><value>Rétablir la valeur d'origine</value></data>
   <data name="LyricsSearchControlSaveChanges.Content" xml:space="preserve"><value>Enregistrer et appliquer</value></data>
   <data name="LyricsSearchControlSearch.Content" xml:space="preserve"><value>Rechercher des paroles</value></data>
   <data name="LyricsSearchControlSongInfoMapping.Text" xml:space="preserve"><value>Mappage des infos du titre</value></data>
@@ -1217,6 +1218,7 @@
   <data name="MediaFieldCorrectionImport.Text" xml:space="preserve"><value>Importer les règles</value></data>
   <data name="MediaFieldCorrectionExport.Text" xml:space="preserve"><value>Exporter les règles</value></data>
   <data name="MediaFieldCorrectionReset.Text" xml:space="preserve"><value>Rétablir les valeurs par défaut</value></data>
+  <data name="ExtendedSliderReset.Content" xml:space="preserve"><value>Rétablir la valeur par défaut</value></data>
   <data name="MediaFieldCorrectionClear.Text" xml:space="preserve"><value>Supprimer toutes les règles</value></data>
   <data name="MediaFieldCorrectionEditRule.Content" xml:space="preserve"><value>Modifier la règle</value></data>
   <data name="MediaFieldCorrectionDeleteRule.Content" xml:space="preserve"><value>Supprimer la règle</value></data>
@@ -1358,6 +1360,8 @@
   <data name="LyricsOffsetToastUnavailable" xml:space="preserve"><value>Lisez d’abord une chanson avec des paroles synchronisées.</value></data>
   <data name="LyricsSearchControlSourcesHeader.Text" xml:space="preserve"><value>Sources de paroles</value></data>
   <data name="LyricsSearchControlPreviewHeader.Text" xml:space="preserve"><value>Aperçu des paroles</value></data>
+  <data name="LyricsSearchControlPreviewEmpty.Text" xml:space="preserve"><value>Aucune parole à afficher. Sélectionnez un résultat de recherche pour l’afficher ici.</value></data>
+  <data name="LyricsSearchControlResultsEmpty.Text" xml:space="preserve"><value>Aucune recherche de paroles effectuée. Cliquez sur « Rechercher des paroles » pour commencer.</value></data>
   <data name="LyricsSearchControlOffset.Header" xml:space="preserve"><value>Décalage des paroles par chanson</value></data>
   <data name="LyricsSearchControlOffset.Description" xml:space="preserve"><value>Suit la source de paroles actuelle. Les valeurs positives affichent les paroles plus tôt, les valeurs négatives plus tard ; les modifications sont enregistrées automatiquement. Disponible uniquement lorsque la source des paroles est fixée.</value></data>
   <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>Manuelle</value></data>
@@ -1486,4 +1490,8 @@
   <data name="SettingsPageVisualStylePresetAmberCrt.Content" xml:space="preserve"><value>CRT ambre</value></data>
   <data name="AboutControlCreditsControlsHint" xml:space="preserve"><value>[Espace] Pause  [↑↓] Vitesse  [←→] Chapitres  [R] Rembobiner  [Échap] Quitter</value></data>
   <data name="AboutControlCreditsDvdPerfect" xml:space="preserve"><value>PARFAIT !</value></data>
+  <data name="Cut" xml:space="preserve"><value>Couper</value></data>
+  <data name="Paste" xml:space="preserve"><value>Coller</value></data>
+  <data name="SelectAll" xml:space="preserve"><value>Tout sélectionner</value></data>
+  <data name="Undo" xml:space="preserve"><value>Annuler</value></data>
 </root>
