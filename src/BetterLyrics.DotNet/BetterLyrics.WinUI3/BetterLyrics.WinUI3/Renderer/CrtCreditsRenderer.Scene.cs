@@ -3,6 +3,7 @@ using Microsoft.Graphics.Canvas.Brushes;
 using Microsoft.Graphics.Canvas.Geometry;
 using Microsoft.Graphics.Canvas.Text;
 using System;
+using System.Collections.Generic;
 using System.Numerics;
 using Windows.Foundation;
 using Windows.UI;
@@ -11,11 +12,20 @@ namespace BetterLyrics.WinUI3.Renderer;
 
 internal sealed partial class CrtCreditsRenderer
 {
+    private const float GlassBulge = 0.055f;
+    private const float CabinetBulge = 0.014f;
+    private const float BezelBulge = 0.022f;
+
     private float _canvasW;
     private float _canvasH;
 
     private CanvasLinearGradientBrush? _roomBrush;
+    private CanvasLinearGradientBrush? _tableBrush;
+    private CanvasLinearGradientBrush? _tableShadeBrush;
+    private CanvasLinearGradientBrush? _wallBaseBrush;
+    private CanvasLinearGradientBrush? _woodSheenBrush;
     private CanvasRadialGradientBrush? _ambientGlowBrush;
+    private CanvasRadialGradientBrush? _tableSpillBrush;
     private CanvasRadialGradientBrush? _spillBrush;
     private CanvasRadialGradientBrush? _floorShadowBrush;
     private CanvasRadialGradientBrush? _roomVignetteBrush;
@@ -30,6 +40,8 @@ internal sealed partial class CrtCreditsRenderer
     private CanvasRadialGradientBrush? _powerKnobBrush;
     private CanvasRadialGradientBrush? _ledGlowBrush;
     private CanvasGeometry? _cabinetClipGeometry;
+    private CanvasGeometry? _cabinetBodyGeometry;
+    private CanvasGeometry? _bezelGeometry;
     private CanvasGeometry? _woodGrainDark;
     private CanvasGeometry? _woodGrainLight;
 
@@ -41,6 +53,8 @@ internal sealed partial class CrtCreditsRenderer
     private Vector2 _floorCenter;
     private float _floorRx;
     private float _floorRy;
+    private float _tableBackY;
+    private float _wallBaseHeight;
 
     private float _brandY;
     private float _brandSubY;
@@ -50,8 +64,18 @@ internal sealed partial class CrtCreditsRenderer
     {
         _roomBrush?.Dispose();
         _roomBrush = null;
+        _tableBrush?.Dispose();
+        _tableBrush = null;
+        _tableShadeBrush?.Dispose();
+        _tableShadeBrush = null;
+        _wallBaseBrush?.Dispose();
+        _wallBaseBrush = null;
+        _woodSheenBrush?.Dispose();
+        _woodSheenBrush = null;
         _ambientGlowBrush?.Dispose();
         _ambientGlowBrush = null;
+        _tableSpillBrush?.Dispose();
+        _tableSpillBrush = null;
         _spillBrush?.Dispose();
         _spillBrush = null;
         _floorShadowBrush?.Dispose();
@@ -80,6 +104,10 @@ internal sealed partial class CrtCreditsRenderer
         _ledGlowBrush = null;
         _cabinetClipGeometry?.Dispose();
         _cabinetClipGeometry = null;
+        _cabinetBodyGeometry?.Dispose();
+        _cabinetBodyGeometry = null;
+        _bezelGeometry?.Dispose();
+        _bezelGeometry = null;
         _woodGrainDark?.Dispose();
         _woodGrainDark = null;
         _woodGrainLight?.Dispose();
@@ -92,6 +120,7 @@ internal sealed partial class CrtCreditsRenderer
         _glassEdgeLeft = null;
         _glassEdgeRight?.Dispose();
         _glassEdgeRight = null;
+        DisposeMaterialTextures();
         _glassGeometry?.Dispose();
         _glassGeometry = null;
         _fmtBrand?.Dispose();
@@ -123,28 +152,86 @@ internal sealed partial class CrtCreditsRenderer
 
         Color C(byte r, byte g2, byte b, byte a = 255) => Color.FromArgb(a, r, g2, b);
 
+        EnsureMaterialTextures(rc);
+
         // ---------- room ----------
+        _tableBackY = (float)(cab.Y + cab.Height * 0.765f);
+        _wallBaseHeight = MathF.Max(18f, 34f * scale);
+        var tableH = MathF.Max(24f, _canvasH - _tableBackY);
+
         _roomBrush = new CanvasLinearGradientBrush(rc, [
-            new CanvasGradientStop { Position = 0f, Color = C(23, 18, 14) },
-            new CanvasGradientStop { Position = 0.55f, Color = C(13, 11, 9) },
-            new CanvasGradientStop { Position = 1f, Color = C(7, 6, 6) }
+            new CanvasGradientStop { Position = 0f, Color = C(38, 29, 22) },
+            new CanvasGradientStop { Position = 0.55f, Color = C(25, 19, 15) },
+            new CanvasGradientStop { Position = 1f, Color = C(20, 15, 12) }
         ])
         {
             StartPoint = new Vector2(_canvasW * 0.5f, 0f),
+            EndPoint = new Vector2(_canvasW * 0.5f, _tableBackY)
+        };
+
+        _tableBrush = new CanvasLinearGradientBrush(rc, [
+            new CanvasGradientStop { Position = 0f, Color = C(34, 24, 16) },
+            new CanvasGradientStop { Position = 0.4f, Color = C(26, 18, 12) },
+            new CanvasGradientStop { Position = 1f, Color = C(12, 9, 7) }
+        ])
+        {
+            StartPoint = new Vector2(_canvasW * 0.5f, _tableBackY),
             EndPoint = new Vector2(_canvasW * 0.5f, _canvasH)
+        };
+
+        _tableShadeBrush = new CanvasLinearGradientBrush(rc, [
+            new CanvasGradientStop { Position = 0f, Color = C(0, 0, 0, 130) },
+            new CanvasGradientStop { Position = 0.09f, Color = C(0, 0, 0, 36) },
+            new CanvasGradientStop { Position = 0.3f, Color = C(0, 0, 0, 0) },
+            new CanvasGradientStop { Position = 0.72f, Color = C(0, 0, 0, 46) },
+            new CanvasGradientStop { Position = 1f, Color = C(0, 0, 0, 150) }
+        ])
+        {
+            StartPoint = new Vector2(_canvasW * 0.5f, _tableBackY),
+            EndPoint = new Vector2(_canvasW * 0.5f, _canvasH)
+        };
+
+        _wallBaseBrush = new CanvasLinearGradientBrush(rc, [
+            new CanvasGradientStop { Position = 0f, Color = C(0, 0, 0, 0) },
+            new CanvasGradientStop { Position = 1f, Color = C(6, 4, 3, 110) }
+        ])
+        {
+            StartPoint = new Vector2(_canvasW * 0.5f, _tableBackY - _wallBaseHeight),
+            EndPoint = new Vector2(_canvasW * 0.5f, _tableBackY)
+        };
+
+        _woodSheenBrush = new CanvasLinearGradientBrush(rc, [
+            new CanvasGradientStop { Position = 0f, Color = C(255, 236, 204, 26) },
+            new CanvasGradientStop { Position = 0.32f, Color = C(255, 236, 204, 0) },
+            new CanvasGradientStop { Position = 1f, Color = C(0, 0, 0, 14) }
+        ])
+        {
+            StartPoint = new Vector2((float)cab.X, (float)cab.Y),
+            EndPoint = new Vector2((float)cab.X + (float)cab.Width * 0.55f, (float)cab.Bottom)
         };
 
         var glassCenter = new Vector2((float)(g.X + g.Width * 0.5), (float)(g.Y + g.Height * 0.5));
 
         _ambientGlowBrush = new CanvasRadialGradientBrush(rc, [
-            new CanvasGradientStop { Position = 0f, Color = C(255, 226, 184, 46) },
-            new CanvasGradientStop { Position = 0.55f, Color = C(255, 214, 170, 20) },
-            new CanvasGradientStop { Position = 1f, Color = C(255, 200, 150, 0) }
+            new CanvasGradientStop { Position = 0f, Color = C(255, 224, 180, 74) },
+            new CanvasGradientStop { Position = 0.55f, Color = C(255, 206, 160, 30) },
+            new CanvasGradientStop { Position = 1f, Color = C(255, 190, 140, 0) }
         ])
         {
             Center = glassCenter,
-            RadiusX = MathF.Max(80f, (float)cab.Width * 0.62f),
-            RadiusY = MathF.Max(80f, (float)cab.Height * 0.72f)
+            RadiusX = MathF.Max(80f, (float)cab.Width * 0.66f),
+            RadiusY = MathF.Max(80f, (float)cab.Height * 0.76f)
+        };
+
+        _tableSpillBrush = new CanvasRadialGradientBrush(rc, [
+            new CanvasGradientStop { Position = 0f, Color = C(255, 200, 145, 58) },
+            new CanvasGradientStop { Position = 0.45f, Color = C(255, 185, 130, 22) },
+            new CanvasGradientStop { Position = 1f, Color = C(255, 170, 110, 0) }
+        ])
+        {
+            Center = new Vector2((float)(cab.X + cab.Width * 0.5), (float)cab.Bottom),
+            RadiusX = MathF.Max(80f, (float)cab.Width * 0.52f),
+            RadiusY = MathF.Max(40f, tableH * 0.95f)
         };
 
         _spillBrush = new CanvasRadialGradientBrush(rc, [
@@ -243,13 +330,15 @@ internal sealed partial class CrtCreditsRenderer
         // wood grain: cached wavy horizontal polylines
         {
             var cabRadius = MathF.Max(3f, (float)cab.Width * 0.022f);
-            _cabinetClipGeometry = CanvasGeometry.CreateRoundedRectangle(rc, new Rect(cab.X + 1.5, cab.Y + 1.5, cab.Width - 3, cab.Height - 3), cabRadius, cabRadius);
+            _cabinetBodyGeometry = BuildCurvedRectGeometry(rc, cab, cabRadius, CabinetBulge);
+            _cabinetClipGeometry = BuildCurvedRectGeometry(rc, new Rect(cab.X + 1.5, cab.Y + 1.5, cab.Width - 3, cab.Height - 3), cabRadius, CabinetBulge);
+            _bezelGeometry = BuildCurvedRectGeometry(rc, bezelRect, bezelRadius, BezelBulge);
             _woodGrainDark = BuildWoodGrain(rc, cab, dark: true);
             _woodGrainLight = BuildWoodGrain(rc, cab, dark: false);
         }
 
         // glass geometry + rim/edge brushes
-        _glassGeometry = CanvasGeometry.CreateRoundedRectangle(rc, g, (float)layout.GlassRadius, (float)layout.GlassRadius);
+        _glassGeometry = BuildCurvedRectGeometry(rc, g, (float)layout.GlassRadius, GlassBulge);
         _glassRimBrush = new CanvasLinearGradientBrush(rc, [
             new CanvasGradientStop { Position = 0f, Color = C(255, 255, 255, 70) },
             new CanvasGradientStop { Position = 0.45f, Color = C(255, 255, 255, 6) },
@@ -260,7 +349,7 @@ internal sealed partial class CrtCreditsRenderer
             EndPoint = new Vector2((float)g.Right, (float)g.Bottom)
         };
 
-        BuildGlassEdgeBrushes(rc, g);
+        BuildGlassEdgeBrushes(rc, ExpandRect(g, GlassBulge));
 
         // knobs
         _channelKnobBrush = CreateKnobBrush(rc, layout.ChannelKnobCenter, layout.ChannelKnobRadius * 0.72f);
@@ -278,10 +367,10 @@ internal sealed partial class CrtCreditsRenderer
             RadiusY = layout.LedRadius * 6.5f
         };
 
-        // bottom brand strip
+        // bottom brand strip (offset accounts for the downward glass bulge)
         var bottomSpace = (float)bezelRect.Bottom - (float)glass.Bottom;
-        _brandY = (float)glass.Bottom + bottomSpace * 0.24f;
-        _brandSubY = (float)glass.Bottom + bottomSpace * 0.56f;
+        _brandY = (float)glass.Bottom + bottomSpace * 0.34f;
+        _brandSubY = (float)glass.Bottom + bottomSpace * 0.64f;
         _labelGap = MathF.Max(14f, 22f * scale);
 
         _fmtBrand = CreateDeviceFormat(rc, 16f * scale, dpi, CanvasHorizontalAlignment.Center);
@@ -400,17 +489,51 @@ internal sealed partial class CrtCreditsRenderer
 
     private void DrawRoom(CanvasDrawingSession ds, CrtDrawState st, CrtLayout layout, float dpi, float t)
     {
-        ds.FillRectangle(new Rect(0, 0, _canvasW, _canvasH), _roomBrush!);
+        var tableBackY = _tableBackY;
+
+        // wall
+        ds.FillRectangle(new Rect(0, 0, _canvasW, tableBackY + 1f), _roomBrush!);
 
         if (st.PowerOffProgress < 1f && st.PowerOnProgress > 0f && _ambientGlowBrush != null)
         {
             var glow = st.MotionEnabled ? 0.86f + 0.14f * MathF.Sin(t * 8.3f) + 0.06f * (Hash01(t * 21f) - 0.5f) : 1f;
             var power = st.PowerOffProgress > 0f ? 1f - Math.Clamp(st.PowerOffProgress * 1.5f, 0f, 1f) : 1f;
             _ambientGlowBrush.Opacity = Math.Clamp(glow * power, 0f, 1f);
-            ds.FillRectangle(new Rect(0, 0, _canvasW, _canvasH), _ambientGlowBrush);
+            ds.FillRectangle(new Rect(0, 0, _canvasW, tableBackY), _ambientGlowBrush);
         }
 
-        // floor shadow under the set
+        // softening shadow where the wall meets the table
+        if (_wallBaseBrush != null)
+            ds.FillRectangle(new Rect(0, tableBackY - _wallBaseHeight, _canvasW, _wallBaseHeight + 1f), _wallBaseBrush);
+
+        // table top: base tint, wood grain, plank seams, then lighting
+        var tableRect = new Rect(0, tableBackY, _canvasW, _canvasH - tableBackY);
+        ds.FillRectangle(tableRect, _tableBrush!);
+        if (_woodTexture != null)
+            ds.DrawImage(_woodTexture, tableRect,
+                new Rect(0, 0, _woodTexture.SizeInPixels.Width, _woodTexture.SizeInPixels.Height),
+                0.52f, CanvasImageInterpolation.Linear);
+        var tableH = (float)tableRect.Height;
+        foreach (var f in new[] { 0.34f, 0.70f })
+        {
+            var sy = Snap(tableBackY + tableH * f, dpi);
+            ds.FillRectangle(new Rect(0, sy, _canvasW, 1f), Color.FromArgb(58, 6, 4, 3));
+            ds.FillRectangle(new Rect(0, sy + 1f, _canvasW, 1f), Color.FromArgb(12, 255, 220, 180));
+        }
+        if (_tableShadeBrush != null)
+            ds.FillRectangle(tableRect, _tableShadeBrush);
+        if (_tableSpillBrush != null)
+        {
+            _tableSpillBrush.Opacity = _ambientGlowBrush?.Opacity ?? 1f;
+            ds.FillRectangle(tableRect, _tableSpillBrush);
+        }
+
+        // table back edge
+        var edgeY = Snap(tableBackY, dpi);
+        ds.FillRectangle(new Rect(0, edgeY, _canvasW, 1f), Color.FromArgb(96, 5, 4, 3));
+        ds.FillRectangle(new Rect(0, edgeY + 1f, _canvasW, 1f), Color.FromArgb(18, 255, 214, 170));
+
+        // contact shadow under the set
         if (_floorShadowBrush != null)
             ds.FillEllipse(_floorCenter, _floorRx, _floorRy, _floorShadowBrush);
     }
@@ -435,19 +558,30 @@ internal sealed partial class CrtCreditsRenderer
             Color.FromArgb(110, 0, 0, 0));
 
         // wood body
-        ds.FillRoundedRectangle(cab, radius, radius, _woodBrush!);
+        if (_cabinetBodyGeometry != null)
+            ds.FillGeometry(_cabinetBodyGeometry, _woodBrush!);
+        else
+            ds.FillRoundedRectangle(cab, radius, radius, _woodBrush!);
         using (ds.CreateLayer(1f, _cabinetClipGeometry!))
         {
+            if (_woodTexture != null)
+                ds.DrawImage(_woodTexture, cab,
+                    new Rect(0, 0, _woodTexture.SizeInPixels.Width, _woodTexture.SizeInPixels.Height),
+                    0.6f, CanvasImageInterpolation.Linear);
             if (_woodGrainDark != null)
-                ds.DrawGeometry(_woodGrainDark, Color.FromArgb(54, 24, 12, 4), MathF.Max(1.2f, 1.8f * scale));
+                ds.DrawGeometry(_woodGrainDark, Color.FromArgb(30, 24, 12, 4), MathF.Max(1.2f, 1.8f * scale));
             if (_woodGrainLight != null)
-                ds.DrawGeometry(_woodGrainLight, Color.FromArgb(42, 232, 186, 128), MathF.Max(0.9f, 1.15f * scale));
-            // faint vertical light falloff over the wood
-            ds.FillRectangle(cab, Color.FromArgb(18, 255, 220, 180));
+                ds.DrawGeometry(_woodGrainLight, Color.FromArgb(20, 232, 186, 128), MathF.Max(0.9f, 1.15f * scale));
+            // specular sheen from the upper-left plus a faint vertical light falloff
+            if (_woodSheenBrush != null)
+                ds.FillRectangle(cab, _woodSheenBrush);
+            ds.FillRectangle(cab, Color.FromArgb(14, 255, 220, 180));
+            // inner edge occlusion so the rounded silhouette sits into the wood
+            if (_cabinetBodyGeometry != null)
+                ds.DrawGeometry(_cabinetBodyGeometry, Color.FromArgb(64, 0, 0, 0), MathF.Max(3f, 6f * scale));
         }
-        var inset = 1.5f;
-        ds.DrawRoundedRectangle(new Rect(cab.X + inset, cab.Y + inset, cab.Width - inset * 2, cab.Height - inset * 2),
-            radius - inset, radius - inset, _cabinetRimBrush!, MathF.Max(1.2f, 1.8f * scale));
+        if (_cabinetBodyGeometry != null)
+            ds.DrawGeometry(_cabinetBodyGeometry, _cabinetRimBrush!, MathF.Max(1.2f, 1.8f * scale));
 
         // tube bezel
         var woodPad = (float)cab.Width * 0.014f;
@@ -457,22 +591,37 @@ internal sealed partial class CrtCreditsRenderer
 
         ds.FillRoundedRectangle(new Rect(bezelRect.X + 1f, bezelRect.Y + 2f, bezelRect.Width, bezelRect.Height),
             bezelRadius, bezelRadius, Color.FromArgb(90, 0, 0, 0));
-        ds.FillRoundedRectangle(bezelRect, bezelRadius, bezelRadius, _bezelBrush!);
-        ds.DrawRoundedRectangle(new Rect(bezelRect.X + 1f, bezelRect.Y + 1f, bezelRect.Width - 2f, bezelRect.Height - 2f),
-            bezelRadius, bezelRadius, _trimBrush!, MathF.Max(1f, 1.6f * scale));
+        if (_bezelGeometry != null)
+        {
+            ds.FillGeometry(_bezelGeometry, _bezelBrush!);
+            ds.DrawGeometry(_bezelGeometry, _trimBrush!, MathF.Max(1f, 1.6f * scale));
+        }
+        else
+        {
+            ds.FillRoundedRectangle(bezelRect, bezelRadius, bezelRadius, _bezelBrush!);
+            ds.DrawRoundedRectangle(new Rect(bezelRect.X + 1f, bezelRect.Y + 1f, bezelRect.Width - 2f, bezelRect.Height - 2f),
+                bezelRadius, bezelRadius, _trimBrush!, MathF.Max(1f, 1.6f * scale));
+        }
+
+        // recessed shadow ring where the curved glass sinks into the bezel
+        if (_glassGeometry != null)
+        {
+            ds.DrawGeometry(_glassGeometry, Color.FromArgb(120, 4, 3, 2), MathF.Max(3f, 7f * scale));
+            ds.DrawGeometry(_glassGeometry, Color.FromArgb(56, 4, 3, 2), MathF.Max(9f, 18f * scale));
+        }
 
         // brand strip under the glass
         if (_fmtBrand != null)
         {
             ds.DrawText("BETTERLYRICS", new Rect(bezelRect.X, _brandY + 1f, bezelRect.Width, 24f),
-                Color.FromArgb(140, 0, 0, 0), _fmtBrand);
+                Color.FromArgb(110, 0, 0, 0), _fmtBrand);
             ds.DrawText("BETTERLYRICS", new Rect(bezelRect.X, _brandY, bezelRect.Width, 24f),
-                Color.FromArgb(255, 232, 216, 182), _fmtBrand);
+                Color.FromArgb(188, 208, 192, 162), _fmtBrand);
         }
         if (_fmtBrandSub != null)
         {
             ds.DrawText("COLOR TV · MODEL BL-2025", new Rect(bezelRect.X, _brandSubY, bezelRect.Width, 18f),
-                Color.FromArgb(170, 200, 186, 160), _fmtBrandSub);
+                Color.FromArgb(122, 176, 162, 136), _fmtBrandSub);
         }
 
         // control panel plate
@@ -527,9 +676,10 @@ internal sealed partial class CrtCreditsRenderer
         if (pxW <= 0 || pxH <= 0) return;
 
         var src = new Rect(0, 0, pxW, pxH);
+        var gEx = ExpandRect(g, GlassBulge);
         var center = new Vector2((float)(g.X + g.Width * 0.5), (float)(g.Y + g.Height * 0.5));
 
-        var dest = g;
+        var dest = gEx;
         var collapsing = false;
         var flash = 0f;
 
@@ -541,13 +691,13 @@ internal sealed partial class CrtCreditsRenderer
             if (p < phaseA)
             {
                 var k = p / phaseA;
-                dest = SqueezeVertical(g, MathF.Max(0.008f, 1f - EaseInQuad(k)));
+                dest = SqueezeVertical(gEx, MathF.Max(0.008f, 1f - EaseInQuad(k)));
                 flash = 0.5f + 0.5f * k;
             }
             else
             {
                 var k = (p - phaseA) / (1f - phaseA);
-                dest = SqueezeBoth(g, 0.008f, MathF.Max(0.004f, 1f - EaseInQuad(k)));
+                dest = SqueezeBoth(gEx, 0.008f, MathF.Max(0.004f, 1f - EaseInQuad(k)));
                 flash = 1f;
             }
         }
@@ -559,13 +709,13 @@ internal sealed partial class CrtCreditsRenderer
             if (p < phaseA)
             {
                 var k = p / phaseA;
-                dest = SqueezeBoth(g, 0.008f, MathF.Max(0.03f, EaseOutCubic(k)));
+                dest = SqueezeBoth(gEx, 0.008f, MathF.Max(0.03f, EaseOutCubic(k)));
                 flash = 1f;
             }
             else
             {
                 var k = (p - phaseA) / (1f - phaseA);
-                dest = SqueezeVertical(g, MathF.Max(0.008f, EaseOutCubic(k)));
+                dest = SqueezeVertical(gEx, MathF.Max(0.008f, EaseOutCubic(k)));
                 flash = 0.55f * (1f - k);
             }
         }
@@ -573,7 +723,7 @@ internal sealed partial class CrtCreditsRenderer
         using (ds.CreateLayer(1f, _glassGeometry))
         {
             // dark tube surface behind the picture
-            ds.FillRectangle(g, Color.FromArgb(255, 3, 3, 4));
+            ds.FillRectangle(gEx, Color.FromArgb(255, 3, 3, 4));
 
             if (dest.Width > 0.5f && dest.Height > 0.5f)
                 ds.DrawImage(_postTarget, dest, src, 1f, CanvasImageInterpolation.Linear);
@@ -581,12 +731,12 @@ internal sealed partial class CrtCreditsRenderer
             if (!collapsing)
             {
                 ds.Blend = CanvasBlend.Add;
-                ds.DrawImage(_bloomBlur!, g, src, 0.5f, CanvasImageInterpolation.Linear);
+                ds.DrawImage(_bloomBlur!, gEx, src, 0.5f, CanvasImageInterpolation.Linear);
                 ds.Blend = CanvasBlend.SourceOver;
             }
             else if (flash > 0.01f)
             {
-                var squeeze = MathF.Max((float)dest.Height / (float)g.Height, (float)dest.Width / (float)g.Width);
+                var squeeze = MathF.Max((float)dest.Height / (float)gEx.Height, (float)dest.Width / (float)gEx.Width);
                 ds.Blend = CanvasBlend.Add;
                 if (squeeze < 0.4f)
                 {
@@ -605,7 +755,7 @@ internal sealed partial class CrtCreditsRenderer
     private void DrawGlassOverlay(CanvasDrawingSession ds, CrtDrawState st, CrtLayout layout, float dpi, float t)
     {
         if (_glassGeometry == null) return;
-        var g = _glassDipRect;
+        var g = ExpandRect(_glassDipRect, GlassBulge);
         var topBand = (float)g.Height * 0.10f;
         var bottomBand = (float)g.Height * 0.12f;
         var leftBand = (float)g.Width * 0.06f;
@@ -804,6 +954,84 @@ internal sealed partial class CrtCreditsRenderer
     {
         if (_roomVignetteBrush != null)
             ds.FillRectangle(new Rect(0, 0, _canvasW, _canvasH), _roomVignetteBrush);
+    }
+
+    private void DrawFilmGrain(CanvasDrawingSession ds)
+    {
+        if (_grainTexture == null) return;
+        ds.DrawImage(_grainTexture, new Rect(0, 0, _canvasW, _canvasH),
+            new Rect(0, 0, _grainTexture.SizeInPixels.Width, _grainTexture.SizeInPixels.Height),
+            1f, CanvasImageInterpolation.Linear);
+    }
+
+    private static Rect ExpandRect(Rect r, float bulge)
+    {
+        var w = (float)r.Width * (1f + bulge);
+        var h = (float)r.Height * (1f + bulge);
+        return new Rect((float)r.X - (w - (float)r.Width) * 0.5f, (float)r.Y - (h - (float)r.Height) * 0.5f, w, h);
+    }
+
+    // Rounded rect with convex CRT-style edges: each side bows outward toward its midpoint
+    // while the corners stay pinned, matching the barrel curvature of the screen picture.
+    private static CanvasGeometry BuildCurvedRectGeometry(ICanvasResourceCreator rc, Rect r, float radius, float bulge)
+    {
+        var cx = (float)(r.X + r.Width * 0.5);
+        var cy = (float)(r.Y + r.Height * 0.5);
+        var halfW = (float)r.Width * 0.5f;
+        var halfH = (float)r.Height * 0.5f;
+        var rr = Math.Clamp(radius, 0.5f, MathF.Min(halfW, halfH));
+        var left = (float)r.X;
+        var top = (float)r.Y;
+        var right = (float)r.Right;
+        var bottom = (float)r.Bottom;
+
+        Vector2 Warp(float x, float y)
+        {
+            var u = (x - cx) / halfW;
+            var v = (y - cy) / halfH;
+            var sx = 1f + bulge * MathF.Max(0f, 1f - v * v);
+            var sy = 1f + bulge * MathF.Max(0f, 1f - u * u);
+            return new Vector2(cx + (x - cx) * sx, cy + (y - cy) * sy);
+        }
+
+        const int edgeSteps = 10;
+        const int cornerSteps = 8;
+        var pts = new List<Vector2>((edgeSteps + cornerSteps) * 4);
+
+        void Edge(Vector2 a, Vector2 b)
+        {
+            for (var i = 0; i < edgeSteps; i++)
+            {
+                var t = i / (float)edgeSteps;
+                pts.Add(Warp(a.X + (b.X - a.X) * t, a.Y + (b.Y - a.Y) * t));
+            }
+        }
+
+        void Arc(Vector2 center, float startDeg, float endDeg)
+        {
+            for (var i = 0; i < cornerSteps; i++)
+            {
+                var deg = startDeg + (endDeg - startDeg) * (i / (float)cornerSteps);
+                var a = deg * MathF.PI / 180f;
+                pts.Add(Warp(center.X + MathF.Cos(a) * rr, center.Y + MathF.Sin(a) * rr));
+            }
+        }
+
+        Edge(new Vector2(left + rr, top), new Vector2(right - rr, top));
+        Arc(new Vector2(right - rr, top + rr), -90f, 0f);
+        Edge(new Vector2(right, top + rr), new Vector2(right, bottom - rr));
+        Arc(new Vector2(right - rr, bottom - rr), 0f, 90f);
+        Edge(new Vector2(right - rr, bottom), new Vector2(left + rr, bottom));
+        Arc(new Vector2(left + rr, bottom - rr), 90f, 180f);
+        Edge(new Vector2(left, bottom - rr), new Vector2(left, top + rr));
+        Arc(new Vector2(left + rr, top + rr), 180f, 270f);
+
+        using var builder = new CanvasPathBuilder(rc);
+        builder.BeginFigure(pts[0]);
+        for (var i = 1; i < pts.Count; i++)
+            builder.AddLine(pts[i]);
+        builder.EndFigure(CanvasFigureLoop.Closed);
+        return CanvasGeometry.CreatePath(builder);
     }
 
     private static Rect SqueezeVertical(Rect g, float sy)

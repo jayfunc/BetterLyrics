@@ -94,9 +94,9 @@ public readonly partial struct CrtScreenEffect(
         // Curved glass reflections: one broad diagonal sheen and a thin second highlight.
         var diag = uv.X * 0.72f + uv.Y * 0.68f;
         var sheen = Hlsl.Saturate(1f - Hlsl.Abs(diag - 0.24f) / 0.08f);
-        rgb = rgb + new float3(0.86f, 0.93f, 1f) * (sheen * sheen * 0.065f);
+        rgb = rgb + new float3(0.86f, 0.93f, 1f) * (sheen * sheen * 0.078f);
         var sheen2 = Hlsl.Saturate(1f - Hlsl.Abs(diag - 0.83f) / 0.045f);
-        rgb = rgb + new float3(0.86f, 0.93f, 1f) * (sheen2 * sheen2 * 0.03f);
+        rgb = rgb + new float3(0.86f, 0.93f, 1f) * (sheen2 * sheen2 * 0.04f);
 
         // Rounded tube aperture with soft edge and edge falloff.
         var p = vp - sourceSize * 0.5f;

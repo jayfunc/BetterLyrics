@@ -243,9 +243,10 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
 
     public static CrtLayout ComputeLayout(float width, float height)
     {
-        var margin = MathF.Min(width, height) * 0.045f;
+        var margin = MathF.Min(width, height) * 0.04f;
+        var tableReserve = height * 0.09f;
         var availW = MathF.Max(40f, width - margin * 2f);
-        var availH = MathF.Max(40f, height - margin * 2f);
+        var availH = MathF.Max(40f, height - margin * 2f - tableReserve);
         var screenW = MathF.Max(96f, MathF.Min(availW / 1.335f, availH / 0.925f));
         var screenH = screenW * 0.75f;
         var sideBezel = screenW * 0.055f;
@@ -255,7 +256,7 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
         var totalW = screenW + sideBezel * 2f + panelW;
         var totalH = screenH + topBezel + bottomBezel;
         var left = (width - totalW) * 0.5f;
-        var top = (height - totalH) * 0.5f;
+        var top = margin + MathF.Max(0f, availH - totalH) * 0.5f;
 
         var cabinet = new Rect(left, top, totalW, totalH);
         var bezel = new Rect(left, top, screenW + sideBezel * 2f, totalH);
@@ -335,6 +336,7 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
     private int _targetH;
     private int _mapW;
     private int _mapH;
+    private float _mapDpi;
     private CanvasBitmap? _logoBitmap;
 
     private bool _fontResolved;
@@ -386,6 +388,7 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
         _targetH = 0;
         _mapW = 0;
         _mapH = 0;
+        _mapDpi = 0f;
         _glassGeometry?.Dispose();
         _glassGeometry = null;
         DisposeLayoutResources();
@@ -723,6 +726,7 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
         if (st.PowerOffProgress < 1f && st.PowerOnProgress > 0f)
         {
             DrawSpill(ds, st, layout, dpiScale, effectTime);
+            DrawFilmGrain(ds);
             BuildPostFrame(canvas, st, layout, dpiScale, effectTime);
             DrawScreen(ds, st, layout, dpiScale, effectTime);
         }
@@ -939,13 +943,17 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
             }
         }
 
-        if (_warpMap == null || _mapW != mapW || _mapH != mapH)
+        // The displacement map is sampled in the effect's DIP space, so its DPI must stretch
+        // the low-res grid across the whole target; otherwise only a corner is covered.
+        var mapDpi = 96f * mapW / pxW;
+        if (_warpMap == null || _mapW != mapW || _mapH != mapH || MathF.Abs(_mapDpi - mapDpi) > 0.01f)
         {
             _warpMap?.Dispose();
             _warpMap = CanvasBitmap.CreateFromBytes(creator, _warpPixels, mapW, mapH,
-                DirectXPixelFormat.B8G8R8A8UIntNormalized, 96f);
+                DirectXPixelFormat.B8G8R8A8UIntNormalized, mapDpi);
             _mapW = mapW;
             _mapH = mapH;
+            _mapDpi = mapDpi;
         }
         else
         {
@@ -1030,20 +1038,9 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
             var centerY = screenY + item.Height * 0.5f;
             var prox = Math.Clamp(1f - MathF.Abs(centerY - focusY) / falloff, 0f, 1f);
             var hovered = st.HoveredCreditIndex == item.Index;
-            var anyHover = st.HoveredCreditIndex >= 0;
 
-            float alpha;
-            Color color;
-            if (anyHover)
-            {
-                alpha = hovered ? 1f : 0.16f + 0.30f * prox;
-                color = hovered ? Amber : Cream;
-            }
-            else
-            {
-                alpha = 0.28f + 0.72f * prox;
-                color = Cream;
-            }
+            var alpha = hovered ? 1f : 0.28f + 0.72f * prox;
+            var color = hovered ? Amber : Cream;
             alpha *= EdgeFade(screenY, item.Height);
 
             var y = MathF.Round(screenY);
