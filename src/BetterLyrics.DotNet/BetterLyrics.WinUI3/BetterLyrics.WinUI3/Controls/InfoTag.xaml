@@ -23,6 +23,15 @@
                 Orientation="Horizontal"
                 Spacing="4">
 
+                <Ellipse
+                    x:Name="IndicatorDot"
+                    Width="7"
+                    Height="7"
+                    Margin="2,0"
+                    VerticalAlignment="Center"
+                    Fill="{ThemeResource AccentFillColorDefaultBrush}"
+                    Visibility="{x:Bind IndicatorVisibility, Mode=OneWay}" />
+
                 <ic:SymbolIcon
                     x:Name="TagIcon"
                     Margin="0,2"
@@ -38,6 +47,16 @@
                     Style="{StaticResource CaptionTextBlockStyle}"
                     Text="{x:Bind Text, Mode=OneWay}"
                     Visibility="{x:Bind HasText, Mode=OneWay}" />
+
+                <TextBlock
+                    x:Name="TagValue"
+                    MaxWidth="{x:Bind ValueMaxWidth, Mode=OneWay}"
+                    FontWeight="SemiBold"
+                    Foreground="{ThemeResource TextFillColorPrimaryBrush}"
+                    Style="{StaticResource CaptionTextBlockStyle}"
+                    Text="{x:Bind Value, Mode=OneWay}"
+                    TextTrimming="CharacterEllipsis"
+                    Visibility="{x:Bind HasValue, Mode=OneWay}" />
             </StackPanel>
             <Line
                 x:Name="DisabledStrikethrough"

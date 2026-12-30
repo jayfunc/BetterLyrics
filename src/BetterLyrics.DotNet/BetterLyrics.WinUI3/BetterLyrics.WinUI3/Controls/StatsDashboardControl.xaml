@@ -87,36 +87,13 @@
                             Orientation="Horizontal"
                             Spacing="8">
                             <!--  记录中胶囊  -->
-                            <Border
-                                Height="28"
-                                Padding="10,0"
-                                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                                BorderThickness="1"
-                                CornerRadius="{ThemeResource ControlCornerRadius}"
-                                Visibility="{x:Bind ViewModel.ShowRecordingPill, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
-                                <StackPanel
-                                    VerticalAlignment="Center"
-                                    Orientation="Horizontal"
-                                    Spacing="8">
-                                    <Ellipse
-                                        Width="7"
-                                        Height="7"
-                                        Fill="{ThemeResource AccentFillColorDefaultBrush}" />
-                                    <TextBlock
-                                        x:Uid="StatsDashboardControlRecording"
-                                        VerticalAlignment="Center"
-                                        FontSize="12"
-                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                                    <TextBlock
-                                        MaxWidth="180"
-                                        VerticalAlignment="Center"
-                                        FontSize="12"
-                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                        Text="{x:Bind ViewModel.GSMTCService.CurrentSongInfo.Title, Mode=OneWay}"
-                                        TextTrimming="CharacterEllipsis" />
-                                </StackPanel>
-                            </Border>
+                            <local:InfoTag
+                                x:Uid="StatsDashboardControlRecording"
+                                VerticalAlignment="Center"
+                                LeadingIndicator="True"
+                                ValueMaxWidth="180"
+                                Visibility="{x:Bind ViewModel.ShowRecordingPill, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}"
+                                Value="{x:Bind ViewModel.GSMTCService.CurrentSongInfo.Title, Mode=OneWay}" />
                             <Button
                                 Command="{x:Bind ViewModel.RefreshDataCommand}"
                                 Content="{icx:FluentIcon Icon=ArrowClockwise,
@@ -539,39 +516,9 @@
                             Orientation="Horizontal"
                             VerticalSpacing="6"
                             Visibility="{x:Bind ViewModel.HasData, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
-                            <Border
-                                Padding="8,3"
-                                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                                BorderThickness="1"
-                                CornerRadius="6">
-                                <TextBlock
-                                    FontSize="12"
-                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                    Text="{x:Bind ViewModel.StreakSummaryText, Mode=OneWay}" />
-                            </Border>
-                            <Border
-                                Padding="8,3"
-                                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                                BorderThickness="1"
-                                CornerRadius="6">
-                                <TextBlock
-                                    FontSize="12"
-                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                    Text="{x:Bind ViewModel.MostActiveDaySummaryText, Mode=OneWay}" />
-                            </Border>
-                            <Border
-                                Padding="8,3"
-                                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                                BorderThickness="1"
-                                CornerRadius="6">
-                                <TextBlock
-                                    FontSize="12"
-                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                    Text="{x:Bind ViewModel.TotalPlaysSummaryText, Mode=OneWay}" />
-                            </Border>
+                            <local:InfoTag Text="{x:Bind ViewModel.StreakSummaryText, Mode=OneWay}" />
+                            <local:InfoTag Text="{x:Bind ViewModel.MostActiveDaySummaryText, Mode=OneWay}" />
+                            <local:InfoTag Text="{x:Bind ViewModel.TotalPlaysSummaryText, Mode=OneWay}" />
                         </controls:WrapPanel>
                     </Grid>
 
@@ -598,44 +545,8 @@
                             Orientation="Horizontal"
                             Spacing="8"
                             Visibility="{x:Bind ViewModel.HasData, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
-                            <Border
-                                Padding="8,3"
-                                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                                BorderThickness="1"
-                                CornerRadius="6">
-                                <StackPanel Orientation="Horizontal" Spacing="6">
-                                    <TextBlock
-                                        x:Uid="StatsDashboardControlMostActive"
-                                        VerticalAlignment="Center"
-                                        FontSize="11"
-                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                                    <TextBlock
-                                        VerticalAlignment="Center"
-                                        FontSize="12"
-                                        FontWeight="SemiBold"
-                                        Text="{x:Bind ViewModel.PeakHourText, Mode=OneWay}" />
-                                </StackPanel>
-                            </Border>
-                            <Border
-                                Padding="8,3"
-                                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                                BorderThickness="1"
-                                CornerRadius="6">
-                                <StackPanel Orientation="Horizontal" Spacing="6">
-                                    <TextBlock
-                                        x:Uid="StatsDashboardControlLeastActive"
-                                        VerticalAlignment="Center"
-                                        FontSize="11"
-                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                                    <TextBlock
-                                        VerticalAlignment="Center"
-                                        FontSize="12"
-                                        FontWeight="SemiBold"
-                                        Text="{x:Bind ViewModel.QuietHourText, Mode=OneWay}" />
-                                </StackPanel>
-                            </Border>
+                            <local:InfoTag x:Uid="StatsDashboardControlMostActive" Value="{x:Bind ViewModel.PeakHourText, Mode=OneWay}" />
+                            <local:InfoTag x:Uid="StatsDashboardControlLeastActive" Value="{x:Bind ViewModel.QuietHourText, Mode=OneWay}" />
                         </StackPanel>
 
                         <charts:HourlyBarChartControl

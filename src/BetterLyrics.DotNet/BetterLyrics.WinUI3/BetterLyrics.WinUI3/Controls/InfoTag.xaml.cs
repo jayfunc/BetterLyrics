@@ -35,6 +35,18 @@ public sealed partial class InfoTag : UserControl
         DependencyProperty.Register(nameof(IsInactive), typeof(bool), typeof(InfoTag),
             new PropertyMetadata(false, OnDependencyPropertyChanged));
 
+    public static readonly DependencyProperty ValueProperty =
+        DependencyProperty.Register(nameof(Value), typeof(string), typeof(InfoTag),
+            new PropertyMetadata(string.Empty, OnDependencyPropertyChanged));
+
+    public static readonly DependencyProperty ValueMaxWidthProperty =
+        DependencyProperty.Register(nameof(ValueMaxWidth), typeof(double), typeof(InfoTag),
+            new PropertyMetadata(double.PositiveInfinity, OnDependencyPropertyChanged));
+
+    public static readonly DependencyProperty LeadingIndicatorProperty =
+        DependencyProperty.Register(nameof(LeadingIndicator), typeof(bool), typeof(InfoTag),
+            new PropertyMetadata(false, OnDependencyPropertyChanged));
+
     public InfoTag()
     {
         InitializeComponent();
@@ -89,9 +101,29 @@ public sealed partial class InfoTag : UserControl
         set => SetValue(IsInactiveProperty, value);
     }
 
+    public string Value
+    {
+        get => (string)GetValue(ValueProperty);
+        set => SetValue(ValueProperty, value);
+    }
+
+    public double ValueMaxWidth
+    {
+        get => (double)GetValue(ValueMaxWidthProperty);
+        set => SetValue(ValueMaxWidthProperty, value);
+    }
+
+    public bool LeadingIndicator
+    {
+        get => (bool)GetValue(LeadingIndicatorProperty);
+        set => SetValue(LeadingIndicatorProperty, value);
+    }
+
     public IconType DisplayIcon => Icon ?? default;
     public Visibility HasIcon => Icon is null ? Visibility.Collapsed : Visibility.Visible;
     public Visibility HasText => string.IsNullOrEmpty(Text) ? Visibility.Collapsed : Visibility.Visible;
+    public Visibility HasValue => string.IsNullOrEmpty(Value) ? Visibility.Collapsed : Visibility.Visible;
+    public Visibility IndicatorVisibility => LeadingIndicator ? Visibility.Visible : Visibility.Collapsed;
 
     private bool HasLink => !string.IsNullOrEmpty(Link);
 
@@ -103,6 +135,7 @@ public sealed partial class InfoTag : UserControl
         string backgroundKey = "CardBackgroundFillColorDefaultBrush";
         string borderKey = "CardStrokeColorDefaultBrush";
         string foregroundKey = "TextFillColorSecondaryBrush";
+        string valueForegroundKey = "TextFillColorPrimaryBrush";
         string hoverBackgroundKey = "CardBackgroundFillColorSecondaryBrush";
 
         switch (Theme)
@@ -113,24 +146,28 @@ public sealed partial class InfoTag : UserControl
                 backgroundKey = "AccentFillColorDefaultBrush";
                 borderKey = "AccentFillColorDefaultBrush";
                 foregroundKey = "TextOnAccentFillColorPrimaryBrush";
+                valueForegroundKey = foregroundKey;
                 hoverBackgroundKey = "AccentFillColorSecondaryBrush";
                 break;
             case InfoTagTheme.Success:
                 backgroundKey = "SystemFillColorSuccessBackgroundBrush";
                 borderKey = "SystemFillColorSuccessBrush";
                 foregroundKey = "SystemFillColorSuccessBrush";
+                valueForegroundKey = foregroundKey;
                 hoverBackgroundKey = "SystemFillColorSuccessBackgroundBrush";
                 break;
             case InfoTagTheme.Warning:
                 backgroundKey = "SystemFillColorCautionBackgroundBrush";
                 borderKey = "SystemFillColorCautionBrush";
                 foregroundKey = "SystemFillColorCautionBrush";
+                valueForegroundKey = foregroundKey;
                 hoverBackgroundKey = "SystemFillColorCautionBackgroundBrush";
                 break;
             case InfoTagTheme.Error:
                 backgroundKey = "SystemFillColorCriticalBackgroundBrush";
                 borderKey = "SystemFillColorCriticalBrush";
                 foregroundKey = "SystemFillColorCriticalBrush";
+                valueForegroundKey = foregroundKey;
                 hoverBackgroundKey = "SystemFillColorCriticalBackgroundBrush";
                 break;
         }
@@ -147,6 +184,10 @@ public sealed partial class InfoTag : UserControl
         {
             TagText.Foreground = fgBrush;
             TagIcon.Foreground = fgBrush;
+        }
+        if (Application.Current.Resources.TryGetValue(valueForegroundKey, out var vfg) && vfg is Brush vfgBrush)
+        {
+            TagValue.Foreground = vfgBrush;
         }
 
         _hoverBackground =
