@@ -9,6 +9,8 @@
     xmlns:controls="using:CommunityToolkit.WinUI.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:helpers="using:BetterLyrics.Core.Helpers"
+    xmlns:ic="using:FluentIcons.WinUI"
+    xmlns:icx="using:FluentIcons.WinUI.Markup"
     xmlns:licenseModels="using:BetterLyrics.WinUI3.Models"
     xmlns:local="using:BetterLyrics.WinUI3.Controls"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -19,9 +21,7 @@
     xmlns:views="using:BetterLyrics.WinUI3.Views"
     PreviewKeyDown="AboutControl_PreviewKeyDown"
     PreviewKeyUp="AboutControl_PreviewKeyUp"
-    mc:Ignorable="d"
-    xmlns:ic="using:FluentIcons.WinUI"
-    xmlns:icx="using:FluentIcons.WinUI.Markup">
+    mc:Ignorable="d">
 
     <local:BaseUserControl.Resources>
         <DataTemplate x:Key="ThirdPartyPackageTemplate" x:DataType="licenseModels:ThirdPartyPackageItem">
@@ -134,7 +134,8 @@
                                 <ic:SymbolIcon
                                     FontSize="14"
                                     Foreground="{ThemeResource SystemFillColorCriticalBrush}"
-                                    Symbol="Heart" IconVariant="Filled" />
+                                    IconVariant="Filled"
+                                    Symbol="Heart" />
                             </Button>
                         </StackPanel>
                         <controls:SettingsExpander.Items>

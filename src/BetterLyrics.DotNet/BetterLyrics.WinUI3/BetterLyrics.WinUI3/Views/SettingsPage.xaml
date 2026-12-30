@@ -7,14 +7,14 @@
     xmlns:controls="using:CommunityToolkit.WinUI.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:enums="using:BetterLyrics.Core.Enums"
+    xmlns:ic="using:FluentIcons.WinUI"
     xmlns:local="using:BetterLyrics.WinUI3.Views"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:models="using:BetterLyrics.Core.Models"
     xmlns:selectors="using:BetterLyrics.WinUI3.Selectors"
     xmlns:uc="using:BetterLyrics.WinUI3.Controls"
     xmlns:views="using:BetterLyrics.WinUI3.Views"
-    mc:Ignorable="d"
-    xmlns:ic="using:FluentIcons.WinUI">
+    mc:Ignorable="d">
 
     <Grid x:Name="RootGrid" SizeChanged="RootGrid_SizeChanged">
         <Grid.RowDefinitions>

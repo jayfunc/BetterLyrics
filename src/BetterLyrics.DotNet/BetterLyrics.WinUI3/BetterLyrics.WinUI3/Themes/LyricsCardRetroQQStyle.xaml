@@ -1,8 +1,8 @@
 <ResourceDictionary
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:uc="using:BetterLyrics.WinUI3.Controls"
-    xmlns:ic="using:FluentIcons.WinUI">
+    xmlns:ic="using:FluentIcons.WinUI"
+    xmlns:uc="using:BetterLyrics.WinUI3.Controls">
 
     <Style x:Key="LyricsCardRetroQQStyle" TargetType="uc:LyricsCard">
         <Setter Property="Template">
@@ -581,7 +581,8 @@
                                                         Margin="0,0,4,0"
                                                         FontSize="10"
                                                         Foreground="#c3c8c8"
-                                                        Symbol="Mic" IconVariant="Filled" />
+                                                        IconVariant="Filled"
+                                                        Symbol="Mic" />
                                                     <TextBlock
                                                         FontFamily="{Binding Config.FontFamily, RelativeSource={RelativeSource Mode=TemplatedParent}}"
                                                         FontSize="11"
@@ -600,7 +601,8 @@
                                                         Margin="0,0,4,0"
                                                         FontSize="10"
                                                         Foreground="#f1e358"
-                                                        Symbol="Folder" IconVariant="Filled" />
+                                                        IconVariant="Filled"
+                                                        Symbol="Folder" />
                                                     <TextBlock
                                                         FontFamily="{Binding Config.FontFamily, RelativeSource={RelativeSource Mode=TemplatedParent}}"
                                                         FontSize="11"

@@ -1,8 +1,8 @@
 <ResourceDictionary
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:uc="using:BetterLyrics.WinUI3.Controls"
-    xmlns:ic="using:FluentIcons.WinUI">
+    xmlns:ic="using:FluentIcons.WinUI"
+    xmlns:uc="using:BetterLyrics.WinUI3.Controls">
 
     <Style x:Key="LyricsCardTelegramStyle" TargetType="uc:LyricsCard">
         <Setter Property="Template">
@@ -280,9 +280,7 @@
                                 Margin="16,0,12,0"
                                 VerticalAlignment="Center"
                                 Orientation="Horizontal">
-                                <ic:SymbolIcon
-                                    Foreground="#7B8DA1"
-                                    Symbol="Attach" />
+                                <ic:SymbolIcon Foreground="#7B8DA1" Symbol="Attach" />
                             </StackPanel>
 
                             <TextBlock
@@ -298,12 +296,8 @@
                                 VerticalAlignment="Center"
                                 Orientation="Horizontal"
                                 Spacing="16">
-                                <ic:SymbolIcon
-                                    Foreground="#7B8DA1"
-                                    Symbol="Emoji" />
-                                <ic:SymbolIcon
-                                    Foreground="#7B8DA1"
-                                    Symbol="Mic" />
+                                <ic:SymbolIcon Foreground="#7B8DA1" Symbol="Emoji" />
+                                <ic:SymbolIcon Foreground="#7B8DA1" Symbol="Mic" />
                             </StackPanel>
                         </Grid>
 

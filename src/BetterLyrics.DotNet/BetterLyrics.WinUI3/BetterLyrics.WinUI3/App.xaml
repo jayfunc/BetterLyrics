@@ -68,6 +68,8 @@
             <ExponentialEase x:Key="EaseIn" EasingMode="EaseIn" />
 
             <x:Double x:Key="SettingsCardSpacing">4</x:Double>
+            <!--  Fluent System Icons glyph ink is ~0.8em, so enlarge the SettingsCard/SettingsExpander header icon box to match the 25px icon and the former Segoe Fluent Icons  -->
+            <x:Double x:Key="SettingsCardHeaderIconMaxSize">25</x:Double>
 
             <!--  TextBlock Styles  -->
             <Style TargetType="TextBlock">

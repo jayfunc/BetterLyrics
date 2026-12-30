@@ -1,8 +1,8 @@
 <ResourceDictionary
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:uc="using:BetterLyrics.WinUI3.Controls"
-    xmlns:ic="using:FluentIcons.WinUI">
+    xmlns:ic="using:FluentIcons.WinUI"
+    xmlns:uc="using:BetterLyrics.WinUI3.Controls">
 
     <Style x:Key="LyricsCardLINEStyle" TargetType="uc:LyricsCard">
         <Setter Property="Template">
@@ -37,9 +37,7 @@
                                 VerticalAlignment="Center"
                                 Orientation="Horizontal"
                                 Spacing="6">
-                                <ic:SymbolIcon
-                                    Foreground="#111111"
-                                    Symbol="ChevronLeft" />
+                                <ic:SymbolIcon Foreground="#111111" Symbol="ChevronLeft" />
                             </StackPanel>
 
                             <StackPanel Grid.Column="1" VerticalAlignment="Center">
@@ -300,15 +298,9 @@
                                 VerticalAlignment="Center"
                                 Orientation="Horizontal"
                                 Spacing="16">
-                                <ic:SymbolIcon
-                                    Foreground="#111111"
-                                    Symbol="Add" />
-                                <ic:SymbolIcon
-                                    Foreground="#111111"
-                                    Symbol="Camera" />
-                                <ic:SymbolIcon
-                                    Foreground="#111111"
-                                    Symbol="Image" />
+                                <ic:SymbolIcon Foreground="#111111" Symbol="Add" />
+                                <ic:SymbolIcon Foreground="#111111" Symbol="Camera" />
+                                <ic:SymbolIcon Foreground="#111111" Symbol="Image" />
                             </StackPanel>
 
                             <Border
@@ -337,9 +329,7 @@
                                 VerticalAlignment="Center"
                                 Orientation="Horizontal"
                                 Spacing="16">
-                                <ic:SymbolIcon
-                                    Foreground="#111111"
-                                    Symbol="Mic" />
+                                <ic:SymbolIcon Foreground="#111111" Symbol="Mic" />
                             </StackPanel>
                         </Grid>
 

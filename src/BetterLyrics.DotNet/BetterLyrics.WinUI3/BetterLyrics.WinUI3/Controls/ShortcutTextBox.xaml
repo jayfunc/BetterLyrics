@@ -5,10 +5,10 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:icx="using:FluentIcons.WinUI.Markup"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:ui="using:CommunityToolkit.WinUI"
-    mc:Ignorable="d"
-    xmlns:icx="using:FluentIcons.WinUI.Markup">
+    mc:Ignorable="d">
 
     <Grid>
         <StackPanel Orientation="Horizontal">
@@ -22,7 +22,8 @@
                 Margin="3,0,0,0"
                 HorizontalAlignment="Right"
                 Click="CheckButton_Click"
-                Content="{icx:SymbolIcon Symbol=Search, FontSize=12}"
+                Content="{icx:SymbolIcon Symbol=Search,
+                                         FontSize=12}"
                 IsEnabled="{x:Bind IsShortcutEnabled, Mode=OneWay}"
                 Style="{ThemeResource GhostButtonStyle}">
                 <ToolTipService.ToolTip>
