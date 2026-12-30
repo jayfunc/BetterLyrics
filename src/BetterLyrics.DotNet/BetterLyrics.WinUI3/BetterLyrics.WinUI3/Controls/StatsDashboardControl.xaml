@@ -80,8 +80,8 @@
                         Grid.Row="0"
                         Grid.Column="1"
                         HorizontalAlignment="Right"
-                        Spacing="14"
-                        VerticalAlignment="Top">
+                        VerticalAlignment="Top"
+                        Spacing="14">
                         <StackPanel
                             HorizontalAlignment="Right"
                             Orientation="Horizontal"
@@ -122,9 +122,7 @@
                                 Content="{icx:FluentIcon Icon=ArrowClockwise,
                                                          FontSize=15}"
                                 Style="{ThemeResource GhostButtonStyle}" />
-                            <Button
-                                Click="ArtistImageProvidersButton_Click"
-                                Style="{ThemeResource GhostButtonStyle}">
+                            <Button Click="ArtistImageProvidersButton_Click" Style="{ThemeResource GhostButtonStyle}">
                                 <ToolTipService.ToolTip>
                                     <TextBlock x:Uid="StatsDashboardControlArtistImageProvidersButtonToolTip" />
                                 </ToolTipService.ToolTip>
@@ -180,9 +178,7 @@
                             </ComboBox>
                         </StackPanel>
 
-                        <Grid
-                            HorizontalAlignment="Right"
-                            Visibility="{x:Bind ViewModel.IsCustomRangeSelected, Mode=OneWay}">
+                        <Grid HorizontalAlignment="Right" Visibility="{x:Bind ViewModel.IsCustomRangeSelected, Mode=OneWay}">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto" />
                                 <RowDefinition Height="Auto" />
@@ -783,7 +779,10 @@
                             </ItemsRepeater.Layout>
                             <ItemsRepeater.ItemTemplate>
                                 <DataTemplate x:DataType="stats:SongPlayCount">
-                                    <Grid Margin="0,2" ColumnSpacing="10">
+                                    <Grid
+                                        Margin="0,1"
+                                        Padding="10,8"
+                                        ColumnSpacing="10">
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="Auto" />
                                             <ColumnDefinition Width="*" />
@@ -858,12 +857,10 @@
                         <TextBlock
                             x:Name="SourcesTitle"
                             x:Uid="StatsDashboardControlSources"
-                            Margin="0,0,0,12"
+                            Margin="0,0,0,16"
                             Style="{ThemeResource SubtitleTextBlockStyle}" />
 
-                        <Grid
-                            x:Name="SourcesBody"
-                            Grid.Row="1">
+                        <Grid x:Name="SourcesBody" Grid.Row="1">
 
                             <ItemsRepeater
                                 x:Name="SourcesRepeater"
@@ -880,7 +877,10 @@
                                 </ItemsRepeater.Layout>
                                 <ItemsRepeater.ItemTemplate>
                                     <DataTemplate x:DataType="stats:PlayerSourceItem">
-                                        <Grid ColumnSpacing="10">
+                                        <Grid
+                                            Margin="0,1"
+                                            Padding="10,8"
+                                            ColumnSpacing="10">
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="Auto" />
                                                 <ColumnDefinition Width="*" />
@@ -972,6 +972,14 @@
                 </Grid>
             </Grid>
         </ScrollViewer>
+
+        <Button
+            x:Name="GenerateTestDataButton"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Bottom"
+            Command="{x:Bind ViewModel.GenerateTestDataCommand}"
+            Content="TEST"
+            Visibility="Collapsed" />
 
         <local:StoryViewerControl
             x:Name="StoryViewer"

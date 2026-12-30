@@ -33,6 +33,9 @@ public sealed partial class StatsDashboardControl : BaseUserControl
         InitializeComponent();
         DataContext = Ioc.Default.GetRequiredService<StatsDashboardControlViewModel>();
         _heatmapHoverTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(50) };
+#if DEBUG
+        GenerateTestDataButton.Visibility = Visibility.Visible;
+#endif
     }
 
     protected override void BindGeneratedControls()
@@ -227,7 +230,7 @@ public sealed partial class StatsDashboardControl : BaseUserControl
         var count = ViewModel.TopSongs?.Count ?? 0;
         if (count <= 0) return;
 
-        const double minItemWidth = 280;
+        const double minItemWidth = 220;
         const double gap = 18;
         var fitColumns = Math.Max(1, (int)((width + gap) / (minItemWidth + gap)));
         var columns = Math.Min(count, fitColumns);
@@ -235,7 +238,7 @@ public sealed partial class StatsDashboardControl : BaseUserControl
         layout.MinItemWidth = columns <= 1
             ? width
             : Math.Max(160, (width - gap * (columns - 1)) / columns - 0.5);
-        layout.MinRowSpacing = _isWideLayout == true ? 22 : 8;
+        layout.MinRowSpacing = _isWideLayout == true ? 10 : 8;
         TracksRepeater.InvalidateMeasure();
     }
 
@@ -246,13 +249,11 @@ public sealed partial class StatsDashboardControl : BaseUserControl
         var width = SourcesRepeater.ActualWidth;
         if (width <= 0) return;
 
-        var count = ViewModel.SourceSeries?.Count ?? 0;
-        if (count <= 0) return;
+        if (ViewModel.SourceSeries?.Count <= 0) return;
 
         const double minItemWidth = 260;
         var gap = layout.MinColumnSpacing;
-        var fitColumns = Math.Max(1, (int)((width + gap) / (minItemWidth + gap)));
-        var columns = Math.Min(count, fitColumns);
+        var columns = Math.Max(1, (int)((width + gap) / (minItemWidth + gap)));
         layout.MinItemWidth = columns <= 1
             ? width
             : Math.Max(160, (width - gap * (columns - 1)) / columns - 0.5);
