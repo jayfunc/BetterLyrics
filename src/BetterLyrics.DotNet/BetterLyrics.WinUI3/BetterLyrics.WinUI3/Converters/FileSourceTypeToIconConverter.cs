@@ -14,7 +14,7 @@ public partial class FileSourceTypeToIconConverter : IValueConverter
             {
                 FileSourceType.Local => Symbol.Folder, // Folder
                 FileSourceType.SMB => Symbol.PlugConnected, // Network
-                FileSourceType.FTP => Symbol.FolderOpen, // Globe
+                FileSourceType.FTP => Symbol.Globe, // Globe
                 FileSourceType.WebDAV => Symbol.Cloud, // Cloud
                 _ => Symbol.Folder
             };

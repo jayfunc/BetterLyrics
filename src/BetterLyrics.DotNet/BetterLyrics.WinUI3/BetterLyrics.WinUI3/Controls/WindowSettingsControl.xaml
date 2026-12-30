@@ -6,14 +6,14 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:controls="using:CommunityToolkit.WinUI.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:ic="using:FluentIcons.WinUI"
+    xmlns:icx="using:FluentIcons.WinUI.Markup"
     xmlns:local="using:BetterLyrics.WinUI3.Controls"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:models="using:BetterLyrics.Core.Models"
     xmlns:ui="using:CommunityToolkit.WinUI"
     xmlns:views="using:BetterLyrics.WinUI3.Views"
-    mc:Ignorable="d"
-    xmlns:ic="using:FluentIcons.WinUI"
-    xmlns:icx="using:FluentIcons.WinUI.Markup">
+    mc:Ignorable="d">
 
     <Grid>
         <ScrollViewer Style="{StaticResource SettingsScrollViewerStyle}">
@@ -43,14 +43,15 @@
                                 SelectionChanged="MonitorComboBox_SelectionChanged" />
                             <Button
                                 Click="RefreshMonitorButton_Click"
-                                Content="{icx:SymbolIcon Symbol=ArrowClockwise, FontSize=12}"
+                                Content="{icx:SymbolIcon Symbol=ArrowClockwise,
+                                                         FontSize=12}"
                                 Style="{ThemeResource GhostButtonStyle}" />
                         </StackPanel>
                     </controls:SettingsCard>
                     <!--  工作区  -->
                     <controls:SettingsExpander
                         x:Uid="SettingsPageWorkArea"
-                        HeaderIcon="{icx:SymbolIcon Symbol=WindowNew}"
+                        HeaderIcon="{icx:SymbolIcon Symbol=Dock}"
                         IsExpanded="{x:Bind LyricsWindowStatus.IsWorkArea, Mode=OneWay}"
                         Visibility="{x:Bind LyricsWindowStatus.IsWorkArea, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
                         <controls:SettingsExpander.Items>
@@ -114,7 +115,7 @@
                     <!--  可拖动区域  -->
                     <controls:SettingsCard
                         x:Uid="SettingsPageDragArea"
-                        HeaderIcon="{icx:SymbolIcon Symbol=WebAsset}"
+                        HeaderIcon="{icx:SymbolIcon Symbol=WindowHeaderHorizontal}"
                         Visibility="{x:Bind ViewModel.IsManaged, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
                         <ComboBox SelectedIndex="{x:Bind LyricsWindowStatus.TitleBarArea, Mode=TwoWay, Converter={StaticResource EnumToIntConverter}}">
                             <ComboBoxItem x:Uid="SettingsPageTitleBarAreaNone" />
@@ -123,7 +124,7 @@
                         </ComboBox>
                     </controls:SettingsCard>
                     <!--  边缘羽化  -->
-                    <controls:SettingsExpander x:Uid="WindowSettingsControlEdgeFeathering" HeaderIcon="{icx:SymbolIcon Symbol=ZoomFit}">
+                    <controls:SettingsExpander x:Uid="WindowSettingsControlEdgeFeathering" HeaderIcon="{icx:SymbolIcon Symbol=TransparencySquare}">
                         <ToggleSwitch IsOn="{x:Bind LyricsWindowStatus.IsEdgeFeatheringEnabled, Mode=TwoWay}" />
                         <controls:SettingsExpander.Items>
                             <controls:SettingsCard x:Uid="WindowSettingsControlEdgeFeatheringLeft" IsEnabled="{x:Bind LyricsWindowStatus.IsEdgeFeatheringEnabled, Mode=OneWay}">
@@ -186,7 +187,7 @@
                             VerticalAlignment="Center"
                             Orientation="Horizontal"
                             Spacing="12">
-                            <HyperlinkButton Content="ndi.video" NavigateUri="https://ndi.video/" />
+                            <local:ExternalLinkButton Content="ndi.video" NavigateUri="https://ndi.video/" />
                             <ToggleSwitch IsOn="{x:Bind LyricsWindowStatus.IsNdiOutputEnabled, Mode=TwoWay}" Toggled="NdiOutputToggle_Toggled" />
                         </StackPanel>
                     </controls:SettingsCard>
@@ -212,7 +213,7 @@
                     </controls:SettingsCard>
                     <controls:SettingsCard
                         x:Uid="SettingsPageHideWindowDelay"
-                        HeaderIcon="{icx:SymbolIcon Symbol=ArrowSync}"
+                        HeaderIcon="{icx:SymbolIcon Symbol=Timer}"
                         Visibility="{x:Bind ViewModel.IsManaged, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
                         <local:ExtendedSlider
                             Default="250"
@@ -283,7 +284,8 @@
                                                         Grid.Column="2"
                                                         VerticalAlignment="Center"
                                                         Click="CopyWallpaperName_Click"
-                                                        Content="{icx:SymbolIcon Symbol=Copy, FontSize=14}"
+                                                        Content="{icx:SymbolIcon Symbol=Copy,
+                                                                                 FontSize=14}"
                                                         Style="{ThemeResource GhostButtonStyle}"
                                                         Tag="{x:Bind CopyName}">
                                                         <ToolTipService.ToolTip>
@@ -297,7 +299,8 @@
                                     <Button
                                         Grid.Column="1"
                                         Click="RefreshWallpaperButton_Click"
-                                        Content="{icx:SymbolIcon Symbol=ArrowClockwise, FontSize=14}"
+                                        Content="{icx:SymbolIcon Symbol=ArrowClockwise,
+                                                                 FontSize=14}"
                                         Style="{ThemeResource GhostButtonStyle}">
                                         <ToolTipService.ToolTip>
                                             <TextBlock x:Uid="WindowSettingsControlWallpaperEngineRefresh" />
@@ -315,7 +318,8 @@
                                     <Button
                                         Margin="0,4,0,0"
                                         Click="CopyCurrentWallpaperName_Click"
-                                        Content="{icx:SymbolIcon Symbol=Copy, FontSize=14}"
+                                        Content="{icx:SymbolIcon Symbol=Copy,
+                                                                 FontSize=14}"
                                         Style="{ThemeResource GhostButtonStyle}"
                                         Visibility="{x:Bind ViewModel.CurrentWallpaperNames, Mode=OneWay, Converter={StaticResource StringToVisibilityConverter}}">
                                         <ToolTipService.ToolTip>
@@ -343,7 +347,8 @@
                     <!--  适应环境颜色  -->
                     <controls:SettingsExpander
                         x:Uid="SettingsPageAdaptEnvColor"
-                        HeaderIcon="{icx:SymbolIcon Symbol=InkingTool, IconVariant=Filled}"
+                        HeaderIcon="{icx:SymbolIcon Symbol=InkingTool,
+                                                    IconVariant=Filled}"
                         IsEnabled="{x:Bind LyricsWindowStatus.IsAdaptToEnvironmentAdjustable, Mode=OneWay}">
                         <ToggleSwitch IsOn="{x:Bind LyricsWindowStatus.IsAdaptToEnvironment, Mode=TwoWay}" />
                         <controls:SettingsExpander.Items>
@@ -364,7 +369,8 @@
                     <!--  适应专辑封面主题色  -->
                     <controls:SettingsCard
                         x:Uid="SettingsPageAdaptAlbumArtAccentColor"
-                        HeaderIcon="{icx:SymbolIcon Symbol=InkingTool, IconVariant=Filled}"
+                        HeaderIcon="{icx:SymbolIcon Symbol=InkingTool,
+                                                    IconVariant=Filled}"
                         IsEnabled="{x:Bind LyricsWindowStatus.IsAdaptToAlbumArtAdjustable, Mode=OneWay}">
                         <ToggleSwitch IsOn="{x:Bind LyricsWindowStatus.IsAdaptToAlbumArt, Mode=TwoWay}" />
                     </controls:SettingsCard>
@@ -423,7 +429,7 @@
                         </controls:SettingsExpander.Items>
                     </controls:SettingsExpander>
                     <!--  取色结果  -->
-                    <controls:SettingsExpander x:Uid="WindowSettingsControlRealTimePalette" HeaderIcon="{icx:SymbolIcon Symbol=Grid}">
+                    <controls:SettingsExpander x:Uid="WindowSettingsControlRealTimePalette" HeaderIcon="{icx:SymbolIcon Symbol=ColorBackground}">
                         <controls:SettingsExpander.Items>
                             <controls:SettingsCard x:Uid="WindowSettingsControlRealTimePaletteAccentColor1">
                                 <local:PaletteItemControl Color="{x:Bind LyricsWindowStatus.WindowPalette.AccentColor1, Converter={StaticResource AppColorToColorConverter}, Mode=OneWay}" />
@@ -459,7 +465,7 @@
                     <!--  无边框  -->
                     <controls:SettingsCard
                         x:Uid="WindowSettingsControlRemoveBorder"
-                        HeaderIcon="{icx:SymbolIcon Symbol=SelectObject}"
+                        HeaderIcon="{icx:SymbolIcon Symbol=BorderNone}"
                         IsEnabled="{x:Bind LyricsWindowStatus.IsLocked, Mode=OneWay, Converter={StaticResource BoolNegationConverter}}"
                         Visibility="{x:Bind ViewModel.IsManaged, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
                         <ToggleSwitch IsOn="{x:Bind LyricsWindowStatus.IsBorderlessWhenLocked, Mode=TwoWay}" />
@@ -470,17 +476,17 @@
                     <!--  保持控制栏可交互  -->
                     <controls:SettingsCard
                         x:Uid="SettingsPageKeepNowPlayingBarInteractive"
-                        HeaderIcon="{icx:SymbolIcon Symbol=ReOrder}"
+                        HeaderIcon="{icx:SymbolIcon Symbol=CursorClick}"
                         IsEnabled="{x:Bind LyricsWindowStatus.IsWallpaper, Mode=OneWay, Converter={StaticResource BoolNegationConverter}}"
                         Visibility="{x:Bind ViewModel.IsManaged, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
                         <ToggleSwitch IsOn="{x:Bind LyricsWindowStatus.KeepNowPlayingBarInteractiveWhenLocked, Mode=TwoWay}" />
                     </controls:SettingsCard>
                     <!--  进度条歌词预览  -->
-                    <controls:SettingsCard x:Uid="SettingsPageKeepNowPlayingBarLyricsPreview" HeaderIcon="{icx:SymbolIcon Symbol=ArrowUpload}">
+                    <controls:SettingsCard x:Uid="SettingsPageKeepNowPlayingBarLyricsPreview" HeaderIcon="{icx:SymbolIcon Symbol=TooltipQuote}">
                         <ToggleSwitch IsOn="{x:Bind LyricsWindowStatus.IsTimelineLyricsPreviewEnabled, Mode=TwoWay}" />
                     </controls:SettingsCard>
                     <!--  自动适应窗口与组件宽度  -->
-                    <controls:SettingsExpander x:Uid="WindowSettingsControlNowPlayingBarAutoAdaptive" HeaderIcon="{icx:SymbolIcon Symbol=ReOrder}">
+                    <controls:SettingsExpander x:Uid="WindowSettingsControlNowPlayingBarAutoAdaptive" HeaderIcon="{icx:SymbolIcon Symbol=ArrowAutofitWidth}">
                         <ToggleSwitch IsOn="{x:Bind LyricsWindowStatus.IsNowPlayingBarAutoAdaptive, Mode=TwoWay}" />
 
                         <controls:SettingsExpander.Items>
@@ -503,7 +509,7 @@
                         </controls:SettingsExpander.Items>
                     </controls:SettingsExpander>
                     <!--  常驻显示控制栏  -->
-                    <controls:SettingsCard x:Uid="WindowSettingsControlNowPlayingBarResident" HeaderIcon="{icx:SymbolIcon Symbol=PreviewLink}">
+                    <controls:SettingsCard x:Uid="WindowSettingsControlNowPlayingBarResident" HeaderIcon="{icx:SymbolIcon Symbol=Eye}">
                         <ToggleSwitch IsOn="{x:Bind LyricsWindowStatus.IsNowPlayingBarResident, Mode=TwoWay}" />
                     </controls:SettingsCard>
                     <!--  控制栏背景样式  -->

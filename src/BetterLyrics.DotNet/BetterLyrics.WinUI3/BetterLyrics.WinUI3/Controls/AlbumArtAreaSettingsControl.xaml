@@ -40,7 +40,7 @@
 
                     <TextBlock x:Uid="SettingsPageAlbumEffect" Style="{StaticResource SettingsSectionHeaderTextBlockStyle}" />
 
-                    <controls:SettingsCard x:Uid="SettingsPageImageSwitchType" HeaderIcon="{icx:SymbolIcon Symbol=Share}">
+                    <controls:SettingsCard x:Uid="SettingsPageImageSwitchType" HeaderIcon="{icx:SymbolIcon Symbol=SlideTransition}">
                         <ComboBox SelectedIndex="{x:Bind LyricsWindowStatus.AlbumArtAreaEffectSettings.ImageSwitchType, Mode=TwoWay, Converter={StaticResource EnumToIntConverter}}">
                             <ComboBoxItem x:Uid="SettingsPageCrossfade" />
                             <ComboBoxItem x:Uid="SettingsPageSlide" />
@@ -85,7 +85,7 @@
                         </controls:SettingsExpander.Items>
                     </controls:SettingsExpander>
 
-                    <controls:SettingsCard x:Uid="SettingsPageParallaxTilt" HeaderIcon="{icx:SymbolIcon Symbol=Grid}">
+                    <controls:SettingsCard x:Uid="SettingsPageParallaxTilt" HeaderIcon="{icx:SymbolIcon Symbol=CubeRotate}">
                         <ToggleSwitch IsOn="{x:Bind LyricsWindowStatus.AlbumArtAreaEffectSettings.IsParallaxEnabled, Mode=TwoWay}" />
                     </controls:SettingsCard>
 

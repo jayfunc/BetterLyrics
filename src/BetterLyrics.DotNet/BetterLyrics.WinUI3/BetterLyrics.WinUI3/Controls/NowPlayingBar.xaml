@@ -428,7 +428,7 @@
                                     <MenuFlyoutItem
                                         x:Uid="NowPlayingBarConfigCurrentLyricsWindow"
                                         Click="LyricsSettingsShortcutMenuFlyoutItem_Click"
-                                        Icon="{icx:SymbolIcon Symbol=WindowMultiple}">
+                                        Icon="{icx:SymbolIcon Symbol=WindowSettings}">
                                         <MenuFlyoutItem.ContextFlyout>
                                             <Flyout
                                                 x:Name="LyricsSettingsFlyout"
@@ -443,7 +443,7 @@
                                     <MenuFlyoutItem
                                         x:Uid="NowPlayingBarConfigCurrentPlaybackSource"
                                         Click="PlaybackSettingsShortcutMenuFlyoutItem_Click"
-                                        Icon="{icx:SymbolIcon Symbol=FilmstripMusicNote2}">
+                                        Icon="{icx:SymbolIcon Symbol=PlaySettings}">
                                         <MenuFlyoutItem.ContextFlyout>
                                             <Flyout
                                                 x:Name="PlaybackSettingsFlyout"

@@ -68,7 +68,7 @@
 
                     <!--<TextBlock x:Uid="SettingsPageBackgroundOverlay" Style="{StaticResource SettingsSectionHeaderTextBlockStyle}" />-->
 
-                    <controls:SettingsExpander x:Uid="SettingsPagePureLayer" HeaderIcon="{icx:SymbolIcon Symbol=Drop, IconVariant=Filled}">
+                    <controls:SettingsExpander x:Uid="SettingsPagePureLayer" HeaderIcon="{icx:SymbolIcon Symbol=ColorFill}">
                         <ToggleSwitch IsOn="{x:Bind LyricsBackgroundSettings.IsPureColorOverlayEnabled, Mode=TwoWay}" />
                         <controls:SettingsExpander.Items>
 
@@ -462,7 +462,7 @@
                     </controls:SettingsExpander>
 
                     <!--  语义特效  -->
-                    <controls:SettingsCard x:Uid="SettingsPageSemanticEffects" HeaderIcon="{icx:SymbolIcon Symbol=CalendarWorkWeek}">
+                    <controls:SettingsCard x:Uid="SettingsPageSemanticEffects" HeaderIcon="{icx:SymbolIcon Symbol=Sparkle}">
                         <ToggleSwitch IsOn="{x:Bind LyricsBackgroundSettings.IsSemanticEffectEnabled, Mode=TwoWay}" />
                     </controls:SettingsCard>
 

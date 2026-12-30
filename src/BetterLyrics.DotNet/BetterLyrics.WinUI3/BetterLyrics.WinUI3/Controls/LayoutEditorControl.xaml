@@ -786,7 +786,7 @@
                 <Button.Content>
                     <ic:SymbolIcon
                         FontSize="16"
-                        Symbol="ArrowMaximizeTopLeftBottomRight" />
+                        Symbol="ZoomFit" />
                 </Button.Content>
                 <ToolTipService.ToolTip>
                     <ToolTip x:Uid="LayoutEditorControlZoomResetButton" />

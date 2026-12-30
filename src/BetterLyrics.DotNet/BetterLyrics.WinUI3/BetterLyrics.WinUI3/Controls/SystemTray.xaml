@@ -64,7 +64,7 @@
                 <MenuFlyoutItem
                     x:Uid="SystemTrayRestart"
                     Command="{x:Bind ViewModel.AppLifecycleService.RestartAppCommand}"
-                    Icon="{icx:SymbolIcon Symbol=History}" />
+                    Icon="{icx:SymbolIcon Symbol=ArrowClockwise}" />
                 <MenuFlyoutItem
                     x:Uid="SystemTrayExit"
                     Command="{x:Bind ViewModel.AppLifecycleService.ExitAppCommand}"

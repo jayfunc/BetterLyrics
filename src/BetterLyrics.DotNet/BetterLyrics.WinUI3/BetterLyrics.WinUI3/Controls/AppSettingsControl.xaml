@@ -104,7 +104,7 @@
 
                                 <TextBlock x:Uid="SettingsPageNowPlayingNotificationCategory" Style="{StaticResource SettingsSectionHeaderTextBlockStyle}" />
 
-                                <controls:SettingsExpander x:Uid="SettingsPageShowNowPlayingNotification" HeaderIcon="{icx:SymbolIcon Symbol=ArrowRepeatAll}">
+                                <controls:SettingsExpander x:Uid="SettingsPageShowNowPlayingNotification" HeaderIcon="{icx:SymbolIcon Symbol=Comment}">
                                     <ToggleSwitch IsOn="{x:Bind ViewModel.AppSettings.GeneralSettings.ShowNowPlayingNotification, Mode=TwoWay}" />
                                     <controls:SettingsExpander.Items>
                                         <controls:SettingsCard x:Uid="SettingsPageNowPlayingNotificationTheme" IsEnabled="{x:Bind ViewModel.AppSettings.GeneralSettings.ShowNowPlayingNotification, Mode=OneWay}">
@@ -154,7 +154,7 @@
                                 <controls:SettingsCard
                                     x:Uid="SettingsPageAutoStart"
                                     Command="{x:Bind ViewModel.OpenTaskMgrStartupAppsCommand}"
-                                    HeaderIcon="{icx:SymbolIcon Symbol=WindowArrowUp}"
+                                    HeaderIcon="{icx:SymbolIcon Symbol=Rocket}"
                                     IsClickEnabled="True" />
 
                                 <controls:SettingsCard x:Uid="SettingsPageAutoOpenSplashWindow" HeaderIcon="{icx:SymbolIcon Symbol=SlidePlay}">
@@ -320,7 +320,7 @@
                                     </ComboBox>
                                 </controls:SettingsCard>
 
-                                <controls:SettingsCard x:Uid="AppSettingsControlSystemTrayDoubleClickCallback" HeaderIcon="{icx:SymbolIcon Symbol=WindowMultiple}">
+                                <controls:SettingsCard x:Uid="AppSettingsControlSystemTrayDoubleClickCallback" HeaderIcon="{icx:SymbolIcon Symbol=TapDouble}">
                                     <ComboBox SelectedIndex="{x:Bind ViewModel.AppSettings.SystemTraySettings.SystemTrayDoubleClickCallback, Mode=TwoWay, Converter={StaticResource EnumToIntConverter}}">
                                         <ComboBoxItem x:Uid="AppSettingsControlSystemTrayCallbackNone" />
                                         <ComboBoxItem x:Uid="AppSettingsControlSystemTrayCallbackLyricsWindowSwitchWindow" />
@@ -332,7 +332,7 @@
                                     </ComboBox>
                                 </controls:SettingsCard>
 
-                                <controls:SettingsCard x:Uid="AppSettingsControlSystemTrayMiddleClickCallback" HeaderIcon="{icx:SymbolIcon Symbol=KeyboardMouse}">
+                                <controls:SettingsCard x:Uid="AppSettingsControlSystemTrayMiddleClickCallback" HeaderIcon="{icx:SymbolIcon Symbol=CursorClick}">
                                     <ComboBox SelectedIndex="{x:Bind ViewModel.AppSettings.SystemTraySettings.SystemTrayMiddleClickCallback, Mode=TwoWay, Converter={StaticResource EnumToIntConverter}}">
                                         <ComboBoxItem x:Uid="AppSettingsControlSystemTrayCallbackNone" />
                                         <ComboBoxItem x:Uid="AppSettingsControlSystemTrayCallbackLyricsWindowSwitchWindow" />
@@ -355,7 +355,7 @@
 
                                 <TextBlock x:Uid="SettingsPageWidget" Style="{StaticResource SettingsSectionHeaderTextBlockStyle}" />
 
-                                <controls:SettingsCard x:Uid="WidgetSettingsControlShowLyrics" HeaderIcon="{icx:SymbolIcon Symbol=Mail, IconVariant=Filled}">
+                                <controls:SettingsCard x:Uid="WidgetSettingsControlShowLyrics" HeaderIcon="{icx:SymbolIcon Symbol=CardUi}">
                                     <ToggleSwitch IsOn="{x:Bind ViewModel.AppSettings.WidgetSettings.ShowLyrics, Mode=TwoWay}" />
                                 </controls:SettingsCard>
 
@@ -363,7 +363,7 @@
                                     <ToggleSwitch IsOn="{x:Bind ViewModel.AppSettings.WidgetSettings.ShowPlaybackControls, Mode=TwoWay}" />
                                 </controls:SettingsCard>
 
-                                <controls:SettingsCard x:Uid="WidgetSettingsControlAddToBoard" HeaderIcon="{icx:SymbolIcon Symbol=TextBulletList}" />
+                                <controls:SettingsCard x:Uid="WidgetSettingsControlAddToBoard" HeaderIcon="{icx:SymbolIcon Symbol=Board}" />
 
                             </StackPanel>
                         </controls:Case>

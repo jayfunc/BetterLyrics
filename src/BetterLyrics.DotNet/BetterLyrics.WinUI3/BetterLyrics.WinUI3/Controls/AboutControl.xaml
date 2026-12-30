@@ -324,7 +324,7 @@
                         </controls:SettingsExpander.ItemsHeader>
                     </controls:SettingsExpander>
 
-                    <controls:SettingsCard x:Uid="SettingsPageSettings" HeaderIcon="{icx:SymbolIcon Symbol=Settings}">
+                    <controls:SettingsCard x:Uid="SettingsPageSettings" HeaderIcon="{icx:SymbolIcon Symbol=Database}">
                         <Button x:Uid="SettingsPageOpenFolderButton" Command="{x:Bind ViewModel.OpenSettingsFolderCommand}" />
                     </controls:SettingsCard>
 

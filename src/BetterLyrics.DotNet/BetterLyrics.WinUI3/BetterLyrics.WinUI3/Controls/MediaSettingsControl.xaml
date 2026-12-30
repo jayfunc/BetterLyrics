@@ -56,7 +56,7 @@
                                     CommandParameter="FTP"
                                     Text="FTP">
                                     <MenuFlyoutItem.Icon>
-                                        <ic:SymbolIcon Symbol="FolderOpen" />
+                                        <ic:SymbolIcon Symbol="Globe" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
 
@@ -65,7 +65,7 @@
                                     CommandParameter="WebDAV"
                                     Text="WebDAV">
                                     <MenuFlyoutItem.Icon>
-                                        <ic:SymbolIcon Symbol="Globe" />
+                                        <ic:SymbolIcon Symbol="Cloud" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
                             </MenuFlyout>

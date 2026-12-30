@@ -379,7 +379,7 @@
                                             Spacing="6">
                                             <ic:SymbolIcon
                                                 FontSize="16"
-                                                Symbol="ArrowDownload" />
+                                                Symbol="ArrowImport" />
                                             <TextBlock x:Uid="MusicGalleryPageImportFromFile" />
                                         </StackPanel>
                                     </Button.Content>
@@ -957,7 +957,7 @@
                         HorizontalAlignment="Right"
                         VerticalAlignment="Bottom"
                         SelectedIndex="{x:Bind ViewModel.AppSettings.MusicGallerySettings.TrackInfoDisplayTarget, Mode=TwoWay, Converter={StaticResource EnumToIntConverter}}">
-                        <controls:SegmentedItem Icon="{icx:SymbolIcon Symbol=KeyboardMouse}">
+                        <controls:SegmentedItem Icon="{icx:SymbolIcon Symbol=CursorClick}">
                             <ToolTipService.ToolTip>
                                 <ToolTip x:Uid="MusicGalleryPageSelectedTrackDetail" />
                             </ToolTipService.ToolTip>

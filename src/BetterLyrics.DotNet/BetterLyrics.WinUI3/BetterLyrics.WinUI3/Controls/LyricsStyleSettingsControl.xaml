@@ -54,7 +54,7 @@
                     <controls:SettingsExpander
                         x:Name="LyricsContentLayout"
                         x:Uid="SettingsPageLyricsContentOrientation"
-                        HeaderIcon="{icx:SymbolIcon Symbol=Grid}">
+                        HeaderIcon="{icx:SymbolIcon Symbol=TextDirectionRotate90}">
                         <ComboBox SelectedIndex="{x:Bind LyricsWindowStatus.LyricsStyleSettings.LyricsLayoutOrientation, Mode=TwoWay, Converter={StaticResource EnumToIntConverter}}">
                             <ComboBoxItem x:Uid="SettingsPageLayoutOrientationHorizontal" />
                             <ComboBoxItem x:Uid="SettingsPageLayoutOrientationVertical" />
@@ -103,7 +103,7 @@
 
                     <controls:SettingsExpander
                         x:Uid="SettingsPageLyricsLayoutMode"
-                        HeaderIcon="{icx:SymbolIcon Symbol=PreviewLink}"
+                        HeaderIcon="{icx:SymbolIcon Symbol=LayoutRowFour}"
                         IsExpanded="True">
                         <ComboBox SelectedIndex="{x:Bind LyricsWindowStatus.LyricsStyleSettings.LayoutMode, Mode=TwoWay, Converter={StaticResource EnumToIntConverter}}">
                             <ComboBoxItem x:Uid="SettingsPageLyricsLayoutModeContinuous" />
@@ -198,7 +198,7 @@
                         </ComboBox>
                     </controls:SettingsCard>
 
-                    <controls:SettingsCard x:Uid="SettingsPageLyricsFontStrokeWidth" HeaderIcon="{icx:SymbolIcon Symbol=ToggleLeft}">
+                    <controls:SettingsCard x:Uid="SettingsPageLyricsFontStrokeWidth" HeaderIcon="{icx:SymbolIcon Symbol=CalligraphyPen}">
                         <local:ExtendedSlider
                             Default="0"
                             Maximum="10"

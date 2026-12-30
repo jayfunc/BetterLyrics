@@ -28,7 +28,7 @@
                         </ComboBox>
                     </controls:SettingsCard>
 
-                    <controls:SettingsExpander x:Uid="SettingsPagePixelation" HeaderIcon="{icx:SymbolIcon Symbol=SlideGrid}">
+                    <controls:SettingsExpander x:Uid="SettingsPagePixelation" HeaderIcon="{icx:SymbolIcon Symbol=Grid}">
                         <ToggleSwitch IsOn="{x:Bind VisualStyleSettings.IsPixelationEnabled, Mode=TwoWay}" />
                         <controls:SettingsExpander.Items>
                             <controls:SettingsCard x:Uid="SettingsPagePixelationBlockSize" IsEnabled="{x:Bind VisualStyleSettings.IsPixelationEnabled, Mode=OneWay}">
@@ -60,7 +60,7 @@
                         </controls:SettingsExpander.Items>
                     </controls:SettingsExpander>
 
-                    <controls:SettingsExpander x:Uid="SettingsPageScanlines" HeaderIcon="{icx:SymbolIcon Symbol=Desktop}">
+                    <controls:SettingsExpander x:Uid="SettingsPageScanlines" HeaderIcon="{icx:SymbolIcon Symbol=LineHorizontal5}">
                         <ToggleSwitch IsOn="{x:Bind VisualStyleSettings.IsScanlineEnabled, Mode=TwoWay}" />
                         <controls:SettingsExpander.Items>
                             <controls:SettingsCard x:Uid="SettingsPageStyleStrength" IsEnabled="{x:Bind VisualStyleSettings.IsScanlineEnabled, Mode=OneWay}">
@@ -123,7 +123,7 @@
                         </controls:SettingsExpander.Items>
                     </controls:SettingsExpander>
 
-                    <controls:SettingsExpander x:Uid="SettingsPageScreenFlicker" HeaderIcon="{icx:SymbolIcon Symbol=Desktop}">
+                    <controls:SettingsExpander x:Uid="SettingsPageScreenFlicker" HeaderIcon="{icx:SymbolIcon Symbol=Flash}">
                         <ToggleSwitch IsOn="{x:Bind VisualStyleSettings.IsScreenFlickerEnabled, Mode=TwoWay}" />
                         <controls:SettingsExpander.Items>
                             <controls:SettingsCard x:Uid="SettingsPageStyleStrength" IsEnabled="{x:Bind VisualStyleSettings.IsScreenFlickerEnabled, Mode=OneWay}">
@@ -171,7 +171,7 @@
                         </controls:SettingsExpander.Items>
                     </controls:SettingsExpander>
 
-                    <controls:SettingsExpander x:Uid="SettingsPageFilmLook" HeaderIcon="{icx:SymbolIcon Symbol=Video}">
+                    <controls:SettingsExpander x:Uid="SettingsPageFilmLook" HeaderIcon="{icx:SymbolIcon Symbol=Filmstrip}">
                         <ToggleSwitch IsOn="{x:Bind VisualStyleSettings.IsFilmGrainEnabled, Mode=TwoWay}" />
                         <controls:SettingsExpander.Items>
                             <controls:SettingsCard x:Uid="SettingsPageStyleStrength" IsEnabled="{x:Bind VisualStyleSettings.IsFilmGrainEnabled, Mode=OneWay}">
@@ -219,7 +219,7 @@
                         </controls:SettingsExpander.Items>
                     </controls:SettingsExpander>
 
-                    <controls:SettingsExpander x:Uid="SettingsPageVignette" HeaderIcon="{icx:SymbolIcon Symbol=BrightnessHigh}">
+                    <controls:SettingsExpander x:Uid="SettingsPageVignette" HeaderIcon="{icx:SymbolIcon Symbol=CircleShadow}">
                         <ToggleSwitch IsOn="{x:Bind VisualStyleSettings.IsVignetteEnabled, Mode=TwoWay}" />
                         <controls:SettingsExpander.Items>
                             <controls:SettingsCard x:Uid="SettingsPageStyleStrength" IsEnabled="{x:Bind VisualStyleSettings.IsVignetteEnabled, Mode=OneWay}">
