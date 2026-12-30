@@ -13,8 +13,6 @@ public interface ISpectrumAnalyzerProvider : IDisposable
     int DelayMs { get; set; }
     float SmoothingFactor { get; set; }
     bool IsCapturing { get; }
-
-    void StartCapture();
-    void StopCapture();
+    void UpdateActivity(bool isNeeded, bool isPlaying);
     void UpdateSmoothSpectrum();
 }

@@ -354,6 +354,7 @@ public class Program
             .AddSingleton<INavigationService, NavigationService>()
             .AddSingleton<IAppLifecycleService, AppLifecycleService>()
             .AddSingleton<IAudioMixerService, AudioMixerService>()
+            .AddSingleton<ISpectrumCaptureService, SpectrumCaptureService>()
             .AddSingleton<IGlobalShortcutService, GlobalShortcutService>()
             .AddSingleton<IScreenKeeperService, ScreenKeeperService>()
             .AddSingleton<IMonitorBindingService, MonitorBindingService>()

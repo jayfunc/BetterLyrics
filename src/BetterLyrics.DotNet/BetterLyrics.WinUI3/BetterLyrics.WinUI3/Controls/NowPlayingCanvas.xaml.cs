@@ -247,7 +247,8 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
     private readonly SnowRenderer _snowRenderer = new();
     private readonly ISystemUIProvider _systemUIProvider = Ioc.Default.GetRequiredService<ISystemUIProvider>();
 
-    private readonly ISpectrumAnalyzerProvider _spectrumAnalyzer = new SpectrumAnalyzerProvider();
+    private readonly ISpectrumAnalyzerProvider _spectrumAnalyzer =
+        new SpectrumAnalyzerProvider(Ioc.Default.GetRequiredService<ISpectrumCaptureService>());
     private readonly SpectrumRenderer _spectrumRenderer = new();
 
     private readonly LyricsSynchronizer _synchronizer = new();
@@ -1256,6 +1257,15 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
         _isLayoutChanged = false;
         _isPresentationAnimating = false;
 
+        var needsSpectrumAudio = lyricsBg.IsSpectrumOverlayEnabled
+                                 || (lyricsBg.IsFluidOverlayEnabled && lyricsBg.IsFluidOverlayBrethingEffectEnabled)
+                                 || (lyricsBg.IsCoverOverlayEnabled && lyricsBg.IsCoverOverlayBrethingEffectEnabled)
+                                 || (lyricsBg.IsSnowFlakeOverlayEnabled && lyricsBg.IsSnowFlakeOverlayBrethingEffectEnabled)
+                                 || (lyricsBg.IsFogOverlayEnabled && lyricsBg.IsFogOverlayBrethingEffectEnabled)
+                                 || (lyricsBg.IsRaindropOverlayEnabled && lyricsBg.IsRaindropOverlayBrethingEffectEnabled)
+                                 || lyricsEffect.IsLyricsBrethingEffectEnabled;
+
+        _spectrumAnalyzer.UpdateActivity(needsSpectrumAudio, _gsmtcService.CurrentIsPlaying);
         if (_spectrumAnalyzer.IsCapturing) _spectrumAnalyzer.UpdateSmoothSpectrum();
 
         if (_lyricsWindowStatus.IsEdgeFeatheringEnabled)
@@ -1921,14 +1931,10 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
         _spectrumAnalyzer.DelayMs = lyricsBg.SpectrumDelayMs;
         _spectrumAnalyzer.AudioSource = lyricsBg.SpectrumAudioSource;
         _spectrumAnalyzer.PlaybackSourceId = _gsmtcService.CurrentSongInfo.PlayerId;
-
-        _spectrumAnalyzer.StartCapture();
     }
 
     private void DisposeSpectrumAnalyzer()
     {
-        if (_spectrumAnalyzer.IsCapturing) _spectrumAnalyzer.StopCapture();
-
         _spectrumAnalyzer.Dispose();
     }
 

@@ -46,6 +46,8 @@ public partial class SafeWasapiLoopbackCapture : IWaveIn
         return enumerator.GetDefaultAudioEndpoint(DataFlow.Render, Role.Multimedia);
     }
 
+    public string DeviceId => _captureDevice.ID;
+
     public WaveFormat WaveFormat
     {
         get => _waveFormat!;
