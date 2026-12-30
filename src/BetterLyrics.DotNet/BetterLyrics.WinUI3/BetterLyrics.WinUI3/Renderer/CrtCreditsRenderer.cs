@@ -3,9 +3,7 @@ using BetterLyrics.Core.Models;
 using BetterLyrics.WinUI3.Shaders;
 using ComputeSharp.D2D1.WinUI;
 using Microsoft.Graphics.Canvas;
-using Microsoft.Graphics.Canvas.Brushes;
 using Microsoft.Graphics.Canvas.Effects;
-using Microsoft.Graphics.Canvas.Geometry;
 using Microsoft.Graphics.Canvas.Text;
 using Microsoft.Graphics.Canvas.UI.Xaml;
 using Microsoft.UI;
@@ -34,9 +32,6 @@ internal enum CrtScreenMode
 internal enum CrtControlHover
 {
     None,
-    ChannelKnob,
-    VolumeKnob,
-    PowerButton,
     CloseButton
 }
 
@@ -83,39 +78,15 @@ internal sealed class CrtDrawState
     public bool DvdPerfectVisible;
     public string DvdPerfectText = "PERFECT!";
 
-    public float ChannelKnobAngle;
-    public float VolumeKnobAngle;
     public CrtControlHover HoverControl;
-    public bool PowerDepressed;
-    public float LedGlow = 1f;
 }
 
 internal readonly record struct CrtCreditHit(int NameIndex, bool IsContributor, int SourceIndex, string DisplayName);
 
-internal readonly struct CrtLayout
-{
-    public Rect Cabinet { get; init; }
-    public Rect Bezel { get; init; }
-    public Rect Glass { get; init; }
-    public Rect Panel { get; init; }
-    public Rect PanelPlate { get; init; }
-    public Rect Speaker { get; init; }
-    public Vector2 ChannelKnobCenter { get; init; }
-    public float ChannelKnobRadius { get; init; }
-    public Vector2 VolumeKnobCenter { get; init; }
-    public float VolumeKnobRadius { get; init; }
-    public Vector2 PowerCenter { get; init; }
-    public float PowerRadius { get; init; }
-    public Vector2 LedCenter { get; init; }
-    public float LedRadius { get; init; }
-    public float GlassRadius { get; init; }
-    public float Scale { get; init; }
-}
-
 internal sealed partial class CrtCreditsRenderer : IDisposable
 {
-    public const float VirtualWidth = 512f;
-    public const float VirtualHeight = 384f;
+    public const float VirtualWidth = 720f;
+    public const float DefaultVirtualHeight = 540f;
     public const float IntroDurationSeconds = 2.0f;
     public const float DvdLogoWidth = 124f;
     public const float DvdLogoHeight = 62f;
@@ -125,12 +96,21 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
     private const float PowerOffSeconds = 0.55f;
 
     public static readonly Rect CloseButtonRect = new(12, 12, 78, 24);
-    public static readonly Rect ScrubberBarRect = new(16, VirtualHeight - 28, VirtualWidth - 32, 6);
-    public static readonly Rect ScrubberHitRect = new(12, VirtualHeight - 42, VirtualWidth - 24, 30);
+
+    public static float VirtualHeightFor(float width, float height) =>
+        width <= 1f || height <= 1f
+            ? DefaultVirtualHeight
+            : VirtualWidth * Math.Clamp(height / width, 0.25f, 4f);
+
+    public static Rect GetScrubberBarRect(float virtualHeight) =>
+        new(16, virtualHeight - 28, VirtualWidth - 32, 6);
+
+    public static Rect GetScrubberHitRect(float virtualHeight) =>
+        new(12, virtualHeight - 42, VirtualWidth - 24, 30);
 
     private static readonly Color Amber = Color.FromArgb(255, 255, 204, 102);
-    private static readonly Color Cream = Color.FromArgb(255, 236, 230, 214);
-    private static readonly Color DimText = Color.FromArgb(255, 156, 149, 134);
+    private static readonly Color Cream = Color.FromArgb(255, 240, 234, 220);
+    private static readonly Color DimText = Color.FromArgb(255, 188, 180, 162);
     private static readonly Color ScreenBlack = Color.FromArgb(255, 5, 5, 6);
 
     private static readonly Color[] IntroBarColors =
@@ -241,71 +221,11 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
 
     // -------------------- Layout math --------------------
 
-    public static CrtLayout ComputeLayout(float width, float height)
-    {
-        var margin = MathF.Min(width, height) * 0.04f;
-        var tableReserve = height * 0.09f;
-        var availW = MathF.Max(40f, width - margin * 2f);
-        var availH = MathF.Max(40f, height - margin * 2f - tableReserve);
-        var screenW = MathF.Max(96f, MathF.Min(availW / 1.335f, availH / 0.925f));
-        var screenH = screenW * 0.75f;
-        var sideBezel = screenW * 0.055f;
-        var topBezel = screenW * 0.06f;
-        var bottomBezel = screenW * 0.115f;
-        var panelW = screenW * 0.225f;
-        var totalW = screenW + sideBezel * 2f + panelW;
-        var totalH = screenH + topBezel + bottomBezel;
-        var left = (width - totalW) * 0.5f;
-        var top = margin + MathF.Max(0f, availH - totalH) * 0.5f;
-
-        var cabinet = new Rect(left, top, totalW, totalH);
-        var bezel = new Rect(left, top, screenW + sideBezel * 2f, totalH);
-        var glass = new Rect(left + sideBezel, top + topBezel, screenW, screenH);
-        var panel = new Rect(left + screenW + sideBezel * 2f, top, panelW, totalH);
-
-        var plateInsetX = panelW * 0.075f;
-        var plateInsetY = totalH * 0.035f;
-        var plate = new Rect(panel.X + plateInsetX, panel.Y + plateInsetY,
-            panelW - plateInsetX * 2f, totalH - plateInsetY * 2f);
-
-        var speaker = new Rect(plate.X + plate.Width * 0.12f, plate.Y + plate.Height * 0.04f,
-            plate.Width * 0.76f, plate.Height * 0.255f);
-
-        var channelR = panelW * 0.315f;
-        var channelC = new Vector2((float)(plate.X + plate.Width * 0.5f), (float)(plate.Y + plate.Height * 0.455f));
-        var volumeR = panelW * 0.215f;
-        var volumeC = new Vector2((float)(plate.X + plate.Width * 0.5f), (float)(plate.Y + plate.Height * 0.705f));
-        var powerR = panelW * 0.125f;
-        var powerC = new Vector2((float)(plate.X + plate.Width * 0.36f), (float)(plate.Y + plate.Height * 0.895f));
-        var ledC = new Vector2((float)(plate.X + plate.Width * 0.64f), (float)(plate.Y + plate.Height * 0.892f));
-        var ledR = panelW * 0.036f;
-
-        return new CrtLayout
-        {
-            Cabinet = cabinet,
-            Bezel = bezel,
-            Glass = glass,
-            Panel = panel,
-            PanelPlate = plate,
-            Speaker = speaker,
-            ChannelKnobCenter = channelC,
-            ChannelKnobRadius = channelR,
-            VolumeKnobCenter = volumeC,
-            VolumeKnobRadius = volumeR,
-            PowerCenter = powerC,
-            PowerRadius = powerR,
-            LedCenter = ledC,
-            LedRadius = ledR,
-            GlassRadius = screenW * 0.05f,
-            Scale = screenW / 560f
-        };
-    }
-
     public static bool HitTestCloseButton(float vx, float vy) =>
         CloseButtonRect.Contains(new Point(vx, vy));
 
-    public static bool HitTestScrubber(float vx, float vy) =>
-        ScrubberHitRect.Contains(new Point(vx, vy));
+    public static bool HitTestScrubber(float vx, float vy, float virtualHeight) =>
+        GetScrubberHitRect(virtualHeight).Contains(new Point(vx, vy));
 
     public CrtCreditHit? HitTestCredits(float virtualX, float virtualY, float creditsOffset)
     {
@@ -337,6 +257,8 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
     private int _mapW;
     private int _mapH;
     private float _mapDpi;
+    private float _virtualH = DefaultVirtualHeight;
+    private float _contentVH;
     private CanvasBitmap? _logoBitmap;
 
     private bool _fontResolved;
@@ -353,17 +275,6 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
     private CanvasTextFormat? _fmtDvdTitle;
     private CanvasTextFormat? _fmtDvdBadge;
     private bool _formatsReady;
-
-    private CanvasLinearGradientBrush? _glassEdgeTop;
-    private CanvasLinearGradientBrush? _glassEdgeBottom;
-    private CanvasLinearGradientBrush? _glassEdgeLeft;
-    private CanvasLinearGradientBrush? _glassEdgeRight;
-    private CanvasGeometry? _glassGeometry;
-    private Rect _glassDipRect;
-    private float _glassRadiusDip;
-    private bool _layoutResourcesReady;
-    private CrtLayout _layout;
-    private float _layoutDpi;
 
     public void ResetDeviceResources()
     {
@@ -389,9 +300,9 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
         _mapW = 0;
         _mapH = 0;
         _mapDpi = 0f;
-        _glassGeometry?.Dispose();
-        _glassGeometry = null;
-        DisposeLayoutResources();
+        _contentVH = 0f;
+        _virtualH = DefaultVirtualHeight;
+        DisposeScreenResources();
         DisposeTextFormats();
         ClearContentLayouts();
     }
@@ -699,18 +610,14 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
         if (width <= 1f || height <= 1f) return;
 
         var dpiScale = canvas.Dpi <= 0 ? 1f : (float)(canvas.Dpi / 96.0);
-        var layout = ComputeLayout(width, height);
         _canvasW = width;
         _canvasH = height;
 
-        var left = (int)MathF.Round((float)layout.Glass.X * dpiScale);
-        var top = (int)MathF.Round((float)layout.Glass.Y * dpiScale);
-        var w = Math.Max(16, (int)MathF.Round((float)layout.Glass.Width * dpiScale));
-        var h = Math.Max(12, (int)MathF.Round((float)layout.Glass.Height * dpiScale));
-        _glassDipRect = new Rect(left / dpiScale, top / dpiScale, w / dpiScale, h / dpiScale);
-        _glassRadiusDip = layout.GlassRadius;
+        var w = Math.Max(16, (int)MathF.Round(width * dpiScale));
+        var h = Math.Max(12, (int)MathF.Round(height * dpiScale));
+        _virtualH = VirtualHeightFor(w, h);
 
-        EnsureLayoutResources(canvas, layout, dpiScale);
+        EnsureScreenResources(canvas, width, height);
         EnsureTargets(canvas, w, h);
         if (_postEffect == null || _contentTarget == null || _signalTarget == null || _warpTarget == null || _postTarget == null)
             return;
@@ -720,26 +627,25 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
 
         var effectTime = st.MotionEnabled ? (float)(st.TimeSeconds % 36000.0) : 0f;
 
-        DrawRoom(ds, st, layout, dpiScale, effectTime);
-        DrawCabinetBody(ds, st, layout, dpiScale, effectTime);
+        ds.Clear(ScreenBlack);
 
         if (st.PowerOffProgress < 1f && st.PowerOnProgress > 0f)
         {
-            DrawSpill(ds, st, layout, dpiScale, effectTime);
-            DrawFilmGrain(ds);
-            BuildPostFrame(canvas, st, layout, dpiScale, effectTime);
-            DrawScreen(ds, st, layout, dpiScale, effectTime);
+            BuildPostFrame(canvas, st, effectTime);
+            DrawScreen(ds, st);
         }
 
-        DrawGlassOverlay(ds, st, layout, dpiScale, effectTime);
-        DrawCabinetControls(ds, st, layout, dpiScale, effectTime);
-        DrawRoomVignette(ds, layout);
+        DrawGlassOverlay(ds);
     }
 
     private void EnsureTargets(ICanvasResourceCreator creator, int w, int h)
     {
-        if (_contentTarget == null)
-            _contentTarget = new CanvasRenderTarget(creator, VirtualWidth, VirtualHeight, 96f);
+        if (_contentTarget == null || MathF.Abs(_contentVH - _virtualH) > 0.5f)
+        {
+            _contentTarget?.Dispose();
+            _contentTarget = new CanvasRenderTarget(creator, VirtualWidth, _virtualH, 96f);
+            _contentVH = _virtualH;
+        }
 
         if (_signalTarget == null || _targetW != w || _targetH != h)
         {
@@ -766,7 +672,7 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
         };
     }
 
-    private void BuildPostFrame(ICanvasResourceCreator creator, CrtDrawState st, CrtLayout layout, float dpiScale, float t)
+    private void BuildPostFrame(ICanvasResourceCreator creator, CrtDrawState st, float t)
     {
         var pxW = _targetW;
         var pxH = _targetH;
@@ -792,13 +698,13 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
             if (st.Mode == CrtScreenMode.Intro && e < 0.8f)
                 rollPx = (1f - e / 0.8f) * pxH * 0.11f * MathF.Sin(e * 44f);
             else if (st.GlitchIntensity > 0f)
-                rollPx = pxH * 0.20f * MathF.Sin(t * 27f + st.GlitchSeed) * st.GlitchIntensity;
+                rollPx = pxH * 0.05f * MathF.Sin(t * 27f + st.GlitchSeed) * st.GlitchIntensity;
         }
 
         using (var ss = _signalTarget!.CreateDrawingSession())
         {
             ss.Clear(opaque ? Colors.Black : Colors.Transparent);
-            var src = new Rect(0, 0, VirtualWidth, VirtualHeight);
+            var src = new Rect(0, 0, VirtualWidth, _virtualH);
             ss.DrawImage(_contentTarget, new Rect(0, rollPx, pxW, pxH), src, 1f, CanvasImageInterpolation.NearestNeighbor);
             if (MathF.Abs(rollPx) > 0.5f)
             {
@@ -812,10 +718,10 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
         float jitterPx = 0f, weaveX = 0f, weaveY = 0f, tearAmp = 0f;
         if (st.MotionEnabled)
         {
-            jitterPx = 0.75f + st.GlitchIntensity * 4.5f;
+            jitterPx = 0.75f + st.GlitchIntensity * 1.8f;
             weaveX = (MathF.Sin(t * 2.7f) * 0.30f + MathF.Sin(t * 6.1f + 1.3f) * 0.14f) * 0.6f;
             weaveY = MathF.Sin(t * 1.1f) * 0.4f + MathF.Sin(t * 3.3f + 0.7f) * 0.15f;
-            tearAmp = 0.8f + st.GlitchIntensity * 16f;
+            tearAmp = 0.8f + st.GlitchIntensity * 6.5f;
             if (st.Mode == CrtScreenMode.Intro && e < 0.55f)
             {
                 jitterPx += (1f - e / 0.55f) * 3.5f;
@@ -848,8 +754,8 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
             tearStrength = st.Mode == CrtScreenMode.NoSignal ? 0.30f : 0.16f;
             if (st.GlitchIntensity > 0f)
             {
-                snowOver = MathF.Max(snowOver, st.GlitchIntensity * 0.42f);
-                tearStrength = MathF.Max(tearStrength, st.GlitchIntensity);
+                snowOver = MathF.Max(snowOver, st.GlitchIntensity * 0.2f);
+                tearStrength = MathF.Max(tearStrength, st.GlitchIntensity * 0.6f);
                 tearY = st.TearY;
             }
             if (st.Mode == CrtScreenMode.Dvd)
@@ -861,20 +767,20 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
         {
             flicker = 1f + 0.011f * MathF.Sin(t * 41.3f) + 0.009f * (Hash01(t * 13.7f) - 0.5f) * 2f;
             if (st.GlitchIntensity > 0f)
-                flicker += 0.06f * st.GlitchIntensity * MathF.Sin(t * 93f);
+                flicker += 0.025f * st.GlitchIntensity * MathF.Sin(t * 93f);
         }
 
-        var brightness = 1.12f;
-        var scanline = 0.27f;
+        var brightness = 1.24f;
+        var scanline = 0.23f;
         var mask = 0.17f;
-        var vignette = 0.55f;
+        var vignette = 0.30f;
         var cornerRadius = 12f;
 
         _postEffect!.Sources[0] = _warpTarget;
         _postEffect.ConstantBuffer = new CrtScreenEffect(
             new float2(0f, 0f),
             new float2(pxW, pxH),
-            new float2(VirtualWidth, VirtualHeight),
+            new float2(VirtualWidth, _virtualH),
             t,
             flicker,
             snowUnder,
@@ -999,11 +905,11 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
 
         var barW = VirtualWidth / IntroBarColors.Length;
         for (var i = 0; i < IntroBarColors.Length; i++)
-            ds.FillRectangle(i * barW, 0, barW + 1f, VirtualHeight, IntroBarColors[i]);
+            ds.FillRectangle(i * barW, 0, barW + 1f, _virtualH, IntroBarColors[i]);
 
-        ds.FillRectangle(0, VirtualHeight - 52f, VirtualWidth, 52f, ScreenBlack);
+        ds.FillRectangle(0, _virtualH - 52f, VirtualWidth, 52f, ScreenBlack);
         ds.DrawText("AV-1", 16f, 14f, Cream, _fmtLeft24!);
-        ds.DrawText("COLOR", new Rect(0, VirtualHeight - 40f, VirtualWidth, 32f), Amber, _fmtCenter12!);
+        ds.DrawText("COLOR", new Rect(0, _virtualH - 40f, VirtualWidth, 32f), Amber, _fmtCenter12!);
     }
 
     private void DrawOsdTag(CanvasDrawingSession ds, string text, float x, float y)
@@ -1023,7 +929,7 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
         foreach (var item in _creditTexts)
         {
             var screenY = offset + item.Top;
-            if (screenY + item.Height < -6f || screenY > VirtualHeight + 6f) continue;
+            if (screenY + item.Height < -6f || screenY > _virtualH + 6f) continue;
             var alpha = EdgeFade(screenY, item.Height);
             ds.DrawTextLayout(item.Layout, item.X, MathF.Round(screenY), WithAlpha(item.Color, alpha));
         }
@@ -1031,15 +937,15 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
         foreach (var item in _creditNames)
         {
             var screenY = offset + item.Top;
-            if (screenY + item.Height < -6f || screenY > VirtualHeight + 6f) continue;
+            if (screenY + item.Height < -6f || screenY > _virtualH + 6f) continue;
 
-            var focusY = VirtualHeight * 0.5f;
-            var falloff = MathF.Max(VirtualHeight * 0.30f, 64f);
+            var focusY = _virtualH * 0.5f;
+            var falloff = MathF.Max(_virtualH * 0.30f, 64f);
             var centerY = screenY + item.Height * 0.5f;
             var prox = Math.Clamp(1f - MathF.Abs(centerY - focusY) / falloff, 0f, 1f);
             var hovered = st.HoveredCreditIndex == item.Index;
 
-            var alpha = hovered ? 1f : 0.28f + 0.72f * prox;
+            var alpha = hovered ? 1f : 0.42f + 0.58f * prox;
             var color = hovered ? Amber : Cream;
             alpha *= EdgeFade(screenY, item.Height);
 
@@ -1056,7 +962,7 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
 
         // Epilogue logo
         var logoY = offset + _logoTop;
-        if (_logoBitmap != null && logoY + 48f > -6f && logoY < VirtualHeight + 6f)
+        if (_logoBitmap != null && logoY + 48f > -6f && logoY < _virtualH + 6f)
         {
             var logoRect = new Rect(VirtualWidth * 0.5f - 24f, MathF.Round(logoY), 48f, 48f);
             var logoAlpha = EdgeFade(logoY, 48f);
@@ -1076,8 +982,8 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
         var fade = 1f;
         const float margin = 24f;
         if (top < margin) fade *= Math.Clamp((top + height) / margin, 0f, 1f);
-        if (top + height > VirtualHeight - margin)
-            fade *= Math.Clamp((VirtualHeight - top) / margin, 0f, 1f);
+        if (top + height > _virtualH - margin)
+            fade *= Math.Clamp((_virtualH - top) / margin, 0f, 1f);
         return Math.Clamp(fade, 0f, 1f);
     }
 
@@ -1122,9 +1028,9 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
     private void DrawTransport(CanvasDrawingSession ds, ICanvasResourceCreator rc, CrtDrawState st)
     {
         var progress = Math.Clamp(st.ScrubProgress, 0f, 1f);
-        var bar = ScrubberBarRect;
+        var bar = GetScrubberBarRect(_virtualH);
 
-        ds.DrawText(st.TimeText, 16f, VirtualHeight - 46f, Color.FromArgb(190, 255, 204, 102), _fmtLeft12!);
+        ds.DrawText(st.TimeText, 16f, _virtualH - 46f, Color.FromArgb(190, 255, 204, 102), _fmtLeft12!);
 
         ds.FillRectangle(bar, Color.FromArgb(150, 0, 0, 0));
         ds.DrawRectangle(bar, Color.FromArgb(140, 255, 176, 0), 1f);
@@ -1162,7 +1068,7 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
         }
         var titleH = 20f;
         var boxH = 12f + titleH + (bodyH > 0f ? 8f + bodyH : 0f) + 10f;
-        var box = new Rect((VirtualWidth - maxW) * 0.5f, VirtualHeight - 62f - boxH, maxW, boxH);
+        var box = new Rect((VirtualWidth - maxW) * 0.5f, _virtualH - 62f - boxH, maxW, boxH);
 
         ds.FillRectangle(box, Color.FromArgb(232, 0, 0, 0));
         ds.DrawRectangle(box, Color.FromArgb(200, 255, 176, 0), 2f);
@@ -1186,7 +1092,7 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
         _fmtRight12.WordWrapping = CanvasWordWrapping.NoWrap;
         _fmtRight12.TrimmingGranularity = CanvasTextTrimmingGranularity.Character;
         _fmtRight12.TrimmingSign = CanvasTrimmingSign.Ellipsis;
-        ds.DrawText(st.ControlsHint, new Rect(110f, VirtualHeight - 46f, VirtualWidth - 126f, 18f),
+        ds.DrawText(st.ControlsHint, new Rect(110f, _virtualH - 46f, VirtualWidth - 126f, 18f),
             Color.FromArgb(150, 255, 204, 102), _fmtRight12);
         _fmtRight12.WordWrapping = prevWrap;
         _fmtRight12.TrimmingGranularity = prevTrim;
@@ -1198,16 +1104,17 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
         var titleAlpha = st.NoSignalBlinkOn ? 1f : 0.32f;
         const float titleSize = 36f;
         var titleW = MeasureWidth(rc, st.NoSignalTitle, titleSize);
-        var titleRect = new Rect((VirtualWidth - MathF.Min(430f, titleW + 34f)) * 0.5f, 150f,
+        var titleTop = _virtualH * 0.4557f - 25f;
+        var titleRect = new Rect((VirtualWidth - MathF.Min(430f, titleW + 34f)) * 0.5f, titleTop,
             MathF.Min(430f, titleW + 34f), 50f);
         ds.FillRectangle(titleRect, Color.FromArgb((byte)(titleAlpha * 210f), 0, 0, 0));
         ds.DrawRectangle(titleRect, Color.FromArgb((byte)(titleAlpha * 120f), 255, 176, 0), 1f);
-        ds.DrawText(st.NoSignalTitle, new Rect(0, 156f, VirtualWidth, 54f), WithAlpha(Cream, titleAlpha), _fmtCenter36!);
+        ds.DrawText(st.NoSignalTitle, new Rect(0, titleTop + 6f, VirtualWidth, 54f), WithAlpha(Cream, titleAlpha), _fmtCenter36!);
 
         if (st.NoSignalUnlockVisible && !string.IsNullOrWhiteSpace(st.NoSignalUnlockText))
         {
             var (layout, height) = CreateLayout(rc, st.NoSignalUnlockText, 12f, 360f, CanvasWordWrapping.Wrap);
-            var y = 214f;
+            var y = _virtualH * 0.5573f;
             ds.FillRectangle(new Rect(60f, y - 6f, VirtualWidth - 120f, height + 12f), Color.FromArgb(185, 0, 0, 0));
             ds.DrawTextLayout(layout, (VirtualWidth - 360f) * 0.5f, y, Amber);
             layout.Dispose();
@@ -1217,7 +1124,7 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
         {
             var w = MathF.Min(VirtualWidth - 24f, MeasureWidth(rc, st.ExitHint, 12f) + 22f);
             var x = (VirtualWidth - w) * 0.5f;
-            var y = VirtualHeight - 38f;
+            var y = _virtualH - 38f;
             ds.FillRectangle(new Rect(x, y - 4f, w, 24f), Color.FromArgb(170, 0, 0, 0));
             ds.DrawText(st.ExitHint, new Rect(0, y, VirtualWidth, 20f), Amber, _fmtCenter12!);
         }
@@ -1237,7 +1144,7 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
         if (st.DvdPerfectVisible)
         {
             var w = MeasureWidth(rc, st.DvdPerfectText, 24f) + 24f;
-            var r = new Rect((VirtualWidth - w) * 0.5f, VirtualHeight * 0.5f - 22f, w, 36f);
+            var r = new Rect((VirtualWidth - w) * 0.5f, _virtualH * 0.5f - 22f, w, 36f);
             ds.FillRectangle(r, Color.FromArgb(210, 0, 0, 0));
             ds.DrawRectangle(r, Color.FromArgb(200, 255, 176, 0), 1f);
             ds.DrawText(st.DvdPerfectText, new Rect(0, r.Y + 6f, VirtualWidth, 30f), Amber, _fmtCenter24!);
@@ -1247,7 +1154,7 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
         {
             var w = MathF.Min(VirtualWidth - 24f, MeasureWidth(rc, st.ExitHint, 12f) + 22f);
             var bx = (VirtualWidth - w) * 0.5f;
-            var by = VirtualHeight - 38f;
+            var by = _virtualH - 38f;
             ds.FillRectangle(new Rect(bx, by - 4f, w, 24f), Color.FromArgb(170, 0, 0, 0));
             ds.DrawText(st.ExitHint, new Rect(0, by, VirtualWidth, 20f), Amber, _fmtCenter12!);
         }

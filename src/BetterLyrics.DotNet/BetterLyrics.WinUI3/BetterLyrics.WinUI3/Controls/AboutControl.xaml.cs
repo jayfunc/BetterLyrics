@@ -23,7 +23,6 @@ using System.ComponentModel;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using System.Numerics;
 using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
@@ -120,7 +119,6 @@ public sealed partial class AboutControl : BaseUserControl
     private DateTime _closeStartedAt;
 
     private double _creditsOffset;
-    private bool _isCreditsHovered;
     private bool _creditsInitialized;
     private double _creditsStartOffset;
     private double _creditsEndOffset;
@@ -168,12 +166,6 @@ public sealed partial class AboutControl : BaseUserControl
     private DateTime _dvdLastCornerHit;
 
     private CrtControlHover _hoverControl = CrtControlHover.None;
-    private bool _powerPressed;
-    private int _currentChannel;
-    private double _channelKnobAngle = ChannelAngleFor(0);
-    private double _channelKnobTarget = ChannelAngleFor(0);
-    private double _volumeKnobAngle = VolumeAngleFor(1);
-    private double _volumeKnobTarget = VolumeAngleFor(1);
     private int _hoveredCreditIndex = -1;
 
     private string _contributorsHeader = "";
@@ -253,6 +245,7 @@ public sealed partial class AboutControl : BaseUserControl
     {
         CrtCanvas.IsTabStop = true;
         CrtCanvas.UseSystemFocusVisuals = false;
+        CrtCanvas.LostFocus += CrtCanvas_LostFocus;
 
         _longPressTimer.Tick += LongPressTimer_Tick;
         _clockTimer.Tick += ClockTimer_Tick;
@@ -266,6 +259,20 @@ public sealed partial class AboutControl : BaseUserControl
         PlayCreditsButton.PointerExited += PlayCreditsButton_PointerReleased;
 
         ApplyCreditsLocalization();
+    }
+
+    private void CrtCanvas_LostFocus(object sender, RoutedEventArgs e)
+    {
+        if (CrtOverlay.Visibility != Visibility.Visible || _closing) return;
+
+        // Pointer taps on the canvas hand keyboard focus to the page's ScrollViewer;
+        // pull it straight back so the credits shortcuts keep working.
+        DispatcherQueue?.TryEnqueue(() =>
+        {
+            if (CrtOverlay.Visibility != Visibility.Visible || _closing) return;
+            if (!ReferenceEquals(FocusManager.GetFocusedElement(XamlRoot), CrtCanvas))
+                CrtCanvas.Focus(FocusState.Programmatic);
+        });
     }
 
     protected override void BindGeneratedControls()
@@ -399,7 +406,7 @@ public sealed partial class AboutControl : BaseUserControl
         var now = DateTime.UtcNow;
         _motionEnabled = ResolveMotionEnabled();
         _creditsInitialized = false;
-        _creditsOffset = CrtCreditsRenderer.VirtualHeight;
+        _creditsOffset = CurrentVirtualHeight();
 
         _closing = false;
         _isPaused = false;
@@ -413,7 +420,6 @@ public sealed partial class AboutControl : BaseUserControl
         _reachedEndAt = default;
         _hoveredCreditIndex = -1;
         _hoverControl = CrtControlHover.None;
-        _powerPressed = false;
         _noSignalBlinkOn = true;
         _leftHoldFired = false;
         _rightHoldFired = false;
@@ -439,11 +445,6 @@ public sealed partial class AboutControl : BaseUserControl
         _lastRenderTime = now;
         _overlayState = _motionEnabled ? CreditsOverlayState.Intro : CreditsOverlayState.Rolling;
         _nextRandomGlitchAt = now.AddSeconds(Random.Shared.Next(12, 24));
-        _currentChannel = 0;
-        _channelKnobTarget = ChannelAngleFor(0);
-        _channelKnobAngle = ChannelAngleFor(0);
-        _volumeKnobTarget = VolumeAngleFor(_speedMultiplier);
-        _volumeKnobAngle = VolumeAngleFor(_speedMultiplier);
 
         _seasonalGreeting = ComputeSeasonalGreeting();
         UpdateNowPlayingOsd(flash: false);
@@ -600,16 +601,18 @@ public sealed partial class AboutControl : BaseUserControl
             UpdateTransport();
         }
 
-        UpdateKnobAnimations(dt);
         UpdateDvdScreensaver(now, dt);
         UpdateWhineState();
         PopulateCrtState(now);
         CrtCanvas.Invalidate();
     }
 
+    private float CurrentVirtualHeight() =>
+        CrtCreditsRenderer.VirtualHeightFor((float)CrtCanvas.ActualWidth, (float)CrtCanvas.ActualHeight);
+
     private void GetScrollBounds(out double startOffset, out double endOffset)
     {
-        var containerHeight = (double)CrtCreditsRenderer.VirtualHeight;
+        var containerHeight = (double)CurrentVirtualHeight();
         startOffset = containerHeight;
         var panelHeight = (double)_crtRenderer.ContentHeight;
         if (panelHeight <= 0)
@@ -629,6 +632,12 @@ public sealed partial class AboutControl : BaseUserControl
     {
         if (_isScrubbing) return;
 
+        if (_isPaused)
+        {
+            if (_creditsOffset > endOffset + 0.5) _reachedEndAt = default;
+            return;
+        }
+
         if (_isRewinding)
         {
             _reachedEndAt = default;
@@ -640,13 +649,6 @@ public sealed partial class AboutControl : BaseUserControl
                 _rewindSource = CreditsRewindSource.None;
                 UpdateOsdSpeedUi();
             }
-            return;
-        }
-
-        var paused = _isPaused || _isCreditsHovered;
-        if (paused)
-        {
-            if (_creditsOffset > endOffset + 0.5) _reachedEndAt = default;
             return;
         }
 
@@ -721,29 +723,12 @@ public sealed partial class AboutControl : BaseUserControl
         UpdateOsdSpeedUi();
     }
 
-    // -------------------- Knobs & channels --------------------
-
-    private static double ChannelAngleFor(int channel) => -135 + Math.Clamp(channel, 0, 3) * 90;
-
-    private static double VolumeAngleFor(double multiplier) => multiplier switch
-    {
-        0.5 => -90,
-        1 => 0,
-        2 => 60,
-        _ => 120
-    };
-
-    private void UpdateKnobAnimations(double dt)
-    {
-        var factor = 1.0 - Math.Exp(-dt * 12.0);
-        _channelKnobAngle += (_channelKnobTarget - _channelKnobAngle) * factor;
-        _volumeKnobAngle += (_volumeKnobTarget - _volumeKnobAngle) * factor;
-    }
+    // -------------------- Chapters --------------------
 
     private double[] GetChapterOffsets()
     {
         if (_crtRenderer.ContentHeight <= 0) return [];
-        var containerHeight = (double)CrtCreditsRenderer.VirtualHeight;
+        var containerHeight = (double)CurrentVirtualHeight();
         var anchor = containerHeight * 0.2;
         var start = _creditsStartOffset;
         var end = _creditsEndOffset;
@@ -765,13 +750,10 @@ public sealed partial class AboutControl : BaseUserControl
         if (offsets.Length == 0) return;
 
         index = Math.Clamp(index, 0, offsets.Length - 1);
-        _currentChannel = index;
-        _channelKnobTarget = ChannelAngleFor(index);
         _creditsOffset = Math.Clamp(offsets[index], _creditsEndOffset, _creditsStartOffset);
         _reachedEndAt = default;
         _isRewinding = false;
         _rewindSource = CreditsRewindSource.None;
-        _isPaused = false;
 
         _chapterOsdText = $"CH {index + 1}";
         _chapterOsdUntil = DateTime.UtcNow.AddMilliseconds(1200);
@@ -793,29 +775,6 @@ public sealed partial class AboutControl : BaseUserControl
         }
 
         ApplyChapter(Math.Clamp(current + delta, 0, offsets.Length - 1));
-    }
-
-    private void StepChannel()
-    {
-        if (_overlayState != CreditsOverlayState.Rolling || !_creditsInitialized || _closing) return;
-        var count = GetChapterOffsets().Length;
-        if (count == 0) return;
-        ApplyChapter((_currentChannel + 1) % count);
-    }
-
-    private void CycleSpeedFromKnob()
-    {
-        if (_overlayState != CreditsOverlayState.Rolling || _closing) return;
-        _speedMultiplier = _speedMultiplier switch
-        {
-            < 1 => 1,
-            < 2 => 2,
-            < 4 => 4,
-            _ => 0.5
-        };
-        _isPaused = false;
-        _volumeKnobTarget = VolumeAngleFor(_speedMultiplier);
-        UpdateOsdSpeedUi();
     }
 
     // -------------------- Input: keyboard, wheel, scrubber, shake --------------------
@@ -870,8 +829,6 @@ public sealed partial class AboutControl : BaseUserControl
                     _speedMultiplier = _speedMultiplier >= 4 ? 4 :
                         _speedMultiplier >= 2 ? 4 :
                         _speedMultiplier >= 1 ? 2 : 1;
-                    _isPaused = false;
-                    _volumeKnobTarget = VolumeAngleFor(_speedMultiplier);
                     UpdateOsdSpeedUi();
                 }
                 e.Handled = true;
@@ -882,8 +839,6 @@ public sealed partial class AboutControl : BaseUserControl
                     _speedMultiplier = _speedMultiplier <= 0.5 ? 0.5 :
                         _speedMultiplier <= 1 ? 0.5 :
                         _speedMultiplier <= 2 ? 1 : 2;
-                    _isPaused = false;
-                    _volumeKnobTarget = VolumeAngleFor(_speedMultiplier);
                     UpdateOsdSpeedUi();
                 }
                 e.Handled = true;
@@ -957,7 +912,6 @@ public sealed partial class AboutControl : BaseUserControl
         _leftHoldTimer.Stop();
         if (_overlayState != CreditsOverlayState.Rolling) return;
         _leftHoldFired = true;
-        _isPaused = false;
         _isRewinding = true;
         _rewindSource = CreditsRewindSource.HoldLeft;
         _reachedEndAt = default;
@@ -969,7 +923,6 @@ public sealed partial class AboutControl : BaseUserControl
         _rightHoldTimer.Stop();
         if (_overlayState != CreditsOverlayState.Rolling) return;
         _rightHoldFired = true;
-        _isPaused = false;
         _isFastForwardHeld = true;
         UpdateOsdSpeedUi();
     }
@@ -985,7 +938,6 @@ public sealed partial class AboutControl : BaseUserControl
         }
         else
         {
-            _isPaused = false;
             _isRewinding = true;
             _rewindSource = CreditsRewindSource.RKey;
             _reachedEndAt = default;
@@ -997,33 +949,21 @@ public sealed partial class AboutControl : BaseUserControl
 
     private bool TryMapToVirtual(Point canvasPoint, out Point virtualPoint)
     {
-        var layout = CrtCreditsRenderer.ComputeLayout((float)CrtCanvas.ActualWidth, (float)CrtCanvas.ActualHeight);
-        var g = layout.Glass;
-        if (canvasPoint.X < g.X || canvasPoint.X > g.Right || canvasPoint.Y < g.Y || canvasPoint.Y > g.Bottom)
+        var width = CrtCanvas.ActualWidth;
+        var height = CrtCanvas.ActualHeight;
+        if (width <= 1 || height <= 1)
         {
             virtualPoint = default;
             return false;
         }
 
-        virtualPoint = new Point(
-            (canvasPoint.X - g.X) / g.Width * CrtCreditsRenderer.VirtualWidth,
-            (canvasPoint.Y - g.Y) / g.Height * CrtCreditsRenderer.VirtualHeight);
+        var scale = CrtCreditsRenderer.VirtualWidth / width;
+        virtualPoint = new Point(canvasPoint.X * scale, canvasPoint.Y * scale);
         return true;
-    }
-
-    private static double Distance(Point p, Vector2 v)
-    {
-        var dx = p.X - v.X;
-        var dy = p.Y - v.Y;
-        return Math.Sqrt(dx * dx + dy * dy);
     }
 
     private CrtControlHover HitTestControls(Point p)
     {
-        var layout = CrtCreditsRenderer.ComputeLayout((float)CrtCanvas.ActualWidth, (float)CrtCanvas.ActualHeight);
-        if (Distance(p, layout.ChannelKnobCenter) <= layout.ChannelKnobRadius * 1.12) return CrtControlHover.ChannelKnob;
-        if (Distance(p, layout.VolumeKnobCenter) <= layout.VolumeKnobRadius * 1.16) return CrtControlHover.VolumeKnob;
-        if (Distance(p, layout.PowerCenter) <= layout.PowerRadius * 1.35) return CrtControlHover.PowerButton;
         if (_overlayState == CreditsOverlayState.Rolling && TryMapToVirtual(p, out var vp) &&
             CrtCreditsRenderer.HitTestCloseButton((float)vp.X, (float)vp.Y))
             return CrtControlHover.CloseButton;
@@ -1042,15 +982,15 @@ public sealed partial class AboutControl : BaseUserControl
 
             var overGlass = TryMapToVirtual(p, out var vp);
             var overScrubber = overGlass && _overlayState == CreditsOverlayState.Rolling &&
-                               CrtCreditsRenderer.HitTestScrubber((float)vp.X, (float)vp.Y);
+                               CrtCreditsRenderer.HitTestScrubber((float)vp.X, (float)vp.Y, CurrentVirtualHeight());
             var overClose = _hoverControl == CrtControlHover.CloseButton;
 
             _isScrubberHovered = overScrubber;
 
             if (_overlayState == CreditsOverlayState.Rolling)
             {
-                _isCreditsHovered = overGlass && !overScrubber && !overClose;
-                if (_isCreditsHovered)
+                var overCredits = overGlass && !overScrubber && !overClose;
+                if (overCredits)
                 {
                     var hit = _crtRenderer.HitTestCredits((float)vp.X, (float)vp.Y, (float)_creditsOffset);
                     _hoveredCreditIndex = hit?.NameIndex ?? -1;
@@ -1065,7 +1005,6 @@ public sealed partial class AboutControl : BaseUserControl
             }
             else
             {
-                _isCreditsHovered = false;
                 _hoveredCreditIndex = -1;
                 if (_isScrubbing)
                 {
@@ -1110,28 +1049,14 @@ public sealed partial class AboutControl : BaseUserControl
         var control = HitTestControls(p);
         switch (control)
         {
-            case CrtControlHover.ChannelKnob:
-                _hoverControl = control;
-                StepChannel();
-                e.Handled = true;
-                return;
-            case CrtControlHover.VolumeKnob:
-                _hoverControl = control;
-                CycleSpeedFromKnob();
-                e.Handled = true;
-                return;
-            case CrtControlHover.PowerButton:
-                _powerPressed = true;
-                e.Handled = true;
-                CloseCredits();
-                return;
             case CrtControlHover.CloseButton:
                 e.Handled = true;
                 CloseCredits();
                 return;
         }
 
-        if (TryMapToVirtual(p, out var vp) && CrtCreditsRenderer.HitTestScrubber((float)vp.X, (float)vp.Y))
+        if (TryMapToVirtual(p, out var vp) &&
+            CrtCreditsRenderer.HitTestScrubber((float)vp.X, (float)vp.Y, CurrentVirtualHeight()))
         {
             _isScrubbing = true;
             _isRewinding = false;
@@ -1166,7 +1091,6 @@ public sealed partial class AboutControl : BaseUserControl
         if (_isScrubbing) return;
         _hoverControl = CrtControlHover.None;
         _hoveredCreditIndex = -1;
-        _isCreditsHovered = false;
         _isScrubberHovered = false;
     }
 
@@ -1194,8 +1118,6 @@ public sealed partial class AboutControl : BaseUserControl
         if (_overlayState != CreditsOverlayState.Rolling || _closing) return;
         if (!TryMapToVirtual(e.GetPosition(CrtCanvas), out _)) return;
         _speedMultiplier = _speedMultiplier >= 2 ? 1 : 2;
-        _isPaused = false;
-        _volumeKnobTarget = VolumeAngleFor(_speedMultiplier);
         UpdateOsdSpeedUi();
         e.Handled = true;
     }
@@ -1213,7 +1135,7 @@ public sealed partial class AboutControl : BaseUserControl
 
         if (_overlayState != CreditsOverlayState.Rolling) return;
 
-        if (_infoCardVisible)
+        if (_infoCardVisible && DateTime.UtcNow < _infoCardUntil)
         {
             _infoCardVisible = false;
             _infoCardUntil = default;
@@ -1223,7 +1145,7 @@ public sealed partial class AboutControl : BaseUserControl
 
         if (!TryMapToVirtual(e.GetPosition(CrtCanvas), out var vp)) return;
         if (CrtCreditsRenderer.HitTestCloseButton((float)vp.X, (float)vp.Y)) return;
-        if (CrtCreditsRenderer.HitTestScrubber((float)vp.X, (float)vp.Y)) return;
+        if (CrtCreditsRenderer.HitTestScrubber((float)vp.X, (float)vp.Y, CurrentVirtualHeight())) return;
 
         var hit = _crtRenderer.HitTestCredits((float)vp.X, (float)vp.Y, (float)_creditsOffset);
         if (hit is not { } h) return;
@@ -1243,7 +1165,7 @@ public sealed partial class AboutControl : BaseUserControl
     private void SeekFromScrubberPointer(Point virtualPoint)
     {
         if (!_creditsInitialized) return;
-        var bar = CrtCreditsRenderer.ScrubberBarRect;
+        var bar = CrtCreditsRenderer.GetScrubberBarRect(CurrentVirtualHeight());
         var ratio = Math.Clamp((virtualPoint.X - bar.X) / bar.Width, 0.0, 1.0);
         _creditsOffset = _creditsStartOffset - ratio * (_creditsStartOffset - _creditsEndOffset);
         _reachedEndAt = default;
@@ -1259,7 +1181,7 @@ public sealed partial class AboutControl : BaseUserControl
         if (Random.Shared.NextDouble() < 0.35)
             ShowGlitch(TimeSpan.FromMilliseconds(Random.Shared.Next(90, 190)), 0.5f);
         else
-            ShowGlitch(TimeSpan.FromMilliseconds(Random.Shared.Next(320, 760)), 1f);
+            ShowGlitch(TimeSpan.FromMilliseconds(Random.Shared.Next(280, 560)), 1f);
     }
 
     private void ShowGlitch(TimeSpan duration, float depth)
@@ -1280,7 +1202,6 @@ public sealed partial class AboutControl : BaseUserControl
                          !_isPaused &&
                          !_isRewinding &&
                          !_isScrubbing &&
-                         !_isCreditsHovered &&
                          (_speedMultiplier >= 2 || _isFastForwardHeld);
 
         if (shouldPlay == _whineActive) return;
@@ -1308,8 +1229,8 @@ public sealed partial class AboutControl : BaseUserControl
     {
         if (_overlayState == CreditsOverlayState.NoSignal) return;
 
-        _osdPlayState = _isRewinding ? "REW"
-            : _isPaused ? "PAUSE"
+        _osdPlayState = _isPaused ? "PAUSE"
+            : _isRewinding ? "REW"
             : _isFastForwardHeld ? "FF"
             : _gsmtcService.CurrentIsPlaying ? "PLAY" : "PAUSE";
 
@@ -1460,7 +1381,7 @@ public sealed partial class AboutControl : BaseUserControl
         _dvdColorIndex = 0;
 
         _dvdX = Math.Max(0, (CrtCreditsRenderer.VirtualWidth - CrtCreditsRenderer.DvdLogoWidth) * 0.5);
-        _dvdY = Math.Max(0, (CrtCreditsRenderer.VirtualHeight - CrtCreditsRenderer.DvdLogoHeight) * 0.5);
+        _dvdY = Math.Max(0, (CurrentVirtualHeight() - CrtCreditsRenderer.DvdLogoHeight) * 0.5);
         _dvdVx = Random.Shared.Next(2) == 0 ? 88 : -88;
         _dvdVy = Random.Shared.Next(2) == 0 ? 70 : -70;
     }
@@ -1470,7 +1391,7 @@ public sealed partial class AboutControl : BaseUserControl
         if (!_dvdModeActive) return;
 
         var maxX = Math.Max(0, CrtCreditsRenderer.VirtualWidth - CrtCreditsRenderer.DvdLogoWidth);
-        var maxY = Math.Max(0, CrtCreditsRenderer.VirtualHeight - CrtCreditsRenderer.DvdLogoHeight);
+        var maxY = Math.Max(0, CurrentVirtualHeight() - CrtCreditsRenderer.DvdLogoHeight);
         if (maxX <= 0 || maxY <= 0) return;
 
         _dvdX += _dvdVx * dt;
@@ -1656,15 +1577,7 @@ public sealed partial class AboutControl : BaseUserControl
         s.DvdPerfectVisible = now < _dvdPerfectUntil;
         s.DvdPerfectText = _dvdPerfectText;
 
-        s.ChannelKnobAngle = (float)_channelKnobAngle;
-        s.VolumeKnobAngle = (float)_volumeKnobAngle;
         s.HoverControl = _hoverControl;
-        s.PowerDepressed = _closing && (_powerPressed || (_motionEnabled && (now - _closeStartedAt).TotalSeconds < 0.3));
-        s.LedGlow = _overlayState == CreditsOverlayState.Hidden
-            ? 0f
-            : _closing && _motionEnabled
-                ? (float)Math.Clamp(1.0 - (now - _closeStartedAt).TotalSeconds / CloseAnimationSeconds, 0.0, 1.0)
-                : 1f;
     }
 
     // -------------------- Existing About page handlers --------------------

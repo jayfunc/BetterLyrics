@@ -104,9 +104,9 @@ public readonly partial struct CrtScreenEffect(
         var positive = Hlsl.Max(q, new float2(0f, 0f));
         var sdf = Hlsl.Length(positive) + Hlsl.Min(Hlsl.Max(q.X, q.Y), 0f) - cornerRadius;
         var aperture = Hlsl.Saturate(1f - sdf / 1.25f);
-        var edge = Hlsl.Saturate(1f + sdf / 26f);
+        var edge = Hlsl.Saturate(1f + sdf / 16f);
         edge = edge * edge * (3f - 2f * edge);
-        rgb = rgb * Hlsl.Lerp(0.5f, 1f, edge);
+        rgb = rgb * Hlsl.Lerp(0.62f, 1f, edge);
 
         var vc = (uv - 0.5f) * new float2(1.02f, 1.08f);
         var vd = Hlsl.Sqrt(Hlsl.Dot(vc, vc)) * 1.35f;
