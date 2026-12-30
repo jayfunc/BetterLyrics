@@ -9,7 +9,6 @@ using Microsoft.Graphics.Canvas.UI.Xaml;
 using Microsoft.UI;
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using System.Numerics;
 using System.Threading.Tasks;
@@ -320,13 +319,14 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
 
         ResolveFont();
 
-        // The logo lives next to the app; loading by path keeps working packaged and unpackaged.
+        // In a packaged install the exe sits in a subfolder while Assets stays at the package root,
+        // so resolve the logo through ms-appx rather than AppContext.BaseDirectory.
         try
         {
             var logoFile = PackageHelper.IsDevPackage ? "Logo.Dev.png" : "Logo.png";
-            var logoPath = Path.Combine(AppContext.BaseDirectory, "Assets", "Logos", logoFile);
-            if (File.Exists(logoPath))
-                _logoBitmap = await CanvasBitmap.LoadAsync(creator, logoPath);
+            var file = await StorageFile.GetFileFromApplicationUriAsync(new Uri($"ms-appx:///Assets/Logos/{logoFile}"));
+            using var stream = await file.OpenReadAsync();
+            _logoBitmap = await CanvasBitmap.LoadAsync(creator, stream);
         }
         catch
         {
@@ -341,32 +341,6 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
 
         const string family = "Fusion Pixel 12px Prop zh-Hans";
         const string fileName = "FusionPixel12.ttf";
-        var source = Path.Combine(AppContext.BaseDirectory, "Assets", "Fonts", fileName);
-
-        // Copy the font into LocalFolder: ms-appdata resolves to a real path for Win2D both
-        // packaged and unpackaged, unlike GetFileFromApplicationUriAsync over ms-appx.
-        try
-        {
-            if (File.Exists(source))
-            {
-                var dir = Path.Combine(ApplicationData.Current.LocalFolder.Path, "Fonts");
-                Directory.CreateDirectory(dir);
-                var dest = Path.Combine(dir, fileName);
-                var sourceInfo = new FileInfo(source);
-                if (!File.Exists(dest) || new FileInfo(dest).Length != sourceInfo.Length)
-                    File.Copy(source, dest, true);
-
-                using var set = new CanvasFontSet(new Uri("ms-appdata:///local/Fonts/" + fileName));
-                if (set.Fonts.Count > 0)
-                {
-                    _pixelFamily = $"ms-appdata:///local/Fonts/{fileName}#{family}";
-                    return;
-                }
-            }
-        }
-        catch
-        {
-        }
 
         try
         {
