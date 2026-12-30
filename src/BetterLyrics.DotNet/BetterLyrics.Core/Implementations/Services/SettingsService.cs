@@ -58,6 +58,9 @@ public class SettingsService : ISettingsService
         AppSettings.MediaSourceProvidersInfo.CollectionChanged += AppSettings_CollectionChanged;
         AppSettings.MediaSourceProvidersInfo.ItemPropertyChanged += AppSettings_ItemPropertyChanged;
 
+        AppSettings.ArtistImageSearchProvidersInfo.CollectionChanged += AppSettings_CollectionChanged;
+        AppSettings.ArtistImageSearchProvidersInfo.ItemPropertyChanged += AppSettings_ItemPropertyChanged;
+
         AppSettings.LocalMediaFolders.CollectionChanged += AppSettings_CollectionChanged;
         AppSettings.LocalMediaFolders.ItemPropertyChanged += AppSettings_ItemPropertyChanged;
 
@@ -90,6 +93,7 @@ public class SettingsService : ISettingsService
             AppSettings.PluginsInfo.Count, AppSettings.AdvancedSettings.WriteDebugLogs);
 
         EnsureMediaSourceProvidersInfo();
+        EnsureArtistImageSearchProvidersInfo();
         EnsureStarredPlaylists();
         EnsureLayoutProfiles();
         EnsureLyricsWindowStatus();
@@ -175,6 +179,14 @@ public class SettingsService : ISettingsService
             // 为历史配置补齐字段纠正的默认规则（例如 Apple Music 的「歌手 — 专辑」拆分）
             x.EnsureFieldCorrectionRulesSeeded();
         }
+    }
+
+    private void EnsureArtistImageSearchProvidersInfo()
+    {
+        SyncProviderInfo(
+            AppSettings.ArtistImageSearchProvidersInfo,
+            p => p.Provider,
+            p => new ArtistImageSearchProviderInfo(p, true));
     }
 
     private void EnsureLyricsWindowStatus()

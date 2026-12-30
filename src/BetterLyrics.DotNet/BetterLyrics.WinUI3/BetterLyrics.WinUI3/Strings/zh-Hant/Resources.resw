@@ -939,14 +939,25 @@
   <data name="StandardMode" xml:space="preserve"><value>標準模式</value></data>
   <data name="StatsDashboardControlActivityByHour.Text" xml:space="preserve"><value>依小時統計的活動</value></data>
   <data name="StatsDashboardControlAllTime.Content" xml:space="preserve"><value>全部時間</value></data>
+  <data name="StatsDashboardControlArtistImageProvidersButtonToolTip.Text" xml:space="preserve"><value>歌手頭像來源設定</value></data>
+  <data name="StatsDashboardControlArtistImageProvidersDescription.Text" xml:space="preserve"><value>拖曳調整搜尋順序，開關控制是否啟用；都找不到時會回退到熱門曲目封面或首字母</value></data>
+  <data name="StatsDashboardControlArtistImageProvidersLastFmUnavailableInfoBar.Message" xml:space="preserve"><value>Last.fm 歌手頭像搜尋需要自備 Last.fm Pro 金鑰。內建金鑰僅支援上傳聽歌記錄，可在「整合」中切換為自備 Pro 金鑰後啟用。</value></data>
+  <data name="StatsDashboardControlArtistImageProvidersTitle.Text" xml:space="preserve"><value>歌手頭像來源</value></data>
   <data name="StatsDashboardControlCustom.Content" xml:space="preserve"><value>自訂</value></data>
+  <data name="StatsDashboardControlEmpty.Text" xml:space="preserve"><value>此時間範圍內沒有播放記錄</value></data>
+  <data name="StatsDashboardControlEmptyHint.Text" xml:space="preserve"><value>試試切換時間範圍，或播放幾首歌後再回來</value></data>
   <data name="StatsDashboardControlEnd.Header" xml:space="preserve"><value>結束</value></data>
   <data name="StatsDashboardControlHeatmap.Text" xml:space="preserve"><value>熱度圖</value></data>
+  <data name="StatsDashboardControlHeatmapLegendLess.Text" xml:space="preserve"><value>少</value></data>
+  <data name="StatsDashboardControlHeatmapLegendMore.Text" xml:space="preserve"><value>多</value></data>
   <data name="StatsDashboardControlLeastActive.Text" xml:space="preserve"><value>最不活躍時段</value></data>
   <data name="StatsDashboardControlMostActive.Text" xml:space="preserve"><value>最活躍時段</value></data>
-  <data name="StatsDashboardControlRecording.Title" xml:space="preserve"><value>正在記錄……</value></data>
+  <data name="StatsDashboardControlMostActiveDaySummary" xml:space="preserve"><value>最活躍的一天：{0} · {1} 次</value></data>
+  <data name="StatsDashboardControlRecording.Text" xml:space="preserve"><value>正在記錄</value></data>
+  <data name="StatsDashboardControlSectionEmpty.Text" xml:space="preserve"><value>暫無資料</value></data>
   <data name="StatsDashboardControlSources.Text" xml:space="preserve"><value>來源</value></data>
   <data name="StatsDashboardControlStart.Header" xml:space="preserve"><value>開始</value></data>
+  <data name="StatsDashboardControlStreakSummary" xml:space="preserve"><value>最長連續：{0} 天</value></data>
   <data name="StatsDashboardControlThisMonth.Content" xml:space="preserve"><value>本月</value></data>
   <data name="StatsDashboardControlThisQuarter.Content" xml:space="preserve"><value>本季</value></data>
   <data name="StatsDashboardControlThisWeek.Content" xml:space="preserve"><value>本週</value></data>
@@ -957,6 +968,7 @@
   <data name="StatsDashboardControlTopSongs.Text" xml:space="preserve"><value>熱門曲目</value></data>
   <data name="StatsDashboardControlTopSource.Text" xml:space="preserve"><value>熱門來源</value></data>
   <data name="StatsDashboardControlTotalDuration.Text" xml:space="preserve"><value>總持續時間</value></data>
+  <data name="StatsDashboardControlTotalPlaysSummary" xml:space="preserve"><value>累計播放：{0} 次</value></data>
   <data name="StatsDashboardControlTrackCountText.Text" xml:space="preserve"><value>次</value></data>
   <data name="StatsDashboardControlTracksPlayed.Text" xml:space="preserve"><value>已播放曲目</value></data>
   <data name="SystemTrayExit.Text" xml:space="preserve"><value>結束</value></data>

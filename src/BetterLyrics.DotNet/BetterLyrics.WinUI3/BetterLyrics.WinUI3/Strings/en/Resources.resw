@@ -2567,8 +2567,26 @@
   <data name="StatsDashboardControlAllTime.Content" xml:space="preserve">
     <value>All Time</value>
   </data>
+  <data name="StatsDashboardControlArtistImageProvidersButtonToolTip.Text" xml:space="preserve">
+    <value>Artist image source settings</value>
+  </data>
+  <data name="StatsDashboardControlArtistImageProvidersDescription.Text" xml:space="preserve">
+    <value>Drag to reorder; switches enable or disable sources; falls back to a top track's cover or the artist's initial when no image is found</value>
+  </data>
+  <data name="StatsDashboardControlArtistImageProvidersLastFmUnavailableInfoBar.Message" xml:space="preserve">
+    <value>Last.fm artist image search requires your own Last.fm Pro key. The built-in key only uploads scrobbles; switch to a custom Pro key in Integration to enable it.</value>
+  </data>
+  <data name="StatsDashboardControlArtistImageProvidersTitle.Text" xml:space="preserve">
+    <value>Artist image sources</value>
+  </data>
   <data name="StatsDashboardControlCustom.Content" xml:space="preserve">
     <value>Custom</value>
+  </data>
+  <data name="StatsDashboardControlEmpty.Text" xml:space="preserve">
+    <value>No listening history in this range</value>
+  </data>
+  <data name="StatsDashboardControlEmptyHint.Text" xml:space="preserve">
+    <value>Try a longer time range, or play a few songs and come back</value>
   </data>
   <data name="StatsDashboardControlEnd.Header" xml:space="preserve">
     <value>End</value>
@@ -2576,20 +2594,35 @@
   <data name="StatsDashboardControlHeatmap.Text" xml:space="preserve">
     <value>Heatmap</value>
   </data>
+  <data name="StatsDashboardControlHeatmapLegendLess.Text" xml:space="preserve">
+    <value>Less</value>
+  </data>
+  <data name="StatsDashboardControlHeatmapLegendMore.Text" xml:space="preserve">
+    <value>More</value>
+  </data>
   <data name="StatsDashboardControlLeastActive.Text" xml:space="preserve">
     <value>Least Active</value>
   </data>
   <data name="StatsDashboardControlMostActive.Text" xml:space="preserve">
     <value>Most Active</value>
   </data>
-  <data name="StatsDashboardControlRecording.Title" xml:space="preserve">
-    <value>Scrobbling...</value>
+  <data name="StatsDashboardControlMostActiveDaySummary" xml:space="preserve">
+    <value>Most active day: {0} · {1} plays</value>
+  </data>
+  <data name="StatsDashboardControlRecording.Text" xml:space="preserve">
+    <value>Scrobbling</value>
+  </data>
+  <data name="StatsDashboardControlSectionEmpty.Text" xml:space="preserve">
+    <value>No data</value>
   </data>
   <data name="StatsDashboardControlSources.Text" xml:space="preserve">
     <value>Sources</value>
   </data>
   <data name="StatsDashboardControlStart.Header" xml:space="preserve">
     <value>Start</value>
+  </data>
+  <data name="StatsDashboardControlStreakSummary" xml:space="preserve">
+    <value>Longest streak: {0} days</value>
   </data>
   <data name="StatsDashboardControlThisMonth.Content" xml:space="preserve">
     <value>This Month</value>
@@ -2620,6 +2653,9 @@
   </data>
   <data name="StatsDashboardControlTotalDuration.Text" xml:space="preserve">
     <value>Total Duration</value>
+  </data>
+  <data name="StatsDashboardControlTotalPlaysSummary" xml:space="preserve">
+    <value>Total plays: {0}</value>
   </data>
   <data name="StatsDashboardControlTrackCountText.Text" xml:space="preserve">
     <value>Times</value>

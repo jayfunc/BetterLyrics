@@ -939,14 +939,25 @@
   <data name="StandardMode" xml:space="preserve"><value>표준 모드</value></data>
   <data name="StatsDashboardControlActivityByHour.Text" xml:space="preserve"><value>시간대별 활동</value></data>
   <data name="StatsDashboardControlAllTime.Content" xml:space="preserve"><value>전체 기간</value></data>
+  <data name="StatsDashboardControlArtistImageProvidersButtonToolTip.Text" xml:space="preserve"><value>아티스트 이미지 소스 설정</value></data>
+  <data name="StatsDashboardControlArtistImageProvidersDescription.Text" xml:space="preserve"><value>끌어서 검색 순서를 바꾸고 스위치로 소스를 켜거나 끕니다; 이미지를 찾지 못하면 상위 트랙 커버, 다음으로 아티스트 이름 첫 글자로 대체합니다</value></data>
+  <data name="StatsDashboardControlArtistImageProvidersLastFmUnavailableInfoBar.Message" xml:space="preserve"><value>Last.fm 아티스트 이미지 검색에는 사용자 본인의 Last.fm Pro 키가 필요합니다. 기본 제공 키는 스크로블 업로드만 지원하므로 통합에서 사용자 지정 Pro 키로 전환해야 활성화됩니다.</value></data>
+  <data name="StatsDashboardControlArtistImageProvidersTitle.Text" xml:space="preserve"><value>아티스트 이미지 소스</value></data>
   <data name="StatsDashboardControlCustom.Content" xml:space="preserve"><value>사용자 지정</value></data>
+  <data name="StatsDashboardControlEmpty.Text" xml:space="preserve"><value>이 기간의 청취 기록이 없습니다</value></data>
+  <data name="StatsDashboardControlEmptyHint.Text" xml:space="preserve"><value>더 긴 기간을 선택하거나 노래를 몇 곡 재생한 뒤 다시 확인해 보세요</value></data>
   <data name="StatsDashboardControlEnd.Header" xml:space="preserve"><value>종료</value></data>
   <data name="StatsDashboardControlHeatmap.Text" xml:space="preserve"><value>히트맵</value></data>
+  <data name="StatsDashboardControlHeatmapLegendLess.Text" xml:space="preserve"><value>적음</value></data>
+  <data name="StatsDashboardControlHeatmapLegendMore.Text" xml:space="preserve"><value>많음</value></data>
   <data name="StatsDashboardControlLeastActive.Text" xml:space="preserve"><value>가장 한산한 시간대</value></data>
   <data name="StatsDashboardControlMostActive.Text" xml:space="preserve"><value>가장 활발한 시간대</value></data>
-  <data name="StatsDashboardControlRecording.Title" xml:space="preserve"><value>스크로블하는 중...</value></data>
+  <data name="StatsDashboardControlMostActiveDaySummary" xml:space="preserve"><value>가장 활발한 날: {0} · {1}회</value></data>
+  <data name="StatsDashboardControlRecording.Text" xml:space="preserve"><value>스크로블하는 중</value></data>
+  <data name="StatsDashboardControlSectionEmpty.Text" xml:space="preserve"><value>데이터 없음</value></data>
   <data name="StatsDashboardControlSources.Text" xml:space="preserve"><value>원본</value></data>
   <data name="StatsDashboardControlStart.Header" xml:space="preserve"><value>시작</value></data>
+  <data name="StatsDashboardControlStreakSummary" xml:space="preserve"><value>최장 연속: {0}일</value></data>
   <data name="StatsDashboardControlThisMonth.Content" xml:space="preserve"><value>이번 달</value></data>
   <data name="StatsDashboardControlThisQuarter.Content" xml:space="preserve"><value>이번 분기</value></data>
   <data name="StatsDashboardControlThisWeek.Content" xml:space="preserve"><value>이번 주</value></data>
@@ -957,6 +968,7 @@
   <data name="StatsDashboardControlTopSongs.Text" xml:space="preserve"><value>인기 트랙</value></data>
   <data name="StatsDashboardControlTopSource.Text" xml:space="preserve"><value>인기 원본</value></data>
   <data name="StatsDashboardControlTotalDuration.Text" xml:space="preserve"><value>총 재생 시간</value></data>
+  <data name="StatsDashboardControlTotalPlaysSummary" xml:space="preserve"><value>총 재생: {0}회</value></data>
   <data name="StatsDashboardControlTrackCountText.Text" xml:space="preserve"><value>회</value></data>
   <data name="StatsDashboardControlTracksPlayed.Text" xml:space="preserve"><value>재생한 트랙</value></data>
   <data name="SystemTrayExit.Text" xml:space="preserve"><value>종료</value></data>

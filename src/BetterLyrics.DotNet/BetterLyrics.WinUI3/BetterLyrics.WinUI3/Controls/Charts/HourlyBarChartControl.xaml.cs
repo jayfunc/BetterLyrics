@@ -4,6 +4,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Animation;
+using System;
 using System.Collections.Generic;
 using Windows.Foundation;
 using Windows.UI;
@@ -99,6 +100,14 @@ public sealed partial class HourlyBarChartControl : UserControl
         gradientBrush.GradientStops.Add(new GradientStop { Color = baseColor, Offset = 0.0 });
         gradientBrush.GradientStops.Add(new GradientStop { Color = ColorHelper.FromArgb(60, baseColor.R, baseColor.G, baseColor.B), Offset = 1.0 });
 
+        var chartWidth = ChartRoot.ActualWidth;
+        var labelCanvas = new Canvas
+        {
+            Height = 18,
+            VerticalAlignment = VerticalAlignment.Stretch
+        };
+        Grid.SetRow(labelCanvas, 1);
+
         for (int i = 0; i < items.Count; i++)
         {
             ChartRoot.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
@@ -152,22 +161,29 @@ public sealed partial class HourlyBarChartControl : UserControl
             barContainer.Children.Add(bar);
             ChartRoot.Children.Add(barContainer);
 
-            // X-Axis Label (only show every 4 hours or so to fit, or all if enough space)
-            if (i % 4 == 0)
+            // X-Axis Label (only show every 4 hours); positioned on a canvas and clamped so edge labels never clip
+            if (i % 4 == 0 && chartWidth > 0)
             {
                 var label = new TextBlock
                 {
                     Text = item.TimeLabel,
                     FontSize = 10,
-                    Foreground = (Brush)Application.Current.Resources["TextFillColorSecondaryBrush"],
-                    HorizontalAlignment = HorizontalAlignment.Center,
-                    Margin = new Thickness(0, 4, 0, 0)
+                    Foreground = (Brush)Application.Current.Resources["TextFillColorSecondaryBrush"]
                 };
-                Grid.SetColumn(label, i);
-                Grid.SetRow(label, 1);
-                // Grid.SetColumnSpan(label, 4); removed to fix alignment
-                ChartRoot.Children.Add(label);
+                label.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+                var columnWidth = chartWidth / items.Count;
+                var left = (i + 0.5) * columnWidth - label.DesiredSize.Width / 2;
+                left = Math.Clamp(left, 0, Math.Max(0, chartWidth - label.DesiredSize.Width));
+                Canvas.SetLeft(label, left);
+                Canvas.SetTop(label, 4);
+                labelCanvas.Children.Add(label);
             }
+        }
+
+        if (labelCanvas.Children.Count > 0)
+        {
+            Grid.SetColumnSpan(labelCanvas, items.Count);
+            ChartRoot.Children.Add(labelCanvas);
         }
     }
 }

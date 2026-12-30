@@ -228,6 +228,11 @@ public partial class App : Application
                 if (prunedAlbumArt > 0)
                     Ioc.Default.GetRequiredService<ILogger<App>>().LogInformation(
                         "Pruned {Count} expired album art cache files.", prunedAlbumArt);
+
+                var prunedArtistImages = CacheMaintenanceHelper.PruneArtistImageCaches();
+                if (prunedArtistImages > 0)
+                    Ioc.Default.GetRequiredService<ILogger<App>>().LogInformation(
+                        "Pruned {Count} expired artist image cache files.", prunedArtistImages);
             }
             catch (Exception ex)
             {

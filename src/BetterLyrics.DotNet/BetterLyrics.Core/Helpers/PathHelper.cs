@@ -65,6 +65,10 @@ public static class PathHelper
     public static string NeteaseAlbumArtCacheDirectory => Path.Combine(AlbumArtCacheDirectory, "netease");
     public static string LastFmAlbumArtCacheDirectory => Path.Combine(AlbumArtCacheDirectory, "lastfm");
 
+    public static string ArtistImageCacheDirectory => Path.Combine(CacheFolderPath, "artist-image");
+    public static string NeteaseArtistImageCacheDirectory => Path.Combine(ArtistImageCacheDirectory, "netease");
+    public static string LastFmArtistImageCacheDirectory => Path.Combine(ArtistImageCacheDirectory, "lastfm");
+
     public static string PlayQueuePath => Path.Combine(LocalFolderPath, "play-queue.m3u");
 
     public static string WidgetStatePath => Path.Combine(LocalFolderPath, WidgetConstants.StateFileName);

@@ -339,6 +339,7 @@ public class Program
             .AddSingleton<IGsmtcService, GsmtcService>()
             .AddSingleton<IBuiltInGsmtcService, BuiltInGsmtcService>()
             .AddSingleton<IAlbumArtSearchService, AlbumArtSearchService>()
+            .AddSingleton<IArtistImageService, ArtistImageService>()
             .AddSingleton<ILyricsSearchService, LyricsSearchService>()
             .AddSingleton<ITranslationService, TranslationService>()
             .AddSingleton<ITransliterationService, TransliterationService>()

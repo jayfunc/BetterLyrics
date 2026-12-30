@@ -939,14 +939,25 @@
   <data name="StandardMode" xml:space="preserve"><value>Modo padrão</value></data>
   <data name="StatsDashboardControlActivityByHour.Text" xml:space="preserve"><value>Atividade por hora</value></data>
   <data name="StatsDashboardControlAllTime.Content" xml:space="preserve"><value>Todo o período</value></data>
+  <data name="StatsDashboardControlArtistImageProvidersButtonToolTip.Text" xml:space="preserve"><value>Configurações de fontes de imagens de artistas</value></data>
+  <data name="StatsDashboardControlArtistImageProvidersDescription.Text" xml:space="preserve"><value>Arraste para reordenar e use os interruptores para ativar ou desativar as fontes; se nada for encontrado, usa a capa de uma faixa em destaque e depois a inicial do artista</value></data>
+  <data name="StatsDashboardControlArtistImageProvidersLastFmUnavailableInfoBar.Message" xml:space="preserve"><value>A pesquisa de imagens de artistas no Last.fm requer sua própria chave do Last.fm Pro. A chave integrada só envia scrobbles; mude para uma chave Pro personalizada em Integração para ativá-la.</value></data>
+  <data name="StatsDashboardControlArtistImageProvidersTitle.Text" xml:space="preserve"><value>Fontes de imagens de artistas</value></data>
   <data name="StatsDashboardControlCustom.Content" xml:space="preserve"><value>Personalizado</value></data>
+  <data name="StatsDashboardControlEmpty.Text" xml:space="preserve"><value>Nenhum histórico de audição neste período</value></data>
+  <data name="StatsDashboardControlEmptyHint.Text" xml:space="preserve"><value>Experimente um período mais longo ou reproduza algumas músicas e volte</value></data>
   <data name="StatsDashboardControlEnd.Header" xml:space="preserve"><value>Fim</value></data>
   <data name="StatsDashboardControlHeatmap.Text" xml:space="preserve"><value>Mapa de calor</value></data>
+  <data name="StatsDashboardControlHeatmapLegendLess.Text" xml:space="preserve"><value>Menos</value></data>
+  <data name="StatsDashboardControlHeatmapLegendMore.Text" xml:space="preserve"><value>Mais</value></data>
   <data name="StatsDashboardControlLeastActive.Text" xml:space="preserve"><value>Menos ativo</value></data>
   <data name="StatsDashboardControlMostActive.Text" xml:space="preserve"><value>Mais ativo</value></data>
-  <data name="StatsDashboardControlRecording.Title" xml:space="preserve"><value>Fazendo scrobble...</value></data>
+  <data name="StatsDashboardControlMostActiveDaySummary" xml:space="preserve"><value>Dia mais ativo: {0} · {1} reproduções</value></data>
+  <data name="StatsDashboardControlRecording.Text" xml:space="preserve"><value>Fazendo scrobble</value></data>
+  <data name="StatsDashboardControlSectionEmpty.Text" xml:space="preserve"><value>Sem dados</value></data>
   <data name="StatsDashboardControlSources.Text" xml:space="preserve"><value>Fontes</value></data>
   <data name="StatsDashboardControlStart.Header" xml:space="preserve"><value>Início</value></data>
+  <data name="StatsDashboardControlStreakSummary" xml:space="preserve"><value>Maior sequência: {0} dias</value></data>
   <data name="StatsDashboardControlThisMonth.Content" xml:space="preserve"><value>Este mês</value></data>
   <data name="StatsDashboardControlThisQuarter.Content" xml:space="preserve"><value>Este trimestre</value></data>
   <data name="StatsDashboardControlThisWeek.Content" xml:space="preserve"><value>Esta semana</value></data>
@@ -957,6 +968,7 @@
   <data name="StatsDashboardControlTopSongs.Text" xml:space="preserve"><value>Faixas mais ouvidas</value></data>
   <data name="StatsDashboardControlTopSource.Text" xml:space="preserve"><value>Fonte principal</value></data>
   <data name="StatsDashboardControlTotalDuration.Text" xml:space="preserve"><value>Duração total</value></data>
+  <data name="StatsDashboardControlTotalPlaysSummary" xml:space="preserve"><value>Total de reproduções: {0}</value></data>
   <data name="StatsDashboardControlTrackCountText.Text" xml:space="preserve"><value>Vezes</value></data>
   <data name="StatsDashboardControlTracksPlayed.Text" xml:space="preserve"><value>Faixas reproduzidas</value></data>
   <data name="SystemTrayExit.Text" xml:space="preserve"><value>Sair</value></data>

@@ -58,4 +58,6 @@ public interface ILastFmService
     Task UpdateNowPlayingAsync(SongInfo songInfo);
     Task RefreshAsync();
     Task<string?> GetAlbumArtUrlAsync(SongInfo songInfo);
+
+    Task<Artist?> GetArtistInfoAsync(string artist);
 }

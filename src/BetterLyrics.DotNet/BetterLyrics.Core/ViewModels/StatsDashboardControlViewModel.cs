@@ -1,5 +1,7 @@
+using BetterLyrics.Core.Collections;
 using BetterLyrics.Core.Constants;
 using BetterLyrics.Core.Enums;
+using BetterLyrics.Core.Extensions;
 using BetterLyrics.Core.Helpers;
 using BetterLyrics.Core.Interfaces.Providers;
 using BetterLyrics.Core.Interfaces.Services;
@@ -7,6 +9,7 @@ using BetterLyrics.Core.Interfaces.ViewModels;
 using BetterLyrics.Core.Messages.Playback;
 using BetterLyrics.Core.Models;
 using BetterLyrics.Core.Models.Entities;
+using BetterLyrics.Core.Models.Settings;
 using BetterLyrics.Core.Models.Stats;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.DependencyInjection;
@@ -23,14 +26,21 @@ namespace BetterLyrics.Core.ViewModels;
 /// Transient ViewModel
 /// </summary>
 public partial class StatsDashboardControlViewModel : ObservableRecipient, ITransientViewModel,
+    IRecipient<CurrentSongInfoChangedMessage>,
     IRecipient<SongScrobbledMessage>
 {
     private readonly IAlbumArtSearchService _albumArtSearchService;
+    private readonly IArtistImageService _artistImageService;
+    private readonly ISettingsService _settingsService;
+    private readonly ILastFmService _lastFmService;
 
     private readonly Debouncer _debouncer = new();
     private readonly ILocalizationService _localizationService;
 
     private readonly string _localizedTimesValue;
+    private readonly string _streakSummaryFormat;
+    private readonly string _mostActiveDaySummaryFormat;
+    private readonly string _totalPlaysSummaryFormat;
     private readonly ILogger<StatsDashboardControlViewModel> _logger;
     private readonly IPlayHistoryService _playHistoryService;
     private readonly IProgramProvider _programProvider;
@@ -52,6 +62,7 @@ public partial class StatsDashboardControlViewModel : ObservableRecipient, ITran
     [ObservableProperty] public partial TimeSpan TotalDuration { get; set; }
     [ObservableProperty] public partial int TotalTracksPlayed { get; set; }
     [ObservableProperty] public partial string TopPlayerName { get; set; } = "N/A";
+    [ObservableProperty] public partial string TopPlayerId { get; set; } = "";
 
     // GitHub 热度图
     [ObservableProperty] public partial ObservableCollection<HeatmapNode> HeatmapData { get; set; } = new();
@@ -70,6 +81,15 @@ public partial class StatsDashboardControlViewModel : ObservableRecipient, ITran
     [ObservableProperty] public partial ObservableCollection<PlayerSourceItem> SourceSeries { get; set; } = new();
     [ObservableProperty] public partial ObservableCollection<SongPlayCount> TopSongs { get; set; } = new();
 
+    // 数据状态与热力图摘要
+    [ObservableProperty] public partial bool HasData { get; set; }
+    [ObservableProperty] public partial bool ShowRecordingPill { get; set; }
+    public bool ShowEmptyState => _hasLoadedOnce && !HasData && !IsLoading;
+    private bool _hasLoadedOnce;
+    [ObservableProperty] public partial string StreakSummaryText { get; set; } = "";
+    [ObservableProperty] public partial string MostActiveDaySummaryText { get; set; } = "";
+    [ObservableProperty] public partial string TotalPlaysSummaryText { get; set; } = "";
+
     // 新增维度数据
     [ObservableProperty] public partial DateTime? MaxListeningDay { get; set; }
     [ObservableProperty] public partial int MaxListeningDayCount { get; set; }
@@ -81,10 +101,32 @@ public partial class StatsDashboardControlViewModel : ObservableRecipient, ITran
     [ObservableProperty] public partial string LateNightSongName { get; set; } = "";
     [ObservableProperty] public partial DateTime? LateNightSongDate { get; set; }
 
+    // 歌手头像来源配置
+    public FullyObservableCollection<ArtistImageSearchProviderInfo> ArtistImageSearchProviders =>
+        _settingsService.AppSettings.ArtistImageSearchProvidersInfo;
+
+    [ObservableProperty] public partial bool IsLastFmArtistImageUnavailable { get; set; }
+
+    public void RefreshArtistImageProviderAvailability()
+    {
+        var lastFmReadsAvailable = _lastFmService.SupportsProReads;
+        var providers = _settingsService.AppSettings.ArtistImageSearchProvidersInfo;
+        foreach (var provider in providers)
+        {
+            provider.IsReadAvailable = lastFmReadsAvailable || provider.Provider != ArtistImageProvider.LastFm;
+        }
+
+        IsLastFmArtistImageUnavailable = providers
+            .FirstOrDefault(x => x.Provider == ArtistImageProvider.LastFm) is { IsReadAvailable: false };
+    }
+
     public StatsDashboardControlViewModel(
     IPlayHistoryService playHistoryService,
     ILocalizationService localizationService,
     IAlbumArtSearchService albumArtSearchService,
+    IArtistImageService artistImageService,
+    ISettingsService settingsService,
+    ILastFmService lastFmService,
     IGsmtcService gsmtcService,
     IProgramProvider programProvider,
     IAppUIThreadProvider appUIThreadProvider)
@@ -92,6 +134,9 @@ public partial class StatsDashboardControlViewModel : ObservableRecipient, ITran
         _playHistoryService = playHistoryService;
         _localizationService = localizationService;
         _albumArtSearchService = albumArtSearchService;
+        _artistImageService = artistImageService;
+        _settingsService = settingsService;
+        _lastFmService = lastFmService;
         _programProvider = programProvider;
         _appUIThreadProvider = appUIThreadProvider;
         GSMTCService = gsmtcService;
@@ -99,8 +144,13 @@ public partial class StatsDashboardControlViewModel : ObservableRecipient, ITran
         _logger = Ioc.Default.GetRequiredService<ILogger<StatsDashboardControlViewModel>>();
 
         _localizedTimesValue = _localizationService.GetLocalizedString("StatsDashboardControlTimes");
+        _streakSummaryFormat = _localizationService.GetLocalizedString("StatsDashboardControlStreakSummary");
+        _mostActiveDaySummaryFormat = _localizationService.GetLocalizedString("StatsDashboardControlMostActiveDaySummary");
+        _totalPlaysSummaryFormat = _localizationService.GetLocalizedString("StatsDashboardControlTotalPlaysSummary");
 
         UpdateDateRange();
+        UpdateRecordingPill();
+        RefreshArtistImageProviderAvailability();
     }
 
     partial void OnSelectedTimeRangeChanged(StatsRange value)
@@ -108,6 +158,10 @@ public partial class StatsDashboardControlViewModel : ObservableRecipient, ITran
         IsCustomRangeSelected = value == StatsRange.Custom;
         UpdateDateRange();
     }
+
+    partial void OnHasDataChanged(bool value) => OnPropertyChanged(nameof(ShowEmptyState));
+
+    partial void OnIsLoadingChanged(bool value) => OnPropertyChanged(nameof(ShowEmptyState));
 
     partial void OnCustomEndDateChanged(DateTimeOffset? value)
     {
@@ -139,6 +193,10 @@ public partial class StatsDashboardControlViewModel : ObservableRecipient, ITran
             {
                 HeatmapData = new ObservableCollection<HeatmapNode>();
                 MonthLabels = new ObservableCollection<MonthLabel>();
+                HasData = false;
+                StreakSummaryText = "";
+                MostActiveDaySummaryText = "";
+                TotalPlaysSummaryText = "";
             });
             return;
         }
@@ -185,7 +243,7 @@ public partial class StatsDashboardControlViewModel : ObservableRecipient, ITran
                 currentMonth = currentDate.Month;
 
                 var colIndex = nodes.Count / 7;
-                double offset = colIndex * 18 + 2;
+                double offset = colIndex * 15 + 1;
 
                 string labelName;
 
@@ -270,6 +328,11 @@ public partial class StatsDashboardControlViewModel : ObservableRecipient, ITran
                 MaxListeningDay = maxDay.Key;
                 MaxListeningDayCount = maxDay.Value;
                 LongestStreakDays = maxStreak;
+                StreakSummaryText = string.Format(_streakSummaryFormat, maxStreak.ToString(culture));
+                MostActiveDaySummaryText = string.Format(_mostActiveDaySummaryFormat,
+                    maxDay.Key.ToString("M", culture), maxDay.Value.ToString("N0", culture));
+                TotalPlaysSummaryText = string.Format(_totalPlaysSummaryFormat, logs.Count.ToString("N0", culture));
+                HasData = true;
             });
         }
     }
@@ -317,6 +380,23 @@ public partial class StatsDashboardControlViewModel : ObservableRecipient, ITran
         });
     }
 
+    private async Task<string?> GetAlbumArtUrlWithFallbackAsync(SongInfo song, int size, CancellationToken token)
+    {
+        foreach (var provider in new[]
+                 {
+                     OnlineAlbumArtProvider.iTunes,
+                     OnlineAlbumArtProvider.Kugou,
+                     OnlineAlbumArtProvider.LastFm
+                 })
+        {
+            token.ThrowIfCancellationRequested();
+            var url = await _albumArtSearchService.GetAlbumArtUrlAsync(song, provider, size, token);
+            if (!string.IsNullOrEmpty(url)) return url;
+        }
+
+        return null;
+    }
+
     private async Task UpdatePlayerStatsAsync(List<PlayerStats> stats)
     {
         if (stats == null || stats.Count == 0)
@@ -325,6 +405,7 @@ public partial class StatsDashboardControlViewModel : ObservableRecipient, ITran
             {
                 SourceSeries = new ObservableCollection<PlayerSourceItem>();
                 TopPlayerName = "N/A";
+                TopPlayerId = "";
             });
             return;
         }
@@ -341,17 +422,24 @@ public partial class StatsDashboardControlViewModel : ObservableRecipient, ITran
                 return new PlayerSourceItem
                 {
                     Name = name,
+                    PlayerId = x.PlayerId ?? "",
                     Count = x.Count,
                     Percentage = totalCount == 0 ? 0 : (double)x.Count / totalCount
                 };
             });
 
-        var resultSeries = await Task.WhenAll(tasks);
+        var resultSeries = (await Task.WhenAll(tasks)).ToList();
+        var maxCount = resultSeries.Count > 0 ? resultSeries.Max(x => x.Count) : 0;
+        foreach (var item in resultSeries)
+        {
+            item.MaxCount = maxCount;
+        }
 
         _appUIThreadProvider.Execute(() =>
         {
             SourceSeries = [.. resultSeries];
             TopPlayerName = topPlayerName;
+            TopPlayerId = topPlayer?.PlayerId ?? "";
         });
     }
 
@@ -434,7 +522,7 @@ public partial class StatsDashboardControlViewModel : ObservableRecipient, ITran
             var durationTask = _playHistoryService.GetTotalListeningDurationAsync(start.Value, end.Value);
             var logsTask = _playHistoryService.GetLogsByDateRangeAsync(start.Value, end.Value);
             var topSongsTask = _playHistoryService.GetTopSongsAsync(start.Value, end.Value);
-            var topArtistsTask = _playHistoryService.GetTopArtistsAsync(start.Value, end.Value);
+            var topArtistsTask = _playHistoryService.GetTopArtistsAsync(start.Value, end.Value, 12);
             var playersTask = _playHistoryService.GetPlayerDistributionAsync(start.Value, end.Value);
 
             await Task.WhenAll(durationTask, logsTask, topSongsTask, topArtistsTask, playersTask);
@@ -444,6 +532,11 @@ public partial class StatsDashboardControlViewModel : ObservableRecipient, ITran
             var topSongs = await topSongsTask;
             var topArtists = await topArtistsTask;
             var pStats = await playersTask;
+
+            for (var i = 0; i < topArtists.Count; i++)
+            {
+                topArtists[i].Rank = i + 1;
+            }
 
             await UpdatePlayerStatsAsync(pStats);
 
@@ -465,10 +558,9 @@ public partial class StatsDashboardControlViewModel : ObservableRecipient, ITran
 
                     try
                     {
-                        var url = await _albumArtSearchService.GetAlbumArtUrlAsync(
+                        var url = await GetAlbumArtUrlWithFallbackAsync(
                             new Models.SongInfo { Artist = song.Artist, Title = song.Title },
-                            OnlineAlbumArtProvider.LastFm,
-                            64,
+                            100,
                             token);
 
                         if (!string.IsNullOrEmpty(url) && !token.IsCancellationRequested)
@@ -482,6 +574,48 @@ public partial class StatsDashboardControlViewModel : ObservableRecipient, ITran
                     catch (OperationCanceledException)
                     {
                         break;
+                    }
+                }
+            }, token);
+
+            _ = Task.Run(async () =>
+            {
+                foreach (var artist in topArtists)
+                {
+                    if (token.IsCancellationRequested) break;
+
+                    try
+                    {
+                        var url = await _artistImageService.GetArtistImageUrlAsync(artist.Artist, 96, token);
+
+                        if (string.IsNullOrEmpty(url))
+                        {
+                            var topSong = topSongs.FirstOrDefault(s =>
+                                string.Equals(s.Artist?.Trim(), artist.Artist?.Trim(), StringComparison.OrdinalIgnoreCase));
+                            if (topSong != null)
+                            {
+                                url = await GetAlbumArtUrlWithFallbackAsync(
+                                    new Models.SongInfo { Artist = artist.Artist, Title = topSong.Title },
+                                    100,
+                                    token);
+                            }
+                        }
+
+                        if (!string.IsNullOrEmpty(url) && !token.IsCancellationRequested)
+                        {
+                            _appUIThreadProvider.Execute(() =>
+                            {
+                                artist.AvatarUrl = url;
+                            });
+                        }
+                    }
+                    catch (OperationCanceledException)
+                    {
+                        break;
+                    }
+                    catch (Exception ex)
+                    {
+                        _logger.LogDebug(ex, "Failed to load artist image for {Artist}.", artist.Artist);
                     }
                 }
             }, token);
@@ -556,6 +690,7 @@ public partial class StatsDashboardControlViewModel : ObservableRecipient, ITran
             {
                 _appUIThreadProvider.Execute(() =>
                 {
+                    _hasLoadedOnce = true;
                     IsLoading = false;
                 });
             }
@@ -600,9 +735,22 @@ public partial class StatsDashboardControlViewModel : ObservableRecipient, ITran
 
     public void Receive(SongScrobbledMessage message)
     {
+        UpdateRecordingPill();
         if (message.Value)
         {
             RefreshData();
         }
+    }
+
+    public void Receive(CurrentSongInfoChangedMessage message)
+    {
+        UpdateRecordingPill();
+    }
+
+    private void UpdateRecordingPill()
+    {
+        ShowRecordingPill = !GSMTCService.IsScrobbled
+            && GSMTCService.CurrentSongInfo != null
+            && GSMTCService.CurrentSongInfo != SongInfoExtensions.Placeholder;
     }
 }

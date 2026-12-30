@@ -391,4 +391,20 @@ public class LastFmService : ILastFmService
 
         return null;
     }
+
+    public async Task<Artist?> GetArtistInfoAsync(string artist)
+    {
+        var client = _client;
+        if (client == null || !SupportsProReads || string.IsNullOrWhiteSpace(artist)) return null;
+
+        try
+        {
+            return await client.Artist.GetInfoAsync(artist);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogDebug(ex, "Failed to fetch artist info from Last.fm for {Artist}.", artist);
+            return null;
+        }
+    }
 }

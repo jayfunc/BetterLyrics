@@ -939,14 +939,25 @@
   <data name="StandardMode" xml:space="preserve"><value>मानक मोड</value></data>
   <data name="StatsDashboardControlActivityByHour.Text" xml:space="preserve"><value>घंटे के अनुसार गतिविधि</value></data>
   <data name="StatsDashboardControlAllTime.Content" xml:space="preserve"><value>सारा समय</value></data>
+  <data name="StatsDashboardControlArtistImageProvidersButtonToolTip.Text" xml:space="preserve"><value>कलाकार छवि स्रोत सेटिंग्स</value></data>
+  <data name="StatsDashboardControlArtistImageProvidersDescription.Text" xml:space="preserve"><value>खींचकर खोज क्रम बदलें और स्विच से स्रोत चालू या बंद करें; कुछ न मिलने पर शीर्ष ट्रैक का कवर और फिर कलाकार का पहला अक्षर दिखाया जाता है</value></data>
+  <data name="StatsDashboardControlArtistImageProvidersLastFmUnavailableInfoBar.Message" xml:space="preserve"><value>Last.fm कलाकार छवि खोज के लिए आपकी अपनी Last.fm Pro कुंजी आवश्यक है। अंतर्निहित कुंजी केवल स्क्रोबल अपलोड करती है; इसे सक्षम करने के लिए एकीकरण में कस्टम Pro कुंजी पर स्विच करें।</value></data>
+  <data name="StatsDashboardControlArtistImageProvidersTitle.Text" xml:space="preserve"><value>कलाकार छवि स्रोत</value></data>
   <data name="StatsDashboardControlCustom.Content" xml:space="preserve"><value>कस्टम</value></data>
+  <data name="StatsDashboardControlEmpty.Text" xml:space="preserve"><value>इस अवधि में कोई सुनने का इतिहास नहीं है</value></data>
+  <data name="StatsDashboardControlEmptyHint.Text" xml:space="preserve"><value>कोई लंबी अवधि चुनें, या कुछ गाने चलाकर फिर से देखें</value></data>
   <data name="StatsDashboardControlEnd.Header" xml:space="preserve"><value>समाप्ति</value></data>
   <data name="StatsDashboardControlHeatmap.Text" xml:space="preserve"><value>हीटमैप</value></data>
+  <data name="StatsDashboardControlHeatmapLegendLess.Text" xml:space="preserve"><value>कम</value></data>
+  <data name="StatsDashboardControlHeatmapLegendMore.Text" xml:space="preserve"><value>ज़्यादा</value></data>
   <data name="StatsDashboardControlLeastActive.Text" xml:space="preserve"><value>सबसे कम सक्रिय</value></data>
   <data name="StatsDashboardControlMostActive.Text" xml:space="preserve"><value>सबसे अधिक सक्रिय</value></data>
-  <data name="StatsDashboardControlRecording.Title" xml:space="preserve"><value>स्क्रॉबल हो रहा है...</value></data>
+  <data name="StatsDashboardControlMostActiveDaySummary" xml:space="preserve"><value>सबसे सक्रिय दिन: {0} · {1} बार</value></data>
+  <data name="StatsDashboardControlRecording.Text" xml:space="preserve"><value>स्क्रॉबल हो रहा है</value></data>
+  <data name="StatsDashboardControlSectionEmpty.Text" xml:space="preserve"><value>कोई डेटा नहीं</value></data>
   <data name="StatsDashboardControlSources.Text" xml:space="preserve"><value>स्रोत</value></data>
   <data name="StatsDashboardControlStart.Header" xml:space="preserve"><value>आरंभ</value></data>
+  <data name="StatsDashboardControlStreakSummary" xml:space="preserve"><value>सबसे लंबी लगातार अवधि: {0} दिन</value></data>
   <data name="StatsDashboardControlThisMonth.Content" xml:space="preserve"><value>इस महीने</value></data>
   <data name="StatsDashboardControlThisQuarter.Content" xml:space="preserve"><value>इस तिमाही</value></data>
   <data name="StatsDashboardControlThisWeek.Content" xml:space="preserve"><value>इस सप्ताह</value></data>
@@ -957,6 +968,7 @@
   <data name="StatsDashboardControlTopSongs.Text" xml:space="preserve"><value>सर्वाधिक सुने गए ट्रैक</value></data>
   <data name="StatsDashboardControlTopSource.Text" xml:space="preserve"><value>प्रमुख स्रोत</value></data>
   <data name="StatsDashboardControlTotalDuration.Text" xml:space="preserve"><value>कुल अवधि</value></data>
+  <data name="StatsDashboardControlTotalPlaysSummary" xml:space="preserve"><value>कुल बार चलाया गया: {0}</value></data>
   <data name="StatsDashboardControlTrackCountText.Text" xml:space="preserve"><value>बार</value></data>
   <data name="StatsDashboardControlTracksPlayed.Text" xml:space="preserve"><value>चलाए गए ट्रैक</value></data>
   <data name="SystemTrayExit.Text" xml:space="preserve"><value>बाहर निकलें</value></data>

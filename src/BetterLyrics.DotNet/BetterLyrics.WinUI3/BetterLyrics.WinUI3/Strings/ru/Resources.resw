@@ -939,14 +939,25 @@
   <data name="StandardMode" xml:space="preserve"><value>Стандартный режим</value></data>
   <data name="StatsDashboardControlActivityByHour.Text" xml:space="preserve"><value>Активность по часам</value></data>
   <data name="StatsDashboardControlAllTime.Content" xml:space="preserve"><value>За всё время</value></data>
+  <data name="StatsDashboardControlArtistImageProvidersButtonToolTip.Text" xml:space="preserve"><value>Настройки источников изображений исполнителей</value></data>
+  <data name="StatsDashboardControlArtistImageProvidersDescription.Text" xml:space="preserve"><value>Перетаскивайте источники, чтобы изменить порядок поиска, и включайте или отключайте их переключателями; если изображение не найдено, используется обложка популярного трека, затем первая буква имени исполнителя</value></data>
+  <data name="StatsDashboardControlArtistImageProvidersLastFmUnavailableInfoBar.Message" xml:space="preserve"><value>Для поиска изображений исполнителей через Last.fm нужен собственный ключ Last.fm Pro. Встроенный ключ только отправляет скробблы; переключитесь на свой ключ Pro в разделе «Интеграции», чтобы включить поиск.</value></data>
+  <data name="StatsDashboardControlArtistImageProvidersTitle.Text" xml:space="preserve"><value>Источники изображений исполнителей</value></data>
   <data name="StatsDashboardControlCustom.Content" xml:space="preserve"><value>Пользовательский</value></data>
+  <data name="StatsDashboardControlEmpty.Text" xml:space="preserve"><value>За этот период нет истории прослушивания</value></data>
+  <data name="StatsDashboardControlEmptyHint.Text" xml:space="preserve"><value>Попробуйте выбрать период побольше или послушайте несколько песен и вернитесь</value></data>
   <data name="StatsDashboardControlEnd.Header" xml:space="preserve"><value>Окончание</value></data>
   <data name="StatsDashboardControlHeatmap.Text" xml:space="preserve"><value>Тепловая карта</value></data>
+  <data name="StatsDashboardControlHeatmapLegendLess.Text" xml:space="preserve"><value>Меньше</value></data>
+  <data name="StatsDashboardControlHeatmapLegendMore.Text" xml:space="preserve"><value>Больше</value></data>
   <data name="StatsDashboardControlLeastActive.Text" xml:space="preserve"><value>Наименее активно</value></data>
   <data name="StatsDashboardControlMostActive.Text" xml:space="preserve"><value>Наиболее активно</value></data>
-  <data name="StatsDashboardControlRecording.Title" xml:space="preserve"><value>Скробблинг...</value></data>
+  <data name="StatsDashboardControlMostActiveDaySummary" xml:space="preserve"><value>Самый активный день: {0} · {1} раз</value></data>
+  <data name="StatsDashboardControlRecording.Text" xml:space="preserve"><value>Скробблинг</value></data>
+  <data name="StatsDashboardControlSectionEmpty.Text" xml:space="preserve"><value>Нет данных</value></data>
   <data name="StatsDashboardControlSources.Text" xml:space="preserve"><value>Источники</value></data>
   <data name="StatsDashboardControlStart.Header" xml:space="preserve"><value>Начало</value></data>
+  <data name="StatsDashboardControlStreakSummary" xml:space="preserve"><value>Самая длинная серия: {0} дн.</value></data>
   <data name="StatsDashboardControlThisMonth.Content" xml:space="preserve"><value>Этот месяц</value></data>
   <data name="StatsDashboardControlThisQuarter.Content" xml:space="preserve"><value>Этот квартал</value></data>
   <data name="StatsDashboardControlThisWeek.Content" xml:space="preserve"><value>Эта неделя</value></data>
@@ -957,6 +968,7 @@
   <data name="StatsDashboardControlTopSongs.Text" xml:space="preserve"><value>Лучшие треки</value></data>
   <data name="StatsDashboardControlTopSource.Text" xml:space="preserve"><value>Основной источник</value></data>
   <data name="StatsDashboardControlTotalDuration.Text" xml:space="preserve"><value>Общая длительность</value></data>
+  <data name="StatsDashboardControlTotalPlaysSummary" xml:space="preserve"><value>Всего прослушиваний: {0}</value></data>
   <data name="StatsDashboardControlTrackCountText.Text" xml:space="preserve"><value>Раз</value></data>
   <data name="StatsDashboardControlTracksPlayed.Text" xml:space="preserve"><value>Прослушано треков</value></data>
   <data name="SystemTrayExit.Text" xml:space="preserve"><value>Выход</value></data>

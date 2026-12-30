@@ -939,14 +939,25 @@
   <data name="StandardMode" xml:space="preserve"><value>Standardmodus</value></data>
   <data name="StatsDashboardControlActivityByHour.Text" xml:space="preserve"><value>Aktivität nach Stunde</value></data>
   <data name="StatsDashboardControlAllTime.Content" xml:space="preserve"><value>Gesamter Zeitraum</value></data>
+  <data name="StatsDashboardControlArtistImageProvidersButtonToolTip.Text" xml:space="preserve"><value>Einstellungen für Künstlerbild-Quellen</value></data>
+  <data name="StatsDashboardControlArtistImageProvidersDescription.Text" xml:space="preserve"><value>Zum Ändern der Suchreihenfolge ziehen und mit Schaltern aktivieren oder deaktivieren; wird kein Bild gefunden, wird auf das Cover eines Top-Titels und dann auf den Anfangsbuchstaben des Künstlers zurückgegriffen</value></data>
+  <data name="StatsDashboardControlArtistImageProvidersLastFmUnavailableInfoBar.Message" xml:space="preserve"><value>Die Last.fm-Suche nach Künstlerbildern erfordert einen eigenen Last.fm-Pro-Schlüssel. Der integrierte Schlüssel lädt nur Scrobbles hoch; wechsle in Integration zu einem eigenen Pro-Schlüssel, um sie zu aktivieren.</value></data>
+  <data name="StatsDashboardControlArtistImageProvidersTitle.Text" xml:space="preserve"><value>Künstlerbild-Quellen</value></data>
   <data name="StatsDashboardControlCustom.Content" xml:space="preserve"><value>Benutzerdefiniert</value></data>
+  <data name="StatsDashboardControlEmpty.Text" xml:space="preserve"><value>Kein Hörverlauf in diesem Zeitraum</value></data>
+  <data name="StatsDashboardControlEmptyHint.Text" xml:space="preserve"><value>Wähle einen längeren Zeitraum oder spiele ein paar Titel und komm wieder</value></data>
   <data name="StatsDashboardControlEnd.Header" xml:space="preserve"><value>Ende</value></data>
   <data name="StatsDashboardControlHeatmap.Text" xml:space="preserve"><value>Heatmap</value></data>
+  <data name="StatsDashboardControlHeatmapLegendLess.Text" xml:space="preserve"><value>Weniger</value></data>
+  <data name="StatsDashboardControlHeatmapLegendMore.Text" xml:space="preserve"><value>Mehr</value></data>
   <data name="StatsDashboardControlLeastActive.Text" xml:space="preserve"><value>Am wenigsten aktiv</value></data>
   <data name="StatsDashboardControlMostActive.Text" xml:space="preserve"><value>Am aktivsten</value></data>
-  <data name="StatsDashboardControlRecording.Title" xml:space="preserve"><value>Scrobbeln...</value></data>
+  <data name="StatsDashboardControlMostActiveDaySummary" xml:space="preserve"><value>Aktivster Tag: {0} · {1} Wiedergaben</value></data>
+  <data name="StatsDashboardControlRecording.Text" xml:space="preserve"><value>Scrobbeln</value></data>
+  <data name="StatsDashboardControlSectionEmpty.Text" xml:space="preserve"><value>Keine Daten</value></data>
   <data name="StatsDashboardControlSources.Text" xml:space="preserve"><value>Quellen</value></data>
   <data name="StatsDashboardControlStart.Header" xml:space="preserve"><value>Beginn</value></data>
+  <data name="StatsDashboardControlStreakSummary" xml:space="preserve"><value>Längste Serie: {0} Tage</value></data>
   <data name="StatsDashboardControlThisMonth.Content" xml:space="preserve"><value>Dieser Monat</value></data>
   <data name="StatsDashboardControlThisQuarter.Content" xml:space="preserve"><value>Dieses Quartal</value></data>
   <data name="StatsDashboardControlThisWeek.Content" xml:space="preserve"><value>Diese Woche</value></data>
@@ -957,6 +968,7 @@
   <data name="StatsDashboardControlTopSongs.Text" xml:space="preserve"><value>Toptitel</value></data>
   <data name="StatsDashboardControlTopSource.Text" xml:space="preserve"><value>Topquelle</value></data>
   <data name="StatsDashboardControlTotalDuration.Text" xml:space="preserve"><value>Gesamtdauer</value></data>
+  <data name="StatsDashboardControlTotalPlaysSummary" xml:space="preserve"><value>Wiedergaben insgesamt: {0}</value></data>
   <data name="StatsDashboardControlTrackCountText.Text" xml:space="preserve"><value>Mal</value></data>
   <data name="StatsDashboardControlTracksPlayed.Text" xml:space="preserve"><value>Wiedergegebene Titel</value></data>
   <data name="SystemTrayExit.Text" xml:space="preserve"><value>Beenden</value></data>

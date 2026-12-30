@@ -292,7 +292,9 @@ public partial class AboutControlViewModel : ObservableObject, ITransientViewMod
                      PathHelper.iTunesAlbumArtCacheDirectory,
                      PathHelper.KugouAlbumArtCacheDirectory,
                      PathHelper.NeteaseAlbumArtCacheDirectory,
-                     PathHelper.LastFmAlbumArtCacheDirectory
+                     PathHelper.LastFmAlbumArtCacheDirectory,
+                     PathHelper.NeteaseArtistImageCacheDirectory,
+                     PathHelper.LastFmArtistImageCacheDirectory
                  })
         {
             DirectoryHelper.DeleteAllFiles(albumArtCacheDirectory);

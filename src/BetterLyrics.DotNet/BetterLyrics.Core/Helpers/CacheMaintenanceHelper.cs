@@ -19,6 +19,17 @@ public static class CacheMaintenanceHelper
         return directories.Sum(directory => PruneDirectory(directory, cutoffUtc));
     }
 
+    public static int PruneArtistImageCaches()
+    {
+        var cutoffUtc = DateTime.UtcNow - AlbumArtMaxAge;
+        var directories = new[]
+        {
+            PathHelper.NeteaseArtistImageCacheDirectory,
+            PathHelper.LastFmArtistImageCacheDirectory
+        };
+        return directories.Sum(directory => PruneDirectory(directory, cutoffUtc));
+    }
+
     public static int PruneDirectory(string directory, DateTime cutoffUtc)
     {
         if (!Directory.Exists(directory)) return 0;

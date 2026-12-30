@@ -939,14 +939,25 @@
   <data name="StandardMode" xml:space="preserve"><value>الوضع القياسي</value></data>
   <data name="StatsDashboardControlActivityByHour.Text" xml:space="preserve"><value>النشاط حسب الساعة</value></data>
   <data name="StatsDashboardControlAllTime.Content" xml:space="preserve"><value>كل الأوقات</value></data>
+  <data name="StatsDashboardControlArtistImageProvidersButtonToolTip.Text" xml:space="preserve"><value>إعدادات مصادر صور الفنانين</value></data>
+  <data name="StatsDashboardControlArtistImageProvidersDescription.Text" xml:space="preserve"><value>اسحب لإعادة ترتيب المصادر، واستخدم المفاتيح لتفعيلها أو تعطيلها؛ عند عدم العثور على صورة يتم الرجوع إلى غلاف أحد أكثر المقاطع استماعًا ثم إلى الحرف الأول من اسم الفنان</value></data>
+  <data name="StatsDashboardControlArtistImageProvidersLastFmUnavailableInfoBar.Message" xml:space="preserve"><value>يتطلب البحث عن صور الفنانين عبر Last.fm مفتاح Last.fm Pro خاصًا بك. المفتاح المدمج يرفع سجلات الاستماع فقط؛ بدّل إلى مفتاح Pro خاص في التكامل لتفعيله.</value></data>
+  <data name="StatsDashboardControlArtistImageProvidersTitle.Text" xml:space="preserve"><value>مصادر صور الفنانين</value></data>
   <data name="StatsDashboardControlCustom.Content" xml:space="preserve"><value>مخصّص</value></data>
+  <data name="StatsDashboardControlEmpty.Text" xml:space="preserve"><value>لا توجد سجلات استماع في هذا النطاق</value></data>
+  <data name="StatsDashboardControlEmptyHint.Text" xml:space="preserve"><value>جرّب نطاقًا زمنيًا أطول، أو شغّل بعض الأغاني ثم عُد</value></data>
   <data name="StatsDashboardControlEnd.Header" xml:space="preserve"><value>النهاية</value></data>
   <data name="StatsDashboardControlHeatmap.Text" xml:space="preserve"><value>خريطة حرارية</value></data>
+  <data name="StatsDashboardControlHeatmapLegendLess.Text" xml:space="preserve"><value>أقل</value></data>
+  <data name="StatsDashboardControlHeatmapLegendMore.Text" xml:space="preserve"><value>أكثر</value></data>
   <data name="StatsDashboardControlLeastActive.Text" xml:space="preserve"><value>الأقل نشاطًا</value></data>
   <data name="StatsDashboardControlMostActive.Text" xml:space="preserve"><value>الأكثر نشاطًا</value></data>
-  <data name="StatsDashboardControlRecording.Title" xml:space="preserve"><value>جارٍ تسجيل الاستماع...</value></data>
+  <data name="StatsDashboardControlMostActiveDaySummary" xml:space="preserve"><value>اليوم الأكثر نشاطًا: {0} · {1} مرة</value></data>
+  <data name="StatsDashboardControlRecording.Text" xml:space="preserve"><value>جارٍ تسجيل الاستماع</value></data>
+  <data name="StatsDashboardControlSectionEmpty.Text" xml:space="preserve"><value>لا توجد بيانات</value></data>
   <data name="StatsDashboardControlSources.Text" xml:space="preserve"><value>المصادر</value></data>
   <data name="StatsDashboardControlStart.Header" xml:space="preserve"><value>البداية</value></data>
+  <data name="StatsDashboardControlStreakSummary" xml:space="preserve"><value>أطول سلسلة: {0} يومًا</value></data>
   <data name="StatsDashboardControlThisMonth.Content" xml:space="preserve"><value>هذا الشهر</value></data>
   <data name="StatsDashboardControlThisQuarter.Content" xml:space="preserve"><value>هذا الربع</value></data>
   <data name="StatsDashboardControlThisWeek.Content" xml:space="preserve"><value>هذا الأسبوع</value></data>
@@ -957,6 +968,7 @@
   <data name="StatsDashboardControlTopSongs.Text" xml:space="preserve"><value>أكثر المقاطع استماعًا</value></data>
   <data name="StatsDashboardControlTopSource.Text" xml:space="preserve"><value>المصدر الأكثر استخدامًا</value></data>
   <data name="StatsDashboardControlTotalDuration.Text" xml:space="preserve"><value>المدة الإجمالية</value></data>
+  <data name="StatsDashboardControlTotalPlaysSummary" xml:space="preserve"><value>إجمالي مرات التشغيل: {0}</value></data>
   <data name="StatsDashboardControlTrackCountText.Text" xml:space="preserve"><value>مرة</value></data>
   <data name="StatsDashboardControlTracksPlayed.Text" xml:space="preserve"><value>المقاطع المُشغّلة</value></data>
   <data name="SystemTrayExit.Text" xml:space="preserve"><value>خروج</value></data>

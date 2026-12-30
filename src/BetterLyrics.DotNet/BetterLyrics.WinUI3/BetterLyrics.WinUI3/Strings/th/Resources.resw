@@ -939,14 +939,25 @@
   <data name="StandardMode" xml:space="preserve"><value>โหมดมาตรฐาน</value></data>
   <data name="StatsDashboardControlActivityByHour.Text" xml:space="preserve"><value>กิจกรรมตามชั่วโมง</value></data>
   <data name="StatsDashboardControlAllTime.Content" xml:space="preserve"><value>ทุกช่วงเวลา</value></data>
+  <data name="StatsDashboardControlArtistImageProvidersButtonToolTip.Text" xml:space="preserve"><value>การตั้งค่าแหล่งรูปภาพศิลปิน</value></data>
+  <data name="StatsDashboardControlArtistImageProvidersDescription.Text" xml:space="preserve"><value>ลากเพื่อจัดลำดับการค้นหาใหม่และใช้สวิตช์เปิดหรือปิดแหล่งที่มา หากไม่พบภาพจะใช้ปกเพลงยอดนิยมแล้วจึงใช้ตัวอักษรแรกของศิลปิน</value></data>
+  <data name="StatsDashboardControlArtistImageProvidersLastFmUnavailableInfoBar.Message" xml:space="preserve"><value>การค้นหารูปภาพศิลปินผ่าน Last.fm ต้องใช้คีย์ Last.fm Pro ของคุณเอง คีย์ในตัวรองรับเฉพาะการอัปโหลดสครอบเบิล เปลี่ยนเป็นคีย์ Pro ที่กำหนดเองในการผสานรวมเพื่อเปิดใช้งาน</value></data>
+  <data name="StatsDashboardControlArtistImageProvidersTitle.Text" xml:space="preserve"><value>แหล่งรูปภาพศิลปิน</value></data>
   <data name="StatsDashboardControlCustom.Content" xml:space="preserve"><value>กำหนดเอง</value></data>
+  <data name="StatsDashboardControlEmpty.Text" xml:space="preserve"><value>ไม่มีประวัติการฟังในช่วงนี้</value></data>
+  <data name="StatsDashboardControlEmptyHint.Text" xml:space="preserve"><value>ลองเลือกช่วงเวลาที่นานขึ้น หรือเล่นเพลงสักสองสามเพลงแล้วกลับมาดูอีกครั้ง</value></data>
   <data name="StatsDashboardControlEnd.Header" xml:space="preserve"><value>สิ้นสุด</value></data>
   <data name="StatsDashboardControlHeatmap.Text" xml:space="preserve"><value>ฮีตแมป</value></data>
+  <data name="StatsDashboardControlHeatmapLegendLess.Text" xml:space="preserve"><value>น้อย</value></data>
+  <data name="StatsDashboardControlHeatmapLegendMore.Text" xml:space="preserve"><value>มาก</value></data>
   <data name="StatsDashboardControlLeastActive.Text" xml:space="preserve"><value>ช่วงเวลาที่ใช้งานน้อยที่สุด</value></data>
   <data name="StatsDashboardControlMostActive.Text" xml:space="preserve"><value>ช่วงเวลาที่ใช้งานมากที่สุด</value></data>
-  <data name="StatsDashboardControlRecording.Title" xml:space="preserve"><value>กำลังบันทึกการฟัง...</value></data>
+  <data name="StatsDashboardControlMostActiveDaySummary" xml:space="preserve"><value>วันที่ใช้งานมากที่สุด: {0} · {1} ครั้ง</value></data>
+  <data name="StatsDashboardControlRecording.Text" xml:space="preserve"><value>กำลังบันทึกการฟัง</value></data>
+  <data name="StatsDashboardControlSectionEmpty.Text" xml:space="preserve"><value>ไม่มีข้อมูล</value></data>
   <data name="StatsDashboardControlSources.Text" xml:space="preserve"><value>แหล่งที่มา</value></data>
   <data name="StatsDashboardControlStart.Header" xml:space="preserve"><value>เริ่มต้น</value></data>
+  <data name="StatsDashboardControlStreakSummary" xml:space="preserve"><value>ต่อเนื่องยาวนานที่สุด: {0} วัน</value></data>
   <data name="StatsDashboardControlThisMonth.Content" xml:space="preserve"><value>เดือนนี้</value></data>
   <data name="StatsDashboardControlThisQuarter.Content" xml:space="preserve"><value>ไตรมาสนี้</value></data>
   <data name="StatsDashboardControlThisWeek.Content" xml:space="preserve"><value>สัปดาห์นี้</value></data>
@@ -957,6 +968,7 @@
   <data name="StatsDashboardControlTopSongs.Text" xml:space="preserve"><value>แทร็กยอดนิยม</value></data>
   <data name="StatsDashboardControlTopSource.Text" xml:space="preserve"><value>แหล่งที่มาใช้มากที่สุด</value></data>
   <data name="StatsDashboardControlTotalDuration.Text" xml:space="preserve"><value>ระยะเวลารวม</value></data>
+  <data name="StatsDashboardControlTotalPlaysSummary" xml:space="preserve"><value>เล่นทั้งหมด: {0} ครั้ง</value></data>
   <data name="StatsDashboardControlTrackCountText.Text" xml:space="preserve"><value>ครั้ง</value></data>
   <data name="StatsDashboardControlTracksPlayed.Text" xml:space="preserve"><value>แทร็กที่เล่นแล้ว</value></data>
   <data name="SystemTrayExit.Text" xml:space="preserve"><value>ออก</value></data>

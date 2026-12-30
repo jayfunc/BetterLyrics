@@ -939,14 +939,25 @@
   <data name="StandardMode" xml:space="preserve"><value>Mod piawai</value></data>
   <data name="StatsDashboardControlActivityByHour.Text" xml:space="preserve"><value>Aktiviti mengikut jam</value></data>
   <data name="StatsDashboardControlAllTime.Content" xml:space="preserve"><value>Sepanjang masa</value></data>
+  <data name="StatsDashboardControlArtistImageProvidersButtonToolTip.Text" xml:space="preserve"><value>Tetapan sumber imej artis</value></data>
+  <data name="StatsDashboardControlArtistImageProvidersDescription.Text" xml:space="preserve"><value>Seret untuk menukar susunan carian dan gunakan suis untuk mendayakan atau menyahdayakan sumber; jika tiada imej ditemui, ia kembali kepada kulit lagu teratas dan kemudian huruf pertama artis</value></data>
+  <data name="StatsDashboardControlArtistImageProvidersLastFmUnavailableInfoBar.Message" xml:space="preserve"><value>Carian imej artis Last.fm memerlukan kunci Last.fm Pro anda sendiri. Kunci terbina dalam hanya memuat naik scrobble; tukar kepada kunci Pro tersuai dalam Integrasi untuk mendayakannya.</value></data>
+  <data name="StatsDashboardControlArtistImageProvidersTitle.Text" xml:space="preserve"><value>Sumber imej artis</value></data>
   <data name="StatsDashboardControlCustom.Content" xml:space="preserve"><value>Tersuai</value></data>
+  <data name="StatsDashboardControlEmpty.Text" xml:space="preserve"><value>Tiada sejarah mendengar dalam julat ini</value></data>
+  <data name="StatsDashboardControlEmptyHint.Text" xml:space="preserve"><value>Cuba julat masa yang lebih panjang, atau mainkan beberapa lagu dan kembali</value></data>
   <data name="StatsDashboardControlEnd.Header" xml:space="preserve"><value>Tamat</value></data>
   <data name="StatsDashboardControlHeatmap.Text" xml:space="preserve"><value>Peta haba</value></data>
+  <data name="StatsDashboardControlHeatmapLegendLess.Text" xml:space="preserve"><value>Kurang</value></data>
+  <data name="StatsDashboardControlHeatmapLegendMore.Text" xml:space="preserve"><value>Lebih</value></data>
   <data name="StatsDashboardControlLeastActive.Text" xml:space="preserve"><value>Paling tidak aktif</value></data>
   <data name="StatsDashboardControlMostActive.Text" xml:space="preserve"><value>Paling aktif</value></data>
-  <data name="StatsDashboardControlRecording.Title" xml:space="preserve"><value>Merekod scrobble...</value></data>
+  <data name="StatsDashboardControlMostActiveDaySummary" xml:space="preserve"><value>Hari paling aktif: {0} · {1} kali</value></data>
+  <data name="StatsDashboardControlRecording.Text" xml:space="preserve"><value>Merekod scrobble</value></data>
+  <data name="StatsDashboardControlSectionEmpty.Text" xml:space="preserve"><value>Tiada data</value></data>
   <data name="StatsDashboardControlSources.Text" xml:space="preserve"><value>Sumber</value></data>
   <data name="StatsDashboardControlStart.Header" xml:space="preserve"><value>Mula</value></data>
+  <data name="StatsDashboardControlStreakSummary" xml:space="preserve"><value>Rentetan terpanjang: {0} hari</value></data>
   <data name="StatsDashboardControlThisMonth.Content" xml:space="preserve"><value>Bulan ini</value></data>
   <data name="StatsDashboardControlThisQuarter.Content" xml:space="preserve"><value>Suku tahun ini</value></data>
   <data name="StatsDashboardControlThisWeek.Content" xml:space="preserve"><value>Minggu ini</value></data>
@@ -957,6 +968,7 @@
   <data name="StatsDashboardControlTopSongs.Text" xml:space="preserve"><value>Trek teratas</value></data>
   <data name="StatsDashboardControlTopSource.Text" xml:space="preserve"><value>Sumber teratas</value></data>
   <data name="StatsDashboardControlTotalDuration.Text" xml:space="preserve"><value>Jumlah tempoh</value></data>
+  <data name="StatsDashboardControlTotalPlaysSummary" xml:space="preserve"><value>Jumlah main: {0}</value></data>
   <data name="StatsDashboardControlTrackCountText.Text" xml:space="preserve"><value>kali</value></data>
   <data name="StatsDashboardControlTracksPlayed.Text" xml:space="preserve"><value>Trek dimainkan</value></data>
   <data name="SystemTrayExit.Text" xml:space="preserve"><value>Keluar</value></data>

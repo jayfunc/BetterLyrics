@@ -4,19 +4,19 @@
     x:Class="BetterLyrics.WinUI3.Controls.StatsDashboardControl"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:behaviors="using:BetterLyrics.WinUI3.Behaviors"
     xmlns:charts="using:BetterLyrics.WinUI3.Controls.Charts"
     xmlns:controls="using:CommunityToolkit.WinUI.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:labs="using:CommunityToolkit.Labs.WinUI"
+    xmlns:ic="using:FluentIcons.WinUI"
+    xmlns:icx="using:FluentIcons.WinUI.Markup"
     xmlns:local="using:BetterLyrics.WinUI3.Controls"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:media="using:CommunityToolkit.WinUI.Media"
     xmlns:models="using:BetterLyrics.Core.Models"
+    xmlns:settings="using:BetterLyrics.Core.Models.Settings"
     xmlns:stats="using:BetterLyrics.Core.Models.Stats"
-    xmlns:ui="using:CommunityToolkit.WinUI"
     xmlns:views="using:BetterLyrics.WinUI3.Views"
-    mc:Ignorable="d"
-    xmlns:icx="using:FluentIcons.WinUI.Markup">
+    mc:Ignorable="d">
 
     <Grid>
 
@@ -29,242 +29,419 @@
 
         <!--  结果展示  -->
         <ScrollViewer x:Name="MainScrollViewer">
-            <Grid>
+            <Grid
+                x:Name="RootGrid"
+                Padding="36"
+                SizeChanged="RootGrid_SizeChanged">
                 <Grid.RowDefinitions>
-                    <RowDefinition />
-                    <RowDefinition />
-                    <RowDefinition />
-                    <RowDefinition />
-                    <RowDefinition />
-                    <RowDefinition />
-                    <RowDefinition />
-                    <RowDefinition />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
 
-                <!--  Hero Banner (Memoir + Top Stats)  -->
-                <Grid Grid.Row="0">
-                    <Grid Padding="36,36,36,0">
+                <!--  头部  -->
+                <Grid
+                    x:Name="HeaderGrid"
+                    Grid.Row="0"
+                    Margin="0,0,0,18"
+                    ColumnSpacing="24"
+                    RowSpacing="14">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition x:Name="HeaderLeftColumn" Width="*" />
+                        <ColumnDefinition x:Name="HeaderRightColumn" Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel
+                        x:Name="TitleBlock"
+                        Grid.Row="0"
+                        Grid.Column="0">
+                        <TextBlock x:Uid="StatsDashboardControlMemoirTitle" Style="{ThemeResource TitleTextBlockStyle}" />
+                        <TextBlock
+                            x:Uid="StatsDashboardControlMemoirDesc"
+                            Margin="0,4,0,14"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{ThemeResource BodyTextBlockStyle}" />
+                        <Button
+                            BorderThickness="0"
+                            Click="PlayStoryButton_Click"
+                            Style="{ThemeResource AccentButtonStyle}">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon FontSize="14" Glyph="&#xE768;" />
+                                <TextBlock x:Uid="StatsDashboardControlMemoirPlay" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+
+                    <StackPanel
+                        x:Name="HeaderRight"
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        HorizontalAlignment="Right"
+                        Spacing="14"
+                        VerticalAlignment="Top">
+                        <StackPanel
+                            HorizontalAlignment="Right"
+                            Orientation="Horizontal"
+                            Spacing="8">
+                            <!--  记录中胶囊  -->
+                            <Border
+                                Height="28"
+                                Padding="10,0"
+                                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                BorderThickness="1"
+                                CornerRadius="{ThemeResource ControlCornerRadius}"
+                                Visibility="{x:Bind ViewModel.ShowRecordingPill, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <StackPanel
+                                    VerticalAlignment="Center"
+                                    Orientation="Horizontal"
+                                    Spacing="8">
+                                    <Ellipse
+                                        Width="7"
+                                        Height="7"
+                                        Fill="{ThemeResource AccentFillColorDefaultBrush}" />
+                                    <TextBlock
+                                        x:Uid="StatsDashboardControlRecording"
+                                        VerticalAlignment="Center"
+                                        FontSize="12"
+                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                    <TextBlock
+                                        MaxWidth="180"
+                                        VerticalAlignment="Center"
+                                        FontSize="12"
+                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                        Text="{x:Bind ViewModel.GSMTCService.CurrentSongInfo.Title, Mode=OneWay}"
+                                        TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+                            </Border>
+                            <Button
+                                Command="{x:Bind ViewModel.RefreshDataCommand}"
+                                Content="{icx:FluentIcon Icon=ArrowClockwise,
+                                                         FontSize=15}"
+                                Style="{ThemeResource GhostButtonStyle}" />
+                            <Button
+                                Click="ArtistImageProvidersButton_Click"
+                                Style="{ThemeResource GhostButtonStyle}">
+                                <ToolTipService.ToolTip>
+                                    <TextBlock x:Uid="StatsDashboardControlArtistImageProvidersButtonToolTip" />
+                                </ToolTipService.ToolTip>
+                                <ic:SymbolIcon FontSize="15" Symbol="Settings" />
+                                <Button.Flyout>
+                                    <Flyout Placement="BottomEdgeAlignedRight">
+                                        <StackPanel Width="340" Spacing="10">
+                                            <TextBlock x:Uid="StatsDashboardControlArtistImageProvidersTitle" Style="{ThemeResource BodyStrongTextBlockStyle}" />
+                                            <TextBlock
+                                                x:Uid="StatsDashboardControlArtistImageProvidersDescription"
+                                                FontSize="12"
+                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                TextWrapping="Wrap" />
+                                            <InfoBar
+                                                x:Uid="StatsDashboardControlArtistImageProvidersLastFmUnavailableInfoBar"
+                                                IsClosable="False"
+                                                IsOpen="{x:Bind ViewModel.IsLastFmArtistImageUnavailable, Mode=OneWay}"
+                                                Severity="Informational" />
+                                            <ListView
+                                                AllowDrop="True"
+                                                CanDragItems="True"
+                                                CanReorderItems="True"
+                                                DragItemsCompleted="ArtistImageSearchProvidersListView_DragItemsCompleted"
+                                                ItemContainerStyle="{ThemeResource ListViewStretchedItemContainerStyle}"
+                                                ItemsSource="{x:Bind ViewModel.ArtistImageSearchProviders, Mode=OneWay}"
+                                                SelectionMode="None">
+                                                <ListView.ItemTemplate>
+                                                    <DataTemplate x:DataType="settings:ArtistImageSearchProviderInfo">
+                                                        <Grid>
+                                                            <controls:SettingsCard Header="{Binding Provider, Converter={StaticResource ArtistImageProviderToDisplayNameConverter}, Mode=OneWay}" IsEnabled="{Binding IsReadAvailable, Mode=OneWay}">
+                                                                <controls:SettingsCard.HeaderIcon>
+                                                                    <FontIcon FontFamily="Segoe UI Symbol" Glyph="&#x283F;" />
+                                                                </controls:SettingsCard.HeaderIcon>
+                                                                <ToggleSwitch IsOn="{Binding IsEnabled, Mode=TwoWay}" />
+                                                            </controls:SettingsCard>
+                                                            <local:DragIndicator />
+                                                        </Grid>
+                                                    </DataTemplate>
+                                                </ListView.ItemTemplate>
+                                            </ListView>
+                                        </StackPanel>
+                                    </Flyout>
+                                </Button.Flyout>
+                            </Button>
+                            <ComboBox SelectedIndex="{x:Bind ViewModel.SelectedTimeRange, Mode=TwoWay, Converter={StaticResource EnumToIntConverter}}">
+                                <ComboBoxItem x:Uid="StatsDashboardControlToday" />
+                                <ComboBoxItem x:Uid="StatsDashboardControlThisWeek" />
+                                <ComboBoxItem x:Uid="StatsDashboardControlThisMonth" />
+                                <ComboBoxItem x:Uid="StatsDashboardControlThisQuarter" />
+                                <ComboBoxItem x:Uid="StatsDashboardControlThisYear" />
+                                <ComboBoxItem x:Uid="StatsDashboardControlAllTime" />
+                                <ComboBoxItem x:Uid="StatsDashboardControlCustom" />
+                            </ComboBox>
+                        </StackPanel>
+
+                        <Grid
+                            HorizontalAlignment="Right"
+                            Visibility="{x:Bind ViewModel.IsCustomRangeSelected, Mode=OneWay}">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <StackPanel
+                                Grid.Row="0"
+                                Margin="0,0,0,8"
+                                Orientation="Horizontal"
+                                Spacing="8">
+                                <TextBlock
+                                    x:Uid="StatsDashboardControlStartText"
+                                    VerticalAlignment="Center"
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                <CalendarDatePicker Date="{x:Bind ViewModel.CustomStartDate, Mode=TwoWay}" />
+                                <TimePicker Time="{x:Bind ViewModel.CustomStartTime, Mode=TwoWay}" />
+                            </StackPanel>
+                            <StackPanel
+                                Grid.Row="1"
+                                Orientation="Horizontal"
+                                Spacing="8">
+                                <TextBlock
+                                    x:Uid="StatsDashboardControlEndText"
+                                    VerticalAlignment="Center"
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                <CalendarDatePicker Date="{x:Bind ViewModel.CustomEndDate, Mode=TwoWay}" />
+                                <TimePicker Time="{x:Bind ViewModel.CustomEndTime, Mode=TwoWay}" />
+                            </StackPanel>
+                        </Grid>
+
+                        <Border
+                            x:Name="StatsDivider"
+                            Height="1"
+                            Background="{ThemeResource DividerStrokeColorDefaultBrush}"
+                            Visibility="Collapsed" />
+
+                        <!--  概览读数  -->
+                        <Grid x:Name="StatsGrid">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition x:Name="StatColumn0" Width="Auto" />
+                                <ColumnDefinition x:Name="StatColumn1" Width="Auto" />
+                                <ColumnDefinition x:Name="StatColumn2" Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <!--  总时长  -->
+                            <Border
+                                x:Name="StatBorder0"
+                                Grid.Column="0"
+                                Padding="0,0,24,0">
+                                <StackPanel>
+                                    <TextBlock
+                                        x:Uid="StatsDashboardControlTotalDuration"
+                                        FontSize="12"
+                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                    <Grid MinHeight="32" Margin="0,6,0,0">
+                                        <StackPanel
+                                            VerticalAlignment="Bottom"
+                                            Orientation="Horizontal"
+                                            Spacing="6">
+                                            <TextBlock
+                                                FontSize="24"
+                                                FontWeight="SemiBold"
+                                                Text="{x:Bind ViewModel.TotalDuration.TotalHours, Mode=OneWay, Converter={StaticResource DoubleToDecimalConverter}}" />
+                                            <TextBlock
+                                                x:Uid="StatsDashboardControlHours"
+                                                Margin="0,0,0,4"
+                                                VerticalAlignment="Bottom"
+                                                FontSize="12"
+                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                        </StackPanel>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <!--  已播放曲目  -->
+                            <Border
+                                x:Name="StatBorder1"
+                                Grid.Column="1"
+                                Padding="16,0,24,0"
+                                BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
+                                BorderThickness="1,0,0,0">
+                                <StackPanel>
+                                    <TextBlock
+                                        x:Uid="StatsDashboardControlTracksPlayed"
+                                        FontSize="12"
+                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                    <Grid MinHeight="32" Margin="0,6,0,0">
+                                        <TextBlock
+                                            VerticalAlignment="Bottom"
+                                            FontSize="24"
+                                            FontWeight="SemiBold"
+                                            Text="{x:Bind ViewModel.TotalTracksPlayed, Mode=OneWay}" />
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <!--  热门来源  -->
+                            <Border
+                                x:Name="StatBorder2"
+                                Grid.Column="2"
+                                Padding="16,0,0,0"
+                                BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
+                                BorderThickness="1,0,0,0">
+                                <StackPanel>
+                                    <TextBlock
+                                        x:Uid="StatsDashboardControlTopSource"
+                                        FontSize="12"
+                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                    <Grid
+                                        MinHeight="32"
+                                        Margin="0,6,0,0"
+                                        ColumnSpacing="8">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <Grid
+                                            Width="22"
+                                            Height="22"
+                                            Margin="0,0,0,4"
+                                            VerticalAlignment="Bottom">
+                                            <FontIcon
+                                                FontSize="12"
+                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                Glyph="&#xE8D6;" />
+                                            <Image behaviors:AppProperties.Aumid="{x:Bind ViewModel.TopPlayerId, Mode=OneWay}" Stretch="Uniform" />
+                                        </Grid>
+                                        <TextBlock
+                                            Grid.Column="1"
+                                            VerticalAlignment="Bottom"
+                                            FontSize="24"
+                                            FontWeight="SemiBold"
+                                            Text="{x:Bind ViewModel.TopPlayerName, Mode=OneWay}"
+                                            TextTrimming="CharacterEllipsis" />
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </StackPanel>
+                </Grid>
+
+                <!--  仪表盘  -->
+                <Grid
+                    x:Name="DashboardGrid"
+                    Grid.Row="1"
+                    ColumnSpacing="16"
+                    Visibility="{x:Bind ViewModel.HasData, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <!--  热力图  -->
+                    <Grid
+                        x:Name="HeatmapCard"
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        Grid.ColumnSpan="8"
+                        Margin="0,0,0,16"
+                        Padding="20"
+                        Style="{ThemeResource CardGridStyle}">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto" />
                             <RowDefinition Height="*" />
                             <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
 
-                        <!--  Top Bar: Memoir & Time Selection  -->
                         <Grid Grid.Row="0">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-
-                            <StackPanel Grid.Column="0" VerticalAlignment="Center">
-                                <TextBlock x:Uid="StatsDashboardControlMemoirTitle" Style="{ThemeResource TitleTextBlockStyle}" />
-                                <TextBlock
-                                    x:Uid="StatsDashboardControlMemoirDesc"
-                                    Margin="0,4,0,16"
-                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                    Style="{ThemeResource BodyTextBlockStyle}" />
-                                <Button
-                                    BorderThickness="0"
-                                    Click="PlayStoryButton_Click"
-                                    Style="{ThemeResource AccentButtonStyle}">
-                                    <StackPanel Orientation="Horizontal" Spacing="8">
-                                        <FontIcon FontSize="14" Glyph="&#xE768;" />
-                                        <TextBlock x:Uid="StatsDashboardControlMemoirPlay" />
-                                    </StackPanel>
-                                </Button>
-                            </StackPanel>
-
-                            <!--  Time Selection (Sleek)  -->
+                            <TextBlock x:Uid="StatsDashboardControlHeatmap" Style="{ThemeResource SubtitleTextBlockStyle}" />
                             <StackPanel
                                 Grid.Column="1"
-                                HorizontalAlignment="Right"
-                                VerticalAlignment="Top"
-                                Spacing="12">
-                                <StackPanel
-                                    HorizontalAlignment="Right"
-                                    Orientation="Horizontal"
-                                    Spacing="8">
-                                    <Button
-                                        Command="{x:Bind ViewModel.RefreshDataCommand}"
-                                        Content="{icx:SymbolIcon Symbol=ArrowClockwise, FontSize=12}"
-                                        Style="{ThemeResource GhostButtonStyle}" />
-                                    <ComboBox SelectedIndex="{x:Bind ViewModel.SelectedTimeRange, Mode=TwoWay, Converter={StaticResource EnumToIntConverter}}">
-                                        <ComboBoxItem x:Uid="StatsDashboardControlToday" />
-                                        <ComboBoxItem x:Uid="StatsDashboardControlThisWeek" />
-                                        <ComboBoxItem x:Uid="StatsDashboardControlThisMonth" />
-                                        <ComboBoxItem x:Uid="StatsDashboardControlThisQuarter" />
-                                        <ComboBoxItem x:Uid="StatsDashboardControlThisYear" />
-                                        <ComboBoxItem x:Uid="StatsDashboardControlAllTime" />
-                                        <ComboBoxItem x:Uid="StatsDashboardControlCustom" />
-                                    </ComboBox>
-                                </StackPanel>
-
-                                <Grid HorizontalAlignment="Right" Visibility="{x:Bind ViewModel.IsCustomRangeSelected, Mode=OneWay}">
-                                    <Grid.RowDefinitions>
-                                        <RowDefinition Height="Auto" />
-                                        <RowDefinition Height="Auto" />
-                                    </Grid.RowDefinitions>
-                                    <StackPanel
-                                        Grid.Row="0"
-                                        Margin="0,0,0,8"
-                                        Orientation="Horizontal"
-                                        Spacing="8">
-                                        <TextBlock
-                                            x:Uid="StatsDashboardControlStartText"
-                                            VerticalAlignment="Center"
-                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                                        <CalendarDatePicker Date="{x:Bind ViewModel.CustomStartDate, Mode=TwoWay}" />
-                                        <TimePicker Time="{x:Bind ViewModel.CustomStartTime, Mode=TwoWay}" />
-                                    </StackPanel>
-                                    <StackPanel
-                                        Grid.Row="1"
-                                        Orientation="Horizontal"
-                                        Spacing="8">
-                                        <TextBlock
-                                            x:Uid="StatsDashboardControlEndText"
-                                            VerticalAlignment="Center"
-                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                                        <CalendarDatePicker Date="{x:Bind ViewModel.CustomEndDate, Mode=TwoWay}" />
-                                        <TimePicker Time="{x:Bind ViewModel.CustomEndTime, Mode=TwoWay}" />
-                                    </StackPanel>
-                                </Grid>
+                                VerticalAlignment="Center"
+                                Orientation="Horizontal"
+                                Spacing="4"
+                                Visibility="{x:Bind ViewModel.HasData, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <TextBlock
+                                    x:Uid="StatsDashboardControlHeatmapLegendLess"
+                                    Margin="0,0,2,0"
+                                    FontSize="11"
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                <Border
+                                    Width="8"
+                                    Height="8"
+                                    Background="{ThemeResource AccentFillColorDefaultBrush}"
+                                    CornerRadius="2"
+                                    Opacity="0.16" />
+                                <Border
+                                    Width="8"
+                                    Height="8"
+                                    Background="{ThemeResource AccentFillColorDefaultBrush}"
+                                    CornerRadius="2"
+                                    Opacity="0.36" />
+                                <Border
+                                    Width="8"
+                                    Height="8"
+                                    Background="{ThemeResource AccentFillColorDefaultBrush}"
+                                    CornerRadius="2"
+                                    Opacity="0.56" />
+                                <Border
+                                    Width="8"
+                                    Height="8"
+                                    Background="{ThemeResource AccentFillColorDefaultBrush}"
+                                    CornerRadius="2"
+                                    Opacity="0.78" />
+                                <Border
+                                    Width="8"
+                                    Height="8"
+                                    Background="{ThemeResource AccentFillColorDefaultBrush}"
+                                    CornerRadius="2" />
+                                <TextBlock
+                                    x:Uid="StatsDashboardControlHeatmapLegendMore"
+                                    Margin="2,0,0,0"
+                                    FontSize="11"
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                             </StackPanel>
                         </Grid>
 
-                        <!--  Counters  -->
                         <Grid
-                            Grid.Row="2"
-                            Margin="16,48,16,0"
-                            ColumnSpacing="48">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="*" />
-                            </Grid.ColumnDefinitions>
-
-                            <!--  总时长  -->
-                            <Grid Grid.Column="0">
-                                <FontIcon
-                                    HorizontalAlignment="Right"
-                                    VerticalAlignment="Bottom"
-                                    FontSize="120"
-                                    Glyph="&#xE916;"
-                                    Opacity="0.15">
-                                    <FontIcon.Clip>
-                                        <RectangleGeometry Rect="0,0,90,90" />
-                                    </FontIcon.Clip>
-                                </FontIcon>
-                                <StackPanel>
-                                    <TextBlock
-                                        x:Uid="StatsDashboardControlTotalDuration"
-                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                        Style="{ThemeResource CaptionTextBlockStyle}" />
-                                    <StackPanel
-                                        Margin="0,12,0,0"
-                                        VerticalAlignment="Bottom"
-                                        Orientation="Horizontal"
-                                        Spacing="6">
-                                        <TextBlock
-                                            FontSize="42"
-                                            FontWeight="SemiBold"
-                                            Text="{x:Bind ViewModel.TotalDuration.TotalHours, Mode=OneWay, Converter={StaticResource DoubleToDecimalConverter}}" />
-                                        <TextBlock
-                                            x:Uid="StatsDashboardControlHours"
-                                            Margin="0,0,0,8"
-                                            VerticalAlignment="Bottom"
-                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                            Style="{ThemeResource BodyTextBlockStyle}" />
-                                    </StackPanel>
-                                </StackPanel>
-                            </Grid>
-
-                            <!--  已播放曲目数  -->
-                            <Grid Grid.Column="1">
-                                <FontIcon
-                                    HorizontalAlignment="Right"
-                                    VerticalAlignment="Bottom"
-                                    FontSize="120"
-                                    Glyph="&#xEC4F;"
-                                    Opacity="0.15">
-                                    <FontIcon.Clip>
-                                        <RectangleGeometry Rect="0,0,90,90" />
-                                    </FontIcon.Clip>
-                                </FontIcon>
-                                <StackPanel>
-                                    <TextBlock
-                                        x:Uid="StatsDashboardControlTracksPlayed"
-                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                        Style="{ThemeResource CaptionTextBlockStyle}" />
-                                    <TextBlock
-                                        Margin="0,12,0,0"
-                                        FontSize="42"
-                                        FontWeight="SemiBold"
-                                        Text="{x:Bind ViewModel.TotalTracksPlayed, Mode=OneWay}" />
-                                </StackPanel>
-                            </Grid>
-
-                            <!--  常用播放源  -->
-                            <Grid Grid.Column="2">
-                                <FontIcon
-                                    HorizontalAlignment="Right"
-                                    VerticalAlignment="Bottom"
-                                    FontSize="120"
-                                    Glyph="&#xE774;"
-                                    Opacity="0.15">
-                                    <FontIcon.Clip>
-                                        <RectangleGeometry Rect="0,0,90,90" />
-                                    </FontIcon.Clip>
-                                </FontIcon>
-                                <StackPanel>
-                                    <TextBlock
-                                        x:Uid="StatsDashboardControlTopSource"
-                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                        Style="{ThemeResource CaptionTextBlockStyle}" />
-                                    <TextBlock
-                                        Margin="0,12,0,0"
-                                        FontSize="42"
-                                        FontWeight="SemiBold"
-                                        Text="{x:Bind ViewModel.TopPlayerName, Mode=OneWay}"
-                                        TextTrimming="CharacterEllipsis" />
-                                </StackPanel>
-                            </Grid>
-                        </Grid>
-                    </Grid>
-                </Grid>
-
-                <!--  热度图  -->
-                <Grid
-                    Grid.Row="1"
-                    Margin="36,0"
-                    Padding="24"
-                    Style="{ThemeResource CardGridStyle}">
-                    <Grid>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="*" />
-                        </Grid.RowDefinitions>
-
-                        <TextBlock
-                            x:Uid="StatsDashboardControlHeatmap"
-                            Margin="0,0,0,12"
-                            Style="{ThemeResource SubtitleTextBlockStyle}" />
-
-                        <Grid Grid.Row="1">
+                            Grid.Row="1"
+                            Margin="0,12,0,0"
+                            VerticalAlignment="Top"
+                            Visibility="{x:Bind ViewModel.HasData, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
 
-                            <Grid Grid.Column="0" Margin="0,20,8,0">
+                            <Grid
+                                Grid.Column="0"
+                                Margin="0,19,8,0"
+                                RowSpacing="3">
                                 <Grid.RowDefinitions>
-                                    <RowDefinition Height="18" />
-                                    <RowDefinition Height="18" />
-                                    <RowDefinition Height="18" />
-                                    <RowDefinition Height="18" />
-                                    <RowDefinition Height="18" />
-                                    <RowDefinition Height="18" />
-                                    <RowDefinition Height="18" />
+                                    <RowDefinition Height="12" />
+                                    <RowDefinition Height="12" />
+                                    <RowDefinition Height="12" />
+                                    <RowDefinition Height="12" />
+                                    <RowDefinition Height="12" />
+                                    <RowDefinition Height="12" />
+                                    <RowDefinition Height="12" />
                                 </Grid.RowDefinitions>
                                 <TextBlock
                                     Grid.Row="1"
@@ -288,14 +465,14 @@
 
                             <ScrollViewer
                                 Grid.Column="1"
-                                Padding="0,0,0,8"
+                                Padding="0,0,0,4"
                                 HorizontalScrollBarVisibility="Auto"
                                 VerticalScrollBarVisibility="Disabled"
                                 VerticalScrollMode="Disabled">
                                 <Grid>
                                     <Grid.RowDefinitions>
-                                        <RowDefinition Height="20" />
-                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="16" />
+                                        <RowDefinition Height="Auto" />
                                     </Grid.RowDefinitions>
 
                                     <ItemsControl Grid.Row="0" ItemsSource="{x:Bind ViewModel.MonthLabels, Mode=OneWay}">
@@ -324,8 +501,8 @@
                                         <ItemsControl.ItemsPanel>
                                             <ItemsPanelTemplate>
                                                 <VariableSizedWrapGrid
-                                                    ItemHeight="18"
-                                                    ItemWidth="18"
+                                                    ItemHeight="15"
+                                                    ItemWidth="15"
                                                     MaximumRowsOrColumns="7"
                                                     Orientation="Vertical" />
                                             </ItemsPanelTemplate>
@@ -333,12 +510,12 @@
                                         <ItemsControl.ItemTemplate>
                                             <DataTemplate x:DataType="models:HeatmapNode">
                                                 <Border
-                                                    Width="14"
-                                                    Height="14"
+                                                    Width="12"
+                                                    Height="12"
                                                     HorizontalAlignment="Center"
                                                     VerticalAlignment="Center"
                                                     Background="{ThemeResource AccentFillColorDefaultBrush}"
-                                                    CornerRadius="2"
+                                                    CornerRadius="2.5"
                                                     Opacity="{x:Bind Opacity}"
                                                     PointerEntered="HeatmapNode_PointerEntered"
                                                     PointerExited="HeatmapNode_PointerExited">
@@ -358,232 +535,443 @@
                                 </Grid>
                             </ScrollViewer>
                         </Grid>
-                    </Grid>
-                </Grid>
 
-                <!--  Activity by hour  -->
-                <Grid
-                    Grid.Row="2"
-                    Margin="36,0"
-                    Padding="24"
-                    Style="{ThemeResource CardGridStyle}">
-                    <Grid>
+                        <controls:WrapPanel
+                            Grid.Row="2"
+                            Margin="0,12,0,0"
+                            HorizontalSpacing="8"
+                            Orientation="Horizontal"
+                            VerticalSpacing="6"
+                            Visibility="{x:Bind ViewModel.HasData, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <Border
+                                Padding="8,3"
+                                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                BorderThickness="1"
+                                CornerRadius="6">
+                                <TextBlock
+                                    FontSize="12"
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                    Text="{x:Bind ViewModel.StreakSummaryText, Mode=OneWay}" />
+                            </Border>
+                            <Border
+                                Padding="8,3"
+                                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                BorderThickness="1"
+                                CornerRadius="6">
+                                <TextBlock
+                                    FontSize="12"
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                    Text="{x:Bind ViewModel.MostActiveDaySummaryText, Mode=OneWay}" />
+                            </Border>
+                            <Border
+                                Padding="8,3"
+                                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                BorderThickness="1"
+                                CornerRadius="6">
+                                <TextBlock
+                                    FontSize="12"
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                    Text="{x:Bind ViewModel.TotalPlaysSummaryText, Mode=OneWay}" />
+                            </Border>
+                        </controls:WrapPanel>
+                    </Grid>
+
+                    <!--  按小时统计的活动  -->
+                    <Grid
+                        x:Name="HourlyCard"
+                        Grid.Row="0"
+                        Grid.Column="8"
+                        Grid.ColumnSpan="4"
+                        Margin="0,0,0,16"
+                        Padding="20"
+                        Style="{ThemeResource CardGridStyle}">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto" />
                             <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
                         </Grid.RowDefinitions>
 
-                        <StackPanel
-                            Margin="0,0,0,12"
-                            Orientation="Horizontal"
-                            Spacing="8">
-                            <TextBlock x:Uid="StatsDashboardControlActivityByHour" Style="{ThemeResource SubtitleTextBlockStyle}" />
-                        </StackPanel>
+                        <TextBlock x:Uid="StatsDashboardControlActivityByHour" Style="{ThemeResource SubtitleTextBlockStyle}" />
 
-                        <Grid Grid.Row="1" Margin="0,0,0,16">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="*" />
-                            </Grid.ColumnDefinitions>
-                            <StackPanel>
-                                <TextBlock
-                                    x:Uid="StatsDashboardControlMostActive"
-                                    FontSize="12"
-                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                                <TextBlock FontWeight="SemiBold" Text="{x:Bind ViewModel.PeakHourText, Mode=OneWay}" />
-                            </StackPanel>
-                            <StackPanel Grid.Column="1">
-                                <TextBlock
-                                    x:Uid="StatsDashboardControlLeastActive"
-                                    FontSize="12"
-                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                                <TextBlock FontWeight="SemiBold" Text="{x:Bind ViewModel.QuietHourText, Mode=OneWay}" />
-                            </StackPanel>
-                        </Grid>
+                        <StackPanel
+                            Grid.Row="1"
+                            Margin="0,10,0,0"
+                            Orientation="Horizontal"
+                            Spacing="8"
+                            Visibility="{x:Bind ViewModel.HasData, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <Border
+                                Padding="8,3"
+                                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                BorderThickness="1"
+                                CornerRadius="6">
+                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                    <TextBlock
+                                        x:Uid="StatsDashboardControlMostActive"
+                                        VerticalAlignment="Center"
+                                        FontSize="11"
+                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                    <TextBlock
+                                        VerticalAlignment="Center"
+                                        FontSize="12"
+                                        FontWeight="SemiBold"
+                                        Text="{x:Bind ViewModel.PeakHourText, Mode=OneWay}" />
+                                </StackPanel>
+                            </Border>
+                            <Border
+                                Padding="8,3"
+                                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                BorderThickness="1"
+                                CornerRadius="6">
+                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                    <TextBlock
+                                        x:Uid="StatsDashboardControlLeastActive"
+                                        VerticalAlignment="Center"
+                                        FontSize="11"
+                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                    <TextBlock
+                                        VerticalAlignment="Center"
+                                        FontSize="12"
+                                        FontWeight="SemiBold"
+                                        Text="{x:Bind ViewModel.QuietHourText, Mode=OneWay}" />
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
 
                         <charts:HourlyBarChartControl
                             Grid.Row="2"
-                            Height="180"
-                            Margin="0,8,0,0"
-                            ItemsSource="{x:Bind ViewModel.HourlySeriesValues, Mode=OneWay}" />
+                            MinHeight="128"
+                            Margin="0,12,0,0"
+                            ItemsSource="{x:Bind ViewModel.HourlySeriesValues, Mode=OneWay}"
+                            Visibility="{x:Bind ViewModel.HasData, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
                     </Grid>
-                </Grid>
 
-                <!--  Top artists and tracks  -->
-                <Grid Grid.Row="3" Margin="36,0">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="*" />
-                    </Grid.ColumnDefinitions>
-
-                    <!--  Top artists  -->
+                    <!--  热门艺术家  -->
                     <Grid
+                        x:Name="ArtistsCard"
+                        Grid.Row="1"
                         Grid.Column="0"
-                        Padding="24"
+                        Grid.ColumnSpan="5"
+                        Margin="0,0,0,16"
+                        Padding="20"
                         Style="{ThemeResource CardGridStyle}">
-                        <StackPanel>
-                            <TextBlock
-                                x:Uid="StatsDashboardControlTopArtists"
-                                Margin="0,0,0,12"
-                                Style="{ThemeResource SubtitleTextBlockStyle}" />
-
-                            <ItemsControl ItemsSource="{x:Bind ViewModel.TopArtists, Mode=OneWay}">
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate x:DataType="stats:ArtistPlayCount">
-                                        <Grid Margin="0,4">
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="*" />
-                                                <ColumnDefinition Width="Auto" />
-                                            </Grid.ColumnDefinitions>
-                                            <StackPanel Orientation="Horizontal" Spacing="10">
-                                                <PersonPicture
-                                                    Width="32"
-                                                    Height="32"
-                                                    DisplayName="{x:Bind Artist}"
-                                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                                                <TextBlock
-                                                    VerticalAlignment="Center"
-                                                    Style="{ThemeResource BodyStrongTextBlockStyle}"
-                                                    Text="{x:Bind Artist}" />
-                                            </StackPanel>
-                                            <TextBlock
-                                                Grid.Column="1"
-                                                VerticalAlignment="Center"
-                                                FontWeight="SemiBold">
-                                                <Run Text="{x:Bind PlayCount}" />
-                                                <Run
-                                                    x:Uid="StatsDashboardControlTrackCountText"
-                                                    FontSize="10"
-                                                    FontWeight="Normal"
-                                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                                            </TextBlock>
-                                        </Grid>
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
-
-                        </StackPanel>
-                    </Grid>
-
-                    <!--  Top tracks  -->
-                    <Grid
-                        Grid.Column="1"
-                        Padding="24"
-                        Style="{ThemeResource CardGridStyle}">
-                        <StackPanel>
-                            <TextBlock
-                                x:Uid="StatsDashboardControlTopSongs"
-                                Margin="0,0,0,12"
-                                Style="{ThemeResource SubtitleTextBlockStyle}" />
-                            <ItemsControl ItemsSource="{x:Bind ViewModel.TopSongs, Mode=OneWay}">
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate x:DataType="stats:SongPlayCount">
-                                        <Grid Margin="0,4">
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="Auto" />
-                                                <ColumnDefinition Width="*" />
-                                                <ColumnDefinition Width="Auto" />
-                                            </Grid.ColumnDefinitions>
-                                            <Grid
-                                                Width="40"
-                                                Height="40"
-                                                Margin="0,0,12,0"
-                                                Background="{ThemeResource LayerFillColorAltBrush}"
-                                                CornerRadius="4">
-                                                <FontIcon
-                                                    FontSize="16"
-                                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                                    Glyph="&#xE8D6;" />
-                                                <Image Source="{x:Bind AlbumArtUrl, Mode=OneWay}" Stretch="UniformToFill" />
-                                            </Grid>
-
-                                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                                <TextBlock Style="{ThemeResource BodyStrongTextBlockStyle}" Text="{x:Bind Title}" />
-                                                <TextBlock
-                                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                                    Style="{ThemeResource CaptionTextBlockStyle}"
-                                                    Text="{x:Bind Artist}" />
-                                            </StackPanel>
-
-                                            <TextBlock
-                                                Grid.Column="2"
-                                                VerticalAlignment="Center"
-                                                FontWeight="SemiBold">
-                                                <Run Text="{x:Bind PlayCount}" />
-                                                <Run
-                                                    x:Uid="StatsDashboardControlTrackCountText"
-                                                    FontSize="10"
-                                                    FontWeight="Normal"
-                                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                                            </TextBlock>
-                                        </Grid>
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
-                        </StackPanel>
-                    </Grid>
-
-                </Grid>
-
-                <!--  播放源分布  -->
-                <Grid
-                    Grid.Row="4"
-                    Margin="36,0"
-                    Padding="24"
-                    Style="{ThemeResource CardGridStyle}">
-                    <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto" />
                             <RowDefinition Height="*" />
                         </Grid.RowDefinitions>
+
+                        <TextBlock x:Uid="StatsDashboardControlTopArtists" Style="{ThemeResource SubtitleTextBlockStyle}" />
+
+                        <ItemsRepeater
+                            x:Name="ArtistsRepeater"
+                            Grid.Row="1"
+                            Margin="0,16,0,0"
+                            ItemsSource="{x:Bind ViewModel.TopArtists, Mode=OneWay}"
+                            SizeChanged="ArtistsRepeater_SizeChanged"
+                            Visibility="{x:Bind ViewModel.TopArtists.Count, Mode=OneWay, Converter={StaticResource IntToVisibilityConverter}, ConverterParameter=0}">
+                            <ItemsRepeater.Layout>
+                                <UniformGridLayout
+                                    ItemsStretch="Fill"
+                                    MinColumnSpacing="10"
+                                    MinItemWidth="100"
+                                    MinRowSpacing="14" />
+                            </ItemsRepeater.Layout>
+                            <ItemsRepeater.ItemTemplate>
+                                <DataTemplate x:DataType="stats:ArtistPlayCount">
+                                    <StackPanel HorizontalAlignment="Stretch" Spacing="4">
+                                        <Grid
+                                            Width="56"
+                                            Height="56"
+                                            HorizontalAlignment="Center">
+                                            <Ellipse Fill="{ThemeResource AccentFillColorDefaultBrush}" Opacity="0.8" />
+                                            <TextBlock
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Center"
+                                                FontSize="20"
+                                                FontWeight="SemiBold"
+                                                Foreground="White"
+                                                Text="{x:Bind Initial}" />
+                                            <Ellipse Width="56" Height="56">
+                                                <Ellipse.Fill>
+                                                    <ImageBrush ImageSource="{x:Bind AvatarUrl, Mode=OneWay, Converter={StaticResource UrlToImageSourceConverter}}" Stretch="UniformToFill" />
+                                                </Ellipse.Fill>
+                                            </Ellipse>
+                                            <Grid
+                                                Width="18"
+                                                Height="18"
+                                                HorizontalAlignment="Left"
+                                                VerticalAlignment="Top">
+                                                <Border
+                                                    Background="{ThemeResource AccentFillColorDefaultBrush}"
+                                                    CornerRadius="9"
+                                                    Opacity="{x:Bind RankBadgeOpacity}" />
+                                                <TextBlock
+                                                    HorizontalAlignment="Center"
+                                                    VerticalAlignment="Center"
+                                                    FontSize="10"
+                                                    FontWeight="SemiBold"
+                                                    Foreground="White"
+                                                    Text="{x:Bind Rank}" />
+                                            </Grid>
+                                        </Grid>
+                                        <TextBlock
+                                            HorizontalAlignment="Stretch"
+                                            FontSize="13"
+                                            FontWeight="SemiBold"
+                                            Text="{x:Bind Artist}"
+                                            TextAlignment="Center"
+                                            TextTrimming="CharacterEllipsis" />
+                                        <TextBlock
+                                            HorizontalAlignment="Center"
+                                            FontSize="11"
+                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}">
+                                            <Run Text="{x:Bind PlayCount}" />
+                                            <Run
+                                                x:Uid="StatsDashboardControlTrackCountText"
+                                                FontSize="10"
+                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                        </TextBlock>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsRepeater.ItemTemplate>
+                        </ItemsRepeater>
+
                         <TextBlock
+                            x:Uid="StatsDashboardControlSectionEmpty"
+                            Grid.Row="1"
+                            Margin="0,16"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            FontSize="12"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Visibility="{x:Bind ViewModel.TopArtists.Count, Mode=OneWay, Converter={StaticResource IntNegationToVisibilityConverter}}" />
+                    </Grid>
+
+                    <!--  热门曲目  -->
+                    <Grid
+                        x:Name="TracksCard"
+                        Grid.Row="1"
+                        Grid.Column="5"
+                        Grid.ColumnSpan="7"
+                        Margin="0,0,0,16"
+                        Padding="20"
+                        Style="{ThemeResource CardGridStyle}">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+
+                        <TextBlock x:Uid="StatsDashboardControlTopSongs" Style="{ThemeResource SubtitleTextBlockStyle}" />
+
+                        <ItemsRepeater
+                            x:Name="TracksRepeater"
+                            Grid.Row="1"
+                            Margin="0,12,0,0"
+                            ItemsSource="{x:Bind ViewModel.TopSongs, Mode=OneWay}"
+                            SizeChanged="TracksRepeater_SizeChanged"
+                            Visibility="{x:Bind ViewModel.TopSongs.Count, Mode=OneWay, Converter={StaticResource IntToVisibilityConverter}, ConverterParameter=0}">
+                            <ItemsRepeater.Layout>
+                                <UniformGridLayout
+                                    ItemsStretch="Fill"
+                                    MinColumnSpacing="18"
+                                    MinItemWidth="240"
+                                    MinRowSpacing="8" />
+                            </ItemsRepeater.Layout>
+                            <ItemsRepeater.ItemTemplate>
+                                <DataTemplate x:DataType="stats:SongPlayCount">
+                                    <Grid Margin="0,2" ColumnSpacing="10">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <Grid
+                                            Width="40"
+                                            Height="40"
+                                            Background="{ThemeResource LayerFillColorAltBrush}"
+                                            CornerRadius="4">
+                                            <FontIcon
+                                                FontSize="16"
+                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                Glyph="&#xE8D6;" />
+                                            <Image Source="{x:Bind AlbumArtUrl, Mode=OneWay, Converter={StaticResource UrlToImageSourceConverter}}" Stretch="UniformToFill" />
+                                        </Grid>
+
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                            <TextBlock
+                                                FontSize="13"
+                                                FontWeight="SemiBold"
+                                                Text="{x:Bind Title}"
+                                                TextTrimming="CharacterEllipsis" />
+                                            <TextBlock
+                                                FontSize="11"
+                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                Text="{x:Bind Artist}"
+                                                TextTrimming="CharacterEllipsis" />
+                                        </StackPanel>
+
+                                        <TextBlock
+                                            Grid.Column="2"
+                                            VerticalAlignment="Center"
+                                            FontWeight="SemiBold">
+                                            <Run Text="{x:Bind PlayCount}" />
+                                            <Run
+                                                x:Uid="StatsDashboardControlTrackCountText"
+                                                FontSize="10"
+                                                FontWeight="Normal"
+                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                        </TextBlock>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsRepeater.ItemTemplate>
+                        </ItemsRepeater>
+
+                        <TextBlock
+                            x:Uid="StatsDashboardControlSectionEmpty"
+                            Grid.Row="1"
+                            Margin="0,16"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            FontSize="12"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Visibility="{x:Bind ViewModel.TopSongs.Count, Mode=OneWay, Converter={StaticResource IntNegationToVisibilityConverter}}" />
+                    </Grid>
+
+                    <!--  来源  -->
+                    <Grid
+                        x:Name="SourcesCard"
+                        Grid.Row="2"
+                        Grid.Column="0"
+                        Grid.ColumnSpan="12"
+                        Padding="20,16"
+                        Style="{ThemeResource CardGridStyle}">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <TextBlock
+                            x:Name="SourcesTitle"
                             x:Uid="StatsDashboardControlSources"
                             Margin="0,0,0,12"
                             Style="{ThemeResource SubtitleTextBlockStyle}" />
 
-                        <charts:SourceBarChartControl
-                            Grid.Row="1"
-                            MinHeight="250"
-                            Margin="0,16,0,0"
-                            ItemsSource="{x:Bind ViewModel.SourceSeries, Mode=OneWay}" />
+                        <Grid
+                            x:Name="SourcesBody"
+                            Grid.Row="1">
 
+                            <ItemsRepeater
+                                x:Name="SourcesRepeater"
+                                VerticalAlignment="Center"
+                                ItemsSource="{x:Bind ViewModel.SourceSeries, Mode=OneWay}"
+                                SizeChanged="SourcesRepeater_SizeChanged"
+                                Visibility="{x:Bind ViewModel.SourceSeries.Count, Mode=OneWay, Converter={StaticResource IntToVisibilityConverter}, ConverterParameter=0}">
+                                <ItemsRepeater.Layout>
+                                    <UniformGridLayout
+                                        ItemsStretch="Fill"
+                                        MinColumnSpacing="28"
+                                        MinItemWidth="200"
+                                        MinRowSpacing="10" />
+                                </ItemsRepeater.Layout>
+                                <ItemsRepeater.ItemTemplate>
+                                    <DataTemplate x:DataType="stats:PlayerSourceItem">
+                                        <Grid ColumnSpacing="10">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+
+                                            <Grid
+                                                Width="28"
+                                                Height="28"
+                                                VerticalAlignment="Center">
+                                                <Border Background="{ThemeResource LayerFillColorAltBrush}" CornerRadius="7" />
+                                                <FontIcon
+                                                    FontSize="13"
+                                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                    Glyph="&#xE8D6;" />
+                                                <Image behaviors:AppProperties.Aumid="{x:Bind PlayerId}" Stretch="Uniform" />
+                                            </Grid>
+
+                                            <StackPanel
+                                                Grid.Column="1"
+                                                VerticalAlignment="Center"
+                                                Spacing="4">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock
+                                                        FontSize="12.5"
+                                                        Text="{x:Bind Name}"
+                                                        TextTrimming="CharacterEllipsis" />
+                                                    <TextBlock
+                                                        Grid.Column="1"
+                                                        Margin="10,0,0,0"
+                                                        FontSize="11.5"
+                                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}">
+                                                        <Run Text="{x:Bind Count}" />
+                                                        <Run
+                                                            x:Uid="StatsDashboardControlTrackCountText"
+                                                            FontSize="10"
+                                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                                    </TextBlock>
+                                                </Grid>
+                                                <ProgressBar
+                                                    Height="6"
+                                                    CornerRadius="3"
+                                                    Maximum="{x:Bind MaxCount}"
+                                                    Value="{x:Bind Count}" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsRepeater.ItemTemplate>
+                            </ItemsRepeater>
+
+                            <TextBlock
+                                x:Uid="StatsDashboardControlSectionEmpty"
+                                Margin="0,8"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                FontSize="12"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Visibility="{x:Bind ViewModel.SourceSeries.Count, Mode=OneWay, Converter={StaticResource IntNegationToVisibilityConverter}}" />
+                        </Grid>
                     </Grid>
+
                 </Grid>
 
-                <!--  记录条  -->
+                <!--  整页空状态  -->
                 <Grid
-                    Grid.Row="6"
-                    Margin="36,0,36,0"
-                    Visibility="{x:Bind ViewModel.GSMTCService.IsScrobbled, Mode=OneWay, Converter={StaticResource BoolNegationToVisibilityConverter}}">
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                    </Grid.RowDefinitions>
-                    <InfoBar
-                        x:Uid="StatsDashboardControlRecording"
-                        Grid.Row="0"
-                        IsClosable="False"
-                        IsOpen="True"
-                        Message="{x:Bind ViewModel.GSMTCService.CurrentSongInfo.Title, Mode=OneWay}" />
-                    <ProgressBar
-                        Grid.Row="1"
-                        Background="Transparent"
-                        Maximum="{x:Bind ViewModel.GSMTCService.TargetScrobbledDuration.TotalSeconds, Mode=OneWay}"
-                        ShowPaused="{x:Bind ViewModel.GSMTCService.CurrentIsPlaying, Mode=OneWay, Converter={StaticResource BoolNegationConverter}}"
-                        Value="{x:Bind ViewModel.GSMTCService.ScrobbledDuration.TotalSeconds, Mode=OneWay}" />
+                    x:Name="EmptyPanel"
+                    Grid.Row="1"
+                    MinHeight="320"
+                    Padding="36"
+                    Style="{ThemeResource CardGridStyle}"
+                    Visibility="{x:Bind ViewModel.ShowEmptyState, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <StackPanel
+                        MaxWidth="480"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center">
+                        <local:EmptyStateControl x:Uid="StatsDashboardControlEmpty" Icon="Calendar" />
+                        <TextBlock
+                            x:Uid="StatsDashboardControlEmptyHint"
+                            Margin="0,6,0,0"
+                            HorizontalAlignment="Center"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{ThemeResource BodyTextBlockStyle}"
+                            TextAlignment="Center"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
                 </Grid>
-
-                <Grid Grid.Row="7" Height="32" />
-
             </Grid>
         </ScrollViewer>
-
-        <!--<Button
-            HorizontalAlignment="Center"
-            VerticalAlignment="Bottom"
-            Command="{x:Bind ViewModel.GenerateTestDataCommand}"
-            Content="TEST" />-->
 
         <local:StoryViewerControl
             x:Name="StoryViewer"

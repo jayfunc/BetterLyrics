@@ -1,4 +1,5 @@
 using BetterLyrics.Core.Collections;
+using BetterLyrics.Core.Enums;
 using BetterLyrics.Core.Helpers;
 using BetterLyrics.Core.Models.Entities;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -42,6 +43,10 @@ public partial class AppSettings : ObservableObject
 
     [ObservableProperty]
     public partial FullyObservableCollection<MediaSourceProviderInfo> MediaSourceProvidersInfo { get; set; } = [];
+
+    [ObservableProperty]
+    public partial FullyObservableCollection<ArtistImageSearchProviderInfo> ArtistImageSearchProvidersInfo { get; set; } =
+        [.. Enum.GetValues<ArtistImageProvider>().Select(p => new ArtistImageSearchProviderInfo(p, true))];
 
     [Obsolete]
     [ObservableProperty]

@@ -939,14 +939,25 @@
   <data name="StandardMode" xml:space="preserve"><value>スタンダード モード</value></data>
   <data name="StatsDashboardControlActivityByHour.Text" xml:space="preserve"><value>時間別のアクティビティ</value></data>
   <data name="StatsDashboardControlAllTime.Content" xml:space="preserve"><value>全期間</value></data>
+  <data name="StatsDashboardControlArtistImageProvidersButtonToolTip.Text" xml:space="preserve"><value>アーティスト画像ソースの設定</value></data>
+  <data name="StatsDashboardControlArtistImageProvidersDescription.Text" xml:space="preserve"><value>ドラッグで検索順を変更し、スイッチでソースの有効/無効を切り替え; 画像が見つからない場合はトップ トラックのカバー、次にアーティスト名の頭文字にフォールバックします</value></data>
+  <data name="StatsDashboardControlArtistImageProvidersLastFmUnavailableInfoBar.Message" xml:space="preserve"><value>Last.fm のアーティスト画像検索には独自の Last.fm Pro キーが必要です。組み込みキーはスクロブルのアップロードのみ対応しており、統合でカスタム Pro キーに切り替えると有効になります。</value></data>
+  <data name="StatsDashboardControlArtistImageProvidersTitle.Text" xml:space="preserve"><value>アーティスト画像のソース</value></data>
   <data name="StatsDashboardControlCustom.Content" xml:space="preserve"><value>カスタム</value></data>
+  <data name="StatsDashboardControlEmpty.Text" xml:space="preserve"><value>この期間の再生履歴はありません</value></data>
+  <data name="StatsDashboardControlEmptyHint.Text" xml:space="preserve"><value>より長い期間に切り替えるか、曲を数曲再生してからもう一度ご覧ください</value></data>
   <data name="StatsDashboardControlEnd.Header" xml:space="preserve"><value>終了</value></data>
   <data name="StatsDashboardControlHeatmap.Text" xml:space="preserve"><value>ヒートマップ</value></data>
+  <data name="StatsDashboardControlHeatmapLegendLess.Text" xml:space="preserve"><value>少ない</value></data>
+  <data name="StatsDashboardControlHeatmapLegendMore.Text" xml:space="preserve"><value>多い</value></data>
   <data name="StatsDashboardControlLeastActive.Text" xml:space="preserve"><value>最も少ない時間帯</value></data>
   <data name="StatsDashboardControlMostActive.Text" xml:space="preserve"><value>最も多い時間帯</value></data>
-  <data name="StatsDashboardControlRecording.Title" xml:space="preserve"><value>スクロブル中…</value></data>
+  <data name="StatsDashboardControlMostActiveDaySummary" xml:space="preserve"><value>最も活発な日：{0} · {1} 回</value></data>
+  <data name="StatsDashboardControlRecording.Text" xml:space="preserve"><value>スクロブル中</value></data>
+  <data name="StatsDashboardControlSectionEmpty.Text" xml:space="preserve"><value>データがありません</value></data>
   <data name="StatsDashboardControlSources.Text" xml:space="preserve"><value>ソース</value></data>
   <data name="StatsDashboardControlStart.Header" xml:space="preserve"><value>開始</value></data>
+  <data name="StatsDashboardControlStreakSummary" xml:space="preserve"><value>最長連続：{0} 日</value></data>
   <data name="StatsDashboardControlThisMonth.Content" xml:space="preserve"><value>今月</value></data>
   <data name="StatsDashboardControlThisQuarter.Content" xml:space="preserve"><value>今四半期</value></data>
   <data name="StatsDashboardControlThisWeek.Content" xml:space="preserve"><value>今週</value></data>
@@ -957,6 +968,7 @@
   <data name="StatsDashboardControlTopSongs.Text" xml:space="preserve"><value>トップ トラック</value></data>
   <data name="StatsDashboardControlTopSource.Text" xml:space="preserve"><value>トップ ソース</value></data>
   <data name="StatsDashboardControlTotalDuration.Text" xml:space="preserve"><value>合計時間</value></data>
+  <data name="StatsDashboardControlTotalPlaysSummary" xml:space="preserve"><value>合計再生：{0} 回</value></data>
   <data name="StatsDashboardControlTrackCountText.Text" xml:space="preserve"><value>回</value></data>
   <data name="StatsDashboardControlTracksPlayed.Text" xml:space="preserve"><value>再生したトラック</value></data>
   <data name="SystemTrayExit.Text" xml:space="preserve"><value>終了</value></data>
