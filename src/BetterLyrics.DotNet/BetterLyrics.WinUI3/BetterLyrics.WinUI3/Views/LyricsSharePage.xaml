@@ -302,8 +302,8 @@
                     HorizontalAlignment="Right"
                     VerticalAlignment="Top"
                     SelectedIndex="{x:Bind ViewModel.SelectedStyleDisplayTypeIndex, Mode=TwoWay}">
-                    <controls:SegmentedItem Content="{icx:FluentIcon Icon=CalendarWorkWeek, FontSize=20}" />
-                    <controls:SegmentedItem Content="{icx:FluentIcon Icon=CalendarDay, FontSize=20}" />
+                    <controls:SegmentedItem Content="{icx:SymbolIcon Symbol=CalendarWorkWeek, FontSize=16}" />
+                    <controls:SegmentedItem Content="{icx:SymbolIcon Symbol=CalendarDay, FontSize=16}" />
                 </controls:Segmented>
             </Grid>
 
@@ -318,9 +318,9 @@
                         <ToolTipService.ToolTip>
                             <ToolTip x:Uid="LyricsSharePageOpenSharedImagesFolder" />
                         </ToolTipService.ToolTip>
-                        <ic:FluentIcon
-                            FontSize="20"
-                            Icon="FolderOpen" />
+                        <ic:SymbolIcon
+                            FontSize="16"
+                            Symbol="FolderOpen" />
                     </Button>
                 </StackPanel>
             </Grid>

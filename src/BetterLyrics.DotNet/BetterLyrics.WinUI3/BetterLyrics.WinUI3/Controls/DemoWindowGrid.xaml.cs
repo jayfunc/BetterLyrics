@@ -15,7 +15,7 @@ using System.Threading.Tasks;
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
 
-using FluentIcons.Common;
+using Symbol = FluentIcons.Common.Symbol;
 namespace BetterLyrics.WinUI3.Controls;
 
 public sealed partial class DemoWindowGrid : UserControl
@@ -197,7 +197,7 @@ public sealed partial class DemoWindowGrid : UserControl
 
         if (background is not null) MonitorWarningBackground.Background = background;
 
-        MonitorWarningIcon.Icon = caution ? Icon.Power : Icon.Warning;
+        MonitorWarningIcon.Symbol = caution ? Symbol.Power : Symbol.Warning;
     }
 
     private static Brush? GetBrush(string key) =>

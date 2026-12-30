@@ -109,11 +109,11 @@
                                     <Grid.OpacityTransition>
                                         <ScalarTransition />
                                     </Grid.OpacityTransition>
-                                    <ic:FluentIcon
+                                    <ic:SymbolIcon
                                         HorizontalAlignment="Center"
                                         VerticalAlignment="Center"
-                                        FontSize="20"
-                                        Icon="ChevronUp" />
+                                        FontSize="16"
+                                        Symbol="ChevronUp" />
                                 </Grid>
                             </Grid>
                             <StackPanel VerticalAlignment="Center">
@@ -145,10 +145,10 @@
                                     <Run Text="{Binding ElementName=TimelineSlider, Path=Maximum, Converter={StaticResource SecondsToFormattedTimeConverter}}" />
                                 </Paragraph>
                             </RichTextBlock>
-                            <ic:FluentIcon
+                            <ic:SymbolIcon
                                 VerticalAlignment="Center"
-                                FontSize="15"
-                                Icon="ChevronDown"
+                                FontSize="12"
+                                Symbol="ChevronDown"
                                 Visibility="{x:Bind ShowPlayingQueueButton, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
                         </StackPanel>
 
@@ -177,52 +177,52 @@
                             </ToolTipService.ToolTip>
                             <Button.Content>
                                 <Grid>
-                                    <ic:FluentIcon
-                                        FontSize="20"
-                                        Icon="ArrowRepeatAll"
+                                    <ic:SymbolIcon
+                                        FontSize="16"
+                                        Symbol="ArrowRepeatAll"
                                         Opacity="{x:Bind ViewModel.AppSettings.MusicGallerySettings.PlaybackOrder, Mode=OneWay, Converter={StaticResource EnumToOpacityConverter}, ConverterParameter=0}">
-                                        <ic:FluentIcon.OpacityTransition>
+                                        <ic:SymbolIcon.OpacityTransition>
                                             <ScalarTransition />
-                                        </ic:FluentIcon.OpacityTransition>
-                                    </ic:FluentIcon>
-                                    <ic:FluentIcon
-                                        FontSize="20"
-                                        Icon="ArrowRepeat1"
+                                        </ic:SymbolIcon.OpacityTransition>
+                                    </ic:SymbolIcon>
+                                    <ic:SymbolIcon
+                                        FontSize="16"
+                                        Symbol="ArrowRepeat1"
                                         Opacity="{x:Bind ViewModel.AppSettings.MusicGallerySettings.PlaybackOrder, Mode=OneWay, Converter={StaticResource EnumToOpacityConverter}, ConverterParameter=1}">
-                                        <ic:FluentIcon.OpacityTransition>
+                                        <ic:SymbolIcon.OpacityTransition>
                                             <ScalarTransition />
-                                        </ic:FluentIcon.OpacityTransition>
-                                    </ic:FluentIcon>
-                                    <ic:FluentIcon
-                                        FontSize="20"
-                                        Icon="ArrowShuffle"
+                                        </ic:SymbolIcon.OpacityTransition>
+                                    </ic:SymbolIcon>
+                                    <ic:SymbolIcon
+                                        FontSize="16"
+                                        Symbol="ArrowShuffle"
                                         Opacity="{x:Bind ViewModel.AppSettings.MusicGallerySettings.PlaybackOrder, Mode=OneWay, Converter={StaticResource EnumToOpacityConverter}, ConverterParameter=2}">
-                                        <ic:FluentIcon.OpacityTransition>
+                                        <ic:SymbolIcon.OpacityTransition>
                                             <ScalarTransition />
-                                        </ic:FluentIcon.OpacityTransition>
-                                    </ic:FluentIcon>
+                                        </ic:SymbolIcon.OpacityTransition>
+                                    </ic:SymbolIcon>
                                 </Grid>
                             </Button.Content>
                         </Button>
                         <!--  上一曲目  -->
                         <Button
                             Command="{x:Bind ViewModel.PreviousSongCommand}"
-                            Content="{icx:FluentIcon Icon=Previous, IconVariant=Filled, FontSize=25}"
+                            Content="{icx:SymbolIcon Symbol=Previous, IconVariant=Filled}"
                             Style="{ThemeResource GhostButtonStyle}" />
                         <Button
                             Command="{x:Bind ViewModel.PauseSongCommand}"
-                            Content="{icx:FluentIcon Icon=Pause, IconVariant=Filled, FontSize=25}"
+                            Content="{icx:SymbolIcon Symbol=Pause, IconVariant=Filled}"
                             Style="{ThemeResource GhostButtonStyle}"
                             Visibility="{x:Bind ViewModel.IsPlaying, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
                         <Button
                             Command="{x:Bind ViewModel.PlaySongCommand}"
-                            Content="{icx:FluentIcon Icon=Play, IconVariant=Filled, FontSize=25}"
+                            Content="{icx:SymbolIcon Symbol=Play, IconVariant=Filled}"
                             Style="{ThemeResource GhostButtonStyle}"
                             Visibility="{x:Bind ViewModel.IsPlaying, Mode=OneWay, Converter={StaticResource BoolNegationToVisibilityConverter}}" />
                         <!--  Next track  -->
                         <Button
                             Command="{x:Bind ViewModel.NextSongCommand}"
-                            Content="{icx:FluentIcon Icon=Next, IconVariant=Filled, FontSize=25}"
+                            Content="{icx:SymbolIcon Symbol=Next, IconVariant=Filled}"
                             Style="{ThemeResource GhostButtonStyle}" />
                         <!--  播放队列按钮  -->
                         <ToggleButton
@@ -230,7 +230,7 @@
                             Click="PlayingQueueButton_Click"
                             Style="{ThemeResource GhostToggleButtonStyle}"
                             Visibility="{x:Bind ShowPlayingQueueButton, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}">
-                            <ic:FluentIcon FontSize="25" Icon="TextBulletList" />
+                            <ic:SymbolIcon Symbol="TextBulletList" />
                             <ToolTipService.ToolTip>
                                 <TextBlock x:Uid="MusicGalleryPagePlayingQueue" />
                             </ToolTipService.ToolTip>
@@ -255,10 +255,10 @@
                                 <Grid>
 
                                     <!--  Volumn: 0  -->
-                                    <ic:FluentIcon FontSize="25" Icon="SpeakerMute">
-                                        <ic:FluentIcon.OpacityTransition>
+                                    <ic:SymbolIcon Symbol="SpeakerMute">
+                                        <ic:SymbolIcon.OpacityTransition>
                                             <ScalarTransition />
-                                        </ic:FluentIcon.OpacityTransition>
+                                        </ic:SymbolIcon.OpacityTransition>
                                         <interactivity:Interaction.Behaviors>
                                             <interactivity:DataTriggerBehavior
                                                 Binding="{x:Bind ViewModel.Volume, Mode=OneWay}"
@@ -273,15 +273,15 @@
                                                 <interactivity:ChangePropertyAction PropertyName="Opacity" Value="0" />
                                             </interactivity:DataTriggerBehavior>
                                         </interactivity:Interaction.Behaviors>
-                                    </ic:FluentIcon>
+                                    </ic:SymbolIcon>
 
                                     <!--  Volumn: 1-32  -->
-                                    <ic:FluentIcon
-                                        x:Name="VolumeLevel1" FontSize="25"
-                                        Icon="Speaker1">
-                                        <ic:FluentIcon.OpacityTransition>
+                                    <ic:SymbolIcon
+                                        x:Name="VolumeLevel1"
+                                        Symbol="Speaker1">
+                                        <ic:SymbolIcon.OpacityTransition>
                                             <ScalarTransition />
-                                        </ic:FluentIcon.OpacityTransition>
+                                        </ic:SymbolIcon.OpacityTransition>
                                         <interactivity:Interaction.Behaviors>
                                             <interactivity:DataTriggerBehavior
                                                 Binding="{x:Bind ViewModel.Volume, Mode=OneWay}"
@@ -296,15 +296,15 @@
                                                 <interactivity:ChangePropertyAction PropertyName="Opacity" Value="0" />
                                             </interactivity:DataTriggerBehavior>
                                         </interactivity:Interaction.Behaviors>
-                                    </ic:FluentIcon>
+                                    </ic:SymbolIcon>
 
                                     <!--  Volumn: 33-65  -->
-                                    <ic:FluentIcon
-                                        x:Name="VolumeLevel2" FontSize="25"
-                                        Icon="Speaker2">
-                                        <ic:FluentIcon.OpacityTransition>
+                                    <ic:SymbolIcon
+                                        x:Name="VolumeLevel2"
+                                        Symbol="Speaker2">
+                                        <ic:SymbolIcon.OpacityTransition>
                                             <ScalarTransition />
-                                        </ic:FluentIcon.OpacityTransition>
+                                        </ic:SymbolIcon.OpacityTransition>
                                         <interactivity:Interaction.Behaviors>
                                             <interactivity:DataTriggerBehavior
                                                 Binding="{x:Bind ViewModel.Volume, Mode=OneWay}"
@@ -319,15 +319,15 @@
                                                 <interactivity:ChangePropertyAction PropertyName="Opacity" Value="0" />
                                             </interactivity:DataTriggerBehavior>
                                         </interactivity:Interaction.Behaviors>
-                                    </ic:FluentIcon>
+                                    </ic:SymbolIcon>
 
                                     <!--  Volumn: 66-100  -->
-                                    <ic:FluentIcon
-                                        x:Name="VolumeLevel3" FontSize="25"
-                                        Icon="Speaker2">
-                                        <ic:FluentIcon.OpacityTransition>
+                                    <ic:SymbolIcon
+                                        x:Name="VolumeLevel3"
+                                        Symbol="Speaker2">
+                                        <ic:SymbolIcon.OpacityTransition>
                                             <ScalarTransition />
-                                        </ic:FluentIcon.OpacityTransition>
+                                        </ic:SymbolIcon.OpacityTransition>
                                         <interactivity:Interaction.Behaviors>
                                             <interactivity:DataTriggerBehavior
                                                 Binding="{x:Bind ViewModel.Volume, Mode=OneWay}"
@@ -342,7 +342,7 @@
                                                 <interactivity:ChangePropertyAction PropertyName="Opacity" Value="0" />
                                             </interactivity:DataTriggerBehavior>
                                         </interactivity:Interaction.Behaviors>
-                                    </ic:FluentIcon>
+                                    </ic:SymbolIcon>
                                 </Grid>
 
                                 <Button.ContextFlyout>
@@ -354,12 +354,12 @@
                                                     <ColumnDefinition Width="Auto" />
                                                     <ColumnDefinition Width="200" />
                                                 </Grid.ColumnDefinitions>
-                                                <ic:FluentIcon
+                                                <ic:SymbolIcon
                                                     Grid.Column="0"
                                                     Margin="0,9,0,0"
                                                     VerticalAlignment="Top"
-                                                    FontSize="20"
-                                                    Icon="Speaker2" />
+                                                    FontSize="16"
+                                                    Symbol="Speaker2" />
                                                 <local:ExtendedSlider
                                                     Grid.Column="1"
                                                     Frequency="1"
@@ -404,7 +404,7 @@
                         <!--  Stop media session  -->
                         <Button
                             Command="{x:Bind ViewModel.StopTrackCommand}"
-                            Content="{icx:FluentIcon Icon=Power, FontSize=20}"
+                            Content="{icx:SymbolIcon Symbol=Power, FontSize=16}"
                             Style="{ThemeResource GhostButtonStyle}"
                             Visibility="{x:Bind ShowStopButton, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
                             <ToolTipService.ToolTip>
@@ -414,7 +414,7 @@
 
                         <!--  More  -->
                         <Button
-                            Content="{icx:FluentIcon Icon=MoreHorizontal, FontSize=25}"
+                            Content="{icx:SymbolIcon Symbol=MoreHorizontal}"
                             Style="{ThemeResource GhostButtonStyle}"
                             Visibility="{x:Bind ShowMoreButton, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
                             <Button.Flyout>
@@ -423,12 +423,12 @@
                                     <MenuFlyoutItem
                                         x:Uid="LyricsPageLyricsSearch"
                                         Command="{x:Bind ViewModel.NavigationService.OpenLyricsSearchWindowCommand}"
-                                        Icon="{icx:FluentIcon Icon=Subtitles, FontSize=25}" />
+                                        Icon="{icx:SymbolIcon Symbol=Subtitles}" />
                                     <!--  Config current lyrics window shortcut settings  -->
                                     <MenuFlyoutItem
                                         x:Uid="NowPlayingBarConfigCurrentLyricsWindow"
                                         Click="LyricsSettingsShortcutMenuFlyoutItem_Click"
-                                        Icon="{icx:FluentIcon Icon=WindowMultiple, FontSize=25}">
+                                        Icon="{icx:SymbolIcon Symbol=WindowMultiple}">
                                         <MenuFlyoutItem.ContextFlyout>
                                             <Flyout
                                                 x:Name="LyricsSettingsFlyout"
@@ -443,7 +443,7 @@
                                     <MenuFlyoutItem
                                         x:Uid="NowPlayingBarConfigCurrentPlaybackSource"
                                         Click="PlaybackSettingsShortcutMenuFlyoutItem_Click"
-                                        Icon="{icx:FluentIcon Icon=FilmstripMusicNote2, FontSize=25}">
+                                        Icon="{icx:SymbolIcon Symbol=FilmstripMusicNote2}">
                                         <MenuFlyoutItem.ContextFlyout>
                                             <Flyout
                                                 x:Name="PlaybackSettingsFlyout"
@@ -458,17 +458,17 @@
                                     <MenuFlyoutItem
                                         x:Uid="SystemTrayStats"
                                         Command="{x:Bind ViewModel.NavigationService.OpenStatsDashboardWindowCommand}"
-                                        Icon="{icx:FluentIcon Icon=DataArea, FontSize=25}" />
+                                        Icon="{icx:SymbolIcon Symbol=DataArea}" />
                                     <!--  Lyrics Card  -->
                                     <MenuFlyoutItem
                                         x:Uid="LyricsPageLyricsCard"
                                         Command="{x:Bind ViewModel.NavigationService.OpenLyricsShareWindowCommand}"
-                                        Icon="{icx:FluentIcon Icon=Note, FontSize=25}" />
+                                        Icon="{icx:SymbolIcon Symbol=Note}" />
                                     <!--  Settings  -->
                                     <MenuFlyoutItem
                                         x:Uid="LyricsPageSettings"
                                         Command="{x:Bind ViewModel.NavigationService.OpenSettingsWindowCommand}"
-                                        Icon="{icx:FluentIcon Icon=Settings, FontSize=25}" />
+                                        Icon="{icx:SymbolIcon Symbol=Settings}" />
                                 </MenuFlyout>
                             </Button.Flyout>
                         </Button>
@@ -586,7 +586,7 @@
                                     Margin="0,0,8,0"
                                     HorizontalAlignment="Right"
                                     Click="OpenPlaybackSourceButton_Click"
-                                    Content="{icx:FluentIcon Icon=Open, FontSize=20}"
+                                    Content="{icx:SymbolIcon Symbol=Open, FontSize=16}"
                                     Style="{ThemeResource GhostButtonStyle}"
                                     Visibility="{x:Bind ViewModel.IsExternalSourceInfoVisible, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
                                 <Grid

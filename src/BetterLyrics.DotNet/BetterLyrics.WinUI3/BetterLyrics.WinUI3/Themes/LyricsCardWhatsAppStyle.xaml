@@ -63,16 +63,16 @@
                                 VerticalAlignment="Center"
                                 Orientation="Horizontal"
                                 Spacing="24">
-                                <ic:FluentIcon
-                                    FontSize="20"
+                                <ic:SymbolIcon
+                                    FontSize="16"
                                     FontWeight="SemiBold"
                                     Foreground="#000000"
-                                    Icon="Search" />
-                                <ic:FluentIcon
-                                    FontSize="20"
+                                    Symbol="Search" />
+                                <ic:SymbolIcon
+                                    FontSize="16"
                                     FontWeight="SemiBold"
                                     Foreground="#000000"
-                                    Icon="MoreHorizontal" />
+                                    Symbol="MoreHorizontal" />
                             </StackPanel>
                         </Grid>
 
@@ -205,17 +205,17 @@
                                                                     Foreground="#667781"
                                                                     Text="10:07 AM" />
                                                                 <Grid VerticalAlignment="Center">
-                                                                    <ic:FluentIcon
-                                                                        FontSize="16"
+                                                                    <ic:SymbolIcon
+                                                                        FontSize="13"
                                                                         FontWeight="Bold"
                                                                         Foreground="#53BDEB"
-                                                                        Icon="Checkmark" />
-                                                                    <ic:FluentIcon
+                                                                        Symbol="Checkmark" />
+                                                                    <ic:SymbolIcon
                                                                         Margin="6,0,0,0"
-                                                                        FontSize="16"
+                                                                        FontSize="13"
                                                                         FontWeight="Bold"
                                                                         Foreground="#53BDEB"
-                                                                        Icon="Checkmark" />
+                                                                        Symbol="Checkmark" />
                                                                 </Grid>
                                                             </StackPanel>
                                                         </StackPanel>
@@ -254,16 +254,14 @@
                                 VerticalAlignment="Center"
                                 Orientation="Horizontal"
                                 Spacing="20">
-                                <ic:FluentIcon
-                                    FontSize="25"
+                                <ic:SymbolIcon
                                     FontWeight="SemiBold"
                                     Foreground="#000000"
-                                    Icon="Add" />
-                                <ic:FluentIcon
-                                    FontSize="25"
+                                    Symbol="Add" />
+                                <ic:SymbolIcon
                                     FontWeight="SemiBold"
                                     Foreground="#000000"
-                                    Icon="Emoji" />
+                                    Symbol="Emoji" />
                             </StackPanel>
 
                             <TextBlock
@@ -272,14 +270,13 @@
                                 Foreground="#666666"
                                 Text="BetterLyrics" />
 
-                            <ic:FluentIcon
+                            <ic:SymbolIcon
                                 Grid.Column="2"
                                 Margin="16,0,20,0"
                                 VerticalAlignment="Center"
-                                FontSize="25"
                                 FontWeight="SemiBold"
                                 Foreground="#000000"
-                                Icon="Mic" />
+                                Symbol="Mic" />
                         </Grid>
 
                     </Grid>

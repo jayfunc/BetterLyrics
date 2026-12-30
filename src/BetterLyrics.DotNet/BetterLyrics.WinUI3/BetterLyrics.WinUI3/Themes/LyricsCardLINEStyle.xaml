@@ -37,9 +37,9 @@
                                 VerticalAlignment="Center"
                                 Orientation="Horizontal"
                                 Spacing="6">
-                                <ic:FluentIcon FontSize="25"
+                                <ic:SymbolIcon
                                     Foreground="#111111"
-                                    Icon="ChevronLeft" />
+                                    Symbol="ChevronLeft" />
                             </StackPanel>
 
                             <StackPanel Grid.Column="1" VerticalAlignment="Center">
@@ -62,14 +62,14 @@
                                 VerticalAlignment="Center"
                                 Orientation="Horizontal"
                                 Spacing="20">
-                                <ic:FluentIcon
-                                    FontSize="20"
+                                <ic:SymbolIcon
+                                    FontSize="16"
                                     Foreground="#111111"
-                                    Icon="Search" />
-                                <ic:FluentIcon
-                                    FontSize="20"
+                                    Symbol="Search" />
+                                <ic:SymbolIcon
+                                    FontSize="16"
                                     Foreground="#111111"
-                                    Icon="Navigation" />
+                                    Symbol="Navigation" />
                             </StackPanel>
                         </Grid>
 
@@ -136,10 +136,10 @@
                                                         BorderBrush="#F0F0F0"
                                                         BorderThickness="1"
                                                         CornerRadius="4">
-                                                        <ic:FluentIcon
-                                                            FontSize="18"
+                                                        <ic:SymbolIcon
+                                                            FontSize="14"
                                                             Foreground="#888888"
-                                                            Icon="MusicNote2" />
+                                                            Symbol="MusicNote2" />
                                                     </Border>
                                                     <TextBlock
                                                         MaxWidth="200"
@@ -300,18 +300,15 @@
                                 VerticalAlignment="Center"
                                 Orientation="Horizontal"
                                 Spacing="16">
-                                <ic:FluentIcon
-                                    FontSize="25"
+                                <ic:SymbolIcon
                                     Foreground="#111111"
-                                    Icon="Add" />
-                                <ic:FluentIcon
-                                    FontSize="25"
+                                    Symbol="Add" />
+                                <ic:SymbolIcon
                                     Foreground="#111111"
-                                    Icon="Camera" />
-                                <ic:FluentIcon
-                                    FontSize="25"
+                                    Symbol="Camera" />
+                                <ic:SymbolIcon
                                     Foreground="#111111"
-                                    Icon="Image" />
+                                    Symbol="Image" />
                             </StackPanel>
 
                             <Border
@@ -327,13 +324,12 @@
                                     Text="BetterLyrics" />
                             </Border>
 
-                            <ic:FluentIcon
+                            <ic:SymbolIcon
                                 Grid.Column="1"
                                 Margin="0,0,16,0"
                                 HorizontalAlignment="Right"
-                                FontSize="25"
                                 Foreground="#707070"
-                                Icon="Emoji" />
+                                Symbol="Emoji" />
 
                             <StackPanel
                                 Grid.Column="2"
@@ -341,10 +337,9 @@
                                 VerticalAlignment="Center"
                                 Orientation="Horizontal"
                                 Spacing="16">
-                                <ic:FluentIcon
-                                    FontSize="25"
+                                <ic:SymbolIcon
                                     Foreground="#111111"
-                                    Icon="Mic" />
+                                    Symbol="Mic" />
                             </StackPanel>
                         </Grid>
 

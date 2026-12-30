@@ -10,9 +10,9 @@ public partial class BoolToSortDirectionIconConverter : IValueConverter
     {
         if (value is bool isDescending)
         {
-            return isDescending ? Icon.ArrowDown : Icon.ArrowUp;
+            return isDescending ? Symbol.ArrowDown : Symbol.ArrowUp;
         }
-        return Icon.ArrowUp;
+        return Symbol.ArrowUp;
     }
 
     public object ConvertBack(object value, Type targetType, object parameter, string language)

@@ -64,24 +64,24 @@
                     <ScalarTransition />
                 </Button.OpacityTransition>
                 <Grid>
-                    <ic:FluentIcon
+                    <ic:SymbolIcon
                         x:Name="CopyIcon"
-                        FontSize="20"
-                        Icon="Copy"
+                        FontSize="16"
+                        Symbol="Copy"
                         Opacity="1">
-                        <ic:FluentIcon.OpacityTransition>
+                        <ic:SymbolIcon.OpacityTransition>
                             <ScalarTransition />
-                        </ic:FluentIcon.OpacityTransition>
-                    </ic:FluentIcon>
-                    <ic:FluentIcon
+                        </ic:SymbolIcon.OpacityTransition>
+                    </ic:SymbolIcon>
+                    <ic:SymbolIcon
                         x:Name="CheckIcon"
-                        FontSize="20"
-                        Icon="Checkmark"
+                        FontSize="16"
+                        Symbol="Checkmark"
                         Opacity="0">
-                        <ic:FluentIcon.OpacityTransition>
+                        <ic:SymbolIcon.OpacityTransition>
                             <ScalarTransition />
-                        </ic:FluentIcon.OpacityTransition>
-                    </ic:FluentIcon>
+                        </ic:SymbolIcon.OpacityTransition>
+                    </ic:SymbolIcon>
                 </Grid>
             </Button>
         </Grid>

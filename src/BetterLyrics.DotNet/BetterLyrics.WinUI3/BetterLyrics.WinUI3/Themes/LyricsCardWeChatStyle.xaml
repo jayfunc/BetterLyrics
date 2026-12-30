@@ -45,18 +45,18 @@
                                 VerticalAlignment="Center"
                                 Orientation="Horizontal"
                                 Spacing="12">
-                                <ic:FluentIcon
-                                    FontSize="20"
+                                <ic:SymbolIcon
+                                    FontSize="16"
                                     Foreground="#000000"
-                                    Icon="ChatMultiple" />
-                                <ic:FluentIcon
-                                    FontSize="20"
+                                    Symbol="ChatMultiple" />
+                                <ic:SymbolIcon
+                                    FontSize="16"
                                     Foreground="#000000"
-                                    Icon="Call" />
-                                <ic:FluentIcon
-                                    FontSize="20"
+                                    Symbol="Call" />
+                                <ic:SymbolIcon
+                                    FontSize="16"
                                     Foreground="#000000"
-                                    Icon="MoreHorizontal" />
+                                    Symbol="MoreHorizontal" />
                             </StackPanel>
                         </Grid>
 
@@ -151,10 +151,10 @@
                                                     Padding="12,4,12,8"
                                                     Orientation="Horizontal"
                                                     Spacing="4">
-                                                    <ic:FluentIcon
-                                                        FontSize="12"
+                                                    <ic:SymbolIcon
+                                                        FontSize="10"
                                                         Foreground="#B0B0B0"
-                                                        Icon="MusicNote2" />
+                                                        Symbol="MusicNote2" />
                                                     <TextBlock
                                                         FontSize="10"
                                                         Foreground="#B0B0B0"
@@ -264,26 +264,26 @@
                                 Padding="20,12,20,8"
                                 Orientation="Horizontal"
                                 Spacing="16">
-                                <ic:FluentIcon
-                                    FontSize="20"
+                                <ic:SymbolIcon
+                                    FontSize="16"
                                     Foreground="#000000"
-                                    Icon="Emoji" />
-                                <ic:FluentIcon
-                                    FontSize="20"
+                                    Symbol="Emoji" />
+                                <ic:SymbolIcon
+                                    FontSize="16"
                                     Foreground="#000000"
-                                    Icon="WindowMultiple" />
-                                <ic:FluentIcon
-                                    FontSize="20"
+                                    Symbol="WindowMultiple" />
+                                <ic:SymbolIcon
+                                    FontSize="16"
                                     Foreground="#000000"
-                                    Icon="Folder" />
-                                <ic:FluentIcon
-                                    FontSize="20"
+                                    Symbol="Folder" />
+                                <ic:SymbolIcon
+                                    FontSize="16"
                                     Foreground="#000000"
-                                    Icon="Cut" />
-                                <ic:FluentIcon
-                                    FontSize="20"
+                                    Symbol="Cut" />
+                                <ic:SymbolIcon
+                                    FontSize="16"
                                     Foreground="#000000"
-                                    Icon="Mic" />
+                                    Symbol="Mic" />
                             </StackPanel>
 
                             <StackPanel

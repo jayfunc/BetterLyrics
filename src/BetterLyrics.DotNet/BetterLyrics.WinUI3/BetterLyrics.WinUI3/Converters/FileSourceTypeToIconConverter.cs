@@ -12,13 +12,13 @@ public partial class FileSourceTypeToIconConverter : IValueConverter
         if (value is FileSourceType type)
             return type switch
             {
-                FileSourceType.Local => Icon.Folder, // Folder
-                FileSourceType.SMB => Icon.PlugConnected, // Network
-                FileSourceType.FTP => Icon.FolderOpen, // Globe
-                FileSourceType.WebDAV => Icon.Cloud, // Cloud
-                _ => Icon.Folder
+                FileSourceType.Local => Symbol.Folder, // Folder
+                FileSourceType.SMB => Symbol.PlugConnected, // Network
+                FileSourceType.FTP => Symbol.FolderOpen, // Globe
+                FileSourceType.WebDAV => Symbol.Cloud, // Cloud
+                _ => Symbol.Folder
             };
-        return Icon.Folder;
+        return Symbol.Folder;
     }
 
     public object ConvertBack(object value, Type targetType, object parameter, string language)

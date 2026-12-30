@@ -1,7 +1,7 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 
-using FluentIcons.Common;
+using Symbol = FluentIcons.Common.Symbol;
 namespace BetterLyrics.WinUI3.Controls;
 
 /// <summary>
@@ -94,7 +94,7 @@ public sealed partial class RevealPasswordBox : UserControl
         var reveal = InputBox.PasswordRevealMode != PasswordRevealMode.Visible;
 
         InputBox.PasswordRevealMode = reveal ? PasswordRevealMode.Visible : PasswordRevealMode.Hidden;
-        RevealIcon.Icon = reveal ? Icon.EyeOff : Icon.Eye;
+        RevealIcon.Symbol = reveal ? Symbol.EyeOff : Symbol.Eye;
     }
 
     private void UpdateRevealButtonState()

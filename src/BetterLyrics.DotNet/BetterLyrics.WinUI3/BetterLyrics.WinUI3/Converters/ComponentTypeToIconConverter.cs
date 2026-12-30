@@ -12,16 +12,16 @@ public partial class ComponentTypeToIconConverter : IValueConverter
         if (value is ComponentType type)
             return type switch
             {
-                ComponentType.AlbumArt => Icon.Album,
-                ComponentType.SongTitle => Icon.TextFont,
-                ComponentType.SongArtist => Icon.TextFont,
-                ComponentType.SongAlbum => Icon.TextFont,
-                ComponentType.Lyrics => Icon.TextAlignCenter,
-                ComponentType.LyricsCard => Icon.Tablet,
-                ComponentType.PlaybackControl => Icon.Play,
-                _ => Icon.Globe
+                ComponentType.AlbumArt => Symbol.Album,
+                ComponentType.SongTitle => Symbol.TextFont,
+                ComponentType.SongArtist => Symbol.TextFont,
+                ComponentType.SongAlbum => Symbol.TextFont,
+                ComponentType.Lyrics => Symbol.TextAlignCenter,
+                ComponentType.LyricsCard => Symbol.Tablet,
+                ComponentType.PlaybackControl => Symbol.Play,
+                _ => Symbol.Globe
             };
-        return Icon.Globe;
+        return Symbol.Globe;
     }
 
     public object ConvertBack(object value, Type targetType, object parameter, string language)

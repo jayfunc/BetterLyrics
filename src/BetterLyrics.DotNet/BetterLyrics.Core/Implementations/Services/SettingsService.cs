@@ -326,7 +326,7 @@ public class SettingsService : ISettingsService
             AppSettings.StarredPlaylists.Insert(0, new SongsTabInfo
             {
                 Name = _localizationService.GetLocalizedString("MusicGalleryPageAllSongs"),
-                Icon = nameof(FluentIcons.Common.Icon.Grid),
+                Icon = nameof(FluentIcons.Common.Symbol.Grid),
                 FilterProperty = CommonSongProperty.Title,
                 FilterValue = string.Empty
             });

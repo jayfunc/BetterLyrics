@@ -1,7 +1,7 @@
 using BetterLyrics.Core.Enums;
 using CommunityToolkit.Mvvm.ComponentModel;
 using System.Text.Json.Serialization;
-using IconType = FluentIcons.Common.Icon;
+using IconType = FluentIcons.Common.Symbol;
 
 namespace BetterLyrics.Core.Models.Settings;
 

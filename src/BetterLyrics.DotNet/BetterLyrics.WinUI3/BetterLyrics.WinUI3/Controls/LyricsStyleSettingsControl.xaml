@@ -23,7 +23,7 @@
 
                     <TextBlock x:Uid="SettingsPageLyricsStyle" Style="{StaticResource SettingsSectionHeaderTextBlockStyle}" />
 
-                    <controls:SettingsExpander x:Uid="SettingsPageLyricsAlignment" HeaderIcon="{icx:FluentIcon Icon=TextAlignCenter, FontSize=25}">
+                    <controls:SettingsExpander x:Uid="SettingsPageLyricsAlignment" HeaderIcon="{icx:SymbolIcon Symbol=TextAlignCenter}">
                         <Grid>
                             <ComboBox
                                 IsEnabled="{x:Bind LyricsWindowStatus.LyricsStyleSettings.UseInternalLyricsAlignment, Mode=OneWay, Converter={StaticResource BoolNegationConverter}}"
@@ -54,7 +54,7 @@
                     <controls:SettingsExpander
                         x:Name="LyricsContentLayout"
                         x:Uid="SettingsPageLyricsContentOrientation"
-                        HeaderIcon="{icx:FluentIcon Icon=Grid, FontSize=25}">
+                        HeaderIcon="{icx:SymbolIcon Symbol=Grid}">
                         <ComboBox SelectedIndex="{x:Bind LyricsWindowStatus.LyricsStyleSettings.LyricsLayoutOrientation, Mode=TwoWay, Converter={StaticResource EnumToIntConverter}}">
                             <ComboBoxItem x:Uid="SettingsPageLayoutOrientationHorizontal" />
                             <ComboBoxItem x:Uid="SettingsPageLayoutOrientationVertical" />
@@ -97,13 +97,13 @@
                         </ListView>
                     </Grid>
 
-                    <controls:SettingsCard x:Uid="SettingsPageAutoWrap" HeaderIcon="{icx:FluentIcon Icon=TextWrap, FontSize=25}">
+                    <controls:SettingsCard x:Uid="SettingsPageAutoWrap" HeaderIcon="{icx:SymbolIcon Symbol=TextWrap}">
                         <ToggleSwitch IsOn="{x:Bind LyricsWindowStatus.LyricsStyleSettings.AutoWrap, Mode=TwoWay}" />
                     </controls:SettingsCard>
 
                     <controls:SettingsExpander
                         x:Uid="SettingsPageLyricsLayoutMode"
-                        HeaderIcon="{icx:FluentIcon Icon=PreviewLink, FontSize=25}"
+                        HeaderIcon="{icx:SymbolIcon Symbol=PreviewLink}"
                         IsExpanded="True">
                         <ComboBox SelectedIndex="{x:Bind LyricsWindowStatus.LyricsStyleSettings.LayoutMode, Mode=TwoWay, Converter={StaticResource EnumToIntConverter}}">
                             <ComboBoxItem x:Uid="SettingsPageLyricsLayoutModeContinuous" />
@@ -148,7 +148,7 @@
                         </controls:SettingsExpander.Items>
                     </controls:SettingsExpander>
 
-                    <controls:SettingsExpander x:Uid="SettingsPageLyricsLineSpacingFactor" HeaderIcon="{icx:FluentIcon Icon=TextLineSpacing, FontSize=25}">
+                    <controls:SettingsExpander x:Uid="SettingsPageLyricsLineSpacingFactor" HeaderIcon="{icx:SymbolIcon Symbol=TextLineSpacing}">
                         <controls:SettingsExpander.Items>
                             <controls:SettingsCard x:Uid="SettingsPageLyricsLineOverallSpacingFactor">
                                 <local:ExtendedSlider
@@ -171,7 +171,7 @@
                         </controls:SettingsExpander.Items>
                     </controls:SettingsExpander>
 
-                    <controls:SettingsExpander x:Uid="SettingsPageLyricsFontFamily" HeaderIcon="{icx:FluentIcon Icon=TextFont, FontSize=25}">
+                    <controls:SettingsExpander x:Uid="SettingsPageLyricsFontFamily" HeaderIcon="{icx:SymbolIcon Symbol=TextFont}">
                         <controls:SettingsExpander.Items>
                             <controls:SettingsCard x:Uid="SettingsPageCJK">
                                 <local:FontPicker AllowMultipleSelection="False" SelectedFontId="{x:Bind LyricsWindowStatus.LyricsStyleSettings.LyricsCJKFontFamily, Mode=TwoWay}" />
@@ -182,7 +182,7 @@
                         </controls:SettingsExpander.Items>
                     </controls:SettingsExpander>
 
-                    <controls:SettingsCard x:Uid="SettingsPageLyricsFontWeight" HeaderIcon="{icx:FluentIcon Icon=TextBold, FontSize=25}">
+                    <controls:SettingsCard x:Uid="SettingsPageLyricsFontWeight" HeaderIcon="{icx:SymbolIcon Symbol=TextBold}">
                         <ComboBox SelectedIndex="{x:Bind LyricsWindowStatus.LyricsStyleSettings.LyricsFontWeight, Mode=TwoWay, Converter={StaticResource EnumToIntConverter}}">
                             <ComboBoxItem x:Uid="SettingsPageLyricsThin" />
                             <ComboBoxItem x:Uid="SettingsPageLyricsExtraLight" />
@@ -198,7 +198,7 @@
                         </ComboBox>
                     </controls:SettingsCard>
 
-                    <controls:SettingsCard x:Uid="SettingsPageLyricsFontStrokeWidth" HeaderIcon="{icx:FluentIcon Icon=ToggleLeft, FontSize=25}">
+                    <controls:SettingsCard x:Uid="SettingsPageLyricsFontStrokeWidth" HeaderIcon="{icx:SymbolIcon Symbol=ToggleLeft}">
                         <local:ExtendedSlider
                             Default="0"
                             Maximum="10"
@@ -207,7 +207,7 @@
                     </controls:SettingsCard>
 
                     <!--  Font color  -->
-                    <controls:SettingsExpander x:Uid="SettingsPageFontColor" HeaderIcon="{icx:FluentIcon Icon=TextColor, FontSize=25}">
+                    <controls:SettingsExpander x:Uid="SettingsPageFontColor" HeaderIcon="{icx:SymbolIcon Symbol=TextColor}">
                         <controls:SettingsExpander.Items>
 
                             <!--  Stroke (Played)  -->
@@ -294,7 +294,7 @@
                     </controls:SettingsExpander>
 
                     <!--  Font size  -->
-                    <controls:SettingsExpander x:Uid="SettingsPageLyricsFontSize" HeaderIcon="{icx:FluentIcon Icon=TextFontSize, FontSize=25}">
+                    <controls:SettingsExpander x:Uid="SettingsPageLyricsFontSize" HeaderIcon="{icx:SymbolIcon Symbol=TextFontSize}">
                         <controls:SettingsExpander.Items>
                             <controls:SettingsCard x:Uid="SettingsPageAutoAdjust" Visibility="{x:Bind LyricsWindowStatus.LyricsStyleSettings.LayoutMode, Mode=OneWay, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=0}">
                                 <ToggleSwitch IsOn="{x:Bind LyricsWindowStatus.LyricsStyleSettings.IsDynamicLyricsFontSize, Mode=TwoWay}" />
@@ -355,7 +355,7 @@
                     </controls:SettingsExpander>
 
                     <!--  Font opacity  -->
-                    <controls:SettingsExpander x:Uid="SettingsPageLyricsOpacity" HeaderIcon="{icx:FluentIcon Icon=CircleHalfFill, FontSize=25}">
+                    <controls:SettingsExpander x:Uid="SettingsPageLyricsOpacity" HeaderIcon="{icx:SymbolIcon Symbol=CircleHalfFill}">
                         <controls:SettingsExpander.Items>
                             <controls:SettingsCard x:Uid="SettingsPagePhoneticText">
                                 <local:ExtendedSlider

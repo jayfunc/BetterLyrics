@@ -69,9 +69,9 @@
                     BorderThickness="0"
                     Click="ModePickButton_Click">
                     <StackPanel HorizontalAlignment="Center" Spacing="8">
-                        <ic:FluentIcon
-                            FontSize="30"
-                            Icon="DocumentArrowUp" />
+                        <ic:SymbolIcon
+                            FontSize="24"
+                            Symbol="DocumentArrowUp" />
                         <TextBlock
                             x:Uid="LyricsWindowImportDialogModeDropHint"
                             Foreground="{ThemeResource TextFillColorSecondaryBrush}"
@@ -89,9 +89,9 @@
                         HorizontalAlignment="Center"
                         VerticalAlignment="Center"
                         Spacing="8">
-                        <ic:FluentIcon
-                            FontSize="30"
-                            Icon="Document" />
+                        <ic:SymbolIcon
+                            FontSize="24"
+                            Symbol="Document" />
                         <TextBlock
                             x:Name="ModeFileNameText"
                             MaxWidth="220"
@@ -101,9 +101,9 @@
                             TextWrapping="Wrap" />
                         <Button HorizontalAlignment="Center" Click="ModeClearButton_Click">
                             <StackPanel Orientation="Horizontal" Spacing="6">
-                                <ic:FluentIcon
-                                    FontSize="15"
-                                    Icon="Dismiss" />
+                                <ic:SymbolIcon
+                                    FontSize="12"
+                                    Symbol="Dismiss" />
                                 <TextBlock x:Uid="LyricsWindowImportDialogRemoveFile" />
                             </StackPanel>
                         </Button>
@@ -171,9 +171,9 @@
                     VerticalAlignment="Center"
                     Spacing="8"
                     Visibility="Collapsed">
-                    <ic:FluentIcon
-                        FontSize="30"
-                        Icon="Document" />
+                    <ic:SymbolIcon
+                        FontSize="24"
+                        Symbol="Document" />
                     <TextBlock
                         x:Name="LayoutFileNameText"
                         MaxWidth="220"
@@ -184,9 +184,9 @@
                     <local:LayoutPreviewControl x:Name="LayoutFilePreview" HorizontalAlignment="Center" />
                     <Button HorizontalAlignment="Center" Click="LayoutClearButton_Click">
                         <StackPanel Orientation="Horizontal" Spacing="6">
-                            <ic:FluentIcon
-                                FontSize="15"
-                                Icon="Dismiss" />
+                            <ic:SymbolIcon
+                                FontSize="12"
+                                Symbol="Dismiss" />
                             <TextBlock x:Uid="LyricsWindowImportDialogRemoveFile" />
                         </StackPanel>
                     </Button>

@@ -440,11 +440,11 @@
                                                     <ColumnDefinition Width="Auto" />
                                                     <ColumnDefinition Width="*" />
                                                 </Grid.ColumnDefinitions>
-                                                <ic:FluentIcon
+                                                <ic:SymbolIcon
                                                     Grid.Column="0"
-                                                    FontSize="20"
+                                                    FontSize="16"
                                                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                                    Icon="{Binding ComponentType, Converter={StaticResource ComponentTypeToIconConverter}}" />
+                                                    Symbol="{Binding ComponentType, Converter={StaticResource ComponentTypeToIconConverter}}" />
                                                 <TextBlock
                                                     Grid.Column="1"
                                                     VerticalAlignment="Center"
@@ -723,11 +723,11 @@
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
-                <ic:FluentIcon
+                <ic:SymbolIcon
                     Grid.Column="0"
                     Margin="42,0,0,0"
-                    FontSize="20"
-                    Icon="Rename" />
+                    FontSize="16"
+                    Symbol="Rename" />
                 <TextBox
                     x:Uid="LayoutSettingsControlLayoutNameTextBox"
                     Grid.Column="1"
@@ -744,9 +744,9 @@
                 Click="HandToolToggle_Click"
                 Style="{ThemeResource GhostToggleButtonStyle}">
                 <ToggleButton.Content>
-                    <ic:FluentIcon
-                        FontSize="20"
-                        Icon="ArrowMove" />
+                    <ic:SymbolIcon
+                        FontSize="16"
+                        Symbol="ArrowMove" />
                 </ToggleButton.Content>
                 <ToolTipService.ToolTip>
                     <ToolTip x:Uid="LayoutEditorControlHandToolToggle" />
@@ -758,9 +758,9 @@
                 Click="ZoomIn_Click"
                 Style="{ThemeResource GhostButtonStyle}">
                 <Button.Content>
-                    <ic:FluentIcon
-                        FontSize="20"
-                        Icon="ZoomIn" />
+                    <ic:SymbolIcon
+                        FontSize="16"
+                        Symbol="ZoomIn" />
                 </Button.Content>
                 <ToolTipService.ToolTip>
                     <ToolTip x:Uid="LayoutEditorControlZoomInButton" />
@@ -771,9 +771,9 @@
                 Click="ZoomOut_Click"
                 Style="{ThemeResource GhostButtonStyle}">
                 <Button.Content>
-                    <ic:FluentIcon
-                        FontSize="20"
-                        Icon="ZoomOut" />
+                    <ic:SymbolIcon
+                        FontSize="16"
+                        Symbol="ZoomOut" />
                 </Button.Content>
                 <ToolTipService.ToolTip>
                     <ToolTip x:Uid="LayoutEditorControlZoomOutButton" />
@@ -784,9 +784,9 @@
                 Click="ZoomReset_Click"
                 Style="{ThemeResource GhostButtonStyle}">
                 <Button.Content>
-                    <ic:FluentIcon
-                        FontSize="20"
-                        Icon="ArrowMaximizeTopLeftBottomRight" />
+                    <ic:SymbolIcon
+                        FontSize="16"
+                        Symbol="ArrowMaximizeTopLeftBottomRight" />
                 </Button.Content>
                 <ToolTipService.ToolTip>
                     <ToolTip x:Uid="LayoutEditorControlZoomResetButton" />
@@ -806,9 +806,9 @@
                 Grid.Column="8"
                 Style="{ThemeResource GhostButtonStyle}">
                 <Button.Content>
-                    <ic:FluentIcon
-                        FontSize="20"
-                        Icon="QuestionCircle" />
+                    <ic:SymbolIcon
+                        FontSize="16"
+                        Symbol="QuestionCircle" />
                 </Button.Content>
                 <ToolTipService.ToolTip>
                     <ToolTip x:Uid="LayoutEditorControlHelpButton" />
@@ -1227,11 +1227,11 @@
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
-                            <ic:FluentIcon
+                            <ic:SymbolIcon
                                 Grid.Column="0"
-                                FontSize="20"
+                                FontSize="16"
                                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                Icon="{Binding ComponentType, Converter={StaticResource ComponentTypeToIconConverter}}" />
+                                Symbol="{Binding ComponentType, Converter={StaticResource ComponentTypeToIconConverter}}" />
                             <TextBlock
                                 Grid.Column="1"
                                 VerticalAlignment="Center"

@@ -42,7 +42,7 @@
                 <Button
                     HorizontalAlignment="Right"
                     Click="Button_Click"
-                    Content="{icx:FluentIcon Icon=Subtract, FontSize=25}"
+                    Content="{icx:SymbolIcon Symbol=Subtract}"
                     Style="{ThemeResource GhostButtonStyle}">
                     <Button.KeyboardAccelerators>
                         <KeyboardAccelerator Key="Escape" />

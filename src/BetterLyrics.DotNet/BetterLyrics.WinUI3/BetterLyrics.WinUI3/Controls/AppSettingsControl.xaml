@@ -67,7 +67,7 @@
 
                                 <TextBlock x:Uid="SettingsPageAppAppearance" Style="{StaticResource SettingsSectionHeaderTextBlockStyle}" />
 
-                                <controls:SettingsCard x:Uid="AppSettingsControlTheme" HeaderIcon="{icx:FluentIcon Icon=Color, FontSize=25}">
+                                <controls:SettingsCard x:Uid="AppSettingsControlTheme" HeaderIcon="{icx:SymbolIcon Symbol=Color}">
                                     <ComboBox x:Name="ThemeComboBox" SelectedIndex="{x:Bind ViewModel.AppSettings.GeneralSettings.AppTheme, Mode=TwoWay, Converter={StaticResource EnumToIntConverter}}">
                                         <ComboBoxItem x:Uid="SettingsPageFollowSystem" />
                                         <ComboBoxItem x:Uid="SettingsPageLight" />
@@ -75,7 +75,7 @@
                                     </ComboBox>
                                 </controls:SettingsCard>
 
-                                <controls:SettingsCard x:Uid="SettingsPageLanguage" HeaderIcon="{icx:FluentIcon Icon=LocalLanguage, FontSize=25}">
+                                <controls:SettingsCard x:Uid="SettingsPageLanguage" HeaderIcon="{icx:SymbolIcon Symbol=LocalLanguage}">
                                     <ComboBox ItemsSource="{x:Bind helpers:LanguageHelper.SupportedDisplayLanguages}" SelectedIndex="{x:Bind ViewModel.AppSettings.GeneralSettings.LanguageCode, Mode=TwoWay, Converter={StaticResource DisplayLanguageCodeToIndexConverter}}">
                                         <ComboBox.ItemTemplate>
                                             <DataTemplate x:DataType="models:ExtendedLanguage">
@@ -92,11 +92,11 @@
                                     </ComboBox>
                                 </controls:SettingsCard>
 
-                                <controls:SettingsCard x:Uid="SettingsPageGlobalFont" HeaderIcon="{icx:FluentIcon Icon=TextFont, FontSize=25}">
+                                <controls:SettingsCard x:Uid="SettingsPageGlobalFont" HeaderIcon="{icx:SymbolIcon Symbol=TextFont}">
                                     <local:FontPicker AllowMultipleSelection="False" SelectedFontId="{x:Bind ViewModel.AppSettings.GeneralSettings.GlobalFontFamily, Mode=TwoWay}" />
                                 </controls:SettingsCard>
 
-                                <controls:SettingsCard x:Uid="AppSettingsControlEnhanceControlAnimations" HeaderIcon="{icx:FluentIcon Icon=Sparkle, FontSize=25}">
+                                <controls:SettingsCard x:Uid="AppSettingsControlEnhanceControlAnimations" HeaderIcon="{icx:SymbolIcon Symbol=Sparkle}">
                                     <ToggleSwitch IsOn="{x:Bind ViewModel.AppSettings.GeneralSettings.EnhanceControlInteractiveAnimations, Mode=TwoWay}" />
                                 </controls:SettingsCard>
 
@@ -104,7 +104,7 @@
 
                                 <TextBlock x:Uid="SettingsPageNowPlayingNotificationCategory" Style="{StaticResource SettingsSectionHeaderTextBlockStyle}" />
 
-                                <controls:SettingsExpander x:Uid="SettingsPageShowNowPlayingNotification" HeaderIcon="{icx:FluentIcon Icon=ArrowRepeatAll, FontSize=25}">
+                                <controls:SettingsExpander x:Uid="SettingsPageShowNowPlayingNotification" HeaderIcon="{icx:SymbolIcon Symbol=ArrowRepeatAll}">
                                     <ToggleSwitch IsOn="{x:Bind ViewModel.AppSettings.GeneralSettings.ShowNowPlayingNotification, Mode=TwoWay}" />
                                     <controls:SettingsExpander.Items>
                                         <controls:SettingsCard x:Uid="SettingsPageNowPlayingNotificationTheme" IsEnabled="{x:Bind ViewModel.AppSettings.GeneralSettings.ShowNowPlayingNotification, Mode=OneWay}">
@@ -154,18 +154,18 @@
                                 <controls:SettingsCard
                                     x:Uid="SettingsPageAutoStart"
                                     Command="{x:Bind ViewModel.OpenTaskMgrStartupAppsCommand}"
-                                    HeaderIcon="{icx:FluentIcon Icon=WindowArrowUp, FontSize=25}"
+                                    HeaderIcon="{icx:SymbolIcon Symbol=WindowArrowUp}"
                                     IsClickEnabled="True" />
 
-                                <controls:SettingsCard x:Uid="SettingsPageAutoOpenSplashWindow" HeaderIcon="{icx:FluentIcon Icon=SlidePlay, FontSize=25}">
+                                <controls:SettingsCard x:Uid="SettingsPageAutoOpenSplashWindow" HeaderIcon="{icx:SymbolIcon Symbol=SlidePlay}">
                                     <ToggleSwitch IsOn="{x:Bind ViewModel.AppSettings.GeneralSettings.ShowSplashScreen, Mode=TwoWay}" />
                                 </controls:SettingsCard>
 
-                                <controls:SettingsCard x:Uid="SettingsPageAutoOpenMusicGalleryWindow" HeaderIcon="{icx:FluentIcon Icon=Library, FontSize=25}">
+                                <controls:SettingsCard x:Uid="SettingsPageAutoOpenMusicGalleryWindow" HeaderIcon="{icx:SymbolIcon Symbol=Library}">
                                     <ToggleSwitch IsOn="{x:Bind ViewModel.AppSettings.MusicGallerySettings.AutoOpen, Mode=TwoWay}" />
                                 </controls:SettingsCard>
 
-                                <controls:SettingsCard x:Uid="SettingsPageAutoOpenLyricsWindow" HeaderIcon="{icx:FluentIcon Icon=MusicNote2, FontSize=25}">
+                                <controls:SettingsCard x:Uid="SettingsPageAutoOpenLyricsWindow" HeaderIcon="{icx:SymbolIcon Symbol=MusicNote2}">
                                     <ToggleSwitch IsOn="{x:Bind ViewModel.AppSettings.GeneralSettings.AutoStartLyricsWindow, Mode=TwoWay}" />
                                 </controls:SettingsCard>
 
@@ -173,15 +173,15 @@
 
                                 <TextBlock x:Uid="SettingsPageMusicGallery" Style="{StaticResource SettingsSectionHeaderTextBlockStyle}" />
 
-                                <controls:SettingsCard x:Uid="SettingsPageAutoPlayWhenOpenMusicGalleryWindow" HeaderIcon="{icx:FluentIcon Icon=Play, FontSize=25}">
+                                <controls:SettingsCard x:Uid="SettingsPageAutoPlayWhenOpenMusicGalleryWindow" HeaderIcon="{icx:SymbolIcon Symbol=Play}">
                                     <ToggleSwitch IsOn="{x:Bind ViewModel.AppSettings.MusicGallerySettings.AutoPlay, Mode=TwoWay}" />
                                 </controls:SettingsCard>
 
-                                <controls:SettingsCard x:Uid="SettingsPageStopTrackOnGalleryWindowClosed" HeaderIcon="{icx:FluentIcon Icon=Stop, FontSize=25}">
+                                <controls:SettingsCard x:Uid="SettingsPageStopTrackOnGalleryWindowClosed" HeaderIcon="{icx:SymbolIcon Symbol=Stop}">
                                     <ToggleSwitch IsOn="{x:Bind ViewModel.AppSettings.MusicGallerySettings.StopOnWindowClosed, Mode=TwoWay}" />
                                 </controls:SettingsCard>
 
-                                <controls:SettingsCard x:Uid="SettingsPageExitOnGalleryWindowClosed" HeaderIcon="{icx:FluentIcon Icon=Dismiss, FontSize=25}">
+                                <controls:SettingsCard x:Uid="SettingsPageExitOnGalleryWindowClosed" HeaderIcon="{icx:SymbolIcon Symbol=Dismiss}">
                                     <ToggleSwitch IsOn="{x:Bind ViewModel.AppSettings.MusicGallerySettings.ExitOnWindowClosed, Mode=TwoWay}" />
                                 </controls:SettingsCard>
 
@@ -189,7 +189,7 @@
 
                                 <TextBlock x:Uid="SettingsPageLyricsWindow" Style="{StaticResource SettingsSectionHeaderTextBlockStyle}" />
 
-                                <controls:SettingsCard x:Uid="SettingsPageExitOnLyricsWindowClosed" HeaderIcon="{icx:FluentIcon Icon=Dismiss, FontSize=25}">
+                                <controls:SettingsCard x:Uid="SettingsPageExitOnLyricsWindowClosed" HeaderIcon="{icx:SymbolIcon Symbol=Dismiss}">
                                     <ToggleSwitch IsOn="{x:Bind ViewModel.AppSettings.GeneralSettings.ExitOnLyricsWindowClosed, Mode=TwoWay}" />
                                 </controls:SettingsCard>
 
@@ -203,7 +203,7 @@
 
                                 <!--<TextBlock x:Uid="SettingsPageShortcut" Style="{StaticResource SettingsSectionHeaderTextBlockStyle}" />-->
 
-                                <controls:SettingsCard x:Uid="SettingsPageShowHideHotKey" HeaderIcon="{icx:FluentIcon Icon=Eye, FontSize=25}">
+                                <controls:SettingsCard x:Uid="SettingsPageShowHideHotKey" HeaderIcon="{icx:SymbolIcon Symbol=Eye}">
                                     <StackPanel
                                         VerticalAlignment="Center"
                                         Orientation="Horizontal"
@@ -213,7 +213,7 @@
                                     </StackPanel>
                                 </controls:SettingsCard>
 
-                                <controls:SettingsCard x:Uid="SettingsPageLyricsWindowSwitchHotKey" HeaderIcon="{icx:FluentIcon Icon=ArrowSwap, FontSize=25}">
+                                <controls:SettingsCard x:Uid="SettingsPageLyricsWindowSwitchHotKey" HeaderIcon="{icx:SymbolIcon Symbol=ArrowSwap}">
                                     <StackPanel
                                         VerticalAlignment="Center"
                                         Orientation="Horizontal"
@@ -223,7 +223,7 @@
                                     </StackPanel>
                                 </controls:SettingsCard>
 
-                                <controls:SettingsCard x:Uid="SettingsPagePlayOrPauseSongHotKey" HeaderIcon="{icx:FluentIcon Icon=Play, FontSize=25}">
+                                <controls:SettingsCard x:Uid="SettingsPagePlayOrPauseSongHotKey" HeaderIcon="{icx:SymbolIcon Symbol=Play}">
                                     <StackPanel
                                         VerticalAlignment="Center"
                                         Orientation="Horizontal"
@@ -233,7 +233,7 @@
                                     </StackPanel>
                                 </controls:SettingsCard>
 
-                                <controls:SettingsCard x:Uid="SettingsPageNextSongHotKey" HeaderIcon="{icx:FluentIcon Icon=Next, IconVariant=Filled, FontSize=25}">
+                                <controls:SettingsCard x:Uid="SettingsPageNextSongHotKey" HeaderIcon="{icx:SymbolIcon Symbol=Next, IconVariant=Filled}">
                                     <StackPanel
                                         VerticalAlignment="Center"
                                         Orientation="Horizontal"
@@ -243,7 +243,7 @@
                                     </StackPanel>
                                 </controls:SettingsCard>
 
-                                <controls:SettingsCard x:Uid="SettingsPagePreviousSongHotKey" HeaderIcon="{icx:FluentIcon Icon=Previous, IconVariant=Filled, FontSize=25}">
+                                <controls:SettingsCard x:Uid="SettingsPagePreviousSongHotKey" HeaderIcon="{icx:SymbolIcon Symbol=Previous, IconVariant=Filled}">
                                     <StackPanel
                                         VerticalAlignment="Center"
                                         Orientation="Horizontal"
@@ -253,7 +253,7 @@
                                     </StackPanel>
                                 </controls:SettingsCard>
 
-                                <controls:SettingsCard x:Uid="SettingsPageLyricsWindowRecordingHotKey" HeaderIcon="{icx:FluentIcon Icon=Record, FontSize=25}">
+                                <controls:SettingsCard x:Uid="SettingsPageLyricsWindowRecordingHotKey" HeaderIcon="{icx:SymbolIcon Symbol=Record}">
                                     <StackPanel
                                         VerticalAlignment="Center"
                                         Orientation="Horizontal"
@@ -263,7 +263,7 @@
                                     </StackPanel>
                                 </controls:SettingsCard>
 
-                                <controls:SettingsCard x:Uid="SettingsPageLyricsWindowScreenshotHotKey" HeaderIcon="{icx:FluentIcon Icon=Camera, FontSize=25}">
+                                <controls:SettingsCard x:Uid="SettingsPageLyricsWindowScreenshotHotKey" HeaderIcon="{icx:SymbolIcon Symbol=Camera}">
                                     <StackPanel
                                         VerticalAlignment="Center"
                                         Orientation="Horizontal"
@@ -273,7 +273,7 @@
                                     </StackPanel>
                                 </controls:SettingsCard>
 
-                                <controls:SettingsCard x:Uid="SettingsPageLyricsOffsetAdvanceHotKey" HeaderIcon="{icx:FluentIcon Icon=ChevronUp, FontSize=25}">
+                                <controls:SettingsCard x:Uid="SettingsPageLyricsOffsetAdvanceHotKey" HeaderIcon="{icx:SymbolIcon Symbol=ChevronUp}">
                                     <StackPanel
                                         VerticalAlignment="Center"
                                         Orientation="Horizontal"
@@ -283,7 +283,7 @@
                                     </StackPanel>
                                 </controls:SettingsCard>
 
-                                <controls:SettingsCard x:Uid="SettingsPageLyricsOffsetDelayHotKey" HeaderIcon="{icx:FluentIcon Icon=ChevronDown, FontSize=25}">
+                                <controls:SettingsCard x:Uid="SettingsPageLyricsOffsetDelayHotKey" HeaderIcon="{icx:SymbolIcon Symbol=ChevronDown}">
                                     <StackPanel
                                         VerticalAlignment="Center"
                                         Orientation="Horizontal"
@@ -304,11 +304,11 @@
 
                                 <!--<TextBlock x:Uid="AppSettingsControlSystemTray" Style="{StaticResource SettingsSectionHeaderTextBlockStyle}" />-->
 
-                                <controls:SettingsCard x:Uid="AppSettingsControlSystemTrayColorfulIcon" HeaderIcon="{icx:FluentIcon Icon=Color, FontSize=25}">
+                                <controls:SettingsCard x:Uid="AppSettingsControlSystemTrayColorfulIcon" HeaderIcon="{icx:SymbolIcon Symbol=Color}">
                                     <ToggleSwitch IsOn="{x:Bind ViewModel.AppSettings.SystemTraySettings.ColorfulSystemTrayIcon, Mode=TwoWay}" />
                                 </controls:SettingsCard>
 
-                                <controls:SettingsCard x:Uid="AppSettingsControlSystemTrayClickCallback" HeaderIcon="{icx:FluentIcon Icon=Cursor, FontSize=25}">
+                                <controls:SettingsCard x:Uid="AppSettingsControlSystemTrayClickCallback" HeaderIcon="{icx:SymbolIcon Symbol=Cursor}">
                                     <ComboBox SelectedIndex="{x:Bind ViewModel.AppSettings.SystemTraySettings.SystemTrayClickCallback, Mode=TwoWay, Converter={StaticResource EnumToIntConverter}}">
                                         <ComboBoxItem x:Uid="AppSettingsControlSystemTrayCallbackNone" />
                                         <ComboBoxItem x:Uid="AppSettingsControlSystemTrayCallbackLyricsWindowSwitchWindow" />
@@ -320,7 +320,7 @@
                                     </ComboBox>
                                 </controls:SettingsCard>
 
-                                <controls:SettingsCard x:Uid="AppSettingsControlSystemTrayDoubleClickCallback" HeaderIcon="{icx:FluentIcon Icon=WindowMultiple, FontSize=25}">
+                                <controls:SettingsCard x:Uid="AppSettingsControlSystemTrayDoubleClickCallback" HeaderIcon="{icx:SymbolIcon Symbol=WindowMultiple}">
                                     <ComboBox SelectedIndex="{x:Bind ViewModel.AppSettings.SystemTraySettings.SystemTrayDoubleClickCallback, Mode=TwoWay, Converter={StaticResource EnumToIntConverter}}">
                                         <ComboBoxItem x:Uid="AppSettingsControlSystemTrayCallbackNone" />
                                         <ComboBoxItem x:Uid="AppSettingsControlSystemTrayCallbackLyricsWindowSwitchWindow" />
@@ -332,7 +332,7 @@
                                     </ComboBox>
                                 </controls:SettingsCard>
 
-                                <controls:SettingsCard x:Uid="AppSettingsControlSystemTrayMiddleClickCallback" HeaderIcon="{icx:FluentIcon Icon=KeyboardMouse, FontSize=25}">
+                                <controls:SettingsCard x:Uid="AppSettingsControlSystemTrayMiddleClickCallback" HeaderIcon="{icx:SymbolIcon Symbol=KeyboardMouse}">
                                     <ComboBox SelectedIndex="{x:Bind ViewModel.AppSettings.SystemTraySettings.SystemTrayMiddleClickCallback, Mode=TwoWay, Converter={StaticResource EnumToIntConverter}}">
                                         <ComboBoxItem x:Uid="AppSettingsControlSystemTrayCallbackNone" />
                                         <ComboBoxItem x:Uid="AppSettingsControlSystemTrayCallbackLyricsWindowSwitchWindow" />
@@ -355,15 +355,15 @@
 
                                 <TextBlock x:Uid="SettingsPageWidget" Style="{StaticResource SettingsSectionHeaderTextBlockStyle}" />
 
-                                <controls:SettingsCard x:Uid="WidgetSettingsControlShowLyrics" HeaderIcon="{icx:FluentIcon Icon=Mail, IconVariant=Filled, FontSize=25}">
+                                <controls:SettingsCard x:Uid="WidgetSettingsControlShowLyrics" HeaderIcon="{icx:SymbolIcon Symbol=Mail, IconVariant=Filled}">
                                     <ToggleSwitch IsOn="{x:Bind ViewModel.AppSettings.WidgetSettings.ShowLyrics, Mode=TwoWay}" />
                                 </controls:SettingsCard>
 
-                                <controls:SettingsCard x:Uid="WidgetSettingsControlShowPlaybackControls" HeaderIcon="{icx:FluentIcon Icon=Play, FontSize=25}">
+                                <controls:SettingsCard x:Uid="WidgetSettingsControlShowPlaybackControls" HeaderIcon="{icx:SymbolIcon Symbol=Play}">
                                     <ToggleSwitch IsOn="{x:Bind ViewModel.AppSettings.WidgetSettings.ShowPlaybackControls, Mode=TwoWay}" />
                                 </controls:SettingsCard>
 
-                                <controls:SettingsCard x:Uid="WidgetSettingsControlAddToBoard" HeaderIcon="{icx:FluentIcon Icon=TextBulletList, FontSize=25}" />
+                                <controls:SettingsCard x:Uid="WidgetSettingsControlAddToBoard" HeaderIcon="{icx:SymbolIcon Symbol=TextBulletList}" />
 
                             </StackPanel>
                         </controls:Case>
@@ -375,13 +375,13 @@
 
                                 <TextBlock x:Uid="SettingsPageLogging" Style="{StaticResource SettingsSectionHeaderTextBlockStyle}" />
 
-                                <controls:SettingsCard x:Uid="SettingsPageWriteDebugLogs" HeaderIcon="{icx:FluentIcon Icon=PulseSquare, FontSize=25}">
+                                <controls:SettingsCard x:Uid="SettingsPageWriteDebugLogs" HeaderIcon="{icx:SymbolIcon Symbol=PulseSquare}">
                                     <ToggleSwitch IsOn="{x:Bind ViewModel.AppSettings.AdvancedSettings.WriteDebugLogs, Mode=TwoWay}" />
                                 </controls:SettingsCard>
 
                                 <controls:SettingsExpander
                                     x:Uid="SettingsPageGcObjectCheck"
-                                    HeaderIcon="{icx:FluentIcon Icon=PulseSquare, FontSize=25}"
+                                    HeaderIcon="{icx:SymbolIcon Symbol=PulseSquare}"
                                     IsExpanded="True">
                                     <Button x:Uid="SettingsPageGcObjectCheckButton" Command="{x:Bind ViewModel.CheckGcObjectsCommand}" />
                                     <controls:SettingsExpander.Items>

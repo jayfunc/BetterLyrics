@@ -68,7 +68,7 @@
 
                     <!--<TextBlock x:Uid="SettingsPageBackgroundOverlay" Style="{StaticResource SettingsSectionHeaderTextBlockStyle}" />-->
 
-                    <controls:SettingsExpander x:Uid="SettingsPagePureLayer" HeaderIcon="{icx:FluentIcon Icon=Drop, IconVariant=Filled, FontSize=25}">
+                    <controls:SettingsExpander x:Uid="SettingsPagePureLayer" HeaderIcon="{icx:SymbolIcon Symbol=Drop, IconVariant=Filled}">
                         <ToggleSwitch IsOn="{x:Bind LyricsBackgroundSettings.IsPureColorOverlayEnabled, Mode=TwoWay}" />
                         <controls:SettingsExpander.Items>
 
@@ -95,7 +95,7 @@
                     </controls:SettingsExpander>
 
                     <!--  桌面壁纸  -->
-                    <controls:SettingsExpander x:Uid="SettingsPageDesktopWallpaperLayer" HeaderIcon="{icx:FluentIcon Icon=Image, FontSize=25}">
+                    <controls:SettingsExpander x:Uid="SettingsPageDesktopWallpaperLayer" HeaderIcon="{icx:SymbolIcon Symbol=Image}">
                         <ToggleSwitch IsOn="{x:Bind LyricsBackgroundSettings.IsDesktopWallpaperOverlayEnabled, Mode=TwoWay}" />
                         <controls:SettingsExpander.Items>
 
@@ -120,7 +120,7 @@
                     </controls:SettingsExpander>
 
                     <!--  专辑  -->
-                    <controls:SettingsExpander x:Uid="SettingsPageAlbumArtLayer" HeaderIcon="{icx:FluentIcon Icon=Album, FontSize=25}">
+                    <controls:SettingsExpander x:Uid="SettingsPageAlbumArtLayer" HeaderIcon="{icx:SymbolIcon Symbol=Album}">
                         <ToggleSwitch IsOn="{x:Bind LyricsBackgroundSettings.IsCoverOverlayEnabled, Mode=TwoWay}" />
                         <controls:SettingsExpander.Items>
 
@@ -171,7 +171,7 @@
                     </controls:SettingsExpander>
 
                     <!--  流体  -->
-                    <controls:SettingsExpander x:Uid="SettingsPageFluidLayer" HeaderIcon="{icx:FluentIcon Icon=Blur, FontSize=25}">
+                    <controls:SettingsExpander x:Uid="SettingsPageFluidLayer" HeaderIcon="{icx:SymbolIcon Symbol=Blur}">
                         <ToggleSwitch IsOn="{x:Bind LyricsBackgroundSettings.IsFluidOverlayEnabled, Mode=TwoWay}" />
                         <controls:SettingsExpander.Items>
 
@@ -229,7 +229,7 @@
                     </controls:SettingsExpander>
 
                     <!--  Spectrum  -->
-                    <controls:SettingsExpander x:Uid="SettingsPageSpectrumLayer" HeaderIcon="{icx:FluentIcon Icon=DataBarVertical, FontSize=25}">
+                    <controls:SettingsExpander x:Uid="SettingsPageSpectrumLayer" HeaderIcon="{icx:SymbolIcon Symbol=DataBarVertical}">
                         <ToggleSwitch IsOn="{x:Bind LyricsBackgroundSettings.IsSpectrumOverlayEnabled, Mode=TwoWay}" />
                         <controls:SettingsExpander.Items>
 
@@ -326,7 +326,7 @@
                     </controls:SettingsExpander>
 
                     <!--  雪花  -->
-                    <controls:SettingsExpander x:Uid="SettingsPageSnowFlakeLayer" HeaderIcon="{icx:FluentIcon Icon=WeatherSnowflake, FontSize=25}">
+                    <controls:SettingsExpander x:Uid="SettingsPageSnowFlakeLayer" HeaderIcon="{icx:SymbolIcon Symbol=WeatherSnowflake}">
                         <ToggleSwitch IsOn="{x:Bind LyricsBackgroundSettings.IsSnowFlakeOverlayEnabled, Mode=TwoWay}" />
                         <controls:SettingsExpander.Items>
 
@@ -367,7 +367,7 @@
                     </controls:SettingsExpander>
 
                     <!--  雾效  -->
-                    <controls:SettingsExpander x:Uid="SettingsPageFogLayer" HeaderIcon="{icx:FluentIcon Icon=WeatherFog, FontSize=25}">
+                    <controls:SettingsExpander x:Uid="SettingsPageFogLayer" HeaderIcon="{icx:SymbolIcon Symbol=WeatherFog}">
                         <ToggleSwitch IsOn="{x:Bind LyricsBackgroundSettings.IsFogOverlayEnabled, Mode=TwoWay}" />
                         <controls:SettingsExpander.Items>
 
@@ -392,7 +392,7 @@
                     </controls:SettingsExpander>
 
                     <!--  雨滴  -->
-                    <controls:SettingsExpander x:Uid="SettingsPageRaindropLayer" HeaderIcon="{icx:FluentIcon Icon=Drop, IconVariant=Filled, FontSize=25}">
+                    <controls:SettingsExpander x:Uid="SettingsPageRaindropLayer" HeaderIcon="{icx:SymbolIcon Symbol=Drop, IconVariant=Filled}">
                         <ToggleSwitch IsOn="{x:Bind LyricsBackgroundSettings.IsRaindropOverlayEnabled, Mode=TwoWay}" />
                         <controls:SettingsExpander.Items>
 
@@ -462,7 +462,7 @@
                     </controls:SettingsExpander>
 
                     <!--  语义特效  -->
-                    <controls:SettingsCard x:Uid="SettingsPageSemanticEffects" HeaderIcon="{icx:FluentIcon Icon=CalendarWorkWeek, FontSize=25}">
+                    <controls:SettingsCard x:Uid="SettingsPageSemanticEffects" HeaderIcon="{icx:SymbolIcon Symbol=CalendarWorkWeek}">
                         <ToggleSwitch IsOn="{x:Bind LyricsBackgroundSettings.IsSemanticEffectEnabled, Mode=TwoWay}" />
                     </controls:SettingsCard>
 

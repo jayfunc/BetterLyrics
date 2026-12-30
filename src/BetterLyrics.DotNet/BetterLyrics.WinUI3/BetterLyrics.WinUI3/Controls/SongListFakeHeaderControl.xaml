@@ -60,12 +60,12 @@
                     </DataTemplate>
                 </HyperlinkButton.ContentTemplate>
             </HyperlinkButton>
-            <ic:FluentIcon
+            <ic:SymbolIcon
                 Grid.Column="2"
                 VerticalAlignment="Center"
-                FontSize="15"
+                FontSize="12"
                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                Icon="{x:Bind ViewModel.IsSortDescending, Mode=OneWay, Converter={StaticResource BoolToSortDirectionIconConverter}}"
+                Symbol="{x:Bind ViewModel.IsSortDescending, Mode=OneWay, Converter={StaticResource BoolToSortDirectionIconConverter}}"
                 Visibility="{x:Bind ViewModel.SongOrderType, Mode=OneWay, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=0}" />
         </Grid>
         <Grid Grid.Column="1" HorizontalAlignment="Left">
@@ -91,12 +91,12 @@
                     </DataTemplate>
                 </HyperlinkButton.ContentTemplate>
             </HyperlinkButton>
-            <ic:FluentIcon
+            <ic:SymbolIcon
                 Grid.Column="1"
                 VerticalAlignment="Center"
-                FontSize="15"
+                FontSize="12"
                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                Icon="{x:Bind ViewModel.IsSortDescending, Mode=OneWay, Converter={StaticResource BoolToSortDirectionIconConverter}}"
+                Symbol="{x:Bind ViewModel.IsSortDescending, Mode=OneWay, Converter={StaticResource BoolToSortDirectionIconConverter}}"
                 Visibility="{x:Bind ViewModel.SongOrderType, Mode=OneWay, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=2}" />
         </Grid>
         <Grid Grid.Column="2" HorizontalAlignment="Left">
@@ -122,12 +122,12 @@
                     </DataTemplate>
                 </HyperlinkButton.ContentTemplate>
             </HyperlinkButton>
-            <ic:FluentIcon
+            <ic:SymbolIcon
                 Grid.Column="1"
                 VerticalAlignment="Center"
-                FontSize="15"
+                FontSize="12"
                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                Icon="{x:Bind ViewModel.IsSortDescending, Mode=OneWay, Converter={StaticResource BoolToSortDirectionIconConverter}}"
+                Symbol="{x:Bind ViewModel.IsSortDescending, Mode=OneWay, Converter={StaticResource BoolToSortDirectionIconConverter}}"
                 Visibility="{x:Bind ViewModel.SongOrderType, Mode=OneWay, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=1}" />
         </Grid>
         <Grid Grid.Column="3" HorizontalAlignment="Left">
@@ -153,12 +153,12 @@
                     </DataTemplate>
                 </HyperlinkButton.ContentTemplate>
             </HyperlinkButton>
-            <ic:FluentIcon
+            <ic:SymbolIcon
                 Grid.Column="1"
                 VerticalAlignment="Center"
-                FontSize="15"
+                FontSize="12"
                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                Icon="{x:Bind ViewModel.IsSortDescending, Mode=OneWay, Converter={StaticResource BoolToSortDirectionIconConverter}}"
+                Symbol="{x:Bind ViewModel.IsSortDescending, Mode=OneWay, Converter={StaticResource BoolToSortDirectionIconConverter}}"
                 Visibility="{x:Bind ViewModel.SongOrderType, Mode=OneWay, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=5}" />
         </Grid>
         <Grid Grid.Column="4" HorizontalAlignment="Left">
@@ -184,12 +184,12 @@
                     </DataTemplate>
                 </HyperlinkButton.ContentTemplate>
             </HyperlinkButton>
-            <ic:FluentIcon
+            <ic:SymbolIcon
                 Grid.Column="1"
                 VerticalAlignment="Center"
-                FontSize="15"
+                FontSize="12"
                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                Icon="{x:Bind ViewModel.IsSortDescending, Mode=OneWay, Converter={StaticResource BoolToSortDirectionIconConverter}}"
+                Symbol="{x:Bind ViewModel.IsSortDescending, Mode=OneWay, Converter={StaticResource BoolToSortDirectionIconConverter}}"
                 Visibility="{x:Bind ViewModel.SongOrderType, Mode=OneWay, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=6}" />
         </Grid>
         <Grid Grid.Column="5" HorizontalAlignment="Left">
@@ -215,12 +215,12 @@
                     </DataTemplate>
                 </HyperlinkButton.ContentTemplate>
             </HyperlinkButton>
-            <ic:FluentIcon
+            <ic:SymbolIcon
                 Grid.Column="1"
                 VerticalAlignment="Center"
-                FontSize="15"
+                FontSize="12"
                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                Icon="{x:Bind ViewModel.IsSortDescending, Mode=OneWay, Converter={StaticResource BoolToSortDirectionIconConverter}}"
+                Symbol="{x:Bind ViewModel.IsSortDescending, Mode=OneWay, Converter={StaticResource BoolToSortDirectionIconConverter}}"
                 Visibility="{x:Bind ViewModel.SongOrderType, Mode=OneWay, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=7}" />
         </Grid>
         <Grid Grid.Column="6" HorizontalAlignment="Left">
@@ -246,12 +246,12 @@
                     </DataTemplate>
                 </HyperlinkButton.ContentTemplate>
             </HyperlinkButton>
-            <ic:FluentIcon
+            <ic:SymbolIcon
                 Grid.Column="1"
                 VerticalAlignment="Center"
-                FontSize="15"
+                FontSize="12"
                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                Icon="{x:Bind ViewModel.IsSortDescending, Mode=OneWay, Converter={StaticResource BoolToSortDirectionIconConverter}}"
+                Symbol="{x:Bind ViewModel.IsSortDescending, Mode=OneWay, Converter={StaticResource BoolToSortDirectionIconConverter}}"
                 Visibility="{x:Bind ViewModel.SongOrderType, Mode=OneWay, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=8}" />
         </Grid>
         <Grid Grid.Column="7" HorizontalAlignment="Left">
@@ -277,12 +277,12 @@
                     </DataTemplate>
                 </HyperlinkButton.ContentTemplate>
             </HyperlinkButton>
-            <ic:FluentIcon
+            <ic:SymbolIcon
                 Grid.Column="1"
                 VerticalAlignment="Center"
-                FontSize="15"
+                FontSize="12"
                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                Icon="{x:Bind ViewModel.IsSortDescending, Mode=OneWay, Converter={StaticResource BoolToSortDirectionIconConverter}}"
+                Symbol="{x:Bind ViewModel.IsSortDescending, Mode=OneWay, Converter={StaticResource BoolToSortDirectionIconConverter}}"
                 Visibility="{x:Bind ViewModel.SongOrderType, Mode=OneWay, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=9}" />
         </Grid>
         <Grid Grid.Column="8" HorizontalAlignment="Left">
@@ -308,12 +308,12 @@
                     </DataTemplate>
                 </HyperlinkButton.ContentTemplate>
             </HyperlinkButton>
-            <ic:FluentIcon
+            <ic:SymbolIcon
                 Grid.Column="1"
                 VerticalAlignment="Center"
-                FontSize="15"
+                FontSize="12"
                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                Icon="{x:Bind ViewModel.IsSortDescending, Mode=OneWay, Converter={StaticResource BoolToSortDirectionIconConverter}}"
+                Symbol="{x:Bind ViewModel.IsSortDescending, Mode=OneWay, Converter={StaticResource BoolToSortDirectionIconConverter}}"
                 Visibility="{x:Bind ViewModel.SongOrderType, Mode=OneWay, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=10}" />
         </Grid>
         <Grid Grid.Column="9" HorizontalAlignment="Left">
@@ -339,12 +339,12 @@
                     </DataTemplate>
                 </HyperlinkButton.ContentTemplate>
             </HyperlinkButton>
-            <ic:FluentIcon
+            <ic:SymbolIcon
                 Grid.Column="1"
                 VerticalAlignment="Center"
-                FontSize="15"
+                FontSize="12"
                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                Icon="{x:Bind ViewModel.IsSortDescending, Mode=OneWay, Converter={StaticResource BoolToSortDirectionIconConverter}}"
+                Symbol="{x:Bind ViewModel.IsSortDescending, Mode=OneWay, Converter={StaticResource BoolToSortDirectionIconConverter}}"
                 Visibility="{x:Bind ViewModel.SongOrderType, Mode=OneWay, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=11}" />
         </Grid>
         <Grid Grid.Column="10" HorizontalAlignment="Left">
@@ -370,12 +370,12 @@
                     </DataTemplate>
                 </HyperlinkButton.ContentTemplate>
             </HyperlinkButton>
-            <ic:FluentIcon
+            <ic:SymbolIcon
                 Grid.Column="1"
                 VerticalAlignment="Center"
-                FontSize="15"
+                FontSize="12"
                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                Icon="{x:Bind ViewModel.IsSortDescending, Mode=OneWay, Converter={StaticResource BoolToSortDirectionIconConverter}}"
+                Symbol="{x:Bind ViewModel.IsSortDescending, Mode=OneWay, Converter={StaticResource BoolToSortDirectionIconConverter}}"
                 Visibility="{x:Bind ViewModel.SongOrderType, Mode=OneWay, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=3}" />
         </Grid>
         <Grid Grid.Column="11" HorizontalAlignment="Left">
@@ -401,12 +401,12 @@
                     </DataTemplate>
                 </HyperlinkButton.ContentTemplate>
             </HyperlinkButton>
-            <ic:FluentIcon
+            <ic:SymbolIcon
                 Grid.Column="1"
                 VerticalAlignment="Center"
-                FontSize="15"
+                FontSize="12"
                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                Icon="{x:Bind ViewModel.IsSortDescending, Mode=OneWay, Converter={StaticResource BoolToSortDirectionIconConverter}}"
+                Symbol="{x:Bind ViewModel.IsSortDescending, Mode=OneWay, Converter={StaticResource BoolToSortDirectionIconConverter}}"
                 Visibility="{x:Bind ViewModel.SongOrderType, Mode=OneWay, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=14}" />
         </Grid>
         <Grid Grid.Column="12" HorizontalAlignment="Left">
@@ -432,12 +432,12 @@
                     </DataTemplate>
                 </HyperlinkButton.ContentTemplate>
             </HyperlinkButton>
-            <ic:FluentIcon
+            <ic:SymbolIcon
                 Grid.Column="1"
                 VerticalAlignment="Center"
-                FontSize="15"
+                FontSize="12"
                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                Icon="{x:Bind ViewModel.IsSortDescending, Mode=OneWay, Converter={StaticResource BoolToSortDirectionIconConverter}}"
+                Symbol="{x:Bind ViewModel.IsSortDescending, Mode=OneWay, Converter={StaticResource BoolToSortDirectionIconConverter}}"
                 Visibility="{x:Bind ViewModel.SongOrderType, Mode=OneWay, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=12}" />
         </Grid>
         <Grid Grid.Column="13" HorizontalAlignment="Left">
@@ -463,19 +463,19 @@
                     </DataTemplate>
                 </HyperlinkButton.ContentTemplate>
             </HyperlinkButton>
-            <ic:FluentIcon
+            <ic:SymbolIcon
                 Grid.Column="1"
                 VerticalAlignment="Center"
-                FontSize="15"
+                FontSize="12"
                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                Icon="{x:Bind ViewModel.IsSortDescending, Mode=OneWay, Converter={StaticResource BoolToSortDirectionIconConverter}}"
+                Symbol="{x:Bind ViewModel.IsSortDescending, Mode=OneWay, Converter={StaticResource BoolToSortDirectionIconConverter}}"
                 Visibility="{x:Bind ViewModel.SongOrderType, Mode=OneWay, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=13}" />
         </Grid>
         <Button Grid.Column="14" Style="{ThemeResource GhostButtonStyle}">
             <Button.Content>
-                <ic:FluentIcon
-                    FontSize="18"
-                    Icon="MoreHorizontal" />
+                <ic:SymbolIcon
+                    FontSize="14"
+                    Symbol="MoreHorizontal" />
             </Button.Content>
             <Button.Flyout>
                 <MenuFlyout>

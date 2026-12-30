@@ -87,7 +87,7 @@
                                     Spacing="8">
                                     <Button
                                         Command="{x:Bind ViewModel.RefreshDataCommand}"
-                                        Content="{icx:FluentIcon Icon=ArrowClockwise, FontSize=15}"
+                                        Content="{icx:SymbolIcon Symbol=ArrowClockwise, FontSize=12}"
                                         Style="{ThemeResource GhostButtonStyle}" />
                                     <ComboBox SelectedIndex="{x:Bind ViewModel.SelectedTimeRange, Mode=TwoWay, Converter={StaticResource EnumToIntConverter}}">
                                         <ComboBoxItem x:Uid="StatsDashboardControlToday" />

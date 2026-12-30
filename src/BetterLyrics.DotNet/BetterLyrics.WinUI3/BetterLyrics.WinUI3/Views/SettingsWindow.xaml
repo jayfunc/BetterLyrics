@@ -22,9 +22,9 @@
             Orientation="Horizontal">
 
             <Button Click="LyricsWindowSwitchButton_Click" Style="{StaticResource TitleBarButtonStyle}">
-                <ic:FluentIcon
-                    FontSize="15"
-                    Icon="ArrowSwap" />
+                <ic:SymbolIcon
+                    FontSize="12"
+                    Symbol="ArrowSwap" />
                 <ToolTipService.ToolTip>
                     <ToolTip x:Uid="LyricsWindowSwitchButtonToolTip" />
                 </ToolTipService.ToolTip>
@@ -32,7 +32,7 @@
 
             <Button
                 Click="MusicGalleryButton_Click"
-                Content="{icx:FluentIcon Icon=Library, FontSize=15}"
+                Content="{icx:SymbolIcon Symbol=Library, FontSize=12}"
                 Style="{ThemeResource TitleBarButtonStyle}">
                 <ToolTipService.ToolTip>
                     <ToolTip x:Uid="HostWindowMusicGalleryButtonToolTip" />

@@ -61,22 +61,22 @@
                                 VerticalAlignment="Center"
                                 Orientation="Horizontal"
                                 Spacing="20">
-                                <ic:FluentIcon
-                                    FontSize="20"
+                                <ic:SymbolIcon
+                                    FontSize="16"
                                     Foreground="#7B8DA1"
-                                    Icon="Search" />
-                                <ic:FluentIcon
-                                    FontSize="20"
+                                    Symbol="Search" />
+                                <ic:SymbolIcon
+                                    FontSize="16"
                                     Foreground="#7B8DA1"
-                                    Icon="Call" />
-                                <ic:FluentIcon
-                                    FontSize="20"
+                                    Symbol="Call" />
+                                <ic:SymbolIcon
+                                    FontSize="16"
                                     Foreground="#7B8DA1"
-                                    Icon="PanelRight" />
-                                <ic:FluentIcon
-                                    FontSize="20"
+                                    Symbol="PanelRight" />
+                                <ic:SymbolIcon
+                                    FontSize="16"
                                     Foreground="#7B8DA1"
-                                    Icon="MoreHorizontal" />
+                                    Symbol="MoreHorizontal" />
                             </StackPanel>
                         </Grid>
 
@@ -131,11 +131,11 @@
                                                         </Ellipse.Fill>
                                                     </Ellipse>
                                                     <Ellipse Fill="#66000000" />
-                                                    <ic:FluentIcon
+                                                    <ic:SymbolIcon
                                                         Margin="2,0,0,0"
-                                                        FontSize="22"
+                                                        FontSize="18"
                                                         Foreground="#FFFFFF"
-                                                        Icon="Play" />
+                                                        Symbol="Play" />
                                                 </Grid>
 
                                                 <StackPanel Grid.Column="1" VerticalAlignment="Center">
@@ -234,17 +234,17 @@
                                                                     Foreground="#71A0CD"
                                                                     Text="10:07" />
                                                                 <Grid VerticalAlignment="Center">
-                                                                    <ic:FluentIcon
-                                                                        FontSize="16"
+                                                                    <ic:SymbolIcon
+                                                                        FontSize="13"
                                                                         FontWeight="Bold"
                                                                         Foreground="#53AEE5"
-                                                                        Icon="Checkmark" />
-                                                                    <ic:FluentIcon
+                                                                        Symbol="Checkmark" />
+                                                                    <ic:SymbolIcon
                                                                         Margin="6,0,0,0"
-                                                                        FontSize="16"
+                                                                        FontSize="13"
                                                                         FontWeight="Bold"
                                                                         Foreground="#53AEE5"
-                                                                        Icon="Checkmark" />
+                                                                        Symbol="Checkmark" />
                                                                 </Grid>
                                                             </StackPanel>
                                                         </StackPanel>
@@ -280,10 +280,9 @@
                                 Margin="16,0,12,0"
                                 VerticalAlignment="Center"
                                 Orientation="Horizontal">
-                                <ic:FluentIcon
-                                    FontSize="25"
+                                <ic:SymbolIcon
                                     Foreground="#7B8DA1"
-                                    Icon="Attach" />
+                                    Symbol="Attach" />
                             </StackPanel>
 
                             <TextBlock
@@ -299,14 +298,12 @@
                                 VerticalAlignment="Center"
                                 Orientation="Horizontal"
                                 Spacing="16">
-                                <ic:FluentIcon
-                                    FontSize="25"
+                                <ic:SymbolIcon
                                     Foreground="#7B8DA1"
-                                    Icon="Emoji" />
-                                <ic:FluentIcon
-                                    FontSize="25"
+                                    Symbol="Emoji" />
+                                <ic:SymbolIcon
                                     Foreground="#7B8DA1"
-                                    Icon="Mic" />
+                                    Symbol="Mic" />
                             </StackPanel>
                         </Grid>
 

@@ -20,7 +20,7 @@
                     <TextBlock x:Uid="SettingsPageAlbumStyle" Style="{StaticResource SettingsSectionHeaderTextBlockStyle}" />
 
                     <!--  专辑圆角  -->
-                    <controls:SettingsCard x:Uid="SettingsPageAlbumRadius" HeaderIcon="{icx:FluentIcon Icon=Circle, FontSize=25}">
+                    <controls:SettingsCard x:Uid="SettingsPageAlbumRadius" HeaderIcon="{icx:SymbolIcon Symbol=Circle}">
                         <local:ExtendedSlider
                             Default="12"
                             Maximum="100"
@@ -30,7 +30,7 @@
                     </controls:SettingsCard>
 
                     <!--  专辑阴影  -->
-                    <controls:SettingsCard x:Uid="SettingsPageAlbumShadowAmount" HeaderIcon="{icx:FluentIcon Icon=SquareShadow, FontSize=25}">
+                    <controls:SettingsCard x:Uid="SettingsPageAlbumShadowAmount" HeaderIcon="{icx:SymbolIcon Symbol=SquareShadow}">
                         <local:ExtendedSlider
                             Default="12"
                             Maximum="64"
@@ -40,14 +40,14 @@
 
                     <TextBlock x:Uid="SettingsPageAlbumEffect" Style="{StaticResource SettingsSectionHeaderTextBlockStyle}" />
 
-                    <controls:SettingsCard x:Uid="SettingsPageImageSwitchType" HeaderIcon="{icx:FluentIcon Icon=Share, FontSize=25}">
+                    <controls:SettingsCard x:Uid="SettingsPageImageSwitchType" HeaderIcon="{icx:SymbolIcon Symbol=Share}">
                         <ComboBox SelectedIndex="{x:Bind LyricsWindowStatus.AlbumArtAreaEffectSettings.ImageSwitchType, Mode=TwoWay, Converter={StaticResource EnumToIntConverter}}">
                             <ComboBoxItem x:Uid="SettingsPageCrossfade" />
                             <ComboBoxItem x:Uid="SettingsPageSlide" />
                         </ComboBox>
                     </controls:SettingsCard>
 
-                    <controls:SettingsExpander x:Uid="AlbumArtAreaSettingsControlFadeOut" HeaderIcon="{icx:FluentIcon Icon=PanelRightContract, FontSize=25}">
+                    <controls:SettingsExpander x:Uid="AlbumArtAreaSettingsControlFadeOut" HeaderIcon="{icx:SymbolIcon Symbol=PanelRightContract}">
                         <ToggleSwitch IsOn="{x:Bind LyricsWindowStatus.AlbumArtAreaEffectSettings.FadeOut, Mode=TwoWay}" />
                         <controls:SettingsExpander.Items>
                             <controls:SettingsCard x:Uid="AlbumArtAreaSettingsControlStartPoint" IsEnabled="{x:Bind LyricsWindowStatus.AlbumArtAreaEffectSettings.FadeOut, Mode=OneWay}">
@@ -85,13 +85,13 @@
                         </controls:SettingsExpander.Items>
                     </controls:SettingsExpander>
 
-                    <controls:SettingsCard x:Uid="SettingsPageParallaxTilt" HeaderIcon="{icx:FluentIcon Icon=Grid, FontSize=25}">
+                    <controls:SettingsCard x:Uid="SettingsPageParallaxTilt" HeaderIcon="{icx:SymbolIcon Symbol=Grid}">
                         <ToggleSwitch IsOn="{x:Bind LyricsWindowStatus.AlbumArtAreaEffectSettings.IsParallaxEnabled, Mode=TwoWay}" />
                     </controls:SettingsCard>
 
                     <TextBlock x:Uid="SettingsPageSongInfoEffect" Style="{StaticResource SettingsSectionHeaderTextBlockStyle}" />
 
-                    <controls:SettingsCard x:Uid="SettingsPageSongInfoShadowAmount" HeaderIcon="{icx:FluentIcon Icon=SquareShadow, FontSize=25}">
+                    <controls:SettingsCard x:Uid="SettingsPageSongInfoShadowAmount" HeaderIcon="{icx:SymbolIcon Symbol=SquareShadow}">
                         <local:ExtendedSlider
                             Default="0"
                             Maximum="64"
@@ -99,7 +99,7 @@
                             Value="{x:Bind LyricsWindowStatus.AlbumArtLayoutSettings.SongInfoShadowAmount, Mode=TwoWay}" />
                     </controls:SettingsCard>
 
-                    <controls:SettingsCard x:Uid="AlbumArtAreaEffectSettingsControlSongInfoAutoScroll" HeaderIcon="{icx:FluentIcon Icon=ArrowLeft, FontSize=25}">
+                    <controls:SettingsCard x:Uid="AlbumArtAreaEffectSettingsControlSongInfoAutoScroll" HeaderIcon="{icx:SymbolIcon Symbol=ArrowLeft}">
                         <ToggleSwitch IsOn="{x:Bind LyricsWindowStatus.AlbumArtAreaEffectSettings.SongInfoAutoScroll, Mode=TwoWay}" />
                     </controls:SettingsCard>
 

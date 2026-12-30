@@ -10,7 +10,7 @@ using Windows.System;
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
 
-using IconType = FluentIcons.Common.Icon;
+using IconType = FluentIcons.Common.Symbol;
 namespace BetterLyrics.WinUI3.Controls;
 
 public sealed partial class InfoTag : UserControl

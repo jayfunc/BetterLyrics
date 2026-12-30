@@ -19,7 +19,7 @@ using Windows.ApplicationModel.DataTransfer;
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
 
-using FluentIcons.Common;
+using Symbol = FluentIcons.Common.Symbol;
 namespace BetterLyrics.WinUI3.Views;
 
 /// <summary>
@@ -138,7 +138,7 @@ public sealed partial class MusicGalleryPage : BasePage
         }
     }
 
-    private void NavigateToPlaylist(string? name, Icon icon, CommonSongProperty filterProperty, string? filterValue, System.Windows.Input.ICommand? command, object? commandParam)
+    private void NavigateToPlaylist(string? name, Symbol icon, CommonSongProperty filterProperty, string? filterValue, System.Windows.Input.ICommand? command, object? commandParam)
     {
         var playlist = new SongsTabInfo
         {
@@ -154,19 +154,19 @@ public sealed partial class MusicGalleryPage : BasePage
     private void ArtistHyperlibkButton_Click(object sender, RoutedEventArgs e)
     {
         var artist = ((ExtendedTrack)((FrameworkElement)sender).DataContext).Artist;
-        NavigateToPlaylist(artist, Icon.PersonVoice, CommonSongProperty.Artist, artist, ViewModel.SelectArtistCommand, new ArtistModel { Name = artist });
+        NavigateToPlaylist(artist, Symbol.PersonVoice, CommonSongProperty.Artist, artist, ViewModel.SelectArtistCommand, new ArtistModel { Name = artist });
     }
 
     private void AlbumHyperlibkButton_Click(object sender, RoutedEventArgs e)
     {
         var album = ((ExtendedTrack)((FrameworkElement)sender).DataContext).Album;
-        NavigateToPlaylist(album, Icon.Album, CommonSongProperty.Album, album, ViewModel.SelectAlbumCommand, new AlbumModel { Title = album });
+        NavigateToPlaylist(album, Symbol.Album, CommonSongProperty.Album, album, ViewModel.SelectAlbumCommand, new AlbumModel { Title = album });
     }
 
     private void PathHyperlibkButton_Click(object sender, RoutedEventArgs e)
     {
         var track = (ExtendedTrack)((FrameworkElement)sender).DataContext;
-        NavigateToPlaylist(track.ParentFolderName, Icon.Folder, CommonSongProperty.Folder, track.ParentFolderPath, null, null);
+        NavigateToPlaylist(track.ParentFolderName, Symbol.Folder, CommonSongProperty.Folder, track.ParentFolderPath, null, null);
     }
 
     private void PlaylistGrid_Tapped(object sender, TappedRoutedEventArgs e)
@@ -354,7 +354,7 @@ public sealed partial class MusicGalleryPage : BasePage
             var playlist = new SongsTabInfo
             {
                 Name = album,
-                Icon = nameof(Icon.Album),
+                Icon = nameof(Symbol.Album),
                 FilterProperty = CommonSongProperty.Album,
                 FilterValue = album
             };
@@ -372,7 +372,7 @@ public sealed partial class MusicGalleryPage : BasePage
             var playlist = new SongsTabInfo
             {
                 Name = artist,
-                Icon = nameof(Icon.PersonVoice),
+                Icon = nameof(Symbol.PersonVoice),
                 FilterProperty = CommonSongProperty.Artist,
                 FilterValue = artist
             };

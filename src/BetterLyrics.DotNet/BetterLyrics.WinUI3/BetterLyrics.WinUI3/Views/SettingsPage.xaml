@@ -56,10 +56,10 @@
                     <ToolTipService.ToolTip>
                         <ToolTip x:Name="SearchButtonToolTip" x:Uid="SettingsPageSearchButtonToolTip" />
                     </ToolTipService.ToolTip>
-                    <ic:FluentIcon
+                    <ic:SymbolIcon
                         x:Name="SearchButtonIcon"
-                        FontSize="18"
-                        Icon="Search" />
+                        FontSize="14"
+                        Symbol="Search" />
                 </Button>
             </StackPanel>
             <AutoSuggestBox
@@ -136,7 +136,7 @@
                 <DataTemplate x:DataType="models:SettingsNavMenuItem">
                     <NavigationViewItem Content="{x:Bind Label}">
                         <NavigationViewItem.Icon>
-                            <ic:FluentIcon FontSize="25" Icon="{x:Bind Icon}" />
+                            <ic:SymbolIcon Symbol="{x:Bind Icon}" />
                         </NavigationViewItem.Icon>
                     </NavigationViewItem>
                 </DataTemplate>
@@ -199,10 +199,10 @@
                             <ToolTipService.ToolTip>
                                 <TextBlock x:Uid="SettingsPageCopyDeepLink" />
                             </ToolTipService.ToolTip>
-                            <ic:FluentIcon
-                                FontSize="15"
+                            <ic:SymbolIcon
+                                FontSize="12"
                                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                Icon="Image" />
+                                Symbol="Link" />
                         </Button>
                         <BreadcrumbBar
                             x:Name="PathBreadcrumbBar"

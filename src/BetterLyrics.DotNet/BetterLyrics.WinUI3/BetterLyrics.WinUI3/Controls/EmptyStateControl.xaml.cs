@@ -1,7 +1,7 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 
-using IconType = FluentIcons.Common.Icon;
+using IconType = FluentIcons.Common.Symbol;
 namespace BetterLyrics.WinUI3.Controls;
 
 public sealed partial class EmptyStateControl : UserControl

@@ -326,10 +326,10 @@
                                                                     Width="6"
                                                                     Height="16"
                                                                     Fill="#cd9f12" />
-                                                                <ic:FluentIcon
-                                                                    FontSize="20"
+                                                                <ic:SymbolIcon
+                                                                    FontSize="16"
                                                                     Foreground="#6c6f65"
-                                                                    Icon="Phone" />
+                                                                    Symbol="Phone" />
                                                             </Grid>
                                                             <TextBlock
                                                                 VerticalAlignment="Bottom"
@@ -352,18 +352,18 @@
                                                                 Width="16"
                                                                 Height="16"
                                                                 Fill="#767dd3" />
-                                                            <ic:FluentIcon
+                                                            <ic:SymbolIcon
                                                                 Margin="0,0,4,1"
                                                                 HorizontalAlignment="Center"
                                                                 VerticalAlignment="Center"
-                                                                FontSize="12"
-                                                                Icon="ChevronLeft" />
-                                                            <ic:FluentIcon
+                                                                FontSize="10"
+                                                                Symbol="ChevronLeft" />
+                                                            <ic:SymbolIcon
                                                                 Margin="3,0,0,1"
                                                                 HorizontalAlignment="Center"
                                                                 VerticalAlignment="Center"
-                                                                FontSize="12"
-                                                                Icon="ChevronLeft" />
+                                                                FontSize="10"
+                                                                Symbol="ChevronLeft" />
                                                         </Grid>
                                                     </Border>
                                                 </Grid>
@@ -504,12 +504,12 @@
                                                                 Width="16"
                                                                 Height="16"
                                                                 Fill="#767dd3" />
-                                                            <ic:FluentIcon
+                                                            <ic:SymbolIcon
                                                                 Margin="0,0,0,1"
                                                                 HorizontalAlignment="Center"
                                                                 VerticalAlignment="Center"
-                                                                FontSize="12"
-                                                                Icon="ChevronUp" />
+                                                                FontSize="10"
+                                                                Symbol="ChevronUp" />
                                                         </Grid>
                                                     </Border>
                                                 </Grid>
@@ -547,12 +547,12 @@
                                                                 Width="16"
                                                                 Height="16"
                                                                 Fill="#767dd3" />
-                                                            <ic:FluentIcon
+                                                            <ic:SymbolIcon
                                                                 Margin="0,0,0,1"
                                                                 HorizontalAlignment="Center"
                                                                 VerticalAlignment="Center"
-                                                                FontSize="12"
-                                                                Icon="ChevronUp" />
+                                                                FontSize="10"
+                                                                Symbol="ChevronUp" />
                                                         </Grid>
                                                     </Border>
                                                 </Grid>
@@ -565,11 +565,11 @@
                                                     </Grid.Background>
                                                 </Grid>
                                                 <StackPanel Padding="4" Orientation="Horizontal">
-                                                    <ic:FluentIcon
+                                                    <ic:SymbolIcon
                                                         Margin="0,0,4,0"
-                                                        FontSize="12"
+                                                        FontSize="10"
                                                         Foreground="#c3c8c8"
-                                                        Icon="Camera" />
+                                                        Symbol="Camera" />
                                                     <TextBlock
                                                         FontFamily="{Binding Config.FontFamily, RelativeSource={RelativeSource Mode=TemplatedParent}}"
                                                         FontSize="11"
@@ -577,11 +577,11 @@
                                                         Text="VQQ 视频聊天" />
                                                 </StackPanel>
                                                 <StackPanel Padding="4,0" Orientation="Horizontal">
-                                                    <ic:FluentIcon
+                                                    <ic:SymbolIcon
                                                         Margin="0,0,4,0"
-                                                        FontSize="12"
+                                                        FontSize="10"
                                                         Foreground="#c3c8c8"
-                                                        Icon="Mic" IconVariant="Filled" />
+                                                        Symbol="Mic" IconVariant="Filled" />
                                                     <TextBlock
                                                         FontFamily="{Binding Config.FontFamily, RelativeSource={RelativeSource Mode=TemplatedParent}}"
                                                         FontSize="11"
@@ -596,11 +596,11 @@
                                                     Foreground="#FFFF00"
                                                     Text="申请QQ号码" />
                                                 <StackPanel Padding="4,0" Orientation="Horizontal">
-                                                    <ic:FluentIcon
+                                                    <ic:SymbolIcon
                                                         Margin="0,0,4,0"
-                                                        FontSize="12"
+                                                        FontSize="10"
                                                         Foreground="#f1e358"
-                                                        Icon="Folder" IconVariant="Filled" />
+                                                        Symbol="Folder" IconVariant="Filled" />
                                                     <TextBlock
                                                         FontFamily="{Binding Config.FontFamily, RelativeSource={RelativeSource Mode=TemplatedParent}}"
                                                         FontSize="11"

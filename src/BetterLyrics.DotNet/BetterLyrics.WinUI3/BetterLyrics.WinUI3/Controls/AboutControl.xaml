@@ -131,10 +131,10 @@
                                 x:Name="PlayCreditsButton"
                                 Click="PlayCreditsButton_Click"
                                 Style="{ThemeResource GhostButtonStyle}">
-                                <ic:FluentIcon
-                                    FontSize="18"
+                                <ic:SymbolIcon
+                                    FontSize="14"
                                     Foreground="{ThemeResource SystemFillColorCriticalBrush}"
-                                    Icon="Heart" IconVariant="Filled" />
+                                    Symbol="Heart" IconVariant="Filled" />
                             </Button>
                         </StackPanel>
                         <controls:SettingsExpander.Items>
@@ -178,7 +178,7 @@
                         </controls:SettingsExpander.ItemsHeader>
                     </controls:SettingsExpander>
 
-                    <controls:SettingsCard x:Uid="AboutControlGuide" HeaderIcon="{icx:FluentIcon Icon=QuestionCircle, FontSize=25}">
+                    <controls:SettingsCard x:Uid="AboutControlGuide" HeaderIcon="{icx:SymbolIcon Symbol=QuestionCircle}">
                         <Button x:Uid="AboutControlReplayGuideButton" Command="{x:Bind ViewModel.ReplayGuideCommand}" />
                     </controls:SettingsCard>
 
@@ -267,7 +267,7 @@
 
                     <controls:SettingsExpander
                         x:Uid="SettingsPageCache"
-                        HeaderIcon="{icx:FluentIcon Icon=Folder, FontSize=25}"
+                        HeaderIcon="{icx:SymbolIcon Symbol=Folder}"
                         IsExpanded="True">
                         <Button x:Uid="SettingsPageOpenFolderButton" Command="{x:Bind ViewModel.OpenCacheFolderCommand}" />
                         <controls:SettingsExpander.Items>
@@ -279,7 +279,7 @@
 
                     <controls:SettingsExpander
                         x:Uid="AboutControlDiagnostics"
-                        HeaderIcon="{icx:FluentIcon Icon=PulseSquare, FontSize=25}"
+                        HeaderIcon="{icx:SymbolIcon Symbol=PulseSquare}"
                         IsExpanded="True">
                         <Button x:Uid="AboutControlExportDiagnostics" Command="{x:Bind ViewModel.ExportDiagnosticsCommand}" />
                         <controls:SettingsExpander.ItemsHeader>
@@ -324,17 +324,17 @@
                         </controls:SettingsExpander.ItemsHeader>
                     </controls:SettingsExpander>
 
-                    <controls:SettingsCard x:Uid="SettingsPageSettings" HeaderIcon="{icx:FluentIcon Icon=Settings, FontSize=25}">
+                    <controls:SettingsCard x:Uid="SettingsPageSettings" HeaderIcon="{icx:SymbolIcon Symbol=Settings}">
                         <Button x:Uid="SettingsPageOpenFolderButton" Command="{x:Bind ViewModel.OpenSettingsFolderCommand}" />
                     </controls:SettingsCard>
 
-                    <controls:SettingsCard x:Uid="AboutControlOpenSource" HeaderIcon="{icx:FluentIcon Icon=Document, FontSize=25}">
+                    <controls:SettingsCard x:Uid="AboutControlOpenSource" HeaderIcon="{icx:SymbolIcon Symbol=Document}">
                         <Button x:Uid="AboutControlOpenSourceView" Click="OpenSourceLicensesButton_Click" />
                     </controls:SettingsCard>
 
                     <controls:SettingsExpander
                         x:Uid="SettingsPageSettingsManager"
-                        HeaderIcon="{icx:FluentIcon Icon=History, FontSize=25}"
+                        HeaderIcon="{icx:SymbolIcon Symbol=History}"
                         IsExpanded="True">
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <Button x:Uid="SettingsPageImportSettingsButton" Click="ImportSettingsButton_Click" />

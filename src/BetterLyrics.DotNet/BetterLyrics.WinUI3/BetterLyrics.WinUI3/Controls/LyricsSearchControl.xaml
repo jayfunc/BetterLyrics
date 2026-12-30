@@ -42,7 +42,7 @@
                                 Style="{StaticResource BodyStrongTextBlockStyle}" />
                             <Button
                                 Command="{x:Bind ViewModel.CopySearchLinkCommand}"
-                                Content="{icx:FluentIcon Icon=Link, FontSize=18}"
+                                Content="{icx:SymbolIcon Symbol=Link, FontSize=14}"
                                 Style="{ThemeResource GhostButtonStyle}">
                                 <ToolTipService.ToolTip>
                                     <ToolTip x:Uid="LyricsSearchControlCopySearchLink" />
@@ -82,7 +82,7 @@
                                         Grid.Column="2"
                                         VerticalAlignment="Center"
                                         Click="ConvertMappedTitleToKanjiButton_Click"
-                                        Content="{icx:FluentIcon Icon=ArrowSwap, FontSize=15}"
+                                        Content="{icx:SymbolIcon Symbol=ArrowSwap, FontSize=12}"
                                         Style="{ThemeResource GhostButtonStyle}">
                                         <ToolTipService.ToolTip>
                                             <ToolTip>
@@ -94,7 +94,7 @@
                                         Grid.Column="3"
                                         VerticalAlignment="Center"
                                         Command="{x:Bind ViewModel.ResetMappedTitleCommand}"
-                                        Content="{icx:FluentIcon Icon=History, FontSize=15}"
+                                        Content="{icx:SymbolIcon Symbol=History, FontSize=12}"
                                         Style="{ThemeResource GhostButtonStyle}" />
                                 </Grid>
 
@@ -126,7 +126,7 @@
                                         Grid.Column="2"
                                         VerticalAlignment="Center"
                                         Click="ConvertMappedArtistToKanjiButton_Click"
-                                        Content="{icx:FluentIcon Icon=ArrowSwap, FontSize=15}"
+                                        Content="{icx:SymbolIcon Symbol=ArrowSwap, FontSize=12}"
                                         Style="{ThemeResource GhostButtonStyle}">
                                         <ToolTipService.ToolTip>
                                             <ToolTip>
@@ -138,7 +138,7 @@
                                         Grid.Column="3"
                                         VerticalAlignment="Center"
                                         Command="{x:Bind ViewModel.ResetMappedArtistCommand}"
-                                        Content="{icx:FluentIcon Icon=History, FontSize=15}"
+                                        Content="{icx:SymbolIcon Symbol=History, FontSize=12}"
                                         Style="{ThemeResource GhostButtonStyle}" />
                                 </Grid>
 
@@ -171,7 +171,7 @@
                                         Grid.Column="2"
                                         VerticalAlignment="Center"
                                         Click="ConvertMappedAlbumToKanjiButton_Click"
-                                        Content="{icx:FluentIcon Icon=ArrowSwap, FontSize=15}"
+                                        Content="{icx:SymbolIcon Symbol=ArrowSwap, FontSize=12}"
                                         Style="{ThemeResource GhostButtonStyle}">
                                         <ToolTipService.ToolTip>
                                             <ToolTip>
@@ -183,7 +183,7 @@
                                         Grid.Column="3"
                                         VerticalAlignment="Center"
                                         Command="{x:Bind ViewModel.ResetMappedAlbumCommand}"
-                                        Content="{icx:FluentIcon Icon=History, FontSize=15}"
+                                        Content="{icx:SymbolIcon Symbol=History, FontSize=12}"
                                         Style="{ThemeResource GhostButtonStyle}" />
                                 </Grid>
 
@@ -360,12 +360,12 @@
                                             Link="{x:Bind Reference, Mode=OneWay}"
                                             ToolTipService.ToolTip="{x:Bind Reference, TargetNullValue=N/A, Mode=OneWay}"
                                             Value="{x:Bind Provider, Mode=OneWay, Converter={StaticResource LyricsProviderToDisplayNameConverter}}" />
-                                        <ic:FluentIcon
+                                        <ic:SymbolIcon
                                             Grid.Column="1"
                                             Margin="0,2,0,0"
-                                            FontSize="15"
+                                            FontSize="12"
                                             Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                            Icon="Apps"
+                                            Symbol="Apps"
                                             Visibility="{x:Bind IsPlugin, Converter={StaticResource BoolToVisibilityConverter}}" />
 
                                         <controls:WrapPanel
@@ -439,9 +439,9 @@
                                             Click="RetrySearchButton_Click"
                                             Visibility="{x:Bind IsSearching, Mode=OneWay, Converter={StaticResource BoolNegationToVisibilityConverter}}">
                                             <StackPanel Orientation="Horizontal" Spacing="4">
-                                                <ic:FluentIcon
-                                                    FontSize="15"
-                                                    Icon="ArrowClockwise" />
+                                                <ic:SymbolIcon
+                                                    FontSize="12"
+                                                    Symbol="ArrowClockwise" />
                                                 <TextBlock x:Uid="LyricsSearchControlRetrySearch" />
                                             </StackPanel>
                                         </Button>
@@ -455,9 +455,9 @@
                                             <ProgressRing HorizontalAlignment="Center" IsActive="{x:Bind IsSearching, Mode=OneWay}" />
                                             <Button Click="StopProviderSearchButton_Click">
                                                 <StackPanel Orientation="Horizontal" Spacing="4">
-                                                    <ic:FluentIcon
-                                                        FontSize="15"
-                                                        Icon="Dismiss" />
+                                                    <ic:SymbolIcon
+                                                        FontSize="12"
+                                                        Symbol="Dismiss" />
                                                     <TextBlock x:Uid="LyricsSearchControlStopItemSearch" />
                                                 </StackPanel>
                                             </Button>
@@ -532,9 +532,9 @@
                             <TextBlock x:Uid="LyricsSearchControlSaveLyrics" />
                         </ToolTipService.ToolTip>
                         <DropDownButton.Content>
-                            <ic:FluentIcon
-                                FontSize="20"
-                                Icon="Save" />
+                            <ic:SymbolIcon
+                                FontSize="16"
+                                Symbol="Save" />
                         </DropDownButton.Content>
                         <DropDownButton.Flyout>
                             <MenuFlyout>
@@ -610,7 +610,7 @@
                                             HorizontalAlignment="Center"
                                             VerticalAlignment="Center"
                                             Click="PlayLyricsLineButton_Click"
-                                            Content="{icx:FluentIcon Icon=Play, FontSize=20}"
+                                            Content="{icx:SymbolIcon Symbol=Play, FontSize=16}"
                                             Opacity="0"
                                             Style="{ThemeResource AccentButtonStyle}">
                                             <Button.OpacityTransition>

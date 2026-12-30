@@ -10,10 +10,10 @@
     xmlns:ic="using:FluentIcons.WinUI">
 
     <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-        <ic:FluentIcon
+        <ic:SymbolIcon
             HorizontalAlignment="Center"
-            FontSize="60"
-            Icon="{x:Bind DisplayIcon, Mode=OneWay}"
+            FontSize="48"
+            Symbol="{x:Bind DisplayIcon, Mode=OneWay}"
             Opacity="0.3"
             Visibility="{x:Bind HasIcon, Mode=OneWay}" />
         <TextBlock

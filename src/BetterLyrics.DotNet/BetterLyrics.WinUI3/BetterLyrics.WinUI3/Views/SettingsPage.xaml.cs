@@ -19,7 +19,7 @@ using System;
 using System.Threading.Tasks;
 using Windows.System;
 
-using FluentIcons.Common;
+using Symbol = FluentIcons.Common.Symbol;
 namespace BetterLyrics.WinUI3.Views;
 
 public sealed partial class SettingsPage : BasePage
@@ -102,7 +102,7 @@ public sealed partial class SettingsPage : BasePage
 
         PaneToggleButton.Visibility = showOverlay ? Visibility.Collapsed : Visibility.Visible;
         SearchButton.Visibility = _isNarrow ? Visibility.Visible : Visibility.Collapsed;
-        SearchButtonIcon.Icon = showOverlay ? Icon.Dismiss : Icon.Search;
+        SearchButtonIcon.Symbol = showOverlay ? Symbol.Dismiss : Symbol.Search;
         SearchButtonToolTip.Content = _localizationService.GetLocalizedString(
             showOverlay ? "SettingsPageSearchCloseToolTip/Content" : "SettingsPageSearchButtonToolTip/Content");
 

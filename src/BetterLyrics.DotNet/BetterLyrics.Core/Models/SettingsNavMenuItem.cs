@@ -1,5 +1,5 @@
 using BetterLyrics.Core.Enums;
-using IconType = FluentIcons.Common.Icon;
+using IconType = FluentIcons.Common.Symbol;
 
 namespace BetterLyrics.Core.Models;
 

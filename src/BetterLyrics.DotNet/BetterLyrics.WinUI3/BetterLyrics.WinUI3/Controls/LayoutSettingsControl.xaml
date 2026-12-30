@@ -65,13 +65,13 @@
                         <Button
                             Padding="6"
                             Click="ConfigButton_Click"
-                            Content="{icx:FluentIcon Icon=Wrench, FontSize=20}"
+                            Content="{icx:SymbolIcon Symbol=Wrench, FontSize=16}"
                             Visibility="{x:Bind Mode, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=999}">
                             <ToolTipService.ToolTip>
                                 <TextBlock x:Uid="LyricsWindowSettingsControlLyricsWindowConfig" />
                             </ToolTipService.ToolTip>
                         </Button>
-                        <Button Padding="6" Content="{icx:FluentIcon Icon=MoreHorizontal, FontSize=20}">
+                        <Button Padding="6" Content="{icx:SymbolIcon Symbol=MoreHorizontal, FontSize=16}">
                             <Button.Flyout>
                                 <MenuBarItemFlyout Opened="MenuBarItemFlyout_Opened" ShouldConstrainToRootBounds="False">
                                     <MenuFlyoutItem x:Uid="SettingsPageCreateFromCurrent" Click="CopyMenuFlyoutItem_Click" />
@@ -211,7 +211,7 @@
                     HorizontalAlignment="Left"
                     VerticalAlignment="Top"
                     Click="BackButton_Click"
-                    Content="{icx:FluentIcon Icon=ArrowLeft, FontSize=18}"
+                    Content="{icx:SymbolIcon Symbol=ArrowLeft, FontSize=14}"
                     Style="{ThemeResource GhostButtonStyle}" />
             </Grid>
         </uc:FloatSidePanel>

@@ -37,9 +37,9 @@
                 Click="ResetButton_Click"
                 Style="{ThemeResource GhostButtonStyle}"
                 Visibility="{x:Bind ResetButtonVisibility, Mode=OneWay}">
-                <ic:FluentIcon
-                    FontSize="15"
-                    Icon="History" />
+                <ic:SymbolIcon
+                    FontSize="12"
+                    Symbol="History" />
             </Button>
 
             <Border
@@ -59,9 +59,9 @@
                         VerticalAlignment="Center"
                         Click="SubtractButton_Click"
                         Style="{ThemeResource GhostButtonStyle}">
-                        <ic:FluentIcon
-                            FontSize="15"
-                            Icon="Subtract" />
+                        <ic:SymbolIcon
+                            FontSize="12"
+                            Symbol="Subtract" />
                     </Button>
 
                     <Border MinWidth="40" Padding="8,0">
@@ -87,9 +87,9 @@
                         VerticalAlignment="Center"
                         Click="AddButton_Click"
                         Style="{ThemeResource GhostButtonStyle}">
-                        <ic:FluentIcon
-                            FontSize="15"
-                            Icon="Add" />
+                        <ic:SymbolIcon
+                            FontSize="12"
+                            Symbol="Add" />
                     </Button>
 
                 </StackPanel>

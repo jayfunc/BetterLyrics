@@ -308,10 +308,10 @@
                                                 <ColumnDefinition Width="Auto" />
                                                 <ColumnDefinition Width="*" />
                                             </Grid.ColumnDefinitions>
-                                            <ic:FluentIcon
+                                            <ic:SymbolIcon
                                                 Grid.Column="0"
-                                                FontSize="20"
-                                                Icon="{x:Bind IconValue}" />
+                                                FontSize="16"
+                                                Symbol="{x:Bind IconValue}" />
                                             <TextBlock
                                                 Grid.Column="1"
                                                 Margin="0,8"
@@ -322,7 +322,7 @@
                                         </Grid>
                                         <Button
                                             Grid.Column="1"
-                                            Content="{icx:FluentIcon Icon=MoreHorizontal, FontSize=20}"
+                                            Content="{icx:SymbolIcon Symbol=MoreHorizontal, FontSize=16}"
                                             Style="{ThemeResource GhostButtonStyle}"
                                             Visibility="{x:Bind IsDefault, Converter={StaticResource BoolNegationToVisibilityConverter}}">
                                             <Button.Flyout>
@@ -357,9 +357,9 @@
                                             VerticalAlignment="Center"
                                             Orientation="Horizontal"
                                             Spacing="6">
-                                            <ic:FluentIcon
-                                                FontSize="20"
-                                                Icon="Add" />
+                                            <ic:SymbolIcon
+                                                FontSize="16"
+                                                Symbol="Add" />
                                             <TextBlock x:Uid="MusicGalleryPageNewPlaylist" />
                                         </StackPanel>
                                     </Button.Content>
@@ -377,9 +377,9 @@
                                             VerticalAlignment="Center"
                                             Orientation="Horizontal"
                                             Spacing="6">
-                                            <ic:FluentIcon
-                                                FontSize="20"
-                                                Icon="ArrowDownload" />
+                                            <ic:SymbolIcon
+                                                FontSize="16"
+                                                Symbol="ArrowDownload" />
                                             <TextBlock x:Uid="MusicGalleryPageImportFromFile" />
                                         </StackPanel>
                                     </Button.Content>
@@ -396,7 +396,7 @@
                         <TextBlock x:Uid="MusicGalleryPageFolder" Style="{StaticResource BodyStrongTextBlockStyle}" />
                         <Button
                             Command="{x:Bind ViewModel.OpenMediaSettingsCommand}"
-                            Content="{icx:FluentIcon Icon=Settings, FontSize=15}"
+                            Content="{icx:SymbolIcon Symbol=Settings, FontSize=12}"
                             Style="{ThemeResource GhostButtonStyle}" />
                     </StackPanel>
                     <TreeView
@@ -419,10 +419,10 @@
                                             <ColumnDefinition Width="Auto" />
                                             <ColumnDefinition Width="*" />
                                         </Grid.ColumnDefinitions>
-                                        <ic:FluentIcon
+                                        <ic:SymbolIcon
                                             Grid.Column="0"
-                                            FontSize="20"
-                                            Icon="{x:Bind SourceType, Converter={StaticResource FileSourceTypeToIconConverter}}" />
+                                            FontSize="16"
+                                            Symbol="{x:Bind SourceType, Converter={StaticResource FileSourceTypeToIconConverter}}" />
                                         <TextBlock
                                             Grid.Column="1"
                                             VerticalAlignment="Center"
@@ -686,10 +686,10 @@
                                                     Height="120"
                                                     Background="{ThemeResource ControlFillColorDefaultBrush}"
                                                     CornerRadius="60">
-                                                    <ic:FluentIcon
-                                                        FontSize="60"
+                                                    <ic:SymbolIcon
+                                                        FontSize="48"
                                                         Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                                        Icon="Person" />
+                                                        Symbol="Person" />
                                                 </Grid>
                                                 <TextBlock
                                                     HorizontalAlignment="Center"
@@ -800,10 +800,10 @@
                                     Height="150"
                                     Background="{ThemeResource ControlFillColorDefaultBrush}"
                                     CornerRadius="75">
-                                    <ic:FluentIcon
-                                        FontSize="75"
+                                    <ic:SymbolIcon
+                                        FontSize="60"
                                         Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                        Icon="Person" />
+                                        Symbol="Person" />
                                 </Grid>
                                 <StackPanel
                                     Grid.Column="1"
@@ -881,7 +881,7 @@
                             x:Name="SongListViewSelectionModeToggleButton"
                             Grid.Column="0"
                             Command="{x:Bind ViewModel.ToggleSongListViewSelectionModeCommand}"
-                            Content="{icx:FluentIcon Icon=TaskList, FontSize=20}"
+                            Content="{icx:SymbolIcon Symbol=TaskList, FontSize=16}"
                             Style="{ThemeResource GhostToggleButtonStyle}" />
                         <!--  为多选模式保留  -->
                         <CheckBox
@@ -957,12 +957,12 @@
                         HorizontalAlignment="Right"
                         VerticalAlignment="Bottom"
                         SelectedIndex="{x:Bind ViewModel.AppSettings.MusicGallerySettings.TrackInfoDisplayTarget, Mode=TwoWay, Converter={StaticResource EnumToIntConverter}}">
-                        <controls:SegmentedItem Icon="{icx:FluentIcon Icon=KeyboardMouse, FontSize=25}">
+                        <controls:SegmentedItem Icon="{icx:SymbolIcon Symbol=KeyboardMouse}">
                             <ToolTipService.ToolTip>
                                 <ToolTip x:Uid="MusicGalleryPageSelectedTrackDetail" />
                             </ToolTipService.ToolTip>
                         </controls:SegmentedItem>
-                        <controls:SegmentedItem Icon="{icx:FluentIcon Icon=MusicNote1, FontSize=25}">
+                        <controls:SegmentedItem Icon="{icx:SymbolIcon Symbol=MusicNote1}">
                             <ToolTipService.ToolTip>
                                 <ToolTip x:Uid="MusicGalleryPagePlayingTrackDetail" />
                             </ToolTipService.ToolTip>

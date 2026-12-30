@@ -37,38 +37,38 @@
                 <MenuFlyoutItem
                     x:Uid="SystemTraySwitch"
                     Command="{x:Bind ViewModel.NavigationService.OpenLyricsWindowSwitchWindowCommand}"
-                    Icon="{icx:FluentIcon Icon=ArrowSwap, FontSize=25}" />
+                    Icon="{icx:SymbolIcon Symbol=ArrowSwap}" />
                 <MenuFlyoutItem
                     x:Uid="SystemTraySearch"
                     Command="{x:Bind ViewModel.NavigationService.OpenLyricsSearchWindowCommand}"
-                    Icon="{icx:FluentIcon Icon=Subtitles, FontSize=25}" />
+                    Icon="{icx:SymbolIcon Symbol=Subtitles}" />
                 <MenuFlyoutItem
                     x:Uid="SystemTrayMusicGallery"
                     Command="{x:Bind ViewModel.NavigationService.OpenMusicGalleryWindowCommand}"
-                    Icon="{icx:FluentIcon Icon=Library, FontSize=25}" />
+                    Icon="{icx:SymbolIcon Symbol=Library}" />
                 <MenuFlyoutItem
                     x:Uid="SystemTrayStats"
                     Command="{x:Bind ViewModel.NavigationService.OpenStatsDashboardWindowCommand}"
-                    Icon="{icx:FluentIcon Icon=DataArea, FontSize=25}" />
+                    Icon="{icx:SymbolIcon Symbol=DataArea}" />
                 <MenuFlyoutItem
                     x:Uid="LyricsPageLyricsCard"
                     Command="{x:Bind ViewModel.NavigationService.OpenLyricsShareWindowCommand}"
-                    Icon="{icx:FluentIcon Icon=Note, FontSize=25}" />
+                    Icon="{icx:SymbolIcon Symbol=Note}" />
                 <MenuFlyoutItem
                     x:Uid="SystemTraySettings"
                     Command="{x:Bind ViewModel.NavigationService.OpenSettingsWindowCommand}"
-                    Icon="{icx:FluentIcon Icon=Settings, FontSize=25}" />
+                    Icon="{icx:SymbolIcon Symbol=Settings}" />
 
                 <MenuFlyoutSeparator />
 
                 <MenuFlyoutItem
                     x:Uid="SystemTrayRestart"
                     Command="{x:Bind ViewModel.AppLifecycleService.RestartAppCommand}"
-                    Icon="{icx:FluentIcon Icon=History, FontSize=25}" />
+                    Icon="{icx:SymbolIcon Symbol=History}" />
                 <MenuFlyoutItem
                     x:Uid="SystemTrayExit"
                     Command="{x:Bind ViewModel.AppLifecycleService.ExitAppCommand}"
-                    Icon="{icx:FluentIcon Icon=Power, FontSize=25}" />
+                    Icon="{icx:SymbolIcon Symbol=Power}" />
 
             </MenuFlyout>
         </tb:TaskbarIcon.ContextFlyout>

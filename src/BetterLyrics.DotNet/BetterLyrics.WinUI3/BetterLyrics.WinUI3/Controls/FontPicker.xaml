@@ -66,11 +66,11 @@
                     Style="{StaticResource CaptionTextBlockStyle}" />
             </StackPanel>
 
-            <ic:FluentIcon
+            <ic:SymbolIcon
                 Grid.Column="1"
                 Margin="0,0,4,0"
-                FontSize="12"
-                Icon="ChevronDown"
+                FontSize="10"
+                Symbol="ChevronDown"
                 Opacity="0.6" />
         </Grid>
     </Button>

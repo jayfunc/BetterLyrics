@@ -23,12 +23,12 @@
                 Orientation="Horizontal"
                 Spacing="4">
 
-                <ic:FluentIcon
+                <ic:SymbolIcon
                     x:Name="TagIcon"
                     Margin="0,2"
-                    FontSize="15"
+                    FontSize="12"
                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                    Icon="{x:Bind DisplayIcon, Mode=OneWay}"
+                    Symbol="{x:Bind DisplayIcon, Mode=OneWay}"
                     Visibility="{x:Bind HasIcon, Mode=OneWay}" />
 
                 <TextBlock

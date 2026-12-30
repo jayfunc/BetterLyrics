@@ -159,7 +159,7 @@
                                         <Button
                                             Padding="6"
                                             Click="RemoveFont_Click"
-                                            Content="{icx:FluentIcon Icon=Subtract, FontSize=20}" />
+                                            Content="{icx:SymbolIcon Symbol=Subtract, FontSize=16}" />
                                     </Grid>
                                 </Grid>
                             </Grid>
@@ -174,12 +174,12 @@
                                     <ColumnDefinition Width="Auto" />
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
-                                <ic:FluentIcon
+                                <ic:SymbolIcon
                                     Margin="9,2,10,0"
                                     VerticalAlignment="Top"
-                                    FontSize="15"
+                                    FontSize="12"
                                     Foreground="{ThemeResource SystemFillColorCautionBrush}"
-                                    Icon="Info" />
+                                    Symbol="Info" />
                                 <TextBlock
                                     x:Uid="FontPickerDialogFontNotFound"
                                     Grid.Column="1"

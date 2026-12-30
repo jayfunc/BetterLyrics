@@ -61,12 +61,12 @@
             CornerRadius="4"
             Opacity="0.7"
             Visibility="{x:Bind LyricsWindowStatus.IsAlwaysOnTop, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}">
-            <ic:FluentIcon
-                FontSize="15"
-                Icon="Pin" />
-            <ic:FluentIcon
-                FontSize="15"
-                Icon="Pin" IconVariant="Filled"
+            <ic:SymbolIcon
+                FontSize="12"
+                Symbol="Pin" />
+            <ic:SymbolIcon
+                FontSize="12"
+                Symbol="Pin" IconVariant="Filled"
                 Visibility="{x:Bind LyricsWindowStatus.IsAlwaysOnTopPolling, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}" />
         </Grid>
         <!--  Is locked  -->
@@ -79,9 +79,9 @@
             CornerRadius="4"
             Opacity="0.7"
             Visibility="{x:Bind LyricsWindowStatus.IsLocked, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}">
-            <ic:FluentIcon
-                FontSize="15"
-                Icon="LockClosed" />
+            <ic:SymbolIcon
+                FontSize="12"
+                Symbol="LockClosed" />
         </Grid>
 
         <!--  命令区域  -->
@@ -120,7 +120,7 @@
                     HorizontalAlignment="Stretch"
                     VerticalAlignment="Stretch"
                     Click="OpenButton_Click"
-                    Content="{icx:FluentIcon Icon=WindowNew, FontSize=20}">
+                    Content="{icx:SymbolIcon Symbol=WindowNew, FontSize=16}">
                     <ToolTipService.ToolTip>
                         <TextBlock x:Uid="SystemTrayLyrics" />
                     </ToolTipService.ToolTip>
@@ -130,7 +130,7 @@
                     HorizontalAlignment="Stretch"
                     VerticalAlignment="Stretch"
                     Click="CloseButton_Click"
-                    Content="{icx:FluentIcon Icon=Dismiss, FontSize=20}"
+                    Content="{icx:SymbolIcon Symbol=Dismiss, FontSize=16}"
                     IsEnabled="{x:Bind LyricsWindowStatus.WindowState, Mode=OneWay, Converter={StaticResource EnumToBoolConverter}, ConverterParameter=1}">
                     <ToolTipService.ToolTip>
                         <TextBlock x:Uid="SettingsPageCloseStatus" />
@@ -146,7 +146,7 @@
                 <ToggleButton
                     Grid.Column="0"
                     HorizontalAlignment="Stretch"
-                    Content="{icx:FluentIcon Icon=Home, FontSize=20}"
+                    Content="{icx:SymbolIcon Symbol=Home, FontSize=16}"
                     IsChecked="{x:Bind LyricsWindowStatus.IsDefault, Mode=TwoWay}">
                     <ToolTipService.ToolTip>
                         <TextBlock x:Uid="LyricsWindowSettingsControlSetDefault" />
@@ -155,19 +155,19 @@
                 <ToggleButton
                     Grid.Column="1"
                     HorizontalAlignment="Stretch"
-                    Content="{icx:FluentIcon Icon=LockClosed, FontSize=20}"
+                    Content="{icx:SymbolIcon Symbol=LockClosed, FontSize=16}"
                     IsChecked="{x:Bind LyricsWindowStatus.IsLocked, Mode=TwoWay}" />
                 <ToggleButton
                     Grid.Column="2"
                     HorizontalAlignment="Stretch"
                     IsChecked="{x:Bind LyricsWindowStatus.IsAlwaysOnTop, Mode=TwoWay}">
                     <Grid>
-                        <ic:FluentIcon
-                            FontSize="20"
-                            Icon="Pin" />
-                        <ic:FluentIcon
-                            FontSize="20"
-                            Icon="Pin" IconVariant="Filled" />
+                        <ic:SymbolIcon
+                            FontSize="16"
+                            Symbol="Pin" />
+                        <ic:SymbolIcon
+                            FontSize="16"
+                            Symbol="Pin" IconVariant="Filled" />
                     </Grid>
                 </ToggleButton>
             </Grid>
@@ -201,12 +201,12 @@
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
-                    <ic:FluentIcon
+                    <ic:SymbolIcon
                         x:Name="MonitorWarningIcon"
                         Grid.Column="0"
-                        FontSize="20"
+                        FontSize="16"
                         Foreground="{ThemeResource SystemFillColorCriticalBrush}"
-                        Icon="Warning" />
+                        Symbol="Warning" />
                     <TextBlock
                         x:Name="MonitorWarningDisconnectedText"
                         x:Uid="DemoWindowGridMonitorDisconnected"

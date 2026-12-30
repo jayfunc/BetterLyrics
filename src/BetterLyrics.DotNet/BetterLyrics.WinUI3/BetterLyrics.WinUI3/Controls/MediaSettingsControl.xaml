@@ -36,7 +36,7 @@
                                     Command="{x:Bind ViewModel.AddMediaSourceCommand}"
                                     CommandParameter="Local">
                                     <MenuFlyoutItem.Icon>
-                                        <ic:FluentIcon FontSize="25" Icon="Folder" />
+                                        <ic:SymbolIcon Symbol="Folder" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
 
@@ -47,7 +47,7 @@
                                     CommandParameter="SMB"
                                     Text="SMB">
                                     <MenuFlyoutItem.Icon>
-                                        <ic:FluentIcon FontSize="25" Icon="PlugConnected" />
+                                        <ic:SymbolIcon Symbol="PlugConnected" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
 
@@ -56,7 +56,7 @@
                                     CommandParameter="FTP"
                                     Text="FTP">
                                     <MenuFlyoutItem.Icon>
-                                        <ic:FluentIcon FontSize="25" Icon="FolderOpen" />
+                                        <ic:SymbolIcon Symbol="FolderOpen" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
 
@@ -65,7 +65,7 @@
                                     CommandParameter="WebDAV"
                                     Text="WebDAV">
                                     <MenuFlyoutItem.Icon>
-                                        <ic:FluentIcon FontSize="25" Icon="Globe" />
+                                        <ic:SymbolIcon Symbol="Globe" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
                             </MenuFlyout>
@@ -88,7 +88,7 @@
                                 <controls:SettingsExpander>
 
                                     <controls:SettingsExpander.HeaderIcon>
-                                        <ic:FluentIcon FontSize="25" Icon="{x:Bind SourceType, Converter={StaticResource FileSourceTypeToIconConverter}, Mode=OneWay}" />
+                                        <ic:SymbolIcon Symbol="{x:Bind SourceType, Converter={StaticResource FileSourceTypeToIconConverter}, Mode=OneWay}" />
                                     </controls:SettingsExpander.HeaderIcon>
                                     <controls:SettingsExpander.Header>
                                         <TextBlock IsTextSelectionEnabled="True" Text="{x:Bind Name, Mode=OneWay}" />

@@ -16,7 +16,7 @@ using CommunityToolkit.Mvvm.Messaging;
 using Microsoft.Extensions.Logging;
 using System.Collections.ObjectModel;
 
-using IconType = FluentIcons.Common.Icon;
+using IconType = FluentIcons.Common.Symbol;
 namespace BetterLyrics.Core.ViewModels;
 
 /// <summary>
