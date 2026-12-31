@@ -332,6 +332,7 @@ public sealed partial class AboutControl : BaseUserControl
     {
         var vm = DataContext is AboutControlViewModel viewModel ? viewModel : null;
         var general = _settingsService.AppSettings.GeneralSettings;
+        var rewardUnlocked = general.CreditsWatchCount > 0;
         _crtRenderer.SetContent(
             vm?.Contributors?.ToList() ?? [],
             vm?.Donors?.ToList() ?? [],
@@ -349,7 +350,7 @@ public sealed partial class AboutControl : BaseUserControl
             "Licensed under GPL-3.0",
             "Thank you for using and supporting BetterLyrics.",
             _secretLine,
-            _psLine);
+            rewardUnlocked ? _psLine : "");
     }
 
     private void SubscribeCreditsCollections()
