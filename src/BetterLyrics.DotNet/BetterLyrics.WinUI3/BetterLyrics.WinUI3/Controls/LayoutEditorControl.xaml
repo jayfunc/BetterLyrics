@@ -47,7 +47,7 @@
                                         CommandParameter="{x:Bind Index}"
                                         Style="{ThemeResource GhostButtonStyle}">
                                         <StackPanel Orientation="Horizontal" Spacing="12">
-                                            <FontIcon FontSize="16" Glyph="&#xE109;" />
+                                            <ic:SymbolIcon FontSize="16" Symbol="Add" />
                                             <TextBlock x:Uid="LayoutEditorControlInsertRowBefore" />
                                         </StackPanel>
                                     </Button>
@@ -59,7 +59,7 @@
                                         CommandParameter="{x:Bind Index}"
                                         Style="{ThemeResource GhostButtonStyle}">
                                         <StackPanel Orientation="Horizontal" Spacing="12">
-                                            <FontIcon FontSize="16" Glyph="&#xE109;" />
+                                            <ic:SymbolIcon FontSize="16" Symbol="Add" />
                                             <TextBlock x:Uid="LayoutEditorControlInsertRowAfter" />
                                         </StackPanel>
                                     </Button>
@@ -72,7 +72,7 @@
                                         IsEnabled="{x:Bind CanDelete}"
                                         Style="{ThemeResource GhostButtonStyle}">
                                         <StackPanel Orientation="Horizontal" Spacing="12">
-                                            <FontIcon FontSize="16" Glyph="&#xE107;" />
+                                            <ic:SymbolIcon FontSize="16" Symbol="Delete" />
                                             <TextBlock x:Uid="LayoutEditorControlDeleteRow" />
                                         </StackPanel>
                                     </Button>
@@ -188,7 +188,7 @@
                                         CommandParameter="{x:Bind Index}"
                                         Style="{ThemeResource GhostButtonStyle}">
                                         <StackPanel Orientation="Horizontal" Spacing="12">
-                                            <FontIcon FontSize="16" Glyph="&#xE109;" />
+                                            <ic:SymbolIcon FontSize="16" Symbol="Add" />
                                             <TextBlock x:Uid="LayoutEditorControlInsertColBefore" />
                                         </StackPanel>
                                     </Button>
@@ -200,7 +200,7 @@
                                         CommandParameter="{x:Bind Index}"
                                         Style="{ThemeResource GhostButtonStyle}">
                                         <StackPanel Orientation="Horizontal" Spacing="12">
-                                            <FontIcon FontSize="16" Glyph="&#xE109;" />
+                                            <ic:SymbolIcon FontSize="16" Symbol="Add" />
                                             <TextBlock x:Uid="LayoutEditorControlInsertColAfter" />
                                         </StackPanel>
                                     </Button>
@@ -213,7 +213,7 @@
                                         IsEnabled="{x:Bind CanDelete}"
                                         Style="{ThemeResource GhostButtonStyle}">
                                         <StackPanel Orientation="Horizontal" Spacing="12">
-                                            <FontIcon FontSize="16" Glyph="&#xE107;" />
+                                            <ic:SymbolIcon FontSize="16" Symbol="Delete" />
                                             <TextBlock x:Uid="LayoutEditorControlDeleteCol" />
                                         </StackPanel>
                                     </Button>

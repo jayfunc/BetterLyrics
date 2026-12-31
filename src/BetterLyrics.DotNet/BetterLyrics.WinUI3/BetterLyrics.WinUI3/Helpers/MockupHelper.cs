@@ -1,8 +1,11 @@
 using BetterLyrics.Core.Enums;
+using FluentIcons.Common;
 using Microsoft.UI.Text;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
+using FluentSymbolIcon = FluentIcons.WinUI.SymbolIcon;
+using Symbol = FluentIcons.Common.Symbol;
 
 namespace BetterLyrics.WinUI3.Helpers;
 
@@ -32,7 +35,7 @@ public static class MockupHelper
                     BorderBrush = borderBrush,
                     BorderThickness = new Thickness(1),
                     CornerRadius = new CornerRadius(8),
-                    Child = new FontIcon { Glyph = "\uE93C", FontSize = 48, Foreground = secondaryTextBrush }
+                    Child = new FluentSymbolIcon { Symbol = Symbol.Album, FontSize = 48, Foreground = secondaryTextBrush }
                 };
                 break;
 
@@ -159,9 +162,9 @@ public static class MockupHelper
                     HorizontalAlignment = HorizontalAlignment.Center,
                     VerticalAlignment = VerticalAlignment.Center
                 };
-                playStack.Children.Add(new FontIcon { Glyph = "\uE892", FontSize = 16, Foreground = primaryTextBrush });
-                playStack.Children.Add(new FontIcon { Glyph = "\uE768", FontSize = 24, Foreground = primaryTextBrush });
-                playStack.Children.Add(new FontIcon { Glyph = "\uE893", FontSize = 16, Foreground = primaryTextBrush });
+                playStack.Children.Add(new FluentSymbolIcon { Symbol = Symbol.Previous, IconVariant = IconVariant.Filled, FontSize = 16, Foreground = primaryTextBrush });
+                playStack.Children.Add(new FluentSymbolIcon { Symbol = Symbol.Play, FontSize = 24, Foreground = primaryTextBrush });
+                playStack.Children.Add(new FluentSymbolIcon { Symbol = Symbol.Next, IconVariant = IconVariant.Filled, FontSize = 16, Foreground = primaryTextBrush });
 
                 var playContainer = new StackPanel
                 {

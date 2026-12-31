@@ -26,8 +26,6 @@ public partial class HeaderItemModel : ObservableObject
         }
     }
 
-    public string ToggleIcon => IsAuto ? "\uE71A" : "\uE743";
-
     public LayoutEditorControl Parent { get; set; }
 
     public double BaseSize { get; set; }

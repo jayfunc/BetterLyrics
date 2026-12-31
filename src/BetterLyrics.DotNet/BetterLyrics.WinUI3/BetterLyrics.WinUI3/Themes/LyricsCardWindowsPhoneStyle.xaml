@@ -1,6 +1,7 @@
 <ResourceDictionary
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ic="using:FluentIcons.WinUI"
     xmlns:uc="using:BetterLyrics.WinUI3.Controls">
 
     <Style x:Key="LyricsCardWindowsPhoneStyle" TargetType="uc:LyricsCard">
@@ -35,10 +36,10 @@
                                 HorizontalAlignment="Left"
                                 Orientation="Horizontal"
                                 Spacing="8">
-                                <FontIcon
+                                <ic:SymbolIcon
                                     FontSize="14"
                                     Foreground="White"
-                                    Glyph="&#xE870;" />
+                                    Symbol="CellularData1" />
                                 <TextBlock
                                     VerticalAlignment="Center"
                                     FontFamily="{Binding Config.FontFamily, RelativeSource={RelativeSource Mode=TemplatedParent}}"
@@ -52,14 +53,14 @@
                                 HorizontalAlignment="Right"
                                 Orientation="Horizontal"
                                 Spacing="12">
-                                <FontIcon
+                                <ic:SymbolIcon
                                     FontSize="14"
                                     Foreground="White"
-                                    Glyph="&#xE701;" />
-                                <FontIcon
+                                    Symbol="WiFi1" />
+                                <ic:SymbolIcon
                                     FontSize="14"
                                     Foreground="White"
-                                    Glyph="&#xE83F;" />
+                                    Symbol="Battery10" />
                             </StackPanel>
                         </Grid>
 
@@ -108,18 +109,20 @@
                                     HorizontalAlignment="Left"
                                     Orientation="Horizontal"
                                     Spacing="25">
-                                    <FontIcon
+                                    <ic:SymbolIcon
                                         FontSize="18"
                                         Foreground="#CCC"
-                                        Glyph="&#xE892;" />
-                                    <FontIcon
+                                        IconVariant="Filled"
+                                        Symbol="Previous" />
+                                    <ic:SymbolIcon
                                         FontSize="22"
                                         Foreground="White"
-                                        Glyph="&#xE768;" />
-                                    <FontIcon
+                                        Symbol="Play" />
+                                    <ic:SymbolIcon
                                         FontSize="18"
                                         Foreground="#CCC"
-                                        Glyph="&#xE893;" />
+                                        IconVariant="Filled"
+                                        Symbol="Next" />
                                 </StackPanel>
                             </Grid>
                         </Grid>
@@ -195,10 +198,10 @@
                                 Orientation="Horizontal"
                                 Spacing="12">
                                 <Grid>
-                                    <FontIcon
+                                    <ic:SymbolIcon
                                         FontSize="20"
                                         Foreground="White"
-                                        Glyph="&#xE717;" />
+                                        Symbol="Call" />
                                     <TextBlock
                                         Margin="30,-2,0,0"
                                         HorizontalAlignment="Left"
@@ -210,10 +213,10 @@
                                         Text="1" />
                                 </Grid>
                                 <Grid>
-                                    <FontIcon
+                                    <ic:SymbolIcon
                                         FontSize="20"
                                         Foreground="White"
-                                        Glyph="&#xE715;" />
+                                        Symbol="Mail" />
                                     <TextBlock
                                         Margin="30,-2,0,0"
                                         HorizontalAlignment="Left"
@@ -225,10 +228,10 @@
                                         Text="5" />
                                 </Grid>
                                 <Grid>
-                                    <FontIcon
+                                    <ic:SymbolIcon
                                         FontSize="20"
                                         Foreground="White"
-                                        Glyph="&#xE8BD;" />
+                                        Symbol="Chat" />
                                     <TextBlock
                                         Margin="30,-2,0,0"
                                         HorizontalAlignment="Left"
@@ -242,13 +245,13 @@
                             </StackPanel>
                         </StackPanel>
 
-                        <FontIcon
+                        <ic:SymbolIcon
                             Margin="0,0,0,10"
                             HorizontalAlignment="Center"
                             VerticalAlignment="Bottom"
                             FontSize="12"
                             Foreground="White"
-                            Glyph="&#xE70E;"
+                            Symbol="ChevronUp"
                             Opacity="0.5" />
                     </Grid>
                 </ControlTemplate>

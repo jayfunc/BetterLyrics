@@ -69,7 +69,7 @@
                             Click="PlayStoryButton_Click"
                             Style="{ThemeResource AccentButtonStyle}">
                             <StackPanel Orientation="Horizontal" Spacing="8">
-                                <FontIcon FontSize="14" Glyph="&#xE768;" />
+                                <ic:SymbolIcon FontSize="14" Symbol="Play" />
                                 <TextBlock x:Uid="StatsDashboardControlMemoirPlay" />
                             </StackPanel>
                         </Button>
@@ -276,10 +276,10 @@
                                             Height="22"
                                             Margin="0,0,0,4"
                                             VerticalAlignment="Bottom">
-                                            <FontIcon
+                                            <ic:SymbolIcon
                                                 FontSize="12"
                                                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                                Glyph="&#xE8D6;" />
+                                                Symbol="MusicNote2" />
                                             <Image behaviors:AppProperties.Aumid="{x:Bind ViewModel.TopPlayerId, Mode=OneWay}" Stretch="Uniform" />
                                         </Grid>
                                         <TextBlock
@@ -705,10 +705,10 @@
                                             Height="40"
                                             Background="{ThemeResource LayerFillColorAltBrush}"
                                             CornerRadius="4">
-                                            <FontIcon
+                                            <ic:SymbolIcon
                                                 FontSize="16"
                                                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                                Glyph="&#xE8D6;" />
+                                                Symbol="MusicNote2" />
                                             <Image Source="{x:Bind AlbumArtUrl, Mode=OneWay, Converter={StaticResource UrlToImageSourceConverter}}" Stretch="UniformToFill" />
                                         </Grid>
 
@@ -802,10 +802,10 @@
                                                 Height="28"
                                                 VerticalAlignment="Center">
                                                 <Border Background="{ThemeResource LayerFillColorAltBrush}" CornerRadius="7" />
-                                                <FontIcon
+                                                <ic:SymbolIcon
                                                     FontSize="13"
                                                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                                    Glyph="&#xE8D6;" />
+                                                    Symbol="MusicNote2" />
                                                 <Image behaviors:AppProperties.Aumid="{x:Bind PlayerId}" Stretch="Uniform" />
                                             </Grid>
 
