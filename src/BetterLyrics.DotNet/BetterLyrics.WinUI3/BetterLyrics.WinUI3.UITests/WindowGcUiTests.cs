@@ -251,7 +251,10 @@ public sealed class WindowGcUiTests
     {
         try
         {
-            if (!File.Exists(path)) return null;
+            if (!File.Exists(path))
+            {
+                return null;
+            }
 
             return JsonSerializer.Deserialize<CurrentWindowDto>(
                 File.ReadAllText(path),

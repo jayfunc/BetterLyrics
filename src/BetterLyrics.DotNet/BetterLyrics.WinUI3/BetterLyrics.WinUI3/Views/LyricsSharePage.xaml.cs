@@ -10,7 +10,6 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Imaging;
 using System;
-using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices.WindowsRuntime;
@@ -51,9 +50,18 @@ public sealed partial class LyricsSharePage : BasePage
         var totalCount = LyricsListView.Items.Count;
         var selectedCount = LyricsListView.SelectedItems.Count;
 
-        if (selectedCount == 0) LyricsHostCheckBox.IsChecked = false;
-        else if (selectedCount == totalCount) LyricsHostCheckBox.IsChecked = true;
-        else LyricsHostCheckBox.IsChecked = null;
+        if (selectedCount == 0)
+        {
+            LyricsHostCheckBox.IsChecked = false;
+        }
+        else if (selectedCount == totalCount)
+        {
+            LyricsHostCheckBox.IsChecked = true;
+        }
+        else
+        {
+            LyricsHostCheckBox.IsChecked = null;
+        }
 
         ViewModel.UpdateSelectedLyrics(LyricsListView.SelectedItems.Cast<LyricsLine>().ToList());
     }

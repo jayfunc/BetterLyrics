@@ -7,9 +7,15 @@ public partial class EnumToOpacityConverter : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, string language)
     {
-        if (value == null || parameter == null) return 0.0;
+        if (value == null || parameter == null)
+        {
+            return 0.0;
+        }
 
-        if (IsMatch(value, parameter)) return 1.0;
+        if (IsMatch(value, parameter))
+        {
+            return 1.0;
+        }
 
         return 0.0;
     }
@@ -24,9 +30,13 @@ public partial class EnumToOpacityConverter : IValueConverter
         string? valueString;
 
         if (value.GetType().IsEnum)
+        {
             valueString = ((int)value).ToString();
+        }
         else
+        {
             valueString = value.ToString();
+        }
 
         return valueString == parameter.ToString();
     }

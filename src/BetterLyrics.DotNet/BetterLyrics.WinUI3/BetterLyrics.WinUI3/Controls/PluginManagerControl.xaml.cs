@@ -35,8 +35,15 @@ public sealed partial class PluginManagerControl : BaseUserControl
 
     private async void UninstallPluginButton_Click(object sender, RoutedEventArgs e)
     {
-        if ((sender as FrameworkElement)?.DataContext is not PluginInfo pluginInfo) return;
-        if (pluginInfo.Plugin is not { } plugin) return;
+        if ((sender as FrameworkElement)?.DataContext is not PluginInfo pluginInfo)
+        {
+            return;
+        }
+
+        if (pluginInfo.Plugin is not { } plugin)
+        {
+            return;
+        }
 
         var localizationService = Ioc.Default.GetRequiredService<ILocalizationService>();
         var confirmed = await ConfirmDialogHelper.ShowConfirmAsync(
@@ -45,7 +52,10 @@ public sealed partial class PluginManagerControl : BaseUserControl
                 localizationService.GetLocalizedString("PluginUninstallConfirmTitle"),
                 string.IsNullOrWhiteSpace(plugin.Title) ? plugin.Id : plugin.Title),
             localizationService.GetLocalizedString("PluginUninstallConfirmDescription"));
-        if (!confirmed) return;
+        if (!confirmed)
+        {
+            return;
+        }
 
         ViewModel.UninstallPluginCommand.Execute(plugin);
     }

@@ -44,7 +44,11 @@ public static class AppLogging
 
     public static void Shutdown()
     {
-        if (_isShutdown) return;
+        if (_isShutdown)
+        {
+            return;
+        }
+
         _isShutdown = true;
 
         Log.CloseAndFlush();

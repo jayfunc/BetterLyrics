@@ -1,6 +1,6 @@
-﻿using BetterLyrics.Core.Models.Domain;
+﻿using BetterLyrics.Core.Helpers;
+using BetterLyrics.Core.Models.Domain;
 using BetterLyrics.Core.Models.Lyrics;
-using BetterLyrics.Core.Helpers;
 using Microsoft.Graphics.Canvas;
 using Microsoft.Graphics.Canvas.Effects;
 using System;

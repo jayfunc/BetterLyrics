@@ -18,7 +18,10 @@ public static class FolderTreeBuilder
         foreach (var group in folderGroups)
         {
             var config = folderConfigs.FirstOrDefault(f => f.Id == group.Key);
-            if (config == null) continue;
+            if (config == null)
+            {
+                continue;
+            }
 
             var baseUri = config.GetStandardUri().AbsoluteUri.TrimEnd('/');
 
@@ -32,9 +35,13 @@ public static class FolderTreeBuilder
             };
 
             foreach (var track in group)
+            {
                 try
                 {
-                    if (!track.Uri.StartsWith(baseUri)) continue; // 防御性编程
+                    if (!track.Uri.StartsWith(baseUri))
+                    {
+                        continue; // 防御性编程
+                    }
 
                     var relativePart = track.Uri.Substring(baseUri.Length);
 
@@ -52,6 +59,7 @@ public static class FolderTreeBuilder
                 catch
                 {
                 }
+            }
 
             rootNodes.Add(rootNode);
         }

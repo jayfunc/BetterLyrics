@@ -28,7 +28,9 @@ public struct AppColor : IEquatable<AppColor>
     public static bool operator ==(AppColor appColor1, AppColor appColor2)
     {
         if (appColor1.R == appColor2.R && appColor1.G == appColor2.G && appColor1.B == appColor2.B)
+        {
             return appColor1.A == appColor2.A;
+        }
 
         return false;
     }

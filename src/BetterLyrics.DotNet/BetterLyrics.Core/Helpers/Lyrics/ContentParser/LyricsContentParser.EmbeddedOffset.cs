@@ -21,16 +21,25 @@ public partial class LyricsContentParser
         foreach (var data in LyricsDataArr)
         {
             // 占位歌词是共享单例，不能改写其时间
-            if (ReferenceEquals(data, LyricsDataExtensions.NotFoundPlaceholder)) continue;
+            if (ReferenceEquals(data, LyricsDataExtensions.NotFoundPlaceholder))
+            {
+                continue;
+            }
 
-            foreach (var line in data.LyricsLines) ShiftLine(line, deltaMs);
+            foreach (var line in data.LyricsLines)
+            {
+                ShiftLine(line, deltaMs);
+            }
         }
     }
 
     private static void ShiftLine(LyricsLine line, int deltaMs)
     {
         line.StartMs += deltaMs;
-        if (line.EndMs is { } endMs) line.EndMs = endMs + deltaMs;
+        if (line.EndMs is { } endMs)
+        {
+            line.EndMs = endMs + deltaMs;
+        }
 
         ShiftBaseLyrics(line.PrimarySyllables, deltaMs);
         ShiftBaseLyrics(line.SecondarySyllables, deltaMs);
@@ -45,7 +54,10 @@ public partial class LyricsContentParser
         foreach (var item in items)
         {
             item.StartMs += deltaMs;
-            if (item.EndMs is { } endMs) item.EndMs = endMs + deltaMs;
+            if (item.EndMs is { } endMs)
+            {
+                item.EndMs = endMs + deltaMs;
+            }
         }
     }
 }

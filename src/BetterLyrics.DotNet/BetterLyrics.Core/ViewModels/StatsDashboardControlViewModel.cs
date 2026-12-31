@@ -226,11 +226,13 @@ public partial class StatsDashboardControlViewModel : ObservableRecipient, ITran
         var currentYear = startDate.Year;
 
         if (DateTime.DaysInMonth(startDate.Year, startDate.Month) - startDate.Day >= 15)
+        {
             monthLabels.Add(new MonthLabel
             {
                 Name = startDate.ToString("MMM", culture),
                 Offset = 0
             });
+        }
 
         var days = (int)(endDate - startDate).TotalDays + 1;
 
@@ -275,10 +277,22 @@ public partial class StatsDashboardControlViewModel : ObservableRecipient, ITran
                 else
                 {
                     var ratio = (double)count / maxCount;
-                    if (ratio <= 0.25) level = 1;
-                    else if (ratio <= 0.5) level = 2;
-                    else if (ratio <= 0.75) level = 3;
-                    else level = 4;
+                    if (ratio <= 0.25)
+                    {
+                        level = 1;
+                    }
+                    else if (ratio <= 0.5)
+                    {
+                        level = 2;
+                    }
+                    else if (ratio <= 0.75)
+                    {
+                        level = 3;
+                    }
+                    else
+                    {
+                        level = 4;
+                    }
                 }
             }
 
@@ -314,7 +328,9 @@ public partial class StatsDashboardControlViewModel : ObservableRecipient, ITran
                     {
                         currentStreak++;
                         if (currentStreak > maxStreak)
+                        {
                             maxStreak = currentStreak;
+                        }
                     }
                     else
                     {
@@ -351,7 +367,10 @@ public partial class StatsDashboardControlViewModel : ObservableRecipient, ITran
         }
 
         var hourCounts = new int[24];
-        foreach (var log in logs) hourCounts[log.StartedAt.ToLocalTime().Hour]++;
+        foreach (var log in logs)
+        {
+            hourCounts[log.StartedAt.ToLocalTime().Hour]++;
+        }
 
         var maxHourCount = hourCounts.Max();
         var peakHour = Array.IndexOf(hourCounts, maxHourCount);
@@ -391,7 +410,10 @@ public partial class StatsDashboardControlViewModel : ObservableRecipient, ITran
         {
             token.ThrowIfCancellationRequested();
             var url = await _albumArtSearchService.GetAlbumArtUrlAsync(song, provider, size, token);
-            if (!string.IsNullOrEmpty(url)) return url;
+            if (!string.IsNullOrEmpty(url))
+            {
+                return url;
+            }
         }
 
         return null;
@@ -445,7 +467,10 @@ public partial class StatsDashboardControlViewModel : ObservableRecipient, ITran
 
     private (DateTime? Start, DateTime? End) CalculateDateRange()
     {
-        if (CustomStartDate == null || CustomEndDate == null) return (null, null);
+        if (CustomStartDate == null || CustomEndDate == null)
+        {
+            return (null, null);
+        }
 
         return (
             new DateTime(
@@ -473,7 +498,11 @@ public partial class StatsDashboardControlViewModel : ObservableRecipient, ITran
                 break;
             case StatsRange.ThisWeek:
                 var dayOfWeek = (int)nowLocal.DayOfWeek;
-                if (dayOfWeek == 0) dayOfWeek = 7;
+                if (dayOfWeek == 0)
+                {
+                    dayOfWeek = 7;
+                }
+
                 startLocal = nowLocal.Date.AddDays(-(dayOfWeek - 1));
                 startLocal = new DateTime(startLocal.Year, startLocal.Month, startLocal.Day);
                 break;
@@ -503,7 +532,11 @@ public partial class StatsDashboardControlViewModel : ObservableRecipient, ITran
 
     private async Task LoadDataCoreAsync(CancellationToken token)
     {
-        if (IsLoading) return;
+        if (IsLoading)
+        {
+            return;
+        }
+
         _appUIThreadProvider.Execute(() =>
         {
             IsLoading = true;
@@ -517,7 +550,10 @@ public partial class StatsDashboardControlViewModel : ObservableRecipient, ITran
 
             var (start, end) = CalculateDateRange();
 
-            if (start == null || end == null) start = end = DateTime.Now.ToUniversalTime();
+            if (start == null || end == null)
+            {
+                start = end = DateTime.Now.ToUniversalTime();
+            }
 
             var durationTask = _playHistoryService.GetTotalListeningDurationAsync(start.Value, end.Value);
             var logsTask = _playHistoryService.GetLogsByDateRangeAsync(start.Value, end.Value);
@@ -554,7 +590,10 @@ public partial class StatsDashboardControlViewModel : ObservableRecipient, ITran
             {
                 foreach (var song in topSongs)
                 {
-                    if (token.IsCancellationRequested) break;
+                    if (token.IsCancellationRequested)
+                    {
+                        break;
+                    }
 
                     try
                     {
@@ -582,7 +621,10 @@ public partial class StatsDashboardControlViewModel : ObservableRecipient, ITran
             {
                 foreach (var artist in topArtists)
                 {
-                    if (token.IsCancellationRequested) break;
+                    if (token.IsCancellationRequested)
+                    {
+                        break;
+                    }
 
                     try
                     {
@@ -630,7 +672,11 @@ public partial class StatsDashboardControlViewModel : ObservableRecipient, ITran
             var topLateNight = lateNightLogs.OrderByDescending(x => x.StartedAt.ToLocalTime().TimeOfDay).FirstOrDefault();
 
             var hourCounts = new int[24];
-            foreach (var log in logs) hourCounts[log.StartedAt.ToLocalTime().Hour]++;
+            foreach (var log in logs)
+            {
+                hourCounts[log.StartedAt.ToLocalTime().Hour]++;
+            }
+
             var maxHourCount = hourCounts.Any() ? hourCounts.Max() : 0;
             var peakHour = maxHourCount > 0 ? Array.IndexOf(hourCounts, maxHourCount) : -1;
 

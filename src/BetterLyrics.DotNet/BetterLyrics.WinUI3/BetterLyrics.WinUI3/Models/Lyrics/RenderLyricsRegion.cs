@@ -69,7 +69,11 @@ public partial class RenderLyricsRegion : IDisposable
 
     private void EnsureFadeBrushDevice(CanvasDevice device)
     {
-        if (ReferenceEquals(_fadeBrushDevice, device)) return;
+        if (ReferenceEquals(_fadeBrushDevice, device))
+        {
+            return;
+        }
+
         ReleaseFadeBrushes();
         _fadeBrushDevice = device;
     }

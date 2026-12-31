@@ -7,7 +7,11 @@ public partial class IntToBoolConverter : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, string language)
     {
-        if (value is int intValue) return intValue != 0;
+        if (value is int intValue)
+        {
+            return intValue != 0;
+        }
+
         return false;
     }
 

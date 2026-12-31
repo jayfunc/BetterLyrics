@@ -21,7 +21,10 @@ public sealed class FolderTreeBuilderTests
     [TestCleanup]
     public void Cleanup()
     {
-        if (Directory.Exists(_root)) Directory.Delete(_root, recursive: true);
+        if (Directory.Exists(_root))
+        {
+            Directory.Delete(_root, recursive: true);
+        }
     }
 
     [TestMethod]

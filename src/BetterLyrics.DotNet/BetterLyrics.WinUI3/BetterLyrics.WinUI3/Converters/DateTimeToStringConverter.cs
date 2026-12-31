@@ -9,12 +9,20 @@ public sealed partial class DateTimeToStringConverter : IValueConverter
     {
         if (value is DateTime dt)
         {
-            if (dt == DateTime.MinValue) return string.Empty;
+            if (dt == DateTime.MinValue)
+            {
+                return string.Empty;
+            }
+
             return dt.ToString("yyyy-MM-dd HH:mm:ss");
         }
         if (value is DateTimeOffset dto)
         {
-            if (dto == DateTimeOffset.MinValue) return string.Empty;
+            if (dto == DateTimeOffset.MinValue)
+            {
+                return string.Empty;
+            }
+
             return dto.ToString("yyyy-MM-dd HH:mm:ss");
         }
         return string.Empty;

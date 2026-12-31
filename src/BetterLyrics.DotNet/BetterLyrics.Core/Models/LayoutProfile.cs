@@ -736,13 +736,22 @@ public partial class LayoutProfile : ObservableObject, ICloneable
         PaddingBottom = source.PaddingBottom;
 
         RowDefinitions.Clear();
-        foreach (var r in source.RowDefinitions) RowDefinitions.Add(r);
+        foreach (var r in source.RowDefinitions)
+        {
+            RowDefinitions.Add(r);
+        }
 
         ColumnDefinitions.Clear();
-        foreach (var c in source.ColumnDefinitions) ColumnDefinitions.Add(c);
+        foreach (var c in source.ColumnDefinitions)
+        {
+            ColumnDefinitions.Add(c);
+        }
 
         Placements.Clear();
-        foreach (var p in source.Placements) Placements.Add(p);
+        foreach (var p in source.Placements)
+        {
+            Placements.Add(p);
+        }
     }
 
     partial void OnPlacementsChanged(FullyObservableCollection<ComponentPlacement> oldValue,

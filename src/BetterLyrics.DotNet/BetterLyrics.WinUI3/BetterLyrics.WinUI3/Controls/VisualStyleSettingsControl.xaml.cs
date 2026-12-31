@@ -40,7 +40,10 @@ public sealed partial class VisualStyleSettingsControl : UserControl
 
     private static void OnVisualStyleSettingsChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
-        if (d is not VisualStyleSettingsControl control) return;
+        if (d is not VisualStyleSettingsControl control)
+        {
+            return;
+        }
 
         control.Unsubscribe();
         control.Subscribe();
@@ -56,11 +59,17 @@ public sealed partial class VisualStyleSettingsControl : UserControl
 
     private void EnsureHiddenPresets()
     {
-        if (_amberCrtAvailable) return;
+        if (_amberCrtAvailable)
+        {
+            return;
+        }
 
         var unlocked = Ioc.Default.GetRequiredService<ISettingsService>()
             .AppSettings.GeneralSettings.CreditsWatchCount > 0;
-        if (!unlocked) return;
+        if (!unlocked)
+        {
+            return;
+        }
 
         var item = new ComboBoxItem
         {
@@ -82,14 +91,22 @@ public sealed partial class VisualStyleSettingsControl : UserControl
 
     private void Subscribe()
     {
-        if (_isSubscribed || VisualStyleSettings == null) return;
+        if (_isSubscribed || VisualStyleSettings == null)
+        {
+            return;
+        }
+
         VisualStyleSettings.PropertyChanged += VisualStyleSettings_PropertyChanged;
         _isSubscribed = true;
     }
 
     private void Unsubscribe()
     {
-        if (!_isSubscribed || VisualStyleSettings == null) return;
+        if (!_isSubscribed || VisualStyleSettings == null)
+        {
+            return;
+        }
+
         VisualStyleSettings.PropertyChanged -= VisualStyleSettings_PropertyChanged;
         _isSubscribed = false;
     }
@@ -101,7 +118,10 @@ public sealed partial class VisualStyleSettingsControl : UserControl
 
     private void UpdatePresetSelection()
     {
-        if (_isUpdatingPreset || VisualStyleSettings == null) return;
+        if (_isUpdatingPreset || VisualStyleSettings == null)
+        {
+            return;
+        }
 
         _isUpdatingPreset = true;
         PresetComboBox.SelectedIndex = GetMatchingPresetIndex(
@@ -113,7 +133,10 @@ public sealed partial class VisualStyleSettingsControl : UserControl
 
     private void PresetComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        if (_isUpdatingPreset || VisualStyleSettings == null) return;
+        if (_isUpdatingPreset || VisualStyleSettings == null)
+        {
+            return;
+        }
 
         var index = PresetComboBox.SelectedIndex;
         var customIndex = PresetComboBox.Items.IndexOf(PresetCustomItem);
@@ -135,7 +158,10 @@ public sealed partial class VisualStyleSettingsControl : UserControl
             return;
         }
 
-        if (index < PresetOff || index > PresetPoster) return;
+        if (index < PresetOff || index > PresetPoster)
+        {
+            return;
+        }
 
         _isUpdatingPreset = true;
         ApplyPreset(VisualStyleSettings, index);
@@ -299,7 +325,9 @@ public sealed partial class VisualStyleSettingsControl : UserControl
             s.ColorGrade == ColorGradeType.Mono && s.ColorGradeStrength == 60 &&
             s.ColorGradeBrightness == 2 && s.ColorGradeContrast == 8 &&
             s.ColorGradeSaturation == 100 && s.ColorGradeTemperature == 45)
+        {
             return PresetAmberCrt;
+        }
 
         if (!s.IsPixelationEnabled &&
             !s.IsPaletteQuantizationEnabled &&
@@ -312,7 +340,9 @@ public sealed partial class VisualStyleSettingsControl : UserControl
             !s.IsVignetteEnabled &&
             s.ColorGrade == ColorGradeType.None &&
             AreExtraEffectsOff(s))
+        {
             return PresetOff;
+        }
 
         if (!s.IsPixelationEnabled &&
             !s.IsPaletteQuantizationEnabled &&
@@ -331,7 +361,9 @@ public sealed partial class VisualStyleSettingsControl : UserControl
             s.IsVignetteEnabled && s.VignetteStrength == 22 &&
             s.ColorGrade == ColorGradeType.None &&
             AreColorAdjustNeutral(s))
+        {
             return PresetRetroCrt;
+        }
 
         if (!s.IsPixelationEnabled &&
             !s.IsPaletteQuantizationEnabled &&
@@ -350,7 +382,9 @@ public sealed partial class VisualStyleSettingsControl : UserControl
             s.IsVignetteEnabled && s.VignetteStrength == 40 &&
             s.ColorGrade == ColorGradeType.None &&
             AreColorAdjustNeutral(s))
+        {
             return PresetVhs;
+        }
 
         if (!s.IsPixelationEnabled &&
             !s.IsPaletteQuantizationEnabled &&
@@ -369,7 +403,9 @@ public sealed partial class VisualStyleSettingsControl : UserControl
             s.IsVignetteEnabled && s.VignetteStrength == 35 &&
             s.ColorGrade == ColorGradeType.Warm && s.ColorGradeStrength == 35 &&
             AreColorAdjustNeutral(s))
+        {
             return PresetFilm;
+        }
 
         if (!s.IsPixelationEnabled &&
             s.IsPaletteQuantizationEnabled && s.QuantizationLevels == 4 && s.IsQuantizationDitherEnabled &&
@@ -382,7 +418,9 @@ public sealed partial class VisualStyleSettingsControl : UserControl
             s.IsVignetteEnabled && s.VignetteStrength == 20 &&
             s.ColorGrade == ColorGradeType.None &&
             AreExtraEffectsOff(s))
+        {
             return PresetPoster;
+        }
 
         return customIndex;
     }

@@ -1,7 +1,6 @@
 using BetterLyrics.Sdk.Abstractions.Plugins;
 using BetterLyrics.Sdk.Enums;
 using BetterLyrics.Sdk.Interfaces.Plugins;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System.Text.Json;
 
 namespace BetterLyrics.Core.Tests.Sdk;
@@ -52,7 +51,9 @@ public sealed class PluginConfigBaseTests
 
         var configurator = new FakeConfigurator();
         foreach (var property in document.RootElement.EnumerateObject())
+        {
             configurator.Values[property.Name] = property.Value.Clone();
+        }
 
         var config = new TestConfig();
         config.BindConfigurator(configurator);

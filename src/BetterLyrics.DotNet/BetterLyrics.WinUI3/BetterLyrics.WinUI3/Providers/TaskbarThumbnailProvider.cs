@@ -7,9 +7,8 @@ using System.Drawing.Text;
 using System.IO;
 using Vanara.PInvoke;
 using Vanara.Windows.Shell;
-
-using Symbol = FluentIcons.Common.Symbol;
 using IconVariant = FluentIcons.Common.IconVariant;
+using Symbol = FluentIcons.Common.Symbol;
 namespace BetterLyrics.WinUI3.Providers;
 
 /// <summary>
@@ -64,7 +63,10 @@ public partial class TaskbarThumbnailProvider : ITaskbarThumbnailProvider
 
     public void InitializeButtons(IntPtr hwnd)
     {
-        if (_buttonsAddedMap.ContainsKey(hwnd)) return;
+        if (_buttonsAddedMap.ContainsKey(hwnd))
+        {
+            return;
+        }
 
         var buttons = new Shell32.THUMBBUTTON[3];
 
@@ -108,10 +110,15 @@ public partial class TaskbarThumbnailProvider : ITaskbarThumbnailProvider
 
     public void UpdatePlayPauseState(IntPtr hwnd, bool isPlaying)
     {
-        if (_isDisposed || !_buttonsAddedMap.ContainsKey(hwnd)) return;
+        if (_isDisposed || !_buttonsAddedMap.ContainsKey(hwnd))
+        {
+            return;
+        }
 
         if (_playingStateMap.TryGetValue(hwnd, out var currentPlaying) && currentPlaying == isPlaying)
+        {
             return;
+        }
 
         _playingStateMap[hwnd] = isPlaying;
 
@@ -138,7 +145,10 @@ public partial class TaskbarThumbnailProvider : ITaskbarThumbnailProvider
     {
         try
         {
-            if (IconFontCollection.Families.Length == 0) return IntPtr.Zero;
+            if (IconFontCollection.Families.Length == 0)
+            {
+                return IntPtr.Zero;
+            }
 
             using var bmp = new Bitmap(32, 32);
             using var g = Graphics.FromImage(bmp);
@@ -166,12 +176,31 @@ public partial class TaskbarThumbnailProvider : ITaskbarThumbnailProvider
 
     public void Dispose()
     {
-        if (_isDisposed) return;
+        if (_isDisposed)
+        {
+            return;
+        }
+
         _isDisposed = true;
 
-        if (_hIconPrevious != IntPtr.Zero) User32.DestroyIcon(new HICON(_hIconPrevious));
-        if (_hIconPlay != IntPtr.Zero) User32.DestroyIcon(new HICON(_hIconPlay));
-        if (_hIconPause != IntPtr.Zero) User32.DestroyIcon(new HICON(_hIconPause));
-        if (_hIconNext != IntPtr.Zero) User32.DestroyIcon(new HICON(_hIconNext));
+        if (_hIconPrevious != IntPtr.Zero)
+        {
+            User32.DestroyIcon(new HICON(_hIconPrevious));
+        }
+
+        if (_hIconPlay != IntPtr.Zero)
+        {
+            User32.DestroyIcon(new HICON(_hIconPlay));
+        }
+
+        if (_hIconPause != IntPtr.Zero)
+        {
+            User32.DestroyIcon(new HICON(_hIconPause));
+        }
+
+        if (_hIconNext != IntPtr.Zero)
+        {
+            User32.DestroyIcon(new HICON(_hIconNext));
+        }
     }
 }

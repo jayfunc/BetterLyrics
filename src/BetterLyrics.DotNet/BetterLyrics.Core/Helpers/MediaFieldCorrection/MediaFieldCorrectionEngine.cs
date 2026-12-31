@@ -1,8 +1,8 @@
+using BetterLyrics.Core.Enums;
+using BetterLyrics.Core.Models.Settings;
 using System.Collections.Concurrent;
 using System.Text;
 using System.Text.RegularExpressions;
-using BetterLyrics.Core.Enums;
-using BetterLyrics.Core.Models.Settings;
 
 namespace BetterLyrics.Core.Helpers.MediaFieldCorrection;
 
@@ -46,7 +46,10 @@ public static class MediaFieldCorrectionEngine
     public static MediaFieldCorrectionResult Apply(
         IEnumerable<MediaFieldMappingRule>? rules, string? title, string? artist, string? album)
     {
-        if (rules == null) return new MediaFieldCorrectionResult(title, artist, album);
+        if (rules == null)
+        {
+            return new MediaFieldCorrectionResult(title, artist, album);
+        }
 
         // 规则集合可能在用户编辑时被修改（界面线程），这里先做快照；
         // 快照失败说明正好在修改，直接返回原始值，绝不影响播放流程。
@@ -60,7 +63,10 @@ public static class MediaFieldCorrectionEngine
             return new MediaFieldCorrectionResult(title, artist, album);
         }
 
-        if (snapshot.Count == 0) return new MediaFieldCorrectionResult(title, artist, album);
+        if (snapshot.Count == 0)
+        {
+            return new MediaFieldCorrectionResult(title, artist, album);
+        }
 
         var state = new FieldState(title, artist, album);
 
@@ -88,9 +94,15 @@ public static class MediaFieldCorrectionEngine
     /// </summary>
     public static bool IsValidPattern(MediaFieldRuleKind kind, string? pattern)
     {
-        if (string.IsNullOrWhiteSpace(pattern)) return false;
+        if (string.IsNullOrWhiteSpace(pattern))
+        {
+            return false;
+        }
 
-        if (kind == MediaFieldRuleKind.Template) return HasSlot(pattern);
+        if (kind == MediaFieldRuleKind.Template)
+        {
+            return HasSlot(pattern);
+        }
 
         try
         {
@@ -114,13 +126,19 @@ public static class MediaFieldCorrectionEngine
     /// </summary>
     public static void WarmUp(IEnumerable<MediaFieldMappingRule>? rules)
     {
-        if (rules == null) return;
+        if (rules == null)
+        {
+            return;
+        }
 
         try
         {
             foreach (var rule in rules)
             {
-                if (rule == null || string.IsNullOrWhiteSpace(rule.Pattern)) continue;
+                if (rule == null || string.IsNullOrWhiteSpace(rule.Pattern))
+                {
+                    continue;
+                }
 
                 try
                 {
@@ -151,7 +169,10 @@ public static class MediaFieldCorrectionEngine
 
     private static void ApplyRuleSafe(FieldState state, MediaFieldMappingRule? rule)
     {
-        if (rule == null || !rule.IsEnabled || string.IsNullOrWhiteSpace(rule.Pattern)) return;
+        if (rule == null || !rule.IsEnabled || string.IsNullOrWhiteSpace(rule.Pattern))
+        {
+            return;
+        }
 
         try
         {
@@ -181,24 +202,42 @@ public static class MediaFieldCorrectionEngine
     private static void ApplyTemplate(FieldState state, MediaFieldMappingRule rule)
     {
         var value = state.Get(rule.Source);
-        if (string.IsNullOrWhiteSpace(value)) return;
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            return;
+        }
 
         var definition = _templateCache.GetOrAdd(rule.Pattern, static p => BuildTemplate(p));
-        if (definition.Slots.Length == 0) return;
+        if (definition.Slots.Length == 0)
+        {
+            return;
+        }
 
         var match = definition.Regex.Match(value);
-        if (!match.Success) return;
+        if (!match.Success)
+        {
+            return;
+        }
 
         for (var i = 0; i < definition.Slots.Length; i++)
         {
             var field = definition.Slots[i];
-            if (field is null) continue;
+            if (field is null)
+            {
+                continue;
+            }
 
             var group = match.Groups["g" + i];
-            if (!group.Success) continue;
+            if (!group.Success)
+            {
+                continue;
+            }
 
             var text = group.Value.Trim();
-            if (text.Length == 0) continue;
+            if (text.Length == 0)
+            {
+                continue;
+            }
 
             state.Set(field.Value, text);
         }
@@ -207,38 +246,59 @@ public static class MediaFieldCorrectionEngine
     private static void ApplyRegexExtract(FieldState state, MediaFieldMappingRule rule)
     {
         var value = state.Get(rule.Source);
-        if (string.IsNullOrWhiteSpace(value)) return;
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            return;
+        }
 
         var definition = _extractCache.GetOrAdd(rule.Pattern, static p => BuildExtract(p));
 
         var match = definition.Regex.Match(value);
-        if (!match.Success) return;
+        if (!match.Success)
+        {
+            return;
+        }
 
         var captured = false;
 
         foreach (var (groupName, field) in definition.Captures)
         {
             var group = match.Groups[groupName];
-            if (!group.Success) continue;
+            if (!group.Success)
+            {
+                continue;
+            }
 
             var text = group.Value.Trim();
-            if (text.Length == 0) continue;
+            if (text.Length == 0)
+            {
+                continue;
+            }
 
             state.Set(field, text);
             captured = true;
         }
 
         // 没有命名分组时，退化为「取匹配到的那一段」
-        if (captured) return;
+        if (captured)
+        {
+            return;
+        }
 
         var matched = match.Value.Trim();
-        if (matched.Length > 0) state.Set(rule.Source, matched);
+        if (matched.Length > 0)
+        {
+            state.Set(rule.Source, matched);
+        }
     }
 
     private static void ApplyRegexReplace(FieldState state, MediaFieldMappingRule rule)
     {
         var value = state.Get(rule.Source);
-        if (string.IsNullOrWhiteSpace(value)) return;
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            return;
+        }
 
         var regex = _regexCache.GetOrAdd(rule.Pattern,
             static p => new Regex(p, _matchOptions, RegexTimeout));
@@ -246,7 +306,10 @@ public static class MediaFieldCorrectionEngine
         var result = regex.Replace(value, rule.Replacement ?? string.Empty).Trim();
 
         // 不允许把字段清空，避免一条错误规则让歌曲信息消失
-        if (result.Length > 0) state.Set(rule.Source, result);
+        if (result.Length > 0)
+        {
+            state.Set(rule.Source, result);
+        }
     }
 
     /// <summary>
@@ -259,8 +322,15 @@ public static class MediaFieldCorrectionEngine
 
         foreach (var groupName in regex.GetGroupNames())
         {
-            if (int.TryParse(groupName, out _)) continue;
-            if (!TryGetField(groupName, out var field)) continue;
+            if (int.TryParse(groupName, out _))
+            {
+                continue;
+            }
+
+            if (!TryGetField(groupName, out var field))
+            {
+                continue;
+            }
 
             captures.Add((groupName, field));
         }
@@ -302,7 +372,11 @@ public static class MediaFieldCorrectionEngine
 
             if (char.IsWhiteSpace(c))
             {
-                while (index < template.Length && char.IsWhiteSpace(template[index])) index++;
+                while (index < template.Length && char.IsWhiteSpace(template[index]))
+                {
+                    index++;
+                }
+
                 parts.Add((false, @"\s+", null));
                 continue;
             }
@@ -344,7 +418,11 @@ public static class MediaFieldCorrectionEngine
         if (_characterFamilies.TryGetValue(c, out var family))
         {
             var builder = new StringBuilder("[");
-            foreach (var item in family) builder.Append(Regex.Escape(item.ToString()));
+            foreach (var item in family)
+            {
+                builder.Append(Regex.Escape(item.ToString()));
+            }
+
             builder.Append(']');
             return builder.ToString();
         }
@@ -358,7 +436,10 @@ public static class MediaFieldCorrectionEngine
     private static bool TryGetField(string? name, out MediaField field)
     {
         field = default;
-        if (string.IsNullOrWhiteSpace(name)) return false;
+        if (string.IsNullOrWhiteSpace(name))
+        {
+            return false;
+        }
 
         switch (name.Trim().ToLowerInvariant())
         {
@@ -386,8 +467,15 @@ public static class MediaFieldCorrectionEngine
         char[] longDashLike = ['—', '–', '－'];
         var allDashes = hyphenLike.Concat(longDashLike).ToArray();
 
-        foreach (var character in hyphenLike) map[character] = allDashes;
-        foreach (var character in longDashLike) map[character] = longDashLike;
+        foreach (var character in hyphenLike)
+        {
+            map[character] = allDashes;
+        }
+
+        foreach (var character in longDashLike)
+        {
+            map[character] = longDashLike;
+        }
 
         string[] groups =
         [

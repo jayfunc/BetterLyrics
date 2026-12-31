@@ -3,7 +3,6 @@ using BetterLyrics.Core.Interfaces.Providers;
 using BetterLyrics.Core.Interfaces.Services;
 using BetterLyrics.Core.Interfaces.ViewModels;
 using BetterLyrics.Core.Models;
-using BetterLyrics.Core.Models.Domain;
 using BetterLyrics.Core.Models.Settings;
 using BetterLyrics.Core.Models.WallpaperEngine;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -71,7 +70,10 @@ public partial class WindowSettingsControlViewModel : ObservableObject, ITransie
 
     public void Attach()
     {
-        if (_isAttached) return;
+        if (_isAttached)
+        {
+            return;
+        }
 
         _wallpaperEngineService.ActiveWallpaperChanged += WallpaperEngineService_ActiveWallpaperChanged;
         _monitorProvider.MonitorsChanged += MonitorProvider_MonitorsChanged;
@@ -81,7 +83,10 @@ public partial class WindowSettingsControlViewModel : ObservableObject, ITransie
 
     public void Detach()
     {
-        if (!_isAttached) return;
+        if (!_isAttached)
+        {
+            return;
+        }
 
         _wallpaperEngineService.ActiveWallpaperChanged -= WallpaperEngineService_ActiveWallpaperChanged;
         _monitorProvider.MonitorsChanged -= MonitorProvider_MonitorsChanged;
@@ -102,15 +107,27 @@ public partial class WindowSettingsControlViewModel : ObservableObject, ITransie
 
         IsManaged = status != null && _settingsService.AppSettings.WindowBoundsRecords.Contains(status);
 
-        if (!IsManaged) return;
+        if (!IsManaged)
+        {
+            return;
+        }
 
-        if (WallpaperOptions.Count == 0) _ = LoadWallpaperOptionsAsync();
-        else RefreshSelectedWallpaper();
+        if (WallpaperOptions.Count == 0)
+        {
+            _ = LoadWallpaperOptionsAsync();
+        }
+        else
+        {
+            RefreshSelectedWallpaper();
+        }
     }
 
     private void SubscribeStatus()
     {
-        if (_isStatusSubscribed || _boundStatus is null) return;
+        if (_isStatusSubscribed || _boundStatus is null)
+        {
+            return;
+        }
 
         _boundStatus.PropertyChanged += BoundStatus_PropertyChanged;
         _isStatusSubscribed = true;
@@ -118,7 +135,10 @@ public partial class WindowSettingsControlViewModel : ObservableObject, ITransie
 
     private void UnsubscribeStatus()
     {
-        if (!_isStatusSubscribed || _boundStatus is null) return;
+        if (!_isStatusSubscribed || _boundStatus is null)
+        {
+            return;
+        }
 
         _boundStatus.PropertyChanged -= BoundStatus_PropertyChanged;
         _isStatusSubscribed = false;
@@ -126,32 +146,61 @@ public partial class WindowSettingsControlViewModel : ObservableObject, ITransie
 
     private void BoundStatus_PropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
-        if (e.PropertyName != nameof(LyricsWindowStatus.MonitorDeviceName)) return;
+        if (e.PropertyName != nameof(LyricsWindowStatus.MonitorDeviceName))
+        {
+            return;
+        }
 
         var status = _boundStatus;
-        if (status is null) return;
+        if (status is null)
+        {
+            return;
+        }
 
         // The combo box stores the GDI name because it is what the Win32 window APIs use.
         // Keep the persisted identity in sync with the selected monitor.
         var monitor = _monitorProvider.ResolveMonitor(null, null, status.MonitorDeviceName);
-        if (monitor is null) return;
+        if (monitor is null)
+        {
+            return;
+        }
 
-        if (!string.IsNullOrEmpty(monitor.DevicePath)) status.MonitorDevicePath = monitor.DevicePath;
-        if (!string.IsNullOrEmpty(monitor.EdidId)) status.MonitorEdid = monitor.EdidId;
+        if (!string.IsNullOrEmpty(monitor.DevicePath))
+        {
+            status.MonitorDevicePath = monitor.DevicePath;
+        }
+
+        if (!string.IsNullOrEmpty(monitor.EdidId))
+        {
+            status.MonitorEdid = monitor.EdidId;
+        }
+
         status.MonitorBounds = _monitorProvider.GetMonitorRectFromDeviceName(monitor.GdiDeviceName);
     }
 
     public async Task InitializeAsync()
     {
-        if (!IsManaged) return;
+        if (!IsManaged)
+        {
+            return;
+        }
 
-        if (WallpaperOptions.Count == 0) await LoadWallpaperOptionsAsync();
-        else UpdateWallpaperEngineStatus();
+        if (WallpaperOptions.Count == 0)
+        {
+            await LoadWallpaperOptionsAsync();
+        }
+        else
+        {
+            UpdateWallpaperEngineStatus();
+        }
     }
 
     public async Task LoadWallpaperOptionsAsync(bool forceRefresh = false)
     {
-        if (!IsManaged || LyricsWindowStatus == null || _isLoadingWallpaperOptions) return;
+        if (!IsManaged || LyricsWindowStatus == null || _isLoadingWallpaperOptions)
+        {
+            return;
+        }
 
         _isLoadingWallpaperOptions = true;
         try
@@ -159,7 +208,10 @@ public partial class WindowSettingsControlViewModel : ObservableObject, ITransie
             _installedWallpapers = await _wallpaperEngineService.GetInstalledWallpapersAsync(forceRefresh);
 
             var status = LyricsWindowStatus;
-            if (status == null) return;
+            if (status == null)
+            {
+                return;
+            }
 
             var notLinkedName = _localizationService.GetLocalizedString("WallpaperEngineNotLinked");
             var options = new List<WallpaperEngineBindingOption>
@@ -215,7 +267,10 @@ public partial class WindowSettingsControlViewModel : ObservableObject, ITransie
 
     private void RefreshSelectedWallpaper()
     {
-        if (LyricsWindowStatus == null || WallpaperOptions.Count == 0) return;
+        if (LyricsWindowStatus == null || WallpaperOptions.Count == 0)
+        {
+            return;
+        }
 
         SelectedWallpaperOption = GetSelectedWallpaperOption(LyricsWindowStatus.WallpaperEngineBindingPath);
     }
@@ -267,7 +322,10 @@ public partial class WindowSettingsControlViewModel : ObservableObject, ITransie
                 }
             }
 
-            if (isSame) return;
+            if (isSame)
+            {
+                return;
+            }
         }
 
         var inactiveBadge = _localizationService.GetLocalizedString("MonitorInactiveBadge");
@@ -277,7 +335,9 @@ public partial class WindowSettingsControlViewModel : ObservableObject, ITransie
         {
             var displayName = monitor.DisplayName;
             if (monitor.IsInactive && !string.IsNullOrWhiteSpace(inactiveBadge))
+            {
                 displayName = $"{displayName} ({inactiveBadge})";
+            }
 
             Monitors.Add(new MonitorOption(monitor, displayName));
         }

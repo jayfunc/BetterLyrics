@@ -22,14 +22,20 @@ public class NowPlayingToastProvider : INowPlayingToastProvider
 
     public void Initialize()
     {
-        if (_isInitialized) return;
+        if (_isInitialized)
+        {
+            return;
+        }
 
         var displayAreas = DisplayArea.FindAll();
 
         for (var i = 0; i < displayAreas.Count; i++)
         {
             var display = displayAreas[i];
-            if (display == null) continue;
+            if (display == null)
+            {
+                continue;
+            }
 
             var window = new NowPlayingToastWindow();
             // Position gets updated in ShowAsync based on current settings
@@ -41,7 +47,10 @@ public class NowPlayingToastProvider : INowPlayingToastProvider
 
     public async Task ShowAsync(SongInfo song, byte[]? albumArtBytes)
     {
-        if (!_isInitialized) Initialize();
+        if (!_isInitialized)
+        {
+            Initialize();
+        }
 
         var showOnAll = _settingsService.AppSettings.GeneralSettings.NowPlayingNotificationAllMonitors;
         var corner = _settingsService.AppSettings.GeneralSettings.NowPlayingNotificationCorner;

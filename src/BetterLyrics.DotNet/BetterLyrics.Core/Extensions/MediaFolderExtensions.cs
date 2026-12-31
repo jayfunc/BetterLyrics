@@ -14,10 +14,16 @@ public static class MediaFolderExtensions
     {
         public IUnifiedFileSystem? CreateFileSystem()
         {
-            if (!mediaFolder.IsEnabled) return null;
+            if (!mediaFolder.IsEnabled)
+            {
+                return null;
+            }
+
             if (string.IsNullOrEmpty(mediaFolder.Password) && !mediaFolder.IsLocal)
+            {
                 mediaFolder.Password = Ioc.Default.GetRequiredService<IPasswordVaultProvider>()
                     .Get(App.AppName, mediaFolder.VaultKey) ?? "";
+            }
 
             return mediaFolder.SourceType switch
             {

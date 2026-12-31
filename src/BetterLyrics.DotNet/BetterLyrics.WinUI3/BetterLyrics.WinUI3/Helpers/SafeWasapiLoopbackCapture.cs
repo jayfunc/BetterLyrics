@@ -56,7 +56,10 @@ public partial class SafeWasapiLoopbackCapture : IWaveIn
 
     public void StartRecording()
     {
-        if (_captureThreadActive) return;
+        if (_captureThreadActive)
+        {
+            return;
+        }
 
         if (!_isInitialized)
         {
@@ -77,7 +80,9 @@ public partial class SafeWasapiLoopbackCapture : IWaveIn
     private void InitializeCaptureDevice()
     {
         if (_isInitialized || _audioClient == null)
+        {
             return;
+        }
 
         long requestedDuration = REFTIMES_PER_MILLISEC * 100;
 
@@ -116,7 +121,10 @@ public partial class SafeWasapiLoopbackCapture : IWaveIn
 
     private void DoRecording()
     {
-        if (_audioClient == null) return;
+        if (_audioClient == null)
+        {
+            return;
+        }
 
         int bufferFrameCount = _audioClient.BufferSize;
 

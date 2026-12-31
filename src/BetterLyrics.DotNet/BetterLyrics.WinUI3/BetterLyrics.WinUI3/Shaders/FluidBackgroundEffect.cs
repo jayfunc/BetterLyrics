@@ -194,11 +194,17 @@ public readonly partial struct FluidBackgroundEffect(
         float4 result;
 
         if (enableLightWave)
+        {
             result = new float4(Hlsl.Saturate(LightWave(finalComp, useHsvBlending, uv) + diter), 1.0f);
+        }
         else if (useHsvBlending)
+        {
             result = new float4(Hlsl.Saturate(Hsv2Rgb(finalComp) + diter), 1.0f);
+        }
         else
+        {
             result = new float4(Hlsl.Saturate(finalComp + diter), 1.0f);
+        }
 
         return result;
     }

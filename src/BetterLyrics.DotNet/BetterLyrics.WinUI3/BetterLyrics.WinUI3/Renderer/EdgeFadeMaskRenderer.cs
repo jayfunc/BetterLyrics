@@ -68,7 +68,9 @@ public partial class EdgeFadeMaskRenderer : IDisposable
             Math.Abs(_lastTop - fadeTop) < 0.1f && Math.Abs(_lastBottom - fadeBottom) < 0.1f &&
             Math.Abs(_lastLeft - fadeLeft) < 0.1f && Math.Abs(_lastRight - fadeRight) < 0.1f &&
             Brush != null)
+        {
             return;
+        }
 
         Brush?.Dispose();
         _maskCommandList?.Dispose();
@@ -92,7 +94,10 @@ public partial class EdgeFadeMaskRenderer : IDisposable
             var centerW = width - fadeLeft - fadeRight;
             var centerH = height - fadeTop - fadeBottom;
 
-            if (centerW > 0 && centerH > 0) ds.FillRectangle(fadeLeft, fadeTop, centerW, centerH, Colors.White);
+            if (centerW > 0 && centerH > 0)
+            {
+                ds.FillRectangle(fadeLeft, fadeTop, centerW, centerH, Colors.White);
+            }
 
             if (fadeTop > 0 && centerW > 0)
             {
@@ -149,7 +154,11 @@ public partial class EdgeFadeMaskRenderer : IDisposable
     private void DrawCorner(ICanvasResourceCreator resourceCreator, CanvasDrawingSession ds,
         float x, float y, float w, float h, Vector2 center)
     {
-        if (w <= 0 || h <= 0) return;
+        if (w <= 0 || h <= 0)
+        {
+            return;
+        }
+
         using var radialBrush = new CanvasRadialGradientBrush(resourceCreator, Colors.White, Colors.Transparent)
         { Center = center, RadiusX = w, RadiusY = h };
         ds.FillRectangle(x, y, w, h, radialBrush);
@@ -170,7 +179,9 @@ public partial class EdgeFadeMaskRenderer : IDisposable
             _lastIsVertical == isVertical &&
             AreStopsEqual(_lastStops, stops) &&
             Brush != null)
+        {
             return;
+        }
 
         Brush?.Dispose();
         _maskCommandList?.Dispose();
@@ -215,12 +226,29 @@ public partial class EdgeFadeMaskRenderer : IDisposable
 
     private bool AreStopsEqual(CanvasGradientStop[]? a, CanvasGradientStop[]? b)
     {
-        if (a == null && b == null) return true;
-        if (a == null || b == null) return false;
-        if (a.Length != b.Length) return false;
+        if (a == null && b == null)
+        {
+            return true;
+        }
+
+        if (a == null || b == null)
+        {
+            return false;
+        }
+
+        if (a.Length != b.Length)
+        {
+            return false;
+        }
+
         for (var i = 0; i < a.Length; i++)
+        {
             if (Math.Abs(a[i].Position - b[i].Position) > 0.001f || a[i].Color != b[i].Color)
+            {
                 return false;
+            }
+        }
+
         return true;
     }
 

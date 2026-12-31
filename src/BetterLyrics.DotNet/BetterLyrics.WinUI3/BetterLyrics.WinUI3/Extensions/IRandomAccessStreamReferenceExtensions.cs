@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Threading.Tasks;
 using Windows.Storage.Streams;
-using Buffer = Windows.Storage.Streams.Buffer;
 
 namespace BetterLyrics.WinUI3.Extensions;
 
@@ -11,7 +10,10 @@ public static class IRandomAccessStreamReferenceExtensions
     {
         public async Task<byte[]?> ToByteArrayAsync()
         {
-            if (reference == null) return null;
+            if (reference == null)
+            {
+                return null;
+            }
 
             using (var stream = await reference.OpenReadAsync())
             {

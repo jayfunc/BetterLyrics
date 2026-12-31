@@ -20,7 +20,10 @@ public class ExtendedTrack
         {
             var u = new Uri(decodedUriString);
             Uri = u.AbsoluteUri;
-            if (u.IsFile) atlPath = u.LocalPath;
+            if (u.IsFile)
+            {
+                atlPath = u.LocalPath;
+            }
         }
         catch
         {
@@ -33,7 +36,10 @@ public class ExtendedTrack
 
     public ExtendedTrack(FilesIndexItem? entity, Stream? stream = null)
     {
-        if (entity == null) return;
+        if (entity == null)
+        {
+            return;
+        }
 
         MediaFolderId = entity.MediaFolderId;
         Uri = entity.Uri;
@@ -62,7 +68,10 @@ public class ExtendedTrack
         RawLyrics = entity.EmbeddedLyrics;
         LocalAlbumArtPath = entity.LocalAlbumArtPath;
 
-        if (string.IsNullOrEmpty(Title)) Title = Path.GetFileNameWithoutExtension(entity.FileName);
+        if (string.IsNullOrEmpty(Title))
+        {
+            Title = Path.GetFileNameWithoutExtension(entity.FileName);
+        }
 
         if (stream != null)
         {
@@ -82,7 +91,11 @@ public class ExtendedTrack
     {
         get
         {
-            if (string.IsNullOrEmpty(Uri)) return "";
+            if (string.IsNullOrEmpty(Uri))
+            {
+                return "";
+            }
+
             try
             {
                 // 使用 Uri Segments 安全获取倒数第二层 (文件夹名)
@@ -109,13 +122,19 @@ public class ExtendedTrack
     {
         get
         {
-            if (string.IsNullOrEmpty(Uri)) return "";
+            if (string.IsNullOrEmpty(Uri))
+            {
+                return "";
+            }
+
             try
             {
                 var u = new Uri(Uri);
                 if (u.IsFile)
+                {
                     // 本地文件：返回目录路径 C:\Music
                     return Path.GetDirectoryName(u.LocalPath) ?? "";
+                }
 
                 // 远程文件：返回去掉文件名的 URI
                 // new Uri(u, ".") 表示当前目录
@@ -132,11 +151,18 @@ public class ExtendedTrack
     {
         get
         {
-            if (string.IsNullOrEmpty(Uri)) return "";
+            if (string.IsNullOrEmpty(Uri))
+            {
+                return "";
+            }
+
             try
             {
                 var u = new Uri(Uri);
-                if (u.IsFile) return Path.GetFileName(u.LocalPath);
+                if (u.IsFile)
+                {
+                    return Path.GetFileName(u.LocalPath);
+                }
 
                 // 远程文件：获取 AbsolutePath 的最后一段并解码
                 // 例如: /Music/My%20Song.mp3 -> My Song.mp3
@@ -172,7 +198,10 @@ public class ExtendedTrack
 
     private void SetFromTrack(Track? track)
     {
-        if (track == null) return;
+        if (track == null)
+        {
+            return;
+        }
 
         Title = track.Title;
         Artist = track.Artist;
@@ -204,7 +233,10 @@ public class ExtendedTrack
                 {
                     var cover = validPics.FirstOrDefault(p => p.PicType == PictureInfo.PIC_TYPE.Front);
 
-                    if (cover == null) cover = validPics.First();
+                    if (cover == null)
+                    {
+                        cover = validPics.First();
+                    }
 
                     AlbumArtByteArray = cover.PictureData;
                 }

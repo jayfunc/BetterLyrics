@@ -1,5 +1,5 @@
-using System;
 using Microsoft.UI.Xaml;
+using System;
 using Windows.Foundation;
 
 namespace BetterLyrics.WinUI3.Controls;
@@ -28,13 +28,27 @@ public sealed partial class AlbumArtMeasurePlaceholder : FrameworkElement
     protected override Size MeasureOverride(Size availableSize)
     {
         var natural = NaturalSize;
-        if (natural.Width <= 0 || natural.Height <= 0) return new Size();
+        if (natural.Width <= 0 || natural.Height <= 0)
+        {
+            return new Size();
+        }
 
         // 与 Image.Stretch=Uniform 一致：有限轴上取最小的缩放比，两个方向都可无限伸展时使用原始尺寸
         var scale = double.PositiveInfinity;
-        if (!double.IsInfinity(availableSize.Width)) scale = Math.Min(scale, availableSize.Width / natural.Width);
-        if (!double.IsInfinity(availableSize.Height)) scale = Math.Min(scale, availableSize.Height / natural.Height);
-        if (double.IsInfinity(scale)) scale = 1;
+        if (!double.IsInfinity(availableSize.Width))
+        {
+            scale = Math.Min(scale, availableSize.Width / natural.Width);
+        }
+
+        if (!double.IsInfinity(availableSize.Height))
+        {
+            scale = Math.Min(scale, availableSize.Height / natural.Height);
+        }
+
+        if (double.IsInfinity(scale))
+        {
+            scale = 1;
+        }
 
         return new Size(natural.Width * scale, natural.Height * scale);
     }

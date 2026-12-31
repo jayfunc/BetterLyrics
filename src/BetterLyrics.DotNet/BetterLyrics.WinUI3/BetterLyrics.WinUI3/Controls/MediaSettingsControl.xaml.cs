@@ -72,7 +72,10 @@ public sealed partial class MediaSettingsControl : BaseUserControl
 
     private async void SettingsPageRemovePathButton_Click(object sender, RoutedEventArgs e)
     {
-        if ((sender as FrameworkElement)?.DataContext is not MediaFolder folder) return;
+        if ((sender as FrameworkElement)?.DataContext is not MediaFolder folder)
+        {
+            return;
+        }
 
         var localizationService = Ioc.Default.GetRequiredService<ILocalizationService>();
         var confirmed = await ConfirmDialogHelper.ShowConfirmAsync(
@@ -81,7 +84,10 @@ public sealed partial class MediaSettingsControl : BaseUserControl
             string.Format(
                 localizationService.GetLocalizedString("RemoveFolderConfirmDescription"),
                 string.IsNullOrWhiteSpace(folder.Name) ? folder.ConnectionSummary : folder.Name));
-        if (!confirmed) return;
+        if (!confirmed)
+        {
+            return;
+        }
 
         ViewModel.RemoveFolder(folder);
     }

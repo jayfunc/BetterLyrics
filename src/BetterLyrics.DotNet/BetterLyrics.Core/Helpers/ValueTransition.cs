@@ -26,7 +26,10 @@ public class ValueTransition<T> where T : struct
         TargetValue = initialValue;
         DurationSeconds = defaultTotalDuration;
 
-        if (interpolator != null) Interpolator = interpolator;
+        if (interpolator != null)
+        {
+            Interpolator = interpolator;
+        }
     }
 
     // 公开属性
@@ -51,6 +54,7 @@ public class ValueTransition<T> where T : struct
     public static Func<T, T, double, T> GetInterpolatorByEasingType(EasingType? type, EaseMode easingMode)
     {
         if (typeof(T) == typeof(double))
+        {
             return (start, end, progress) =>
             {
                 var s = (double)(object)start;
@@ -76,6 +80,7 @@ public class ValueTransition<T> where T : struct
 
                 return (T)(object)(s + (e - s) * t);
             };
+        }
 
         throw new NotSupportedException($"Type {typeof(T)} is not supported.");
     }
@@ -86,7 +91,11 @@ public class ValueTransition<T> where T : struct
 
     public void SetDuration(double seconds)
     {
-        if (seconds < 0) throw new ArgumentOutOfRangeException(nameof(seconds));
+        if (seconds < 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(seconds));
+        }
+
         DurationSeconds = seconds;
     }
 
@@ -133,15 +142,24 @@ public class ValueTransition<T> where T : struct
     /// </summary>
     public void Start(params Keyframe<T>[] keyframes)
     {
-        if (keyframes == null || keyframes.Length == 0) return;
+        if (keyframes == null || keyframes.Length == 0)
+        {
+            return;
+        }
 
         PrepareStart();
 
         // 1. 处理延迟 (插入静止帧)
-        if (_configuredDelaySeconds > 0) _keyframeQueue.Enqueue(new Keyframe<T>(Value, _configuredDelaySeconds));
+        if (_configuredDelaySeconds > 0)
+        {
+            _keyframeQueue.Enqueue(new Keyframe<T>(Value, _configuredDelaySeconds));
+        }
 
         // 2. 入队用户帧
-        foreach (var kf in keyframes) _keyframeQueue.Enqueue(kf);
+        foreach (var kf in keyframes)
+        {
+            _keyframeQueue.Enqueue(kf);
+        }
 
         MoveToNextSegment(true);
     }
@@ -152,21 +170,33 @@ public class ValueTransition<T> where T : struct
     /// </summary>
     public void Start(params T[] values)
     {
-        if (values == null || values.Length == 0) return;
+        if (values == null || values.Length == 0)
+        {
+            return;
+        }
 
         // 如果目标就是当前值且只有1帧，直接跳过以省性能
-        if (values.Length == 1 && values[0].Equals(Value) && _configuredDelaySeconds <= 0) return;
+        if (values.Length == 1 && values[0].Equals(Value) && _configuredDelaySeconds <= 0)
+        {
+            return;
+        }
 
         PrepareStart();
 
         // 1. 处理延迟
-        if (_configuredDelaySeconds > 0) _keyframeQueue.Enqueue(new Keyframe<T>(Value, _configuredDelaySeconds));
+        if (_configuredDelaySeconds > 0)
+        {
+            _keyframeQueue.Enqueue(new Keyframe<T>(Value, _configuredDelaySeconds));
+        }
 
         // 2. 计算均分时长
         var autoStepDuration = DurationSeconds / values.Length;
 
         // 3. 入队生成帧
-        foreach (var val in values) _keyframeQueue.Enqueue(new Keyframe<T>(val, autoStepDuration));
+        foreach (var val in values)
+        {
+            _keyframeQueue.Enqueue(new Keyframe<T>(val, autoStepDuration));
+        }
 
         MoveToNextSegment(true);
     }
@@ -192,7 +222,10 @@ public class ValueTransition<T> where T : struct
             TargetValue = kf.Value;
             _stepDuration = kf.Duration;
 
-            if (firstStart) Progress = 0f;
+            if (firstStart)
+            {
+                Progress = 0f;
+            }
             // 注意：非 firstStart 时不重置 _progress，保留溢出值以平滑过渡
         }
         else
@@ -206,7 +239,10 @@ public class ValueTransition<T> where T : struct
 
     public void Update(TimeSpan elapsedTime)
     {
-        if (!IsTransitioning) return;
+        if (!IsTransitioning)
+        {
+            return;
+        }
 
         var timeStep = elapsedTime.TotalSeconds;
 
@@ -221,7 +257,10 @@ public class ValueTransition<T> where T : struct
                     timeStep -= (1.0 - Progress) * _stepDuration;
                     Progress = 1.0;
                     MoveToNextSegment();
-                    if (!IsTransitioning || timeStep <= 0) return;
+                    if (!IsTransitioning || timeStep <= 0)
+                    {
+                        return;
+                    }
                 }
                 else
                 {
@@ -284,7 +323,10 @@ public class ValueTransition<T> where T : struct
                 MoveToNextSegment();
 
                 // 5. 如果还有下一段，进度归零
-                if (IsTransitioning) Progress = 0f;
+                if (IsTransitioning)
+                {
+                    Progress = 0f;
+                }
             }
             else
             {

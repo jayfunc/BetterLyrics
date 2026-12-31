@@ -8,7 +8,11 @@ public partial class CornerRadiusToDoubleConverter : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, string language)
     {
-        if (value is CornerRadius cornerRadius) return cornerRadius.TopLeft;
+        if (value is CornerRadius cornerRadius)
+        {
+            return cornerRadius.TopLeft;
+        }
+
         return .0;
     }
 

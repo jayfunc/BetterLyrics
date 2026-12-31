@@ -31,7 +31,10 @@ public partial class DesktopWallpaperBackgroundRenderer : IDisposable
         get => _blurAmount;
         set
         {
-            if (_blurAmount == value) return;
+            if (_blurAmount == value)
+            {
+                return;
+            }
 
             _blurAmount = value;
             _needsCacheUpdate = true;
@@ -67,7 +70,10 @@ public partial class DesktopWallpaperBackgroundRenderer : IDisposable
     {
         path = string.IsNullOrWhiteSpace(path) ? null : path;
 
-        if (path == _requestedPath) return;
+        if (path == _requestedPath)
+        {
+            return;
+        }
 
         _requestedPath = path;
         var version = ++_loadVersion;
@@ -86,10 +92,16 @@ public partial class DesktopWallpaperBackgroundRenderer : IDisposable
 
     public void Draw(ICanvasAnimatedControl control, CanvasDrawingSession ds)
     {
-        if (!IsEnabled || Opacity <= 0) return;
+        if (!IsEnabled || Opacity <= 0)
+        {
+            return;
+        }
 
         EnsureCachedLayer(control);
-        if (_targetCache == null) return;
+        if (_targetCache == null)
+        {
+            return;
+        }
 
         var sourceRect = new Rect(0, 0, _targetCache.Size.Width, _targetCache.Size.Height);
         ds.DrawImage(_targetCache, 0, 0, sourceRect, Opacity / 100.0f);
@@ -120,7 +132,11 @@ public partial class DesktopWallpaperBackgroundRenderer : IDisposable
 
             // Allow a later poll to retry the same path (for example if the
             // wallpaper file is temporarily locked by Explorer).
-            if (version == _loadVersion) _requestedPath = null;
+            if (version == _loadVersion)
+            {
+                _requestedPath = null;
+            }
+
             return;
         }
 
@@ -159,14 +175,20 @@ public partial class DesktopWallpaperBackgroundRenderer : IDisposable
             return;
         }
 
-        if (size.Width <= 0 || size.Height <= 0) return;
+        if (size.Width <= 0 || size.Height <= 0)
+        {
+            return;
+        }
 
         _targetCache?.Dispose();
         _targetCache = new CanvasRenderTarget(control, (float)size.Width, (float)size.Height, control.Dpi);
 
         var imageWidth = _sourceBitmap.Size.Width;
         var imageHeight = _sourceBitmap.Size.Height;
-        if (imageWidth <= 0 || imageHeight <= 0) return;
+        if (imageWidth <= 0 || imageHeight <= 0)
+        {
+            return;
+        }
 
         var scale = (float)Math.Max((float)size.Width / imageWidth, (float)size.Height / imageHeight);
         var offsetX = (float)(((float)size.Width - imageWidth * scale) / 2);

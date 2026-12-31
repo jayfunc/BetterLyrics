@@ -18,7 +18,10 @@ public class MemoryLeakDetector
 
     public static void Track(object target)
     {
-        if (target == null) return;
+        if (target == null)
+        {
+            return;
+        }
 
         var name = target.GetType().Name;
         var hashCode = target.GetHashCode();
@@ -30,7 +33,10 @@ public class MemoryLeakDetector
         {
             foreach (var (watchedReference, _) in _watchedObjects)
             {
-                if (ReferenceEquals(watchedReference.Target, target)) return;
+                if (ReferenceEquals(watchedReference.Target, target))
+                {
+                    return;
+                }
             }
 
             _watchedObjects.Add((reference, name));

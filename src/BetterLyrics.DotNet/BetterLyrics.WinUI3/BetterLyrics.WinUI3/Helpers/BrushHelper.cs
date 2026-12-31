@@ -8,7 +8,11 @@ public static class BrushHelper
 {
     public static Brush GetThemeBrush(FrameworkElement frameworkElement, string key)
     {
-        if (frameworkElement.Resources.TryGetValue(key, out var resource) && resource is Brush brush) return brush;
+        if (frameworkElement.Resources.TryGetValue(key, out var resource) && resource is Brush brush)
+        {
+            return brush;
+        }
+
         return new SolidColorBrush(Colors.Gray);
     }
 }

@@ -22,9 +22,15 @@ public static class WindowExtensions
         {
             var localizationService = Ioc.Default.GetRequiredService<ILocalizationService>();
 
-            if (titleKey != "") window.Title = localizationService.GetLocalizedString(titleKey);
+            if (titleKey != "")
+            {
+                window.Title = localizationService.GetLocalizedString(titleKey);
+            }
 
-            if (title != "") window.Title = title;
+            if (title != "")
+            {
+                window.Title = title;
+            }
 
             window.Title += $" - {Core.Constants.App.AppName}";
 
@@ -51,7 +57,10 @@ public static class WindowExtensions
         public void SyncTheme()
         {
             var settingsService = Ioc.Default.GetRequiredService<ISettingsService>();
-            if (settingsService == null || window == null || window.Content == null) return;
+            if (settingsService == null || window == null || window.Content == null)
+            {
+                return;
+            }
 
             var appTheme = settingsService.AppSettings.GeneralSettings.AppTheme;
             window.AppWindow.TitleBar.PreferredTheme = appTheme.ToTitleBarTheme();

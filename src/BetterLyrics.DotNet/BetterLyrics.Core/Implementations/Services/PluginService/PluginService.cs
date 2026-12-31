@@ -48,10 +48,17 @@ public class PluginService : IPluginService,
         var pluginsList = _settingsService.AppSettings.PluginsInfo;
 
         foreach (var info in pluginsList.ToList())
+        {
             if (!Directory.Exists(Path.Combine(PathHelper.PluginsDirectory, info.Id)))
+            {
                 pluginsList.Remove(info);
+            }
+        }
 
-        if (!Directory.Exists(PathHelper.PluginsDirectory)) return;
+        if (!Directory.Exists(PathHelper.PluginsDirectory))
+        {
+            return;
+        }
 
         var pluginFolders = Directory.GetDirectories(PathHelper.PluginsDirectory);
 
@@ -59,23 +66,35 @@ public class PluginService : IPluginService,
         {
             var pluginId = Path.GetFileName(folder);
             if (!PluginNaming.IsValid(pluginId))
+            {
                 _logger.LogWarning("Plugin {PluginId} does not follow the naming convention {Pattern}.",
                     pluginId, PluginNaming.Pattern);
+            }
 
             var dllPath = Path.Combine(folder, $"{pluginId}.dll");
 
-            if (!File.Exists(dllPath)) continue;
+            if (!File.Exists(dllPath))
+            {
+                continue;
+            }
 
             try
             {
                 var plugin = LoadPluginAssembly(dllPath);
-                if (plugin == null) continue;
+                if (plugin == null)
+                {
+                    continue;
+                }
 
                 var existingInfo = pluginsList.FirstOrDefault(p => p.Id == pluginId);
                 if (existingInfo != null)
+                {
                     existingInfo.Plugin = plugin;
+                }
                 else
+                {
                     pluginsList.Add(new PluginInfo(plugin));
+                }
             }
             catch (Exception ex)
             {
@@ -85,8 +104,15 @@ public class PluginService : IPluginService,
 
         // AI providers initialize first so dependent plugins can resolve them.
         var pending = pluginsList.Where(p => p.IsEnabled && !p.IsInitialized).ToList();
-        foreach (var info in pending.Where(p => p.Plugin is IAIService)) await InitializePluginsAsync(info);
-        foreach (var info in pending.Where(p => p.Plugin is not IAIService)) await InitializePluginsAsync(info);
+        foreach (var info in pending.Where(p => p.Plugin is IAIService))
+        {
+            await InitializePluginsAsync(info);
+        }
+
+        foreach (var info in pending.Where(p => p.Plugin is not IAIService))
+        {
+            await InitializePluginsAsync(info);
+        }
     }
 
     public void InstallPlugin(string zipPath)
@@ -101,7 +127,9 @@ public class PluginService : IPluginService,
             var pluginId = PluginMetadataHelper.IdentifyPluginId(tempPath);
 
             if (string.IsNullOrEmpty(pluginId))
+            {
                 throw new Exception("Invalid plugin package: Could not identify Plugin ID.");
+            }
 
             var pendingDir = Path.Combine(PathHelper.PendingPluginsDirectory, pluginId);
             ForceDeleteDirectory(pendingDir);
@@ -111,7 +139,11 @@ public class PluginService : IPluginService,
         }
         catch (Exception)
         {
-            if (Directory.Exists(tempPath)) Directory.Delete(tempPath, true);
+            if (Directory.Exists(tempPath))
+            {
+                Directory.Delete(tempPath, true);
+            }
+
             throw;
         }
     }
@@ -151,11 +183,17 @@ public class PluginService : IPluginService,
     public async Task TogglePluginAsync(string pluginId)
     {
         var info = _settingsService.AppSettings.PluginsInfo.FirstOrDefault(p => p.Id == pluginId);
-        if (info == null) return;
+        if (info == null)
+        {
+            return;
+        }
 
         if (info.IsEnabled)
         {
-            if (!info.IsInitialized) await InitializePluginsAsync(info);
+            if (!info.IsInitialized)
+            {
+                await InitializePluginsAsync(info);
+            }
         }
         else
         {
@@ -211,16 +249,25 @@ public class PluginService : IPluginService,
 
     private async Task InitializePluginsAsync(PluginInfo pluginInfo)
     {
-        if (pluginInfo.IsInitialized) return;
+        if (pluginInfo.IsInitialized)
+        {
+            return;
+        }
 
         try
         {
-            if (pluginInfo.Plugin == null) return;
+            if (pluginInfo.Plugin == null)
+            {
+                return;
+            }
 
             var dllPath = pluginInfo.Plugin.GetType().Assembly.Location;
             var pluginDir = Path.GetDirectoryName(dllPath);
 
-            if (pluginDir == null) return;
+            if (pluginDir == null)
+            {
+                return;
+            }
 
             var localizer = new PluginLocalizer(pluginDir);
             var configurator = new PluginConfigurator(pluginDir);
@@ -249,8 +296,11 @@ public class PluginService : IPluginService,
     private void PerformFileSynchronization()
     {
         if (Directory.Exists(PathHelper.PluginsDirectory))
+        {
             foreach (var dir in Directory.GetDirectories(PathHelper.PluginsDirectory))
+            {
                 if (File.Exists(Path.Combine(dir, ".delete")))
+                {
                     try
                     {
                         ForceDeleteDirectory(dir);
@@ -260,13 +310,18 @@ public class PluginService : IPluginService,
                     {
                         _logger.LogError(ex, "Failed to delete plugin directory {Dir}", dir);
                     }
+                }
+            }
+        }
 
         if (Directory.Exists(PathHelper.PendingPluginsDirectory))
+        {
             foreach (var pendingDir in Directory.GetDirectories(PathHelper.PendingPluginsDirectory))
             {
                 var folderName = Path.GetFileName(pendingDir);
 
                 if (folderName.StartsWith('.'))
+                {
                     try
                     {
                         ForceDeleteDirectory(pendingDir);
@@ -277,6 +332,7 @@ public class PluginService : IPluginService,
                         _logger.LogError(ex, "Failed to clean up staging directory {Dir}", pendingDir);
                     }
                     continue;
+                }
 
                 var targetDir = Path.Combine(PathHelper.PluginsDirectory, folderName);
 
@@ -292,6 +348,7 @@ public class PluginService : IPluginService,
                     _logger.LogError(ex, "Failed to move plugin from {Src} to {Dst}", pendingDir, targetDir);
                 }
             }
+        }
         // (可选) 清理空的 Pending 根目录，保持整洁
         // try { Directory.Delete(PathHelper.PendingPluginsDirectory); } catch { }
     }
@@ -307,7 +364,10 @@ public class PluginService : IPluginService,
             var type = assembly.GetExportedTypes()
                 .FirstOrDefault(t => typeof(IPlugin).IsAssignableFrom(t) && !t.IsAbstract);
 
-            if (type == null) return null;
+            if (type == null)
+            {
+                return null;
+            }
 
             return (IPlugin?)Activator.CreateInstance(type);
         }
@@ -327,7 +387,10 @@ public class PluginService : IPluginService,
 
     private void ForceDeleteDirectory(string path)
     {
-        if (!Directory.Exists(path)) return;
+        if (!Directory.Exists(path))
+        {
+            return;
+        }
 
         var dir = new DirectoryInfo(path);
         foreach (var info in dir.GetFileSystemInfos("*", SearchOption.AllDirectories))

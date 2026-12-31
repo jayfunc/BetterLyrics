@@ -29,7 +29,10 @@ public sealed class LyricsOffsetServiceTests
     public void Cleanup()
     {
         _database.Dispose();
-        if (Directory.Exists(_directory)) Directory.Delete(_directory, recursive: true);
+        if (Directory.Exists(_directory))
+        {
+            Directory.Delete(_directory, recursive: true);
+        }
     }
 
     [TestMethod]

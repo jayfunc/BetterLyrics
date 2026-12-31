@@ -13,7 +13,10 @@ public static class DisposableObjectExtension
              TIM C: This hacky code is because MSFT does not provide a standard way to interrogate if an object is disposed or not.
                 I wrote this based upon streams, but it should work for many other types of MSFT objects (maybe).
             */
-            if (obj == null) return true;
+            if (obj == null)
+            {
+                return true;
+            }
 
             var objType = obj.GetType();
             //var foo = new System.IO.BufferedStream();
@@ -22,16 +25,25 @@ public static class DisposableObjectExtension
             var isDisposedField = objType.GetField("_disposed", BindingFlags.NonPublic | BindingFlags.Instance) ??
                                   objType.GetField("disposed", BindingFlags.NonPublic | BindingFlags.Instance);
 
-            if (isDisposedField != null) return Convert.ToBoolean(isDisposedField.GetValue(obj));
+            if (isDisposedField != null)
+            {
+                return Convert.ToBoolean(isDisposedField.GetValue(obj));
+            }
 
             isDisposedField = objType.GetField("_isOpen", BindingFlags.NonPublic | BindingFlags.Instance);
 
-            if (isDisposedField != null) return !Convert.ToBoolean(isDisposedField.GetValue(obj));
+            if (isDisposedField != null)
+            {
+                return !Convert.ToBoolean(isDisposedField.GetValue(obj));
+            }
 
             // Windows.Graphics.Imaging.SoftwareBitmap
             isDisposedField = objType.GetField("_objRef_global__System_IDisposable",
                 BindingFlags.NonPublic | BindingFlags.Instance);
-            if (isDisposedField != null) return !Convert.ToBoolean(isDisposedField.GetValue(obj));
+            if (isDisposedField != null)
+            {
+                return !Convert.ToBoolean(isDisposedField.GetValue(obj));
+            }
 
             // System.IO.FileStream
             var strategyField = objType.GetField("_strategy", BindingFlags.NonPublic | BindingFlags.Instance);
@@ -40,11 +52,17 @@ public static class DisposableObjectExtension
                 var strategy = strategyField.GetValue(obj);
                 var isClosedField = strategy.GetType()
                     .GetProperty("IsClosed", BindingFlags.NonPublic | BindingFlags.Instance);
-                if (isClosedField != null) return Convert.ToBoolean(isClosedField.GetValue(strategy));
+                if (isClosedField != null)
+                {
+                    return Convert.ToBoolean(isClosedField.GetValue(strategy));
+                }
             }
 
             // other streams that use this pattern to determine if they are disposed
-            if (obj is Stream stream) return !stream.CanRead && !stream.CanWrite;
+            if (obj is Stream stream)
+            {
+                return !stream.CanRead && !stream.CanWrite;
+            }
 
             return false;
         }

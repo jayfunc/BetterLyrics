@@ -63,7 +63,11 @@ public class WindowManagerProvider : IWindowManagerProvider
             }
 
             var status = nowPlayingWindow.LyricsWindowStatus;
-            if (reason.HasFlag(LyricsWindowHideReason.UserHidden)) status.IsUserHidden = true;
+            if (reason.HasFlag(LyricsWindowHideReason.UserHidden))
+            {
+                status.IsUserHidden = true;
+            }
+
             status.HideReasons = reason;
             status.WindowState = LyricsWindowState.Hidden;
         }
@@ -137,7 +141,11 @@ public class WindowManagerProvider : IWindowManagerProvider
             // transition may update the user-hidden override.
             if (status.WindowState != LyricsWindowState.Closed)
             {
-                if (!status.IsClosingProgrammatically) status.IsUserHidden = true;
+                if (!status.IsClosingProgrammatically)
+                {
+                    status.IsUserHidden = true;
+                }
+
                 status.WindowState = LyricsWindowState.Closed;
                 status.HideReasons = LyricsWindowHideReason.None;
             }
@@ -251,7 +259,10 @@ public class WindowManagerProvider : IWindowManagerProvider
             return frameworkElement.XamlRoot.ContentIslandEnvironment.AppWindowId.GetWindowHandle();
         }
 
-        if (obj is Window window) return WindowNative.GetWindowHandle(window);
+        if (obj is Window window)
+        {
+            return WindowNative.GetWindowHandle(window);
+        }
 
         return null;
     }
@@ -268,12 +279,22 @@ public class WindowManagerProvider : IWindowManagerProvider
 
     public bool IsWindowFocused(object? obj)
     {
-        if (obj == null) return false;
+        if (obj == null)
+        {
+            return false;
+        }
+
         var hwnd = GetWindowHandle(obj);
-        if (!hwnd.HasValue) return false;
+        if (!hwnd.HasValue)
+        {
+            return false;
+        }
 
         var foregroundHwnd = User32.GetForegroundWindow();
-        if (foregroundHwnd.IsNull || foregroundHwnd == HWND.NULL) return false;
+        if (foregroundHwnd.IsNull || foregroundHwnd == HWND.NULL)
+        {
+            return false;
+        }
 
         var rootHwnd = User32.GetAncestor(foregroundHwnd, User32.GetAncestorFlag.GA_ROOT);
         var rootOwnerHwnd = User32.GetAncestor(foregroundHwnd, User32.GetAncestorFlag.GA_ROOTOWNER);
@@ -309,7 +330,10 @@ public class WindowManagerProvider : IWindowManagerProvider
         {
             if (typeof(T) == typeof(NowPlayingWindow))
             {
-                if (status == null) throw new NullReferenceException(nameof(status));
+                if (status == null)
+                {
+                    throw new NullReferenceException(nameof(status));
+                }
 
                 window = new NowPlayingWindow(status);
             }
@@ -460,7 +484,10 @@ public class WindowManagerProvider : IWindowManagerProvider
 
     public void SetIsAppBar(object obj, bool enable)
     {
-        if (obj == null) return;
+        if (obj == null)
+        {
+            return;
+        }
 
         var hwnd = WindowNative.GetWindowHandle(obj);
 
@@ -558,7 +585,10 @@ public class WindowManagerProvider : IWindowManagerProvider
 
         var window = (Window)obj;
 
-        if (window.AppWindow == null) return;
+        if (window.AppWindow == null)
+        {
+            return;
+        }
 
         window.AppWindow.IsShownInSwitchers = enable;
     }
@@ -570,11 +600,17 @@ public class WindowManagerProvider : IWindowManagerProvider
             throw new ArgumentException($"Expected a {nameof(Window)} instance, but received {obj?.GetType().Name ?? "null"}.", nameof(obj));
         }
 
-        if (obj == null) return;
+        if (obj == null)
+        {
+            return;
+        }
 
         var window = (Window)obj;
 
-        if (window.AppWindow == null) return;
+        if (window.AppWindow == null)
+        {
+            return;
+        }
 
         window.AppWindow.Move(new PointInt32((int)rect.X, (int)rect.Y));
         window.AppWindow.Resize(new SizeInt32((int)rect.Width, (int)rect.Height));
@@ -652,7 +688,10 @@ public class WindowManagerProvider : IWindowManagerProvider
     /// <param name="status"></param>
     private static void RegisterAppBar(IntPtr hwnd, LyricsWindowStatus status)
     {
-        if (_activeAppBars.Contains(hwnd)) return;
+        if (_activeAppBars.Contains(hwnd))
+        {
+            return;
+        }
 
         var uEdge = status.DockPlacement == DockPlacement.Top ? Shell32.ABE.ABE_TOP : Shell32.ABE.ABE_BOTTOM;
 
@@ -677,7 +716,10 @@ public class WindowManagerProvider : IWindowManagerProvider
         };
 
         var result = Shell32.SHAppBarMessage(Shell32.ABM.ABM_NEW, ref abd);
-        if (result != IntPtr.Zero) Debug.WriteLine("AppBar has been registered successfully.");
+        if (result != IntPtr.Zero)
+        {
+            Debug.WriteLine("AppBar has been registered successfully.");
+        }
 
         Shell32.SHAppBarMessage(Shell32.ABM.ABM_QUERYPOS, ref abd);
         Shell32.SHAppBarMessage(Shell32.ABM.ABM_SETPOS, ref abd);
@@ -692,7 +734,9 @@ public class WindowManagerProvider : IWindowManagerProvider
     private static void UnregisterAppBar(IntPtr hwnd)
     {
         if (!_activeAppBars.Contains(hwnd))
+        {
             return;
+        }
 
         Shell32.APPBARDATA abd = new()
         {
@@ -720,7 +764,10 @@ public class WindowManagerProvider : IWindowManagerProvider
     private static void RestoreWindowIfMinimized(Window window)
     {
         var hwnd = WindowNative.GetWindowHandle(window);
-        if (!User32.IsIconic(hwnd)) return;
+        if (!User32.IsIconic(hwnd))
+        {
+            return;
+        }
 
         if (window.AppWindow?.Presenter is OverlappedPresenter presenter)
         {

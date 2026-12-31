@@ -94,7 +94,11 @@ public partial class GlobalShortcutProvider : IGlobalShortcutProvider, IDisposab
                 }
             }
         }
-        if (key == VirtualKey.None) return false;
+        if (key == VirtualKey.None)
+        {
+            return false;
+        }
+
         var success = User32.RegisterHotKey(_handle, id, modifiers, (uint)key);
         if (success)
         {
@@ -109,7 +113,11 @@ public partial class GlobalShortcutProvider : IGlobalShortcutProvider, IDisposab
     }
     public void UnregisterHotKey(int id)
     {
-        if (_handle.IsNull || _handle == HWND.NULL) return;
+        if (_handle.IsNull || _handle == HWND.NULL)
+        {
+            return;
+        }
+
         User32.UnregisterHotKey(_handle, id);
         lock (_lock)
         {

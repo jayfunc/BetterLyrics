@@ -114,10 +114,16 @@ public sealed partial class SourcePieChartControl : UserControl
         double width = ChartContainer.ActualWidth;
         double height = ChartContainer.ActualHeight;
 
-        if (width <= 0 || height <= 0) return;
+        if (width <= 0 || height <= 0)
+        {
+            return;
+        }
 
         double radius = Math.Min(width, height) / 2.0 - 10; // 10px padding
-        if (radius <= 0) return;
+        if (radius <= 0)
+        {
+            return;
+        }
 
         ChartCanvas.Width = radius * 2;
         ChartCanvas.Height = radius * 2;
@@ -141,7 +147,10 @@ public sealed partial class SourcePieChartControl : UserControl
         for (int i = 0; i < items.Count; i++)
         {
             var item = items[i];
-            if (item.Percentage <= 0) continue;
+            if (item.Percentage <= 0)
+            {
+                continue;
+            }
 
             double sweepAngle = item.Percentage * 360;
 
@@ -250,7 +259,10 @@ public sealed partial class SourcePieChartControl : UserControl
                     _hoverTimer.Stop();
                     foreach (var child in ChartCanvas.Children)
                     {
-                        if (child is UIElement ui) AnimateOpacity(ui, ui == path ? 1.0 : 0.3);
+                        if (child is UIElement ui)
+                        {
+                            AnimateOpacity(ui, ui == path ? 1.0 : 0.3);
+                        }
                     }
                 };
                 path.PointerExited += (s, ev) =>

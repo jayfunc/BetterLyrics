@@ -9,12 +9,10 @@ using BetterLyrics.Core.Helpers.MediaFieldCorrection;
 using BetterLyrics.Core.Interfaces.Providers;
 using BetterLyrics.Core.Interfaces.Services;
 using BetterLyrics.Core.Messages.AppSettings;
-using BetterLyrics.Core.Messages.LyricsWindow;
 using BetterLyrics.Core.Messages.MediaLibrary;
 using BetterLyrics.Core.Messages.Playback;
 using BetterLyrics.Core.Models;
 using BetterLyrics.Core.Models.Lyrics;
-using BetterLyrics.Core.Models.Memory;
 using BetterLyrics.Core.Models.Settings;
 using BetterLyrics.Core.Serialization;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -210,14 +208,21 @@ public abstract partial class GsmtcServiceBase : ObservableObject, IGsmtcService
 
     private void MonitorProvider_DisplayStatusChanged(object? sender, bool isDisplayOn)
     {
-        if (!isDisplayOn) return;
+        if (!isDisplayOn)
+        {
+            return;
+        }
 
         _ = RefreshCurrentSessionAfterDisplayResumeAsync();
     }
 
     private async Task RefreshCurrentSessionAfterDisplayResumeAsync()
     {
-        if (_isRefreshingAfterDisplayResume) return;
+        if (_isRefreshingAfterDisplayResume)
+        {
+            return;
+        }
+
         _isRefreshingAfterDisplayResume = true;
 
         try
@@ -226,13 +231,19 @@ public abstract partial class GsmtcServiceBase : ObservableObject, IGsmtcService
             OnDesiredSessionChanged(MediaPropsUpdateTrigger.DisplayResumed);
 
             var mediaSession = _currentDesiredSession;
-            if (mediaSession == null) return;
+            if (mediaSession == null)
+            {
+                return;
+            }
 
             await mediaSession.TryRefreshPlaybackStateAsync();
             await mediaSession.TryRefreshMediaPropsAsync();
             await mediaSession.TryRefreshTimelinePropsAsync();
 
-            if (!IsCurrentDesiredSession(mediaSession)) return;
+            if (!IsCurrentDesiredSession(mediaSession))
+            {
+                return;
+            }
 
             var plan = EvaluateMediaUpdate(mediaSession);
             if (plan.Kind != MediaUpdateKind.NoChange)
@@ -270,7 +281,10 @@ public abstract partial class GsmtcServiceBase : ObservableObject, IGsmtcService
 
         _appUIThreadProvider.Execute(() =>
         {
-            if (!IsCurrentDesiredSession(mediaSession)) return;
+            if (!IsCurrentDesiredSession(mediaSession))
+            {
+                return;
+            }
 
             if (CurrentSongInfo != SongInfoExtensions.Placeholder)
             {
@@ -341,7 +355,9 @@ public abstract partial class GsmtcServiceBase : ObservableObject, IGsmtcService
     public async Task ChangeLyricsLineAsync(int index)
     {
         if (CurrentLyricsData?.LyricsLines?.ElementAtOrDefault(index)?.StartMs is int startMs)
+        {
             await ChangePositionAsync(startMs / 1000.0);
+        }
     }
 
     public void Receive(TranslationSettingsChangedMessage message)
@@ -417,7 +433,10 @@ public abstract partial class GsmtcServiceBase : ObservableObject, IGsmtcService
                 // 字段纠正规则变化后需要重新纠正当前歌曲（歌名/歌手/专辑都会变）
                 var changedProvider = _settingsService.AppSettings.MediaSourceProvidersInfo
                     .ElementAtOrDefault(e.CollectionIndex);
-                if (changedProvider == null || changedProvider.Provider != _currentDesiredSession?.SessionId) break;
+                if (changedProvider == null || changedProvider.Provider != _currentDesiredSession?.SessionId)
+                {
+                    break;
+                }
 
                 _ = _onFieldCorrectionChangedDebouncer.RunAsync(
                     () =>
@@ -431,7 +450,10 @@ public abstract partial class GsmtcServiceBase : ObservableObject, IGsmtcService
                 // 内存读取器配置不属于媒体属性快照，无法依赖差异对账生效，这里直接应用
                 var memoryProvider = _settingsService.AppSettings.MediaSourceProvidersInfo
                     .ElementAtOrDefault(e.CollectionIndex);
-                if (memoryProvider == null || memoryProvider.Provider != _currentDesiredSession?.SessionId) break;
+                if (memoryProvider == null || memoryProvider.Provider != _currentDesiredSession?.SessionId)
+                {
+                    break;
+                }
 
                 OnMediaPropertiesRefreshing(memoryProvider);
                 break;
@@ -516,7 +538,10 @@ public abstract partial class GsmtcServiceBase : ObservableObject, IGsmtcService
     {
         _appUIThreadProvider.Execute(() =>
         {
-            if (!IsCurrentDesiredSession(mediaSession)) return;
+            if (!IsCurrentDesiredSession(mediaSession))
+            {
+                return;
+            }
 
             mediaSession?.TryRefreshTimelinePropsAsync();
 
@@ -547,7 +572,10 @@ public abstract partial class GsmtcServiceBase : ObservableObject, IGsmtcService
 
     private void RefreshPlaybackStartedAt()
     {
-        if (CurrentSongInfo == SongInfoExtensions.Placeholder) return;
+        if (CurrentSongInfo == SongInfoExtensions.Placeholder)
+        {
+            return;
+        }
 
         var startedAt = DateTime.Now.ToBinary();
         CurrentSongInfo.StartedAt = startedAt;
@@ -582,7 +610,10 @@ public abstract partial class GsmtcServiceBase : ObservableObject, IGsmtcService
 
         OnDesiredSessionChanged(MediaPropsUpdateTrigger.PlaybackStateChanged);
 
-        if (!IsCurrentDesiredSession(mediaSession)) return;
+        if (!IsCurrentDesiredSession(mediaSession))
+        {
+            return;
+        }
 
         var isPlaying = mediaSession?.PlaybackStatus switch
         {
@@ -611,7 +642,10 @@ public abstract partial class GsmtcServiceBase : ObservableObject, IGsmtcService
 
     private void MediaManager_OnAnySessionOpened(IMediaSessionProvider? mediaSession)
     {
-        if (mediaSession == null) return;
+        if (mediaSession == null)
+        {
+            return;
+        }
 
         var id = mediaSession.SessionId;
 
@@ -632,12 +666,18 @@ public abstract partial class GsmtcServiceBase : ObservableObject, IGsmtcService
         try
         {
             // 避免其他播放源的媒体信息变化影响当前播放源
-            if (!IsCurrentDesiredSession(mediaSession)) return;
+            if (!IsCurrentDesiredSession(mediaSession))
+            {
+                return;
+            }
 
             if (mediaSession != null)
             {
                 await mediaSession.TryRefreshMediaPropsAsync();
-                if (!IsCurrentDesiredSession(mediaSession)) return;
+                if (!IsCurrentDesiredSession(mediaSession))
+                {
+                    return;
+                }
             }
 
             var plan = EvaluateMediaUpdate(mediaSession);
@@ -653,7 +693,11 @@ public abstract partial class GsmtcServiceBase : ObservableObject, IGsmtcService
             {
                 _appUIThreadProvider.Execute(() =>
                 {
-                    if (!IsCurrentDesiredSession(mediaSession)) return;
+                    if (!IsCurrentDesiredSession(mediaSession))
+                    {
+                        return;
+                    }
+
                     CurrentLyricsDataArr = null;
                     CurrentLyricsData = LyricsData.GetLoadingPlaceholder(showStatus: false);
                 });
@@ -738,14 +782,20 @@ public abstract partial class GsmtcServiceBase : ObservableObject, IGsmtcService
     {
         try
         {
-            if (!IsCurrentDesiredSession(mediaSession)) return;
+            if (!IsCurrentDesiredSession(mediaSession))
+            {
+                return;
+            }
 
             if (mediaSession != null)
             {
                 // 暂停状态下切歌通常不会产生时间轴变化事件，EndTime 会停留在上一首；
                 // 时长取自 EndTime，这里主动刷新一次，避免时长为上一首的数值。
                 await mediaSession.TryRefreshTimelinePropsAsync();
-                if (!IsCurrentDesiredSession(mediaSession)) return;
+                if (!IsCurrentDesiredSession(mediaSession))
+                {
+                    return;
+                }
             }
 
             var providerInfo = GetCurrentDesiredMediaSourceProviderInfo();
@@ -794,7 +844,10 @@ public abstract partial class GsmtcServiceBase : ObservableObject, IGsmtcService
 
             _appUIThreadProvider.Execute(() =>
             {
-                if (!IsCurrentDesiredSession(mediaSession)) return;
+                if (!IsCurrentDesiredSession(mediaSession))
+                {
+                    return;
+                }
 
                 _appliedMediaSnapshot = mediaSession == null ? null : snapshot;
                 _appliedMediaKey = mediaSession == null
@@ -947,10 +1000,25 @@ public abstract partial class GsmtcServiceBase : ObservableObject, IGsmtcService
                     }
 
                     CurrentMediaSourceProviderInfo = providerInfo;
-                    if (plan.UpdatePresence) OnPresenceUpdateRequested();
-                    if (plan.UpdateNowPlaying) OnSongInfoApplied();
-                    if (plan.UpdateLyrics) UpdateLyrics();
-                    if (plan.UpdateAlbumArt) UpdateAlbumArt();
+                    if (plan.UpdatePresence)
+                    {
+                        OnPresenceUpdateRequested();
+                    }
+
+                    if (plan.UpdateNowPlaying)
+                    {
+                        OnSongInfoApplied();
+                    }
+
+                    if (plan.UpdateLyrics)
+                    {
+                        UpdateLyrics();
+                    }
+
+                    if (plan.UpdateAlbumArt)
+                    {
+                        UpdateAlbumArt();
+                    }
                 }
 
                 _logger.LogInformation(
@@ -1006,12 +1074,22 @@ public abstract partial class GsmtcServiceBase : ObservableObject, IGsmtcService
 
     private void UpdatePlaybackDuration(double durationMs, bool notifyPresence = false)
     {
-        if (CurrentSongInfo == SongInfoExtensions.Placeholder || durationMs <= 0) return;
-        if (CurrentSongInfo.DurationMs == durationMs) return;
+        if (CurrentSongInfo == SongInfoExtensions.Placeholder || durationMs <= 0)
+        {
+            return;
+        }
+
+        if (CurrentSongInfo.DurationMs == durationMs)
+        {
+            return;
+        }
 
         CurrentSongInfo.DurationMs = durationMs;
         UpdateTargetScrobbledDuration();
-        if (notifyPresence) OnPresenceUpdateRequested();
+        if (notifyPresence)
+        {
+            OnPresenceUpdateRequested();
+        }
     }
 
     private void ApplyExternalAlbumArt(byte[]? bytes)
@@ -1053,7 +1131,10 @@ public abstract partial class GsmtcServiceBase : ObservableObject, IGsmtcService
 
     private void StartLXMusicSSE()
     {
-        if (_lxMusicSse != null) return;
+        if (_lxMusicSse != null)
+        {
+            return;
+        }
 
         try
         {

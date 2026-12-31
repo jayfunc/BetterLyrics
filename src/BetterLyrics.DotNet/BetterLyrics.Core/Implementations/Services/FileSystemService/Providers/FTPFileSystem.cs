@@ -40,7 +40,11 @@ public class FTPFileSystem : IUnifiedFileSystem
 
     public async Task<bool> ConnectAsync()
     {
-        if (_client.IsConnected) return true;
+        if (_client.IsConnected)
+        {
+            return true;
+        }
+
         await _client.AutoConnect(); // AutoConnect 会自动尝试 FTP/FTPS
         return _client.IsConnected;
     }
@@ -65,29 +69,44 @@ public class FTPFileSystem : IUnifiedFileSystem
         }
 
         targetServerPath = WebUtility.UrlDecode(targetServerPath).Replace("\\", "/");
-        if (string.IsNullOrEmpty(targetServerPath)) targetServerPath = "/";
+        if (string.IsNullOrEmpty(targetServerPath))
+        {
+            targetServerPath = "/";
+        }
 
         try
         {
             var items = await _client.GetListing(targetServerPath, FtpListOption.Auto);
 
             var baseUriSchema = $"{parentUri.Scheme}://{parentUri.Host}";
-            if (parentUri.Port > 0) baseUriSchema += $":{parentUri.Port}";
+            if (parentUri.Port > 0)
+            {
+                baseUriSchema += $":{parentUri.Port}";
+            }
 
             foreach (var item in items)
             {
                 // 跳过 . 和 .. 
-                if (item.Name == "." || item.Name == "..") continue;
+                if (item.Name == "." || item.Name == "..")
+                {
+                    continue;
+                }
 
                 // 只处理文件和文件夹
-                if (item.Type != FtpObjectType.File && item.Type != FtpObjectType.Directory) continue;
+                if (item.Type != FtpObjectType.File && item.Type != FtpObjectType.Directory)
+                {
+                    continue;
+                }
 
                 // 只处理特定后缀文件
                 if (item.Type == FtpObjectType.File)
                 {
                     var extension = Path.GetExtension(item.Name).ToLower();
                     if (string.IsNullOrEmpty(extension) ||
-                        !FileHelper.AllSupportedExtensions.Contains(extension)) continue;
+                        !FileHelper.AllSupportedExtensions.Contains(extension))
+                    {
+                        continue;
+                    }
                 }
 
                 var builder = new UriBuilder(baseUriSchema)
@@ -124,7 +143,10 @@ public class FTPFileSystem : IUnifiedFileSystem
 
     public async Task<Stream?> OpenReadAsync(FilesIndexItem file)
     {
-        if (file == null) return null;
+        if (file == null)
+        {
+            return null;
+        }
 
         try
         {
@@ -147,7 +169,10 @@ public class FTPFileSystem : IUnifiedFileSystem
 
     public async Task DisconnectAsync()
     {
-        if (_client.IsConnected) await _client.Disconnect();
+        if (_client.IsConnected)
+        {
+            await _client.Disconnect();
+        }
     }
 
     public void Dispose()

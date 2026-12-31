@@ -60,13 +60,18 @@ public static class SettingsIO
     private static bool TryReadFile<T>(string path, JsonTypeInfo<T> jsonTypeInfo, out T result) where T : new()
     {
         result = new T();
-        if (!File.Exists(path)) return false;
+        if (!File.Exists(path))
+        {
+            return false;
+        }
 
         try
         {
             var json = File.ReadAllText(path);
             if (string.IsNullOrWhiteSpace(json) || json.StartsWith('\0'))
+            {
                 return false;
+            }
 
             var data = JsonSerializer.Deserialize(json, jsonTypeInfo);
             if (data != null)

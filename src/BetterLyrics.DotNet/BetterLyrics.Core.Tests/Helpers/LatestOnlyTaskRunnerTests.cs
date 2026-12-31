@@ -29,7 +29,11 @@ public sealed class LatestOnlyTaskRunnerTests
         await runner.RunAsync(_ =>
         {
             attempts++;
-            if (attempts < 3) throw new InvalidOperationException("not yet");
+            if (attempts < 3)
+            {
+                throw new InvalidOperationException("not yet");
+            }
+
             return Task.CompletedTask;
         }, maxRetries: 3, delayMilliseconds: 1);
 

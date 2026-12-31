@@ -12,18 +12,41 @@ public class LyricsConverter
     public static string? Convert(LyricsData? lyricsData, string? title, string? artist, string? album,
         double? duration, LyricsSaveConfig lyricsSaveConfig, LyricsFormat lyricsFormat, string? source = null)
     {
-        if (lyricsData == null) return null;
+        if (lyricsData == null)
+        {
+            return null;
+        }
 
         StringBuilder stringBuilder = new();
 
         if (lyricsFormat == LyricsFormat.Lrc)
         {
             // 构建元数据
-            if (title != null) stringBuilder.AppendLine($"[ti:{title}]");
-            if (artist != null) stringBuilder.AppendLine($"[ar:{artist}]");
-            if (album != null) stringBuilder.AppendLine($"[al:{album}]");
-            if (duration != null) stringBuilder.AppendLine($"[length:{FormatToMetadataTimestamp(duration.Value)}]");
-            if (!string.IsNullOrWhiteSpace(source)) stringBuilder.AppendLine($"[source:{source}]");
+            if (title != null)
+            {
+                stringBuilder.AppendLine($"[ti:{title}]");
+            }
+
+            if (artist != null)
+            {
+                stringBuilder.AppendLine($"[ar:{artist}]");
+            }
+
+            if (album != null)
+            {
+                stringBuilder.AppendLine($"[al:{album}]");
+            }
+
+            if (duration != null)
+            {
+                stringBuilder.AppendLine($"[length:{FormatToMetadataTimestamp(duration.Value)}]");
+            }
+
+            if (!string.IsNullOrWhiteSpace(source))
+            {
+                stringBuilder.AppendLine($"[source:{source}]");
+            }
+
             stringBuilder.AppendLine($"[re:{App.AppName}]");
             stringBuilder.AppendLine($"[ve:{MetadataHelper.AppVersion}]");
             stringBuilder.AppendLine($"[#:{Link.BetterLyricsGitHub}]");
@@ -47,7 +70,9 @@ public class LyricsConverter
 
                     var lastSyllable = line.PrimarySyllables[^1];
                     if (lastSyllable.EndMs > lastSyllable.StartMs && lastSyllable.Text.Trim().Length > 0)
+                    {
                         stringBuilder.Append(FormatToSyllableTimestamp(lastSyllable.EndMs));
+                    }
                 }
                 else
                 {
@@ -61,9 +86,14 @@ public class LyricsConverter
                     if (!string.IsNullOrWhiteSpace(translation))
                     {
                         if (lyricsSaveConfig.InOneLine)
+                        {
                             stringBuilder.Append(" / ");
+                        }
                         else
+                        {
                             stringBuilder.AppendLine();
+                        }
+
                         stringBuilder.Append(lineTimestamp);
                         stringBuilder.Append(translation);
                     }
@@ -76,9 +106,14 @@ public class LyricsConverter
                     if (!string.IsNullOrWhiteSpace(transliteration))
                     {
                         if (lyricsSaveConfig.InOneLine)
+                        {
                             stringBuilder.Append(" / ");
+                        }
                         else
+                        {
                             stringBuilder.AppendLine();
+                        }
+
                         stringBuilder.Append(lineTimestamp);
                         stringBuilder.Append(transliteration);
                     }
@@ -111,11 +146,15 @@ public class LyricsConverter
             stringBuilder.AppendLine(
                 $"      <betterlyrics:meta key=\"version\" value=\"{MetadataHelper.AppVersion}\" />");
             if (!string.IsNullOrWhiteSpace(source))
+            {
                 stringBuilder.AppendLine($"      <betterlyrics:meta key=\"source\" value=\"{WebUtility.HtmlEncode(source)}\" />");
+            }
 
             // 规范 4.1：使用 ttm:title 定义歌曲名
             if (!string.IsNullOrWhiteSpace(title))
+            {
                 stringBuilder.AppendLine($"      <ttm:title>{WebUtility.HtmlEncode(title)}</ttm:title>");
+            }
 
             // 规范 4.1：使用 ttm:agent 定义演唱者
             var safeArtist = WebUtility.HtmlEncode(artist ?? "Unknown Artist");
@@ -125,9 +164,14 @@ public class LyricsConverter
 
             // 规范 4.2：使用 amll:meta 定义歌曲核心信息（为符合规范，不再重复写入 amll:meta 的 musicName）
             if (!string.IsNullOrWhiteSpace(artist))
+            {
                 stringBuilder.AppendLine($"      <amll:meta key=\"artists\" value=\"{safeArtist}\" />");
+            }
+
             if (!string.IsNullOrWhiteSpace(album))
+            {
                 stringBuilder.AppendLine($"      <amll:meta key=\"album\" value=\"{WebUtility.HtmlEncode(album)}\" />");
+            }
 
             stringBuilder.AppendLine("    </metadata>");
             stringBuilder.AppendLine("  </head>");
@@ -153,6 +197,7 @@ public class LyricsConverter
                 // 构建原文
                 if (lyricsSaveConfig.InSyllablesFormat && line.PrimarySyllables != null &&
                     line.PrimarySyllables.Count > 0)
+                {
                     foreach (var syllable in line.PrimarySyllables)
                     {
                         // 逐字歌词 span 必须带 begin 和 end
@@ -163,17 +208,24 @@ public class LyricsConverter
                         stringBuilder.Append(
                             $"<span begin=\"{sylBegin}\" end=\"{sylEnd}\">{WebUtility.HtmlEncode(syllable.Text)}</span>");
                     }
+                }
                 else
+                {
                     stringBuilder.Append(WebUtility.HtmlEncode(line.PrimaryText));
+                }
 
                 // 规范 7.3：辅助歌词（内嵌翻译与罗马音）使用带有 ttm:role 的 span 标签，不再使用 <br/> 或 / 拼接
                 if (lyricsSaveConfig.IncludeTranslation && !string.IsNullOrWhiteSpace(line.SecondaryText))
+                {
                     stringBuilder.Append(
                         $"<span ttm:role=\"x-translation\">{WebUtility.HtmlEncode(line.SecondaryText)}</span>");
+                }
 
                 if (lyricsSaveConfig.IncludeTransliteration && !string.IsNullOrWhiteSpace(line.TertiaryText))
+                {
                     stringBuilder.Append(
                         $"<span ttm:role=\"x-roman\">{WebUtility.HtmlEncode(line.TertiaryText)}</span>");
+                }
 
                 stringBuilder.AppendLine("</p>");
                 lineIndex++;

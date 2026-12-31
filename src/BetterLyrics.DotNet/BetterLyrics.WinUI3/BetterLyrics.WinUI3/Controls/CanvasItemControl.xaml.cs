@@ -66,7 +66,10 @@ public sealed partial class CanvasItemControl : UserControl
     private void UpdateSelectionVisuals()
     {
         var accentColor = Colors.DodgerBlue;
-        if (Resources.TryGetValue("SystemAccentColor", out var resColor) && resColor is Color c) accentColor = c;
+        if (Resources.TryGetValue("SystemAccentColor", out var resColor) && resColor is Color c)
+        {
+            accentColor = c;
+        }
 
         var highlightBrush = new SolidColorBrush(accentColor);
         var defaultBorderBrush = BrushHelper.GetThemeBrush(this, "CardStrokeColorDefaultBrush");

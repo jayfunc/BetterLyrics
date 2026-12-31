@@ -24,7 +24,10 @@ public partial class EnumToIntConverter : IValueConverter
         {
             var values = Enum.GetValues(targetType);
 
-            if (index >= 0 && index < values.Length) return values.GetValue(index);
+            if (index >= 0 && index < values.Length)
+            {
+                return values.GetValue(index);
+            }
         }
 
         return Enum.GetValues(targetType).GetValue(0);

@@ -119,15 +119,23 @@ public static class PathHelper
     {
         var folder = GetSaveFolder(kind);
 
-        if (!extension.StartsWith('.')) extension = "." + extension;
+        if (!extension.StartsWith('.'))
+        {
+            extension = "." + extension;
+        }
 
         var name = FileHelper.SanitizeFileName(
             string.IsNullOrWhiteSpace(baseName) ? App.AppName : baseName).Trim();
-        if (name.Length == 0) name = App.AppName;
+        if (name.Length == 0)
+        {
+            name = App.AppName;
+        }
 
         var candidate = Path.Combine(folder, name + extension);
         for (var i = 2; File.Exists(candidate); i++)
+        {
             candidate = Path.Combine(folder, $"{name} ({i}){extension}");
+        }
 
         return candidate;
     }

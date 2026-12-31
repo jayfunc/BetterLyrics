@@ -38,11 +38,18 @@ public partial class MusicGalleryPageViewModel
                     .Where(x => !string.IsNullOrWhiteSpace(x))
                     .Select(x =>
                     {
-                        if (sourceDict.TryGetValue(x, out var directFound)) return new PlayQueueItem(directFound);
+                        if (sourceDict.TryGetValue(x, out var directFound))
+                        {
+                            return new PlayQueueItem(directFound);
+                        }
+
                         try
                         {
                             var encodedUri = new Uri(x).AbsoluteUri;
-                            if (sourceDict.TryGetValue(encodedUri, out var found)) return new PlayQueueItem(found);
+                            if (sourceDict.TryGetValue(encodedUri, out var found))
+                            {
+                                return new PlayQueueItem(found);
+                            }
                         }
                         catch { }
                         return null;
@@ -236,13 +243,23 @@ public partial class MusicGalleryPageViewModel
         var roots = FolderTreeBuilder.Build(_allTracks, AppSettings.LocalMediaFolders.ToList());
 
         FolderRoots.Clear();
-        foreach (var r in roots) FolderRoots.Add(r);
+        foreach (var r in roots)
+        {
+            FolderRoots.Add(r);
+        }
     }
 
     public void SelectFolder(FolderNode? folder)
     {
-        if (folder == null) return;
-        if (_allTracks == null) return;
+        if (folder == null)
+        {
+            return;
+        }
+
+        if (_allTracks == null)
+        {
+            return;
+        }
 
         CurrentView = MusicLibraryViewType.Songs;
         _m3uEntries = null;
@@ -250,16 +267,26 @@ public partial class MusicGalleryPageViewModel
         IsPlaylistOrderMode = false;
 
         var baseUri = folder.FolderPath;
-        if (!baseUri.EndsWith("/")) baseUri += "/";
+        if (!baseUri.EndsWith("/"))
+        {
+            baseUri += "/";
+        }
+
         var decodedBaseUri = WebUtility.UrlDecode(baseUri);
 
         _middleTracks = _allTracks.Where(track =>
         {
-            if (track.MediaFolderId != folder.MediaFolderId) return false;
+            if (track.MediaFolderId != folder.MediaFolderId)
+            {
+                return false;
+            }
 
             var decodedTrackUri = WebUtility.UrlDecode(track.Uri);
 
-            if (!decodedTrackUri.StartsWith(decodedBaseUri, StringComparison.OrdinalIgnoreCase)) return false;
+            if (!decodedTrackUri.StartsWith(decodedBaseUri, StringComparison.OrdinalIgnoreCase))
+            {
+                return false;
+            }
 
             var relativePart = decodedTrackUri.Substring(decodedBaseUri.Length);
 
@@ -301,8 +328,15 @@ public partial class MusicGalleryPageViewModel
 
     private void RestoreLastSortIfNeeded()
     {
-        if (IsPlaylistOrderMode) return;
-        if (SongOrderType != CommonSongProperty.PlaylistOrder) return;
+        if (IsPlaylistOrderMode)
+        {
+            return;
+        }
+
+        if (SongOrderType != CommonSongProperty.PlaylistOrder)
+        {
+            return;
+        }
 
         IsSortDescending = _lastIsSortDescending;
         SongOrderType = _lastSongOrderType;
@@ -324,8 +358,15 @@ public partial class MusicGalleryPageViewModel
     /// </summary>
     public void CommitPlaylistOrder()
     {
-        if (!IsPlaylistReorderEnabled || _m3uEntries == null || _m3uPath == null) return;
-        if (PlaylistOrderTracks.Count == 0) return;
+        if (!IsPlaylistReorderEnabled || _m3uEntries == null || _m3uPath == null)
+        {
+            return;
+        }
+
+        if (PlaylistOrderTracks.Count == 0)
+        {
+            return;
+        }
 
         var orderedTracks = PlaylistOrderTracks.ToList();
         _middleTracks = orderedTracks;
@@ -340,7 +381,10 @@ public partial class MusicGalleryPageViewModel
             try
             {
                 if (!M3uPlaylistFile.Reorder(orderedTracks, entries))
+                {
                     throw new InvalidOperationException("Playlist order does not match the playlist entries.");
+                }
+
                 M3uPlaylistFile.Write(playlistPath, entries);
             }
             catch (Exception)

@@ -1,8 +1,7 @@
 ﻿using BetterLyrics.Core.Enums;
+using FluentIcons.Common;
 using Microsoft.UI.Xaml.Data;
 using System;
-
-using FluentIcons.Common;
 namespace BetterLyrics.WinUI3.Converters;
 
 public partial class FileSourceTypeToIconConverter : IValueConverter
@@ -10,6 +9,7 @@ public partial class FileSourceTypeToIconConverter : IValueConverter
     public object Convert(object value, Type targetType, object parameter, string language)
     {
         if (value is FileSourceType type)
+        {
             return type switch
             {
                 FileSourceType.Local => Symbol.Folder, // Folder
@@ -18,6 +18,8 @@ public partial class FileSourceTypeToIconConverter : IValueConverter
                 FileSourceType.WebDAV => Symbol.Cloud, // Cloud
                 _ => Symbol.Folder
             };
+        }
+
         return Symbol.Folder;
     }
 

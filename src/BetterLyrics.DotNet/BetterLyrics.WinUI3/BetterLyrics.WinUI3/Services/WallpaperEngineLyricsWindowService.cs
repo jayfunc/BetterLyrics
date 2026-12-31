@@ -32,7 +32,11 @@ public sealed class WallpaperEngineLyricsWindowService : IWallpaperEngineLyricsW
     {
         lock (_syncRoot)
         {
-            if (_initialized) return;
+            if (_initialized)
+            {
+                return;
+            }
+
             _initialized = true;
         }
 
@@ -43,12 +47,18 @@ public sealed class WallpaperEngineLyricsWindowService : IWallpaperEngineLyricsW
     {
         lock (_syncRoot)
         {
-            if (!_initialized) return;
+            if (!_initialized)
+            {
+                return;
+            }
         }
 
         // Clones used for copy/import/share also raise this message, but only
         // statuses that belong to the window manager should affect windows.
-        if (!_settingsService.AppSettings.WindowBoundsRecords.Contains(message.Sender)) return;
+        if (!_settingsService.AppSettings.WindowBoundsRecords.Contains(message.Sender))
+        {
+            return;
+        }
 
         _lyricsWindowVisibilityService.NotifyBindingChanged(message.Sender);
     }

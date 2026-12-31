@@ -64,11 +64,30 @@ public sealed class MediaReplayTests
             {
                 if (plan.HasVisibleChanges)
                 {
-                    if (plan.ResetPlaybackState) ResetCount++;
-                    if (plan.UpdateLyrics) LyricsCount++;
-                    if (plan.UpdateAlbumArt) AlbumArtCount++;
-                    if (plan.UpdatePresence) PresenceCount++;
-                    if (plan.UpdateNowPlaying) NowPlayingCount++;
+                    if (plan.ResetPlaybackState)
+                    {
+                        ResetCount++;
+                    }
+
+                    if (plan.UpdateLyrics)
+                    {
+                        LyricsCount++;
+                    }
+
+                    if (plan.UpdateAlbumArt)
+                    {
+                        AlbumArtCount++;
+                    }
+
+                    if (plan.UpdatePresence)
+                    {
+                        PresenceCount++;
+                    }
+
+                    if (plan.UpdateNowPlaying)
+                    {
+                        NowPlayingCount++;
+                    }
                 }
 
                 AppliedSnapshot = current;

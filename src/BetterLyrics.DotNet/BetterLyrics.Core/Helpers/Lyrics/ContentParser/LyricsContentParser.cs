@@ -2,9 +2,9 @@
 
 using BetterLyrics.Core.Enums;
 using BetterLyrics.Core.Extensions;
+using BetterLyrics.Core.Helpers.Lyrics.MetadataParser;
 using BetterLyrics.Core.Interfaces.Providers;
 using BetterLyrics.Core.Interfaces.Services;
-using BetterLyrics.Core.Helpers.Lyrics.MetadataParser;
 using BetterLyrics.Core.Models.Entities;
 using BetterLyrics.Core.Models.Lyrics;
 using CommunityToolkit.Mvvm.DependencyInjection;
@@ -69,7 +69,10 @@ public partial class LyricsContentParser
                     break;
             }
 
-            if (LyricsDataArr.Count == 0) AddLyricsData(LyricsDataExtensions.NotFoundPlaceholder);
+            if (LyricsDataArr.Count == 0)
+            {
+                AddLyricsData(LyricsDataExtensions.NotFoundPlaceholder);
+            }
         }
 
         LoadTranslation(lyricsSearchResult, rule);
@@ -81,7 +84,10 @@ public partial class LyricsContentParser
         EnsureSyllables(lyricsSearchResult?.Duration);
         EnsureEndMs(lyricsSearchResult?.Duration);
 
-        if (embeddedOffsetMs != 0) ApplyEmbeddedOffset(embeddedOffsetMs);
+        if (embeddedOffsetMs != 0)
+        {
+            ApplyEmbeddedOffset(embeddedOffsetMs);
+        }
 
         return LyricsDataArr;
     }
@@ -123,8 +129,10 @@ public partial class LyricsContentParser
 
         // 歌词过滤
         if (rule.IsFilterEnabled)
+        {
             original.LyricsLines.RemoveAll(x =>
                 InfoLines.IsInfoLine(x.PrimaryText));
+        }
 
         // 应用音译
         var phoneticTag = LanguageHelper.GetPhoneticTag(original.LanguageTag);
@@ -178,16 +186,28 @@ public partial class LyricsContentParser
                 {
                     if (isOriginalChinese)
                     {
-                        if (item.PrimaryText != null) item.PrimaryText = convertFunc(item.PrimaryText);
+                        if (item.PrimaryText != null)
+                        {
+                            item.PrimaryText = convertFunc(item.PrimaryText);
+                        }
+
                         if (item.PrimarySyllables != null)
                         {
                             foreach (var s in item.PrimarySyllables)
-                                if (s.Text != null) s.Text = convertFunc(s.Text);
+                            {
+                                if (s.Text != null)
+                                {
+                                    s.Text = convertFunc(s.Text);
+                                }
+                            }
                         }
                     }
                     if (isTranslationChinese)
                     {
-                        if (item.SecondaryText != null) item.SecondaryText = convertFunc(item.SecondaryText);
+                        if (item.SecondaryText != null)
+                        {
+                            item.SecondaryText = convertFunc(item.SecondaryText);
+                        }
                     }
                 }
             }
@@ -244,10 +264,16 @@ public partial class LyricsContentParser
     private async Task GenerateTransliterationLyricsDataAsync(LyricsParseRule rule, CancellationToken token)
     {
         var main = LyricsDataArr.FirstOrDefault();
-        if (main == null || main == LyricsDataExtensions.NotFoundPlaceholder) return;
+        if (main == null || main == LyricsDataExtensions.NotFoundPlaceholder)
+        {
+            return;
+        }
 
         var phoneticTag = LanguageHelper.GetPhoneticTag(main.LanguageTag);
-        if (phoneticTag == null || !rule.IsRomanizationAllowed(phoneticTag, main.LanguageTag)) return;
+        if (phoneticTag == null || !rule.IsRomanizationAllowed(phoneticTag, main.LanguageTag))
+        {
+            return;
+        }
 
         // Generate via plugins first
         if (!LyricsDataArr.Any(x => LanguageHelper.IsLanguageMatch(x.LanguageTag, phoneticTag)))
@@ -276,24 +302,44 @@ public partial class LyricsContentParser
         if (!LyricsDataArr.Any(x => LanguageHelper.IsLanguageMatch(x.LanguageTag, phoneticTag)))
         {
             if (LanguageHelper.IsLanguageMatch(phoneticTag, LanguageHelper.MandarinChineseLatnTag))
+            {
                 GeneratePinyinLyricsData(main);
+            }
             else if (LanguageHelper.IsLanguageMatch(phoneticTag, LanguageHelper.YueChineseLatnTag))
+            {
                 GenerateJyutpingLyricsData(main);
+            }
         }
     }
 
     private async Task GenerateTranslationLyricsDataAsync(LyricsParseRule rule, CancellationToken token)
     {
         var original = LyricsDataArr.FirstOrDefault();
-        if (original == null || original == LyricsDataExtensions.NotFoundPlaceholder) return;
+        if (original == null || original == LyricsDataExtensions.NotFoundPlaceholder)
+        {
+            return;
+        }
 
         var targetTranslationLangTag = rule.TargetTranslationTag;
-        if (!rule.IsTranslationEnabled || targetTranslationLangTag == null) return;
+        if (!rule.IsTranslationEnabled || targetTranslationLangTag == null)
+        {
+            return;
+        }
 
-        if (!_translationService.IsAvailable) return;
+        if (!_translationService.IsAvailable)
+        {
+            return;
+        }
 
-        if (LanguageHelper.IsLanguageMatch(original.LanguageTag, targetTranslationLangTag, true)) return;
-        if (LyricsDataArr.Any(x => LanguageHelper.IsLanguageMatch(x.LanguageTag, targetTranslationLangTag, true))) return;
+        if (LanguageHelper.IsLanguageMatch(original.LanguageTag, targetTranslationLangTag, true))
+        {
+            return;
+        }
+
+        if (LyricsDataArr.Any(x => LanguageHelper.IsLanguageMatch(x.LanguageTag, targetTranslationLangTag, true)))
+        {
+            return;
+        }
 
         try
         {
@@ -383,13 +429,20 @@ public partial class LyricsContentParser
     {
         foreach (var lyricsData in LyricsDataArr)
         {
-            if (lyricsData?.LyricsLines == null) continue;
+            if (lyricsData?.LyricsLines == null)
+            {
+                continue;
+            }
+
             var lines = lyricsData.LyricsLines;
 
             for (var i = 0; i < lines.Count; i++)
             {
                 var line = lines[i];
-                if (line == null) continue;
+                if (line == null)
+                {
+                    continue;
+                }
 
                 var isLastLine = i + 1 >= lines.Count;
                 // 如果是最后一句，使用歌曲总长作为参考
@@ -399,9 +452,13 @@ public partial class LyricsContentParser
                 if (line.EndMs == null)
                 {
                     if (line.PrimarySyllables.Count > 0)
+                    {
                         line.EndMs = line.PrimarySyllables.Last().EndMs;
+                    }
                     else
+                    {
                         line.EndMs = line.StartMs >= nextLineStartMs ? line.StartMs + 1000 : nextLineStartMs;
+                    }
                 }
             }
         }
@@ -414,13 +471,20 @@ public partial class LyricsContentParser
     {
         foreach (var lyricsData in LyricsDataArr)
         {
-            if (lyricsData?.LyricsLines == null) continue;
+            if (lyricsData?.LyricsLines == null)
+            {
+                continue;
+            }
+
             var lines = lyricsData.LyricsLines;
 
             for (var i = 0; i < lines.Count; i++)
             {
                 var line = lines[i];
-                if (line == null) continue;
+                if (line == null)
+                {
+                    continue;
+                }
 
                 // 预先获取下一句的 StartMs（如果是最后一句，用歌曲总长或者 0 代替）
                 var nextLineStartMs = i + 1 < lines.Count ? lines[i + 1].StartMs : (int)(duration ?? 0) * 1000;
@@ -442,11 +506,15 @@ public partial class LyricsContentParser
                             {
                                 // 最后一个音节
                                 if (syllable.StartMs >= nextLineStartMs)
+                                {
                                     // 背景歌词特殊情况：起唱时间已超过下一句，直接默认持续1秒
                                     syllable.EndMs = syllable.StartMs + 1000;
+                                }
                                 else
+                                {
                                     // 默认持续1秒，和下一句的 StartMs 比较，取较小的
                                     syllable.EndMs = Math.Min(syllable.StartMs + 1000, nextLineStartMs);
+                                }
                             }
                         }
                     }
@@ -456,19 +524,29 @@ public partial class LyricsContentParser
                 {
                     var content = line.PrimaryText;
                     var length = content.Length;
-                    if (length == 0) continue;
+                    if (length == 0)
+                    {
+                        continue;
+                    }
 
                     // 预估整句话的 EndMs（此时 EnsureEndMs 还没跑，需要临时计算用于平分时间）
                     var tempLineEndMs = line.EndMs ??
                                         (line.StartMs >= nextLineStartMs ? line.StartMs + 1000 : nextLineStartMs);
                     var durationMs = tempLineEndMs - line.StartMs;
 
-                    if (durationMs <= 0) continue;
+                    if (durationMs <= 0)
+                    {
+                        continue;
+                    }
 
                     var avgSyllableDuration = durationMs / length;
-                    if (avgSyllableDuration == 0) continue;
+                    if (avgSyllableDuration == 0)
+                    {
+                        continue;
+                    }
 
                     for (var j = 0; j < length; j++)
+                    {
                         line.PrimarySyllables.Add(new BaseLyrics
                         {
                             Text = content[j].ToString(),
@@ -476,6 +554,7 @@ public partial class LyricsContentParser
                             StartMs = line.StartMs + avgSyllableDuration * j,
                             EndMs = line.StartMs + avgSyllableDuration * (j + 1)
                         });
+                    }
                 }
             }
         }

@@ -49,7 +49,10 @@ public sealed partial class DemoWindowGrid : UserControl
 
     private void AttachStatus(LyricsWindowStatus? status)
     {
-        if (status == null || ReferenceEquals(_subscribedStatus, status)) return;
+        if (status == null || ReferenceEquals(_subscribedStatus, status))
+        {
+            return;
+        }
 
         _subscribedStatus = status;
         _subscribedStatus.PropertyChanged += Status_PropertyChanged;
@@ -57,7 +60,10 @@ public sealed partial class DemoWindowGrid : UserControl
 
     private void DetachStatus()
     {
-        if (_subscribedStatus == null) return;
+        if (_subscribedStatus == null)
+        {
+            return;
+        }
 
         _subscribedStatus.PropertyChanged -= Status_PropertyChanged;
         _subscribedStatus = null;
@@ -90,7 +96,10 @@ public sealed partial class DemoWindowGrid : UserControl
     private void MonitorProvider_MonitorsChanged(object? sender, System.EventArgs e)
     {
         var dispatcherQueue = DispatcherQueue;
-        if (dispatcherQueue == null) return;
+        if (dispatcherQueue == null)
+        {
+            return;
+        }
 
         _ = Task.Run(async () =>
         {
@@ -110,13 +119,19 @@ public sealed partial class DemoWindowGrid : UserControl
     {
         var data = (LyricsWindowStatus)((FrameworkElement)sender).DataContext;
         var window = _windowManagerProvider.GetNowPlayingWindow(data);
-        if (window != null) _windowManagerProvider.CloseWindow(window);
+        if (window != null)
+        {
+            _windowManagerProvider.CloseWindow(window);
+        }
     }
 
     private void OpenButton_Click(object sender, RoutedEventArgs e)
     {
         var status = (LyricsWindowStatus)((FrameworkElement)sender).DataContext;
-        if (ResolveAvailability(status) != MonitorAvailability.Active) return;
+        if (ResolveAvailability(status) != MonitorAvailability.Active)
+        {
+            return;
+        }
         // 多窗口模式
         if (_settingsService.AppSettings.GeneralSettings.MultiNowPlayingWindowMode)
         {
@@ -137,7 +152,10 @@ public sealed partial class DemoWindowGrid : UserControl
 
     public void UpdateMonitorWarningVisibility()
     {
-        if (DisconnectedWarningGrid == null) return;
+        if (DisconnectedWarningGrid == null)
+        {
+            return;
+        }
 
         var dispatcherQueue = DispatcherQueue;
         if (dispatcherQueue != null && !dispatcherQueue.HasThreadAccess)
@@ -195,7 +213,10 @@ public sealed partial class DemoWindowGrid : UserControl
             MonitorWarningInactiveText.Foreground = foreground;
         }
 
-        if (background is not null) MonitorWarningBackground.Background = background;
+        if (background is not null)
+        {
+            MonitorWarningBackground.Background = background;
+        }
 
         MonitorWarningIcon.Symbol = caution ? Symbol.Power : Symbol.Warning;
     }
@@ -219,12 +240,18 @@ public sealed partial class DemoWindowGrid : UserControl
 
     private void SetCommandAreaEnabled(bool isEnabled)
     {
-        if (CommandGrid != null) SetControlTreeEnabled(CommandGrid, isEnabled);
+        if (CommandGrid != null)
+        {
+            SetControlTreeEnabled(CommandGrid, isEnabled);
+        }
     }
 
     private static void SetControlTreeEnabled(DependencyObject root, bool isEnabled)
     {
-        if (root is Control control) control.IsEnabled = isEnabled;
+        if (root is Control control)
+        {
+            control.IsEnabled = isEnabled;
+        }
 
         var childCount = VisualTreeHelper.GetChildrenCount(root);
         for (var i = 0; i < childCount; i++)

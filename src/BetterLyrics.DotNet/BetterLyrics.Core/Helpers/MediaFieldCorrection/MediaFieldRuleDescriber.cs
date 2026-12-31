@@ -46,7 +46,10 @@ public static class MediaFieldRuleDescriber
     private static string Format(ILocalizationService localizationService, string key, params object[] args)
     {
         var template = localizationService.GetLocalizedString(key);
-        if (string.IsNullOrEmpty(template)) return key;
+        if (string.IsNullOrEmpty(template))
+        {
+            return key;
+        }
 
         try
         {

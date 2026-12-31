@@ -151,7 +151,10 @@ public partial class App : Application
                     foreach (var item in defaultStatus)
                     {
                         // 已绑定其他壁纸的窗口由 Wallpaper Engine 联动服务决定是否显示
-                        if (IsBoundToInactiveWallpaper(item, activeWallpaperProjectPaths)) continue;
+                        if (IsBoundToInactiveWallpaper(item, activeWallpaperProjectPaths))
+                        {
+                            continue;
+                        }
 
                         // 绑定显示器当前不可用时不要自动打开，否则窗口只会落到错误的屏幕上。
                         // 用户可在歌词窗口切换器中看到提示并先改绑显示器。
@@ -226,13 +229,17 @@ public partial class App : Application
                 await Ioc.Default.GetRequiredService<ILyricsCacheService>().PruneAsync();
                 var prunedAlbumArt = CacheMaintenanceHelper.PruneAlbumArtCaches();
                 if (prunedAlbumArt > 0)
+                {
                     Ioc.Default.GetRequiredService<ILogger<App>>().LogInformation(
                         "Pruned {Count} expired album art cache files.", prunedAlbumArt);
+                }
 
                 var prunedArtistImages = CacheMaintenanceHelper.PruneArtistImageCaches();
                 if (prunedArtistImages > 0)
+                {
                     Ioc.Default.GetRequiredService<ILogger<App>>().LogInformation(
                         "Pruned {Count} expired artist image cache files.", prunedArtistImages);
+                }
             }
             catch (Exception ex)
             {
@@ -317,17 +324,24 @@ public partial class App : Application
                 .Where(item => (int)item.Provider >= 1000 && !validPluginIds.Contains((int)item.Provider))
                 .ToList();
 
-            foreach (var item in itemsToRemove) targetList.Remove(item);
+            foreach (var item in itemsToRemove)
+            {
+                targetList.Remove(item);
+            }
 
             var existingIds = targetList.Select(x => (int)x.Provider).ToHashSet();
 
             foreach (var plugin in validPluginData)
+            {
                 if (!existingIds.Contains(plugin.Id))
+                {
                     targetList.Add(new LyricsSearchProviderInfo
                     {
                         Provider = (LyricsProvider)plugin.Id,
                         IsEnabled = true
                     });
+                }
+            }
         }
     }
 
@@ -343,18 +357,28 @@ public partial class App : Application
         if (useCustom)
         {
             if (fluentDict == null)
+            {
                 mergedDicts.Add(new ResourceDictionary
                 { Source = new Uri("ms-appx:///Themes/FluentStyles.xaml") });
+            }
 
-            if (defaultDict != null) mergedDicts.Remove(defaultDict);
+            if (defaultDict != null)
+            {
+                mergedDicts.Remove(defaultDict);
+            }
         }
         else
         {
             if (defaultDict == null)
+            {
                 mergedDicts.Add(new ResourceDictionary
                 { Source = new Uri("ms-appx:///Themes/DefaultStyles.xaml") });
+            }
 
-            if (fluentDict != null) mergedDicts.Remove(fluentDict);
+            if (fluentDict != null)
+            {
+                mergedDicts.Remove(fluentDict);
+            }
         }
     }
 
@@ -381,13 +405,19 @@ public partial class App : Application
 
     private static void ShowUnhandledExceptionToast()
     {
-        if (Interlocked.Exchange(ref _unhandledExceptionToastShown, 1) == 1) return;
+        if (Interlocked.Exchange(ref _unhandledExceptionToastShown, 1) == 1)
+        {
+            return;
+        }
 
         try
         {
             var localizationService = Ioc.Default.GetService<ILocalizationService>();
             var toastProvider = Ioc.Default.GetService<IGlobalToastProvider>();
-            if (localizationService == null || toastProvider == null) return;
+            if (localizationService == null || toastProvider == null)
+            {
+                return;
+            }
 
             toastProvider.Show("UnhandledExceptionToastTitle",
                 localizationService.GetLocalizedString("UnhandledExceptionToastMessage"),

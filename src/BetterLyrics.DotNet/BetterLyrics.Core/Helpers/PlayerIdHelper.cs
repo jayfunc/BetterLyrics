@@ -36,12 +36,18 @@ public static class PlayerIdHelper
 
     private static bool Is(string? id, List<string> regexes)
     {
-        if (id is null) return false;
+        if (id is null)
+        {
+            return false;
+        }
 
         foreach (var regex in regexes)
         {
             var isMatch = Regex.IsMatch(id, regex);
-            if (isMatch) return true;
+            if (isMatch)
+            {
+                return true;
+            }
         }
 
         return false;

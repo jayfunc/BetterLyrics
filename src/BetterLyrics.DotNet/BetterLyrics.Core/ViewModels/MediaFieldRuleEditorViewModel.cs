@@ -36,7 +36,11 @@ public partial class MediaFieldRuleEditorViewModel : ObservableObject
         get => (int)Rule.Kind;
         set
         {
-            if (value < 0 || value == (int)Rule.Kind) return;
+            if (value < 0 || value == (int)Rule.Kind)
+            {
+                return;
+            }
+
             Rule.Kind = (MediaFieldRuleKind)value;
             OnPropertyChanged();
         }
@@ -47,7 +51,11 @@ public partial class MediaFieldRuleEditorViewModel : ObservableObject
         get => (int)Rule.Source;
         set
         {
-            if (value < 0 || value == (int)Rule.Source) return;
+            if (value < 0 || value == (int)Rule.Source)
+            {
+                return;
+            }
+
             Rule.Source = (MediaField)value;
             OnPropertyChanged();
         }
@@ -58,7 +66,11 @@ public partial class MediaFieldRuleEditorViewModel : ObservableObject
         get => Rule.Pattern;
         set
         {
-            if (Rule.Pattern == value) return;
+            if (Rule.Pattern == value)
+            {
+                return;
+            }
+
             Rule.Pattern = value;
             OnPropertyChanged();
         }
@@ -69,7 +81,11 @@ public partial class MediaFieldRuleEditorViewModel : ObservableObject
         get => Rule.Replacement;
         set
         {
-            if (Rule.Replacement == value) return;
+            if (Rule.Replacement == value)
+            {
+                return;
+            }
+
             Rule.Replacement = value;
             OnPropertyChanged();
         }
@@ -117,7 +133,10 @@ public partial class MediaFieldRuleEditorViewModel : ObservableObject
 
     private void AppendRow(List<string> rows, MediaField field, string? raw, string? corrected)
     {
-        if (string.Equals(raw ?? string.Empty, corrected ?? string.Empty, StringComparison.Ordinal)) return;
+        if (string.Equals(raw ?? string.Empty, corrected ?? string.Empty, StringComparison.Ordinal))
+        {
+            return;
+        }
 
         var label = MediaFieldRuleDescriber.GetFieldName(field, _localizationService);
         rows.Add($"{label}: {raw} → {corrected}");

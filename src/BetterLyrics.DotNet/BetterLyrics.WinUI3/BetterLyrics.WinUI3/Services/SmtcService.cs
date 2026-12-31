@@ -92,7 +92,10 @@ public partial class SmtcService : ObservableObject, ISmtcService
     /// </summary>
     private MediaPlayer GetOrCreateMediaPlayer()
     {
-        if (_mediaPlayer != null) return _mediaPlayer;
+        if (_mediaPlayer != null)
+        {
+            return _mediaPlayer;
+        }
 
         _logger.LogDebug("Creating the media player on demand.");
 
@@ -127,7 +130,10 @@ public partial class SmtcService : ObservableObject, ISmtcService
     private void ReleaseMediaPlayer()
     {
         var mediaPlayer = _mediaPlayer;
-        if (mediaPlayer == null) return;
+        if (mediaPlayer == null)
+        {
+            return;
+        }
 
         // 先置空，避免计时器、事件回调读到正在销毁的对象；下次播放时再按需重建
         _mediaPlayer = null;
@@ -167,7 +173,10 @@ public partial class SmtcService : ObservableObject, ISmtcService
         var mediaPlayer = _mediaPlayer;
 
         // 空闲的 MediaPlayer 不持有音轨，也就不会注册 SMTC 会话，此时无需重建实例
-        if (_currentPlaybackItem == null && (mediaPlayer == null || mediaPlayer.Source == null)) return;
+        if (_currentPlaybackItem == null && (mediaPlayer == null || mediaPlayer.Source == null))
+        {
+            return;
+        }
 
         if (mediaPlayer != null)
         {
@@ -216,14 +225,20 @@ public partial class SmtcService : ObservableObject, ISmtcService
 
             ffmpegSource = await Task.Run(() => CreateFFmpegPlaybackSourceAsync(queueItem.Track));
 
-            if (IsStaleLoad(generation)) return;
+            if (IsStaleLoad(generation))
+            {
+                return;
+            }
 
             var item = ffmpegSource.PlaybackItem;
             var source = ffmpegSource;
 
             await _appUIThreadProvider.RunAsync(() =>
             {
-                if (IsStaleLoad(generation)) return;
+                if (IsStaleLoad(generation))
+                {
+                    return;
+                }
 
                 _pendingLoadIndex = -1;
                 UpdateItemDisplayProperties(item, queueItem.Track);
@@ -234,7 +249,10 @@ public partial class SmtcService : ObservableObject, ISmtcService
                 adopted = true;
             });
 
-            if (adopted) ffmpegSource = null;
+            if (adopted)
+            {
+                ffmpegSource = null;
+            }
         }
         catch (Exception ex)
         {
@@ -245,7 +263,11 @@ public partial class SmtcService : ObservableObject, ISmtcService
 
                 await _appUIThreadProvider.RunAsync(() =>
                 {
-                    if (IsStaleLoad(generation)) return;
+                    if (IsStaleLoad(generation))
+                    {
+                        return;
+                    }
+
                     _pendingLoadIndex = -1;
                     PlayNativeFallback(index, targetPosition);
                 });
@@ -295,10 +317,17 @@ public partial class SmtcService : ObservableObject, ISmtcService
 
     private void PlayNativeFallback(int index, TimeSpan? targetPosition)
     {
-        if (_nativeFallbackAttempted) return;
+        if (_nativeFallbackAttempted)
+        {
+            return;
+        }
+
         _nativeFallbackAttempted = true;
 
-        if (index < 0 || index >= TrackPlayingQueue.Count) return;
+        if (index < 0 || index >= TrackPlayingQueue.Count)
+        {
+            return;
+        }
 
         try
         {
@@ -342,7 +371,10 @@ public partial class SmtcService : ObservableObject, ISmtcService
         mediaPlayer.SystemMediaTransportControls.IsEnabled = true;
         mediaPlayer.Source = item;
 
-        if (previousItem == null) return;
+        if (previousItem == null)
+        {
+            return;
+        }
 
         // 媒体播放器是异步关闭旧管线的：如果在这里立即 Dispose，原生音源可能仍被管线引用，
         // 造成 FFmpeg/Media Foundation 资源滞留到整个播放器被销毁。等到新音源 MediaOpened 再释放。
@@ -376,10 +408,19 @@ public partial class SmtcService : ObservableObject, ISmtcService
 
     private static void DisposePlaybackSource(PendingPlaybackSource? pending)
     {
-        if (pending == null) return;
+        if (pending == null)
+        {
+            return;
+        }
 
-        if (pending.UsesFFmpeg) pending.FFmpegSource?.Dispose();
-        else DisposeNativePlaybackItem(pending.Item);
+        if (pending.UsesFFmpeg)
+        {
+            pending.FFmpegSource?.Dispose();
+        }
+        else
+        {
+            DisposeNativePlaybackItem(pending.Item);
+        }
     }
 
     private bool IsStaleLoad(int generation) => generation != Volatile.Read(ref _loadGeneration);
@@ -389,7 +430,10 @@ public partial class SmtcService : ObservableObject, ISmtcService
         try
         {
             var audioStream = mediaSource.CurrentAudioStream;
-            if (audioStream == null) return;
+            if (audioStream == null)
+            {
+                return;
+            }
 
             _logger.LogInformation(
                 "Decoding {Title} with FFmpeg: {Codec}, {SampleRate} Hz, {Channels} ch, {Bitrate} bit/s.",
@@ -443,16 +487,29 @@ public partial class SmtcService : ObservableObject, ISmtcService
             error, errorMessage, extendedErrorCode);
 
         if (!ReferenceEquals(sender, _mediaPlayer) || failedItem == null ||
-            !ReferenceEquals(failedItem, _currentPlaybackItem)) return;
+            !ReferenceEquals(failedItem, _currentPlaybackItem))
+        {
+            return;
+        }
 
         _positionToRestoreOnMediaOpened = null;
 
         // 新的音源仍在加载时，忽略旧音源的失败回调
-        if (_pendingLoadIndex >= 0) return;
+        if (_pendingLoadIndex >= 0)
+        {
+            return;
+        }
 
         // 只有 FFmpeg 音源失败时才尝试系统解码器；系统解码器失败则沿用原有的错误处理
-        if (!_currentItemUsesFFmpeg) return;
-        if (_nativeFallbackAttempted || _currentIndex < 0 || _currentIndex >= TrackPlayingQueue.Count) return;
+        if (!_currentItemUsesFFmpeg)
+        {
+            return;
+        }
+
+        if (_nativeFallbackAttempted || _currentIndex < 0 || _currentIndex >= TrackPlayingQueue.Count)
+        {
+            return;
+        }
 
         var position = TryGetPlaybackPosition(sender);
         var index = _currentIndex;
@@ -500,7 +557,10 @@ public partial class SmtcService : ObservableObject, ISmtcService
         _appUIThreadProvider.Execute(() =>
         {
             // 播放器可能已被释放/重建（例如用户停止播放），此时忽略这次回调
-            if (!ReferenceEquals(sender, _mediaPlayer)) return;
+            if (!ReferenceEquals(sender, _mediaPlayer))
+            {
+                return;
+            }
 
             var order = _settingsService.AppSettings.MusicGallerySettings.PlaybackOrder;
             if (order == PlaybackOrder.RepeatOne)
@@ -516,7 +576,10 @@ public partial class SmtcService : ObservableObject, ISmtcService
 
     private void CleanupCurrentPlaybackItem()
     {
-        if (_currentPlaybackItem == null) return;
+        if (_currentPlaybackItem == null)
+        {
+            return;
+        }
 
         var item = _currentPlaybackItem;
         var usesFFmpeg = _currentItemUsesFFmpeg;
@@ -526,8 +589,14 @@ public partial class SmtcService : ObservableObject, ISmtcService
         _currentItemUsesFFmpeg = false;
         _ffmpegPlaybackSource = null;
 
-        if (usesFFmpeg) ffmpegSource?.Dispose();
-        else DisposeNativePlaybackItem(item);
+        if (usesFFmpeg)
+        {
+            ffmpegSource?.Dispose();
+        }
+        else
+        {
+            DisposeNativePlaybackItem(item);
+        }
     }
 
     private static void DisposeNativePlaybackItem(MediaPlaybackItem item)
@@ -681,7 +750,10 @@ public partial class SmtcService : ObservableObject, ISmtcService
     public void Play()
     {
         // FFmpeg 异步加载期间无需重复挂载，加载完成后会自动开始播放
-        if (_pendingLoadIndex >= 0 && _pendingLoadIndex == _currentIndex) return;
+        if (_pendingLoadIndex >= 0 && _pendingLoadIndex == _currentIndex)
+        {
+            return;
+        }
 
         // 音轨是懒加载的（见 UpdatePlaybackListAsync），恢复队列后第一次播放时在这里挂上音轨
         if (_currentIndex >= 0 && _currentIndex < TrackPlayingQueue.Count &&
@@ -713,7 +785,10 @@ public partial class SmtcService : ObservableObject, ISmtcService
             try
             {
                 // 新音源还在 FFmpeg 解码中，此时播放器仍挂着上一首（已暂停），不能读取它的位置
-                if (_pendingLoadIndex >= 0) return PlaybackState.PlaybackPosition;
+                if (_pendingLoadIndex >= 0)
+                {
+                    return PlaybackState.PlaybackPosition;
+                }
 
                 var mediaPlayer = _mediaPlayer;
                 return mediaPlayer == null || mediaPlayer.Source == null
@@ -733,7 +808,11 @@ public partial class SmtcService : ObservableObject, ISmtcService
         try
         {
             var mediaPlayer = _mediaPlayer;
-            if (mediaPlayer == null || mediaPlayer.Source == null) return;
+            if (mediaPlayer == null || mediaPlayer.Source == null)
+            {
+                return;
+            }
+
             mediaPlayer.PlaybackSession.Position = position;
         }
         catch (Exception ex)
@@ -744,7 +823,10 @@ public partial class SmtcService : ObservableObject, ISmtcService
 
     public void PlayNextTrack()
     {
-        if (TrackPlayingQueue.Count == 0) return;
+        if (TrackPlayingQueue.Count == 0)
+        {
+            return;
+        }
 
         var order = _settingsService.AppSettings.MusicGallerySettings.PlaybackOrder;
         if (order == PlaybackOrder.Shuffle)
@@ -775,7 +857,10 @@ public partial class SmtcService : ObservableObject, ISmtcService
 
     public void PlayPreviousTrack()
     {
-        if (TrackPlayingQueue.Count == 0) return;
+        if (TrackPlayingQueue.Count == 0)
+        {
+            return;
+        }
 
         try
         {
@@ -818,9 +903,16 @@ public partial class SmtcService : ObservableObject, ISmtcService
 
     public void PlayTrack(PlayQueueItem? playQueueItem)
     {
-        if (playQueueItem == null) return;
+        if (playQueueItem == null)
+        {
+            return;
+        }
+
         var index = TrackPlayingQueue.IndexOf(playQueueItem);
-        if (index >= 0) PlayTrackAt(index);
+        if (index >= 0)
+        {
+            PlayTrackAt(index);
+        }
     }
 
     public void PlayTrackAt(int index, bool recoverPlaybackPosition = false)
@@ -841,7 +933,10 @@ public partial class SmtcService : ObservableObject, ISmtcService
                 else
                 {
                     var pos = _shuffleOrder.IndexOf(index);
-                    if (pos != -1) _shufflePointer = pos;
+                    if (pos != -1)
+                    {
+                        _shufflePointer = pos;
+                    }
                 }
             }
 
@@ -880,7 +975,11 @@ public partial class SmtcService : ObservableObject, ISmtcService
 
     private void EnsureVolumeApplied()
     {
-        if (_isApplyingVolume) return;
+        if (_isApplyingVolume)
+        {
+            return;
+        }
+
         _isApplyingVolume = true;
 
         var targetVolume = _settingsService.AppSettings.MusicGallerySettings.Volume;
@@ -935,11 +1034,17 @@ public partial class SmtcService : ObservableObject, ISmtcService
         try
         {
             // 加载新音源期间播放器仍停留在上一首，保存位置会把上一首的进度写到新曲目上
-            if (_pendingLoadIndex >= 0) return;
+            if (_pendingLoadIndex >= 0)
+            {
+                return;
+            }
 
             var mediaPlayer = _mediaPlayer;
             if (_currentPlaybackItem == null || PlayingTrack == null || mediaPlayer == null ||
-                mediaPlayer.Source == null) return;
+                mediaPlayer.Source == null)
+            {
+                return;
+            }
 
             var session = mediaPlayer.PlaybackSession;
             if (session != null)
@@ -962,7 +1067,10 @@ public partial class SmtcService : ObservableObject, ISmtcService
         try
         {
             var mediaPlayer = _mediaPlayer;
-            if (mediaPlayer == null) return;
+            if (mediaPlayer == null)
+            {
+                return;
+            }
 
             var session = mediaPlayer.PlaybackSession;
 
@@ -1049,7 +1157,11 @@ public partial class SmtcService : ObservableObject, ISmtcService
 
     public void EndQueueReorder()
     {
-        if (!_isQueueReordering) return;
+        if (!_isQueueReordering)
+        {
+            return;
+        }
+
         _isQueueReordering = false;
 
         if (_queueReorderPlayingItem != null)
@@ -1075,7 +1187,10 @@ public partial class SmtcService : ObservableObject, ISmtcService
 
         // Item containers reorder the bound collection as a remove/insert pair; playback position is
         // recalculated from the playing item identity when the drag operation ends.
-        if (_isQueueReordering) return;
+        if (_isQueueReordering)
+        {
+            return;
+        }
 
         switch (e.Action)
         {
@@ -1092,30 +1207,30 @@ public partial class SmtcService : ObservableObject, ISmtcService
                 break;
 
             case NotifyCollectionChangedAction.Move:
-            {
-                var oldIndex = e.OldStartingIndex;
-                var newIndex = e.NewStartingIndex;
-                if (oldIndex == _currentIndex)
                 {
-                    _currentIndex = newIndex;
-                    PlaybackState.PlayQueueIndex = _currentIndex;
+                    var oldIndex = e.OldStartingIndex;
+                    var newIndex = e.NewStartingIndex;
+                    if (oldIndex == _currentIndex)
+                    {
+                        _currentIndex = newIndex;
+                        PlaybackState.PlayQueueIndex = _currentIndex;
+                    }
+                    else if (oldIndex < _currentIndex && newIndex >= _currentIndex)
+                    {
+                        _currentIndex--;
+                        PlaybackState.PlayQueueIndex = _currentIndex;
+                    }
+                    else if (oldIndex > _currentIndex && newIndex <= _currentIndex)
+                    {
+                        _currentIndex++;
+                        PlaybackState.PlayQueueIndex = _currentIndex;
+                    }
+                    if (_settingsService.AppSettings.MusicGallerySettings.PlaybackOrder == PlaybackOrder.Shuffle)
+                    {
+                        GenerateShuffleOrder();
+                    }
+                    break;
                 }
-                else if (oldIndex < _currentIndex && newIndex >= _currentIndex)
-                {
-                    _currentIndex--;
-                    PlaybackState.PlayQueueIndex = _currentIndex;
-                }
-                else if (oldIndex > _currentIndex && newIndex <= _currentIndex)
-                {
-                    _currentIndex++;
-                    PlaybackState.PlayQueueIndex = _currentIndex;
-                }
-                if (_settingsService.AppSettings.MusicGallerySettings.PlaybackOrder == PlaybackOrder.Shuffle)
-                {
-                    GenerateShuffleOrder();
-                }
-                break;
-            }
 
             case NotifyCollectionChangedAction.Remove:
                 if (TrackPlayingQueue.Count == 0)
@@ -1184,7 +1299,10 @@ public partial class SmtcService : ObservableObject, ISmtcService
         Stream? sourceStream = null;
         try
         {
-            if (IsSourceDisposed(source)) return;
+            if (IsSourceDisposed(source))
+            {
+                return;
+            }
 
             (sourceStream, provider) = await OpenTrackStreamAsync(queueItem.Track);
 
@@ -1236,11 +1354,16 @@ public partial class SmtcService : ObservableObject, ISmtcService
     {
         var targetFolder = _settingsService.AppSettings.LocalMediaFolders.FirstOrDefault(f =>
             track.Uri.StartsWith(f.GetStandardUri().AbsoluteUri, StringComparison.OrdinalIgnoreCase));
-        if (targetFolder == null) throw new FileNotFoundException(null, track.Uri.ToDecodedAbsoluteUri());
+        if (targetFolder == null)
+        {
+            throw new FileNotFoundException(null, track.Uri.ToDecodedAbsoluteUri());
+        }
 
         var provider = targetFolder.CreateFileSystem();
         if (provider == null)
+        {
             throw new IOException($"Failed to create file system for '{targetFolder.Name ?? targetFolder.UriPath}'.");
+        }
 
         Stream? stream = null;
         var success = false;
@@ -1249,7 +1372,10 @@ public partial class SmtcService : ObservableObject, ISmtcService
             await provider.ConnectAsync();
 
             stream = await _fileSystemService.OpenFileAsync(provider, new FilesIndexItem { Uri = track.Uri });
-            if (stream == null) throw new FileNotFoundException(null, track.Uri);
+            if (stream == null)
+            {
+                throw new FileNotFoundException(null, track.Uri);
+            }
 
             if (!stream.CanSeek)
             {

@@ -11,13 +11,21 @@ public partial class AppColorToColorConverter : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, string language)
     {
-        if (value is AppColor appColor) return ColorExtensions.FromAppColor(appColor);
+        if (value is AppColor appColor)
+        {
+            return ColorExtensions.FromAppColor(appColor);
+        }
+
         return Colors.Transparent;
     }
 
     public object ConvertBack(object value, Type targetType, object parameter, string language)
     {
-        if (value is Color color) return color.ToAppColor();
+        if (value is Color color)
+        {
+            return color.ToAppColor();
+        }
+
         return Core.Constants.Colors.Transparent;
     }
 }

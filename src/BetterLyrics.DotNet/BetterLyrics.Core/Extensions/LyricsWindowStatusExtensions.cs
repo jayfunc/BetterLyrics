@@ -34,16 +34,39 @@ public static class LyricsWindowStatusExtensions
 
         public NowPlayingLayoutMode GetDefaultLayoutProfileMode()
         {
-            if (status.IsPinToTaskbar) return NowPlayingLayoutMode.LeftAlbumArtRightLyricsCompact;
-            if (status.IsWallpaper) return NowPlayingLayoutMode.LyricsOnly;
-            if (status.IsWorkArea) return NowPlayingLayoutMode.LyricsOnly;
-            if (status.IsFullscreen) return NowPlayingLayoutMode.TopAlbumArtBottomLyrics;
+            if (status.IsPinToTaskbar)
+            {
+                return NowPlayingLayoutMode.LeftAlbumArtRightLyricsCompact;
+            }
+
+            if (status.IsWallpaper)
+            {
+                return NowPlayingLayoutMode.LyricsOnly;
+            }
+
+            if (status.IsWorkArea)
+            {
+                return NowPlayingLayoutMode.LyricsOnly;
+            }
+
+            if (status.IsFullscreen)
+            {
+                return NowPlayingLayoutMode.TopAlbumArtBottomLyrics;
+            }
+
             if (!status.LyricsBackgroundSettings.IsPureColorOverlayEnabled &&
                 !status.LyricsBackgroundSettings.IsDesktopWallpaperOverlayEnabled &&
                 !status.LyricsBackgroundSettings.IsCoverOverlayEnabled &&
-                !status.LyricsBackgroundSettings.IsFluidOverlayEnabled) return NowPlayingLayoutMode.LyricsOnly;
+                !status.LyricsBackgroundSettings.IsFluidOverlayEnabled)
+            {
+                return NowPlayingLayoutMode.LyricsOnly;
+            }
+
             if (status.WindowBounds.Width > status.WindowBounds.Height)
+            {
                 return NowPlayingLayoutMode.LeftAlbumArtRightLyrics;
+            }
+
             return NowPlayingLayoutMode.TopAlbumArtBottomLyricsCompact;
         }
     }

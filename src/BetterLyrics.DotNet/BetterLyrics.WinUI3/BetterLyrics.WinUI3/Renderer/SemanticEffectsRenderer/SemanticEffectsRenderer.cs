@@ -66,7 +66,10 @@ public partial class SemanticEffectsRenderer : EffectRendererBase, IDisposable
 
     private CanvasTextLayout GetEmojiLayout(ICanvasResourceCreator resourceCreator, string emoji)
     {
-        if (_emojiCache.TryGetValue(emoji, out var layout)) return layout;
+        if (_emojiCache.TryGetValue(emoji, out var layout))
+        {
+            return layout;
+        }
 
         using var format = new CanvasTextFormat
         {
@@ -84,17 +87,28 @@ public partial class SemanticEffectsRenderer : EffectRendererBase, IDisposable
     public void Dispose()
     {
         _particles.Clear();
-        foreach (var layout in _emojiCache.Values) layout.Dispose();
+        foreach (var layout in _emojiCache.Values)
+        {
+            layout.Dispose();
+        }
+
         _emojiCache.Clear();
     }
 
     public void PrepareLine(RenderLyricsLine line)
     {
-        if (_currentLine == line) return;
+        if (_currentLine == line)
+        {
+            return;
+        }
+
         _currentLine = line;
         _pendingEffects.Clear();
 
-        if (line == null) return;
+        if (line == null)
+        {
+            return;
+        }
 
         var lowerText = line.PrimaryText.ToLower();
 
@@ -260,7 +274,10 @@ public partial class SemanticEffectsRenderer : EffectRendererBase, IDisposable
 
     public void Draw(ICanvasAnimatedControl control, CanvasDrawingSession ds, bool isBreathingEffectEnabled)
     {
-        if (_particles.Count == 0) return;
+        if (_particles.Count == 0)
+        {
+            return;
+        }
 
         var center = new Vector2((float)control.Size.Width / 2, (float)control.Size.Height / 2);
 

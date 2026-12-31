@@ -105,7 +105,10 @@ public class LastFmService : ILastFmService
 
     public async Task SetCredentialModeAsync(LastFMCredentialMode mode)
     {
-        if (_credentialMode == mode) return;
+        if (_credentialMode == mode)
+        {
+            return;
+        }
 
         _credentialMode = mode;
         _settingsService.AppSettings.LastFMSettings.CredentialMode = mode;
@@ -125,7 +128,10 @@ public class LastFmService : ILastFmService
 
     public async Task ConfirmAuthAsync()
     {
-        if (_client == null) return;
+        if (_client == null)
+        {
+            return;
+        }
 
         try
         {
@@ -344,7 +350,11 @@ public class LastFmService : ILastFmService
     public async Task<string?> GetAlbumArtUrlAsync(SongInfo songInfo)
     {
         var client = _client;
-        if (client == null) return null;
+        if (client == null)
+        {
+            return null;
+        }
+
         if (!SupportsProReads)
         {
             // Reading album art requires a Pro API key; the built-in key only uploads.
@@ -395,7 +405,10 @@ public class LastFmService : ILastFmService
     public async Task<Artist?> GetArtistInfoAsync(string artist)
     {
         var client = _client;
-        if (client == null || !SupportsProReads || string.IsNullOrWhiteSpace(artist)) return null;
+        if (client == null || !SupportsProReads || string.IsNullOrWhiteSpace(artist))
+        {
+            return null;
+        }
 
         try
         {

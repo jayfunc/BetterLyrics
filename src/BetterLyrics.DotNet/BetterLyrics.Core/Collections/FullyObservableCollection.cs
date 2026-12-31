@@ -1,5 +1,4 @@
-﻿using System.Collections.ObjectModel;
-using System.Collections.Specialized;
+﻿using System.Collections.Specialized;
 using System.ComponentModel;
 
 namespace BetterLyrics.Core.Collections;
@@ -31,13 +30,21 @@ public class FullyObservableCollection<T> : BulkObservableCollection<T>
     {
         if (e.Action == NotifyCollectionChangedAction.Remove ||
             e.Action == NotifyCollectionChangedAction.Replace)
+        {
             foreach (T item in e.OldItems)
+            {
                 item.PropertyChanged -= ChildPropertyChanged;
+            }
+        }
 
         if (e.Action == NotifyCollectionChangedAction.Add ||
             e.Action == NotifyCollectionChangedAction.Replace)
+        {
             foreach (T item in e.NewItems)
+            {
                 item.PropertyChanged += ChildPropertyChanged;
+            }
+        }
 
         base.OnCollectionChanged(e);
     }
@@ -55,7 +62,9 @@ public class FullyObservableCollection<T> : BulkObservableCollection<T>
     protected override void ClearItems()
     {
         foreach (var item in Items)
+        {
             item.PropertyChanged -= ChildPropertyChanged;
+        }
 
         base.ClearItems();
     }
@@ -63,7 +72,9 @@ public class FullyObservableCollection<T> : BulkObservableCollection<T>
     private void ObserveAll()
     {
         foreach (var item in Items)
+        {
             item.PropertyChanged += ChildPropertyChanged;
+        }
     }
 
     private void ChildPropertyChanged(object sender, PropertyChangedEventArgs e)
@@ -72,7 +83,9 @@ public class FullyObservableCollection<T> : BulkObservableCollection<T>
         var i = Items.IndexOf(typedSender);
 
         if (i < 0)
+        {
             throw new ArgumentException("Received property notification from item not in collection");
+        }
 
         OnItemPropertyChanged(i, e);
     }
@@ -85,8 +98,12 @@ public class FullyObservableCollection<T> : BulkObservableCollection<T>
     public void RemoveAll(Predicate<T> match)
     {
         for (var i = Count - 1; i >= 0; i--)
+        {
             if (match(Items[i]))
+            {
                 RemoveAt(i);
+            }
+        }
     }
 }
 

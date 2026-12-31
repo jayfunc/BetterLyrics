@@ -8,7 +8,11 @@ public partial class PathToParentFolderConverter : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, string language)
     {
-        if (value is string path) return Directory.GetParent(path)?.Name ?? "";
+        if (value is string path)
+        {
+            return Directory.GetParent(path)?.Name ?? "";
+        }
+
         return "";
     }
 

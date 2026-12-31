@@ -38,17 +38,26 @@ public static class LyricsGapHelper
         int minimumDurationMs = 0)
     {
         var gaps = new List<LyricsGapSegment>();
-        if (lines == null || lines.Count == 0) return gaps;
+        if (lines == null || lines.Count == 0)
+        {
+            return gaps;
+        }
 
         // 空行不占用时间轴，因此它们天然会落入下方的补集里
         var covered = new List<(int Start, int End)>(lines.Count);
         foreach (var line in lines)
         {
-            if (line.IsEmpty) continue;
+            if (line.IsEmpty)
+            {
+                continue;
+            }
 
             var start = Math.Max(line.StartMs, 0);
             var end = line.EndMs is { } endMs && endMs > start ? endMs : start;
-            if (end > start) covered.Add((start, end));
+            if (end > start)
+            {
+                covered.Add((start, end));
+            }
         }
 
         covered.Sort(static (a, b) => a.Start.CompareTo(b.Start));
@@ -59,7 +68,10 @@ public static class LyricsGapHelper
         {
             if (merged.Count > 0 && interval.Start <= merged[^1].End)
             {
-                if (interval.End > merged[^1].End) merged[^1] = (merged[^1].Start, interval.End);
+                if (interval.End > merged[^1].End)
+                {
+                    merged[^1] = (merged[^1].Start, interval.End);
+                }
             }
             else
             {
@@ -70,8 +82,15 @@ public static class LyricsGapHelper
         var cursor = 0;
         foreach (var interval in merged)
         {
-            if (interval.Start > cursor) AddGap(gaps, lines, cursor, interval.Start, minimumDurationMs);
-            if (interval.End > cursor) cursor = interval.End;
+            if (interval.Start > cursor)
+            {
+                AddGap(gaps, lines, cursor, interval.Start, minimumDurationMs);
+            }
+
+            if (interval.End > cursor)
+            {
+                cursor = interval.End;
+            }
         }
 
         // 最后一句歌词之后的尾奏不算间隙，没有下一句歌词可以等待
@@ -83,11 +102,18 @@ public static class LyricsGapHelper
     /// </summary>
     public static LyricsGapSegment? FindGapAt(IReadOnlyList<LyricsGapSegment>? gaps, double timeMs)
     {
-        if (gaps == null) return null;
+        if (gaps == null)
+        {
+            return null;
+        }
 
         foreach (var gap in gaps)
+        {
             if (timeMs >= gap.StartMs && timeMs < gap.EndMs)
+            {
                 return gap;
+            }
+        }
 
         return null;
     }
@@ -99,8 +125,15 @@ public static class LyricsGapHelper
         int endMs,
         int minimumDurationMs)
     {
-        if (endMs <= startMs) return;
-        if (endMs - startMs < minimumDurationMs) return;
+        if (endMs <= startMs)
+        {
+            return;
+        }
+
+        if (endMs - startMs < minimumDurationMs)
+        {
+            return;
+        }
 
         var previousLineIndex = -1;
         var nextLineIndex = -1;
@@ -118,7 +151,10 @@ public static class LyricsGapHelper
                 if (markerLineIndex < 0 &&
                     line.StartMs >= startMs && line.StartMs < endMs &&
                     (line.EndMs ?? int.MaxValue) >= endMs)
+                {
                     markerLineIndex = i;
+                }
+
                 continue;
             }
 

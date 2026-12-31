@@ -115,7 +115,10 @@ public partial class SettingsPageViewModel : ObservableRecipient, ISingletonView
 
     public void UpdateCurrentPath()
     {
-        if (SelectedNavItem == null) return;
+        if (SelectedNavItem == null)
+        {
+            return;
+        }
 
         var displayPathSegments = new List<string> { _localizationService.GetLocalizedString("SettingsPageTitle"), GetLocalizedSectionName(SelectedNavItem.Section) };
         var uriSegments = new List<string> { "betterlyrics://settings", SelectedNavItem.Section.ToString().ToLowerInvariant() };
@@ -210,7 +213,10 @@ public partial class SettingsPageViewModel : ObservableRecipient, ISingletonView
 
     private static bool AreSegmentsEqual(IReadOnlyList<SettingsPathSegment> left, IReadOnlyList<SettingsPathSegment> right)
     {
-        if (left.Count != right.Count) return false;
+        if (left.Count != right.Count)
+        {
+            return false;
+        }
 
         for (var i = 0; i < left.Count; i++)
         {
@@ -395,14 +401,20 @@ public partial class SettingsPageViewModel : ObservableRecipient, ISingletonView
     {
         var targetItem = NavItems.FirstOrDefault(m => m.Section == section);
 
-        if (targetItem != null) SelectedNavItem = targetItem;
+        if (targetItem != null)
+        {
+            SelectedNavItem = targetItem;
+        }
     }
 
     public void NavigateToSettingSearchItem(SettingSearchItem item)
     {
         NavigateToSection(item.Section);
 
-        if (item.Subsection == null) return;
+        if (item.Subsection == null)
+        {
+            return;
+        }
 
         if (item.Section == SettingsSection.App)
         {

@@ -29,7 +29,11 @@ public partial class FogRenderer : EffectRendererBase, IDisposable
     public void Update(ICanvasAnimatedControl control, TimeSpan deltaTime, float bassEnergy, int breathingIntensity,
         bool is3DEnabled)
     {
-        if (_fogEffect == null || !IsEnabled) return;
+        if (_fogEffect == null || !IsEnabled)
+        {
+            return;
+        }
+
         UpdateBreathing(bassEnergy, breathingIntensity);
         _timeAccumulator += (float)deltaTime.TotalSeconds;
 
@@ -46,7 +50,10 @@ public partial class FogRenderer : EffectRendererBase, IDisposable
 
     public void Draw(ICanvasAnimatedControl control, CanvasDrawingSession ds, bool isBreathingEffectEnabled)
     {
-        if (_fogEffect == null || !IsEnabled) return;
+        if (_fogEffect == null || !IsEnabled)
+        {
+            return;
+        }
 
         float width = control.ConvertDipsToPixels((float)control.Size.Width, CanvasDpiRounding.Round);
         float height = control.ConvertDipsToPixels((float)control.Size.Height, CanvasDpiRounding.Round);

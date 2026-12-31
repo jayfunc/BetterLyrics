@@ -42,7 +42,10 @@ public partial class SpectrumRenderer : EffectRendererBase, IDisposable
         _spectrumGeometry?.Dispose();
         _spectrumGeometry = null;
 
-        if (!isEnabled || spectrumData == null || spectrumData.Length == 0) return;
+        if (!isEnabled || spectrumData == null || spectrumData.Length == 0)
+        {
+            return;
+        }
 
         // 生成路径几何
         _spectrumGeometry = CreateGeometry(resourceCreator, spectrumData, barCount, placement, style, canvasWidth,
@@ -112,7 +115,10 @@ public partial class SpectrumRenderer : EffectRendererBase, IDisposable
         Rect albumRect,
         float cornerRadiusPercentage)
     {
-        if (barCount < 2 || data == null || data.Length == 0) return null;
+        if (barCount < 2 || data == null || data.Length == 0)
+        {
+            return null;
+        }
 
         var viewHeight = (float)height;
 
@@ -123,7 +129,10 @@ public partial class SpectrumRenderer : EffectRendererBase, IDisposable
         if (placement == SpectrumPlacement.AroundAlbumArt)
         {
             // 封面不存在或容器退化时没有可环绕的边界，直接跳过
-            if (albumRect.Width < 1 || albumRect.Height < 1) return null;
+            if (albumRect.Width < 1 || albumRect.Height < 1)
+            {
+                return null;
+            }
 
             var w = (float)albumRect.Width;
             var h = (float)albumRect.Height;
@@ -188,9 +197,15 @@ public partial class SpectrumRenderer : EffectRendererBase, IDisposable
 
                     var barHeight = rawVal * fixedScaleFactor;
 
-                    if (barHeight > viewHeight) barHeight = viewHeight;
+                    if (barHeight > viewHeight)
+                    {
+                        barHeight = viewHeight;
+                    }
 
-                    if (barHeight < 1.0f) continue;
+                    if (barHeight < 1.0f)
+                    {
+                        continue;
+                    }
 
                     var x = i * totalStep + halfGap;
                     float topY, bottomY;
@@ -226,7 +241,10 @@ public partial class SpectrumRenderer : EffectRendererBase, IDisposable
                     var rawVal = i < data.Length ? data[i] : 0;
                     var yVal = rawVal * fixedScaleFactor;
 
-                    if (yVal > viewHeight) yVal = viewHeight;
+                    if (yVal > viewHeight)
+                    {
+                        yVal = viewHeight;
+                    }
 
                     var y = placement == SpectrumPlacement.Bottom
                         ? viewHeight - yVal
@@ -282,7 +300,10 @@ public partial class SpectrumRenderer : EffectRendererBase, IDisposable
 
         // 上边缘 (向右)
         if (distance <= topL)
+        {
             return (new Vector2(x + r + distance, y), new Vector2(0, -1));
+        }
+
         distance -= topL;
 
         // 右上角圆弧
@@ -297,7 +318,10 @@ public partial class SpectrumRenderer : EffectRendererBase, IDisposable
 
         // 右边缘 (向下)
         if (distance <= rightL)
+        {
             return (new Vector2(x + w, y + r + distance), new Vector2(1, 0));
+        }
+
         distance -= rightL;
 
         // 右下角圆弧
@@ -312,7 +336,10 @@ public partial class SpectrumRenderer : EffectRendererBase, IDisposable
 
         // 下边缘 (向左)
         if (distance <= topL)
+        {
             return (new Vector2(x + w - r - distance, y + h), new Vector2(0, 1));
+        }
+
         distance -= topL;
 
         // 左下角圆弧
@@ -327,7 +354,10 @@ public partial class SpectrumRenderer : EffectRendererBase, IDisposable
 
         // 左边缘 (向上)
         if (distance <= rightL)
+        {
             return (new Vector2(x, y + h - r - distance), new Vector2(-1, 0));
+        }
+
         distance -= rightL;
 
         // 左上角圆弧
@@ -449,7 +479,10 @@ public partial class SpectrumRenderer : EffectRendererBase, IDisposable
         double canvasHeight,
         Rect albumRect)
     {
-        if (_spectrumGeometry == null) return;
+        if (_spectrumGeometry == null)
+        {
+            return;
+        }
 
         ApplyBreathingTransform(ds, center, isBreathingEffectEnabled);
 

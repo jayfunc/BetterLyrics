@@ -34,7 +34,9 @@ internal static class LyricsWindowCaptureTargetFinder
             .ToList();
 
         if (windows.Count == 0)
+        {
             return new CaptureTargetSearch(CaptureTargetFindResult.NoWindow, null);
+        }
 
         if (User32.GetCursorPos(out var cursor))
         {
@@ -44,9 +46,16 @@ internal static class LyricsWindowCaptureTargetFinder
             foreach (var window in windows)
             {
                 var hwnd = WindowNative.GetWindowHandle(window);
-                if (!User32.GetWindowRect(hwnd, out var rect)) continue;
+                if (!User32.GetWindowRect(hwnd, out var rect))
+                {
+                    continue;
+                }
+
                 if (cursor.X < rect.Left || cursor.X >= rect.Right ||
-                    cursor.Y < rect.Top || cursor.Y >= rect.Bottom) continue;
+                    cursor.Y < rect.Top || cursor.Y >= rect.Bottom)
+                {
+                    continue;
+                }
 
                 var area = (long)(rect.Right - rect.Left) * (rect.Bottom - rect.Top);
                 if (area < smallestArea)
@@ -57,11 +66,15 @@ internal static class LyricsWindowCaptureTargetFinder
             }
 
             if (smallest != null)
+            {
                 return new CaptureTargetSearch(CaptureTargetFindResult.Found, smallest);
+            }
         }
 
         if (windows.Count == 1)
+        {
             return new CaptureTargetSearch(CaptureTargetFindResult.Found, windows[0]);
+        }
 
         return new CaptureTargetSearch(CaptureTargetFindResult.Ambiguous, null);
     }

@@ -42,7 +42,10 @@ public sealed partial class GuideWindow : BaseWindow
             var (_, monitorBounds) = Ioc.Default.GetRequiredService<IMonitorProvider>().GetPrimaryMonitorInfo();
             var path = Ioc.Default.GetRequiredService<ISystemUIProvider>()
                 .GetWallpaperPath(monitorBounds, fallbackToWindowsDefault: true);
-            if (string.IsNullOrWhiteSpace(path) || !File.Exists(path)) return null;
+            if (string.IsNullOrWhiteSpace(path) || !File.Exists(path))
+            {
+                return null;
+            }
 
             var bitmap = new BitmapImage { DecodePixelWidth = 996 };
             bitmap.UriSource = new Uri(path);
@@ -220,7 +223,11 @@ public sealed partial class GuideWindow : BaseWindow
 
     private async Task ShowSkipPromptAsync()
     {
-        if (_isSkipPromptOpen) return;
+        if (_isSkipPromptOpen)
+        {
+            return;
+        }
+
         _isSkipPromptOpen = true;
 
         try

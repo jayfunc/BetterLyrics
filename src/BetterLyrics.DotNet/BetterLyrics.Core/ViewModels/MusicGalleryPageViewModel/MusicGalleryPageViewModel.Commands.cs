@@ -11,11 +11,17 @@ public partial class MusicGalleryPageViewModel
     private bool IsSameQueue(IReadOnlyList<ExtendedTrack> targetTracks)
     {
         var currentQueue = SMTCService.TrackPlayingQueue;
-        if (currentQueue.Count != targetTracks.Count) return false;
+        if (currentQueue.Count != targetTracks.Count)
+        {
+            return false;
+        }
+
         for (var i = 0; i < targetTracks.Count; i++)
         {
             if (currentQueue[i].Track.Uri != targetTracks[i].Uri)
+            {
                 return false;
+            }
         }
         return true;
     }
@@ -67,7 +73,10 @@ public partial class MusicGalleryPageViewModel
         if (target != null)
         {
             var index = SMTCService.TrackPlayingQueue.IndexOf(target);
-            if (index != -1) SMTCService.PlayTrackAt(index);
+            if (index != -1)
+            {
+                SMTCService.PlayTrackAt(index);
+            }
         }
     }
 
@@ -165,7 +174,10 @@ public partial class MusicGalleryPageViewModel
     [RelayCommand]
     private void TogglePlaylistOrder()
     {
-        if (!IsLocalPlaylistSelected) return;
+        if (!IsLocalPlaylistSelected)
+        {
+            return;
+        }
 
         if (IsPlaylistOrderMode)
         {
@@ -176,7 +188,10 @@ public partial class MusicGalleryPageViewModel
         else
         {
             ApplyPlaylist();
-            if (!IsPlaylistOrderMode) OnPropertyChanged(nameof(IsPlaylistOrderMode));
+            if (!IsPlaylistOrderMode)
+            {
+                OnPropertyChanged(nameof(IsPlaylistOrderMode));
+            }
         }
     }
 

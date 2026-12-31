@@ -13,10 +13,16 @@ public static class SystemHelper
             var assemblies = AppDomain.CurrentDomain.GetAssemblies();
 
             var hasAvalonia = assemblies.Any(a => a.GetName().Name?.StartsWith("Avalonia") == true);
-            if (hasAvalonia) return SoftwareFramework.Avalonia;
+            if (hasAvalonia)
+            {
+                return SoftwareFramework.Avalonia;
+            }
 
             var hasWinUI3 = assemblies.Any(a => a.GetName().Name == "Microsoft.WinUI");
-            if (hasWinUI3) return SoftwareFramework.WinUI3;
+            if (hasWinUI3)
+            {
+                return SoftwareFramework.WinUI3;
+            }
 
             return SoftwareFramework.Unknown;
         }

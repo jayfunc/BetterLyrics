@@ -69,7 +69,10 @@ public partial class NdiOutputProvider : INdiOutputProvider
             }
 
             // A missing runtime cannot appear while the process is running; avoid retrying every frame.
-            if (_initializeFailureLogged) return false;
+            if (_initializeFailureLogged)
+            {
+                return false;
+            }
 
             if (!NdiInterop.TryAcquire(out var functions))
             {
@@ -83,7 +86,10 @@ public partial class NdiOutputProvider : INdiOutputProvider
             }
 
             var normalizedName = string.IsNullOrWhiteSpace(sourceName) ? "BetterLyrics" : sourceName.Trim();
-            if (normalizedName.Length > 63) normalizedName = normalizedName[..63];
+            if (normalizedName.Length > 63)
+            {
+                normalizedName = normalizedName[..63];
+            }
 
             var namePointer = Marshal.StringToCoTaskMemUTF8(normalizedName);
             try
@@ -125,16 +131,24 @@ public partial class NdiOutputProvider : INdiOutputProvider
 
     public void SendTexture(object renderTarget)
     {
-        if (renderTarget is not CanvasRenderTarget target) return;
+        if (renderTarget is not CanvasRenderTarget target)
+        {
+            return;
+        }
 
         lock (_gate)
         {
-            if (_sender == IntPtr.Zero || _functions == null) return;
+            if (_sender == IntPtr.Zero || _functions == null)
+            {
+                return;
+            }
 
             var now = Stopwatch.GetTimestamp();
             var tolerance = Math.Max(1, _sendIntervalTicks / 10);
             if (_lastSendTimestamp != 0 && now - _lastSendTimestamp < _sendIntervalTicks - tolerance)
+            {
                 return;
+            }
 
             // Nobody is watching: skip the GPU readback and the SpeedHQ encoding entirely.
             if (_lastConnectionCheckTimestamp == 0 ||
@@ -144,7 +158,10 @@ public partial class NdiOutputProvider : INdiOutputProvider
                 _hasReceivers = _functions.GetNoConnections(_sender) > 0;
             }
 
-            if (!_hasReceivers) return;
+            if (!_hasReceivers)
+            {
+                return;
+            }
 
             try
             {
@@ -203,24 +220,39 @@ public partial class NdiOutputProvider : INdiOutputProvider
     private void SendFrame(CanvasRenderTarget target)
     {
         var result = target.As<IWinRTObject>().NativeObject.TryAs(DxgiInterfaceAccessGuid, out var pointer);
-        if (result != HRESULT.S_OK || pointer == 0) return;
+        if (result != HRESULT.S_OK || pointer == 0)
+        {
+            return;
+        }
 
         using var access = new IDirect3DDxgiInterfaceAccess(pointer);
         using var texture = access.GetInterface<ID3D11Texture2D>();
 
         var description = texture.Description;
-        if (description.Format != Format.B8G8R8A8_UNorm) return;
+        if (description.Format != Format.B8G8R8A8_UNorm)
+        {
+            return;
+        }
 
         var width = (int)description.Width;
         var height = (int)description.Height;
         var evenWidth = width & ~1;
-        if (evenWidth <= 0 || height <= 0) return;
+        if (evenWidth <= 0 || height <= 0)
+        {
+            return;
+        }
 
         var device = texture.Device;
-        if (device == null) return;
+        if (device == null)
+        {
+            return;
+        }
 
         var context = device.ImmediateContext;
-        if (context == null) return;
+        if (context == null)
+        {
+            return;
+        }
 
         var staging = GetOrCreateStaging(device, description.Width, description.Height);
         context.CopyResource(staging, texture);
@@ -249,7 +281,9 @@ public partial class NdiOutputProvider : INdiOutputProvider
             _stagingDevice == device.NativePointer &&
             _stagingWidth == width &&
             _stagingHeight == height)
+        {
             return _stagingTexture;
+        }
 
         _stagingTexture?.Dispose();
         _stagingTexture = null;
@@ -287,13 +321,17 @@ public partial class NdiOutputProvider : INdiOutputProvider
 
         // A resized window frees the old buffers; wait for any in-flight async send first.
         if (_buffers.Length != 0 && _sender != IntPtr.Zero && _functions != null)
+        {
             _functions.SendVideo(_sender, IntPtr.Zero);
+        }
 
         FreeBuffers();
 
         _buffers = new IntPtr[2];
         for (var index = 0; index < _buffers.Length; index++)
+        {
             _buffers[index] = Marshal.AllocHGlobal(stride * height);
+        }
 
         _bufferIndex = 0;
         _bufferWidth = width;
@@ -306,7 +344,9 @@ public partial class NdiOutputProvider : INdiOutputProvider
         foreach (var buffer in _buffers)
         {
             if (buffer != IntPtr.Zero)
+            {
                 Marshal.FreeHGlobal(buffer);
+            }
         }
 
         _buffers = [];
@@ -332,9 +372,16 @@ public partial class NdiOutputProvider : INdiOutputProvider
 
         // Antialiased text edges carry premultiplied alpha; NDI expects straight alpha.
         if (height >= 64 && rowBytes * height >= 512 * 1024)
+        {
             Parallel.For(0, height, ProcessRow);
+        }
         else
-            for (var y = 0; y < height; y++) ProcessRow(y);
+        {
+            for (var y = 0; y < height; y++)
+            {
+                ProcessRow(y);
+            }
+        }
     }
 
     private static readonly uint[] AlphaScale = CreateAlphaScaleTable();
@@ -343,7 +390,10 @@ public partial class NdiOutputProvider : INdiOutputProvider
     {
         var table = new uint[256];
         for (uint alpha = 1; alpha < 256; alpha++)
+        {
             table[alpha] = ((255u << 16) + alpha / 2) / alpha;
+        }
+
         return table;
     }
 
@@ -357,7 +407,10 @@ public partial class NdiOutputProvider : INdiOutputProvider
         for (var offset = 0; offset < rowBytes; offset += 4)
         {
             var alpha = dst[offset + 3];
-            if (alpha == 255) continue;
+            if (alpha == 255)
+            {
+                continue;
+            }
 
             if (alpha == 0)
             {

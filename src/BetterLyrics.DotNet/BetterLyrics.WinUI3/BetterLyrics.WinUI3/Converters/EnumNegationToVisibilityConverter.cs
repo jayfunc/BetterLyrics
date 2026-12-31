@@ -8,9 +8,15 @@ public partial class EnumNegationToVisibilityConverter : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, string language)
     {
-        if (value == null || parameter == null) return Visibility.Collapsed;
+        if (value == null || parameter == null)
+        {
+            return Visibility.Collapsed;
+        }
 
-        if (!IsMatch(value, parameter)) return Visibility.Visible;
+        if (!IsMatch(value, parameter))
+        {
+            return Visibility.Visible;
+        }
 
         return Visibility.Collapsed;
     }
@@ -25,9 +31,13 @@ public partial class EnumNegationToVisibilityConverter : IValueConverter
         string? valueString;
 
         if (value.GetType().IsEnum)
+        {
             valueString = ((int)value).ToString();
+        }
         else
+        {
             valueString = value.ToString();
+        }
 
         return valueString == parameter.ToString();
     }

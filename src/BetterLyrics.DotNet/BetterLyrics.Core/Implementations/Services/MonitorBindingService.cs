@@ -77,12 +77,22 @@ public sealed partial class MonitorBindingService : IMonitorBindingService, IDis
             status.MonitorDeviceName,
             hasStableIdentity ? null : status.MonitorBounds);
 
-        if (monitor is null) return false;
+        if (monitor is null)
+        {
+            return false;
+        }
 
         // Keep an existing stable identity when DisplayConfig is temporarily unavailable and
         // the fallback monitor carries no device path.
-        if (!string.IsNullOrEmpty(monitor.DevicePath)) status.MonitorDevicePath = monitor.DevicePath;
-        if (!string.IsNullOrEmpty(monitor.EdidId)) status.MonitorEdid = monitor.EdidId;
+        if (!string.IsNullOrEmpty(monitor.DevicePath))
+        {
+            status.MonitorDevicePath = monitor.DevicePath;
+        }
+
+        if (!string.IsNullOrEmpty(monitor.EdidId))
+        {
+            status.MonitorEdid = monitor.EdidId;
+        }
 
         status.MonitorDeviceName = monitor.GdiDeviceName;
         status.MonitorBounds = _monitorProvider.GetMonitorRectFromDeviceName(monitor.GdiDeviceName);

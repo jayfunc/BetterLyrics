@@ -66,7 +66,11 @@ public sealed class WallpaperEngineService : IWallpaperEngineService
 
     public Task InitializeAsync()
     {
-        if (_initialized) return Task.CompletedTask;
+        if (_initialized)
+        {
+            return Task.CompletedTask;
+        }
+
         _initialized = true;
 
         try
@@ -159,7 +163,10 @@ public sealed class WallpaperEngineService : IWallpaperEngineService
                 // The install directory itself points at a Steam library even when
                 // the Steam registry key is unavailable.
                 var localLibraryRoot = TryGetSteamLibraryRoot(installDirectory);
-                if (localLibraryRoot != null) steamLibraryPaths.Add(localLibraryRoot);
+                if (localLibraryRoot != null)
+                {
+                    steamLibraryPaths.Add(localLibraryRoot);
+                }
 
                 wallpapers = await Task.Run(
                     () => WallpaperEngineHelper.ReadInstalledWallpapers(installDirectory, steamLibraryPaths),
@@ -188,8 +195,15 @@ public sealed class WallpaperEngineService : IWallpaperEngineService
 
     private void Poll(object? state)
     {
-        if (!_initialized) return;
-        if (Interlocked.Exchange(ref _isPolling, 1) == 1) return;
+        if (!_initialized)
+        {
+            return;
+        }
+
+        if (Interlocked.Exchange(ref _isPolling, 1) == 1)
+        {
+            return;
+        }
 
         try
         {
@@ -198,20 +212,32 @@ public sealed class WallpaperEngineService : IWallpaperEngineService
 
             // The configuration file still describes the last selected wallpaper
             // while Wallpaper Engine is closed, so it must not be polled then.
-            if (_isRunning != true) return;
+            if (_isRunning != true)
+            {
+                return;
+            }
 
-            if (_configPath == null || !File.Exists(_configPath)) return;
+            if (_configPath == null || !File.Exists(_configPath))
+            {
+                return;
+            }
 
             var configInfo = new FileInfo(_configPath);
             var stamp = $"{configInfo.LastWriteTimeUtc.Ticks}:{configInfo.Length}";
-            if (string.Equals(stamp, _configStamp, StringComparison.Ordinal)) return;
+            if (string.Equals(stamp, _configStamp, StringComparison.Ordinal))
+            {
+                return;
+            }
 
             var activeProjectPaths = WallpaperEngineHelper.ReadActiveProjectPathsFromFile(
                 _configPath, _installDirectory, Environment.UserName);
 
             // The file may be read while Wallpaper Engine is rewriting it.
             // Keep the previous state and retry on the next tick.
-            if (activeProjectPaths == null) return;
+            if (activeProjectPaths == null)
+            {
+                return;
+            }
 
             _configStamp = stamp;
             ApplyActiveProjectPaths(activeProjectPaths);
@@ -235,10 +261,16 @@ public sealed class WallpaperEngineService : IWallpaperEngineService
     {
         lock (_processStateLock)
         {
-            if (_isRunning == true && !_processExitWatchFailed) return;
+            if (_isRunning == true && !_processExitWatchFailed)
+            {
+                return;
+            }
 
             var now = DateTime.UtcNow;
-            if (now < _nextProcessProbeUtc) return;
+            if (now < _nextProcessProbeUtc)
+            {
+                return;
+            }
 
             _nextProcessProbeUtc = now + GetProcessProbeInterval();
         }
@@ -252,7 +284,10 @@ public sealed class WallpaperEngineService : IWallpaperEngineService
 
     private TimeSpan GetProcessProbeInterval()
     {
-        if (_isRunning == true) return RunningProcessProbeInterval;
+        if (_isRunning == true)
+        {
+            return RunningProcessProbeInterval;
+        }
 
         // Without a known install directory there is nothing to gain from frequent
         // scans; the install probe already looks for Wallpaper Engine on its own
@@ -286,7 +321,10 @@ public sealed class WallpaperEngineService : IWallpaperEngineService
                 }
             }
 
-            if (found == null) return false;
+            if (found == null)
+            {
+                return false;
+            }
 
             var watchedProcess = found;
             bool wasStopped;
@@ -356,7 +394,10 @@ public sealed class WallpaperEngineService : IWallpaperEngineService
             {
                 lock (_processStateLock)
                 {
-                    if (!ReferenceEquals(_runningProcess, process)) return;
+                    if (!ReferenceEquals(_runningProcess, process))
+                    {
+                        return;
+                    }
                 }
 
                 HandleProcessStopped();
@@ -377,7 +418,10 @@ public sealed class WallpaperEngineService : IWallpaperEngineService
 
         lock (_processStateLock)
         {
-            if (!ReferenceEquals(_runningProcess, process)) return;
+            if (!ReferenceEquals(_runningProcess, process))
+            {
+                return;
+            }
         }
 
         HandleProcessStopped();
@@ -390,7 +434,10 @@ public sealed class WallpaperEngineService : IWallpaperEngineService
 
         lock (_processStateLock)
         {
-            if (_isRunning == false && _runningProcess == null) return;
+            if (_isRunning == false && _runningProcess == null)
+            {
+                return;
+            }
 
             process = _runningProcess;
             _runningProcess = null;
@@ -404,7 +451,10 @@ public sealed class WallpaperEngineService : IWallpaperEngineService
 
         process?.Dispose();
 
-        if (!changed) return;
+        if (!changed)
+        {
+            return;
+        }
 
         _logger.LogInformation("Wallpaper Engine process stopped; no wallpaper is active.");
         RaiseActiveWallpaperChanged(NoActiveWallpapers);
@@ -416,18 +466,29 @@ public sealed class WallpaperEngineService : IWallpaperEngineService
 
         lock (_processStateLock)
         {
-            if (_isRunning != true) return;
+            if (_isRunning != true)
+            {
+                return;
+            }
+
             changed = SetActiveProjectPathsLocked(activeProjectPaths);
         }
 
-        if (!changed) return;
+        if (!changed)
+        {
+            return;
+        }
+
         RaiseActiveWallpaperChanged(activeProjectPaths);
     }
 
     private bool SetActiveProjectPathsLocked(IReadOnlySet<string> activeProjectPaths)
     {
         var previousProjectPaths = _activeProjectPaths;
-        if (previousProjectPaths != null && previousProjectPaths.SetEquals(activeProjectPaths)) return false;
+        if (previousProjectPaths != null && previousProjectPaths.SetEquals(activeProjectPaths))
+        {
+            return false;
+        }
 
         _activeProjectPaths = activeProjectPaths;
         return true;
@@ -444,7 +505,11 @@ public sealed class WallpaperEngineService : IWallpaperEngineService
 
     private void ProbeInstall(bool force = false)
     {
-        if (!force && DateTime.UtcNow - _lastInstallProbeUtc < InstallProbeInterval) return;
+        if (!force && DateTime.UtcNow - _lastInstallProbeUtc < InstallProbeInterval)
+        {
+            return;
+        }
+
         _lastInstallProbeUtc = DateTime.UtcNow;
 
         if (_installDirectory != null)
@@ -458,7 +523,10 @@ public sealed class WallpaperEngineService : IWallpaperEngineService
         }
 
         var installDirectory = FindInstallDirectory();
-        if (installDirectory == null) return;
+        if (installDirectory == null)
+        {
+            return;
+        }
 
         if (!string.Equals(_installDirectory, installDirectory, StringComparison.OrdinalIgnoreCase))
         {
@@ -489,7 +557,10 @@ public sealed class WallpaperEngineService : IWallpaperEngineService
                                 ? null
                                 : Path.GetDirectoryName(executablePath);
 
-                            if (directory != null && IsWallpaperEngineDirectory(directory)) return directory;
+                            if (directory != null && IsWallpaperEngineDirectory(directory))
+                            {
+                                return directory;
+                            }
                         }
                         catch
                         {
@@ -506,14 +577,20 @@ public sealed class WallpaperEngineService : IWallpaperEngineService
 
         foreach (var directory in GetRegistryInstallDirectories())
         {
-            if (IsWallpaperEngineDirectory(directory)) return directory;
+            if (IsWallpaperEngineDirectory(directory))
+            {
+                return directory;
+            }
         }
 
         var steamPath = GetSteamPath();
         foreach (var libraryDirectory in WallpaperEngineHelper.GetSteamLibraryPaths(steamPath))
         {
             var directory = Path.Combine(libraryDirectory, "steamapps", "common", "wallpaper_engine");
-            if (IsWallpaperEngineDirectory(directory)) return directory;
+            if (IsWallpaperEngineDirectory(directory))
+            {
+                return directory;
+            }
         }
 
         foreach (var programFiles in new[]
@@ -522,13 +599,19 @@ public sealed class WallpaperEngineService : IWallpaperEngineService
                      Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles)
                  })
         {
-            if (string.IsNullOrWhiteSpace(programFiles)) continue;
+            if (string.IsNullOrWhiteSpace(programFiles))
+            {
+                continue;
+            }
 
             var defaultSteamPath = Path.Combine(programFiles, "Steam");
             foreach (var libraryDirectory in WallpaperEngineHelper.GetSteamLibraryPaths(defaultSteamPath))
             {
                 var directory = Path.Combine(libraryDirectory, "steamapps", "common", "wallpaper_engine");
-                if (IsWallpaperEngineDirectory(directory)) return directory;
+                if (IsWallpaperEngineDirectory(directory))
+                {
+                    return directory;
+                }
             }
         }
 
@@ -553,7 +636,10 @@ public sealed class WallpaperEngineService : IWallpaperEngineService
 
     private static bool IsWallpaperEngineDirectory(string directory)
     {
-        if (string.IsNullOrWhiteSpace(directory) || !Directory.Exists(directory)) return false;
+        if (string.IsNullOrWhiteSpace(directory) || !Directory.Exists(directory))
+        {
+            return false;
+        }
 
         return File.Exists(Path.Combine(directory, "config.json")) ||
                File.Exists(Path.Combine(directory, "wallpaper64.exe")) ||

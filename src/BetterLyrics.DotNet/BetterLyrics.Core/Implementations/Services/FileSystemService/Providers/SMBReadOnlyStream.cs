@@ -49,7 +49,10 @@ public class SMBReadOnlyStream : Stream
 
     public override int Read(byte[] buffer, int offset, int count)
     {
-        if (_position >= _length) return 0;
+        if (_position >= _length)
+        {
+            return 0;
+        }
 
         // 如果要读的数据完全在缓存里，直接命中缓存返回
         if (_bufferStart != -1 && _position >= _bufferStart && _position + count <= _bufferStart + _bufferLength)
@@ -67,9 +70,15 @@ public class SMBReadOnlyStream : Stream
         // 由于 SMB 可能会限制单次请求大小，但这没关系，SMBLibrary 会返回它能给的最大实际数据
         var status = _store.ReadFile(out var data, _handle, _position, bytesToRequest);
 
-        if (status == NTStatus.STATUS_END_OF_FILE || data == null || data.Length == 0) return 0;
+        if (status == NTStatus.STATUS_END_OF_FILE || data == null || data.Length == 0)
+        {
+            return 0;
+        }
+
         if (status != NTStatus.STATUS_SUCCESS)
+        {
             throw new IOException($"SMB Read failed. Status: {status}, Position: {_position}, ChunkReq: {bytesToRequest}");
+        }
 
         // 更新缓存
         _bufferStart = _position;
@@ -96,7 +105,11 @@ public class SMBReadOnlyStream : Stream
 
     public override async ValueTask<int> ReadAsync(Memory<byte> buffer, CancellationToken cancellationToken = default)
     {
-        if (_position >= _length) return 0;
+        if (_position >= _length)
+        {
+            return 0;
+        }
+
         int count = buffer.Length;
 
         // 如果要读的数据完全在缓存里，直接命中缓存返回
@@ -120,9 +133,15 @@ public class SMBReadOnlyStream : Stream
             return (st, d);
         }, cancellationToken).ConfigureAwait(false);
 
-        if (status == NTStatus.STATUS_END_OF_FILE || data == null || data.Length == 0) return 0;
+        if (status == NTStatus.STATUS_END_OF_FILE || data == null || data.Length == 0)
+        {
+            return 0;
+        }
+
         if (status != NTStatus.STATUS_SUCCESS)
+        {
             throw new IOException($"SMB Read failed. Status: {status}, Position: {_position}, ChunkReq: {bytesToRequest}");
+        }
 
         // 更新缓存
         _bufferStart = _position;
@@ -159,7 +178,10 @@ public class SMBReadOnlyStream : Stream
                 break;
         }
 
-        if (newPos < 0) throw new IOException("Seek before beginning.");
+        if (newPos < 0)
+        {
+            throw new IOException("Seek before beginning.");
+        }
 
         _position = newPos;
         return _position;
@@ -183,6 +205,7 @@ public class SMBReadOnlyStream : Stream
     {
         base.Dispose(disposing);
         if (disposing)
+        {
             try
             {
                 _store.CloseFile(_handle);
@@ -190,5 +213,6 @@ public class SMBReadOnlyStream : Stream
             catch
             {
             }
+        }
     }
 }

@@ -31,11 +31,17 @@ public static class ColorHelper
         // 目标亮度与背景错开，但不极端
         double targetL;
         if (l >= 0.7)
+        {
             targetL = 0.35; // 背景很亮，前景适中偏暗
+        }
         else if (l <= 0.3)
+        {
             targetL = 0.75; // 背景很暗，前景适中偏亮
+        }
         else
+        {
             targetL = l > 0.5 ? l - 0.35 : l + 0.35; // 其余情况适度错开
+        }
 
         // 保持色相，适当提升饱和度
         var targetS = Math.Min(1.0, s + 0.2);
@@ -64,7 +70,10 @@ public static class ColorHelper
 
     public static AppColor GetHarmoniousColor(AppColor color, double factor = 0.2)
     {
-        if (color.A == 0) return Colors.Transparent;
+        if (color.A == 0)
+        {
+            return Colors.Transparent;
+        }
 
         var brightness = 0.299 * color.R + 0.587 * color.G + 0.114 * color.B;
 
@@ -114,11 +123,17 @@ public static class ColorHelper
             s = l > 0.5 ? delta / (2.0 - max - min) : delta / (max + min);
 
             if (max == r)
+            {
                 h = (g - b) / delta + (g < b ? 6 : 0);
+            }
             else if (max == g)
+            {
                 h = (b - r) / delta + 2;
+            }
             else
+            {
                 h = (r - g) / delta + 4;
+            }
 
             h /= 6.0;
         }
@@ -161,11 +176,31 @@ public static class ColorHelper
 
     private static double HueToRgb(double p, double q, double t)
     {
-        if (t < 0) t += 1;
-        if (t > 1) t -= 1;
-        if (t < 1.0 / 6.0) return p + (q - p) * 6 * t;
-        if (t < 1.0 / 2.0) return q;
-        if (t < 2.0 / 3.0) return p + (q - p) * (2.0 / 3.0 - t) * 6;
+        if (t < 0)
+        {
+            t += 1;
+        }
+
+        if (t > 1)
+        {
+            t -= 1;
+        }
+
+        if (t < 1.0 / 6.0)
+        {
+            return p + (q - p) * 6 * t;
+        }
+
+        if (t < 1.0 / 2.0)
+        {
+            return q;
+        }
+
+        if (t < 2.0 / 3.0)
+        {
+            return p + (q - p) * (2.0 / 3.0 - t) * 6;
+        }
+
         return p;
     }
 

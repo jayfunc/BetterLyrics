@@ -224,7 +224,10 @@ public sealed partial class LyricsCard : Control
 
     private void UpdateActiveLineForOffset()
     {
-        if (LyricsLines == null) return;
+        if (LyricsLines == null)
+        {
+            return;
+        }
 
         UpdateActiveLine(PlaybackPosition +
                          TimeSpan.FromMilliseconds(
@@ -242,7 +245,9 @@ public sealed partial class LyricsCard : Control
             else if (e.Property == PlaybackPositionProperty || e.Property == LyricsLinesProperty)
             {
                 if (card.LyricsLines != null)
+                {
                     card.UpdateActiveLineForOffset();
+                }
             }
             else if (e.Property == CoverAccentColorProperty)
             {
@@ -273,7 +278,10 @@ public sealed partial class LyricsCard : Control
                 }
 
                 card.Config = found;
-                if (App.Current.Resources.TryGetValue(styleKey, out var style)) card.Style = (Style)style;
+                if (App.Current.Resources.TryGetValue(styleKey, out var style))
+                {
+                    card.Style = (Style)style;
+                }
             }
         }
     }
@@ -284,10 +292,16 @@ public sealed partial class LyricsCard : Control
         var newActiveIndex = -1;
 
         for (var i = 0; i < lyrics.Count; i++)
+        {
             if (lyrics[i].StartMs <= position.TotalMilliseconds)
+            {
                 newActiveIndex = i;
+            }
             else
+            {
                 break;
+            }
+        }
 
         if (newActiveIndex != _currentActiveIndex && newActiveIndex != -1)
         {
@@ -299,7 +313,9 @@ public sealed partial class LyricsCard : Control
     private void ScrollToLine(int index)
     {
         if (_itemsControl == null || index < 0 || index >= _itemsControl.Items.Count)
+        {
             return;
+        }
 
         var container = _itemsControl.ContainerFromIndex(index) as UIElement;
         container?.StartBringIntoView(new BringIntoViewOptions

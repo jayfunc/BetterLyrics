@@ -49,24 +49,38 @@ public class UniversalMemoryReaderProvider : IUniversalMemoryReaderProvider
 
     private void Timer_Elapsed(object? sender, ElapsedEventArgs e)
     {
-        if (!Monitor.TryEnter(_lock)) return;
+        if (!Monitor.TryEnter(_lock))
+        {
+            return;
+        }
 
         try
         {
             var process = Process.GetProcessesByName(Config.ProcessName).FirstOrDefault();
-            if (process == null) return;
+            if (process == null)
+            {
+                return;
+            }
 
             var access = ACCESS_MASK.GENERIC_ALL;
             using var hProcess = OpenProcess(access, false, (uint)process.Id);
-            if (hProcess.IsInvalid) return;
+            if (hProcess.IsInvalid)
+            {
+                return;
+            }
 
             var currentTime = ReadValueFromConfig(hProcess, Config.CurrentTime);
 
             var totalDuration = ReadValueFromConfig(hProcess, Config.TotalDuration);
 
             if (currentTime >= 0 && totalDuration > 0)
+            {
                 OnProgressChanged?.Invoke(currentTime, totalDuration);
-            else if (currentTime >= 0) OnProgressChanged?.Invoke(currentTime, 0);
+            }
+            else if (currentTime >= 0)
+            {
+                OnProgressChanged?.Invoke(currentTime, 0);
+            }
         }
         finally
         {
@@ -76,24 +90,37 @@ public class UniversalMemoryReaderProvider : IUniversalMemoryReaderProvider
 
     private double ReadValueFromConfig(SafeHPROCESS hProcess, MemoryAddressDefinition def)
     {
-        if (string.IsNullOrEmpty(def.ModuleName)) return -1;
+        if (string.IsNullOrEmpty(def.ModuleName))
+        {
+            return -1;
+        }
 
         // A. 获取模块基址
         var moduleBase = GetModuleBaseAddress(hProcess, def.ModuleName);
-        if (moduleBase == IntPtr.Zero) return -1;
+        if (moduleBase == IntPtr.Zero)
+        {
+            return -1;
+        }
 
         // B. 计算最终读取地址
         IntPtr targetAddress;
         var startPtr = moduleBase + def.BaseOffset;
 
         if (def.PointerOffsets == null || def.PointerOffsets.Length == 0)
+        {
             // 直接读取模式
             targetAddress = startPtr;
+        }
         else
+        {
             // 多级指针模式
             targetAddress = GetAddressFromPointerChain(hProcess, startPtr, def.PointerOffsets);
+        }
 
-        if (targetAddress == IntPtr.Zero) return -1;
+        if (targetAddress == IntPtr.Zero)
+        {
+            return -1;
+        }
 
         // C. 读取原始数值
         double rawValue = 0;
@@ -122,16 +149,27 @@ public class UniversalMemoryReaderProvider : IUniversalMemoryReaderProvider
         var currentPtr = baseAddress;
 
         // 如果是直读（没有偏移），直接返回
-        if (offsets == null || offsets.Length == 0) return baseAddress;
+        if (offsets == null || offsets.Length == 0)
+        {
+            return baseAddress;
+        }
 
         // 1. 读取基址存放的第一个指针
         long firstPtrValue;
         if (Config.Is64Bit)
+        {
             firstPtrValue = ReadInt64(hProcess, baseAddress);
+        }
         else
+        {
             firstPtrValue = ReadInt32(hProcess, baseAddress);
+        }
 
-        if (firstPtrValue == 0) return IntPtr.Zero;
+        if (firstPtrValue == 0)
+        {
+            return IntPtr.Zero;
+        }
+
         currentPtr = (IntPtr)firstPtrValue;
 
         // 2. 循环遍历中间的偏移
@@ -141,16 +179,27 @@ public class UniversalMemoryReaderProvider : IUniversalMemoryReaderProvider
             var nextAddress = currentPtr + offsets[i];
 
             // 如果是最后一个偏移，直接返回该地址（不需要再读指针了，这已经是存数值的地址了）
-            if (i == offsets.Length - 1) return nextAddress;
+            if (i == offsets.Length - 1)
+            {
+                return nextAddress;
+            }
 
             // 读取下一级指针
             long nextPtrValue;
             if (Config.Is64Bit)
+            {
                 nextPtrValue = ReadInt64(hProcess, nextAddress);
+            }
             else
+            {
                 nextPtrValue = ReadInt32(hProcess, nextAddress);
+            }
 
-            if (nextPtrValue == 0) return IntPtr.Zero;
+            if (nextPtrValue == 0)
+            {
+                return IntPtr.Zero;
+            }
+
             currentPtr = (IntPtr)nextPtrValue;
         }
 
@@ -183,7 +232,9 @@ public class UniversalMemoryReaderProvider : IUniversalMemoryReaderProvider
         {
             using var pBuffer = new SafeHGlobalHandle(Marshal.SizeOf<T>());
             if (ReadProcessMemory(hProcess, address, pBuffer, (nuint)Marshal.SizeOf<T>(), out _))
+            {
                 return pBuffer.ToStructure<T>();
+            }
         }
         catch
         {
@@ -204,9 +255,15 @@ public class UniversalMemoryReaderProvider : IUniversalMemoryReaderProvider
             var sb = new StringBuilder(256);
 
             for (var i = 0; i < moduleCount; i++)
+            {
                 if (GetModuleBaseName(hProcess, hModules[i], sb, (uint)sb.Capacity) > 0)
+                {
                     if (sb.ToString().Equals(moduleName, StringComparison.OrdinalIgnoreCase))
+                    {
                         return hModules[i].DangerousGetHandle();
+                    }
+                }
+            }
         }
 
         return IntPtr.Zero;

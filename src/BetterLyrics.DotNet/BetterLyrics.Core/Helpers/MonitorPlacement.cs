@@ -27,7 +27,10 @@ public static class MonitorPlacement
     /// </summary>
     public static AppRect ClampToMonitor(AppRect rect, AppRect monitor)
     {
-        if (monitor.IsEmpty) return rect;
+        if (monitor.IsEmpty)
+        {
+            return rect;
+        }
 
         var width = Math.Min(rect.Width, monitor.Width);
         var height = Math.Min(rect.Height, monitor.Height);

@@ -45,6 +45,7 @@ public static class MockupHelper
                 var textGrid = new Grid { Width = 400 };
 
                 if (type == ComponentType.SongTitle)
+                {
                     textGrid.Children.Add(new TextBlock
                     {
                         Text = $"[{displayName}] BetterLyrics",
@@ -53,7 +54,9 @@ public static class MockupHelper
                         Foreground = primaryTextBrush,
                         HorizontalAlignment = contentAlign
                     });
+                }
                 else if (type == ComponentType.SongArtist)
+                {
                     textGrid.Children.Add(new TextBlock
                     {
                         Text = $"[{displayName}] The BetterLyrics Contributors",
@@ -61,7 +64,9 @@ public static class MockupHelper
                         Foreground = secondaryTextBrush,
                         HorizontalAlignment = contentAlign
                     });
+                }
                 else if (type == ComponentType.SongAlbum)
+                {
                     textGrid.Children.Add(new TextBlock
                     {
                         Text = $"[{displayName}] BetterLyrics",
@@ -69,6 +74,8 @@ public static class MockupHelper
                         Foreground = tertiaryTextBrush,
                         HorizontalAlignment = contentAlign
                     });
+                }
+
                 innerContent = textGrid;
                 break;
 

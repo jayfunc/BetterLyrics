@@ -1,5 +1,4 @@
 using BetterLyrics.Core.Constants;
-using BetterLyrics.Core.Enums;
 using BetterLyrics.Core.Extensions;
 using BetterLyrics.Core.Helpers;
 using BetterLyrics.Core.Helpers.Widget;
@@ -57,10 +56,16 @@ public partial class WidgetLiveStateService : IWidgetLiveStateService, IDisposab
 
     public void Initialize()
     {
-        if (_initialized) return;
+        if (_initialized)
+        {
+            return;
+        }
 
         // Third-party widgets require the Windows 11 22H2 widgets board (build 22621+).
-        if (!WidgetSupport.IsSupported) return;
+        if (!WidgetSupport.IsSupported)
+        {
+            return;
+        }
 
         _initialized = true;
 
@@ -110,11 +115,17 @@ public partial class WidgetLiveStateService : IWidgetLiveStateService, IDisposab
         {
             lock (_publishGate)
             {
-                if (_stopped) return;
+                if (_stopped)
+                {
+                    return;
+                }
 
                 var snapshot = BuildSnapshot();
 
-                if (!force && snapshot.ContentEquals(_lastWrittenSnapshot)) return;
+                if (!force && snapshot.ContentEquals(_lastWrittenSnapshot))
+                {
+                    return;
+                }
 
                 _lastWrittenSnapshot = snapshot;
                 WidgetSnapshotStore.Write(snapshot);
@@ -257,7 +268,10 @@ public partial class WidgetLiveStateService : IWidgetLiveStateService, IDisposab
                 _albumArtGate.Release();
             }
 
-            if (changed) PublishSnapshot(force: false);
+            if (changed)
+            {
+                PublishSnapshot(force: false);
+            }
         }
         catch (Exception ex)
         {
@@ -269,7 +283,10 @@ public partial class WidgetLiveStateService : IWidgetLiveStateService, IDisposab
     {
         var path = PathHelper.WidgetAlbumArtPath;
         var directory = Path.GetDirectoryName(path);
-        if (!string.IsNullOrEmpty(directory)) Directory.CreateDirectory(directory);
+        if (!string.IsNullOrEmpty(directory))
+        {
+            Directory.CreateDirectory(directory);
+        }
 
         var tempPath = path + ".tmp";
         File.WriteAllBytes(tempPath, bytes);
@@ -280,7 +297,10 @@ public partial class WidgetLiveStateService : IWidgetLiveStateService, IDisposab
     {
         try
         {
-            if (File.Exists(PathHelper.WidgetAlbumArtPath)) File.Delete(PathHelper.WidgetAlbumArtPath);
+            if (File.Exists(PathHelper.WidgetAlbumArtPath))
+            {
+                File.Delete(PathHelper.WidgetAlbumArtPath);
+            }
         }
         catch
         {
@@ -313,7 +333,10 @@ public partial class WidgetLiveStateService : IWidgetLiveStateService, IDisposab
             }
             catch (Exception ex)
             {
-                if (token.IsCancellationRequested) break;
+                if (token.IsCancellationRequested)
+                {
+                    break;
+                }
 
                 _logger.LogDebug(ex, "Widget command pipe failed; retrying.");
 
@@ -396,7 +419,10 @@ public partial class WidgetLiveStateService : IWidgetLiveStateService, IDisposab
 
         // The provider runs in its own process; tell it the playback session ended so the
         // widget doesn't keep showing a paused/playing card for an app that was closed.
-        if (_initialized) PublishIdleSnapshot();
+        if (_initialized)
+        {
+            PublishIdleSnapshot();
+        }
 
         GC.SuppressFinalize(this);
     }

@@ -10,7 +10,6 @@ using BetterLyrics.Core.Models.Domain;
 using BetterLyrics.Core.Models.Settings;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.DependencyInjection;
-using CommunityToolkit.Mvvm.Messaging;
 
 namespace BetterLyrics.Core.Implementations.Services.GsmtcService;
 
@@ -51,11 +50,17 @@ public abstract partial class GsmtcServiceBase : IGsmtcService
 
         AppTheme themeTypeSent;
         if (lyricsWindowStatus.IsAdaptToEnvironment)
+        {
             themeTypeSent = ColorHelper.GetElementThemeFromBackgroundColor(result.UnderlayColor);
+        }
         else if (lyricsWindowStatus.IsAdaptToAlbumArt)
+        {
             themeTypeSent = ColorHelper.GetElementThemeFromBackgroundColor(accentColors.First());
+        }
         else
+        {
             themeTypeSent = lyricsWindowStatus.WindowTheme;
+        }
 
         var isLight = themeTypeSent switch
         {
@@ -101,9 +106,13 @@ public abstract partial class GsmtcServiceBase : IGsmtcService
         else
         {
             if (isLight)
+            {
                 adaptiveColoredFontColor = darkAccentColors.ElementAtOrDefault(0);
+            }
             else
+            {
                 adaptiveColoredFontColor = lightAccentColors.ElementAtOrDefault(0);
+            }
         }
 
         result.ThemeType = themeTypeSent;

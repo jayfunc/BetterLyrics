@@ -155,8 +155,12 @@ public partial class LyricsWindowManagerControlViewModel : ObservableRecipient, 
             var windows = _windowManagerProvider.GetWindows(WindowType.NowPlayingWindow);
             var latest = windows.Last();
             foreach (var item in windows)
+            {
                 if (item != latest)
+                {
                     _windowManagerProvider.CloseWindow(item);
+                }
+            }
         }
     }
 

@@ -9,11 +9,20 @@ public static class CanvasTextLayoutExtensions
     {
         public void SetFontFamily(string? text, string cjk, string latin)
         {
-            if (canvasTextLayout == null) return;
-            if (text == null) return;
+            if (canvasTextLayout == null)
+            {
+                return;
+            }
+
+            if (text == null)
+            {
+                return;
+            }
 
             for (var i = 0; i < text.Length; i++)
+            {
                 canvasTextLayout.SetFontFamily(i, 1, LanguageHelper.IsCJK(text[i]) ? cjk : latin);
+            }
         }
     }
 }

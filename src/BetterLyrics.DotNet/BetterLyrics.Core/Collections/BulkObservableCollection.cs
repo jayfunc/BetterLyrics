@@ -26,7 +26,10 @@ public class BulkObservableCollection<T> : ObservableCollection<T>
 
     protected override void OnCollectionChanged(NotifyCollectionChangedEventArgs e)
     {
-        if (_suppressNotification) return;
+        if (_suppressNotification)
+        {
+            return;
+        }
 
         base.OnCollectionChanged(e);
     }
@@ -36,7 +39,10 @@ public class BulkObservableCollection<T> : ObservableCollection<T>
         ArgumentNullException.ThrowIfNull(items);
 
         var snapshot = items as IList<T> ?? items.ToList();
-        if (snapshot.Count == Count && snapshot.SequenceEqual(this)) return;
+        if (snapshot.Count == Count && snapshot.SequenceEqual(this))
+        {
+            return;
+        }
 
         CheckReentrancy();
 

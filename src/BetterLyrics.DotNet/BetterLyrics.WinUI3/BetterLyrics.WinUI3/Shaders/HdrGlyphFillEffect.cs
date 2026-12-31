@@ -25,7 +25,10 @@ internal readonly partial struct HdrGlyphFillEffect(float frontBoost, float glow
     {
         var fill = D2D.GetInput(0);
         var gain = 1 + Hlsl.Max(D2D.GetInput(1).W * frontBoost, D2D.GetInput(2).W * glowBoost);
-        if (fill.W <= 0 || gain <= 1) return fill;
+        if (fill.W <= 0 || gain <= 1)
+        {
+            return fill;
+        }
 
         // Keep the antialiased coverage and animated opacity of the original fill.
         return new Float4(

@@ -38,10 +38,15 @@ internal static class NdiInterop
 
         lock (Gate)
         {
-            if (_functions == null) return false;
+            if (_functions == null)
+            {
+                return false;
+            }
 
             if (_initializeRefCount == 0 && _functions.Initialize() == 0)
+            {
                 return false;
+            }
 
             _initializeRefCount++;
             functions = _functions;
@@ -53,8 +58,15 @@ internal static class NdiInterop
     {
         lock (Gate)
         {
-            if (_initializeRefCount == 0) return;
-            if (--_initializeRefCount > 0) return;
+            if (_initializeRefCount == 0)
+            {
+                return;
+            }
+
+            if (--_initializeRefCount > 0)
+            {
+                return;
+            }
 
             try
             {
@@ -69,32 +81,39 @@ internal static class NdiInterop
 
     public static NdiVideoFrame CreateBgraFrame(
         int width, int height, int frameRate, IntPtr data, int stride) => new()
-    {
-        Width = width,
-        Height = height,
-        FourCC = FourCcBgra,
-        FrameRateN = frameRate > 0 ? frameRate : 60,
-        FrameRateD = 1,
-        PictureAspectRatio = 0f,
-        FrameFormatType = FrameFormatProgressive,
-        Timecode = SynthesizeTimecode,
-        Data = data,
-        LineStrideInBytes = stride,
-        Metadata = IntPtr.Zero,
-        Timestamp = 0
-    };
+        {
+            Width = width,
+            Height = height,
+            FourCC = FourCcBgra,
+            FrameRateN = frameRate > 0 ? frameRate : 60,
+            FrameRateD = 1,
+            PictureAspectRatio = 0f,
+            FrameFormatType = FrameFormatProgressive,
+            Timecode = SynthesizeTimecode,
+            Data = data,
+            LineStrideInBytes = stride,
+            Metadata = IntPtr.Zero,
+            Timestamp = 0
+        };
 
     private static void TryLoad()
     {
         lock (Gate)
         {
-            if (_loadAttempted) return;
+            if (_loadAttempted)
+            {
+                return;
+            }
+
             _loadAttempted = true;
 
             try
             {
                 _library = LoadNativeLibrary();
-                if (_library == IntPtr.Zero) return;
+                if (_library == IntPtr.Zero)
+                {
+                    return;
+                }
 
                 _functions = new NdiFunctions(_library);
             }
@@ -136,13 +155,21 @@ internal static class NdiInterop
         HashSet<string> tried = new(StringComparer.OrdinalIgnoreCase);
         foreach (var directory in directories)
         {
-            if (string.IsNullOrWhiteSpace(directory)) continue;
+            if (string.IsNullOrWhiteSpace(directory))
+            {
+                continue;
+            }
 
             var path = Path.Combine(directory, fileName);
-            if (!tried.Add(path) || !File.Exists(path)) continue;
+            if (!tried.Add(path) || !File.Exists(path))
+            {
+                continue;
+            }
 
             if (NativeLibrary.TryLoad(path, out var handle))
+            {
                 return handle;
+            }
         }
 
         // Falls back to the OS search order (application folder, system directories, PATH).

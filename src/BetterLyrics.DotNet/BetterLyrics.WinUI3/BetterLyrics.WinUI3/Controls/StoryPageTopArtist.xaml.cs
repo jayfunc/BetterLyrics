@@ -52,7 +52,10 @@ public sealed partial class StoryPageTopArtist : UserControl
 
     public void PlayAnimation(ArtistPlayCount topArtist)
     {
-        if (topArtist == null) return;
+        if (topArtist == null)
+        {
+            return;
+        }
 
         ArtistNameTextBlock.Text = topArtist.Artist;
         PlayCount = 0;

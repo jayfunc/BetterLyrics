@@ -1,4 +1,3 @@
-using BetterLyrics.Core.Enums;
 using BetterLyrics.Core.Helpers;
 using BetterLyrics.Core.Interfaces.Services;
 using BetterLyrics.Core.Models;
@@ -99,7 +98,11 @@ public sealed partial class AboutControl : BaseUserControl
                 {
                     _gain += (MaxGain - _gain) * 0.00012f;
                     _phase += _increment;
-                    if (_phase > Math.PI * 2) _phase -= Math.PI * 2;
+                    if (_phase > Math.PI * 2)
+                    {
+                        _phase -= Math.PI * 2;
+                    }
+
                     buffer[i] = (float)Math.Sin(_phase) * _gain;
                 }
                 return buffer.Length;
@@ -264,15 +267,24 @@ public sealed partial class AboutControl : BaseUserControl
 
     private void CrtCanvas_LostFocus(object sender, RoutedEventArgs e)
     {
-        if (CrtOverlay.Visibility != Visibility.Visible || _closing) return;
+        if (CrtOverlay.Visibility != Visibility.Visible || _closing)
+        {
+            return;
+        }
 
         // Pointer taps on the canvas hand keyboard focus to the page's ScrollViewer;
         // pull it straight back so the credits shortcuts keep working.
         DispatcherQueue?.TryEnqueue(() =>
         {
-            if (CrtOverlay.Visibility != Visibility.Visible || _closing) return;
+            if (CrtOverlay.Visibility != Visibility.Visible || _closing)
+            {
+                return;
+            }
+
             if (!ReferenceEquals(FocusManager.GetFocusedElement(XamlRoot), CrtCanvas))
+            {
                 CrtCanvas.Focus(FocusState.Programmatic);
+            }
         });
     }
 
@@ -342,7 +354,11 @@ public sealed partial class AboutControl : BaseUserControl
 
     private void SubscribeCreditsCollections()
     {
-        if (_collectionsSubscribed) return;
+        if (_collectionsSubscribed)
+        {
+            return;
+        }
+
         ViewModel.Contributors.CollectionChanged += CreditsCollectionChanged;
         ViewModel.Donors.CollectionChanged += CreditsCollectionChanged;
         _collectionsSubscribed = true;
@@ -350,7 +366,11 @@ public sealed partial class AboutControl : BaseUserControl
 
     private void UnsubscribeCreditsCollections()
     {
-        if (!_collectionsSubscribed) return;
+        if (!_collectionsSubscribed)
+        {
+            return;
+        }
+
         ViewModel.Contributors.CollectionChanged -= CreditsCollectionChanged;
         ViewModel.Donors.CollectionChanged -= CreditsCollectionChanged;
         _collectionsSubscribed = false;
@@ -375,7 +395,11 @@ public sealed partial class AboutControl : BaseUserControl
 
     private void PlayCreditsButton_PointerPressed(object sender, PointerRoutedEventArgs e)
     {
-        if (CrtOverlay.Visibility == Visibility.Visible) return;
+        if (CrtOverlay.Visibility == Visibility.Visible)
+        {
+            return;
+        }
+
         _playButtonPressed = true;
         _longPressTimer.Stop();
         _longPressTimer.Start();
@@ -390,20 +414,31 @@ public sealed partial class AboutControl : BaseUserControl
     private void LongPressTimer_Tick(object? sender, object e)
     {
         _longPressTimer.Stop();
-        if (!_playButtonPressed || CrtOverlay.Visibility == Visibility.Visible) return;
+        if (!_playButtonPressed || CrtOverlay.Visibility == Visibility.Visible)
+        {
+            return;
+        }
+
         _suppressCreditsClickUntil = DateTime.UtcNow.AddMilliseconds(900);
         OpenCredits(rewind: true);
     }
 
     private void PlayCreditsButton_Click(object sender, RoutedEventArgs e)
     {
-        if (DateTime.UtcNow <= _suppressCreditsClickUntil) return;
+        if (DateTime.UtcNow <= _suppressCreditsClickUntil)
+        {
+            return;
+        }
+
         OpenCredits(rewind: false);
     }
 
     private void OpenCredits(bool rewind)
     {
-        if (CrtOverlay.Visibility == Visibility.Visible) return;
+        if (CrtOverlay.Visibility == Visibility.Visible)
+        {
+            return;
+        }
 
         var now = DateTime.UtcNow;
         _motionEnabled = ResolveMotionEnabled();
@@ -471,7 +506,11 @@ public sealed partial class AboutControl : BaseUserControl
 
     private void CloseCredits()
     {
-        if (_overlayState == CreditsOverlayState.Hidden || _closing) return;
+        if (_overlayState == CreditsOverlayState.Hidden || _closing)
+        {
+            return;
+        }
+
         var now = DateTime.UtcNow;
         _closing = true;
         _closeStartedAt = now;
@@ -537,7 +576,9 @@ public sealed partial class AboutControl : BaseUserControl
         _whineActive = false;
 
         if (forceHide)
+        {
             CrtOverlay.Visibility = Visibility.Collapsed;
+        }
     }
 
     // -------------------- Canvas draw --------------------
@@ -549,7 +590,11 @@ public sealed partial class AboutControl : BaseUserControl
 
     private void CrtCanvas_Draw(CanvasControl sender, CanvasDrawEventArgs args)
     {
-        if (CrtOverlay.Visibility != Visibility.Visible) return;
+        if (CrtOverlay.Visibility != Visibility.Visible)
+        {
+            return;
+        }
+
         _crtRenderer.Draw(sender, args.DrawingSession, _crtState);
     }
 
@@ -624,7 +669,10 @@ public sealed partial class AboutControl : BaseUserControl
         else
         {
             endOffset = containerHeight * 0.86 - panelHeight;
-            if (endOffset > startOffset) endOffset = startOffset;
+            if (endOffset > startOffset)
+            {
+                endOffset = startOffset;
+            }
         }
         _creditsStartOffset = startOffset;
         _creditsEndOffset = endOffset;
@@ -632,11 +680,18 @@ public sealed partial class AboutControl : BaseUserControl
 
     private void UpdateCreditsScroll(DateTime now, double dt, double startOffset, double endOffset)
     {
-        if (_isScrubbing) return;
+        if (_isScrubbing)
+        {
+            return;
+        }
 
         if (_isPaused)
         {
-            if (_creditsOffset > endOffset + 0.5) _reachedEndAt = default;
+            if (_creditsOffset > endOffset + 0.5)
+            {
+                _reachedEndAt = default;
+            }
+
             return;
         }
 
@@ -660,8 +715,14 @@ public sealed partial class AboutControl : BaseUserControl
         if (_creditsOffset <= endOffset)
         {
             _creditsOffset = endOffset;
-            if (_reachedEndAt == default) _reachedEndAt = now;
-            else if ((now - _reachedEndAt).TotalSeconds >= 3.0) ShowNoSignal();
+            if (_reachedEndAt == default)
+            {
+                _reachedEndAt = now;
+            }
+            else if ((now - _reachedEndAt).TotalSeconds >= 3.0)
+            {
+                ShowNoSignal();
+            }
         }
         else
         {
@@ -689,7 +750,11 @@ public sealed partial class AboutControl : BaseUserControl
 
     private void ShowNoSignal()
     {
-        if (_overlayState != CreditsOverlayState.Rolling) return;
+        if (_overlayState != CreditsOverlayState.Rolling)
+        {
+            return;
+        }
+
         _overlayState = CreditsOverlayState.NoSignal;
         _isPaused = true;
         _isRewinding = false;
@@ -721,7 +786,11 @@ public sealed partial class AboutControl : BaseUserControl
 
         _noSignalBlinkOn = true;
         _dvdIdleTimer.Stop();
-        if (_motionEnabled) _dvdIdleTimer.Start();
+        if (_motionEnabled)
+        {
+            _dvdIdleTimer.Start();
+        }
+
         UpdateOsdSpeedUi();
     }
 
@@ -729,7 +798,11 @@ public sealed partial class AboutControl : BaseUserControl
 
     private double[] GetChapterOffsets()
     {
-        if (_crtRenderer.ContentHeight <= 0) return [];
+        if (_crtRenderer.ContentHeight <= 0)
+        {
+            return [];
+        }
+
         var containerHeight = (double)CurrentVirtualHeight();
         var anchor = containerHeight * 0.2;
         var start = _creditsStartOffset;
@@ -749,7 +822,10 @@ public sealed partial class AboutControl : BaseUserControl
     private void ApplyChapter(int index)
     {
         var offsets = GetChapterOffsets();
-        if (offsets.Length == 0) return;
+        if (offsets.Length == 0)
+        {
+            return;
+        }
 
         index = Math.Clamp(index, 0, offsets.Length - 1);
         _creditsOffset = Math.Clamp(offsets[index], _creditsEndOffset, _creditsStartOffset);
@@ -764,16 +840,28 @@ public sealed partial class AboutControl : BaseUserControl
 
     private void JumpChapter(int delta)
     {
-        if (_overlayState != CreditsOverlayState.Rolling || !_creditsInitialized) return;
+        if (_overlayState != CreditsOverlayState.Rolling || !_creditsInitialized)
+        {
+            return;
+        }
 
         var offsets = GetChapterOffsets();
-        if (offsets.Length == 0) return;
+        if (offsets.Length == 0)
+        {
+            return;
+        }
 
         var current = 0;
         for (var i = 0; i < offsets.Length; i++)
         {
-            if (_creditsOffset <= offsets[i] + 1) current = i;
-            else break;
+            if (_creditsOffset <= offsets[i] + 1)
+            {
+                current = i;
+            }
+            else
+            {
+                break;
+            }
         }
 
         ApplyChapter(Math.Clamp(current + delta, 0, offsets.Length - 1));
@@ -783,7 +871,10 @@ public sealed partial class AboutControl : BaseUserControl
 
     private void AboutControl_PreviewKeyDown(object sender, KeyRoutedEventArgs e)
     {
-        if (CrtOverlay.Visibility != Visibility.Visible) return;
+        if (CrtOverlay.Visibility != Visibility.Visible)
+        {
+            return;
+        }
 
         if (_closing)
         {
@@ -799,14 +890,22 @@ public sealed partial class AboutControl : BaseUserControl
                 e.Handled = true;
                 return;
             }
-            if (!e.KeyStatus.WasKeyDown) CloseCredits();
+            if (!e.KeyStatus.WasKeyDown)
+            {
+                CloseCredits();
+            }
+
             e.Handled = true;
             return;
         }
 
         if (_overlayState == CreditsOverlayState.Intro)
         {
-            if (!e.KeyStatus.WasKeyDown && e.Key == VirtualKey.Escape) CloseCredits();
+            if (!e.KeyStatus.WasKeyDown && e.Key == VirtualKey.Escape)
+            {
+                CloseCredits();
+            }
+
             e.Handled = e.Key == VirtualKey.Escape;
             return;
         }
@@ -875,7 +974,10 @@ public sealed partial class AboutControl : BaseUserControl
 
     private void AboutControl_PreviewKeyUp(object sender, KeyRoutedEventArgs e)
     {
-        if (CrtOverlay.Visibility != Visibility.Visible || _overlayState != CreditsOverlayState.Rolling) return;
+        if (CrtOverlay.Visibility != Visibility.Visible || _overlayState != CreditsOverlayState.Rolling)
+        {
+            return;
+        }
 
         switch (e.Key)
         {
@@ -912,7 +1014,11 @@ public sealed partial class AboutControl : BaseUserControl
     private void LeftHoldTimer_Tick(object? sender, object e)
     {
         _leftHoldTimer.Stop();
-        if (_overlayState != CreditsOverlayState.Rolling) return;
+        if (_overlayState != CreditsOverlayState.Rolling)
+        {
+            return;
+        }
+
         _leftHoldFired = true;
         _isRewinding = true;
         _rewindSource = CreditsRewindSource.HoldLeft;
@@ -923,7 +1029,11 @@ public sealed partial class AboutControl : BaseUserControl
     private void RightHoldTimer_Tick(object? sender, object e)
     {
         _rightHoldTimer.Stop();
-        if (_overlayState != CreditsOverlayState.Rolling) return;
+        if (_overlayState != CreditsOverlayState.Rolling)
+        {
+            return;
+        }
+
         _rightHoldFired = true;
         _isFastForwardHeld = true;
         UpdateOsdSpeedUi();
@@ -931,7 +1041,10 @@ public sealed partial class AboutControl : BaseUserControl
 
     private void ToggleRewind()
     {
-        if (_overlayState != CreditsOverlayState.Rolling) return;
+        if (_overlayState != CreditsOverlayState.Rolling)
+        {
+            return;
+        }
 
         if (_isRewinding)
         {
@@ -967,17 +1080,30 @@ public sealed partial class AboutControl : BaseUserControl
     private CrtControlHover HitTestControls(Point p)
     {
         if (_overlayState != CreditsOverlayState.Rolling || !TryMapToVirtual(p, out var vp))
+        {
             return CrtControlHover.None;
+        }
+
         if (CrtCreditsRenderer.HitTestCloseButton((float)vp.X, (float)vp.Y))
+        {
             return CrtControlHover.CloseButton;
+        }
+
         if (CrtCreditsRenderer.HitTestHelpButton((float)vp.X, (float)vp.Y, CurrentVirtualHeight()))
+        {
             return CrtControlHover.HelpButton;
+        }
+
         return CrtControlHover.None;
     }
 
     private void CrtCanvas_PointerMoved(object sender, PointerRoutedEventArgs e)
     {
-        if (CrtOverlay.Visibility != Visibility.Visible) return;
+        if (CrtOverlay.Visibility != Visibility.Visible)
+        {
+            return;
+        }
+
         var now = DateTime.UtcNow;
 
         if (!_closing)
@@ -1007,7 +1133,9 @@ public sealed partial class AboutControl : BaseUserControl
                 }
 
                 if (_isScrubbing && overGlass)
+                {
                     SeekFromScrubberPointer(vp);
+                }
             }
             else
             {
@@ -1032,7 +1160,9 @@ public sealed partial class AboutControl : BaseUserControl
                     _shakeAccumulated = 0;
                     _lastShakeTrigger = now;
                     if (_motionEnabled && !_isScrubbing && _overlayState == CreditsOverlayState.Rolling)
+                    {
                         ShowGlitch(TimeSpan.FromMilliseconds(170), 0.85f);
+                    }
                 }
             }
             else if (dt > 0.3)
@@ -1047,9 +1177,16 @@ public sealed partial class AboutControl : BaseUserControl
 
     private void CrtCanvas_PointerPressed(object sender, PointerRoutedEventArgs e)
     {
-        if (CrtOverlay.Visibility != Visibility.Visible || _closing) return;
+        if (CrtOverlay.Visibility != Visibility.Visible || _closing)
+        {
+            return;
+        }
+
         CrtCanvas.Focus(FocusState.Programmatic);
-        if (_overlayState != CreditsOverlayState.Rolling) return;
+        if (_overlayState != CreditsOverlayState.Rolling)
+        {
+            return;
+        }
 
         var p = GetCanvasPoint(e);
         var control = HitTestControls(p);
@@ -1076,7 +1213,11 @@ public sealed partial class AboutControl : BaseUserControl
 
     private void CrtCanvas_PointerReleased(object sender, PointerRoutedEventArgs e)
     {
-        if (!_isScrubbing) return;
+        if (!_isScrubbing)
+        {
+            return;
+        }
+
         _isScrubbing = false;
         CrtCanvas.ReleasePointerCapture(e.Pointer);
         _reachedEndAt = default;
@@ -1086,7 +1227,11 @@ public sealed partial class AboutControl : BaseUserControl
 
     private void CrtCanvas_PointerCaptureLost(object sender, PointerRoutedEventArgs e)
     {
-        if (!_isScrubbing) return;
+        if (!_isScrubbing)
+        {
+            return;
+        }
+
         _isScrubbing = false;
         _reachedEndAt = default;
         UpdateOsdSpeedUi();
@@ -1094,7 +1239,11 @@ public sealed partial class AboutControl : BaseUserControl
 
     private void CrtCanvas_PointerExited(object sender, PointerRoutedEventArgs e)
     {
-        if (_isScrubbing) return;
+        if (_isScrubbing)
+        {
+            return;
+        }
+
         _hoverControl = CrtControlHover.None;
         _hoveredCreditIndex = -1;
         _isScrubberHovered = false;
@@ -1102,12 +1251,22 @@ public sealed partial class AboutControl : BaseUserControl
 
     private void CrtCanvas_PointerWheelChanged(object sender, PointerRoutedEventArgs e)
     {
-        if (CrtOverlay.Visibility != Visibility.Visible) return;
+        if (CrtOverlay.Visibility != Visibility.Visible)
+        {
+            return;
+        }
+
         e.Handled = true;
-        if (_overlayState != CreditsOverlayState.Rolling || _closing) return;
+        if (_overlayState != CreditsOverlayState.Rolling || _closing)
+        {
+            return;
+        }
 
         var delta = e.GetCurrentPoint(CrtCanvas).Properties.MouseWheelDelta;
-        if (delta == 0) return;
+        if (delta == 0)
+        {
+            return;
+        }
 
         if (_creditsInitialized)
         {
@@ -1121,8 +1280,16 @@ public sealed partial class AboutControl : BaseUserControl
 
     private void CrtCanvas_DoubleTapped(object sender, DoubleTappedRoutedEventArgs e)
     {
-        if (_overlayState != CreditsOverlayState.Rolling || _closing) return;
-        if (!TryMapToVirtual(e.GetPosition(CrtCanvas), out _)) return;
+        if (_overlayState != CreditsOverlayState.Rolling || _closing)
+        {
+            return;
+        }
+
+        if (!TryMapToVirtual(e.GetPosition(CrtCanvas), out _))
+        {
+            return;
+        }
+
         _speedMultiplier = _speedMultiplier >= 2 ? 1 : 2;
         UpdateOsdSpeedUi();
         e.Handled = true;
@@ -1130,7 +1297,10 @@ public sealed partial class AboutControl : BaseUserControl
 
     private void CrtCanvas_Tapped(object sender, TappedRoutedEventArgs e)
     {
-        if (CrtOverlay.Visibility != Visibility.Visible || _closing) return;
+        if (CrtOverlay.Visibility != Visibility.Visible || _closing)
+        {
+            return;
+        }
 
         if (_overlayState == CreditsOverlayState.NoSignal)
         {
@@ -1139,7 +1309,10 @@ public sealed partial class AboutControl : BaseUserControl
             return;
         }
 
-        if (_overlayState != CreditsOverlayState.Rolling) return;
+        if (_overlayState != CreditsOverlayState.Rolling)
+        {
+            return;
+        }
 
         if (_infoCardVisible && DateTime.UtcNow < _infoCardUntil)
         {
@@ -1149,9 +1322,21 @@ public sealed partial class AboutControl : BaseUserControl
             return;
         }
 
-        if (!TryMapToVirtual(e.GetPosition(CrtCanvas), out var vp)) return;
-        if (CrtCreditsRenderer.HitTestCloseButton((float)vp.X, (float)vp.Y)) return;
-        if (CrtCreditsRenderer.HitTestScrubber((float)vp.X, (float)vp.Y, CurrentVirtualHeight())) return;
+        if (!TryMapToVirtual(e.GetPosition(CrtCanvas), out var vp))
+        {
+            return;
+        }
+
+        if (CrtCreditsRenderer.HitTestCloseButton((float)vp.X, (float)vp.Y))
+        {
+            return;
+        }
+
+        if (CrtCreditsRenderer.HitTestScrubber((float)vp.X, (float)vp.Y, CurrentVirtualHeight()))
+        {
+            return;
+        }
+
         if (CrtCreditsRenderer.HitTestHelpButton((float)vp.X, (float)vp.Y, CurrentVirtualHeight()))
         {
             ShowInfoCard(_controlsHintTitle, _controlsHintText);
@@ -1160,12 +1345,17 @@ public sealed partial class AboutControl : BaseUserControl
         }
 
         var hit = _crtRenderer.HitTestCredits((float)vp.X, (float)vp.Y, (float)_creditsOffset);
-        if (hit is not { } h) return;
+        if (hit is not { } h)
+        {
+            return;
+        }
 
         if (h.IsContributor)
         {
             if (h.SourceIndex >= 0 && h.SourceIndex < ViewModel.Contributors.Count)
+            {
                 ShowContributorCard(ViewModel.Contributors[h.SourceIndex]);
+            }
         }
         else if (h.SourceIndex >= 0 && h.SourceIndex < ViewModel.Donors.Count)
         {
@@ -1176,7 +1366,11 @@ public sealed partial class AboutControl : BaseUserControl
 
     private void SeekFromScrubberPointer(Point virtualPoint)
     {
-        if (!_creditsInitialized) return;
+        if (!_creditsInitialized)
+        {
+            return;
+        }
+
         var bar = CrtCreditsRenderer.GetScrubberBarRect(CurrentVirtualHeight());
         var ratio = Math.Clamp((virtualPoint.X - bar.X) / bar.Width, 0.0, 1.0);
         _creditsOffset = _creditsStartOffset - ratio * (_creditsStartOffset - _creditsEndOffset);
@@ -1187,20 +1381,40 @@ public sealed partial class AboutControl : BaseUserControl
 
     private void UpdateRandomGlitch(DateTime now)
     {
-        if (!_motionEnabled || now < _glitchUntil.AddSeconds(0.4)) return;
-        if (now < _nextRandomGlitchAt) return;
+        if (!_motionEnabled || now < _glitchUntil.AddSeconds(0.4))
+        {
+            return;
+        }
+
+        if (now < _nextRandomGlitchAt)
+        {
+            return;
+        }
+
         _nextRandomGlitchAt = now.AddSeconds(Random.Shared.Next(9, 20));
         if (Random.Shared.NextDouble() < 0.35)
+        {
             ShowGlitch(TimeSpan.FromMilliseconds(Random.Shared.Next(90, 190)), 0.5f);
+        }
         else
+        {
             ShowGlitch(TimeSpan.FromMilliseconds(Random.Shared.Next(280, 560)), 1f);
+        }
     }
 
     private void ShowGlitch(TimeSpan duration, float depth)
     {
-        if (!_motionEnabled) return;
+        if (!_motionEnabled)
+        {
+            return;
+        }
+
         var now = DateTime.UtcNow;
-        if (now < _glitchUntil) return;
+        if (now < _glitchUntil)
+        {
+            return;
+        }
+
         _glitchStart = now;
         _glitchUntil = now + duration;
         _glitchSeed = (float)(Random.Shared.NextDouble() * 100.0);
@@ -1216,7 +1430,11 @@ public sealed partial class AboutControl : BaseUserControl
                          !_isScrubbing &&
                          (_speedMultiplier >= 2 || _isFastForwardHeld);
 
-        if (shouldPlay == _whineActive) return;
+        if (shouldPlay == _whineActive)
+        {
+            return;
+        }
+
         _whineActive = shouldPlay;
 
         if (shouldPlay)
@@ -1239,15 +1457,24 @@ public sealed partial class AboutControl : BaseUserControl
 
     private void UpdateOsdSpeedUi()
     {
-        if (_overlayState == CreditsOverlayState.NoSignal) return;
+        if (_overlayState == CreditsOverlayState.NoSignal)
+        {
+            return;
+        }
 
         _osdPlayState = _isPaused ? "PAUSE"
             : _isRewinding ? "REW"
             : _isFastForwardHeld ? "FF"
             : _gsmtcService.CurrentIsPlaying ? "PLAY" : "PAUSE";
 
-        if (_speedMultiplier == 1) _osdSpeed = "SP";
-        else _osdSpeed = $"×{_speedMultiplier:0.#}";
+        if (_speedMultiplier == 1)
+        {
+            _osdSpeed = "SP";
+        }
+        else
+        {
+            _osdSpeed = $"×{_speedMultiplier:0.#}";
+        }
 
         UpdateWhineState();
     }
@@ -1257,14 +1484,20 @@ public sealed partial class AboutControl : BaseUserControl
     private void GsmtcService_PropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
         if (e.PropertyName is not (nameof(IGsmtcService.CurrentSongInfo) or nameof(IGsmtcService.CurrentIsPlaying)))
+        {
             return;
+        }
 
         var flash = e.PropertyName == nameof(IGsmtcService.CurrentSongInfo);
         var dispatcher = DispatcherQueue;
         if (dispatcher == null || dispatcher.HasThreadAccess)
+        {
             UpdateNowPlayingOsd(flash);
+        }
         else
+        {
             dispatcher.TryEnqueue(() => UpdateNowPlayingOsd(flash));
+        }
     }
 
     private void UpdateNowPlayingOsd(bool flash)
@@ -1284,7 +1517,9 @@ public sealed partial class AboutControl : BaseUserControl
         _osdNowPlaying = string.IsNullOrEmpty(template) ? nowPlaying : string.Format(template, nowPlaying);
 
         if (flash && _motionEnabled && CrtOverlay.Visibility == Visibility.Visible)
+        {
             _osdFlashUntil = DateTime.UtcNow.AddMilliseconds(220);
+        }
 
         UpdateOsdSpeedUi();
     }
@@ -1299,7 +1534,9 @@ public sealed partial class AboutControl : BaseUserControl
         }
 
         if (_overlayState == CreditsOverlayState.NoSignal && _motionEnabled && !_dvdModeActive)
+        {
             _noSignalBlinkOn = !_noSignalBlinkOn;
+        }
     }
 
     private string ComputeSeasonalGreeting()
@@ -1319,7 +1556,10 @@ public sealed partial class AboutControl : BaseUserControl
         {
             var holiday = RegionalHolidayHelper.GetHoliday(regionCode, today);
             var holidayKey = GetHolidayResourceKey(holiday);
-            if (!string.IsNullOrEmpty(holidayKey)) text = L(holidayKey);
+            if (!string.IsNullOrEmpty(holidayKey))
+            {
+                text = L(holidayKey);
+            }
         }
 
         if (string.IsNullOrWhiteSpace(text) &&
@@ -1337,7 +1577,9 @@ public sealed partial class AboutControl : BaseUserControl
         {
             var name = RegionInfo.CurrentRegion.Name;
             if (!string.IsNullOrWhiteSpace(name) && !string.Equals(name, "ZZ", StringComparison.OrdinalIgnoreCase))
+            {
                 return name;
+            }
         }
         catch
         {
@@ -1384,7 +1626,10 @@ public sealed partial class AboutControl : BaseUserControl
 
     private void EnterDvdMode()
     {
-        if (_overlayState != CreditsOverlayState.NoSignal || _dvdModeActive) return;
+        if (_overlayState != CreditsOverlayState.NoSignal || _dvdModeActive)
+        {
+            return;
+        }
 
         _dvdModeActive = true;
         _dvdIdleTimer.Stop();
@@ -1400,11 +1645,17 @@ public sealed partial class AboutControl : BaseUserControl
 
     private void UpdateDvdScreensaver(DateTime now, double dt)
     {
-        if (!_dvdModeActive) return;
+        if (!_dvdModeActive)
+        {
+            return;
+        }
 
         var maxX = Math.Max(0, CrtCreditsRenderer.VirtualWidth - CrtCreditsRenderer.DvdLogoWidth);
         var maxY = Math.Max(0, CurrentVirtualHeight() - CrtCreditsRenderer.DvdLogoHeight);
-        if (maxX <= 0 || maxY <= 0) return;
+        if (maxX <= 0 || maxY <= 0)
+        {
+            return;
+        }
 
         _dvdX += _dvdVx * dt;
         _dvdY += _dvdVy * dt;
@@ -1454,14 +1705,19 @@ public sealed partial class AboutControl : BaseUserControl
         }
 
         if (_dvdCornerCelebration && now >= _dvdPerfectUntil)
+        {
             _dvdCornerCelebration = false;
+        }
     }
 
     private Color GetDvdColor(DateTime now)
     {
         var index = _dvdColorIndex;
         if (_dvdCornerCelebration)
+        {
             index = (int)((now - _dvdCornerCelebrationStart).TotalMilliseconds / 90) % DvdLogoColors.Length;
+        }
+
         return DvdLogoColors[index];
     }
 
@@ -1469,33 +1725,68 @@ public sealed partial class AboutControl : BaseUserControl
 
     private void ShowContributorCard(Contributor contributor)
     {
-        if (CrtOverlay.Visibility != Visibility.Visible || _overlayState != CreditsOverlayState.Rolling) return;
+        if (CrtOverlay.Visibility != Visibility.Visible || _overlayState != CreditsOverlayState.Rolling)
+        {
+            return;
+        }
 
         var badges = contributor.Badges ?? string.Empty;
         var roles = new List<string>();
-        if (badges.Contains("💻", StringComparison.Ordinal)) roles.Add($"[{L("AboutControlCreditsRoleCode")}]");
-        if (badges.Contains("🌐", StringComparison.Ordinal)) roles.Add($"[{L("AboutControlCreditsRoleI18n")}]");
-        if (badges.Contains("🧪", StringComparison.Ordinal)) roles.Add($"[{L("AboutControlCreditsRoleQa")}]");
-        if (badges.Contains("📝", StringComparison.Ordinal)) roles.Add($"[{L("AboutControlCreditsRoleDocs")}]");
+        if (badges.Contains("💻", StringComparison.Ordinal))
+        {
+            roles.Add($"[{L("AboutControlCreditsRoleCode")}]");
+        }
+
+        if (badges.Contains("🌐", StringComparison.Ordinal))
+        {
+            roles.Add($"[{L("AboutControlCreditsRoleI18n")}]");
+        }
+
+        if (badges.Contains("🧪", StringComparison.Ordinal))
+        {
+            roles.Add($"[{L("AboutControlCreditsRoleQa")}]");
+        }
+
+        if (badges.Contains("📝", StringComparison.Ordinal))
+        {
+            roles.Add($"[{L("AboutControlCreditsRoleDocs")}]");
+        }
 
         var builder = new StringBuilder();
-        if (roles.Count > 0) builder.Append(string.Join("  ", roles));
-        if (builder.Length > 0) builder.Append('\n');
+        if (roles.Count > 0)
+        {
+            builder.Append(string.Join("  ", roles));
+        }
+
+        if (builder.Length > 0)
+        {
+            builder.Append('\n');
+        }
+
         builder.Append(L("AboutControlCreditsContributorThanks"));
         if (badges.Contains("🌐", StringComparison.Ordinal))
+        {
             builder.Append('\n').Append(L("AboutControlCreditsSecretLine"));
+        }
 
         ShowInfoCard(string.IsNullOrWhiteSpace(contributor.Header) ? "?" : contributor.Header, builder.ToString());
     }
 
     private void ShowDonorCard(Donor donor)
     {
-        if (CrtOverlay.Visibility != Visibility.Visible || _overlayState != CreditsOverlayState.Rolling) return;
+        if (CrtOverlay.Visibility != Visibility.Visible || _overlayState != CreditsOverlayState.Rolling)
+        {
+            return;
+        }
 
         var name = donor.PatronName ?? "?";
         var anonymous = name.Contains('*');
         var body = anonymous ? L("AboutControlCreditsAnonymousDonor") : L("AboutControlCreditsDonorThanks");
-        if (!string.IsNullOrWhiteSpace(donor.Date)) body += $"\n{donor.Date}";
+        if (!string.IsNullOrWhiteSpace(donor.Date))
+        {
+            body += $"\n{donor.Date}";
+        }
+
         ShowInfoCard(name, body);
     }
 
@@ -1515,14 +1806,18 @@ public sealed partial class AboutControl : BaseUserControl
         s.TimeSeconds = t;
 
         if (_dvdModeActive && _overlayState == CreditsOverlayState.NoSignal)
+        {
             s.Mode = CrtScreenMode.Dvd;
+        }
         else
+        {
             s.Mode = _overlayState switch
             {
                 CreditsOverlayState.Intro => CrtScreenMode.Intro,
                 CreditsOverlayState.NoSignal => CrtScreenMode.NoSignal,
                 _ => CrtScreenMode.Rolling
             };
+        }
 
         s.IntroElapsed = _overlayState == CreditsOverlayState.Intro
             ? (float)(now - _openAt).TotalSeconds
@@ -1595,7 +1890,11 @@ public sealed partial class AboutControl : BaseUserControl
 
     private async void CrashDumpActionButton_Click(object sender, RoutedEventArgs e)
     {
-        if (sender is not Button { Tag: string tag } button) return;
+        if (sender is not Button { Tag: string tag } button)
+        {
+            return;
+        }
+
         var enabled = string.Equals(tag, "enable", StringComparison.Ordinal);
 
         button.IsEnabled = false;
@@ -1628,7 +1927,10 @@ public sealed partial class AboutControl : BaseUserControl
             Content = $"{_localizationService.GetLocalizedString("AboutControlLicensesPackages")} ({document.Packages.Count})"
         });
         foreach (var section in document.Sections)
+        {
             picker.Items.Add(new ComboBoxItem { Content = section.Title, Tag = section });
+        }
+
         picker.SelectedIndex = 0;
 
         if (Resources["ThirdPartyPackageTemplate"] is not DataTemplate packageTemplate)
@@ -1736,7 +2038,10 @@ public sealed partial class AboutControl : BaseUserControl
         try
         {
             var path = Path.Combine(AppContext.BaseDirectory, "THIRD-PARTY-NOTICES.json");
-            if (!File.Exists(path)) return null;
+            if (!File.Exists(path))
+            {
+                return null;
+            }
 
             return JsonSerializer.Deserialize<ThirdPartyNoticesDocument>(
                 File.ReadAllText(path),
@@ -1755,13 +2060,23 @@ public sealed partial class AboutControl : BaseUserControl
         var notices = ReadTextFile(Path.Combine(baseDirectory, "THIRD-PARTY-NOTICES.md"));
 
         if (license is null && notices is null)
+        {
             return _localizationService.GetLocalizedString("AboutControlOpenSourceMissing");
+        }
 
         var builder = new StringBuilder();
-        if (license is not null) builder.AppendLine(license.TrimEnd());
+        if (license is not null)
+        {
+            builder.AppendLine(license.TrimEnd());
+        }
+
         if (notices is not null)
         {
-            if (builder.Length > 0) builder.AppendLine().AppendLine(new string('-', 60)).AppendLine();
+            if (builder.Length > 0)
+            {
+                builder.AppendLine().AppendLine(new string('-', 60)).AppendLine();
+            }
+
             builder.Append(notices.TrimEnd());
         }
 
@@ -1801,7 +2116,10 @@ public sealed partial class AboutControl : BaseUserControl
             XamlRoot,
             localizationService.GetLocalizedString("ImportSettingsConfirmTitle"),
             localizationService.GetLocalizedString("ImportSettingsConfirmDescription"));
-        if (!confirmed) return;
+        if (!confirmed)
+        {
+            return;
+        }
 
         ViewModel.ImportSettingsCommand.Execute(null);
     }
@@ -1813,7 +2131,10 @@ public sealed partial class AboutControl : BaseUserControl
             XamlRoot,
             localizationService.GetLocalizedString("ClearCacheConfirmTitle"),
             localizationService.GetLocalizedString("ClearCacheConfirmDescription"));
-        if (!confirmed) return;
+        if (!confirmed)
+        {
+            return;
+        }
 
         ViewModel.ClearCacheFilesCommand.Execute(null);
     }

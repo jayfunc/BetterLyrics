@@ -21,7 +21,11 @@ public class StreamFileAbstraction : File.IFileAbstraction
     {
         get
         {
-            if (ReadStream.CanWrite) return ReadStream;
+            if (ReadStream.CanWrite)
+            {
+                return ReadStream;
+            }
+
             throw new InvalidOperationException(
                 "The underlying stream is read-only. Tag saving is not supported for this source.");
         }
@@ -29,6 +33,9 @@ public class StreamFileAbstraction : File.IFileAbstraction
 
     public void CloseStream(Stream stream)
     {
-        if (_closeStreamOnDispose) stream?.Dispose();
+        if (_closeStreamOnDispose)
+        {
+            stream?.Dispose();
+        }
     }
 }

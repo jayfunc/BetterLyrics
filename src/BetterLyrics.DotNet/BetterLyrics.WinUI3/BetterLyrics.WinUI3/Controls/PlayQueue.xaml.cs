@@ -38,7 +38,10 @@ public sealed partial class PlayQueue : BaseUserControl
             XamlRoot,
             _localizationService.GetLocalizedString("EmptyQueueConfirmTitle"),
             _localizationService.GetLocalizedString("EmptyQueueConfirmDescription"));
-        if (!confirmed) return;
+        if (!confirmed)
+        {
+            return;
+        }
 
         ViewModel.EmptyPlayingQueueCommand.Execute(null);
     }
@@ -55,11 +58,17 @@ public sealed partial class PlayQueue : BaseUserControl
 
     public void ScrollToPlayingItem()
     {
-        if (PlayingQueueListView == null) return;
+        if (PlayingQueueListView == null)
+        {
+            return;
+        }
 
         var targetItem = ViewModel.SMTCService.TrackPlayingQueue.ElementAtOrDefault(ViewModel.SMTCService.PlaybackState.PlayQueueIndex);
 
-        if (targetItem == null) return;
+        if (targetItem == null)
+        {
+            return;
+        }
 
         PlayingQueueListView.ScrollIntoView(targetItem);
     }
@@ -83,7 +92,10 @@ public sealed partial class PlayQueue : BaseUserControl
 
     private void AddToPlaylistButton_Click(object sender, RoutedEventArgs e)
     {
-        if (sender is not FrameworkElement element || element.DataContext is not PlayQueueItem item) return;
+        if (sender is not FrameworkElement element || element.DataContext is not PlayQueueItem item)
+        {
+            return;
+        }
 
         var playlists = ViewModel.AppSettings.StarredPlaylists
             .Where(x => x.FilterProperty == CommonSongProperty.M3UFilePath && x.FilterValue is string)
@@ -119,7 +131,10 @@ public sealed partial class PlayQueue : BaseUserControl
     {
         try
         {
-            if (!File.Exists(playlistPath)) throw new FileNotFoundException(null, playlistPath);
+            if (!File.Exists(playlistPath))
+            {
+                throw new FileNotFoundException(null, playlistPath);
+            }
 
             var trackPath = M3uPlaylistFile.GetTrackPath(track)
                 ?? throw new InvalidOperationException("Track path is not a local file.");

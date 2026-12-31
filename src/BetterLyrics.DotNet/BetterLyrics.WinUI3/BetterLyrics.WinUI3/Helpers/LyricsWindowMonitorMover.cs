@@ -46,18 +46,32 @@ internal static class LyricsWindowMonitorMover
 
         var windowRectAfter = MonitorPlacement.MapAndClamp(monitorRectBefore, targetRect, windowRectBefore);
 
-        if (!string.IsNullOrEmpty(monitor.DevicePath)) status.MonitorDevicePath = monitor.DevicePath;
-        if (!string.IsNullOrEmpty(monitor.EdidId)) status.MonitorEdid = monitor.EdidId;
+        if (!string.IsNullOrEmpty(monitor.DevicePath))
+        {
+            status.MonitorDevicePath = monitor.DevicePath;
+        }
+
+        if (!string.IsNullOrEmpty(monitor.EdidId))
+        {
+            status.MonitorEdid = monitor.EdidId;
+        }
+
         status.MonitorDeviceName = monitor.GdiDeviceName;
         status.MonitorBounds = targetRect;
 
         // A display that is connected but not part of the active desktop has no desktop area to
         // move onto; only persist the binding so the window is placed once the display is enabled.
-        if (!monitor.IsActive) return;
+        if (!monitor.IsActive)
+        {
+            return;
+        }
 
         status.WindowBounds = windowRectAfter;
 
-        if (window is null) return;
+        if (window is null)
+        {
+            return;
+        }
 
         if (status.IsWallpaper)
         {

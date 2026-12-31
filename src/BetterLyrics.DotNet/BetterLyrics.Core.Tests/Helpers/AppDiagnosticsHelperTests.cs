@@ -1,6 +1,6 @@
-using System.IO.Compression;
 using BetterLyrics.Core.Helpers;
 using BetterLyrics.Core.Models;
+using System.IO.Compression;
 
 namespace BetterLyrics.Core.Tests.Helpers;
 
@@ -19,7 +19,10 @@ public sealed class AppDiagnosticsHelperTests
     [TestCleanup]
     public void Cleanup()
     {
-        if (Directory.Exists(_directory)) Directory.Delete(_directory, recursive: true);
+        if (Directory.Exists(_directory))
+        {
+            Directory.Delete(_directory, recursive: true);
+        }
     }
 
     [TestMethod]

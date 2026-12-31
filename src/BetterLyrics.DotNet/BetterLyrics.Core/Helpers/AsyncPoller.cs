@@ -59,6 +59,7 @@ public partial class AsyncPoller : IDisposable
         try
         {
             while (await timer.WaitForNextTickAsync(token))
+            {
                 try
                 {
                     await action(token);
@@ -71,6 +72,7 @@ public partial class AsyncPoller : IDisposable
                 {
                     Logger?.LogError(ex, "A polled background operation failed.");
                 }
+            }
         }
         catch (OperationCanceledException)
         {

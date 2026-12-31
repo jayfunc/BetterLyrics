@@ -43,7 +43,10 @@ public sealed partial class LayoutPreviewControl : UserControl
 
     private static void OnLayoutProfileChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
-        if (d is LayoutPreviewControl control) control.RenderPreview();
+        if (d is LayoutPreviewControl control)
+        {
+            control.RenderPreview();
+        }
     }
 
     private static void OnTargetBoundsChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
@@ -82,7 +85,10 @@ public sealed partial class LayoutPreviewControl : UserControl
 
     public void RenderPreview()
     {
-        if (LayoutProfile == null) return;
+        if (LayoutProfile == null)
+        {
+            return;
+        }
 
         UpdateAspectRatio();
 

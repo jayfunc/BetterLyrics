@@ -67,7 +67,10 @@ public partial class SafeNumberBox : NumberBox
     {
         if (d is SafeNumberBox target)
         {
-            if (target._isSyncing) return;
+            if (target._isSyncing)
+            {
+                return;
+            }
 
             target._isSyncing = true;
             target.Value = (int)e.NewValue;
@@ -77,25 +80,41 @@ public partial class SafeNumberBox : NumberBox
 
     private void OnValueChanged(NumberBox sender, NumberBoxValueChangedEventArgs args)
     {
-        if (_isSyncing) return;
+        if (_isSyncing)
+        {
+            return;
+        }
+
         _isSyncing = true;
 
         try
         {
             var finalValue = sender.Value;
 
-            if (double.IsNaN(finalValue)) finalValue = DefaultValue;
+            if (double.IsNaN(finalValue))
+            {
+                finalValue = DefaultValue;
+            }
 
-            if (IsIntegerOnly) finalValue = Math.Round(finalValue);
+            if (IsIntegerOnly)
+            {
+                finalValue = Math.Round(finalValue);
+            }
 
             if (sender.Value != finalValue || double.IsNaN(sender.Value))
             {
                 sender.Value = finalValue;
-                if (double.IsNaN(args.NewValue)) sender.Text = finalValue.ToString();
+                if (double.IsNaN(args.NewValue))
+                {
+                    sender.Text = finalValue.ToString();
+                }
             }
 
             var newIntValue = Convert.ToInt32(finalValue);
-            if (IntValue != newIntValue) IntValue = newIntValue;
+            if (IntValue != newIntValue)
+            {
+                IntValue = newIntValue;
+            }
         }
         finally
         {

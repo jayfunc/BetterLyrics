@@ -51,16 +51,23 @@ public class WebDavFileSystem : IUnifiedFileSystem
 
         Uri targetUri;
         if (parentFolder == null)
+        {
             targetUri = _config.GetStandardUri();
+        }
         else
+        {
             targetUri = new Uri(parentFolder.Uri);
+        }
 
         var result = await _client.Propfind(targetUri.AbsoluteUri);
 
         if (result.IsSuccessful)
         {
             var parentUriString = targetUri.AbsoluteUri;
-            if (!parentUriString.EndsWith("/")) parentUriString += "/";
+            if (!parentUriString.EndsWith("/"))
+            {
+                parentUriString += "/";
+            }
 
             var targetPathClean = targetUri.AbsolutePath.TrimEnd('/');
 
@@ -69,7 +76,10 @@ public class WebDavFileSystem : IUnifiedFileSystem
                 var itemUri = new Uri(_baseAddress, res.Uri);
 
                 // 过滤掉文件夹自身
-                if (itemUri.AbsolutePath.TrimEnd('/') == targetPathClean) continue;
+                if (itemUri.AbsolutePath.TrimEnd('/') == targetPathClean)
+                {
+                    continue;
+                }
 
                 var name = res.DisplayName;
                 if (string.IsNullOrEmpty(name))
@@ -78,9 +88,15 @@ public class WebDavFileSystem : IUnifiedFileSystem
                     name = WebUtility.UrlDecode(name);
                 }
 
-                if (string.IsNullOrEmpty(name)) continue;
+                if (string.IsNullOrEmpty(name))
+                {
+                    continue;
+                }
 
-                if (name.StartsWith(".")) continue;
+                if (name.StartsWith("."))
+                {
+                    continue;
+                }
 
                 var isDir = res.IsCollection;
                 if (!isDir)
@@ -88,7 +104,10 @@ public class WebDavFileSystem : IUnifiedFileSystem
                     var extension = Path.GetExtension(name).ToLower();
                     // 如果后缀为空或不在白名单，跳过
                     if (string.IsNullOrEmpty(extension) ||
-                        !FileHelper.AllSupportedExtensions.Contains(extension)) continue;
+                        !FileHelper.AllSupportedExtensions.Contains(extension))
+                    {
+                        continue;
+                    }
                 }
 
                 list.Add(new FilesIndexItem
@@ -114,7 +133,10 @@ public class WebDavFileSystem : IUnifiedFileSystem
 
     public async Task<Stream?> OpenReadAsync(FilesIndexItem entity)
     {
-        if (entity == null) return null;
+        if (entity == null)
+        {
+            return null;
+        }
 
         // WebDavReadOnlyStream 内部已经实现了智能缓存池机制，直接返回即可
         return new WebDavReadOnlyStream(_httpClient, entity.Uri, entity.FileSize);

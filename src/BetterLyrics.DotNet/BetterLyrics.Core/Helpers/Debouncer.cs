@@ -48,7 +48,10 @@ public partial class Debouncer : IDisposable
 
     private Task SafeDelayAsync(int milliseconds, CancellationToken token)
     {
-        if (token.IsCancellationRequested) return Task.CompletedTask;
+        if (token.IsCancellationRequested)
+        {
+            return Task.CompletedTask;
+        }
 
         var tcs = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
 
@@ -74,7 +77,10 @@ public partial class Debouncer : IDisposable
 
         await SafeDelayAsync(delayMilliseconds ?? (int)Time.DebounceTimeout.TotalMilliseconds, _delayCts.Token);
 
-        if (Interlocked.Read(ref _currentVersion) == expectedVersion && !_delayCts.IsCancellationRequested) action();
+        if (Interlocked.Read(ref _currentVersion) == expectedVersion && !_delayCts.IsCancellationRequested)
+        {
+            action();
+        }
     }
 
     public async Task RunAsync(Func<Task> action, int? delayMilliseconds = null)
@@ -88,7 +94,9 @@ public partial class Debouncer : IDisposable
         await SafeDelayAsync(delayMilliseconds ?? (int)Time.DebounceTimeout.TotalMilliseconds, _delayCts.Token);
 
         if (Interlocked.Read(ref _currentVersion) == expectedVersion && !_delayCts.IsCancellationRequested)
+        {
             await action();
+        }
     }
 
     public async Task RunAsync(Func<CancellationToken, Task> action, int? delayMilliseconds = null)

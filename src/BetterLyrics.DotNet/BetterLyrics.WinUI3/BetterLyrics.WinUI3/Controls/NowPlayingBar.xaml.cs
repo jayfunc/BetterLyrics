@@ -152,7 +152,10 @@ public sealed partial class NowPlayingBar : BaseUserControl
 
     public void UpdateStatus()
     {
-        if (LyricsWindowStatus == null) return;
+        if (LyricsWindowStatus == null)
+        {
+            return;
+        }
 
         var windowHeight = XamlRoot?.Size.Height ?? double.PositiveInfinity;
         IsAutoHideEnabled = !LyricsWindowStatus.IsNowPlayingBarResident;
@@ -273,20 +276,29 @@ public sealed partial class NowPlayingBar : BaseUserControl
     private void UpdatePlayingQueueButtonChecked()
     {
         if (PlayingQueueButton is not null)
+        {
             PlayingQueueButton.IsChecked = IsPlayingQueueButtonChecked;
+        }
     }
 
     private void OnIsAutoHideEnabledChanged()
     {
         if (IsAutoHideEnabled)
         {
-            if (!_isPointerInBottomCommandGrid) BottomCommandGrid.Opacity = 0;
+            if (!_isPointerInBottomCommandGrid)
+            {
+                BottomCommandGrid.Opacity = 0;
+            }
+
             BottomCommandFlyoutTrigger.Opacity = 0;
         }
         else
         {
             BottomCommandGrid.Opacity = 1;
-            if (IsCompactMode) BottomCommandFlyoutTrigger.Opacity = 1;
+            if (IsCompactMode)
+            {
+                BottomCommandFlyoutTrigger.Opacity = 1;
+            }
         }
     }
 
@@ -301,7 +313,11 @@ public sealed partial class NowPlayingBar : BaseUserControl
             }
 
             BottomCommandFlyoutTrigger.Visibility = Visibility.Visible;
-            if (!IsAutoHideEnabled) BottomCommandFlyoutTrigger.Opacity = 1;
+            if (!IsAutoHideEnabled)
+            {
+                BottomCommandFlyoutTrigger.Opacity = 1;
+            }
+
             BottomCommandFlyoutTriggerHint.Translation = new Vector3(0, 0, 0);
         }
         else
@@ -355,7 +371,9 @@ public sealed partial class NowPlayingBar : BaseUserControl
     private void LyricsSettingsFlyout_Opened(object sender, object e)
     {
         if (LyricsSettingsFlyout.Content is LyricsWindowManagerControl content)
+        {
             content.ShowConfigPanel(LyricsWindowStatus);
+        }
     }
 
     private void LyricsSettingsShortcutMenuFlyoutItem_Click(object sender, RoutedEventArgs e)
@@ -387,9 +405,13 @@ public sealed partial class NowPlayingBar : BaseUserControl
         var ratio = pos.X / grid.ActualWidth;
         ViewModel.TimelineSliderThumbSeconds = TimelineSlider.Maximum * ratio;
         if (pos.X + TimelineSliderLyricsLineInfo.ActualWidth > grid.ActualWidth)
+        {
             targetX = (float)(grid.ActualWidth - TimelineSliderLyricsLineInfo.ActualWidth);
+        }
         else
+        {
             targetX = (float)pos.X;
+        }
 
         TimelineSliderLyricsLineInfo.Translation = new Vector3(targetX, 0, 0);
     }
@@ -437,7 +459,10 @@ public sealed partial class NowPlayingBar : BaseUserControl
         LyricsOpenHintGrid.Opacity = 1;
         ViewModel.UpdateVolume();
         _isPointerInBottomCommandGrid = true;
-        if (IsAutoHideEnabled && BottomCommandGrid.Children.Count != 0) BottomCommandGrid.Opacity = 1f;
+        if (IsAutoHideEnabled && BottomCommandGrid.Children.Count != 0)
+        {
+            BottomCommandGrid.Opacity = 1f;
+        }
 
         e.Handled = true;
     }
@@ -446,24 +471,36 @@ public sealed partial class NowPlayingBar : BaseUserControl
     {
         LyricsOpenHintGrid.Opacity = 0;
         _isPointerInBottomCommandGrid = false;
-        if (IsAutoHideEnabled && BottomCommandGrid.Children.Count != 0) BottomCommandGrid.Opacity = 0f;
+        if (IsAutoHideEnabled && BottomCommandGrid.Children.Count != 0)
+        {
+            BottomCommandGrid.Opacity = 0f;
+        }
 
         e.Handled = true;
     }
 
     private void BottomCommandFlyoutTrigger_PointerEntered(object sender, PointerRoutedEventArgs e)
     {
-        if (BottomCommandFlyoutContainer.Children.Count != 0) BottomCommandFlyoutTrigger.Opacity = 1f;
+        if (BottomCommandFlyoutContainer.Children.Count != 0)
+        {
+            BottomCommandFlyoutTrigger.Opacity = 1f;
+        }
     }
 
     private void BottomCommandFlyoutTrigger_PointerExited(object sender, PointerRoutedEventArgs e)
     {
-        if (BottomCommandFlyoutContainer.Children.Count != 0 && IsAutoHideEnabled) BottomCommandFlyoutTrigger.Opacity = 0f;
+        if (BottomCommandFlyoutContainer.Children.Count != 0 && IsAutoHideEnabled)
+        {
+            BottomCommandFlyoutTrigger.Opacity = 0f;
+        }
     }
 
     private void BottomCommandFlyoutTrigger_Tapped(object sender, TappedRoutedEventArgs e)
     {
-        if (BottomCommandFlyoutContainer.Children.Count != 0) BottomCommandFlyout.ShowAt(BottomCommandFlyoutTrigger);
+        if (BottomCommandFlyoutContainer.Children.Count != 0)
+        {
+            BottomCommandFlyout.ShowAt(BottomCommandFlyoutTrigger);
+        }
     }
 
     private void PlayingQueueButton_Click(object sender, RoutedEventArgs e)
@@ -482,17 +519,24 @@ public sealed partial class NowPlayingBar : BaseUserControl
         var amuid = GSMTCService.CurrentMediaSourceProviderInfo?.Provider;
         var path = await _programProvider.GetAppPathByAumidAsync(amuid);
         if (path != null)
+        {
             try
             {
                 var ok = await Launcher.LaunchUriAsync(new Uri(path));
-                if (!ok) _globalToastProvider.Show("OpenPlaybackSourceFailed", null, MessageSeverity.Warning);
+                if (!ok)
+                {
+                    _globalToastProvider.Show("OpenPlaybackSourceFailed", null, MessageSeverity.Warning);
+                }
             }
             catch (Exception)
             {
                 _globalToastProvider.Show("OpenPlaybackSourceFailed", null, MessageSeverity.Error);
             }
+        }
         else
+        {
             _globalToastProvider.Show("PlaybackSourceNotFound", null, MessageSeverity.Warning);
+        }
     }
 
     private void UserControl_SizeChanged(object sender, SizeChangedEventArgs e)

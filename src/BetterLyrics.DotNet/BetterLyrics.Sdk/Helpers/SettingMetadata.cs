@@ -15,10 +15,16 @@ internal static class SettingMetadata
     public static string GetHeader(ILocalizer localizer, MemberInfo member, string? fallback = null)
     {
         var localized = localizer[$"Settings.{member.Name}.Label"];
-        if (IsTranslated(localized, member.Name)) return localized;
+        if (IsTranslated(localized, member.Name))
+        {
+            return localized;
+        }
 
         var displayName = member.GetCustomAttribute<DisplayAttribute>()?.GetName();
-        if (!string.IsNullOrWhiteSpace(displayName)) return displayName;
+        if (!string.IsNullOrWhiteSpace(displayName))
+        {
+            return displayName;
+        }
 
         return string.IsNullOrWhiteSpace(fallback) ? member.Name : fallback;
     }
@@ -26,7 +32,10 @@ internal static class SettingMetadata
     public static string GetDescription(ILocalizer localizer, MemberInfo member)
     {
         var localized = localizer[$"Settings.{member.Name}.Desc"];
-        if (IsTranslated(localized, member.Name)) return localized;
+        if (IsTranslated(localized, member.Name))
+        {
+            return localized;
+        }
 
         return member.GetCustomAttribute<DisplayAttribute>()?.GetDescription() ?? string.Empty;
     }
@@ -34,7 +43,10 @@ internal static class SettingMetadata
     public static string GetButtonText(ILocalizer localizer, MemberInfo member, string? fallback)
     {
         var localized = localizer[$"Settings.{member.Name}.Button"];
-        if (IsTranslated(localized, member.Name)) return localized;
+        if (IsTranslated(localized, member.Name))
+        {
+            return localized;
+        }
 
         return string.IsNullOrWhiteSpace(fallback) ? GetHeader(localizer, member) : fallback;
     }
@@ -48,6 +60,7 @@ internal static class SettingMetadata
     {
         var range = property.GetCustomAttribute<RangeAttribute>();
         if (range != null)
+        {
             try
             {
                 return (Convert.ToDouble(range.Minimum), Convert.ToDouble(range.Maximum));
@@ -56,6 +69,7 @@ internal static class SettingMetadata
             {
                 // Non-numeric ranges are not meaningful for NumberBox; fall back to the defaults.
             }
+        }
 
         return (NumberSettingDef.DefaultMin, NumberSettingDef.DefaultMax);
     }

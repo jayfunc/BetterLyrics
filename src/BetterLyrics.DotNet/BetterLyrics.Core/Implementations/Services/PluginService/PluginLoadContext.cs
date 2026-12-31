@@ -15,7 +15,10 @@ public class PluginLoadContext : AssemblyLoadContext
     protected override Assembly? Load(AssemblyName assemblyName)
     {
         var assemblyPath = _resolver.ResolveAssemblyToPath(assemblyName);
-        if (assemblyPath != null) return LoadFromAssemblyPath(assemblyPath);
+        if (assemblyPath != null)
+        {
+            return LoadFromAssemblyPath(assemblyPath);
+        }
 
         // return null to use the default AssemblyLoadContext
         return null;
@@ -24,7 +27,10 @@ public class PluginLoadContext : AssemblyLoadContext
     protected override IntPtr LoadUnmanagedDll(string unmanagedDllName)
     {
         var libraryPath = _resolver.ResolveUnmanagedDllToPath(unmanagedDllName);
-        if (libraryPath != null) return LoadUnmanagedDllFromPath(libraryPath);
+        if (libraryPath != null)
+        {
+            return LoadUnmanagedDllFromPath(libraryPath);
+        }
 
         // return IntPtr.Zero to use the default AssemblyLoadContext
         return IntPtr.Zero;

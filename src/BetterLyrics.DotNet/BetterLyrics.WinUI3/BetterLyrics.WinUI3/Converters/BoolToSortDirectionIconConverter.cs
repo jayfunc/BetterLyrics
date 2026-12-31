@@ -1,7 +1,6 @@
+using FluentIcons.Common;
 using Microsoft.UI.Xaml.Data;
 using System;
-
-using FluentIcons.Common;
 namespace BetterLyrics.WinUI3.Converters;
 
 public partial class BoolToSortDirectionIconConverter : IValueConverter

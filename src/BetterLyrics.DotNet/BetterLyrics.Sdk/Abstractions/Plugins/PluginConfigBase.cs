@@ -17,17 +17,33 @@ public abstract class PluginConfigBase
 
     protected T Get<T>(T defaultValue = default!, [CallerMemberName] string? key = null)
     {
-        if (_configurator == null) return defaultValue;
+        if (_configurator == null)
+        {
+            return defaultValue;
+        }
 
         try
         {
             var raw = _configurator.Get(key ?? string.Empty, defaultValue!);
-            if (raw is null) return defaultValue;
-            if (raw is T typed) return typed;
+            if (raw is null)
+            {
+                return defaultValue;
+            }
 
-            if (raw is JsonElement element) return ConvertJsonElement(element, defaultValue);
+            if (raw is T typed)
+            {
+                return typed;
+            }
 
-            if (typeof(T).IsEnum) return (T)Enum.Parse(typeof(T), raw.ToString() ?? string.Empty, true);
+            if (raw is JsonElement element)
+            {
+                return ConvertJsonElement(element, defaultValue);
+            }
+
+            if (typeof(T).IsEnum)
+            {
+                return (T)Enum.Parse(typeof(T), raw.ToString() ?? string.Empty, true);
+            }
 
             return (T)Convert.ChangeType(raw, typeof(T), CultureInfo.InvariantCulture);
         }
@@ -48,20 +64,32 @@ public abstract class PluginConfigBase
 
     private static T ConvertJsonElement<T>(JsonElement element, T defaultValue)
     {
-        if (element.ValueKind is JsonValueKind.Null or JsonValueKind.Undefined) return defaultValue;
+        if (element.ValueKind is JsonValueKind.Null or JsonValueKind.Undefined)
+        {
+            return defaultValue;
+        }
 
         try
         {
-            if (typeof(T) == typeof(string)) return (T)(object)(element.GetString() ?? string.Empty);
+            if (typeof(T) == typeof(string))
+            {
+                return (T)(object)(element.GetString() ?? string.Empty);
+            }
 
             if (typeof(T).IsEnum)
+            {
                 return (T)Enum.Parse(typeof(T), element.GetString() ?? string.Empty, true);
+            }
 
             if (typeof(T) == typeof(bool) && element.ValueKind is JsonValueKind.True or JsonValueKind.False)
+            {
                 return (T)(object)element.GetBoolean();
+            }
 
             if (IsNumeric(typeof(T)))
+            {
                 return (T)Convert.ChangeType(element.GetDouble(), typeof(T), CultureInfo.InvariantCulture);
+            }
 
             return JsonSerializer.Deserialize<T>(element.GetRawText()) ?? defaultValue;
         }

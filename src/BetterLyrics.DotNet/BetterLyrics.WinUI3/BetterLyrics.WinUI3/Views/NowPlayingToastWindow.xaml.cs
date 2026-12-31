@@ -60,7 +60,10 @@ public sealed partial class NowPlayingToastWindow : BaseWindow,
     private void SyncNowPlayingTheme()
     {
         var settingsService = Ioc.Default.GetRequiredService<ISettingsService>();
-        if (settingsService == null || this.Content == null) return;
+        if (settingsService == null || this.Content == null)
+        {
+            return;
+        }
 
         var theme = settingsService.AppSettings.GeneralSettings.NowPlayingNotificationTheme;
         if (theme == AppTheme.Default)

@@ -10,7 +10,6 @@ using Microsoft.UI;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Numerics;
 using System.Threading.Tasks;
 using Windows.Foundation;
 using Windows.Graphics.DirectX;
@@ -336,7 +335,11 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
 
     private void ResolveFont()
     {
-        if (_fontResolved) return;
+        if (_fontResolved)
+        {
+            return;
+        }
+
         _fontResolved = true;
 
         const string family = "Fusion Pixel 12px Prop zh-Hans";
@@ -376,7 +379,11 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
 
     private void EnsureTextFormats()
     {
-        if (_formatsReady) return;
+        if (_formatsReady)
+        {
+            return;
+        }
+
         _formatsReady = true;
 
         CanvasTextFormat Make(float size, CanvasHorizontalAlignment align, CanvasWordWrapping wrap)
@@ -430,9 +437,17 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
 
     private void ClearContentLayouts()
     {
-        foreach (var item in _creditTexts) item.Layout?.Dispose();
+        foreach (var item in _creditTexts)
+        {
+            item.Layout?.Dispose();
+        }
+
         _creditTexts.Clear();
-        foreach (var item in _creditNames) item.Layout?.Dispose();
+        foreach (var item in _creditNames)
+        {
+            item.Layout?.Dispose();
+        }
+
         _creditNames.Clear();
         _contentHeight = 0;
         _logoTop = 0;
@@ -460,7 +475,11 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
 
     private void EnsureContentLayout(ICanvasResourceCreator rc)
     {
-        if (!_contentDirty) return;
+        if (!_contentDirty)
+        {
+            return;
+        }
+
         _contentDirty = false;
 
         ClearContentLayouts();
@@ -471,7 +490,11 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
 
         void AddCentered(string text, float fontSize, Color color, float maxWidth, CanvasWordWrapping wrap, ref float cursor, float gapAfter)
         {
-            if (string.IsNullOrWhiteSpace(text)) return;
+            if (string.IsNullOrWhiteSpace(text))
+            {
+                return;
+            }
+
             var (layout, height) = CreateLayout(rc, text, fontSize, maxWidth, wrap);
             _creditTexts.Add(new CreditTextItem
             {
@@ -505,7 +528,9 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
             y += 84f;
             AddCentered(_directorHeader, 24f, Amber, contentW, CanvasWordWrapping.Wrap, ref y, 10f);
             if (!string.IsNullOrWhiteSpace(_directorBody))
+            {
                 AddCentered(_directorBody, 12f, DimText, 380f, CanvasWordWrapping.Wrap, ref y, 0f);
+            }
         }
 
         y += 104f;
@@ -517,7 +542,10 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
         AddCentered(_sloganCn, 12f, DimText, contentW, CanvasWordWrapping.Wrap, ref y, 12f);
         AddCentered(_cityTitle, 12f, DimText, contentW, CanvasWordWrapping.NoWrap, ref y, 4f);
         if (!string.IsNullOrWhiteSpace(_seasonalGreeting))
+        {
             AddCentered(_seasonalGreeting, 12f, Amber, 400f, CanvasWordWrapping.Wrap, ref y, 10f);
+        }
+
         AddCentered(_copyright, 12f, DimText, contentW, CanvasWordWrapping.Wrap, ref y, 2f);
         AddCentered(_license, 12f, DimText, contentW, CanvasWordWrapping.NoWrap, ref y, 16f);
         AddCentered(_thanksLine, 12f, DimText, 400f, CanvasWordWrapping.Wrap, ref y, 12f);
@@ -549,13 +577,22 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
                 var index = rowStart + c;
                 string text;
                 if (isContributor && items[index] is Contributor contributor)
+                {
                     text = contributor.Header ?? "";
+                }
                 else if (!isContributor && items[index] is Donor donor)
+                {
                     text = donor.PatronName ?? "";
+                }
                 else
+                {
                     text = "";
+                }
 
-                if (string.IsNullOrWhiteSpace(text)) continue;
+                if (string.IsNullOrWhiteSpace(text))
+                {
+                    continue;
+                }
 
                 var (layout, height) = CreateLayout(rc, text, 12f, columnW - 6f, CanvasWordWrapping.Wrap);
                 var item = new CreditNameItem
@@ -571,9 +608,16 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
                     DisplayName = text
                 };
                 _creditNames.Add(item);
-                if (item.Height > rowHeight) rowHeight = item.Height;
+                if (item.Height > rowHeight)
+                {
+                    rowHeight = item.Height;
+                }
             }
-            if (rowHeight <= 0f) rowHeight = 18f;
+            if (rowHeight <= 0f)
+            {
+                rowHeight = 18f;
+            }
+
             y += rowHeight + rowGap;
         }
 
@@ -586,7 +630,10 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
     {
         var width = (float)canvas.ActualWidth;
         var height = (float)canvas.ActualHeight;
-        if (width <= 1f || height <= 1f) return;
+        if (width <= 1f || height <= 1f)
+        {
+            return;
+        }
 
         var dpiScale = canvas.Dpi <= 0 ? 1f : (float)(canvas.Dpi / 96.0);
         _canvasW = width;
@@ -599,7 +646,9 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
         EnsureScreenResources(canvas, width, height);
         EnsureTargets(canvas, w, h);
         if (_postEffect == null || _contentTarget == null || _signalTarget == null || _warpTarget == null || _postTarget == null)
+        {
             return;
+        }
 
         EnsureTextFormats();
         EnsureContentLayout(canvas);
@@ -655,7 +704,10 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
     {
         var pxW = _targetW;
         var pxH = _targetH;
-        if (pxW <= 0 || pxH <= 0) return;
+        if (pxW <= 0 || pxH <= 0)
+        {
+            return;
+        }
 
         var e = st.Mode == CrtScreenMode.Intro ? st.IntroElapsed : 99f;
         var introSnow = st.Mode == CrtScreenMode.Intro && e >= IntroBarsEnd;
@@ -675,9 +727,13 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
         if (st.MotionEnabled)
         {
             if (st.Mode == CrtScreenMode.Intro && e < 0.8f)
+            {
                 rollPx = (1f - e / 0.8f) * pxH * 0.11f * MathF.Sin(e * 44f);
+            }
             else if (st.GlitchIntensity > 0f)
+            {
                 rollPx = pxH * 0.05f * MathF.Sin(t * 27f + st.GlitchSeed) * st.GlitchIntensity;
+            }
         }
 
         using (var ss = _signalTarget!.CreateDrawingSession())
@@ -724,7 +780,9 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
         var snowUnder = 0f;
         var snowOver = 0f;
         if (st.Mode == CrtScreenMode.NoSignal || introSnow)
+        {
             snowUnder = 1f;
+        }
 
         var tearY = st.TearY;
         var tearStrength = 0f;
@@ -738,7 +796,9 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
                 tearY = st.TearY;
             }
             if (st.Mode == CrtScreenMode.Dvd)
+            {
                 snowOver *= 0.35f;
+            }
         }
 
         var flicker = 1f;
@@ -746,7 +806,9 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
         {
             flicker = 1f + 0.011f * MathF.Sin(t * 41.3f) + 0.009f * (Hash01(t * 13.7f) - 0.5f) * 2f;
             if (st.GlitchIntensity > 0f)
+            {
                 flicker += 0.025f * st.GlitchIntensity * MathF.Sin(t * 93f);
+            }
         }
 
         var brightness = 1.16f;
@@ -798,7 +860,9 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
 
         var length = mapW * mapH * 4;
         if (_warpPixels == null || _warpPixels.Length != length)
+        {
             _warpPixels = new byte[length];
+        }
 
         // The curvature field only changes with the size; the animated parts are folded in each frame.
         for (var y = 0; y < mapH; y++)
@@ -884,7 +948,9 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
 
         var barW = VirtualWidth / IntroBarColors.Length;
         for (var i = 0; i < IntroBarColors.Length; i++)
+        {
             ds.FillRectangle(i * barW, 0, barW + 1f, _virtualH, IntroBarColors[i]);
+        }
 
         ds.FillRectangle(0, _virtualH - 52f, VirtualWidth, 52f, ScreenBlack);
         ds.DrawText("AV-1", 16f, 14f, Cream, _fmtLeft24!);
@@ -908,7 +974,11 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
         foreach (var item in _creditTexts)
         {
             var screenY = offset + item.Top;
-            if (screenY + item.Height < -6f || screenY > _virtualH + 6f) continue;
+            if (screenY + item.Height < -6f || screenY > _virtualH + 6f)
+            {
+                continue;
+            }
+
             var alpha = EdgeFade(screenY, item.Height);
             ds.DrawTextLayout(item.Layout, item.X, MathF.Round(screenY), WithAlpha(item.Color, alpha));
         }
@@ -916,7 +986,10 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
         foreach (var item in _creditNames)
         {
             var screenY = offset + item.Top;
-            if (screenY + item.Height < -6f || screenY > _virtualH + 6f) continue;
+            if (screenY + item.Height < -6f || screenY > _virtualH + 6f)
+            {
+                continue;
+            }
 
             var focusY = _virtualH * 0.5f;
             var falloff = MathF.Max(_virtualH * 0.30f, 64f);
@@ -960,16 +1033,26 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
     {
         var fade = 1f;
         const float margin = 24f;
-        if (top < margin) fade *= Math.Clamp((top + height) / margin, 0f, 1f);
+        if (top < margin)
+        {
+            fade *= Math.Clamp((top + height) / margin, 0f, 1f);
+        }
+
         if (top + height > _virtualH - margin)
+        {
             fade *= Math.Clamp((_virtualH - top) / margin, 0f, 1f);
+        }
+
         return Math.Clamp(fade, 0f, 1f);
     }
 
     private void DrawOsd(CanvasDrawingSession ds, ICanvasResourceCreator rc, CrtDrawState st)
     {
         var opacity = Math.Clamp(st.OsdOpacity, 0f, 1f);
-        if (opacity <= 0.01f) return;
+        if (opacity <= 0.01f)
+        {
+            return;
+        }
 
         var speed = string.IsNullOrEmpty(st.ChannelOsdText) ? st.SpeedText : st.ChannelOsdText;
         var line1 = $"AV-1  {st.PlayStateText}  {speed}";
@@ -1015,7 +1098,9 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
         ds.FillRectangle(new Rect(bar.X, bar.Y, (float)bar.Width, 1f), Color.FromArgb(140, 255, 176, 0));
         var fillW = MathF.Round(progress * (float)bar.Width);
         if (fillW > 0f)
+        {
             ds.FillRectangle(new Rect(bar.X, bar.Y, fillW, bar.Height), Color.FromArgb(230, 255, 204, 102));
+        }
 
         var thumbW = 6f;
         var thumbX = Math.Clamp(MathF.Round((float)(bar.X + progress * bar.Width - thumbW * 0.5)), 0f, VirtualWidth - thumbW);
@@ -1034,7 +1119,10 @@ internal sealed partial class CrtCreditsRenderer : IDisposable
 
     private void DrawInfoCard(CanvasDrawingSession ds, ICanvasResourceCreator rc, CrtDrawState st)
     {
-        if (!st.InfoCardVisible) return;
+        if (!st.InfoCardVisible)
+        {
+            return;
+        }
 
         const float maxW = 372f;
         float bodyH = 0f;

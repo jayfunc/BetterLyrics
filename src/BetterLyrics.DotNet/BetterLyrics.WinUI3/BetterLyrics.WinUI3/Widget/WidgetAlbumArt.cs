@@ -24,15 +24,24 @@ internal static class WidgetAlbumArt
             return "";
         }
 
-        if (version == _cachedVersion) return _cachedDataUri;
+        if (version == _cachedVersion)
+        {
+            return _cachedDataUri;
+        }
 
         try
         {
             var path = PathHelper.WidgetAlbumArtPath;
-            if (!File.Exists(path)) return Remember(version, "");
+            if (!File.Exists(path))
+            {
+                return Remember(version, "");
+            }
 
             var bytes = File.ReadAllBytes(path);
-            if (bytes.Length == 0) return Remember(version, "");
+            if (bytes.Length == 0)
+            {
+                return Remember(version, "");
+            }
 
             return Remember(version, $"data:{GetMimeType(bytes)};base64,{Convert.ToBase64String(bytes)}");
         }
@@ -52,13 +61,19 @@ internal static class WidgetAlbumArt
     private static string GetMimeType(byte[] bytes)
     {
         if (bytes.Length >= 3 && bytes[0] == 0xFF && bytes[1] == 0xD8 && bytes[2] == 0xFF)
+        {
             return "image/jpeg";
+        }
 
         if (bytes.Length >= 8 && bytes[0] == 0x89 && bytes[1] == 0x50 && bytes[2] == 0x4E && bytes[3] == 0x47)
+        {
             return "image/png";
+        }
 
         if (bytes.Length >= 6 && bytes[0] == (byte)'G' && bytes[1] == (byte)'I' && bytes[2] == (byte)'F')
+        {
             return "image/gif";
+        }
 
         return "image/jpeg";
     }

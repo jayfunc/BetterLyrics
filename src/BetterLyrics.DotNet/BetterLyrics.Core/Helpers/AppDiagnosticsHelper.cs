@@ -1,7 +1,7 @@
+using BetterLyrics.Core.Models;
 using System.Diagnostics;
 using System.IO.Compression;
 using System.Text;
-using BetterLyrics.Core.Models;
 
 namespace BetterLyrics.Core.Helpers;
 
@@ -41,7 +41,10 @@ public static class AppDiagnosticsHelper
             }
         }
         foreach (var textEntry in entries)
+        {
             totalBytes += Encoding.UTF8.GetByteCount(textEntry.Content);
+        }
+
         foreach (var attachment in attachments)
         {
             try
@@ -104,7 +107,9 @@ public static class AppDiagnosticsHelper
         using (var summaryWriter = new StreamWriter(summaryEntry.Open(), new UTF8Encoding(false)))
         {
             foreach (var (key, value) in summaryLines)
+            {
                 summaryWriter.WriteLine(string.IsNullOrEmpty(key) ? value : $"{key}: {value}");
+            }
         }
 
         tracker.Report(totalBytes - tracker.BytesProcessed, force: true);
@@ -146,11 +151,19 @@ public static class AppDiagnosticsHelper
         public void Report(long deltaBytes, bool force)
         {
             BytesProcessed += deltaBytes;
-            if (progress == null) return;
+            if (progress == null)
+            {
+                return;
+            }
+
             if (BytesProcessed < totalBytes)
             {
                 var elapsed = _stopwatch.ElapsedMilliseconds;
-                if (!force && elapsed - _lastReportTime < 100) return;
+                if (!force && elapsed - _lastReportTime < 100)
+                {
+                    return;
+                }
+
                 _lastReportTime = elapsed;
             }
 

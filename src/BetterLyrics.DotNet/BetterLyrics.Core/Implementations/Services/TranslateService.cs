@@ -39,12 +39,17 @@ public class TranslationService(ISettingsService settingsService, IPluginService
     public async Task<(string Text, LyricsProvider Provider)> TranslateWithProviderAsync(string text,
         LanguageTag? targetLangTag, CancellationToken token)
     {
-        if (string.IsNullOrWhiteSpace(text)) return (string.Empty, LyricsProvider.BetterLyrics);
+        if (string.IsNullOrWhiteSpace(text))
+        {
+            return (string.Empty, LyricsProvider.BetterLyrics);
+        }
 
         // 与歌词解析保持同一策略：逐行检测后投票，避免整段混语言文本被 CLD3 判为不可靠
         var originalLangTag = LanguageHelper.DetectLanguageTag(text.Split('\n'));
         if (originalLangTag == null || originalLangTag == targetLangTag)
+        {
             return (text, LyricsProvider.BetterLyrics);
+        }
 
         // LibreTranslate is the explicit choice when the user turns it on; plugins are used otherwise.
         if (_settingsService.AppSettings.TranslationSettings.IsLibreTranslateEnabled)
@@ -56,7 +61,10 @@ public class TranslationService(ISettingsService settingsService, IPluginService
         foreach (var pluginInfo in _settingsService.AppSettings.PluginsInfo)
         {
             if (!pluginInfo.IsEnabled || !pluginInfo.IsInitialized ||
-                pluginInfo.Plugin is not ILyricsTranslator translator) continue;
+                pluginInfo.Plugin is not ILyricsTranslator translator)
+            {
+                continue;
+            }
 
             try
             {

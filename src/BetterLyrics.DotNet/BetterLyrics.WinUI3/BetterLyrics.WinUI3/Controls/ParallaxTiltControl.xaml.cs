@@ -45,7 +45,10 @@ public sealed partial class ParallaxTiltControl : UserControl
         {
             control.UpdateRenderingSubscription();
 
-            if (!(bool)e.NewValue) control.ResetTilt();
+            if (!(bool)e.NewValue)
+            {
+                control.ResetTilt();
+            }
         }
     }
 
@@ -90,7 +93,10 @@ public sealed partial class ParallaxTiltControl : UserControl
 
     private void OnRendering(object? sender, object e)
     {
-        if (ParallaxContext == null) return;
+        if (ParallaxContext == null)
+        {
+            return;
+        }
 
         TiltProjection.RotationX = ParallaxContext.CurrentRotationX;
         TiltProjection.RotationY = ParallaxContext.CurrentRotationY;

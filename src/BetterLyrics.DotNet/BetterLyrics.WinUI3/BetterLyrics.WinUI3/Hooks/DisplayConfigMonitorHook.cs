@@ -187,7 +187,9 @@ public static class DisplayConfigMonitorHook
     private static IReadOnlyList<DisplayLayoutMonitor> GetLayoutMonitorsCore()
     {
         if (!TryQueryPaths(QdcAllPaths, out var paths, out var pathCount, out var modes, out var modeCount))
+        {
             return [];
+        }
 
         var entries = new Dictionary<string, DisplayLayoutMonitor>(StringComparer.OrdinalIgnoreCase);
 
@@ -195,7 +197,10 @@ public static class DisplayConfigMonitorHook
         {
             var path = paths[i];
             var target = QueryTargetName(path.TargetInfo);
-            if (target is null || string.IsNullOrEmpty(target.Value.DevicePath)) continue;
+            if (target is null || string.IsNullOrEmpty(target.Value.DevicePath))
+            {
+                continue;
+            }
 
             var devicePath = target.Value.DevicePath;
             var isActive = (path.Flags & DisplayConfigPathActive) != 0;
@@ -235,11 +240,15 @@ public static class DisplayConfigMonitorHook
         uint modeCount)
     {
         if (source.ModeInfoIdx == uint.MaxValue || source.ModeInfoIdx >= modeCount)
+        {
             return AppRect.Empty;
+        }
 
         var mode = modes[source.ModeInfoIdx];
         if (mode.InfoType != DisplayConfigSourceMode || mode.SourceWidth == 0 || mode.SourceHeight == 0)
+        {
             return AppRect.Empty;
+        }
 
         return new AppRect(mode.SourceX, mode.SourceY, mode.SourceWidth, mode.SourceHeight);
     }
@@ -253,7 +262,9 @@ public static class DisplayConfigMonitorHook
         modeCount = 0;
 
         if (GetDisplayConfigBufferSizes(flags, out pathCount, out modeCount) != 0)
+        {
             return false;
+        }
 
         for (var attempt = 0; attempt < 3; attempt++)
         {
@@ -264,10 +275,16 @@ public static class DisplayConfigMonitorHook
             if (error == ErrorInsufficientBuffer)
             {
                 if (GetDisplayConfigBufferSizes(flags, out pathCount, out modeCount) != 0)
+                {
                     return false;
+                }
+
                 continue;
             }
-            if (error != 0) return false;
+            if (error != 0)
+            {
+                return false;
+            }
 
             paths = pathBuffer;
             modes = modeBuffer;
@@ -285,14 +302,23 @@ public static class DisplayConfigMonitorHook
         for (var attempt = 0; attempt < 3; attempt++)
         {
             if (GetDisplayConfigBufferSizes(flags, out var pathCount, out var modeCount) != 0)
+            {
                 return [];
+            }
 
             var paths = new DisplayConfigPathInfo[pathCount];
             var modes = new DisplayConfigModeInfo[modeCount];
 
             var error = QueryDisplayConfig(flags, ref pathCount, paths, ref modeCount, modes, IntPtr.Zero);
-            if (error == ErrorInsufficientBuffer) continue;
-            if (error != 0) return [];
+            if (error == ErrorInsufficientBuffer)
+            {
+                continue;
+            }
+
+            if (error != 0)
+            {
+                return [];
+            }
 
             for (var i = 0; i < pathCount; i++)
             {
@@ -301,7 +327,9 @@ public static class DisplayConfigMonitorHook
 
                 var target = QueryTargetName(path.TargetInfo);
                 if (target is null || string.IsNullOrEmpty(target.Value.DevicePath))
+                {
                     continue;
+                }
 
                 var gdiName = QuerySourceName(path.SourceInfo) ?? string.Empty;
                 var edidId = BuildEdidId(
@@ -372,7 +400,10 @@ public static class DisplayConfigMonitorHook
             }
         };
 
-        if (GetTargetName(ref packet) != 0) return null;
+        if (GetTargetName(ref packet) != 0)
+        {
+            return null;
+        }
 
         return (packet.MonitorDevicePath, packet.MonitorFriendlyDeviceName,
             packet.EdidManufactureId, packet.EdidProductCodeId);
@@ -380,7 +411,10 @@ public static class DisplayConfigMonitorHook
 
     private static string BuildEdidId(ushort manufactureId, ushort productCodeId, string devicePath)
     {
-        if (manufactureId == 0 && productCodeId == 0) return string.Empty;
+        if (manufactureId == 0 && productCodeId == 0)
+        {
+            return string.Empty;
+        }
 
         var serial = TryGetEdidSerial(devicePath);
 
@@ -400,12 +434,16 @@ public static class DisplayConfigMonitorHook
             // \\?\DISPLAY#DEL41A1#5&2b3c...&0&UID4352#{e6f07b5f-...}
             var parts = monitorDevicePath.TrimStart('\\', '?', '\\').Split('#');
             if (parts.Length < 3 || !parts[0].Equals("DISPLAY", StringComparison.OrdinalIgnoreCase))
+            {
                 return null;
+            }
 
             var keyPath = $@"SYSTEM\CurrentControlSet\Enum\DISPLAY\{parts[1]}\{parts[2]}\Device Parameters";
             using var key = Registry.LocalMachine.OpenSubKey(keyPath);
             if (key?.GetValue("EDID") is not byte[] edid || edid.Length < 128)
+            {
                 return null;
+            }
 
             // Four 18-byte descriptors start at offset 54. Tag 0xFF is the serial number string.
             for (var i = 54; i + 18 <= 126; i += 18)
@@ -413,7 +451,10 @@ public static class DisplayConfigMonitorHook
                 if (edid[i] == 0 && edid[i + 1] == 0 && edid[i + 3] == 0xFF)
                 {
                     var text = Encoding.ASCII.GetString(edid, i + 5, 13).TrimEnd('\0', ' ');
-                    if (!string.IsNullOrWhiteSpace(text)) return text;
+                    if (!string.IsNullOrWhiteSpace(text))
+                    {
+                        return text;
+                    }
                 }
             }
 

@@ -40,7 +40,10 @@ public sealed partial class SpectrumAnalyzerProvider : ISpectrumAnalyzerProvider
         get => field;
         set
         {
-            if (field == value || value < 2) return;
+            if (field == value || value < 2)
+            {
+                return;
+            }
 
             lock (_lock)
             {
@@ -69,9 +72,16 @@ public sealed partial class SpectrumAnalyzerProvider : ISpectrumAnalyzerProvider
         {
             lock (_lock)
             {
-                if (_audioSource == value) return;
+                if (_audioSource == value)
+                {
+                    return;
+                }
+
                 _audioSource = value;
-                if (_active) ActivateCore();
+                if (_active)
+                {
+                    ActivateCore();
+                }
             }
         }
     }
@@ -82,7 +92,10 @@ public sealed partial class SpectrumAnalyzerProvider : ISpectrumAnalyzerProvider
         set
         {
             var normalized = string.IsNullOrWhiteSpace(value) ? null : value.Trim();
-            if (string.Equals(_playbackSourceId, normalized, StringComparison.Ordinal)) return;
+            if (string.Equals(_playbackSourceId, normalized, StringComparison.Ordinal))
+            {
+                return;
+            }
 
             _playbackSourceId = normalized;
             _captureService.UpdatePlaybackSourceId(normalized);
@@ -99,7 +112,10 @@ public sealed partial class SpectrumAnalyzerProvider : ISpectrumAnalyzerProvider
 
         lock (_lock)
         {
-            if (_disposed) return;
+            if (_disposed)
+            {
+                return;
+            }
 
             if (isNeeded && !_active)
             {
@@ -132,14 +148,24 @@ public sealed partial class SpectrumAnalyzerProvider : ISpectrumAnalyzerProvider
     {
         lock (_lock)
         {
-            if (_disposed) return;
-            if (SmoothSpectrum == null || _currentSpectrum == null) return;
+            if (_disposed)
+            {
+                return;
+            }
+
+            if (SmoothSpectrum == null || _currentSpectrum == null)
+            {
+                return;
+            }
 
             var subscription = _subscription;
             if (subscription != null)
             {
                 var barCount = BarCount;
-                if (_mappedBars.Length != barCount) _mappedBars = new float[barCount];
+                if (_mappedBars.Length != barCount)
+                {
+                    _mappedBars = new float[barCount];
+                }
 
                 if (subscription.TryReadLatest(ref _lastSequence, _mappedBars, barCount, Sensitivity,
                         out var frameBass, out var frameTime))
@@ -165,7 +191,10 @@ public sealed partial class SpectrumAnalyzerProvider : ISpectrumAnalyzerProvider
                 {
                     _delayQueue.Dequeue();
                     CurrentBassEnergy = item.Bass;
-                    for (var i = 0; i < BarCount; i++) _currentSpectrum[i] = item.Spectrum[i];
+                    for (var i = 0; i < BarCount; i++)
+                    {
+                        _currentSpectrum[i] = item.Spectrum[i];
+                    }
                 }
             }
             else
@@ -181,9 +210,13 @@ public sealed partial class SpectrumAnalyzerProvider : ISpectrumAnalyzerProvider
 
                 // 下落减速（上升快，下落慢）
                 if (target > current)
+                {
                     SmoothSpectrum[i] = current * SmoothingFactor + target * (1 - SmoothingFactor);
+                }
                 else
+                {
                     SmoothSpectrum[i] = current * 0.98f; // 下落慢一点
+                }
             }
         }
     }
@@ -192,7 +225,11 @@ public sealed partial class SpectrumAnalyzerProvider : ISpectrumAnalyzerProvider
     {
         lock (_lock)
         {
-            if (_disposed) return;
+            if (_disposed)
+            {
+                return;
+            }
+
             _disposed = true;
 
             _active = false;

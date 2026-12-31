@@ -9,7 +9,6 @@ using CommunityToolkit.Mvvm.DependencyInjection;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using System;
-using System.Threading.Tasks;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -84,7 +83,10 @@ public sealed partial class PlaybackSettingsControl : BaseUserControl
 
     private async void EditRule_Click(object sender, RoutedEventArgs e)
     {
-        if ((sender as FrameworkElement)?.DataContext is not MediaFieldRuleItemViewModel item) return;
+        if ((sender as FrameworkElement)?.DataContext is not MediaFieldRuleItemViewModel item)
+        {
+            return;
+        }
 
         var dialog = new MediaFieldRuleEditorDialog(ViewModel, item.Rule) { XamlRoot = XamlRoot };
         await dialog.ShowAsync();
@@ -92,7 +94,10 @@ public sealed partial class PlaybackSettingsControl : BaseUserControl
 
     private void DeleteRule_Click(object sender, RoutedEventArgs e)
     {
-        if ((sender as FrameworkElement)?.DataContext is not MediaFieldRuleItemViewModel item) return;
+        if ((sender as FrameworkElement)?.DataContext is not MediaFieldRuleItemViewModel item)
+        {
+            return;
+        }
 
         ViewModel.RemoveFieldCorrectionRule(item);
     }
@@ -162,7 +167,10 @@ public sealed partial class PlaybackSettingsControl : BaseUserControl
             XamlRoot,
             localizationService.GetLocalizedString("MediaFieldCorrectionImportConfirmTitle"),
             localizationService.GetLocalizedString("MediaFieldCorrectionImportConfirmDescription"));
-        if (!confirmed) return;
+        if (!confirmed)
+        {
+            return;
+        }
 
         ViewModel.ImportFieldCorrectionRulesCommand.Execute(null);
     }
@@ -179,7 +187,10 @@ public sealed partial class PlaybackSettingsControl : BaseUserControl
             XamlRoot,
             localizationService.GetLocalizedString("MediaFieldCorrectionResetConfirmTitle"),
             localizationService.GetLocalizedString("MediaFieldCorrectionResetConfirmDescription"));
-        if (!confirmed) return;
+        if (!confirmed)
+        {
+            return;
+        }
 
         ViewModel.ResetFieldCorrectionRules();
     }
@@ -191,7 +202,10 @@ public sealed partial class PlaybackSettingsControl : BaseUserControl
             XamlRoot,
             localizationService.GetLocalizedString("MediaFieldCorrectionClearConfirmTitle"),
             localizationService.GetLocalizedString("MediaFieldCorrectionClearConfirmDescription"));
-        if (!confirmed) return;
+        if (!confirmed)
+        {
+            return;
+        }
 
         ViewModel.ClearFieldCorrectionRules();
     }
@@ -199,7 +213,10 @@ public sealed partial class PlaybackSettingsControl : BaseUserControl
     private async void ImportMemoryReaderConfigButton_Click(object sender, RoutedEventArgs e)
     {
         var provider = ViewModel.SelectedMediaSourceProvider;
-        if (provider == null) return;
+        if (provider == null)
+        {
+            return;
+        }
 
         var localizationService = Ioc.Default.GetRequiredService<ILocalizationService>();
         var displayName = await _programProvider.GetDisplayNameByAumidAsync(provider.Provider) ?? provider.Provider;
@@ -209,21 +226,30 @@ public sealed partial class PlaybackSettingsControl : BaseUserControl
             string.Format(
                 localizationService.GetLocalizedString("MemoryReaderConfigImportConfirmDescription"),
                 displayName));
-        if (!confirmed) return;
+        if (!confirmed)
+        {
+            return;
+        }
 
         ViewModel.ImportMemoryReaderConfigCommand.Execute(null);
     }
 
     private async void SyncAlbumArtSearchProvidersToAllButton_Click(object sender, RoutedEventArgs e)
     {
-        if (ViewModel.SelectedMediaSourceProvider == null) return;
+        if (ViewModel.SelectedMediaSourceProvider == null)
+        {
+            return;
+        }
 
         var localizationService = Ioc.Default.GetRequiredService<ILocalizationService>();
         var confirmed = await ConfirmDialogHelper.ShowConfirmAsync(
             XamlRoot,
             localizationService.GetLocalizedString("AlbumArtSearchProvidersSyncConfirmTitle"),
             localizationService.GetLocalizedString("AlbumArtSearchProvidersSyncConfirmDescription"));
-        if (!confirmed) return;
+        if (!confirmed)
+        {
+            return;
+        }
 
         ViewModel.SyncAlbumArtSearchProvidersToAllCommand.Execute(null);
         _globalToastProvider.Show("ToastAlbumArtProvidersSynced", null, MessageSeverity.Success);
@@ -231,14 +257,20 @@ public sealed partial class PlaybackSettingsControl : BaseUserControl
 
     private async void SyncLyricsSearchProvidersToAllButton_Click(object sender, RoutedEventArgs e)
     {
-        if (ViewModel.SelectedMediaSourceProvider == null) return;
+        if (ViewModel.SelectedMediaSourceProvider == null)
+        {
+            return;
+        }
 
         var localizationService = Ioc.Default.GetRequiredService<ILocalizationService>();
         var confirmed = await ConfirmDialogHelper.ShowConfirmAsync(
             XamlRoot,
             localizationService.GetLocalizedString("LyricsSearchProvidersSyncConfirmTitle"),
             localizationService.GetLocalizedString("LyricsSearchProvidersSyncConfirmDescription"));
-        if (!confirmed) return;
+        if (!confirmed)
+        {
+            return;
+        }
 
         ViewModel.SyncLyricsSearchProvidersToAllCommand.Execute(null);
         _globalToastProvider.Show("ToastLyricsProvidersSynced", null, MessageSeverity.Success);
@@ -246,10 +278,16 @@ public sealed partial class PlaybackSettingsControl : BaseUserControl
 
     private async void DeleteButton_Click(object sender, RoutedEventArgs e)
     {
-        if ((sender as FrameworkElement)?.DataContext is not MediaSourceProviderInfo data) return;
+        if ((sender as FrameworkElement)?.DataContext is not MediaSourceProviderInfo data)
+        {
+            return;
+        }
 
         var displayName = await _programProvider.GetDisplayNameByAumidAsync(data.Provider) ?? data.Provider;
-        if (!await ConfirmDialogHelper.ShowDeleteConfirmAsync(XamlRoot, displayName)) return;
+        if (!await ConfirmDialogHelper.ShowDeleteConfirmAsync(XamlRoot, displayName))
+        {
+            return;
+        }
 
         ViewModel.AppSettings.MediaSourceProvidersInfo.Remove(data);
     }
@@ -257,7 +295,10 @@ public sealed partial class PlaybackSettingsControl : BaseUserControl
     private async void BrowseLyricsSaveLocationButton_Click(object sender, RoutedEventArgs e)
     {
         var (_, folderPath) = await _filePickerProvider.PickSingleFolderAsync(WindowType.SettingsWindow);
-        if (folderPath == null) return;
+        if (folderPath == null)
+        {
+            return;
+        }
 
         ViewModel.AppSettings.LyricsSaveConfig.SaveLocation = folderPath;
     }

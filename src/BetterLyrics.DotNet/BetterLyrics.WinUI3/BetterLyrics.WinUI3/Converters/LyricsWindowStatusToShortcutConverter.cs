@@ -13,12 +13,18 @@ public partial class LyricsWindowStatusToShortcutConverter : IValueConverter
         if (value is LyricsWindowStatus status)
         {
             var settingsService = Ioc.Default.GetService<ISettingsService>();
-            if (settingsService == null) return string.Empty;
+            if (settingsService == null)
+            {
+                return string.Empty;
+            }
 
             var records = settingsService.AppSettings.WindowBoundsRecords;
             int index = records.IndexOf(status);
 
-            if (index == -1) return string.Empty;
+            if (index == -1)
+            {
+                return string.Empty;
+            }
 
             if (index < 9)
             {

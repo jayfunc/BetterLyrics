@@ -196,7 +196,10 @@ public sealed partial class WidgetProvider : IWidgetProvider
 
     private static void Poll(object? state)
     {
-        if (Interlocked.Exchange(ref _polling, 1) == 1) return;
+        if (Interlocked.Exchange(ref _polling, 1) == 1)
+        {
+            return;
+        }
 
         try
         {
@@ -206,10 +209,16 @@ public sealed partial class WidgetProvider : IWidgetProvider
                 activeWidgets = Widgets.Values.Where(widget => widget.IsActive).ToList();
             }
 
-            if (activeWidgets.Count == 0) return;
+            if (activeWidgets.Count == 0)
+            {
+                return;
+            }
 
             var snapshot = ReadLiveSnapshot() ?? BuildFallbackSnapshot();
-            if (snapshot.ContentEquals(_lastPushedSnapshot)) return;
+            if (snapshot.ContentEquals(_lastPushedSnapshot))
+            {
+                return;
+            }
 
             _lastPushedSnapshot = snapshot;
 
@@ -236,7 +245,10 @@ public sealed partial class WidgetProvider : IWidgetProvider
             Widgets.TryGetValue(widgetId, out widget);
         }
 
-        if (widget == null) return;
+        if (widget == null)
+        {
+            return;
+        }
 
         var snapshot = ReadLiveSnapshot() ?? BuildFallbackSnapshot();
         _lastPushedSnapshot = snapshot;
@@ -247,7 +259,10 @@ public sealed partial class WidgetProvider : IWidgetProvider
     private static WidgetSnapshot? ReadLiveSnapshot()
     {
         var snapshot = WidgetSnapshotStore.TryRead();
-        if (snapshot == null) return null;
+        if (snapshot == null)
+        {
+            return null;
+        }
 
         return snapshot.IsStale(DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()) ? null : snapshot;
     }
@@ -274,7 +289,10 @@ public sealed partial class WidgetProvider : IWidgetProvider
 
             WidgetManager.GetDefault().UpdateWidget(updateOptions);
 
-            if (templateChanged) widget.Template = template;
+            if (templateChanged)
+            {
+                widget.Template = template;
+            }
         }
         catch (Exception ex)
         {
@@ -298,7 +316,10 @@ public sealed partial class WidgetProvider : IWidgetProvider
     {
         lock (Gate)
         {
-            if (Widgets.Count != 0) return;
+            if (Widgets.Count != 0)
+            {
+                return;
+            }
         }
 
         StopEvent.Set();

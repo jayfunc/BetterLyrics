@@ -16,7 +16,10 @@ public static class AudioSourceProcessResolver
 {
     public static int? TryResolveProcessId(string? playbackSourceId)
     {
-        if (string.IsNullOrWhiteSpace(playbackSourceId)) return null;
+        if (string.IsNullOrWhiteSpace(playbackSourceId))
+        {
+            return null;
+        }
 
         var target = playbackSourceId.Trim();
 
@@ -38,13 +41,19 @@ public static class AudioSourceProcessResolver
         if (targetExeName != null)
         {
             var pid = FindProcessIdByExeName(targetExeName);
-            if (pid != null) return pid;
+            if (pid != null)
+            {
+                return pid;
+            }
         }
 
         if (PlayerIdHelper.IsLXMusic(target))
         {
             var pid = FindProcessIdByExeName("lx-music-desktop.exe");
-            if (pid != null) return pid;
+            if (pid != null)
+            {
+                return pid;
+            }
         }
 
         return FindProcessIdByAumid(target);
@@ -57,16 +66,25 @@ public static class AudioSourceProcessResolver
         {
             var access = new ACCESS_MASK((uint)Kernel32.ProcessAccess.PROCESS_QUERY_LIMITED_INFORMATION);
             hProcess = Kernel32.OpenProcess(access, false, pid);
-            if (hProcess == IntPtr.Zero) return null;
+            if (hProcess == IntPtr.Zero)
+            {
+                return null;
+            }
 
             uint length = 0;
             Kernel32.GetApplicationUserModelId(hProcess, ref length);
-            if (length == 0) return null;
+            if (length == 0)
+            {
+                return null;
+            }
 
             var sb = new StringBuilder((int)length);
             var result = Kernel32.GetApplicationUserModelId(hProcess, ref length, sb);
 
-            if (result == Win32Error.NO_ERROR) return sb.ToString();
+            if (result == Win32Error.NO_ERROR)
+            {
+                return sb.ToString();
+            }
         }
         catch
         {
@@ -83,12 +101,21 @@ public static class AudioSourceProcessResolver
     private static string? GetExecutableName(string sourceId)
     {
         var fileName = Path.GetFileName(sourceId);
-        if (string.IsNullOrWhiteSpace(fileName)) return null;
+        if (string.IsNullOrWhiteSpace(fileName))
+        {
+            return null;
+        }
 
-        if (fileName.EndsWith(".exe", StringComparison.OrdinalIgnoreCase)) return fileName;
+        if (fileName.EndsWith(".exe", StringComparison.OrdinalIgnoreCase))
+        {
+            return fileName;
+        }
 
         // Unpackaged Win32 apps report their executable name as the session id; AUMIDs contain '!'.
-        if (!sourceId.Contains('!') && !sourceId.Contains('.')) return fileName + ".exe";
+        if (!sourceId.Contains('!') && !sourceId.Contains('.'))
+        {
+            return fileName + ".exe";
+        }
 
         return null;
     }
@@ -100,9 +127,15 @@ public static class AudioSourceProcessResolver
             using var process = Process.GetProcessById((int)pid);
             var exeName = process.ProcessName + ".exe";
 
-            if (string.Equals(exeName, target, StringComparison.OrdinalIgnoreCase)) return true;
-            if (targetExeName != null && string.Equals(exeName, targetExeName, StringComparison.OrdinalIgnoreCase))
+            if (string.Equals(exeName, target, StringComparison.OrdinalIgnoreCase))
+            {
                 return true;
+            }
+
+            if (targetExeName != null && string.Equals(exeName, targetExeName, StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
         }
         catch
         {
@@ -210,7 +243,10 @@ public static class AudioSourceProcessResolver
 
     private static int? FindProcessIdByAumid(string aumid)
     {
-        if (!aumid.Contains('!') && !aumid.Contains('.')) return null;
+        if (!aumid.Contains('!') && !aumid.Contains('.'))
+        {
+            return null;
+        }
 
         var processes = Process.GetProcesses();
         try
@@ -227,7 +263,10 @@ public static class AudioSourceProcessResolver
                     continue;
                 }
 
-                if (pid <= 0) continue;
+                if (pid <= 0)
+                {
+                    continue;
+                }
 
                 var id = GetProcessAumid((uint)pid);
                 if (string.Equals(id, aumid, StringComparison.OrdinalIgnoreCase))

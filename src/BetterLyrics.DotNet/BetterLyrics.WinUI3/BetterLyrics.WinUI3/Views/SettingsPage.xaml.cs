@@ -66,16 +66,26 @@ public sealed partial class SettingsPage : BasePage
     private void RootGrid_SizeChanged(object sender, SizeChangedEventArgs e)
     {
         var isNarrow = e.NewSize.Width < NarrowWidthThreshold;
-        if (isNarrow == _isNarrow) return;
+        if (isNarrow == _isNarrow)
+        {
+            return;
+        }
 
         _isNarrow = isNarrow;
-        if (!isNarrow) _isSearchOverlayOpen = false;
+        if (!isNarrow)
+        {
+            _isSearchOverlayOpen = false;
+        }
+
         UpdateHeaderLayout();
     }
 
     private void SearchButton_Click(object sender, RoutedEventArgs e)
     {
-        if (!_isNarrow) return;
+        if (!_isNarrow)
+        {
+            return;
+        }
 
         _isSearchOverlayOpen = !_isSearchOverlayOpen;
         UpdateHeaderLayout();
@@ -146,7 +156,11 @@ public sealed partial class SettingsPage : BasePage
 
     private async void AutoSuggestBox_SuggestionChosen(AutoSuggestBox sender, AutoSuggestBoxSuggestionChosenEventArgs args)
     {
-        if (args.SelectedItem is not SettingSearchItem item) return;
+        if (args.SelectedItem is not SettingSearchItem item)
+        {
+            return;
+        }
+
         if (item == SettingSearchItemExtensions.LoadingPlaceholder || item == SettingSearchItemExtensions.NoResultsPlaceholder)
         {
             return;
@@ -175,7 +189,10 @@ public sealed partial class SettingsPage : BasePage
         await WaitForSectionLoadedAsync(item.Section);
         ViewModel.NavigateToSettingSearchItem(item);
 
-        if (string.IsNullOrEmpty(item.Title)) return;
+        if (string.IsNullOrEmpty(item.Title))
+        {
+            return;
+        }
 
         // Show loading bar and wait for panels to become visible and layout to update
         LoadingOverlay.Visibility = Visibility.Visible;
@@ -236,7 +253,11 @@ public sealed partial class SettingsPage : BasePage
 
     private bool ExpandHiddenExpanders(DependencyObject parent, string header)
     {
-        if (parent == null) return false;
+        if (parent == null)
+        {
+            return false;
+        }
+
         bool expanded = false;
 
         int count = VisualTreeHelper.GetChildrenCount(parent);
@@ -282,39 +303,68 @@ public sealed partial class SettingsPage : BasePage
 
     private bool CheckLogicalMatch(object item, string header)
     {
-        if (item == null) return false;
+        if (item == null)
+        {
+            return false;
+        }
 
-        if (MatchesText(item, header)) return true;
-        if (item is SettingsCard card && MatchesText(card.Header, header)) return true;
-        if (item is SettingsExpander expander && MatchesText(expander.Header, header)) return true;
+        if (MatchesText(item, header))
+        {
+            return true;
+        }
+
+        if (item is SettingsCard card && MatchesText(card.Header, header))
+        {
+            return true;
+        }
+
+        if (item is SettingsExpander expander && MatchesText(expander.Header, header))
+        {
+            return true;
+        }
 
         if (item is Panel panel)
         {
             foreach (var child in panel.Children)
             {
-                if (CheckLogicalMatch(child, header)) return true;
+                if (CheckLogicalMatch(child, header))
+                {
+                    return true;
+                }
             }
         }
         else if (item is Expander standardExpander && standardExpander.Content != null)
         {
-            if (CheckLogicalMatch(standardExpander.Content, header)) return true;
+            if (CheckLogicalMatch(standardExpander.Content, header))
+            {
+                return true;
+            }
         }
         else if (item is SettingsExpander se)
         {
             foreach (var subItem in se.Items)
             {
-                if (CheckLogicalMatch(subItem, header)) return true;
+                if (CheckLogicalMatch(subItem, header))
+                {
+                    return true;
+                }
             }
         }
         else if (item is ContentControl cc && cc.Content != null)
         {
-            if (CheckLogicalMatch(cc.Content, header)) return true;
+            if (CheckLogicalMatch(cc.Content, header))
+            {
+                return true;
+            }
         }
         else if (item is ItemsControl ic)
         {
             foreach (var childItem in ic.Items)
             {
-                if (CheckLogicalMatch(childItem, header)) return true;
+                if (CheckLogicalMatch(childItem, header))
+                {
+                    return true;
+                }
             }
         }
         return false;
@@ -411,7 +461,10 @@ public sealed partial class SettingsPage : BasePage
 
     private FrameworkElement? FindChildByHeader(DependencyObject parent, string header)
     {
-        if (parent == null) return null;
+        if (parent == null)
+        {
+            return null;
+        }
 
         int count = VisualTreeHelper.GetChildrenCount(parent);
         for (int i = 0; i < count; i++)
@@ -436,7 +489,10 @@ public sealed partial class SettingsPage : BasePage
             }
 
             var result = FindChildByHeader(child, header);
-            if (result != null) return result;
+            if (result != null)
+            {
+                return result;
+            }
         }
         return null;
     }

@@ -51,7 +51,10 @@ public sealed partial class StoryPageTopSong : UserControl
 
     public void PlayAnimation(SongPlayCount topSong)
     {
-        if (topSong == null) return;
+        if (topSong == null)
+        {
+            return;
+        }
 
         SongTitleTextBlock.Text = topSong.Title;
         SongArtistTextBlock.Text = topSong.Artist;

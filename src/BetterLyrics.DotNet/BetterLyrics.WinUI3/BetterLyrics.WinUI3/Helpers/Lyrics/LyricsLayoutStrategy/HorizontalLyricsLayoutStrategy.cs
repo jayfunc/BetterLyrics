@@ -36,7 +36,10 @@ public class HorizontalLyricsLayoutStrategy : LyricsLayoutStrategyBase
         double lyricsWidth,
         double lyricsHeight)
     {
-        if (lines == null || resourceCreator == null) return;
+        if (lines == null || resourceCreator == null)
+        {
+            return;
+        }
 
         var style = status.LyricsStyleSettings;
 
@@ -73,7 +76,10 @@ public class HorizontalLyricsLayoutStrategy : LyricsLayoutStrategyBase
 
         foreach (var line in lines)
         {
-            if (line == null) continue;
+            if (line == null)
+            {
+                continue;
+            }
 
             double actualWidth = 0;
 
@@ -118,7 +124,10 @@ public class HorizontalLyricsLayoutStrategy : LyricsLayoutStrategyBase
                     _ => null
                 };
 
-                if (layout != null) validLayers.Add((layer, layout, layout.LayoutBounds));
+                if (layout != null)
+                {
+                    validLayers.Add((layer, layout, layout.LayoutBounds));
+                }
             }
 
             // 按顺序从上往下排
@@ -130,16 +139,27 @@ public class HorizontalLyricsLayoutStrategy : LyricsLayoutStrategyBase
                 var pos = new Vector2((float)(currentX - bounds.X), (float)(currentY - bounds.Y));
 
                 // 赋值给对应的图层
-                if (type == LyricsLayerType.Primary) line.PrimaryPosition = pos;
-                else if (type == LyricsLayerType.Secondary) line.SecondaryPosition = pos;
-                else if (type == LyricsLayerType.Tertiary) line.TertiaryPosition = pos;
+                if (type == LyricsLayerType.Primary)
+                {
+                    line.PrimaryPosition = pos;
+                }
+                else if (type == LyricsLayerType.Secondary)
+                {
+                    line.SecondaryPosition = pos;
+                }
+                else if (type == LyricsLayerType.Tertiary)
+                {
+                    line.TertiaryPosition = pos;
+                }
 
                 currentY += bounds.Height;
                 actualWidth = Math.Max(actualWidth, bounds.Width);
 
                 // 如果不是最后一个图层，则加上层间距 (避免底部多出空隙)
                 if (i < validLayers.Count - 1)
+                {
                     currentY += bounds.Height / layout.LineCount * style.LyricsLineInnerSpacingFactor;
+                }
             }
 
             // 初始包围盒上下边界
@@ -148,8 +168,10 @@ public class HorizontalLyricsLayoutStrategy : LyricsLayoutStrategyBase
 
             // 行间距
             if (line.PrimaryTextLayout != null)
+            {
                 currentY += line.PrimaryTextLayout.LayoutBounds.Height / line.PrimaryTextLayout.LineCount *
                             style.LyricsLineOverallSpacingFactor;
+            }
 
             // 计算全局 X 轴偏移量
             var offsetX = alignment switch
@@ -218,9 +240,16 @@ public class HorizontalLyricsLayoutStrategy : LyricsLayoutStrategyBase
     /// </summary>
     public override double? CalculateTargetScrollOffset(IList<RenderLyricsLine>? lines, int playingLineIndex)
     {
-        if (lines == null || lines.Count == 0) return null;
+        if (lines == null || lines.Count == 0)
+        {
+            return null;
+        }
+
         var currentLine = lines.ElementAtOrDefault(playingLineIndex);
-        if (currentLine?.PrimaryTextLayout == null) return null;
+        if (currentLine?.PrimaryTextLayout == null)
+        {
+            return null;
+        }
 
         return -currentLine.CenterPosition.Y;
     }
@@ -237,7 +266,10 @@ public class HorizontalLyricsLayoutStrategy : LyricsLayoutStrategyBase
         double playingLineTopOffsetFactor
     )
     {
-        if (lines == null || lines.Count == 0) return (-1, -1);
+        if (lines == null || lines.Count == 0)
+        {
+            return (-1, -1);
+        }
 
         var offset = currentScrollOffset + lyricsY + lyricsHeight * playingLineTopOffsetFactor;
 
@@ -245,14 +277,20 @@ public class HorizontalLyricsLayoutStrategy : LyricsLayoutStrategyBase
         var end = FindLastVisibleLine(lines, offset, lyricsY, lyricsHeight);
 
         // 修正边界情况
-        if (start != -1 && end == -1) end = lines.Count - 1;
+        if (start != -1 && end == -1)
+        {
+            end = lines.Count - 1;
+        }
 
         return (start, end);
     }
 
     public override double CalculateActualSize(IList<RenderLyricsLine>? lines)
     {
-        if (lines == null || lines.Count == 0) return 0;
+        if (lines == null || lines.Count == 0)
+        {
+            return 0;
+        }
 
         return lines.Last().BottomRightPosition.Y;
     }
@@ -267,9 +305,15 @@ public class HorizontalLyricsLayoutStrategy : LyricsLayoutStrategyBase
         double playingLineTopOffsetFactor
     )
     {
-        if (!isMouseInLyricsArea) return -1;
+        if (!isMouseInLyricsArea)
+        {
+            return -1;
+        }
 
-        if (lines == null || lines.Count == 0) return -1;
+        if (lines == null || lines.Count == 0)
+        {
+            return -1;
+        }
 
         var yOffset = currentScrollOffset + lyricsHeight * playingLineTopOffsetFactor;
 
@@ -278,7 +322,11 @@ public class HorizontalLyricsLayoutStrategy : LyricsLayoutStrategyBase
         {
             var mid = (left + right) / 2;
             var line = lines[mid];
-            if (line.PrimaryTextLayout == null) break;
+            if (line.PrimaryTextLayout == null)
+            {
+                break;
+            }
+
             var lineBottomY = yOffset + line.BottomRightPosition.Y;
             if (lineBottomY >= mousePosition.Y)
             {
@@ -297,7 +345,10 @@ public class HorizontalLyricsLayoutStrategy : LyricsLayoutStrategyBase
             double lineLeftX = line.TopLeftPosition.X;
             double lineRightX = line.BottomRightPosition.X;
             var lineTopY = yOffset + line.TopLeftPosition.Y;
-            if (mousePosition.X < lineLeftX || mousePosition.X > lineRightX || mousePosition.Y < lineTopY) result = -1;
+            if (mousePosition.X < lineLeftX || mousePosition.X > lineRightX || mousePosition.Y < lineTopY)
+            {
+                result = -1;
+            }
         }
 
         return result;
@@ -352,10 +403,16 @@ public class HorizontalLyricsLayoutStrategy : LyricsLayoutStrategyBase
                 (type == LyricsLayerType.Secondary && hasTranslation) ||
                 (type == LyricsLayerType.Tertiary && hasPhonetic))
             {
-                if (!zoneTypes.Contains(type)) zoneTypes.Add(type);
+                if (!zoneTypes.Contains(type))
+                {
+                    zoneTypes.Add(type);
+                }
             }
         }
-        if (!zoneTypes.Contains(LyricsLayerType.Primary)) zoneTypes.Insert(0, LyricsLayerType.Primary);
+        if (!zoneTypes.Contains(LyricsLayerType.Primary))
+        {
+            zoneTypes.Insert(0, LyricsLayerType.Primary);
+        }
 
         var fontWeight = style.LyricsFontWeight;
 
@@ -366,7 +423,9 @@ public class HorizontalLyricsLayoutStrategy : LyricsLayoutStrategyBase
                 : style.LyricsAlignmentType;
 
             if (alignment == TextAlignmentType.LeftRight)
+            {
                 alignment = index % 2 == 0 ? TextAlignmentType.Left : TextAlignmentType.Right;
+            }
 
             line.RecreateTextLayout(
                 resourceCreator,
@@ -402,7 +461,10 @@ public class HorizontalLyricsLayoutStrategy : LyricsLayoutStrategyBase
             };
 
             contentHeight += zoneHeights[z];
-            if (z < zoneTypes.Count - 1) contentHeight += rowGap;
+            if (z < zoneTypes.Count - 1)
+            {
+                contentHeight += rowGap;
+            }
         }
         // 槽内留白上下均分：内容块居中，顶部和底部各占一半；
         // 相邻两行之间的空隙 = 上一行的底部留白 + 下一行的顶部留白，正好等于一份完整行距。
@@ -411,7 +473,10 @@ public class HorizontalLyricsLayoutStrategy : LyricsLayoutStrategyBase
         for (var index = 0; index < lines.Count; index++)
         {
             var line = lines[index];
-            if (line == null) continue;
+            if (line == null)
+            {
+                continue;
+            }
 
             var alignment = CreateLayout(line, index);
 
@@ -438,15 +503,27 @@ public class HorizontalLyricsLayoutStrategy : LyricsLayoutStrategyBase
                         (float)-bounds.X,
                         (float)(zoneTop + (zoneHeight - bounds.Height) / 2 - bounds.Y));
 
-                    if (type == LyricsLayerType.Primary) line.PrimaryPosition = position;
-                    else if (type == LyricsLayerType.Secondary) line.SecondaryPosition = position;
-                    else if (type == LyricsLayerType.Tertiary) line.TertiaryPosition = position;
+                    if (type == LyricsLayerType.Primary)
+                    {
+                        line.PrimaryPosition = position;
+                    }
+                    else if (type == LyricsLayerType.Secondary)
+                    {
+                        line.SecondaryPosition = position;
+                    }
+                    else if (type == LyricsLayerType.Tertiary)
+                    {
+                        line.TertiaryPosition = position;
+                    }
 
                     actualWidth = Math.Max(actualWidth, bounds.Width);
                 }
 
                 zoneTop += zoneHeight;
-                if (z < zoneTypes.Count - 1) zoneTop += rowGap;
+                if (z < zoneTypes.Count - 1)
+                {
+                    zoneTop += rowGap;
+                }
             }
 
             var offsetX = alignment switch
@@ -476,7 +553,10 @@ public class HorizontalLyricsLayoutStrategy : LyricsLayoutStrategyBase
 
             void ApplyHorizontalOffset(LyricsLayerType type, CanvasTextLayout? layout)
             {
-                if (layout == null) return;
+                if (layout == null)
+                {
+                    return;
+                }
 
                 var relativeX = alignment switch
                 {
@@ -486,9 +566,18 @@ public class HorizontalLyricsLayoutStrategy : LyricsLayoutStrategyBase
                 };
                 var delta = new Vector2((float)(offsetX + relativeX), 0);
 
-                if (type == LyricsLayerType.Primary) line.PrimaryPosition += delta;
-                else if (type == LyricsLayerType.Secondary) line.SecondaryPosition += delta;
-                else if (type == LyricsLayerType.Tertiary) line.TertiaryPosition += delta;
+                if (type == LyricsLayerType.Primary)
+                {
+                    line.PrimaryPosition += delta;
+                }
+                else if (type == LyricsLayerType.Secondary)
+                {
+                    line.SecondaryPosition += delta;
+                }
+                else if (type == LyricsLayerType.Tertiary)
+                {
+                    line.TertiaryPosition += delta;
+                }
             }
         }
     }
@@ -500,7 +589,11 @@ public class HorizontalLyricsLayoutStrategy : LyricsLayoutStrategyBase
         {
             var mid = (left + right) / 2;
             var line = lines[mid];
-            if (line.PrimaryTextLayout == null) break;
+            if (line.PrimaryTextLayout == null)
+            {
+                break;
+            }
+
             var value = offset + line.BottomRightPosition.Y;
             if (value >= lyricsY)
             {
@@ -524,7 +617,11 @@ public class HorizontalLyricsLayoutStrategy : LyricsLayoutStrategyBase
         {
             var mid = (left + right) / 2;
             var line = lines[mid];
-            if (line.PrimaryTextLayout == null) break;
+            if (line.PrimaryTextLayout == null)
+            {
+                break;
+            }
+
             var value = offset + line.BottomRightPosition.Y;
             if (value >= lyricsY + lyricsHeight)
             {

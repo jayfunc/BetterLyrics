@@ -120,10 +120,15 @@ public sealed partial class AlbumArtRenderer : EffectRendererBase, IDisposable
     {
         var bitmap = _currentBitmap ?? _previousBitmap;
         if (bitmap == null || containerBounds.Width < 1 || containerBounds.Height < 1)
+        {
             return containerBounds;
+        }
 
         var size = bitmap.Size;
-        if (size.Width <= 0 || size.Height <= 0) return containerBounds;
+        if (size.Width <= 0 || size.Height <= 0)
+        {
+            return containerBounds;
+        }
 
         CalculateImageRect(containerBounds, size, horizontal, vertical, out var bounds);
         return bounds;
@@ -156,8 +161,15 @@ public sealed partial class AlbumArtRenderer : EffectRendererBase, IDisposable
     public void Draw(ICanvasAnimatedControl control, CanvasDrawingSession ds, Rect rect,
         LyricsWindowStatus status, AppHorizontalAlignment horizontal, AppVerticalAlignment vertical)
     {
-        if (!double.IsFinite(rect.Width) || !double.IsFinite(rect.Height)) return;
-        if (rect.Width < 1 || rect.Height < 1) return;
+        if (!double.IsFinite(rect.Width) || !double.IsFinite(rect.Height))
+        {
+            return;
+        }
+
+        if (rect.Width < 1 || rect.Height < 1)
+        {
+            return;
+        }
 
         // 设备重建后旧设备的位图不会再被绘制；对应图层已在 Update 中重置
         if ((_currentBitmap != null && !ReferenceEquals(_currentBitmap.Device, control.Device)) ||
@@ -166,19 +178,29 @@ public sealed partial class AlbumArtRenderer : EffectRendererBase, IDisposable
             return;
         }
 
-        if (_currentLayer == null && _previousLayer == null) return;
+        if (_currentLayer == null && _previousLayer == null)
+        {
+            return;
+        }
 
         var artBounds = GetAlbumArtBounds(rect, horizontal, vertical);
-        if (artBounds.Width < 1 || artBounds.Height < 1) return;
+        if (artBounds.Width < 1 || artBounds.Height < 1)
+        {
+            return;
+        }
 
         var effect = status.AlbumArtAreaEffectSettings;
 
         var center = new Vector3((float)(artBounds.X + artBounds.Width / 2),
             (float)(artBounds.Y + artBounds.Height / 2), 0);
         if (effect.IsParallaxEnabled)
+        {
             UpdateParallaxMatrix(center, true);
+        }
         else
+        {
             ResetParallaxMatrix();
+        }
 
         if (_threeDimMatrix.IsIdentity)
         {
@@ -219,7 +241,10 @@ public sealed partial class AlbumArtRenderer : EffectRendererBase, IDisposable
 
         lock (_gate)
         {
-            if (!_hasPendingBitmap) return;
+            if (!_hasPendingBitmap)
+            {
+                return;
+            }
 
             _hasPendingBitmap = false;
             next = _pendingBitmap;
@@ -272,17 +297,23 @@ public sealed partial class AlbumArtRenderer : EffectRendererBase, IDisposable
         var currentOffset = isCrossfade ? 0f : -width * previousAlpha;
 
         if (_previousLayer != null && previousAlpha > 0.001f)
+        {
             DrawLayer(ds, _previousLayer, previousOffset, previousAlpha);
+        }
 
         if (_currentLayer != null && currentAlpha > 0.001f)
+        {
             DrawLayer(ds, _currentLayer, currentOffset, currentAlpha);
+        }
     }
 
     private static void DrawLayer(CanvasDrawingSession ds, CoverLayer layer, float offsetX, float alpha)
     {
         if (layer.Shadow != null)
+        {
             ds.DrawImage(layer.Shadow, layer.Origin.X + offsetX, layer.Origin.Y + layer.ShadowOffsetY,
                 layer.SourceRect, alpha);
+        }
 
         ds.DrawImage(layer.Cover, layer.Origin.X + offsetX, layer.Origin.Y, layer.SourceRect, alpha);
     }
@@ -319,7 +350,10 @@ public sealed partial class AlbumArtRenderer : EffectRendererBase, IDisposable
             return;
         }
 
-        if (layer != null && layer.Matches(control, bitmap, rect, style, horizontal, vertical)) return;
+        if (layer != null && layer.Matches(control, bitmap, rect, style, horizontal, vertical))
+        {
+            return;
+        }
 
         DisposeLayer(ref layer);
         layer = BuildLayer(control, bitmap, rect, style, horizontal, vertical);

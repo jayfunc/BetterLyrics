@@ -47,7 +47,9 @@ public readonly partial struct CrtScreenEffect(
         var local = D2D.GetScenePosition().XY - origin;
         var uv = local / size;
         if (uv.X < 0f || uv.X > 1f || uv.Y < 0f || uv.Y > 1f)
+        {
             return new float4(0f, 0f, 0f, 0f);
+        }
 
         var vp = uv * sourceSize;
         var content = D2D.GetInput(0);
@@ -76,7 +78,9 @@ public readonly partial struct CrtScreenEffect(
             a = a + snowUnder * (1f - a);
             rgb = Hlsl.Lerp(rgb, snowRgb, Hlsl.Saturate(snowOver * 0.8f));
             if (snowOver > 0f)
+            {
                 a = Hlsl.Max(a, Hlsl.Saturate(snowOver * 1.2f));
+            }
         }
 
         if (tearStrength > 0f)
@@ -92,11 +96,18 @@ public readonly partial struct CrtScreenEffect(
         var subS = Hlsl.Floor(sub * 3f);
         var m = new float3(0.84f, 0.84f, 0.84f);
         if (subS < 0.5f)
+        {
             m = new float3(1.08f, 0.84f, 0.84f);
+        }
         else if (subS < 1.5f)
+        {
             m = new float3(0.84f, 1.08f, 0.84f);
+        }
         else
+        {
             m = new float3(0.84f, 0.84f, 1.08f);
+        }
+
         rgb = rgb * Hlsl.Lerp(new float3(1f, 1f, 1f), m, mask);
 
         // Curved glass reflections: a broad sheen and a thin highlight loop across the tube diagonally.

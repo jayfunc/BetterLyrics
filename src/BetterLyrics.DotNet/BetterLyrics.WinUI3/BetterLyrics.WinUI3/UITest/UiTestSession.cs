@@ -21,7 +21,10 @@ internal static class UiTestSession
             args,
             x => string.Equals(x, EnableSwitch, StringComparison.OrdinalIgnoreCase));
 
-        if (enableIndex < 0) return;
+        if (enableIndex < 0)
+        {
+            return;
+        }
 
         OutputDirectory = ReadOption(args, OutputSwitch)
             ?? Path.Combine(Path.GetTempPath(), $"BetterLyricsUiTest_{DateTime.Now:yyyyMMdd_HHmmss}");

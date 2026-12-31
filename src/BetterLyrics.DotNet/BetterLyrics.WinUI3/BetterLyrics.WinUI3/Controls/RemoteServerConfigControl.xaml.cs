@@ -103,13 +103,19 @@ public sealed partial class RemoteServerConfigControl : UserControl
         if (_fileSourceType == FileSourceType.Local)
         {
             if (string.IsNullOrWhiteSpace(PathBox.Text))
+            {
                 throw new ArgumentException(
                     _localizationService.GetLocalizedString("RemoteServerConfigControlPathRequired"));
+            }
 
             if (!string.IsNullOrWhiteSpace(NameBox.Text))
+            {
                 finalName = NameBox.Text.Trim();
+            }
             else
+            {
                 finalName = PathBox.Text.TrimEnd(Path.DirectorySeparatorChar);
+            }
 
             return new MediaFolder
             {
@@ -121,13 +127,19 @@ public sealed partial class RemoteServerConfigControl : UserControl
         }
 
         if (string.IsNullOrWhiteSpace(HostBox.Text))
+        {
             throw new ArgumentException(
                 _localizationService.GetLocalizedString("RemoteServerConfigControlServerAddressRequired"));
+        }
 
         if (!string.IsNullOrWhiteSpace(NameBox.Text))
+        {
             finalName = NameBox.Text.Trim();
+        }
         else
+        {
             finalName = $"{_fileSourceType} - {HostBox.Text}";
+        }
 
         var scheme = GetScheme();
 
@@ -242,7 +254,10 @@ public sealed partial class RemoteServerConfigControl : UserControl
 
     private async void DropTarget_Drop(object sender, DragEventArgs e)
     {
-        if (!CanAcceptDrop(e)) return;
+        if (!CanAcceptDrop(e))
+        {
+            return;
+        }
 
         e.Handled = true;
         SetPathDropHighlight(false);
@@ -250,7 +265,10 @@ public sealed partial class RemoteServerConfigControl : UserControl
         if (_fileSourceType == FileSourceType.Local)
         {
             var path = await GetDroppedFolderPathAsync(e);
-            if (string.IsNullOrEmpty(path)) return;
+            if (string.IsNullOrEmpty(path))
+            {
+                return;
+            }
 
             PathBox.Text = path;
             ShowError(null);
@@ -278,10 +296,15 @@ public sealed partial class RemoteServerConfigControl : UserControl
         }
 
         var droppedText = await GetDroppedTextAsync(e);
-        if (string.IsNullOrWhiteSpace(droppedText)) return;
+        if (string.IsNullOrWhiteSpace(droppedText))
+        {
+            return;
+        }
 
         if (TryApplyDroppedText(droppedText))
+        {
             ShowError(null);
+        }
     }
 
     private static async Task<string?> GetDroppedFolderPathAsync(DragEventArgs e)
@@ -301,7 +324,9 @@ public sealed partial class RemoteServerConfigControl : UserControl
         {
             var filePath = items.OfType<StorageFile>().FirstOrDefault()?.Path;
             if (!string.IsNullOrEmpty(filePath))
+            {
                 path = Path.GetDirectoryName(filePath);
+            }
         }
 
         return string.IsNullOrEmpty(path) ? null : path;
@@ -315,7 +340,9 @@ public sealed partial class RemoteServerConfigControl : UserControl
             {
                 var uri = await e.DataView.GetWebLinkAsync();
                 if (uri != null && !string.IsNullOrWhiteSpace(uri.OriginalString))
+                {
                     return uri.OriginalString;
+                }
             }
             catch (Exception)
             {
@@ -342,10 +369,15 @@ public sealed partial class RemoteServerConfigControl : UserControl
             .Split(['\r', '\n'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
             .FirstOrDefault();
 
-        if (string.IsNullOrWhiteSpace(line)) return false;
+        if (string.IsNullOrWhiteSpace(line))
+        {
+            return false;
+        }
 
         if (line.Length > 1 && line[0] == '"' && line[^1] == '"')
+        {
             line = line[1..^1].Trim();
+        }
 
         return _fileSourceType switch
         {
@@ -365,10 +397,15 @@ public sealed partial class RemoteServerConfigControl : UserControl
         {
             if (!Uri.TryCreate(candidate, UriKind.Absolute, out var uri) ||
                 string.IsNullOrEmpty(uri.Host))
+            {
                 return false;
+            }
 
             var sharePath = GetUnescapedPath(uri).Trim('/').Replace('/', '\\');
-            if (string.IsNullOrEmpty(sharePath)) return false;
+            if (string.IsNullOrEmpty(sharePath))
+            {
+                return false;
+            }
 
             ParseUserInfo(uri, out var user, out var password);
             return ApplyRemoteFields(uri.Host, uri.Port > 0 ? uri.Port : 445, sharePath, user, password);
@@ -378,13 +415,17 @@ public sealed partial class RemoteServerConfigControl : UserControl
         {
             var resolved = TryResolveMappedDrive(candidate);
             if (resolved == null || !TryParseUncPath(resolved, out host, out path))
+            {
                 return false;
+            }
         }
 
         if (host.Contains('@') ||
             path.Equals("DavWWWRoot", StringComparison.OrdinalIgnoreCase) ||
             path.StartsWith(@"DavWWWRoot\", StringComparison.OrdinalIgnoreCase))
+        {
             return false;
+        }
 
         return ApplyRemoteFields(host, 445, path, null, null);
     }
@@ -395,10 +436,16 @@ public sealed partial class RemoteServerConfigControl : UserControl
         path = string.Empty;
 
         var trimmed = value.Trim();
-        if (!trimmed.StartsWith(@"\\") && !trimmed.StartsWith("//")) return false;
+        if (!trimmed.StartsWith(@"\\") && !trimmed.StartsWith("//"))
+        {
+            return false;
+        }
 
         var parts = trimmed[2..].Split(['\\', '/'], StringSplitOptions.RemoveEmptyEntries);
-        if (parts.Length < 2) return false;
+        if (parts.Length < 2)
+        {
+            return false;
+        }
 
         host = parts[0];
         path = string.Join("\\", parts.Skip(1));
@@ -410,11 +457,17 @@ public sealed partial class RemoteServerConfigControl : UserControl
         try
         {
             var root = Path.GetPathRoot(path);
-            if (string.IsNullOrEmpty(root) || root.Length < 2 || root[1] != ':') return null;
+            if (string.IsNullOrEmpty(root) || root.Length < 2 || root[1] != ':')
+            {
+                return null;
+            }
 
             var buffer = new StringBuilder(260);
             var length = buffer.Capacity;
-            if (WNetGetConnection(root[..2], buffer, ref length) != 0) return null;
+            if (WNetGetConnection(root[..2], buffer, ref length) != 0)
+            {
+                return null;
+            }
 
             var remoteRoot = buffer.ToString().TrimEnd('\\');
             var relative = path[root.Length..].TrimStart('\\');
@@ -430,12 +483,20 @@ public sealed partial class RemoteServerConfigControl : UserControl
     {
         if (!Uri.TryCreate(value, UriKind.Absolute, out var uri) ||
             string.IsNullOrEmpty(uri.Host))
+        {
             return false;
+        }
 
-        if (!schemes.Contains(uri.Scheme, StringComparer.OrdinalIgnoreCase)) return false;
+        if (!schemes.Contains(uri.Scheme, StringComparer.OrdinalIgnoreCase))
+        {
+            return false;
+        }
 
         var path = GetUnescapedPath(uri);
-        if (string.IsNullOrEmpty(path)) path = "/";
+        if (string.IsNullOrEmpty(path))
+        {
+            path = "/";
+        }
 
         ParseUserInfo(uri, out var user, out var password);
         return ApplyRemoteFields(uri.Host, uri.Port > 0 ? uri.Port : defaultPort, path, user, password);
@@ -445,13 +506,21 @@ public sealed partial class RemoteServerConfigControl : UserControl
     {
         if (!Uri.TryCreate(value, UriKind.Absolute, out var uri) ||
             string.IsNullOrEmpty(uri.Host))
+        {
             return false;
+        }
 
         var scheme = uri.Scheme;
-        if (scheme is not ("http" or "https" or "webdav" or "webdavs")) return false;
+        if (scheme is not ("http" or "https" or "webdav" or "webdavs"))
+        {
+            return false;
+        }
 
         var path = GetUnescapedPath(uri);
-        if (string.IsNullOrEmpty(path)) path = "/";
+        if (string.IsNullOrEmpty(path))
+        {
+            path = "/";
+        }
 
         ParseUserInfo(uri, out var user, out var password);
         var defaultPort = scheme is "https" or "webdavs" ? 443 : 80;
@@ -464,7 +533,9 @@ public sealed partial class RemoteServerConfigControl : UserControl
         {
             var resolved = TryResolveMappedDrive(value);
             if (resolved == null || !TryParseWebDavUncPath(resolved, out host, out port, out path))
+            {
                 return false;
+            }
         }
 
         return ApplyRemoteFields(host, port, path, null, null);
@@ -478,31 +549,48 @@ public sealed partial class RemoteServerConfigControl : UserControl
         path = "/";
 
         var trimmed = value.Trim();
-        if (!trimmed.StartsWith(@"\\") && !trimmed.StartsWith("//")) return false;
+        if (!trimmed.StartsWith(@"\\") && !trimmed.StartsWith("//"))
+        {
+            return false;
+        }
 
         var parts = trimmed[2..].Split(['\\', '/'], StringSplitOptions.RemoveEmptyEntries);
-        if (parts.Length == 0) return false;
+        if (parts.Length == 0)
+        {
+            return false;
+        }
 
         var hostParts = parts[0].Split('@', StringSplitOptions.RemoveEmptyEntries);
-        if (hostParts.Length == 0) return false;
+        if (hostParts.Length == 0)
+        {
+            return false;
+        }
 
         var isHttps = false;
         int? explicitPort = null;
         for (var i = 1; i < hostParts.Length; i++)
         {
             if (hostParts[i].Equals("SSL", StringComparison.OrdinalIgnoreCase))
+            {
                 isHttps = true;
+            }
             else if (int.TryParse(hostParts[i], out var parsedPort) && parsedPort is > 0 and <= 65535)
+            {
                 explicitPort = parsedPort;
+            }
         }
 
         var segments = parts.Skip(1).ToList();
         var hasDavRoot = segments.Count > 0 &&
                          segments[0].Equals("DavWWWRoot", StringComparison.OrdinalIgnoreCase);
         if (hasDavRoot)
+        {
             segments.RemoveAt(0);
+        }
         else if (hostParts.Length == 1)
+        {
             return false;
+        }
 
         host = hostParts[0];
         port = explicitPort ?? (isHttps ? 443 : 80);
@@ -512,13 +600,28 @@ public sealed partial class RemoteServerConfigControl : UserControl
 
     private bool ApplyRemoteFields(string host, int? port, string path, string? userName, string? password)
     {
-        if (string.IsNullOrWhiteSpace(host)) return false;
+        if (string.IsNullOrWhiteSpace(host))
+        {
+            return false;
+        }
 
         HostBox.Text = host;
-        if (port is > 0) PortBox.Value = port.Value;
+        if (port is > 0)
+        {
+            PortBox.Value = port.Value;
+        }
+
         PathBox.Text = path;
-        if (userName != null) UserBox.Text = userName;
-        if (password != null) PwdBox.Password = password;
+        if (userName != null)
+        {
+            UserBox.Text = userName;
+        }
+
+        if (password != null)
+        {
+            PwdBox.Password = password;
+        }
+
         return true;
     }
 
@@ -539,12 +642,22 @@ public sealed partial class RemoteServerConfigControl : UserControl
         userName = null;
         password = null;
 
-        if (string.IsNullOrEmpty(uri.UserInfo)) return;
+        if (string.IsNullOrEmpty(uri.UserInfo))
+        {
+            return;
+        }
 
         var parts = uri.UserInfo.Split(':', 2);
         userName = Uri.UnescapeDataString(parts[0]);
-        if (parts.Length > 1) password = Uri.UnescapeDataString(parts[1]);
-        if (string.IsNullOrEmpty(userName)) userName = null;
+        if (parts.Length > 1)
+        {
+            password = Uri.UnescapeDataString(parts[1]);
+        }
+
+        if (string.IsNullOrEmpty(userName))
+        {
+            userName = null;
+        }
     }
 
     private void SetPathDropHighlight(bool active)
@@ -570,7 +683,10 @@ public sealed partial class RemoteServerConfigControl : UserControl
         try
         {
             var (_, folderPath) = await _filePickerProvider.PickSingleFolderAsync(WindowType.SettingsWindow);
-            if (folderPath != null) PathBox.Text = folderPath;
+            if (folderPath != null)
+            {
+                PathBox.Text = folderPath;
+            }
         }
         catch (Exception ex)
         {

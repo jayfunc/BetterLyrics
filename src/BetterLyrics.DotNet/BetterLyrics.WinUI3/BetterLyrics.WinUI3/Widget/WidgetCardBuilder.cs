@@ -347,7 +347,10 @@ internal static class WidgetCardBuilder
 
     private static string BuildControls(WidgetSnapshot snapshot)
     {
-        if (!snapshot.ShowControls || !snapshot.HasSong) return string.Empty;
+        if (!snapshot.ShowControls || !snapshot.HasSong)
+        {
+            return string.Empty;
+        }
 
         return $$"""
 ,

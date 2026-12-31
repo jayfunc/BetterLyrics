@@ -19,7 +19,10 @@ public sealed class DatabaseSchemaHelperTests
     [TestCleanup]
     public void Cleanup()
     {
-        if (Directory.Exists(_directory)) Directory.Delete(_directory, recursive: true);
+        if (Directory.Exists(_directory))
+        {
+            Directory.Delete(_directory, recursive: true);
+        }
     }
 
     [TestMethod]

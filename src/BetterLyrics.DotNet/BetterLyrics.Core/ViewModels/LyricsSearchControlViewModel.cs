@@ -14,7 +14,6 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.Messaging;
 using Microsoft.Extensions.Logging;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Net;
@@ -210,7 +209,9 @@ public partial class LyricsSearchControlViewModel : ObservableRecipient, ISingle
         await _initializationTask;
 
         if (string.IsNullOrEmpty(title) && string.IsNullOrEmpty(artist) && string.IsNullOrEmpty(album))
+        {
             return;
+        }
 
         MappedSongSearchQuery ??= new MappedSongSearchQuery();
         MappedSongSearchQuery.MappedTitle = title;
@@ -218,7 +219,9 @@ public partial class LyricsSearchControlViewModel : ObservableRecipient, ISingle
         MappedSongSearchQuery.MappedAlbum = album;
 
         if (!IsSearching)
+        {
             SearchCommand.Execute(null);
+        }
     }
 
     private async Task InitMappedSongSearchQueryAsync()
@@ -237,6 +240,7 @@ public partial class LyricsSearchControlViewModel : ObservableRecipient, ISingle
             var found = await _songSearchMapService.TryGetMappingAsync(GsmtcService.CurrentSongInfo);
 
             if (found == null)
+            {
                 MappedSongSearchQuery = new MappedSongSearchQuery
                 {
                     OriginalTitle = GsmtcService.CurrentSongInfo.Title,
@@ -246,6 +250,7 @@ public partial class LyricsSearchControlViewModel : ObservableRecipient, ISingle
                     MappedArtist = GsmtcService.CurrentSongInfo.Artist,
                     MappedAlbum = GsmtcService.CurrentSongInfo.Album
                 };
+            }
             else
             {
                 MappedSongSearchQuery = (MappedSongSearchQuery)found.Clone();
@@ -261,7 +266,10 @@ public partial class LyricsSearchControlViewModel : ObservableRecipient, ISingle
 
     public void RefreshActiveLyricsPreview()
     {
-        if (SelectedLyricsSearchResult != null) return;
+        if (SelectedLyricsSearchResult != null)
+        {
+            return;
+        }
 
         var result = GsmtcService.CurrentLyricsSearchResult;
         var data = GsmtcService.CurrentLyricsData;
@@ -287,7 +295,10 @@ public partial class LyricsSearchControlViewModel : ObservableRecipient, ISingle
 
     public void PlayLyricsLine(LyricsLine? value)
     {
-        if (value?.StartMs == null) return;
+        if (value?.StartMs == null)
+        {
+            return;
+        }
 
         _ = GsmtcService.ChangePositionAsync(value.StartMs / 1000.0);
     }
@@ -321,7 +332,10 @@ public partial class LyricsSearchControlViewModel : ObservableRecipient, ISingle
     [RelayCommand]
     private void Search()
     {
-        if (MappedSongSearchQuery == null) return;
+        if (MappedSongSearchQuery == null)
+        {
+            return;
+        }
 
         CancelActiveSearches();
         LyricsSearchResults.Clear();
@@ -332,11 +346,13 @@ public partial class LyricsSearchControlViewModel : ObservableRecipient, ISingle
         _providerOrder.Clear();
         _providerOrder.AddRange(activeProviders);
         foreach (var provider in activeProviders)
+        {
             LyricsSearchResults.Add(new LyricsCacheItem
             {
                 Provider = provider,
                 IsSearching = true
             });
+        }
 
         var sessionId = _searchVersion;
         var songInfo = ((SongInfo)GsmtcService.CurrentSongInfo.Clone())
@@ -346,7 +362,9 @@ public partial class LyricsSearchControlViewModel : ObservableRecipient, ISingle
         var checkCache = !_settingsService.AppSettings.GeneralSettings.IgnoreCacheWhenSearching;
 
         foreach (var provider in activeProviders)
+        {
             StartProviderSearch(sessionId, provider, songInfo, checkCache);
+        }
 
         IsSearching = _providerSearchCts.Count > 0;
     }
@@ -357,7 +375,11 @@ public partial class LyricsSearchControlViewModel : ObservableRecipient, ISingle
         CancelActiveSearches();
         foreach (var item in LyricsSearchResults)
         {
-            if (!item.IsSearching) continue;
+            if (!item.IsSearching)
+            {
+                continue;
+            }
+
             item.IsSearching = false;
             item.IsSearchStopped = true;
         }
@@ -365,16 +387,26 @@ public partial class LyricsSearchControlViewModel : ObservableRecipient, ISingle
 
     public void StopActiveSearch()
     {
-        if (_providerSearchCts.Count == 0) return;
+        if (_providerSearchCts.Count == 0)
+        {
+            return;
+        }
+
         StopSearch();
     }
 
     public void StopSearchForProvider(LyricsProvider provider)
     {
         var item = LyricsSearchResults.FirstOrDefault(x => x.Provider == provider);
-        if (item == null || !item.IsSearching) return;
+        if (item == null || !item.IsSearching)
+        {
+            return;
+        }
 
-        if (_providerSearchCts.Remove(provider, out var cts)) cts.Cancel();
+        if (_providerSearchCts.Remove(provider, out var cts))
+        {
+            cts.Cancel();
+        }
 
         item.IsSearching = false;
         item.IsSearchStopped = true;
@@ -383,10 +415,16 @@ public partial class LyricsSearchControlViewModel : ObservableRecipient, ISingle
 
     public void RetrySearchForProvider(LyricsProvider provider)
     {
-        if (MappedSongSearchQuery == null) return;
+        if (MappedSongSearchQuery == null)
+        {
+            return;
+        }
 
         var item = LyricsSearchResults.FirstOrDefault(x => x.Provider == provider);
-        if (item == null || item.IsSearching) return;
+        if (item == null || item.IsSearching)
+        {
+            return;
+        }
 
         var songInfo = ((SongInfo)GsmtcService.CurrentSongInfo.Clone())
             .WithTitle(MappedSongSearchQuery.MappedTitle)
@@ -403,7 +441,11 @@ public partial class LyricsSearchControlViewModel : ObservableRecipient, ISingle
     {
         var sessionCts = _sessionSearchCts ??= new CancellationTokenSource();
         var cts = CancellationTokenSource.CreateLinkedTokenSource(sessionCts.Token);
-        if (_providerSearchCts.TryGetValue(provider, out var previous)) previous.Cancel();
+        if (_providerSearchCts.TryGetValue(provider, out var previous))
+        {
+            previous.Cancel();
+        }
+
         _providerSearchCts[provider] = cts;
         IsSearching = true;
 
@@ -435,8 +477,15 @@ public partial class LyricsSearchControlViewModel : ObservableRecipient, ISingle
 
             _appUIThreadProvider.Execute(() =>
             {
-                if (sessionId != _searchVersion) return;
-                if (!_providerSearchCts.TryGetValue(provider, out var current) || !ReferenceEquals(current, cts)) return;
+                if (sessionId != _searchVersion)
+                {
+                    return;
+                }
+
+                if (!_providerSearchCts.TryGetValue(provider, out var current) || !ReferenceEquals(current, cts))
+                {
+                    return;
+                }
 
                 _providerSearchCts.Remove(provider);
 
@@ -478,7 +527,11 @@ public partial class LyricsSearchControlViewModel : ObservableRecipient, ISingle
         _searchVersion++;
         _sessionSearchCts?.Cancel();
         _sessionSearchCts = null;
-        foreach (var cts in _providerSearchCts.Values) cts.Cancel();
+        foreach (var cts in _providerSearchCts.Values)
+        {
+            cts.Cancel();
+        }
+
         _providerSearchCts.Clear();
         IsSearching = false;
     }
@@ -486,7 +539,10 @@ public partial class LyricsSearchControlViewModel : ObservableRecipient, ISingle
     [RelayCommand]
     private async Task SaveAsync()
     {
-        if (MappedSongSearchQuery == null) return;
+        if (MappedSongSearchQuery == null)
+        {
+            return;
+        }
 
         await _songSearchMapService.SaveMappingAsync(MappedSongSearchQuery);
 
@@ -501,7 +557,10 @@ public partial class LyricsSearchControlViewModel : ObservableRecipient, ISingle
     [RelayCommand]
     private async Task ResetAsync()
     {
-        if (MappedSongSearchQuery == null) return;
+        if (MappedSongSearchQuery == null)
+        {
+            return;
+        }
 
         await _songSearchMapService.DeleteMappingAsync(MappedSongSearchQuery);
         await InitMappedSongSearchQueryAsync();
@@ -565,7 +624,10 @@ public partial class LyricsSearchControlViewModel : ObservableRecipient, ISingle
 
     public void Receive(MediaSourceLyricsSearchTypeChangedMessage message)
     {
-        if (message.Provider.Provider != GsmtcService.CurrentMediaSourceProviderInfo?.Provider) return;
+        if (message.Provider.Provider != GsmtcService.CurrentMediaSourceProviderInfo?.Provider)
+        {
+            return;
+        }
 
         _appUIThreadProvider.Execute(RefreshLyricsSourceMode);
     }
@@ -574,7 +636,10 @@ public partial class LyricsSearchControlViewModel : ObservableRecipient, ISingle
 
     private void SortLyricsSearchResults()
     {
-        if (LyricsSearchResults.Count < 2) return;
+        if (LyricsSearchResults.Count < 2)
+        {
+            return;
+        }
 
         var ordered = SortByMatchPercentage
             ? LyricsSearchResultSorter.SortByMatch(LyricsSearchResults)
@@ -584,7 +649,10 @@ public partial class LyricsSearchControlViewModel : ObservableRecipient, ISingle
         {
             var item = ordered[targetIndex];
             var currentIndex = LyricsSearchResults.IndexOf(item);
-            if (currentIndex != targetIndex) LyricsSearchResults.Move(currentIndex, targetIndex);
+            if (currentIndex != targetIndex)
+            {
+                LyricsSearchResults.Move(currentIndex, targetIndex);
+            }
         }
     }
 }

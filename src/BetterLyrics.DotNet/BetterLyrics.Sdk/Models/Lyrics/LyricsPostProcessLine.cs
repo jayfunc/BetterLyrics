@@ -1,5 +1,3 @@
-using NLanguageTag;
-
 namespace BetterLyrics.Sdk.Models.Lyrics;
 
 /// <summary>

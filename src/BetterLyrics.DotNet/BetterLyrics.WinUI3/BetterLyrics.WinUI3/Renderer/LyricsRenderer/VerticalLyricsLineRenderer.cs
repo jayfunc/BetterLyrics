@@ -17,7 +17,10 @@ public class VerticalLyricsLineRenderer : LyricsLineRendererBase
 
     protected override float CalculateRegionPlayProgress(int regionIndex)
     {
-        if (Line?.PrimaryTextRegions == null || regionIndex >= Line.PrimaryTextRegions.Length) return 0f;
+        if (Line?.PrimaryTextRegions == null || regionIndex >= Line.PrimaryTextRegions.Length)
+        {
+            return 0f;
+        }
 
         var subLineRegion = Line.PrimaryTextRegions[regionIndex];
         double playedHeight = 0;
@@ -25,13 +28,19 @@ public class VerticalLyricsLineRenderer : LyricsLineRendererBase
         if (LyricsWindowStatus!.LyricsEffectSettings.WordByWordEffectMode == WordByWordEffectMode.Never ||
             (LyricsWindowStatus.LyricsEffectSettings.WordByWordEffectMode == WordByWordEffectMode.Auto &&
              !Line.IsPrimaryHasRealSyllableInfo))
+        {
             playedHeight = subLineRegion.LayoutBounds.Height;
+        }
         else
+        {
             for (var i = subLineRegion.CharacterIndex;
                  i < subLineRegion.CharacterIndex + subLineRegion.CharacterCount;
                  i++)
             {
-                if (i >= Line.PrimaryRenderChars.Count) break;
+                if (i >= Line.PrimaryRenderChars.Count)
+                {
+                    break;
+                }
 
                 var ch = Line.PrimaryRenderChars[i];
                 if (ch.IsPlayingLastFrame)
@@ -41,10 +50,15 @@ public class VerticalLyricsLineRenderer : LyricsLineRendererBase
                 }
 
                 if (ch.GetPlayProgress(CurrentProgressMs) >= 1)
+                {
                     playedHeight += ch.LayoutRect.Height;
+                }
                 else
+                {
                     break;
+                }
             }
+        }
 
         return Math.Clamp((float)(playedHeight / subLineRegion.LayoutBounds.Height), 0f, 1f);
     }
@@ -68,7 +82,9 @@ public class VerticalLyricsLineRenderer : LyricsLineRendererBase
         var visibleFadeEnd = (float)Math.Min(rect.Bottom, fadeEnd);
 
         if (playedEnd > rect.Y)
+        {
             ds.FillRectangle(new Rect(rect.X, rect.Y, rect.Width, playedEnd - rect.Y), playedBrush);
+        }
 
         if (visibleFadeEnd > playedEnd)
         {
@@ -78,8 +94,10 @@ public class VerticalLyricsLineRenderer : LyricsLineRendererBase
         }
 
         if (rect.Bottom > visibleFadeEnd)
+        {
             ds.FillRectangle(new Rect(rect.X, visibleFadeEnd, rect.Width, rect.Bottom - visibleFadeEnd),
                 unplayedBrush);
+        }
     }
 
     protected override Rect GetPlayedCharCropRect(Rect sourceCharRect, double progressPlayed)

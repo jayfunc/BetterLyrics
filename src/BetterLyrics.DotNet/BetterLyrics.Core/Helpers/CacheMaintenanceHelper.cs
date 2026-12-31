@@ -32,14 +32,21 @@ public static class CacheMaintenanceHelper
 
     public static int PruneDirectory(string directory, DateTime cutoffUtc)
     {
-        if (!Directory.Exists(directory)) return 0;
+        if (!Directory.Exists(directory))
+        {
+            return 0;
+        }
 
         var removed = 0;
         foreach (var file in Directory.EnumerateFiles(directory, "*", SearchOption.AllDirectories))
         {
             try
             {
-                if (File.GetLastWriteTimeUtc(file) >= cutoffUtc) continue;
+                if (File.GetLastWriteTimeUtc(file) >= cutoffUtc)
+                {
+                    continue;
+                }
+
                 File.Delete(file);
                 removed++;
             }

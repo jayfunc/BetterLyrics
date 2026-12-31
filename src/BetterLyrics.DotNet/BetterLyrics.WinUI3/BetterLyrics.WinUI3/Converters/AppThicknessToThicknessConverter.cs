@@ -10,7 +10,10 @@ public partial class AppThicknessToThicknessConverter : IValueConverter
     public object Convert(object value, Type targetType, object parameter, string language)
     {
         if (value is AppThickness appThickness)
+        {
             return new Thickness(appThickness.Left, appThickness.Top, appThickness.Right, appThickness.Bottom);
+        }
+
         return new Thickness(0);
     }
 

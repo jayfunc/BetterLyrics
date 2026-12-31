@@ -1,7 +1,6 @@
 using CommunityToolkit.Mvvm.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Graphics.Canvas;
-using SharpGen.Runtime;
 using System;
 using System.Buffers;
 using System.Runtime.InteropServices;
@@ -92,7 +91,11 @@ public sealed partial class CanvasVideoRecorder : IDisposable
     /// <param name="originTimestamp">录制起点（Stopwatch.GetTimestamp），音画共用的时间原点。</param>
     public void Start(long originTimestamp)
     {
-        if (_started) throw new InvalidOperationException("The recorder has already been started.");
+        if (_started)
+        {
+            throw new InvalidOperationException("The recorder has already been started.");
+        }
+
         _started = true;
 
         // 启动发生在 Win2D 渲染线程；Media Foundation 与 WASAPI 都要求线程已初始化 COM
@@ -109,7 +112,10 @@ public sealed partial class CanvasVideoRecorder : IDisposable
         }
 
         _videoStreamIndex = AddVideoStream();
-        if (_includeAudio) TryAddAudioStream(originTimestamp);
+        if (_includeAudio)
+        {
+            TryAddAudioStream(originTimestamp);
+        }
 
         _writer.BeginWriting();
         _audio?.Start();
@@ -217,7 +223,10 @@ public sealed partial class CanvasVideoRecorder : IDisposable
     /// </summary>
     public bool SubmitFrame(CanvasRenderTarget target, long time)
     {
-        if (!_running) return false;
+        if (!_running)
+        {
+            return false;
+        }
 
         var frame = ArrayPool<byte>.Shared.Rent(_frameByteCount);
         try
@@ -238,7 +247,10 @@ public sealed partial class CanvasVideoRecorder : IDisposable
             var previous = _pendingFrame;
             _pendingFrame = frame;
             _pendingTime = time;
-            if (previous != null) ArrayPool<byte>.Shared.Return(previous);
+            if (previous != null)
+            {
+                ArrayPool<byte>.Shared.Return(previous);
+            }
         }
 
         _frameSignal.Set();
@@ -249,14 +261,18 @@ public sealed partial class CanvasVideoRecorder : IDisposable
     {
         var result = WinRT.CastExtensions.As<IWinRTObject>(target).NativeObject.TryAs(DxgiInterfaceAccessGuid, out var pointer);
         if (result != HRESULT.S_OK || pointer == 0)
+        {
             throw new InvalidOperationException("The recording render target does not expose a D3D11 texture.");
+        }
 
         using var access = new IDirect3DDxgiInterfaceAccess(pointer);
         using var texture = access.GetInterface<ID3D11Texture2D>();
 
         if (texture.Description.Format != Format.B8G8R8A8_UNorm)
+        {
             throw new InvalidOperationException(
                 $"Unexpected recording texture format: {texture.Description.Format}.");
+        }
 
         var device = texture.Device
             ?? throw new InvalidOperationException("The recording texture has no D3D11 device.");
@@ -279,7 +295,9 @@ public sealed partial class CanvasVideoRecorder : IDisposable
             else
             {
                 for (var y = 0; y < _height; y++)
+                {
                     Marshal.Copy(source + y * rowPitch, destination, y * _stride, _stride);
+                }
             }
         }
         finally
@@ -294,7 +312,9 @@ public sealed partial class CanvasVideoRecorder : IDisposable
             _stagingDevice == device.NativePointer &&
             _stagingWidth == _width &&
             _stagingHeight == _height)
+        {
             return _stagingTexture;
+        }
 
         _stagingTexture?.Dispose();
         _stagingTexture = null;
@@ -362,7 +382,10 @@ public sealed partial class CanvasVideoRecorder : IDisposable
                 continue;
             }
 
-            if (!_running) break;
+            if (!_running)
+            {
+                break;
+            }
         }
     }
 
@@ -404,7 +427,9 @@ public sealed partial class CanvasVideoRecorder : IDisposable
         _frameSignal.Set();
 
         if (_encodeThread.IsAlive)
+        {
             await Task.Run(() => _encodeThread.Join(5000));
+        }
 
         _audio?.Stop();
         _audio?.Dispose();
@@ -414,7 +439,10 @@ public sealed partial class CanvasVideoRecorder : IDisposable
         try
         {
             _writer?.Finalize();
-            if (_error == null) result = _outputPath;
+            if (_error == null)
+            {
+                result = _outputPath;
+            }
         }
         catch (Exception ex)
         {
@@ -429,7 +457,10 @@ public sealed partial class CanvasVideoRecorder : IDisposable
         _running = false;
         _frameSignal.Set();
 
-        if (_encodeThread.IsAlive) _encodeThread.Join(2000);
+        if (_encodeThread.IsAlive)
+        {
+            _encodeThread.Join(2000);
+        }
 
         try
         {
@@ -448,7 +479,11 @@ public sealed partial class CanvasVideoRecorder : IDisposable
     {
         lock (_lifecycleGate)
         {
-            if (_coreDisposed) return;
+            if (_coreDisposed)
+            {
+                return;
+            }
+
             _coreDisposed = true;
         }
 
@@ -474,7 +509,11 @@ public sealed partial class CanvasVideoRecorder : IDisposable
 
         lock (_lifecycleGate)
         {
-            if (_disposed) return;
+            if (_disposed)
+            {
+                return;
+            }
+
             _disposed = true;
             stopping = _stopTask;
         }
@@ -487,7 +526,11 @@ public sealed partial class CanvasVideoRecorder : IDisposable
             return;
         }
 
-        if (stopping == null) StopSynchronouslyForDispose();
+        if (stopping == null)
+        {
+            StopSynchronouslyForDispose();
+        }
+
         DisposeCore();
     }
 }

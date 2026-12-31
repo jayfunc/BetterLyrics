@@ -51,7 +51,10 @@ public sealed partial class ProcessLoopbackCapture : IWaveIn
 
     public void StartRecording()
     {
-        if (_recording || _disposed) return;
+        if (_recording || _disposed)
+        {
+            return;
+        }
 
         _pendingFrames = 0;
         _recorder.StartRecording();
@@ -60,7 +63,10 @@ public sealed partial class ProcessLoopbackCapture : IWaveIn
 
     public void StopRecording()
     {
-        if (!_recording) return;
+        if (!_recording)
+        {
+            return;
+        }
 
         _recording = false;
         try
@@ -76,10 +82,16 @@ public sealed partial class ProcessLoopbackCapture : IWaveIn
     private void Recorder_DataAvailable(ReadOnlySpan<byte> buffer, AudioClientBufferFlags flags,
         long devicePosition, long qpcPosition)
     {
-        if (_disposed) return;
+        if (_disposed)
+        {
+            return;
+        }
 
         var frames = buffer.Length / FrameBytes;
-        if (frames == 0) return;
+        if (frames == 0)
+        {
+            return;
+        }
 
         var requiredBytes = (_pendingFrames + frames) * FrameBytes;
         if (requiredBytes > _pendingBuffer.Length)
@@ -110,7 +122,10 @@ public sealed partial class ProcessLoopbackCapture : IWaveIn
 
     private void FlushPending()
     {
-        if (_pendingFrames == 0) return;
+        if (_pendingFrames == 0)
+        {
+            return;
+        }
 
         var bytes = _pendingFrames * FrameBytes;
         _pendingFrames = 0;
@@ -125,7 +140,10 @@ public sealed partial class ProcessLoopbackCapture : IWaveIn
 
     public void Dispose()
     {
-        if (_disposed) return;
+        if (_disposed)
+        {
+            return;
+        }
 
         _disposed = true;
         _recording = false;

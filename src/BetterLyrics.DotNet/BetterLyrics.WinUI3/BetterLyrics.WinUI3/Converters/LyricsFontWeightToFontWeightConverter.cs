@@ -10,7 +10,11 @@ public partial class LyricsFontWeightToFontWeightConverter : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, string language)
     {
-        if (value is LyricsFontWeight weight) return weight.ToFontWeight();
+        if (value is LyricsFontWeight weight)
+        {
+            return weight.ToFontWeight();
+        }
+
         return FontWeights.Normal;
     }
 

@@ -50,13 +50,21 @@ public readonly partial struct SceneStyleEffect(
     private float3 Grade(float3 color)
     {
         if (gradeMode == 1)
+        {
             return color * new float3(1.12f, 1f, 0.84f) + new float3(0.02f, 0.005f, 0f);
+        }
+
         if (gradeMode == 2)
+        {
             return color * new float3(0.86f, 1f, 1.14f) + new float3(0f, 0f, 0.02f);
+        }
 
         var luma = Hlsl.Dot(color, new float3(0.2126f, 0.7152f, 0.0722f));
         if (gradeMode == 3)
+        {
             return new float3(luma * 1.07f, luma * 0.94f, luma * 0.74f);
+        }
+
         return new float3(luma, luma, luma);
     }
 
@@ -72,25 +80,37 @@ public readonly partial struct SceneStyleEffect(
         var color = D2D.GetInput(0);
         var alpha = color.A;
         if (alpha <= 1e-5f)
+        {
             return color;
+        }
 
         var rgb = color.RGB / alpha;
         var scene = D2D.GetScenePosition().XY;
 
         if (gradeMode != 0 && gradeAmount > 0f)
+        {
             rgb = Hlsl.Lerp(rgb, Grade(rgb), Hlsl.Saturate(gradeAmount));
+        }
 
         if (brightness != 0f)
+        {
             rgb += brightness * 0.25f;
+        }
+
         if (contrast != 0f)
+        {
             rgb = (rgb - 0.5f) * (1f + contrast) + 0.5f;
+        }
+
         if (saturation != 1f)
         {
             var luma = Hlsl.Dot(rgb, new float3(0.2126f, 0.7152f, 0.0722f));
             rgb = Hlsl.Lerp(new float3(luma, luma, luma), rgb, saturation);
         }
         if (temperature != 0f)
+        {
             rgb += temperature * new float3(0.06f, 0f, -0.06f);
+        }
 
         if (levelsMinusOne >= 1f)
         {

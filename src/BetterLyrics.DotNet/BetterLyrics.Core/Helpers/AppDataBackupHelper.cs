@@ -11,23 +11,37 @@ public static class AppDataBackupHelper
 
     public static bool IsValidBackupArchive(string archivePath)
     {
-        if (!File.Exists(archivePath)) return false;
+        if (!File.Exists(archivePath))
+        {
+            return false;
+        }
 
         try
         {
             using var archive = ZipFile.OpenRead(archivePath);
-            if (archive.Entries.Count == 0) return false;
+            if (archive.Entries.Count == 0)
+            {
+                return false;
+            }
 
             var hasSettings = false;
             foreach (var entry in archive.Entries)
             {
                 var name = entry.FullName.Replace('\\', '/').TrimStart('/');
-                if (name.Length == 0) continue;
+                if (name.Length == 0)
+                {
+                    continue;
+                }
 
-                if (IsUnsafeEntry(name)) return false;
+                if (IsUnsafeEntry(name))
+                {
+                    return false;
+                }
 
                 if (string.Equals(name, SettingsEntryPath, StringComparison.OrdinalIgnoreCase))
+                {
                     hasSettings = true;
+                }
             }
 
             return hasSettings;
@@ -40,7 +54,11 @@ public static class AppDataBackupHelper
 
     private static bool IsUnsafeEntry(string name)
     {
-        if (Path.IsPathRooted(name)) return true;
+        if (Path.IsPathRooted(name))
+        {
+            return true;
+        }
+
         return name.Split('/').Any(segment => segment == "..");
     }
 
@@ -49,7 +67,10 @@ public static class AppDataBackupHelper
     /// </summary>
     public static void BackupDirectory(string sourceDirectory, string backupDirectory)
     {
-        if (Directory.Exists(backupDirectory)) Directory.Delete(backupDirectory, true);
+        if (Directory.Exists(backupDirectory))
+        {
+            Directory.Delete(backupDirectory, true);
+        }
 
         DirectoryHelper.CopyDirectory(sourceDirectory, backupDirectory, true);
     }
@@ -64,7 +85,10 @@ public static class AppDataBackupHelper
         foreach (var file in Directory.GetFiles(targetDirectory, "*", SearchOption.AllDirectories))
         {
             var relativePath = Path.GetRelativePath(targetDirectory, file);
-            if (File.Exists(Path.Combine(backupDirectory, relativePath))) continue;
+            if (File.Exists(Path.Combine(backupDirectory, relativePath)))
+            {
+                continue;
+            }
 
             File.Delete(file);
         }

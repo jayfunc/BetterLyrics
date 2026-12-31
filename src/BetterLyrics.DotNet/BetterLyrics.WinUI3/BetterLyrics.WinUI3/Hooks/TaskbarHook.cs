@@ -80,7 +80,11 @@ public partial class TaskbarHook : IDisposable
 
     public void Dispose()
     {
-        if (_isDisposed) return;
+        if (_isDisposed)
+        {
+            return;
+        }
+
         _isDisposed = true;
 
         _poller.Stop();
@@ -95,11 +99,17 @@ public partial class TaskbarHook : IDisposable
             _windowManagerProvider.MoveAndResize(_targetWindow, windowBounds);
         }
 
-        lock (_taskbarStateLock) _attachedTaskbarHwnd = IntPtr.Zero;
+        lock (_taskbarStateLock)
+        {
+            _attachedTaskbarHwnd = IntPtr.Zero;
+        }
 
         _ = Task.Run(() =>
         {
-            if (!_uiaGate.Wait(UiaTimeout)) return;
+            if (!_uiaGate.Wait(UiaTimeout))
+            {
+                return;
+            }
 
             try
             {
@@ -134,15 +144,24 @@ public partial class TaskbarHook : IDisposable
     private void SyncTaskbarAttachment()
     {
         var hwnd = EnsureTaskbarHwnd();
-        if (hwnd == IntPtr.Zero) return;
+        if (hwnd == IntPtr.Zero)
+        {
+            return;
+        }
 
         AttachToTaskbar(hwnd);
-        lock (_taskbarStateLock) _attachedTaskbarHwnd = hwnd;
+        lock (_taskbarStateLock)
+        {
+            _attachedTaskbarHwnd = hwnd;
+        }
     }
 
     private void PollTick()
     {
-        if (_isDisposed) return;
+        if (_isDisposed)
+        {
+            return;
+        }
 
         try
         {
@@ -150,16 +169,27 @@ public partial class TaskbarHook : IDisposable
             if (hwnd != IntPtr.Zero)
             {
                 bool needsAttach;
-                lock (_taskbarStateLock) needsAttach = _attachedTaskbarHwnd != hwnd;
+                lock (_taskbarStateLock)
+                {
+                    needsAttach = _attachedTaskbarHwnd != hwnd;
+                }
 
                 if (needsAttach)
+                {
                     _appUIThreadProvider.Execute(() =>
                     {
-                        if (_isDisposed || !IsTaskbarHwnd(hwnd)) return;
+                        if (_isDisposed || !IsTaskbarHwnd(hwnd))
+                        {
+                            return;
+                        }
 
                         AttachToTaskbar(hwnd);
-                        lock (_taskbarStateLock) _attachedTaskbarHwnd = hwnd;
+                        lock (_taskbarStateLock)
+                        {
+                            _attachedTaskbarHwnd = hwnd;
+                        }
                     });
+                }
             }
 
             RequestUpdate();
@@ -173,13 +203,22 @@ public partial class TaskbarHook : IDisposable
     private IntPtr EnsureTaskbarHwnd()
     {
         IntPtr cached;
-        lock (_taskbarStateLock) cached = _taskbarHwnd;
+        lock (_taskbarStateLock)
+        {
+            cached = _taskbarHwnd;
+        }
 
-        if (IsTaskbarHwnd(cached)) return cached;
+        if (IsTaskbarHwnd(cached))
+        {
+            return cached;
+        }
 
         var found = FindTargetTaskbarHwnd();
 
-        lock (_taskbarStateLock) _taskbarHwnd = found;
+        lock (_taskbarStateLock)
+        {
+            _taskbarHwnd = found;
+        }
 
         if (found == IntPtr.Zero)
         {
@@ -200,7 +239,11 @@ public partial class TaskbarHook : IDisposable
 
     private static bool IsTaskbarHwnd(IntPtr hwnd)
     {
-        if (hwnd == IntPtr.Zero || !User32.IsWindow(hwnd)) return false;
+        if (hwnd == IntPtr.Zero || !User32.IsWindow(hwnd))
+        {
+            return false;
+        }
+
         var className = GetWindowClass(hwnd);
         return className == PrimaryTaskbarClass || className == SecondaryTaskbarClass;
     }
@@ -218,19 +261,30 @@ public partial class TaskbarHook : IDisposable
 
         // 如果外部还没传入显示器范围，默认使用主任务栏
         if (_targetMonitorRect == AppRect.Empty)
+        {
             return primaryTaskbar;
+        }
 
         // 检查主任务栏是否刚好在目标显示器上
         if (primaryTaskbar != IntPtr.Zero && IsTaskbarOnTargetMonitor(primaryTaskbar))
+        {
             return primaryTaskbar;
+        }
 
         // 遍历所有的副屏任务栏
         IntPtr secondaryTaskbar = IntPtr.Zero;
         User32.EnumWindows((hwnd, _) =>
         {
             var taskbarHwnd = (IntPtr)hwnd;
-            if (GetWindowClass(taskbarHwnd) != SecondaryTaskbarClass) return true;
-            if (!IsTaskbarOnTargetMonitor(taskbarHwnd)) return true;
+            if (GetWindowClass(taskbarHwnd) != SecondaryTaskbarClass)
+            {
+                return true;
+            }
+
+            if (!IsTaskbarOnTargetMonitor(taskbarHwnd))
+            {
+                return true;
+            }
 
             secondaryTaskbar = taskbarHwnd;
             return false;
@@ -242,14 +296,20 @@ public partial class TaskbarHook : IDisposable
 
     private bool IsTaskbarOnTargetMonitor(IntPtr taskbarHwnd)
     {
-        if (!User32.GetWindowRect(taskbarHwnd, out var rect)) return false;
+        if (!User32.GetWindowRect(taskbarHwnd, out var rect))
+        {
+            return false;
+        }
         // 只要任务栏和目标显示器有交集，就认为它属于该显示器
         return rect.ToAppRect().IntersectsWith(_targetMonitorRect);
     }
 
     private AutomationElement? EnsureTaskbarUiaRoot(IntPtr taskbarHwnd)
     {
-        if (_taskbarUiaRoot != null && _uiaRootHwnd == taskbarHwnd) return _taskbarUiaRoot;
+        if (_taskbarUiaRoot != null && _uiaRootHwnd == taskbarHwnd)
+        {
+            return _taskbarUiaRoot;
+        }
 
         _taskbarUiaRoot = null;
         _uiaRootHwnd = IntPtr.Zero;
@@ -271,7 +331,10 @@ public partial class TaskbarHook : IDisposable
 
     private void RequestUpdate()
     {
-        if (_isDisposed) return;
+        if (_isDisposed)
+        {
+            return;
+        }
 
         _ = _positionDebouncer.RunAsync(() =>
         {
@@ -281,10 +344,16 @@ public partial class TaskbarHook : IDisposable
 
     private async Task UpdatePositionAsync()
     {
-        if (_isDisposed) return;
+        if (_isDisposed)
+        {
+            return;
+        }
 
         var taskbarHwnd = EnsureTaskbarHwnd();
-        if (taskbarHwnd == IntPtr.Zero) return;
+        if (taskbarHwnd == IntPtr.Zero)
+        {
+            return;
+        }
 
         bool acquired;
         try
@@ -328,8 +397,15 @@ public partial class TaskbarHook : IDisposable
             voidRect = CalculateVoidRectSafely(taskbarHwnd, _currentPlacement, useUia: false);
         }
 
-        if (_isDisposed || voidRect == Rectangle.Empty) return;
-        if (!User32.GetWindowRect(taskbarHwnd, out var taskbarWindowRect)) return;
+        if (_isDisposed || voidRect == Rectangle.Empty)
+        {
+            return;
+        }
+
+        if (!User32.GetWindowRect(taskbarHwnd, out var taskbarWindowRect))
+        {
+            return;
+        }
 
         var taskbarRect = Rectangle.FromLTRB(
             taskbarWindowRect.Left, taskbarWindowRect.Top,
@@ -341,10 +417,12 @@ public partial class TaskbarHook : IDisposable
         _appUIThreadProvider.Execute(() =>
         {
             if (!_isDisposed)
+            {
                 User32.SetWindowPos(
                     _targetHwnd, HWND.HWND_TOPMOST,
                     relativeX, relativeY, voidRect.Width, voidRect.Height,
                     User32.SetWindowPosFlags.SWP_NOACTIVATE | User32.SetWindowPosFlags.SWP_NOZORDER);
+            }
         });
     }
 
@@ -363,13 +441,23 @@ public partial class TaskbarHook : IDisposable
 
     private Rectangle CalculateVoidRect(IntPtr taskbarHwnd, TaskbarPlacement placement, bool useUia)
     {
-        if (taskbarHwnd == IntPtr.Zero) return Rectangle.Empty;
-        if (!User32.GetWindowRect(taskbarHwnd, out var taskbarWindowRect)) return Rectangle.Empty;
+        if (taskbarHwnd == IntPtr.Zero)
+        {
+            return Rectangle.Empty;
+        }
+
+        if (!User32.GetWindowRect(taskbarHwnd, out var taskbarWindowRect))
+        {
+            return Rectangle.Empty;
+        }
 
         var taskbarRect = Rectangle.FromLTRB(
             taskbarWindowRect.Left, taskbarWindowRect.Top,
             taskbarWindowRect.Right, taskbarWindowRect.Bottom);
-        if (taskbarRect.Width <= 0) return Rectangle.Empty;
+        if (taskbarRect.Width <= 0)
+        {
+            return Rectangle.Empty;
+        }
 
         var taskbarTop = taskbarRect.Top;
         var taskbarBottom = taskbarRect.Bottom;
@@ -380,7 +468,9 @@ public partial class TaskbarHook : IDisposable
         // 托盘区域
         var trayHwnd = (IntPtr)User32.FindWindowEx(taskbarHwnd, HWND.NULL, "TrayNotifyWnd", null);
         if (trayHwnd != IntPtr.Zero && User32.GetWindowRect(trayHwnd, out var trayRect))
+        {
             occupiedSegments.Add((trayRect.Left, trayRect.Right));
+        }
 
         // 任务栏按钮不是 HWND，只能通过 UIA 读取；此处已在后台线程且由 _uiaGate 串行化
         if (useUia)
@@ -399,13 +489,20 @@ public partial class TaskbarHook : IDisposable
                     // 系统托盘按钮（时钟、通知图标等）
                     // 副屏任务栏没有 TrayNotifyWnd，托盘按钮是 InputSite 的直接子元素
                     if (inputSite != null)
+                    {
                         foreach (var child in inputSite.FindAllChildren())
+                        {
                             if (child.Properties.ClassName.TryGetValue(out var className) &&
                                 className.StartsWith("SystemTray.", StringComparison.Ordinal))
                             {
                                 var rect = child.BoundingRectangle;
-                                if (rect.Width > 0 && rect.Height > 0) occupiedSegments.Add((rect.Left, rect.Right));
+                                if (rect.Width > 0 && rect.Height > 0)
+                                {
+                                    occupiedSegments.Add((rect.Left, rect.Right));
+                                }
                             }
+                        }
+                    }
                 }
                 else // Win 10
                 {
@@ -418,13 +515,17 @@ public partial class TaskbarHook : IDisposable
                     foreach (var child in children)
                     {
                         var rect = child.BoundingRectangle;
-                        if (rect.Width > 0 && rect.Height > 0) occupiedSegments.Add((rect.Left, rect.Right));
+                        if (rect.Width > 0 && rect.Height > 0)
+                        {
+                            occupiedSegments.Add((rect.Left, rect.Right));
+                        }
                     }
                 }
 
                 // 直接子元素（via FlaUI3）
                 var directChildrenByFlaUI = taskbar.FindAllChildren();
                 foreach (var child in directChildrenByFlaUI)
+                {
                     if (child.Properties.ClassName.TryGetValue(out var className))
                     {
                         if ( // Win 10/11
@@ -436,16 +537,24 @@ public partial class TaskbarHook : IDisposable
                             className == "Windows.UI.Input.InputSite.WindowClass" ||
                             // 待定
                             className == "Xaml_WindowedPopupClass")
+                        {
                             continue; // 跳过系统组件窗口
+                        }
                         // 这里不对 ClassName 为 Start 或 TrayButton 的进行拦截
                         // 因为在 Win 10 中，开始按钮、Cortana 等组件为任务栏的直接子元素，不包含在 MsTaskListWClass 中
-                        if (child.Properties.NativeWindowHandle.ValueOrDefault == _targetHwnd) continue; // 跳过自身窗口
+                        if (child.Properties.NativeWindowHandle.ValueOrDefault == _targetHwnd)
+                        {
+                            continue; // 跳过自身窗口
+                        }
 
                         var rect = child.BoundingRectangle;
                         if (rect.Width > 0 && rect.Height > 0 && rect.Top >= taskbarTop &&
                             rect.Bottom <= taskbarBottom)
+                        {
                             occupiedSegments.Add((rect.Left, rect.Right));
+                        }
                     }
+                }
             }
         }
 
@@ -454,7 +563,10 @@ public partial class TaskbarHook : IDisposable
         HashSet<HWND> currentVisibleHwnds = [];
         foreach (var hwnd in subWindows)
         {
-            if (hwnd == _targetHwnd) continue; // 跳过自身窗口
+            if (hwnd == _targetHwnd)
+            {
+                continue; // 跳过自身窗口
+            }
 
             StringBuilder classNameBuilder = new(256);
             _ = User32.GetClassName(hwnd, classNameBuilder, classNameBuilder.Capacity);
@@ -490,9 +602,14 @@ public partial class TaskbarHook : IDisposable
                 className == "InputIndicatorButton" ||
                 className == "TrayClockWClass" ||
                 className == "TrayShowDesktopButtonWClass")
+            {
                 continue; // 跳过系统组件窗口
+            }
 
-            if (!User32.IsWindowVisible(hwnd)) continue; // 跳过不可见窗口
+            if (!User32.IsWindowVisible(hwnd))
+            {
+                continue; // 跳过不可见窗口
+            }
 
             if (User32.GetWindowRect(hwnd, out var rect))
             {
@@ -503,18 +620,21 @@ public partial class TaskbarHook : IDisposable
                     occupiedSegments.Add((rect.Left, rect.Right));
                     currentVisibleHwnds.Add(hwnd);
                     lock (_trackedWindowsLock)
+                    {
                         _trackedThirdPartyWindows[hwnd] = new TrackedWindowInfo
                         {
                             ClassName = className,
                             LastRect = rect,
                             LastSeen = DateTime.Now
                         };
+                    }
                 }
             }
         }
 
         List<HWND> hwndsToRemove = [];
         lock (_trackedWindowsLock)
+        {
             foreach (var kvp in _trackedThirdPartyWindows)
             {
                 var trackedHwnd = kvp.Key;
@@ -528,6 +648,7 @@ public partial class TaskbarHook : IDisposable
                     // 尝试全局追踪检查（它可能只是被取消了 WS_VISIBLE 或临时剥离了父级）
                     // 只要句柄没被系统彻底销毁，GetWindowRect 通常能拿到它最后一次的物理坐标
                     if (User32.IsWindow(trackedHwnd))
+                    {
                         if (User32.GetWindowRect(trackedHwnd, out var globalRect))
                         {
                             var globalWidth = globalRect.Right - globalRect.Left;
@@ -544,6 +665,7 @@ public partial class TaskbarHook : IDisposable
                                 keepTracking = true;
                             }
                         }
+                    }
 
                     // 尝试幽灵滞留防抖（纯时间衰减）
                     // 走到这里说明句柄真的被销毁了，或者坐标飞到了屏幕外（比如被移到了极坐标区隐藏）
@@ -562,19 +684,29 @@ public partial class TaskbarHook : IDisposable
                     }
 
                     // 超时放弃，彻底清理
-                    if (!keepTracking) hwndsToRemove.Add(trackedHwnd);
+                    if (!keepTracking)
+                    {
+                        hwndsToRemove.Add(trackedHwnd);
+                    }
                 }
             }
+        }
 
         // 清理那些已经离开超过 2.5 秒的僵尸句柄
         lock (_trackedWindowsLock)
-            foreach (var hwnd in hwndsToRemove) _trackedThirdPartyWindows.Remove(hwnd);
+        {
+            foreach (var hwnd in hwndsToRemove)
+            {
+                _trackedThirdPartyWindows.Remove(hwnd);
+            }
+        }
 
         // 将所有被占用的区域按左边界排序并合并重叠部分
         occupiedSegments = occupiedSegments.OrderBy(s => s.Left).ToList();
         List<(int Left, int Right)> mergedSegments = [];
 
         foreach (var seg in occupiedSegments)
+        {
             if (mergedSegments.Count == 0)
             {
                 mergedSegments.Add(seg);
@@ -583,10 +715,15 @@ public partial class TaskbarHook : IDisposable
             {
                 var last = mergedSegments[mergedSegments.Count - 1];
                 if (seg.Left <= last.Right) // 有重叠或相连
+                {
                     mergedSegments[mergedSegments.Count - 1] = (last.Left, Math.Max(last.Right, seg.Right));
+                }
                 else
+                {
                     mergedSegments.Add(seg);
+                }
             }
+        }
 
         // 提取所有连续的空白区域
         var voids = new List<Rectangle>();
@@ -598,7 +735,9 @@ public partial class TaskbarHook : IDisposable
             var gapWidth = seg.Left - currentX;
             var actualWidth = gapWidth - 2 * padding;
             if (actualWidth > 20) // 过滤掉太小的缝隙
+            {
                 voids.Add(new Rectangle(currentX + padding, taskbarRect.Top, actualWidth, taskbarRect.Height));
+            }
 
             currentX = Math.Max(currentX, seg.Right);
         }
@@ -606,11 +745,15 @@ public partial class TaskbarHook : IDisposable
         // 检查最后一个占用段到任务栏右边缘的空白
         var finalGapWidth = taskbarRect.Right - currentX;
         if (finalGapWidth - 2 * padding > 20)
+        {
             voids.Add(new Rectangle(currentX + padding, taskbarRect.Top, finalGapWidth - 2 * padding,
                 taskbarRect.Height));
+        }
 
         if (voids.Count == 0)
+        {
             return Rectangle.Empty;
+        }
 
         // 根据用户偏好和空白区域长度进行筛选
         // 将空白区按中心点分类为 Left 和 Right，并按宽度降序排列
@@ -623,8 +766,15 @@ public partial class TaskbarHook : IDisposable
         var bestRight = rightVoids.FirstOrDefault();
 
         // 如果某一侧完全没有空白，则使用另一侧的最优空白
-        if (bestLeft == Rectangle.Empty && bestRight != Rectangle.Empty) bestLeft = bestRight;
-        if (bestRight == Rectangle.Empty && bestLeft != Rectangle.Empty) bestRight = bestLeft;
+        if (bestLeft == Rectangle.Empty && bestRight != Rectangle.Empty)
+        {
+            bestLeft = bestRight;
+        }
+
+        if (bestRight == Rectangle.Empty && bestLeft != Rectangle.Empty)
+        {
+            bestRight = bestLeft;
+        }
 
         // 全局最宽的空白（用于 Center / Auto 偏好）
         var widestOverall = voids.OrderByDescending(v => v.Width).First();
@@ -646,7 +796,10 @@ public partial class TaskbarHook : IDisposable
 
     private void AttachToTaskbar(IntPtr taskbarHwnd)
     {
-        if (taskbarHwnd == IntPtr.Zero || _targetHwnd == IntPtr.Zero) return;
+        if (taskbarHwnd == IntPtr.Zero || _targetHwnd == IntPtr.Zero)
+        {
+            return;
+        }
 
         _windowManagerProvider.SetIsChildWindow(_targetWindow, true);
         User32.SetParent(_targetHwnd, taskbarHwnd);

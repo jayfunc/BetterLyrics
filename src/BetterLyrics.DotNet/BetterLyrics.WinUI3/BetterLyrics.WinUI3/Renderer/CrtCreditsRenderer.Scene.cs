@@ -38,7 +38,9 @@ internal sealed partial class CrtCreditsRenderer
     {
         if (_screenEdgeTop != null &&
             MathF.Abs(_screenResW - width) < 0.5f && MathF.Abs(_screenResH - height) < 0.5f)
+        {
             return;
+        }
 
         DisposeScreenResources();
         _screenResW = width;
@@ -89,10 +91,17 @@ internal sealed partial class CrtCreditsRenderer
 
     private void DrawScreen(CanvasDrawingSession ds, CrtDrawState st)
     {
-        if (_postTarget == null) return;
+        if (_postTarget == null)
+        {
+            return;
+        }
+
         var pxW = _targetW;
         var pxH = _targetH;
-        if (pxW <= 0 || pxH <= 0) return;
+        if (pxW <= 0 || pxH <= 0)
+        {
+            return;
+        }
 
         var g = new Rect(0, 0, _canvasW, _canvasH);
         var src = new Rect(0, 0, pxW, pxH);
@@ -140,7 +149,9 @@ internal sealed partial class CrtCreditsRenderer
         }
 
         if (dest.Width > 0.5f && dest.Height > 0.5f)
+        {
             ds.DrawImage(_postTarget, dest, src, 1f, CanvasImageInterpolation.Linear);
+        }
 
         if (!collapsing)
         {
@@ -173,13 +184,24 @@ internal sealed partial class CrtCreditsRenderer
         var rightBand = _canvasW * 0.07f;
 
         if (_screenEdgeTop != null)
+        {
             ds.FillRectangle(new Rect(0, 0, _canvasW, topBand), _screenEdgeTop);
+        }
+
         if (_screenEdgeBottom != null)
+        {
             ds.FillRectangle(new Rect(0, _canvasH - bottomBand, _canvasW, bottomBand), _screenEdgeBottom);
+        }
+
         if (_screenEdgeLeft != null)
+        {
             ds.FillRectangle(new Rect(0, 0, leftBand, _canvasH), _screenEdgeLeft);
+        }
+
         if (_screenEdgeRight != null)
+        {
             ds.FillRectangle(new Rect(_canvasW - rightBand, 0, rightBand, _canvasH), _screenEdgeRight);
+        }
 
         // static dust specks
         if (_dustSpecks == null)
@@ -187,7 +209,9 @@ internal sealed partial class CrtCreditsRenderer
             var rnd = new Random(20250513);
             _dustSpecks = new (float, float, float)[16];
             for (var i = 0; i < _dustSpecks.Length; i++)
+            {
                 _dustSpecks[i] = (rnd.NextSingle(), rnd.NextSingle(), 0.6f + rnd.NextSingle() * 1.4f);
+            }
         }
         foreach (var (fx, fy, size) in _dustSpecks)
         {

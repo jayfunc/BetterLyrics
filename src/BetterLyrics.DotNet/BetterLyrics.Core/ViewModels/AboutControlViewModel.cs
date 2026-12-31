@@ -107,11 +107,15 @@ public partial class AboutControlViewModel : ObservableObject, ITransientViewMod
         for (var i = 1; i < lines.Count; i++)
         {
             var line = lines[i];
-            if (string.IsNullOrWhiteSpace(line)) continue;
+            if (string.IsNullOrWhiteSpace(line))
+            {
+                continue;
+            }
 
             var parts = Regex.Split(line, ",(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)");
 
             if (parts.Length >= 4)
+            {
                 Contributors.Add(new Contributor
                 {
                     Header = parts[0].Trim('"', ' '),
@@ -119,6 +123,7 @@ public partial class AboutControlViewModel : ObservableObject, ITransientViewMod
                     Badges = parts[2].Trim('"', ' '),
                     Description = parts[3].Trim('"', ' ')
                 });
+            }
         }
     }
 
@@ -129,16 +134,21 @@ public partial class AboutControlViewModel : ObservableObject, ITransientViewMod
         for (var i = 1; i < lines.Count; i++)
         {
             var line = lines[i];
-            if (string.IsNullOrWhiteSpace(line)) continue;
+            if (string.IsNullOrWhiteSpace(line))
+            {
+                continue;
+            }
 
             var parts = Regex.Split(line, ",(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)");
 
             if (parts.Length >= 2)
+            {
                 Donors.Add(new Donor
                 {
                     Date = parts[0].Trim('"', ' '),
                     PatronName = parts[1].Trim('"', ' ')
                 });
+            }
         }
     }
 
@@ -164,7 +174,10 @@ public partial class AboutControlViewModel : ObservableObject, ITransientViewMod
     private async Task ImportSettingsAsync()
     {
         var (_, filePath) = await _filePickerProvider.PickSingleFileAsync([".zip"], WindowType.SettingsWindow);
-        if (filePath == null) return;
+        if (filePath == null)
+        {
+            return;
+        }
 
         var tempExtractPath = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString());
         var backupPath = PathHelper.ImportBackupDirectory;
@@ -224,7 +237,10 @@ public partial class AboutControlViewModel : ObservableObject, ITransientViewMod
         {
             try
             {
-                if (Directory.Exists(tempExtractPath)) Directory.Delete(tempExtractPath, true);
+                if (Directory.Exists(tempExtractPath))
+                {
+                    Directory.Delete(tempExtractPath, true);
+                }
             }
             catch (Exception ex)
             {
@@ -248,7 +264,10 @@ public partial class AboutControlViewModel : ObservableObject, ITransientViewMod
             var (_, filePath) =
                 await _filePickerProvider.PickSaveFileAsync(fileTypeChoices,
                     suggestedFileName, WindowType.SettingsWindow);
-            if (filePath == null) return;
+            if (filePath == null)
+            {
+                return;
+            }
 
             var tempDir = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString());
             Directory.CreateDirectory(tempDir);
@@ -319,14 +338,21 @@ public partial class AboutControlViewModel : ObservableObject, ITransientViewMod
             var (_, filePath) =
                 await _filePickerProvider.PickSaveFileAsync(fileTypeChoices,
                     suggestedFileName, WindowType.SettingsWindow);
-            if (filePath == null) return;
+            if (filePath == null)
+            {
+                return;
+            }
 
             var diagnostics = BuildDiagnosticsSummary();
             var statusPrefix = _localizationService.GetLocalizedString("DiagnosticsExportingStatus");
 
             void UpdateProgress(double percent)
             {
-                if (!IsExportingDiagnostics) return;
+                if (!IsExportingDiagnostics)
+                {
+                    return;
+                }
+
                 DiagnosticsExportProgress = Math.Clamp(percent, 0, 100);
                 DiagnosticsExportStatusText = $"{statusPrefix} {DiagnosticsExportProgress:0}%";
             }
@@ -431,14 +457,22 @@ public partial class AboutControlViewModel : ObservableObject, ITransientViewMod
         var song = _gsmtcService.CurrentSongInfo;
         var isSongPlaceholder = ReferenceEquals(song, SongInfoExtensions.Placeholder);
         if (!isSongPlaceholder)
+        {
             lines.Add(("Current song", $"{song.Title} - {song.Artist} ({song.Duration:0}s)"));
+        }
+
         var currentLyricsProvider = _gsmtcService.GetCurrentLyricsProvider();
         lines.Add(("Current lyrics provider", currentLyricsProvider?.ToString() ?? "(none)"));
         var lyricsResult = _gsmtcService.CurrentLyricsSearchResult;
         if (lyricsResult != null && lyricsResult.IsFound && lyricsResult.MatchPercentage >= 0)
+        {
             lines.Add(("Current lyrics match", $"{lyricsResult.MatchPercentage}%"));
+        }
+
         if (!isSongPlaceholder && currentLyricsProvider != null)
+        {
             lines.Add(("Current song offset", $"{_lyricsOffsetService.GetOffset(song, currentLyricsProvider)} ms"));
+        }
 
         // Playback sources
         lines.Add(("", "== Playback sources =="));
@@ -446,7 +480,11 @@ public partial class AboutControlViewModel : ObservableObject, ITransientViewMod
             .Where(x => x.IsEnabled)
             .OrderBy(x => x.Provider, StringComparer.Ordinal)
             .ToList();
-        if (enabledSources.Count == 0) lines.Add(("Sources", "(none)"));
+        if (enabledSources.Count == 0)
+        {
+            lines.Add(("Sources", "(none)"));
+        }
+
         foreach (var source in enabledSources)
         {
             var name = string.IsNullOrWhiteSpace(source.Provider) ? "(unknown)" : source.Provider;
@@ -457,9 +495,21 @@ public partial class AboutControlViewModel : ObservableObject, ITransientViewMod
                 .Where(x => x.IsEnabled)
                 .Select(x => x.Provider.ToString()));
             var integrations = new List<string>();
-            if (source.IsLastFMTrackEnabled) integrations.Add("Last.fm");
-            if (source.IsListenBrainzTrackEnabled) integrations.Add("ListenBrainz");
-            if (source.IsDiscordPresenceEnabled) integrations.Add("Discord");
+            if (source.IsLastFMTrackEnabled)
+            {
+                integrations.Add("Last.fm");
+            }
+
+            if (source.IsListenBrainzTrackEnabled)
+            {
+                integrations.Add("ListenBrainz");
+            }
+
+            if (source.IsDiscordPresenceEnabled)
+            {
+                integrations.Add("Discord");
+            }
+
             lines.Add((name,
                 $"lyrics: {(lyricsProviders.Length > 0 ? lyricsProviders : "none")} | " +
                 $"album art: {(albumArtProviders.Length > 0 ? albumArtProviders : "none")} | " +

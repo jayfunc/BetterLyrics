@@ -29,7 +29,10 @@ public class ProgramProvider : IProgramProvider
 
     private static ShellItem? GetShellItem(string id)
     {
-        if (string.IsNullOrWhiteSpace(id)) return null;
+        if (string.IsNullOrWhiteSpace(id))
+        {
+            return null;
+        }
 
         try
         {
@@ -40,6 +43,7 @@ public class ProgramProvider : IProgramProvider
         }
 
         if (Path.IsPathRooted(id) && File.Exists(id))
+        {
             try
             {
                 return new ShellItem(id);
@@ -47,6 +51,7 @@ public class ProgramProvider : IProgramProvider
             catch
             {
             }
+        }
 
         try
         {
@@ -63,7 +68,10 @@ public class ProgramProvider : IProgramProvider
                 Path.GetFileName(x.ParsingName)?.Equals(id, StringComparison.OrdinalIgnoreCase) == true ||
                 x.Name?.Equals(id, StringComparison.OrdinalIgnoreCase) == true);
 
-            if (found != null) return found;
+            if (found != null)
+            {
+                return found;
+            }
         }
         catch
         {
@@ -71,6 +79,7 @@ public class ProgramProvider : IProgramProvider
 
         var processPath = TryGetPathFromProcess(id);
         if (!string.IsNullOrEmpty(processPath))
+        {
             try
             {
                 return new ShellItem(processPath);
@@ -78,6 +87,7 @@ public class ProgramProvider : IProgramProvider
             catch
             {
             }
+        }
 
         return null;
     }
@@ -91,12 +101,19 @@ public class ProgramProvider : IProgramProvider
                 : name;
 
             var processes = Process.GetProcessesByName(processName);
-            if (processes.Length == 0) return null;
+            if (processes.Length == 0)
+            {
+                return null;
+            }
 
             foreach (var proc in processes)
+            {
                 try
                 {
-                    if (proc.MainModule?.FileName is string path && File.Exists(path)) return path;
+                    if (proc.MainModule?.FileName is string path && File.Exists(path))
+                    {
+                        return path;
+                    }
                 }
                 catch
                 {
@@ -105,6 +122,7 @@ public class ProgramProvider : IProgramProvider
                 {
                     proc.Dispose();
                 }
+            }
         }
         catch
         {
@@ -118,22 +136,33 @@ public class ProgramProvider : IProgramProvider
     /// </summary>
     public async Task<string?> GetDisplayNameByAumidAsync(string? aumid)
     {
-        if (aumid == null) return null;
-        if (_nameCache.TryGetValue(aumid, out var cachedName)) return cachedName;
+        if (aumid == null)
+        {
+            return null;
+        }
+
+        if (_nameCache.TryGetValue(aumid, out var cachedName))
+        {
+            return cachedName;
+        }
 
         var name = await Task.Run(() =>
         {
             var item = GetShellItem(aumid);
             if (item != null && item.IsFileSystem && item.ParsingName is string parsingName)
+            {
                 try
                 {
                     var info = FileVersionInfo.GetVersionInfo(parsingName);
                     if (!string.IsNullOrWhiteSpace(info.FileDescription))
+                    {
                         return info.FileDescription;
+                    }
                 }
                 catch
                 {
                 }
+            }
 
             return item?.GetDisplayName(ShellItemDisplayString.NormalDisplay);
         });
@@ -147,12 +176,18 @@ public class ProgramProvider : IProgramProvider
     /// </summary>
     public async Task<byte[]?> GetIconByAumidAsync(string aumid)
     {
-        if (_iconCache.TryGetValue(aumid, out var cachedImage)) return cachedImage;
+        if (_iconCache.TryGetValue(aumid, out var cachedImage))
+        {
+            return cachedImage;
+        }
 
         using var stream = await Task.Run(() =>
         {
             var item = GetShellItem(aumid);
-            if (item == null) return null;
+            if (item == null)
+            {
+                return null;
+            }
 
             try
             {
@@ -161,7 +196,10 @@ public class ProgramProvider : IProgramProvider
                 using var hBitmap = item.GetImage(new SIZE(256, 256), options);
                 using var bitmap = CreateBitmapWithAlpha(hBitmap);
 
-                if (bitmap == null) return null;
+                if (bitmap == null)
+                {
+                    return null;
+                }
 
                 var ms = new MemoryStream();
                 bitmap.Save(ms, ImageFormat.Png);
@@ -203,8 +241,15 @@ public class ProgramProvider : IProgramProvider
     /// </summary>
     public async Task<string?> GetAppPathByAumidAsync(string? aumid)
     {
-        if (string.IsNullOrWhiteSpace(aumid)) return null;
-        if (_pathCache.TryGetValue(aumid, out var cachedPath)) return cachedPath;
+        if (string.IsNullOrWhiteSpace(aumid))
+        {
+            return null;
+        }
+
+        if (_pathCache.TryGetValue(aumid, out var cachedPath))
+        {
+            return cachedPath;
+        }
 
         var path = await Task.Run(() =>
         {
@@ -212,7 +257,10 @@ public class ProgramProvider : IProgramProvider
             return item?.GetDisplayName(ShellItemDisplayString.DesktopAbsoluteParsing);
         });
 
-        if (path != null) path = $"shell:AppsFolder\\{path}";
+        if (path != null)
+        {
+            path = $"shell:AppsFolder\\{path}";
+        }
 
         _pathCache.TryAdd(aumid, path);
 
@@ -221,7 +269,10 @@ public class ProgramProvider : IProgramProvider
 
     private static Bitmap? CreateBitmapWithAlpha(SafeHBITMAP hBitmap)
     {
-        if (hBitmap.IsInvalid) return null;
+        if (hBitmap.IsInvalid)
+        {
+            return null;
+        }
 
         BITMAP dobj;
         var structSize = Marshal.SizeOf(typeof(BITMAP));
@@ -229,7 +280,11 @@ public class ProgramProvider : IProgramProvider
 
         try
         {
-            if (GetObject(hBitmap, structSize, pStruct) == 0) return null;
+            if (GetObject(hBitmap, structSize, pStruct) == 0)
+            {
+                return null;
+            }
+
             dobj = Marshal.PtrToStructure<BITMAP>(pStruct);
         }
         finally

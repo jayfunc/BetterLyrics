@@ -164,7 +164,10 @@ public partial class NowPlayingBarViewModel : ObservableRecipient, ITransientVie
     /// </summary>
     public void AdvanceSimulatedPosition(double elapsedSeconds)
     {
-        if (elapsedSeconds <= 0) return;
+        if (elapsedSeconds <= 0)
+        {
+            return;
+        }
 
         var drift = _latestRealPositionSeconds - SimulatedPositionSeconds;
 
@@ -178,8 +181,15 @@ public partial class NowPlayingBarViewModel : ObservableRecipient, ITransientVie
     private void SetSimulatedPosition(double seconds)
     {
         var duration = DurationSeconds;
-        if (duration > 0 && seconds > duration) seconds = duration;
-        if (seconds < 0) seconds = 0;
+        if (duration > 0 && seconds > duration)
+        {
+            seconds = duration;
+        }
+
+        if (seconds < 0)
+        {
+            seconds = 0;
+        }
 
         SimulatedPositionSeconds = seconds;
     }
@@ -252,7 +262,11 @@ public partial class NowPlayingBarViewModel : ObservableRecipient, ITransientVie
     {
         _appUIThreadProvider.Execute(() =>
         {
-            if (IsBuiltInOnly) return;
+            if (IsBuiltInOnly)
+            {
+                return;
+            }
+
             OnPropertyChanged(nameof(Title));
             OnPropertyChanged(nameof(Artist));
             OnPropertyChanged(nameof(DurationSeconds));
@@ -275,10 +289,18 @@ public partial class NowPlayingBarViewModel : ObservableRecipient, ITransientVie
                     }
                     break;
                 case nameof(IGsmtcService.AlbumArtBytes):
-                    if (!IsBuiltInOnly) OnPropertyChanged(nameof(AlbumArtBytes));
+                    if (!IsBuiltInOnly)
+                    {
+                        OnPropertyChanged(nameof(AlbumArtBytes));
+                    }
+
                     break;
                 case nameof(IGsmtcService.CurrentIsPlaying):
-                    if (!IsBuiltInOnly) OnPropertyChanged(nameof(IsPlaying));
+                    if (!IsBuiltInOnly)
+                    {
+                        OnPropertyChanged(nameof(IsPlaying));
+                    }
+
                     break;
             }
         });
@@ -300,7 +322,11 @@ public partial class NowPlayingBarViewModel : ObservableRecipient, ITransientVie
                     }
                     break;
                 case nameof(ISmtcService.IsPlaying):
-                    if (IsBuiltInOnly) OnPropertyChanged(nameof(IsPlaying));
+                    if (IsBuiltInOnly)
+                    {
+                        OnPropertyChanged(nameof(IsPlaying));
+                    }
+
                     break;
             }
         });
@@ -308,7 +334,11 @@ public partial class NowPlayingBarViewModel : ObservableRecipient, ITransientVie
 
     private void RefreshBuiltInAlbumArt()
     {
-        if (!IsBuiltInOnly) return;
+        if (!IsBuiltInOnly)
+        {
+            return;
+        }
+
         _ = RefreshBuiltInAlbumArtAsync();
     }
 
@@ -333,10 +363,16 @@ public partial class NowPlayingBarViewModel : ObservableRecipient, ITransientVie
             }
         }
 
-        if (!ReferenceEquals(track, _smtcService.PlayingTrack)) return;
+        if (!ReferenceEquals(track, _smtcService.PlayingTrack))
+        {
+            return;
+        }
 
         _builtInAlbumArtBytes = bytes;
-        if (IsBuiltInOnly) OnPropertyChanged(nameof(AlbumArtBytes));
+        if (IsBuiltInOnly)
+        {
+            OnPropertyChanged(nameof(AlbumArtBytes));
+        }
     }
 
     partial void OnTimelineSliderThumbSecondsChanged(double value)
@@ -428,8 +464,15 @@ public partial class NowPlayingBarViewModel : ObservableRecipient, ITransientVie
 
     public void Receive(CurrentPositionChangedMessage message)
     {
-        if (IsBuiltInOnly) return;
-        if (Environment.TickCount64 < _ignorePositionChangeUntilTicks) return;
+        if (IsBuiltInOnly)
+        {
+            return;
+        }
+
+        if (Environment.TickCount64 < _ignorePositionChangeUntilTicks)
+        {
+            return;
+        }
 
         _latestRealPositionSeconds = message.Value.TotalSeconds;
 

@@ -17,7 +17,10 @@ public class LyricsMetadata
     {
         get
         {
-            if (string.IsNullOrWhiteSpace(Length)) return 0;
+            if (string.IsNullOrWhiteSpace(Length))
+            {
+                return 0;
+            }
 
             try
             {
@@ -38,7 +41,10 @@ public class LyricsMetadata
                     return hours * 3600 + minutes * 60 + seconds;
                 }
 
-                if (parts.Length == 1) return double.Parse(parts[0]);
+                if (parts.Length == 1)
+                {
+                    return double.Parse(parts[0]);
+                }
             }
             catch
             {

@@ -6,11 +6,25 @@ public static class ObservableCollectionExtensions
 {
     public static void InsertRange<T>(this ObservableCollection<T> collection, int index, IEnumerable<T> items)
     {
-        if (collection == null) return;
-        if (items == null) return;
-        if (index < 0 || index > collection.Count) return;
+        if (collection == null)
+        {
+            return;
+        }
 
-        foreach (var item in items) collection.Insert(index++, item);
+        if (items == null)
+        {
+            return;
+        }
+
+        if (index < 0 || index > collection.Count)
+        {
+            return;
+        }
+
+        foreach (var item in items)
+        {
+            collection.Insert(index++, item);
+        }
     }
 
     public static void Sort<T>(this ObservableCollection<T> collection, Comparison<T> comparison)
@@ -23,7 +37,10 @@ public static class ObservableCollectionExtensions
             var oldIndex = collection.IndexOf(sorted[i]);
             var newIndex = i;
 
-            if (oldIndex != newIndex) collection.Move(oldIndex, newIndex);
+            if (oldIndex != newIndex)
+            {
+                collection.Move(oldIndex, newIndex);
+            }
         }
     }
 

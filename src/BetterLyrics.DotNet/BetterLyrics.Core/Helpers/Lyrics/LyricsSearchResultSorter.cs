@@ -37,8 +37,13 @@ public static class LyricsSearchResultSorter
     private static int IndexOf(IReadOnlyList<LyricsProvider> providerOrder, LyricsProvider provider)
     {
         for (var i = 0; i < providerOrder.Count; i++)
+        {
             if (providerOrder[i] == provider)
+            {
                 return i;
+            }
+        }
+
         return -1;
     }
 }

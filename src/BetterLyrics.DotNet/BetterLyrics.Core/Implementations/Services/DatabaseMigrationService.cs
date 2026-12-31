@@ -47,7 +47,10 @@ public class DatabaseMigrationService : IDatabaseMigrationService
     {
         var dbPath = PathHelper.PlayHistoryPath;
         var liteDbPath = PathHelper.PlayHistoryLiteDbPath;
-        if (!File.Exists(dbPath) || File.Exists(liteDbPath)) return;
+        if (!File.Exists(dbPath) || File.Exists(liteDbPath))
+        {
+            return;
+        }
 
         try
         {
@@ -87,7 +90,10 @@ public class DatabaseMigrationService : IDatabaseMigrationService
     {
         var dbPath = PathHelper.FilesIndexPath;
         var liteDbPath = PathHelper.FilesIndexLiteDbPath;
-        if (!File.Exists(dbPath) || File.Exists(liteDbPath)) return;
+        if (!File.Exists(dbPath) || File.Exists(liteDbPath))
+        {
+            return;
+        }
 
         try
         {
@@ -127,7 +133,10 @@ public class DatabaseMigrationService : IDatabaseMigrationService
     {
         var dbPath = PathHelper.LyricsCachePath;
         var liteDbPath = PathHelper.LyricsCacheLiteDbPath;
-        if (!File.Exists(dbPath) || File.Exists(liteDbPath)) return;
+        if (!File.Exists(dbPath) || File.Exists(liteDbPath))
+        {
+            return;
+        }
 
         try
         {
@@ -180,7 +189,10 @@ public class DatabaseMigrationService : IDatabaseMigrationService
     {
         var dbPath = PathHelper.SongSearchMapPath;
         var liteDbPath = PathHelper.SongSearchMapLiteDbPath;
-        if (!File.Exists(dbPath) || File.Exists(liteDbPath)) return;
+        if (!File.Exists(dbPath) || File.Exists(liteDbPath))
+        {
+            return;
+        }
 
         try
         {

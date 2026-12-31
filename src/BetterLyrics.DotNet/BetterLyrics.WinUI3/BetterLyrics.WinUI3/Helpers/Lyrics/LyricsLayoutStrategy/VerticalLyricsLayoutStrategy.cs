@@ -25,7 +25,10 @@ public class VerticalLyricsLayoutStrategy : LyricsLayoutStrategyBase
         double lyricsWidth,
         double lyricsHeight)
     {
-        if (lines == null || resourceCreator == null) return;
+        if (lines == null || resourceCreator == null)
+        {
+            return;
+        }
 
         // 计算字体大小
         int originalFontSize, phoneticFontSize, translatedFontSize;
@@ -54,7 +57,10 @@ public class VerticalLyricsLayoutStrategy : LyricsLayoutStrategyBase
 
         foreach (var line in lines)
         {
-            if (line == null) continue;
+            if (line == null)
+            {
+                continue;
+            }
 
             double actualHeight = 0;
 
@@ -99,7 +105,10 @@ public class VerticalLyricsLayoutStrategy : LyricsLayoutStrategyBase
                     _ => null
                 };
 
-                if (layout != null) validLayers.Add((layer, layout, layout.LayoutBounds));
+                if (layout != null)
+                {
+                    validLayers.Add((layer, layout, layout.LayoutBounds));
+                }
             }
 
             // 按顺序从右往左排 (X递减)
@@ -112,15 +121,27 @@ public class VerticalLyricsLayoutStrategy : LyricsLayoutStrategyBase
                 var pos = new Vector2((float)(currentX - w - bounds.X), (float)(currentY - bounds.Y));
 
                 // 赋值给对应的图层
-                if (type == LyricsLayerType.Primary) line.PrimaryPosition = pos;
-                else if (type == LyricsLayerType.Secondary) line.SecondaryPosition = pos;
-                else if (type == LyricsLayerType.Tertiary) line.TertiaryPosition = pos;
+                if (type == LyricsLayerType.Primary)
+                {
+                    line.PrimaryPosition = pos;
+                }
+                else if (type == LyricsLayerType.Secondary)
+                {
+                    line.SecondaryPosition = pos;
+                }
+                else if (type == LyricsLayerType.Tertiary)
+                {
+                    line.TertiaryPosition = pos;
+                }
 
                 currentX -= w;
                 actualHeight = Math.Max(actualHeight, bounds.Height);
 
                 // 如果不是最后一个图层，则减去层间距
-                if (i < validLayers.Count - 1) currentX -= w / layout.LineCount * style.LyricsLineInnerSpacingFactor;
+                if (i < validLayers.Count - 1)
+                {
+                    currentX -= w / layout.LineCount * style.LyricsLineInnerSpacingFactor;
+                }
             }
 
             // 初始左右边界坐标
@@ -129,8 +150,10 @@ public class VerticalLyricsLayoutStrategy : LyricsLayoutStrategyBase
 
             // 行间距
             if (line.PrimaryTextLayout != null)
+            {
                 currentX -= line.PrimaryTextLayout.LayoutBounds.Width / line.PrimaryTextLayout.LineCount *
                             style.LyricsLineOverallSpacingFactor;
+            }
 
             // 计算全局 Y 轴偏移量
             var offsetY = alignment switch
@@ -198,9 +221,16 @@ public class VerticalLyricsLayoutStrategy : LyricsLayoutStrategyBase
 
     public override double? CalculateTargetScrollOffset(IList<RenderLyricsLine>? lines, int playingLineIndex)
     {
-        if (lines == null || lines.Count == 0) return null;
+        if (lines == null || lines.Count == 0)
+        {
+            return null;
+        }
+
         var currentLine = lines.ElementAtOrDefault(playingLineIndex);
-        if (currentLine?.PrimaryTextLayout == null) return null;
+        if (currentLine?.PrimaryTextLayout == null)
+        {
+            return null;
+        }
 
         return -currentLine.CenterPosition.X;
     }
@@ -212,7 +242,10 @@ public class VerticalLyricsLayoutStrategy : LyricsLayoutStrategyBase
         double lyricsWidth,
         double playingLineOffsetFactor)
     {
-        if (lines == null || lines.Count == 0) return (-1, -1);
+        if (lines == null || lines.Count == 0)
+        {
+            return (-1, -1);
+        }
 
         var offset = currentScrollOffset + lyricsX + lyricsWidth * (1 - playingLineOffsetFactor);
 
@@ -220,7 +253,10 @@ public class VerticalLyricsLayoutStrategy : LyricsLayoutStrategyBase
         var end = FindLastVisibleLine(lines, offset, lyricsX);
 
         // 修正边界情况
-        if (start != -1 && end == -1) end = lines.Count - 1;
+        if (start != -1 && end == -1)
+        {
+            end = lines.Count - 1;
+        }
 
         return (start, end);
     }
@@ -229,9 +265,15 @@ public class VerticalLyricsLayoutStrategy : LyricsLayoutStrategyBase
         IList<RenderLyricsLine>? lines, bool isMouseInLyricsArea, Point mousePosition,
         double currentScrollOffset, double lyricsX, double lyricsWidth, double playingLineOffsetFactor)
     {
-        if (!isMouseInLyricsArea) return -1;
+        if (!isMouseInLyricsArea)
+        {
+            return -1;
+        }
 
-        if (lines == null || lines.Count == 0) return -1;
+        if (lines == null || lines.Count == 0)
+        {
+            return -1;
+        }
 
         var xOffset = currentScrollOffset + lyricsWidth * (1 - playingLineOffsetFactor);
 
@@ -240,7 +282,11 @@ public class VerticalLyricsLayoutStrategy : LyricsLayoutStrategyBase
         {
             var mid = (left + right) / 2;
             var line = lines[mid];
-            if (line.PrimaryTextLayout == null) break;
+            if (line.PrimaryTextLayout == null)
+            {
+                break;
+            }
+
             var lineLeftX = xOffset + line.TopLeftPosition.X;
             if (lineLeftX <= mousePosition.X)
             {
@@ -260,7 +306,9 @@ public class VerticalLyricsLayoutStrategy : LyricsLayoutStrategyBase
             double lineBottomY = line.BottomRightPosition.Y;
             var lineRightX = xOffset + line.BottomRightPosition.X;
             if (mousePosition.X > lineRightX || mousePosition.Y < lineTopY || mousePosition.Y > lineBottomY)
+            {
                 result = -1;
+            }
         }
 
         return result;
@@ -268,7 +316,11 @@ public class VerticalLyricsLayoutStrategy : LyricsLayoutStrategyBase
 
     public override double CalculateActualSize(IList<RenderLyricsLine>? lines)
     {
-        if (lines == null || lines.Count == 0) return 0;
+        if (lines == null || lines.Count == 0)
+        {
+            return 0;
+        }
+
         return Math.Abs(lines.Last().TopLeftPosition.X);
     }
 

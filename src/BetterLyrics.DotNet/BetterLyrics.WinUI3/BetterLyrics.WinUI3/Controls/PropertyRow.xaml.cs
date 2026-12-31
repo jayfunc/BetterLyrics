@@ -72,7 +72,10 @@ public sealed partial class PropertyRow : UserControl
 
     private void OnPointerEntered(object sender, PointerRoutedEventArgs e)
     {
-        if (!string.IsNullOrEmpty(Value)) CopyButton.Opacity = 1;
+        if (!string.IsNullOrEmpty(Value))
+        {
+            CopyButton.Opacity = 1;
+        }
     }
 
     private void OnPointerExited(object sender, PointerRoutedEventArgs e)
@@ -84,7 +87,10 @@ public sealed partial class PropertyRow : UserControl
     {
         var targetValue = string.IsNullOrEmpty(Link) ? Value : Link;
 
-        if (string.IsNullOrEmpty(targetValue)) return;
+        if (string.IsNullOrEmpty(targetValue))
+        {
+            return;
+        }
 
         try
         {
@@ -116,8 +122,13 @@ public sealed partial class PropertyRow : UserControl
         if (uri != null)
         {
             if (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps)
+            {
                 await _launcherProvider.LaunchUriAsync(uri);
-            else if (uri.Scheme == Uri.UriSchemeFile) await _launcherProvider.SelectAndShowFileAsync(uri.LocalPath);
+            }
+            else if (uri.Scheme == Uri.UriSchemeFile)
+            {
+                await _launcherProvider.SelectAndShowFileAsync(uri.LocalPath);
+            }
         }
     }
 }

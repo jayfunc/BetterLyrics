@@ -20,6 +20,7 @@ public class LatestOnlyTaskRunner
         var tokenHashCode = token.GetHashCode().ToString();
 
         for (var attempt = 1; attempt <= maxRetries; attempt++)
+        {
             try
             {
                 Debug.WriteLine(
@@ -57,6 +58,7 @@ public class LatestOnlyTaskRunner
                     return;
                 }
             }
+        }
     }
 
     public async Task<T?> RunAsync<T>(Func<CancellationToken, Task<T>> taskFactory, int maxRetries = 1,
@@ -72,6 +74,7 @@ public class LatestOnlyTaskRunner
         var tokenHashCode = token.GetHashCode().ToString();
 
         for (var attempt = 1; attempt <= maxRetries; attempt++)
+        {
             try
             {
                 Debug.WriteLine(
@@ -112,6 +115,7 @@ public class LatestOnlyTaskRunner
                     return default;
                 }
             }
+        }
 
         return default;
     }

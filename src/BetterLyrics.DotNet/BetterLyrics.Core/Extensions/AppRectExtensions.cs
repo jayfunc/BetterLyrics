@@ -110,8 +110,15 @@ public static class AppRectExtensions
 
         public AppRect ToCenterPart(double nX, double nY)
         {
-            if (nX <= 0 || nY <= 0) return AppRect.Empty;
-            if (appRect.IsEmpty) return AppRect.Empty;
+            if (nX <= 0 || nY <= 0)
+            {
+                return AppRect.Empty;
+            }
+
+            if (appRect.IsEmpty)
+            {
+                return AppRect.Empty;
+            }
 
             var targetWidth = appRect.Width / nX;
             var targetHeight = appRect.Height / nY;

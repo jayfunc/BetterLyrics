@@ -60,7 +60,10 @@ public class OverlayInputHelper
 
     private void Timer_Tick(object? sender, object e)
     {
-        if (!User32.GetCursorPos(out var mousePoint)) return;
+        if (!User32.GetCursorPos(out var mousePoint))
+        {
+            return;
+        }
 
         _tracker.Poll(mousePoint);
     }

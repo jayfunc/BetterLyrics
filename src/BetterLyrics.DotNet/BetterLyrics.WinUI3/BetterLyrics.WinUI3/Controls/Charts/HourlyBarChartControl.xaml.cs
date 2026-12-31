@@ -78,16 +78,25 @@ public sealed partial class HourlyBarChartControl : UserControl
         ChartRoot.ColumnDefinitions.Clear();
         ChartRoot.RowDefinitions.Clear();
 
-        if (ItemsSource == null) return;
+        if (ItemsSource == null)
+        {
+            return;
+        }
 
         var items = new List<HourlyActivityItem>(ItemsSource);
-        if (items.Count == 0) return;
+        if (items.Count == 0)
+        {
+            return;
+        }
 
         ChartRoot.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) }); // Bars
         ChartRoot.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto }); // Labels
 
         double maxAvailableHeight = ChartRoot.ActualHeight > 25 ? ChartRoot.ActualHeight - 25 : 100;
-        if (maxAvailableHeight <= 0) return;
+        if (maxAvailableHeight <= 0)
+        {
+            return;
+        }
 
         var accentBrush = (SolidColorBrush)Application.Current.Resources["AccentFillColorDefaultBrush"];
         Color baseColor = accentBrush.Color;
@@ -124,7 +133,10 @@ public sealed partial class HourlyBarChartControl : UserControl
 
             // Bar Rectangle
             double barHeight = item.HeightPercentage * maxAvailableHeight;
-            if (barHeight < 2 && item.Count > 0) barHeight = 2; // minimum visibility
+            if (barHeight < 2 && item.Count > 0)
+            {
+                barHeight = 2; // minimum visibility
+            }
 
             var bar = new Border
             {

@@ -52,7 +52,10 @@ public sealed partial class LyricsEffectSettingsControl : UserControl
     private static void OnLyricsWindowStatusChanged(DependencyObject sender, DependencyPropertyChangedEventArgs args)
     {
         var control = (LyricsEffectSettingsControl)sender;
-        if (control.IsLoaded) control.ObserveWindow(control.LyricsWindowStatus);
+        if (control.IsLoaded)
+        {
+            control.ObserveWindow(control.LyricsWindowStatus);
+        }
     }
 
     private void OnLoaded(object sender, RoutedEventArgs args)
@@ -69,9 +72,17 @@ public sealed partial class LyricsEffectSettingsControl : UserControl
 
     private void ObserveWindow(LyricsWindowStatus? status)
     {
-        if (_observedStatus != null) _observedStatus.PropertyChanged -= OnWindowChanged;
+        if (_observedStatus != null)
+        {
+            _observedStatus.PropertyChanged -= OnWindowChanged;
+        }
+
         _observedStatus = status;
-        if (_observedStatus != null) _observedStatus.PropertyChanged += OnWindowChanged;
+        if (_observedStatus != null)
+        {
+            _observedStatus.PropertyChanged += OnWindowChanged;
+        }
+
         ObserveDisplay();
     }
 
@@ -88,20 +99,38 @@ public sealed partial class LyricsEffectSettingsControl : UserControl
 
     private void ObserveDisplay()
     {
-        if (_display != null) _display.AdvancedColorInfoChanged -= OnAdvancedColorChanged;
+        if (_display != null)
+        {
+            _display.AdvancedColorInfoChanged -= OnAdvancedColorChanged;
+        }
+
         _display = null;
         HdrGlowToggle.IsEnabled = false;
 
-        if (_observedStatus is not { } status) return;
+        if (_observedStatus is not { } status)
+        {
+            return;
+        }
+
         var monitor = _monitorProvider.ResolveMonitor(status.MonitorDevicePath, status.MonitorEdid,
             status.MonitorDeviceName, status.MonitorBounds);
-        if (monitor is not { IsActive: true }) return;
+        if (monitor is not { IsActive: true })
+        {
+            return;
+        }
 
         var bounds = _monitorProvider.GetMonitorRectFromDeviceName(monitor.GdiDeviceName);
-        if (bounds.IsEmpty) return;
+        if (bounds.IsEmpty)
+        {
+            return;
+        }
+
         var center = new POINT((int)(bounds.X + bounds.Width / 2), (int)(bounds.Y + bounds.Height / 2));
         var handle = User32.MonitorFromPoint(center, User32.MonitorFlags.MONITOR_DEFAULTTONULL);
-        if (handle == default) return;
+        if (handle == default)
+        {
+            return;
+        }
 
         try
         {

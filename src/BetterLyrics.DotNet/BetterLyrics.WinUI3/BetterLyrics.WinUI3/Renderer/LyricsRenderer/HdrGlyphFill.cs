@@ -26,16 +26,22 @@ internal sealed partial class HdrGlyphFill : IDisposable
         _fill.Sources[1] = frontMask ?? region.FinalFillEffect;
         _fill.Sources[2] = _playedMask;
         if (region.FinalStrokeEffect != null)
+        {
             _withStroke = new CompositeEffect
             {
                 Sources = { region.FinalStrokeEffect, _fill },
                 Mode = CanvasComposite.SourceOver
             };
+        }
     }
 
     public ICanvasImage Apply(Rect playedRect, float frontBoost, float glowBoost)
     {
-        if (glowBoost > 0) _playedMask.SourceRectangle = playedRect;
+        if (glowBoost > 0)
+        {
+            _playedMask.SourceRectangle = playedRect;
+        }
+
         _fill.ConstantBuffer = new HdrGlyphFillEffect(frontBoost, glowBoost);
         return _withStroke ?? (ICanvasImage)_fill;
     }

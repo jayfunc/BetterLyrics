@@ -1,6 +1,6 @@
+using BetterLyrics.Core.Collections;
 using System.Collections.Specialized;
 using System.ComponentModel;
-using BetterLyrics.Core.Collections;
 
 namespace BetterLyrics.Core.Tests.Collections;
 
@@ -95,7 +95,11 @@ public sealed class FullyObservableCollectionTests
             get => _name;
             set
             {
-                if (_name == value) return;
+                if (_name == value)
+                {
+                    return;
+                }
+
                 _name = value;
                 PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Name)));
             }

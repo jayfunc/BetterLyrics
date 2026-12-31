@@ -386,7 +386,10 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
 
     private void DetachProviderSummaryNotifications()
     {
-        if (_summaryProvider == null) return;
+        if (_summaryProvider == null)
+        {
+            return;
+        }
 
         _summaryProvider.PropertyChanged -= ProviderSummaryPropertyChanged;
         _summaryProvider.AlbumArtSearchProvidersInfo.ItemPropertyChanged -= ProviderSummaryProviders_Changed;
@@ -445,7 +448,10 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
             ConfigPathItems[0].IsPlaying = GsmtcService.CurrentIsPlaying;
         }
 
-        if (provider == null) return;
+        if (provider == null)
+        {
+            return;
+        }
 
         if (ConfigPage == PlaybackSourceConfigPage.Main)
         {
@@ -467,7 +473,10 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
 
     private void UpdateConfigPathPlaybackState()
     {
-        if (ConfigPathItems.Count == 0 || !ConfigPathItems[0].IsProvider) return;
+        if (ConfigPathItems.Count == 0 || !ConfigPathItems[0].IsProvider)
+        {
+            return;
+        }
 
         ConfigPathItems[0].IsFocused = SelectedMediaSourceProvider?.IsFocused ?? false;
         ConfigPathItems[0].IsPlaying = GsmtcService.CurrentIsPlaying;
@@ -495,7 +504,10 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
 
     private void DetachFieldCorrectionRules()
     {
-        if (_fieldCorrectionProvider == null) return;
+        if (_fieldCorrectionProvider == null)
+        {
+            return;
+        }
 
         _fieldCorrectionProvider.FieldMappingRules.CollectionChanged -= FieldMappingRules_CollectionChanged;
         _fieldCorrectionProvider.FieldMappingRules.ItemPropertyChanged -= FieldMappingRules_ItemPropertyChanged;
@@ -594,7 +606,10 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
 
             _appUiThreadProvider.Execute(() =>
             {
-                if (Interlocked.Read(ref _fieldCorrectionPreviewVersion) != version) return;
+                if (Interlocked.Read(ref _fieldCorrectionPreviewVersion) != version)
+                {
+                    return;
+                }
 
                 var rows = new List<string>();
                 AppendPreviewRow(rows, MediaField.Title, title, corrected.Title);
@@ -610,7 +625,10 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
 
     private void AppendPreviewRow(List<string> rows, MediaField field, string? raw, string? corrected)
     {
-        if (string.Equals(raw ?? string.Empty, corrected ?? string.Empty, StringComparison.Ordinal)) return;
+        if (string.Equals(raw ?? string.Empty, corrected ?? string.Empty, StringComparison.Ordinal))
+        {
+            return;
+        }
 
         var label = MediaFieldRuleDescriber.GetFieldName(field, _localizationService);
         var arrow = GetFallbackString("MediaFieldCorrectionPreviewArrow", "→");
@@ -701,7 +719,10 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
 
     public void AddFieldCorrectionSnippet(MediaFieldCorrectionSnippetItemViewModel? snippet)
     {
-        if (_fieldCorrectionProvider == null || snippet == null) return;
+        if (_fieldCorrectionProvider == null || snippet == null)
+        {
+            return;
+        }
 
         _fieldCorrectionProvider.FieldMappingRules.Add(snippet.CreateRule());
     }
@@ -713,7 +734,11 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
 
     public void RemoveFieldCorrectionRule(MediaFieldRuleItemViewModel? item)
     {
-        if (item == null) return;
+        if (item == null)
+        {
+            return;
+        }
+
         _fieldCorrectionProvider?.FieldMappingRules.Remove(item.Rule);
     }
 
@@ -728,7 +753,10 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
     public void ResetFieldCorrectionRules()
     {
         var provider = _fieldCorrectionProvider;
-        if (provider == null) return;
+        if (provider == null)
+        {
+            return;
+        }
 
         if (PlayerIdHelper.IsAppleMusic(provider.Provider))
         {
@@ -746,11 +774,21 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
     public void PersistFieldCorrectionRuleOrder()
     {
         var provider = _fieldCorrectionProvider;
-        if (provider == null) return;
+        if (provider == null)
+        {
+            return;
+        }
 
         var ordered = FieldCorrectionRules.Select(x => x.Rule).ToList();
-        if (ordered.Count != provider.FieldMappingRules.Count) return;
-        if (ordered.SequenceEqual(provider.FieldMappingRules)) return;
+        if (ordered.Count != provider.FieldMappingRules.Count)
+        {
+            return;
+        }
+
+        if (ordered.SequenceEqual(provider.FieldMappingRules))
+        {
+            return;
+        }
 
         provider.FieldMappingRules.ReplaceAll(ordered);
     }
@@ -812,7 +850,10 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
 
     private bool MatchesProviderSearch(MediaSourceProviderInfo provider, string query)
     {
-        if (provider.Provider.Contains(query, StringComparison.OrdinalIgnoreCase)) return true;
+        if (provider.Provider.Contains(query, StringComparison.OrdinalIgnoreCase))
+        {
+            return true;
+        }
 
         return _mediaSourceProviderDisplayNames.TryGetValue(provider.Provider, out var displayName)
                && displayName.Contains(query, StringComparison.OrdinalIgnoreCase);
@@ -825,7 +866,10 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
     {
         foreach (var provider in AppSettings.MediaSourceProvidersInfo.ToList())
         {
-            if (_mediaSourceProviderDisplayNames.ContainsKey(provider.Provider)) continue;
+            if (_mediaSourceProviderDisplayNames.ContainsKey(provider.Provider))
+            {
+                continue;
+            }
 
             string? displayName = null;
             try
@@ -929,7 +973,10 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
     private async Task ExportFieldCorrectionRulesAsync()
     {
         var provider = _fieldCorrectionProvider;
-        if (provider == null || provider.FieldMappingRules.Count == 0) return;
+        if (provider == null || provider.FieldMappingRules.Count == 0)
+        {
+            return;
+        }
 
         // 把播放器 ID 一起写进文件名，导出多个播放器的规则时才能区分
         var suggestedFileName =
@@ -940,7 +987,10 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
             suggestedFileName,
             WindowType.SettingsWindow);
 
-        if (string.IsNullOrEmpty(filePath)) return;
+        if (string.IsNullOrEmpty(filePath))
+        {
+            return;
+        }
 
         try
         {
@@ -964,11 +1014,17 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
     private async Task ImportFieldCorrectionRulesAsync()
     {
         var provider = _fieldCorrectionProvider;
-        if (provider == null) return;
+        if (provider == null)
+        {
+            return;
+        }
 
         string[] fileTypeFilter = [".json"];
         var (_, filePath) = await _filePickerProvider.PickSingleFileAsync(fileTypeFilter, WindowType.SettingsWindow);
-        if (string.IsNullOrEmpty(filePath)) return;
+        if (string.IsNullOrEmpty(filePath))
+        {
+            return;
+        }
 
         try
         {
@@ -978,7 +1034,10 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
             var imported = await Task.Run(() =>
             {
                 var package = JsonSerializer.Deserialize<MediaFieldRulePackage>(json, _fieldRulePackageJsonOptions);
-                if (package?.Rules is not { Count: > 0 }) return null;
+                if (package?.Rules is not { Count: > 0 })
+                {
+                    return null;
+                }
 
                 return package.Rules.Select(rule => rule.Clone()).ToList();
             });
@@ -1167,9 +1226,13 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
             _appUiThreadProvider.Execute(() =>
             {
                 if (testResult)
+                {
                     _globalToastProvider.Show("LxMusicServerTestSuccess", null, MessageSeverity.Success);
+                }
                 else
+                {
                     _globalToastProvider.Show("LxMusicServerTestFailed", null, MessageSeverity.Error);
+                }
 
                 IsLxMusicServerTesting = false;
             });
@@ -1197,7 +1260,10 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
     private void SyncAlbumArtSearchProvidersToAll()
     {
         var source = SelectedMediaSourceProvider;
-        if (source == null) return;
+        if (source == null)
+        {
+            return;
+        }
 
         var sourceOrder = source.AlbumArtSearchProvidersInfo
             .Select(x => (x.Provider, x.IsEnabled))
@@ -1206,7 +1272,10 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
 
         foreach (var target in AppSettings.MediaSourceProvidersInfo)
         {
-            if (ReferenceEquals(target, source)) continue;
+            if (ReferenceEquals(target, source))
+            {
+                continue;
+            }
 
             var targetList = target.AlbumArtSearchProvidersInfo;
             foreach (var item in targetList)
@@ -1221,11 +1290,17 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
             foreach (var (provider, _) in sourceOrder)
             {
                 var match = targetList.FirstOrDefault(x => x.Provider == provider);
-                if (match != null) ordered.Add(match);
+                if (match != null)
+                {
+                    ordered.Add(match);
+                }
             }
             foreach (var item in targetList)
             {
-                if (!ordered.Contains(item)) ordered.Add(item);
+                if (!ordered.Contains(item))
+                {
+                    ordered.Add(item);
+                }
             }
 
             targetList.ReplaceAll(ordered);
@@ -1236,14 +1311,20 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
     private void SyncLyricsSearchProvidersToAll()
     {
         var source = SelectedMediaSourceProvider;
-        if (source == null) return;
+        if (source == null)
+        {
+            return;
+        }
 
         var sourceOrder = source.LyricsSearchProvidersInfo.ToList();
         var sourceByProvider = sourceOrder.ToDictionary(x => x.Provider);
 
         foreach (var target in AppSettings.MediaSourceProvidersInfo)
         {
-            if (ReferenceEquals(target, source)) continue;
+            if (ReferenceEquals(target, source))
+            {
+                continue;
+            }
 
             target.LyricsSearchType = source.LyricsSearchType;
             target.MatchingThreshold = source.MatchingThreshold;
@@ -1251,7 +1332,10 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
             var targetList = target.LyricsSearchProvidersInfo;
             foreach (var item in targetList)
             {
-                if (!sourceByProvider.TryGetValue(item.Provider, out var sourceItem)) continue;
+                if (!sourceByProvider.TryGetValue(item.Provider, out var sourceItem))
+                {
+                    continue;
+                }
 
                 item.IsEnabled = sourceItem.IsEnabled;
                 item.IgnoreCacheWhenSearching = sourceItem.IgnoreCacheWhenSearching;
@@ -1263,11 +1347,17 @@ public partial class PlaybackSettingsControlViewModel : ObservableRecipient, ITr
             foreach (var sourceItem in sourceOrder)
             {
                 var match = targetList.FirstOrDefault(x => x.Provider == sourceItem.Provider);
-                if (match != null) ordered.Add(match);
+                if (match != null)
+                {
+                    ordered.Add(match);
+                }
             }
             foreach (var item in targetList)
             {
-                if (!ordered.Contains(item)) ordered.Add(item);
+                if (!ordered.Contains(item))
+                {
+                    ordered.Add(item);
+                }
             }
 
             targetList.ReplaceAll(ordered);

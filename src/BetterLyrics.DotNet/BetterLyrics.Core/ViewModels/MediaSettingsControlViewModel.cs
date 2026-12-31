@@ -68,10 +68,16 @@ public partial class MediaSettingsControlViewModel : ObservableObject, ITransien
 
     public void SyncFolder(MediaFolder folder, bool forceSync)
     {
-        if (folder.IsProcessing) return;
+        if (folder.IsProcessing)
+        {
+            return;
+        }
 
         bool actualForceSync = forceSync || folder.ForceNextSync;
-        if (actualForceSync) folder.ForceNextSync = false;
+        if (actualForceSync)
+        {
+            folder.ForceNextSync = false;
+        }
 
         _ = Task.Run(async () =>
             await _fileSystemService.ScanMediaFolderAsync(folder, actualForceSync, CancellationToken.None));
@@ -89,7 +95,9 @@ public partial class MediaSettingsControlViewModel : ObservableObject, ITransien
                 var path = tempFolder.UriPath;
 
                 if (!Directory.Exists(path))
+                {
                     return (false, _localizationService.GetLocalizedString("RemoteServerConfigControlPathNotExisted"));
+                }
 
                 var normalizedPath = Path.GetFullPath(path).TrimEnd(Path.DirectorySeparatorChar) +
                                      Path.DirectorySeparatorChar;
@@ -154,7 +162,11 @@ public partial class MediaSettingsControlViewModel : ObservableObject, ITransien
                     try
                     {
                         using var provider = tempFolder.CreateFileSystem();
-                        if (provider == null) return false;
+                        if (provider == null)
+                        {
+                            return false;
+                        }
+
                         return await provider.ConnectAsync();
                     }
                     catch (Exception ex)

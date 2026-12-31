@@ -41,7 +41,10 @@ public sealed partial class LyricsWindowImportDialog : ContentDialog
         CloseButtonText = _localizationService.GetLocalizedString("Cancel");
 
         LayoutComboBox.ItemsSource = layoutProfiles;
-        if (layoutProfiles.Count > 0) LayoutComboBox.SelectedIndex = 0;
+        if (layoutProfiles.Count > 0)
+        {
+            LayoutComboBox.SelectedIndex = 0;
+        }
 
         IsPrimaryButtonEnabled = false;
         UpdatePreview();
@@ -70,14 +73,20 @@ public sealed partial class LyricsWindowImportDialog : ContentDialog
     {
         var (_, filePath) = await _filePickerProvider.PickSingleFileAsync(
             SupportedFileTypeFilter, WindowType.SettingsWindow);
-        if (filePath != null) await LoadPickedFileAsync(filePath, false);
+        if (filePath != null)
+        {
+            await LoadPickedFileAsync(filePath, false);
+        }
     }
 
     private async void LayoutPickButton_Click(object sender, RoutedEventArgs e)
     {
         var (_, filePath) = await _filePickerProvider.PickSingleFileAsync(
             SupportedFileTypeFilter, WindowType.SettingsWindow);
-        if (filePath != null) await LoadPickedFileAsync(filePath, true);
+        if (filePath != null)
+        {
+            await LoadPickedFileAsync(filePath, true);
+        }
     }
 
     private void ModeClearButton_Click(object sender, RoutedEventArgs e)
@@ -116,7 +125,10 @@ public sealed partial class LyricsWindowImportDialog : ContentDialog
     {
         ResetDragFeedback(ModeDropZone);
         var filePath = await GetDroppedFilePathAsync(e);
-        if (filePath == null) return;
+        if (filePath == null)
+        {
+            return;
+        }
 
         e.Handled = true;
         await LoadPickedFileAsync(filePath, false);
@@ -132,7 +144,10 @@ public sealed partial class LyricsWindowImportDialog : ContentDialog
     {
         ResetDragFeedback(LayoutDropZone);
         var filePath = await GetDroppedFilePathAsync(e);
-        if (filePath == null) return;
+        if (filePath == null)
+        {
+            return;
+        }
 
         e.Handled = true;
         await LoadPickedFileAsync(filePath, true);
@@ -158,7 +173,10 @@ public sealed partial class LyricsWindowImportDialog : ContentDialog
 
     private static async Task<string?> GetDroppedFilePathAsync(DragEventArgs e)
     {
-        if (!e.DataView.Contains(StandardDataFormats.StorageItems)) return null;
+        if (!e.DataView.Contains(StandardDataFormats.StorageItems))
+        {
+            return null;
+        }
 
         var items = await e.DataView.GetStorageItemsAsync();
         return items.OfType<StorageFile>().FirstOrDefault()?.Path;
@@ -169,7 +187,9 @@ public sealed partial class LyricsWindowImportDialog : ContentDialog
         var extension = Path.GetExtension(filePath);
         if (extension.Equals(ModeBundleHelper.FileExtension, StringComparison.OrdinalIgnoreCase) ||
             extension.Equals(".zip", StringComparison.OrdinalIgnoreCase))
+        {
             return true;
+        }
 
         try
         {
@@ -188,11 +208,17 @@ public sealed partial class LyricsWindowImportDialog : ContentDialog
     private async Task LoadPickedFileAsync(string filePath, bool fromLayoutZone)
     {
         if (IsArchiveFile(filePath))
+        {
             await LoadBundleFileAsync(filePath, fromLayoutZone);
+        }
         else if (fromLayoutZone)
+        {
             await LoadLayoutFileAsync(filePath);
+        }
         else
+        {
             await LoadModeFileAsync(filePath);
+        }
     }
 
     private async Task LoadModeFileAsync(string filePath)
@@ -249,9 +275,13 @@ public sealed partial class LyricsWindowImportDialog : ContentDialog
                 : "LyricsWindowImportDialogInvalidPackage/Text";
 
             if (fromLayoutZone)
+            {
                 SetLayoutError(errorKey);
+            }
             else
+            {
                 SetModeError(errorKey);
+            }
 
             return;
         }
@@ -265,7 +295,9 @@ public sealed partial class LyricsWindowImportDialog : ContentDialog
         ModeFileState.Visibility = Visibility.Visible;
 
         if (result.Layout != null)
+        {
             ApplyBundleLayout(result.Layout, Path.GetFileName(filePath));
+        }
 
         UpdatePreview();
         UpdatePrimaryButtonState();

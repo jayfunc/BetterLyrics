@@ -110,7 +110,10 @@ public class ListenBrainzService : IListenBrainzService
     public async Task RefreshAsync()
     {
         var token = _token;
-        if (string.IsNullOrEmpty(token)) return;
+        if (string.IsNullOrEmpty(token))
+        {
+            return;
+        }
 
         var (status, userName, error) = await ValidateTokenAsync(token).ConfigureAwait(false);
 
@@ -176,7 +179,10 @@ public class ListenBrainzService : IListenBrainzService
     private void CaptureServerTime(HttpResponseMessage response)
     {
         var serverDate = response.Headers.Date;
-        if (serverDate is null) return;
+        if (serverDate is null)
+        {
+            return;
+        }
 
         _serverClockOffset = serverDate.Value - DateTimeOffset.UtcNow;
     }
@@ -408,7 +414,10 @@ public class ListenBrainzService : IListenBrainzService
 
     private static ListenBrainzSubmitListenResponse? TryReadSubmitResponse(string? body)
     {
-        if (string.IsNullOrWhiteSpace(body)) return null;
+        if (string.IsNullOrWhiteSpace(body))
+        {
+            return null;
+        }
 
         try
         {

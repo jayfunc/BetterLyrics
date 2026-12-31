@@ -105,7 +105,10 @@ public sealed partial class GuideWindow
         SetExampleText(S4PlaybackExampleText, S4PlaybackExampleTransform, _playbackExampleTexts[0]);
         SetExampleText(S4LibraryExampleText, S4LibraryExampleTransform, _libraryExampleTexts[0]);
 
-        if (!_animationsEnabled) return;
+        if (!_animationsEnabled)
+        {
+            return;
+        }
 
         foreach (var element in new FrameworkElement[] { S4Chip1, S4Chip2, S4CenterCard })
         {
@@ -138,17 +141,26 @@ public sealed partial class GuideWindow
 
     private void HoverScale_PointerEntered(object sender, PointerRoutedEventArgs e)
     {
-        if (sender is UIElement element) ApplyScale(element, 1.035f);
+        if (sender is UIElement element)
+        {
+            ApplyScale(element, 1.035f);
+        }
     }
 
     private void HoverScale_PointerExited(object sender, PointerRoutedEventArgs e)
     {
-        if (sender is UIElement element) ApplyScale(element, 1f);
+        if (sender is UIElement element)
+        {
+            ApplyScale(element, 1f);
+        }
     }
 
     private void S5ShortcutRoot_Loaded(object sender, RoutedEventArgs e)
     {
-        if (!_animationsEnabled) return;
+        if (!_animationsEnabled)
+        {
+            return;
+        }
 
         _step5ShortcutStoryboard ??= BuildStep5ShortcutStoryboard();
         _step5ShortcutStoryboard.Begin();
@@ -161,7 +173,10 @@ public sealed partial class GuideWindow
 
     private void StepRoot_Loaded(object sender, RoutedEventArgs e)
     {
-        if (!_animationsEnabled || sender is not FrameworkElement root) return;
+        if (!_animationsEnabled || sender is not FrameworkElement root)
+        {
+            return;
+        }
 
         if (root == Step1Root)
         {
@@ -232,7 +247,10 @@ public sealed partial class GuideWindow
 
     private void StartCycleTimer(int step, TimeSpan interval)
     {
-        if (!_animationsEnabled || _cycleTimer == null) return;
+        if (!_animationsEnabled || _cycleTimer == null)
+        {
+            return;
+        }
 
         _activeCycleStep = step;
         _cycleTimer.Interval = interval;
@@ -242,7 +260,10 @@ public sealed partial class GuideWindow
 
     private void StopCycleTimer(int step)
     {
-        if (_activeCycleStep != step) return;
+        if (_activeCycleStep != step)
+        {
+            return;
+        }
 
         _cycleTimer?.Stop();
         _activeCycleStep = 0;
@@ -250,7 +271,10 @@ public sealed partial class GuideWindow
 
     private void RestartCycleTimer()
     {
-        if (!_animationsEnabled || _cycleTimer == null || _activeCycleStep == 0) return;
+        if (!_animationsEnabled || _cycleTimer == null || _activeCycleStep == 0)
+        {
+            return;
+        }
 
         _cycleTimer.Stop();
         _cycleTimer.Start();
@@ -383,7 +407,10 @@ public sealed partial class GuideWindow
 
     private void S2MenuGrid_PointerMoved(object sender, PointerRoutedEventArgs e)
     {
-        if (!_animationsEnabled) return;
+        if (!_animationsEnabled)
+        {
+            return;
+        }
 
         _step2Hovered = true;
         var y = e.GetCurrentPoint(S2MenuGrid).Position.Y;
@@ -392,7 +419,10 @@ public sealed partial class GuideWindow
 
     private void S2MenuGrid_PointerExited(object sender, PointerRoutedEventArgs e)
     {
-        if (!_animationsEnabled) return;
+        if (!_animationsEnabled)
+        {
+            return;
+        }
 
         _step2Hovered = false;
         RestartCycleTimer();
@@ -400,7 +430,10 @@ public sealed partial class GuideWindow
 
     private void S3ChipsGrid_PointerMoved(object sender, PointerRoutedEventArgs e)
     {
-        if (!_animationsEnabled) return;
+        if (!_animationsEnabled)
+        {
+            return;
+        }
 
         _step3Hovered = true;
         var point = e.GetCurrentPoint(S3ChipsGrid).Position;
@@ -411,7 +444,10 @@ public sealed partial class GuideWindow
 
     private void S3ChipsGrid_PointerExited(object sender, PointerRoutedEventArgs e)
     {
-        if (!_animationsEnabled) return;
+        if (!_animationsEnabled)
+        {
+            return;
+        }
 
         _step3Hovered = false;
         RestartCycleTimer();
@@ -419,7 +455,10 @@ public sealed partial class GuideWindow
 
     private void S5ChipsGrid_PointerMoved(object sender, PointerRoutedEventArgs e)
     {
-        if (!_animationsEnabled) return;
+        if (!_animationsEnabled)
+        {
+            return;
+        }
 
         _step5Hovered = true;
         var point = e.GetCurrentPoint(S5ChipsGrid).Position;
@@ -430,7 +469,10 @@ public sealed partial class GuideWindow
 
     private void S5ChipsGrid_PointerExited(object sender, PointerRoutedEventArgs e)
     {
-        if (!_animationsEnabled) return;
+        if (!_animationsEnabled)
+        {
+            return;
+        }
 
         _step5Hovered = false;
         RestartCycleTimer();
@@ -572,7 +614,11 @@ public sealed partial class GuideWindow
 
             var translateY = CreateKeyFrameAnimation(transform, "TranslateY");
             AddKey(translateY, 0, 0);
-            if (start > 0) AddKey(translateY, start, 0);
+            if (start > 0)
+            {
+                AddKey(translateY, start, 0);
+            }
+
             AddKey(translateY, start + pressOffset, 3);
             AddKey(translateY, start + holdOffset, 3);
             AddKey(translateY, start + releaseOffset, 0);
@@ -581,7 +627,11 @@ public sealed partial class GuideWindow
 
             var scaleY = CreateKeyFrameAnimation(transform, "ScaleY");
             AddKey(scaleY, 0, 1);
-            if (start > 0) AddKey(scaleY, start, 1);
+            if (start > 0)
+            {
+                AddKey(scaleY, start, 1);
+            }
+
             AddKey(scaleY, start + pressOffset, 0.92);
             AddKey(scaleY, start + holdOffset, 0.92);
             AddKey(scaleY, start + releaseOffset, 1);

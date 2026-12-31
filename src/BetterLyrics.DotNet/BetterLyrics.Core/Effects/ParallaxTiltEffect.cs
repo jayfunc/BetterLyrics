@@ -23,7 +23,10 @@ public class ParallaxTiltEffect
     {
         _isPointerInside = true;
 
-        if (canvasSize.Width == 0 || canvasSize.Height == 0) return;
+        if (canvasSize.Width == 0 || canvasSize.Height == 0)
+        {
+            return;
+        }
 
         var normalizedX = (pointerPos.X - canvasSize.Width / 2) / (canvasSize.Width / 2);
         var normalizedY = (pointerPos.Y - canvasSize.Height / 2) / (canvasSize.Height / 2);

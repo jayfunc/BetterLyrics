@@ -44,10 +44,16 @@ public static class WidgetLyricsResolver
         string title = "",
         string artist = "")
     {
-        if (lines == null || lines.Count == 0) return new([], -1, []);
+        if (lines == null || lines.Count == 0)
+        {
+            return new([], -1, []);
+        }
 
         var displayable = BuildDisplayableIndexes(lines, title, artist);
-        if (displayable.Count == 0) return new([], -1, []);
+        if (displayable.Count == 0)
+        {
+            return new([], -1, []);
+        }
 
         var currentPosition = FindCurrentPosition(lines, displayable, positionMs);
 
@@ -78,7 +84,10 @@ public static class WidgetLyricsResolver
             }
         }
 
-        if (!isSynced) return 0;
+        if (!isSynced)
+        {
+            return 0;
+        }
 
         var currentPosition = 0;
         var low = 0;
@@ -113,11 +122,21 @@ public static class WidgetLyricsResolver
         {
             var text = lines[i].PrimaryText;
 
-            if (string.IsNullOrWhiteSpace(text)) continue;
-            if (InfoLines.IsInfoLine(text)) continue;
+            if (string.IsNullOrWhiteSpace(text))
+            {
+                continue;
+            }
+
+            if (InfoLines.IsInfoLine(text))
+            {
+                continue;
+            }
 
             // Only leading lines can be the song title/artist header; title repetitions later are real lyrics.
-            if (!hasContent && IsTitleHeader(text, title, artist)) continue;
+            if (!hasContent && IsTitleHeader(text, title, artist))
+            {
+                continue;
+            }
 
             hasContent = true;
             result.Add(i);
@@ -129,15 +148,27 @@ public static class WidgetLyricsResolver
     private static bool IsTitleHeader(string text, string title, string artist)
     {
         var normalizedTitle = Normalize(title);
-        if (normalizedTitle.Length == 0) return false;
+        if (normalizedTitle.Length == 0)
+        {
+            return false;
+        }
 
         var normalizedText = Normalize(text);
-        if (normalizedText == normalizedTitle) return true;
-        if (!normalizedText.Contains(normalizedTitle, StringComparison.Ordinal)) return false;
+        if (normalizedText == normalizedTitle)
+        {
+            return true;
+        }
+
+        if (!normalizedText.Contains(normalizedTitle, StringComparison.Ordinal))
+        {
+            return false;
+        }
 
         var normalizedArtist = Normalize(artist);
         if (normalizedArtist.Length > 0 && normalizedText.Contains(normalizedArtist, StringComparison.Ordinal))
+        {
             return true;
+        }
 
         // Decorated title lines such as "Song (Drama Theme) - Artist" only reach this point
         // when the artist is missing from the media metadata.
@@ -146,14 +177,21 @@ public static class WidgetLyricsResolver
 
     private static string Normalize(string? value)
     {
-        if (string.IsNullOrWhiteSpace(value)) return string.Empty;
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            return string.Empty;
+        }
 
         var buffer = new char[value.Length];
         var length = 0;
 
         foreach (var c in value)
         {
-            if (!char.IsLetterOrDigit(c)) continue;
+            if (!char.IsLetterOrDigit(c))
+            {
+                continue;
+            }
+
             buffer[length++] = char.ToLowerInvariant(c);
         }
 

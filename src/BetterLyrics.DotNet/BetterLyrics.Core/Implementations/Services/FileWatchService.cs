@@ -40,7 +40,10 @@ public partial class FileWatchService : IDisposable, IFileWatchService,
 
     private void OnChangedWithDebounce(MediaFolder folder, FileSystemEventArgs e)
     {
-        if (e.Name != null && (e.Name.StartsWith("~$") || e.Name.EndsWith(".tmp"))) return;
+        if (e.Name != null && (e.Name.StartsWith("~$") || e.Name.EndsWith(".tmp")))
+        {
+            return;
+        }
 
         _logger.LogDebug("File change detected in \"{Folder}\": {ChangeType} {Name}.", folder.Name, e.ChangeType,
             e.Name);
@@ -106,7 +109,10 @@ public partial class FileWatchService : IDisposable, IFileWatchService,
 
     private void LocalMediaFolders_CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
     {
-        if (e.Action == NotifyCollectionChangedAction.Remove) UpdateWatchers();
+        if (e.Action == NotifyCollectionChangedAction.Remove)
+        {
+            UpdateWatchers();
+        }
     }
 
     public event EventHandler<FileChangedEventArgs>? MusicLibraryFilesChanged;
@@ -117,6 +123,7 @@ public partial class FileWatchService : IDisposable, IFileWatchService,
             .Where(x => x.IsEnabled && x.SourceType == FileSourceType.Local && x.IsRealTimeScanEnabled).ToList();
 
         foreach (var key in _watchers.Keys.ToList())
+        {
             if (!folders.Any(x => x.Id == key))
             {
                 _logger.LogDebug("Stopping file watcher for folder {FolderId}.", key);
@@ -130,9 +137,12 @@ public partial class FileWatchService : IDisposable, IFileWatchService,
                     cts.Dispose();
                 }
             }
+        }
 
         foreach (var folder in folders)
+        {
             if (!_watchers.ContainsKey(folder.Id))
+            {
                 try
                 {
                     if (Directory.Exists(folder.UriPath))
@@ -161,6 +171,8 @@ public partial class FileWatchService : IDisposable, IFileWatchService,
                     _logger.LogWarning(ex, "Failed to start file watcher for \"{Folder}\" at {Path}.",
                         folder.Name, folder.UriPath);
                 }
+            }
+        }
     }
 
     public void Receive(MediaFolderRealTimeScanChangedMessage message)

@@ -60,13 +60,25 @@ public sealed partial class ShortcutTextBox : UserControl
                   InputKeyboardSource.GetKeyStateForCurrentThread(VirtualKey.RightWindows)
                       .HasFlag(CoreVirtualKeyStates.Down);
 
-        if (ctrl) shortcut.Add("Ctrl");
+        if (ctrl)
+        {
+            shortcut.Add("Ctrl");
+        }
 
-        if (shift) shortcut.Add("Shift");
+        if (shift)
+        {
+            shortcut.Add("Shift");
+        }
 
-        if (alt) shortcut.Add("Alt");
+        if (alt)
+        {
+            shortcut.Add("Alt");
+        }
 
-        if (win) shortcut.Add("Win");
+        if (win)
+        {
+            shortcut.Add("Win");
+        }
 
         if (e.Key != VirtualKey.Control &&
             e.Key != VirtualKey.Shift &&

@@ -28,7 +28,11 @@ public abstract class PluginBase<TConfig> : IPlugin where TConfig : PluginConfig
         {
             var assembly = GetType().Assembly;
             var metadata = assembly.GetCustomAttributes<AssemblyDescriptionAttribute>().FirstOrDefault();
-            if (metadata != null && !string.IsNullOrWhiteSpace(metadata.Description)) return metadata.Description;
+            if (metadata != null && !string.IsNullOrWhiteSpace(metadata.Description))
+            {
+                return metadata.Description;
+            }
+
             return string.Empty;
         }
     }
@@ -40,10 +44,16 @@ public abstract class PluginBase<TConfig> : IPlugin where TConfig : PluginConfig
             var assembly = GetType().Assembly;
 
             var companyAttr = assembly.GetCustomAttribute<AssemblyCompanyAttribute>();
-            if (!string.IsNullOrWhiteSpace(companyAttr?.Company)) return companyAttr.Company;
+            if (!string.IsNullOrWhiteSpace(companyAttr?.Company))
+            {
+                return companyAttr.Company;
+            }
 
             var copyrightAttr = assembly.GetCustomAttribute<AssemblyCopyrightAttribute>();
-            if (!string.IsNullOrWhiteSpace(copyrightAttr?.Copyright)) return copyrightAttr.Copyright;
+            if (!string.IsNullOrWhiteSpace(copyrightAttr?.Copyright))
+            {
+                return copyrightAttr.Copyright;
+            }
 
             return "Unknown Author";
         }
@@ -61,9 +71,15 @@ public abstract class PluginBase<TConfig> : IPlugin where TConfig : PluginConfig
                 .FirstOrDefault(a => a.Key == "BuildDate");
 
             if (metadata != null && DateTime.TryParse(metadata.Value, CultureInfo.InvariantCulture, DateTimeStyles.None,
-                    out var date)) return date;
+                    out var date))
+            {
+                return date;
+            }
 
-            if (!string.IsNullOrEmpty(assembly.Location)) return File.GetLastWriteTime(assembly.Location);
+            if (!string.IsNullOrEmpty(assembly.Location))
+            {
+                return File.GetLastWriteTime(assembly.Location);
+            }
 
             return DateTime.MinValue;
         }
@@ -78,10 +94,16 @@ public abstract class PluginBase<TConfig> : IPlugin where TConfig : PluginConfig
             var attr = assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>();
             var versionStr = attr?.InformationalVersion;
 
-            if (string.IsNullOrWhiteSpace(versionStr)) return assembly.GetName().Version?.ToString() ?? "0.0.0";
+            if (string.IsNullOrWhiteSpace(versionStr))
+            {
+                return assembly.GetName().Version?.ToString() ?? "0.0.0";
+            }
 
             var plusIndex = versionStr.IndexOf('+');
-            if (plusIndex > 0) return versionStr.Substring(0, plusIndex);
+            if (plusIndex > 0)
+            {
+                return versionStr.Substring(0, plusIndex);
+            }
 
             return versionStr;
         }
@@ -94,7 +116,11 @@ public abstract class PluginBase<TConfig> : IPlugin where TConfig : PluginConfig
             var assembly = GetType().Assembly;
             var metadata = assembly.GetCustomAttributes<AssemblyMetadataAttribute>()
                 .FirstOrDefault(a => a.Key == "RepositoryUrl");
-            if (metadata != null && !string.IsNullOrWhiteSpace(metadata.Value)) return metadata.Value;
+            if (metadata != null && !string.IsNullOrWhiteSpace(metadata.Value))
+            {
+                return metadata.Value;
+            }
+
             return string.Empty;
         }
     }
@@ -114,9 +140,15 @@ public abstract class PluginBase<TConfig> : IPlugin where TConfig : PluginConfig
 
     public async ValueTask DisposeAsync()
     {
-        if (_isDisposed) return;
+        if (_isDisposed)
+        {
+            return;
+        }
 
-        if (_context != null) _context.Configurator.OnConfigChanged -= HandleConfiguratorConfigChanged;
+        if (_context != null)
+        {
+            _context.Configurator.OnConfigChanged -= HandleConfiguratorConfigChanged;
+        }
 
         await OnShutdownAsync();
         _context = null;
@@ -132,10 +164,16 @@ public abstract class PluginBase<TConfig> : IPlugin where TConfig : PluginConfig
         foreach (var prop in typeof(TConfig).GetProperties(BindingFlags.Public | BindingFlags.Instance))
         {
             var settingDef = CreateSetting(prop);
-            if (settingDef != null) dict[prop.Name] = settingDef;
+            if (settingDef != null)
+            {
+                dict[prop.Name] = settingDef;
+            }
         }
 
-        foreach (var settingDef in GetActionSettings()) dict.TryAdd(settingDef.Key, settingDef);
+        foreach (var settingDef in GetActionSettings())
+        {
+            dict.TryAdd(settingDef.Key, settingDef);
+        }
 
         return dict;
     }
@@ -180,12 +218,17 @@ public abstract class PluginBase<TConfig> : IPlugin where TConfig : PluginConfig
             var text = value as string ?? string.Empty;
             var choice = property.GetCustomAttribute<SettingChoiceAttribute>();
             if (choice is { Options.Count: > 0 })
+            {
                 return SettingBuilder.Choice(property, Context.Localizer, choice.Options, text);
+            }
 
             return SettingBuilder.Text(property, Context.Localizer, text, SettingMetadata.IsPassword(property));
         }
 
-        if (type == typeof(bool)) return SettingBuilder.Bool(property, Context.Localizer, value is bool b && b);
+        if (type == typeof(bool))
+        {
+            return SettingBuilder.Bool(property, Context.Localizer, value is bool b && b);
+        }
 
         if (type.IsEnum)
         {
@@ -209,9 +252,20 @@ public abstract class PluginBase<TConfig> : IPlugin where TConfig : PluginConfig
         foreach (var method in GetType().GetMethods(BindingFlags.Public | BindingFlags.Instance))
         {
             var attribute = method.GetCustomAttribute<SettingActionAttribute>();
-            if (attribute == null) continue;
-            if (method.GetParameters().Length != 0) continue;
-            if (method.ReturnType != typeof(void) && !typeof(Task).IsAssignableFrom(method.ReturnType)) continue;
+            if (attribute == null)
+            {
+                continue;
+            }
+
+            if (method.GetParameters().Length != 0)
+            {
+                continue;
+            }
+
+            if (method.ReturnType != typeof(void) && !typeof(Task).IsAssignableFrom(method.ReturnType))
+            {
+                continue;
+            }
 
             yield return SettingBuilder.Action(
                 method.Name,
@@ -228,7 +282,10 @@ public abstract class PluginBase<TConfig> : IPlugin where TConfig : PluginConfig
         {
             try
             {
-                if (method.Invoke(this, null) is Task task) await task.ConfigureAwait(false);
+                if (method.Invoke(this, null) is Task task)
+                {
+                    await task.ConfigureAwait(false);
+                }
             }
             catch (TargetInvocationException ex) when (ex.InnerException != null)
             {

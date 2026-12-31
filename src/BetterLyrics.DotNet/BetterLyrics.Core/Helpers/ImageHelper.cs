@@ -40,23 +40,32 @@ public class ImageHelper
 
     public static async Task<byte[]?> GetImageByteArrayFromUrlAsync(string url)
     {
-        if (string.IsNullOrWhiteSpace(url)) return null;
+        if (string.IsNullOrWhiteSpace(url))
+        {
+            return null;
+        }
 
         try
         {
             if (url.StartsWith("data:", StringComparison.OrdinalIgnoreCase))
+            {
                 // data URL，直接解析
                 return DataUrlToByteArray(url);
+            }
 
             if (Uri.TryCreate(url, UriKind.Absolute, out var uri))
             {
                 if (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps)
+                {
                     // 普通网络图片，下载
                     return await DownloadImageAsByteArrayAsync(url);
+                }
 
                 if (uri.Scheme == Uri.UriSchemeFile)
+                {
                     // 本地文件，读取
                     return await File.ReadAllBytesAsync(uri.LocalPath);
+                }
 
                 return null;
             }

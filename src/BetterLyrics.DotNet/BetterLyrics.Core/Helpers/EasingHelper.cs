@@ -87,7 +87,10 @@ public class EasingHelper
 
     public static T EaseInExpo<T>(T t) where T : IFloatingPointIeee754<T>
     {
-        if (t == T.Zero) return T.Zero;
+        if (t == T.Zero)
+        {
+            return T.Zero;
+        }
 
         return T.Pow(T.CreateChecked(2), T.CreateChecked(10) * t - T.CreateChecked(10));
     }
@@ -107,7 +110,10 @@ public class EasingHelper
 
     public static T EaseInElastic<T>(T t) where T : IFloatingPointIeee754<T>
     {
-        if (t == T.Zero || t == T.One) return t;
+        if (t == T.Zero || t == T.One)
+        {
+            return t;
+        }
 
         const double springiness = 6;
         const double oscillations = 1;
@@ -122,15 +128,22 @@ public class EasingHelper
 
     private static T EaseOutBounce<T>(T t) where T : IFloatingPointIeee754<T>
     {
-        if (t < T.CreateChecked(4.0 / 11.0)) return T.CreateChecked(121) * t * t / T.CreateChecked(16);
+        if (t < T.CreateChecked(4.0 / 11.0))
+        {
+            return T.CreateChecked(121) * t * t / T.CreateChecked(16);
+        }
 
         if (t < T.CreateChecked(8.0 / 11.0))
+        {
             return T.CreateChecked(363.0 / 40.0) * t * t - T.CreateChecked(99.0 / 10.0) * t +
                    T.CreateChecked(17.0 / 5.0);
+        }
 
         if (t < T.CreateChecked(9.0 / 10.0))
+        {
             return T.CreateChecked(4356.0 / 361.0) * t * t - T.CreateChecked(35442.0 / 1805.0) * t +
                    T.CreateChecked(16061.0 / 1805.0);
+        }
 
         return T.CreateChecked(54.0 / 5.0) * t * t - T.CreateChecked(513.0 / 25.0) * t + T.CreateChecked(268.0 / 25.0);
     }

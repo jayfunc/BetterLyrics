@@ -1,4 +1,3 @@
-using BetterLyrics.Core.Enums;
 using BetterLyrics.Core.Extensions;
 using BetterLyrics.Core.Helpers;
 using BetterLyrics.Core.Models.Settings;
@@ -6,7 +5,6 @@ using BetterLyrics.WinUI3.Extensions;
 using BetterLyrics.WinUI3.Models.Lyrics;
 using Microsoft.Graphics.Canvas;
 using Microsoft.Graphics.Canvas.Brushes;
-using Microsoft.Graphics.Canvas.Effects;
 using System;
 using Windows.Foundation;
 using Windows.UI;
@@ -30,7 +28,9 @@ public abstract class LyricsLineRendererBase
     public void Draw(ICanvasResourceCreator resourceCreator, CanvasDrawingSession ds)
     {
         if (!IsPlaying)
+        {
             Line?.ReleasePlayedGradientBrushes();
+        }
 
         DrawTertiaryText(ds);
         DrawPrimaryText(resourceCreator, ds);
@@ -65,10 +65,17 @@ public abstract class LyricsLineRendererBase
 
     private void DrawTertiaryText(CanvasDrawingSession ds)
     {
-        if (LyricsWindowStatus == null || Line == null || Line.TertiaryTextLayout == null) return;
+        if (LyricsWindowStatus == null || Line == null || Line.TertiaryTextLayout == null)
+        {
+            return;
+        }
+
         var opacity = Line.TertiaryOpacityTransition.Value;
         var blur = Line.BlurAmountTransition.Value;
-        if (double.IsNaN(opacity) || opacity <= 0) return;
+        if (double.IsNaN(opacity) || opacity <= 0)
+        {
+            return;
+        }
 
         var bounds = Line.TertiaryTextLayout.LayoutBounds.Extend(StrokeWidth / 2f);
         var srcRect = new Rect(bounds.X + Line.TertiaryPosition.X, bounds.Y + Line.TertiaryPosition.Y, bounds.Width,
@@ -76,7 +83,9 @@ public abstract class LyricsLineRendererBase
         var destRect = srcRect;
 
         if (!LyricsWindowStatus.LyricsStyleSettings.AutoWrap)
+        {
             destRect = ApplyNonAutoWrapOffset(destRect, Line.TertiaryXOffsetTransition.Value);
+        }
 
         DrawImageWithEffects(ds, Line.GetTextEffects(TextEffectSlot.Tertiary, ds.Device), Line.UnplayedComposite,
             srcRect, destRect, blur, opacity, ShadowAmount);
@@ -84,10 +93,17 @@ public abstract class LyricsLineRendererBase
 
     private void DrawSecondaryText(CanvasDrawingSession ds)
     {
-        if (LyricsWindowStatus == null || Line == null || Line.SecondaryTextLayout == null) return;
+        if (LyricsWindowStatus == null || Line == null || Line.SecondaryTextLayout == null)
+        {
+            return;
+        }
+
         var opacity = Line.SecondaryOpacityTransition.Value;
         var blur = Line.BlurAmountTransition.Value;
-        if (double.IsNaN(opacity) || opacity <= 0) return;
+        if (double.IsNaN(opacity) || opacity <= 0)
+        {
+            return;
+        }
 
         var bounds = Line.SecondaryTextLayout.LayoutBounds.Extend(StrokeWidth / 2f);
         var srcRect = new Rect(bounds.X + Line.SecondaryPosition.X, bounds.Y + Line.SecondaryPosition.Y,
@@ -95,7 +111,9 @@ public abstract class LyricsLineRendererBase
         var destRect = srcRect;
 
         if (!LyricsWindowStatus.LyricsStyleSettings.AutoWrap)
+        {
             destRect = ApplyNonAutoWrapOffset(destRect, Line.SecondaryXOffsetTransition.Value);
+        }
 
         DrawImageWithEffects(ds, Line.GetTextEffects(TextEffectSlot.Secondary, ds.Device), Line.UnplayedComposite,
             srcRect, destRect, blur, opacity, ShadowAmount);
@@ -104,7 +122,10 @@ public abstract class LyricsLineRendererBase
     private void DrawPrimaryText(ICanvasResourceCreator resourceCreator, CanvasDrawingSession ds)
     {
         if (LyricsWindowStatus == null || Line?.PrimaryTextLayout == null ||
-            Line.PrimaryTextRegions == null) return;
+            Line.PrimaryTextRegions == null)
+        {
+            return;
+        }
 
         var bounds = Line.PrimaryTextLayout.LayoutBounds.Extend(StrokeWidth / 2f);
         var srcRect = new Rect(bounds.X + Line.PrimaryPosition.X, bounds.Y + Line.PrimaryPosition.Y, bounds.Width,
@@ -112,22 +133,32 @@ public abstract class LyricsLineRendererBase
         var destRect = srcRect;
 
         if (!LyricsWindowStatus.LyricsStyleSettings.AutoWrap)
+        {
             destRect = ApplyNonAutoWrapOffset(destRect, Line.PrimaryXOffsetTransition.Value);
+        }
 
         if (IsPlaying)
         {
             for (var i = 0; i < Line.PrimaryTextRegions.Length; i++)
+            {
                 DrawSubLineRegion(resourceCreator, ds, i);
+            }
         }
         else
         {
             var opacity = MathF.Max((float)Line.PlayedPrimaryOpacityTransition.Value,
                 (float)Line.UnplayedPrimaryOpacityTransition.Value);
-            if (double.IsNaN(opacity)) return;
+            if (double.IsNaN(opacity))
+            {
+                return;
+            }
 
             // 刚结束播放的行改用播放色蒙版，让整行从播放色平滑淡向背景色，而不是瞬间跳到未播放色
             var composite = Line.IsFadingOutPlayedColor ? Line.PlayedComposite : Line.UnplayedComposite;
-            if (composite == null) return;
+            if (composite == null)
+            {
+                return;
+            }
 
             DrawImageWithEffects(ds, Line.GetTextEffects(TextEffectSlot.Primary, ds.Device), composite,
                 srcRect, destRect, Line.BlurAmountTransition.Value, opacity, ShadowAmount);
@@ -136,11 +167,25 @@ public abstract class LyricsLineRendererBase
 
     private void DrawSubLineRegion(ICanvasResourceCreator resourceCreator, CanvasDrawingSession ds, int regionIndex)
     {
-        if (LyricsWindowStatus == null) return;
-        if (Line == null) return;
-        if (Line.PrimaryTextRegions == null) return;
+        if (LyricsWindowStatus == null)
+        {
+            return;
+        }
 
-        if (Line.RenderLyricsRegions == null || regionIndex >= Line.RenderLyricsRegions.Length) return;
+        if (Line == null)
+        {
+            return;
+        }
+
+        if (Line.PrimaryTextRegions == null)
+        {
+            return;
+        }
+
+        if (Line.RenderLyricsRegions == null || regionIndex >= Line.RenderLyricsRegions.Length)
+        {
+            return;
+        }
 
         var subLineRegion = Line.PrimaryTextRegions[regionIndex];
 
@@ -163,7 +208,11 @@ public abstract class LyricsLineRendererBase
         var progressInRegion = CalculateRegionPlayProgress(regionIndex);
         var fadeProgressInRegion = 1f / subLineRegion.CharacterCount * 0.5f;
 
-        if (subLineRegion.CharacterIndex >= Line.PrimaryRenderChars.Count) return;
+        if (subLineRegion.CharacterIndex >= Line.PrimaryRenderChars.Count)
+        {
+            return;
+        }
+
         var firstCharProgressInRegion =
             Math.Clamp(
                 (float)Line.PrimaryRenderChars[subLineRegion.CharacterIndex].GetPlayProgress(CurrentProgressMs), 0f,
@@ -238,7 +287,9 @@ public abstract class LyricsLineRendererBase
         {
             var endCharIndex = subLineRegion.CharacterIndex + subLineRegion.CharacterCount;
             for (var i = subLineRegion.CharacterIndex; i < endCharIndex; i++)
+            {
                 DrawSingleCharacter(ds, i, finalOutputImage, hdrFill, normalBoost, playedFill);
+            }
         }
     }
 
@@ -246,7 +297,10 @@ public abstract class LyricsLineRendererBase
         HdrGlyphFill? hdrFill, float normalBoost, Color hdrColor)
     {
         if (LyricsWindowStatus == null || Line?.PrimaryTextLayout == null ||
-            charIndex >= Line.PrimaryRenderChars.Count) return;
+            charIndex >= Line.PrimaryRenderChars.Count)
+        {
+            return;
+        }
 
         var renderChar = Line.PrimaryRenderChars[charIndex];
         var (sourceCharRect, destCharRect) = GetCharacterRects(renderChar, Line,
@@ -304,7 +358,10 @@ public abstract class LyricsLineRendererBase
             CreateHdrFrontStops(progress, fadeWidth, characterCount), regionRect);
         var mask = new CanvasCommandList(resourceCreator);
         using (var fill = mask.CreateDrawingSession())
+        {
             fill.FillRectangle(regionRect, brush);
+        }
+
         return mask;
     }
 
@@ -331,14 +388,21 @@ public abstract class LyricsLineRendererBase
         var rect = character.LayoutRect;
         var source = new Rect(rect.X + line.PrimaryPosition.X, rect.Y + line.PrimaryPosition.Y, rect.Width, rect.Height);
         var destination = ApplyFloatOffset(source.Scale(character.ScaleTransition.Value), character.FloatTransition.Value);
-        if (!autoWrap) destination = ApplyNonAutoWrapOffset(destination, line.PrimaryXOffsetTransition.Value);
+        if (!autoWrap)
+        {
+            destination = ApplyNonAutoWrapOffset(destination, line.PrimaryXOffsetTransition.Value);
+        }
+
         return (source, destination);
     }
 
     private static void DrawImageWithEffects(CanvasDrawingSession ds, CachedImageEffects cache, ICanvasImage? source,
         Rect srcRect, Rect destRect, double blur, double opacity, int shadowAmount)
     {
-        if (source == null) return;
+        if (source == null)
+        {
+            return;
+        }
 
         if (blur <= 0.01 && opacity >= 0.999 && shadowAmount <= 0)
         {

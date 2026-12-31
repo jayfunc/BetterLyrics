@@ -85,16 +85,22 @@ public sealed partial class LayoutSettingsControl : UserControl
             {
                 var newStatus = e.NewValue as LyricsWindowStatus;
                 if (newStatus != null)
+                {
                     control.SelectedLayoutProfile =
                         control.LayoutProfiles?.FirstOrDefault(x => x.Id == newStatus.LayoutProfileId);
+                }
             }
             else if (e.Property == LayoutProfilesProperty)
             {
                 if (e.OldValue is INotifyCollectionChanged oldList)
+                {
                     oldList.CollectionChanged -= control.LayoutProfiles_CollectionChanged;
+                }
 
                 if (e.NewValue is INotifyCollectionChanged newList)
+                {
                     newList.CollectionChanged += control.LayoutProfiles_CollectionChanged;
+                }
 
                 control.RefreshGroupedProfiles();
             }
@@ -104,13 +110,20 @@ public sealed partial class LayoutSettingsControl : UserControl
     private void LayoutProfiles_CollectionChanged(object? sender,
         NotifyCollectionChangedEventArgs e)
     {
-        if (_isSyncing) return;
+        if (_isSyncing)
+        {
+            return;
+        }
+
         RefreshGroupedProfiles();
     }
 
     private void RefreshGroupedProfiles()
     {
-        if (LayoutProfiles == null) return;
+        if (LayoutProfiles == null)
+        {
+            return;
+        }
 
         var currentSelection = SelectedLayoutProfile;
 
@@ -118,10 +131,16 @@ public sealed partial class LayoutSettingsControl : UserControl
         CustomProfiles.Clear();
 
         foreach (var profile in LayoutProfiles)
+        {
             if (profile.Mode == NowPlayingLayoutMode.Custom)
+            {
                 CustomProfiles.Add(profile);
+            }
             else
+            {
                 SystemProfiles.Add(profile);
+            }
+        }
 
         if (currentSelection != null)
         {
@@ -130,12 +149,16 @@ public sealed partial class LayoutSettingsControl : UserControl
             if (currentSelection.Mode == NowPlayingLayoutMode.Custom)
             {
                 if (CustomProfilesListView != null)
+                {
                     CustomProfilesListView.SelectedItem = currentSelection;
+                }
             }
             else
             {
                 if (SystemProfilesListView != null)
+                {
                     SystemProfilesListView.SelectedItem = currentSelection;
+                }
             }
 
             _isUpdatingSelection = false;
@@ -144,13 +167,20 @@ public sealed partial class LayoutSettingsControl : UserControl
 
     private void SystemProfilesListView_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        if (_isUpdatingSelection) return;
+        if (_isUpdatingSelection)
+        {
+            return;
+        }
 
         if (sender is ListView listView && listView.SelectedItem != null)
         {
             _isUpdatingSelection = true;
 
-            if (CustomProfilesListView != null) CustomProfilesListView.SelectedItem = null;
+            if (CustomProfilesListView != null)
+            {
+                CustomProfilesListView.SelectedItem = null;
+            }
+
             UpdateSelectedProfile((LayoutProfile)listView.SelectedItem);
 
             _isUpdatingSelection = false;
@@ -159,13 +189,20 @@ public sealed partial class LayoutSettingsControl : UserControl
 
     private void CustomProfilesListView_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        if (_isUpdatingSelection) return;
+        if (_isUpdatingSelection)
+        {
+            return;
+        }
 
         if (sender is ListView listView && listView.SelectedItem != null)
         {
             _isUpdatingSelection = true;
 
-            if (SystemProfilesListView != null) SystemProfilesListView.SelectedItem = null;
+            if (SystemProfilesListView != null)
+            {
+                SystemProfilesListView.SelectedItem = null;
+            }
+
             UpdateSelectedProfile((LayoutProfile)listView.SelectedItem);
 
             _isUpdatingSelection = false;
@@ -175,12 +212,18 @@ public sealed partial class LayoutSettingsControl : UserControl
     private void UpdateSelectedProfile(LayoutProfile profile)
     {
         SelectedLayoutProfile = profile;
-        if (LyricsWindowStatus != null) LyricsWindowStatus.LayoutProfileId = profile.Id;
+        if (LyricsWindowStatus != null)
+        {
+            LyricsWindowStatus.LayoutProfileId = profile.Id;
+        }
     }
 
     private void CustomProfilesListView_DragItemsCompleted(ListViewBase sender, DragItemsCompletedEventArgs args)
     {
-        if (LayoutProfiles == null) return;
+        if (LayoutProfiles == null)
+        {
+            return;
+        }
 
         _isSyncing = true;
 
@@ -188,8 +231,15 @@ public sealed partial class LayoutSettingsControl : UserControl
 
         LayoutProfiles.Clear();
 
-        foreach (var p in systemItems) LayoutProfiles.Add(p);
-        foreach (var p in CustomProfiles) LayoutProfiles.Add(p);
+        foreach (var p in systemItems)
+        {
+            LayoutProfiles.Add(p);
+        }
+
+        foreach (var p in CustomProfiles)
+        {
+            LayoutProfiles.Add(p);
+        }
 
         LayoutProfiles.Refresh();
 
@@ -219,11 +269,17 @@ public sealed partial class LayoutSettingsControl : UserControl
     private async void DeleteMenuFlyoutItem_Click(object sender, RoutedEventArgs e)
     {
         if (sender is MenuFlyoutItem menuFlyoutItem)
+        {
             if (menuFlyoutItem.DataContext is LayoutProfile data)
             {
-                if (!await ConfirmDialogHelper.ShowDeleteConfirmAsync(XamlRoot, data.Name)) return;
+                if (!await ConfirmDialogHelper.ShowDeleteConfirmAsync(XamlRoot, data.Name))
+                {
+                    return;
+                }
+
                 _settingsService.AppSettings.LayoutProfiles.Remove(data);
             }
+        }
     }
 
     private void MenuBarItemFlyout_Opened(object sender, object e)
@@ -236,11 +292,15 @@ public sealed partial class LayoutSettingsControl : UserControl
 
         menuFlyoutSubItem.Items.Clear();
         foreach (var item in status)
+        {
             menuFlyoutSubItem.Items.Add(new MenuFlyoutItem { Text = $"{item.Name} ({item.MonitorDeviceName})" });
+        }
 
         if (!status.Any())
+        {
             menuFlyoutSubItem.Items.Add(new MenuFlyoutItem
             { Text = _localizationService.GetLocalizedString("LayoutSettingsControlNoLyricsWindow") });
+        }
 
         var deleteMenuFlyoutItem = (MenuFlyoutItem)menuFlyout.Items[2];
         deleteMenuFlyoutItem.IsEnabled = !status.Any();
@@ -251,9 +311,13 @@ public sealed partial class LayoutSettingsControl : UserControl
         string[] fileTypeFilter = [".json"];
         string? filePath;
         if (Parent is FlyoutPresenter)
+        {
             (_, filePath) = await _filePickerProvider.PickSingleFileAsync(fileTypeFilter, WindowType.NowPlayingWindow);
+        }
         else
+        {
             (_, filePath) = await _filePickerProvider.PickSingleFileAsync(fileTypeFilter, WindowType.SettingsWindow);
+        }
 
         if (filePath != null)
         {
@@ -272,16 +336,19 @@ public sealed partial class LayoutSettingsControl : UserControl
     private void CopyMenuFlyoutItem_Click(object sender, RoutedEventArgs e)
     {
         if (sender is FrameworkElement frameworkElement)
+        {
             if (frameworkElement.DataContext is LayoutProfile data)
             {
                 var clonedData = (LayoutProfile)data.Clone();
                 _settingsService.AppSettings.LayoutProfiles.Add(clonedData);
             }
+        }
     }
 
     private async void ExportMenuFlyoutItem_Click(object sender, RoutedEventArgs e)
     {
         if (sender is FrameworkElement frameworkElement)
+        {
             if (frameworkElement.DataContext is LayoutProfile data)
             {
                 IDictionary<string, IList<string>> fileTypeChoices = new Dictionary<string, IList<string>>
@@ -291,13 +358,17 @@ public sealed partial class LayoutSettingsControl : UserControl
                 var suggestedFileName = $"BetterLyrics_LayoutProfile_{data.Name}.json";
                 string? filePath;
                 if (Parent is FlyoutPresenter)
+                {
                     (_, filePath) = await _filePickerProvider.PickSaveFileAsync(
                         fileTypeChoices,
                         suggestedFileName, WindowType.NowPlayingWindow);
+                }
                 else
+                {
                     (_, filePath) = await _filePickerProvider.PickSaveFileAsync(
                         fileTypeChoices,
                         suggestedFileName, WindowType.SettingsWindow);
+                }
 
                 if (filePath != null)
                 {
@@ -308,12 +379,15 @@ public sealed partial class LayoutSettingsControl : UserControl
                     _globalToastProvider.Show("ToastLayoutProfileExported", null, MessageSeverity.Success);
                 }
             }
+        }
     }
 
     private void RootLayoutSettings_Loaded(object sender, RoutedEventArgs e)
     {
         if (CreateFromTemplatesMenuFlyout.Items.Count == 0)
+        {
             foreach (var mode in Enum.GetValues<NowPlayingLayoutMode>())
+            {
                 if (mode != NowPlayingLayoutMode.Custom)
                 {
                     var item = new MenuFlyoutItem
@@ -321,6 +395,8 @@ public sealed partial class LayoutSettingsControl : UserControl
                     item.Click += CreateFromTemplateMenuFlyoutItem_Click;
                     CreateFromTemplatesMenuFlyout.Items.Add(item);
                 }
+            }
+        }
     }
 
     private void CreateFromTemplateMenuFlyoutItem_Click(object sender, RoutedEventArgs e)

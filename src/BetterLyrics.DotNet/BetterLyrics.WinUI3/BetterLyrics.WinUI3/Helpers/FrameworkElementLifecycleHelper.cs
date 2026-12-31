@@ -4,7 +4,6 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Messaging;
 using Microsoft.UI.Xaml;
 using System;
-using System.Diagnostics;
 
 namespace BetterLyrics.WinUI3.Helpers;
 

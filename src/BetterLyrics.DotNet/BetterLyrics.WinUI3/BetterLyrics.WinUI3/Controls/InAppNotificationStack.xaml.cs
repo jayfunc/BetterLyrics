@@ -1,7 +1,6 @@
 using BetterLyrics.WinUI3.Models;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Animation;
 using System;
@@ -58,12 +57,18 @@ public sealed partial class InAppNotificationStack : UserControl
         Notifications.Add(item);
 
         // 悬停期间不启动倒计时，等指针离开后统一重新计时
-        if (!_isHovered) StartAutoCloseCountdown(item);
+        if (!_isHovered)
+        {
+            StartAutoCloseCountdown(item);
+        }
     }
 
     private void StartAutoCloseCountdown(NotificationItem item)
     {
-        if (item.Duration is not { } duration || duration <= TimeSpan.Zero) return;
+        if (item.Duration is not { } duration || duration <= TimeSpan.Zero)
+        {
+            return;
+        }
 
         CancelAutoCloseCountdown(item);
 
@@ -74,7 +79,10 @@ public sealed partial class InAppNotificationStack : UserControl
 
     private void CancelAutoCloseCountdown(NotificationItem item)
     {
-        if (!_autoCloseCts.Remove(item, out var cts)) return;
+        if (!_autoCloseCts.Remove(item, out var cts))
+        {
+            return;
+        }
 
         cts.Cancel();
         cts.Dispose();
@@ -82,13 +90,18 @@ public sealed partial class InAppNotificationStack : UserControl
 
     private void CancelAllAutoCloseCountdowns()
     {
-        foreach (var item in _autoCloseCts.Keys.ToList()) CancelAutoCloseCountdown(item);
+        foreach (var item in _autoCloseCts.Keys.ToList())
+        {
+            CancelAutoCloseCountdown(item);
+        }
     }
 
     private void RestartAllAutoCloseCountdowns()
     {
         foreach (var item in Notifications.Where(x => !x.IsRemoving).ToList())
+        {
             StartAutoCloseCountdown(item);
+        }
     }
 
     private async Task AutoCloseAsync(NotificationItem item, TimeSpan duration, CancellationTokenSource cts)
@@ -105,7 +118,11 @@ public sealed partial class InAppNotificationStack : UserControl
         DispatcherQueue.TryEnqueue(() =>
         {
             // 倒计时期间可能因悬停/手动关闭被取消或重启，只处理当前仍是同一轮倒计时的条目
-            if (!_autoCloseCts.TryGetValue(item, out var current) || !ReferenceEquals(current, cts)) return;
+            if (!_autoCloseCts.TryGetValue(item, out var current) || !ReferenceEquals(current, cts))
+            {
+                return;
+            }
+
             if (Notifications.Contains(item))
             {
                 RemoveItem(item);
@@ -115,7 +132,10 @@ public sealed partial class InAppNotificationStack : UserControl
 
     private async void RemoveItem(NotificationItem item)
     {
-        if (!Notifications.Contains(item) || item.IsRemoving) return;
+        if (!Notifications.Contains(item) || item.IsRemoving)
+        {
+            return;
+        }
 
         item.IsRemoving = true;
         CancelAutoCloseCountdown(item);
@@ -134,7 +154,10 @@ public sealed partial class InAppNotificationStack : UserControl
         StopProgressAnimation(item);
         _itemVisuals.Remove(item);
 
-        if (Notifications.Count == 0) _isHovered = false;
+        if (Notifications.Count == 0)
+        {
+            _isHovered = false;
+        }
     }
 
     private Task PlayExitAnimationAsync(FrameworkElement element)
@@ -193,8 +216,15 @@ public sealed partial class InAppNotificationStack : UserControl
 
     private void StartProgressAnimation(NotificationItem item)
     {
-        if (item.Duration is not { } duration || duration <= TimeSpan.Zero) return;
-        if (!_itemVisuals.TryGetValue(item, out var visuals)) return;
+        if (item.Duration is not { } duration || duration <= TimeSpan.Zero)
+        {
+            return;
+        }
+
+        if (!_itemVisuals.TryGetValue(item, out var visuals))
+        {
+            return;
+        }
 
         visuals.ProgressStoryboard?.Stop();
         visuals.IsProgressPaused = false;
@@ -217,7 +247,10 @@ public sealed partial class InAppNotificationStack : UserControl
 
     private void StopProgressAnimation(NotificationItem item)
     {
-        if (!_itemVisuals.TryGetValue(item, out var visuals)) return;
+        if (!_itemVisuals.TryGetValue(item, out var visuals))
+        {
+            return;
+        }
 
         visuals.ProgressStoryboard?.Stop();
         visuals.ProgressStoryboard = null;
@@ -228,7 +261,10 @@ public sealed partial class InAppNotificationStack : UserControl
     {
         foreach (var visuals in _itemVisuals.Values)
         {
-            if (visuals.ProgressStoryboard is not { } storyboard || visuals.IsProgressPaused) continue;
+            if (visuals.ProgressStoryboard is not { } storyboard || visuals.IsProgressPaused)
+            {
+                continue;
+            }
 
             storyboard.Pause();
             visuals.IsProgressPaused = true;
@@ -238,7 +274,9 @@ public sealed partial class InAppNotificationStack : UserControl
     private void RestartAllProgressAnimations()
     {
         foreach (var item in Notifications.Where(x => !x.IsRemoving).ToList())
+        {
             StartProgressAnimation(item);
+        }
     }
 
     /// <summary>
@@ -246,7 +284,10 @@ public sealed partial class InAppNotificationStack : UserControl
     /// </summary>
     public void SetPointerOver(bool isHovered)
     {
-        if (_isHovered == isHovered) return;
+        if (_isHovered == isHovered)
+        {
+            return;
+        }
 
         _isHovered = isHovered;
         if (_isHovered)
@@ -341,7 +382,9 @@ public sealed partial class InAppNotificationStack : UserControl
         {
             var animHoverBorder = new DoubleAnimation
             {
-                To = hoverBorderOpacity, Duration = duration, EasingFunction = ease
+                To = hoverBorderOpacity,
+                Duration = duration,
+                EasingFunction = ease
             };
             Storyboard.SetTarget(animHoverBorder, hoverBorder);
             Storyboard.SetTargetProperty(animHoverBorder, "Opacity");
@@ -382,7 +425,10 @@ public sealed partial class InAppNotificationStack : UserControl
                 {
                     hoverBorder.BorderBrush = brush;
                     progressFill!.Background = brush;
-                    if (progressTrack != null) progressTrack.Background = brush;
+                    if (progressTrack != null)
+                    {
+                        progressTrack.Background = brush;
+                    }
                 }
 
                 if (item.Duration is not { } duration || duration <= TimeSpan.Zero)
@@ -398,7 +444,10 @@ public sealed partial class InAppNotificationStack : UserControl
             }
 
             UpdateLayoutPositions();
-            if (!_isHovered) StartProgressAnimation(item);
+            if (!_isHovered)
+            {
+                StartProgressAnimation(item);
+            }
         }
     }
 

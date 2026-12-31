@@ -190,7 +190,10 @@ public partial class MediaSourceProviderInfo : ObservableObject
 
     private void AttachFieldMappingRulesHandlers(FullyObservableCollection<MediaFieldMappingRule>? rules)
     {
-        if (rules == null) return;
+        if (rules == null)
+        {
+            return;
+        }
 
         rules.CollectionChanged += FieldMappingRules_CollectionChanged;
         rules.ItemPropertyChanged += FieldMappingRules_ItemPropertyChanged;
@@ -214,26 +217,45 @@ public partial class MediaSourceProviderInfo : ObservableObject
     public void EnsureFieldCorrectionRulesSeeded()
     {
         // 配置文件里显式写成 null 时也能正常恢复
-        if (FieldMappingRules is null) FieldMappingRules = [];
+        if (FieldMappingRules is null)
+        {
+            FieldMappingRules = [];
+        }
 
         // 更早版本的规则只有 Text 参数、没有 Pattern，已经无法执行，直接清掉并允许重新种入默认规则
         var removedLegacyRules = false;
         for (var i = FieldMappingRules.Count - 1; i >= 0; i--)
         {
-            if (!string.IsNullOrWhiteSpace(FieldMappingRules[i].Pattern)) continue;
+            if (!string.IsNullOrWhiteSpace(FieldMappingRules[i].Pattern))
+            {
+                continue;
+            }
 
             FieldMappingRules.RemoveAt(i);
             removedLegacyRules = true;
         }
 
-        if (removedLegacyRules) IsFieldCorrectionSeeded = false;
+        if (removedLegacyRules)
+        {
+            IsFieldCorrectionSeeded = false;
+        }
 
-        if (IsFieldCorrectionSeeded) return;
+        if (IsFieldCorrectionSeeded)
+        {
+            return;
+        }
 
         IsFieldCorrectionSeeded = true;
 
-        if (FieldMappingRules.Count > 0) return;
-        if (!PlayerIdHelper.IsAppleMusic(Provider)) return;
+        if (FieldMappingRules.Count > 0)
+        {
+            return;
+        }
+
+        if (!PlayerIdHelper.IsAppleMusic(Provider))
+        {
+            return;
+        }
 
         foreach (var rule in MediaFieldCorrectionPresets.CreateAppleMusicRules())
         {

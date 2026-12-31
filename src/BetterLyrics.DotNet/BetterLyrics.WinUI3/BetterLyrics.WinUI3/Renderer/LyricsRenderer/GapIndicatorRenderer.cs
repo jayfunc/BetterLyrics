@@ -66,7 +66,10 @@ public sealed class GapIndicatorRenderer
         GapIndicatorState indicator)
     {
         var opacity = CalculateOpacity(timeMs, indicator.StartMs, indicator.EndMs);
-        if (opacity <= 0.001) return;
+        if (opacity <= 0.001)
+        {
+            return;
+        }
 
         var radius = GetRadius(indicator.LineHeight);
         var spacing = radius * DotSpacingRatio;

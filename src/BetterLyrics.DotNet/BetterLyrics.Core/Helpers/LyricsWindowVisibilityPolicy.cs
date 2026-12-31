@@ -21,11 +21,30 @@ public static class LyricsWindowVisibilityPolicy
     {
         var reasons = LyricsWindowHideReason.None;
 
-        if (isUserHidden) reasons |= LyricsWindowHideReason.UserHidden;
-        if (isWallpaperBound && !isWallpaperMatched) reasons |= LyricsWindowHideReason.WallpaperMismatch;
-        if (hideWindowWhenPaused && !isPlaying) reasons |= LyricsWindowHideReason.MediaPaused;
-        if (hideWindowWhenNullSession && !hasMediaSession) reasons |= LyricsWindowHideReason.NoMediaSession;
-        if (!isTargetMonitorConnected) reasons |= LyricsWindowHideReason.MonitorDisconnected;
+        if (isUserHidden)
+        {
+            reasons |= LyricsWindowHideReason.UserHidden;
+        }
+
+        if (isWallpaperBound && !isWallpaperMatched)
+        {
+            reasons |= LyricsWindowHideReason.WallpaperMismatch;
+        }
+
+        if (hideWindowWhenPaused && !isPlaying)
+        {
+            reasons |= LyricsWindowHideReason.MediaPaused;
+        }
+
+        if (hideWindowWhenNullSession && !hasMediaSession)
+        {
+            reasons |= LyricsWindowHideReason.NoMediaSession;
+        }
+
+        if (!isTargetMonitorConnected)
+        {
+            reasons |= LyricsWindowHideReason.MonitorDisconnected;
+        }
 
         return reasons;
     }

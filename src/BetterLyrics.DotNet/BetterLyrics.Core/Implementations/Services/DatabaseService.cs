@@ -44,7 +44,10 @@ public partial class DatabaseService : IDatabaseService, IDisposable
 
     private LiteDatabase GetOrCreate(ref LiteDatabase? database, string path)
     {
-        if (database != null) return database;
+        if (database != null)
+        {
+            return database;
+        }
 
         _logger.LogDebug("Opening LiteDB database: {Path}", path);
         try
@@ -62,7 +65,10 @@ public partial class DatabaseService : IDatabaseService, IDisposable
 
     private void DisposeDb(ref LiteDatabase? db)
     {
-        if (db == null) return;
+        if (db == null)
+        {
+            return;
+        }
 
         _logger.LogDebug("Closing LiteDB database.");
         db.Dispose();

@@ -61,9 +61,13 @@ public static partial class MetadataComparer
             var fp2 = CreateSortedFingerprint(remoteQuery);
 
             if (string.IsNullOrWhiteSpace(fp1) || string.IsNullOrWhiteSpace(fp2))
+            {
                 totalScore = 0;
+            }
             else
+            {
                 totalScore = _algo.Similarity(fp1, fp2);
+            }
         }
 
         return (int)Math.Round(totalScore * 100);
@@ -112,7 +116,10 @@ public static partial class MetadataComparer
                             if (!string.IsNullOrWhiteSpace(fp2))
                             {
                                 var score = _algo.Similarity(fp1, fp2);
-                                if (score > bestRemoteScore) bestRemoteScore = score;
+                                if (score > bestRemoteScore)
+                                {
+                                    bestRemoteScore = score;
+                                }
                             }
                         }
                     }
@@ -130,16 +137,30 @@ public static partial class MetadataComparer
         s1 = s1?.Trim().ToLowerInvariant() ?? "";
         s2 = s2?.Trim().ToLowerInvariant() ?? "";
 
-        if (string.IsNullOrEmpty(s1) && string.IsNullOrEmpty(s2)) return 1.0; // 都是空，视为匹配
-        if (string.IsNullOrEmpty(s1) || string.IsNullOrEmpty(s2)) return 0.0; // 其中一个为空
+        if (string.IsNullOrEmpty(s1) && string.IsNullOrEmpty(s2))
+        {
+            return 1.0; // 都是空，视为匹配
+        }
+
+        if (string.IsNullOrEmpty(s1) || string.IsNullOrEmpty(s2))
+        {
+            return 0.0; // 其中一个为空
+        }
 
         return _algo.Similarity(s1, s2);
     }
 
     private static double GetArtistSimilarity(string[]? localArtists, string[]? remoteArtists)
     {
-        if (localArtists == null || localArtists.Length == 0) return 0.0;
-        if (remoteArtists == null || remoteArtists.Length == 0) return 0.0;
+        if (localArtists == null || localArtists.Length == 0)
+        {
+            return 0.0;
+        }
+
+        if (remoteArtists == null || remoteArtists.Length == 0)
+        {
+            return 0.0;
+        }
 
         // 将艺术家数组排序并连接，避免顺序不同导致的不匹配
         var s1 = string.Join(" ", localArtists.OrderBy(a => a).Select(a => a.Trim().ToLowerInvariant()));
@@ -150,7 +171,10 @@ public static partial class MetadataComparer
 
     private static double GetDurationSimilarity(double localSeconds, double? remoteSeconds)
     {
-        if (remoteSeconds == null || remoteSeconds == 0) return 0.0; // 远程没有时长数据，不匹配
+        if (remoteSeconds == null || remoteSeconds == 0)
+        {
+            return 0.0; // 远程没有时长数据，不匹配
+        }
 
         var diff = Math.Abs(localSeconds - remoteSeconds.Value);
 
@@ -161,15 +185,25 @@ public static partial class MetadataComparer
         const double PerfectTolerance = 1.0;
         const double MaxTolerance = 10.0;
 
-        if (diff <= PerfectTolerance) return 1.0;
-        if (diff >= MaxTolerance) return 0.0;
+        if (diff <= PerfectTolerance)
+        {
+            return 1.0;
+        }
+
+        if (diff >= MaxTolerance)
+        {
+            return 0.0;
+        }
 
         return 1.0 - (diff - PerfectTolerance) / (MaxTolerance - PerfectTolerance);
     }
 
     private static string CreateSortedFingerprint(string? input)
     {
-        if (string.IsNullOrWhiteSpace(input)) return "";
+        if (string.IsNullOrWhiteSpace(input))
+        {
+            return "";
+        }
 
         input = input.ToLowerInvariant();
 

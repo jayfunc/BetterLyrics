@@ -1,10 +1,10 @@
-using System.Text;
 using BetterLyrics.Core.Interfaces.Services;
 using BetterLyrics.Core.Models.Entities;
 using BetterLyrics.Core.Models.Lyrics;
 using BetterLyrics.Sdk.Interfaces.Plugins;
 using BetterLyrics.Sdk.Models.Lyrics;
 using Microsoft.Extensions.Logging;
+using System.Text;
 
 namespace BetterLyrics.Core.Implementations.Services;
 
@@ -30,7 +30,10 @@ public class LyricsPostProcessService : ILyricsPostProcessService
             .Select(x => (Info: x, Processor: (ILyricsPostProcessor)x.Plugin!))
             .ToList();
 
-        if (processors.Count == 0) return false;
+        if (processors.Count == 0)
+        {
+            return false;
+        }
 
         var lines = lyricsData.LyricsLines.Select(ToDto).ToList();
         var changed = false;
@@ -54,7 +57,10 @@ public class LyricsPostProcessService : ILyricsPostProcessService
                 var result = await processor.PostProcessAsync(request, token);
                 token.ThrowIfCancellationRequested();
 
-                if (result?.Lines is null || result.Lines.SequenceEqual(lines)) continue;
+                if (result?.Lines is null || result.Lines.SequenceEqual(lines))
+                {
+                    continue;
+                }
 
                 lines = result.Lines.ToList();
                 changed = true;
@@ -69,7 +75,10 @@ public class LyricsPostProcessService : ILyricsPostProcessService
             }
         }
 
-        if (!changed) return false;
+        if (!changed)
+        {
+            return false;
+        }
 
         Apply(lyricsData, lines);
         return true;
@@ -109,7 +118,10 @@ public class LyricsPostProcessService : ILyricsPostProcessService
         {
             var index = reusable.FindIndex(x => x.StartMs == dto.StartMs);
             var source = index >= 0 ? reusable[index] : null;
-            if (source != null) reusable.RemoveAt(index);
+            if (source != null)
+            {
+                reusable.RemoveAt(index);
+            }
 
             if (source != null && source.PrimaryText == dto.Text)
             {
@@ -143,7 +155,10 @@ public class LyricsPostProcessService : ILyricsPostProcessService
 
     private static List<BaseLyrics> BuildSyllables(LyricsPostProcessLine dto)
     {
-        if (dto.PrimarySyllables is not { Count: > 0 } syllables) return [];
+        if (dto.PrimarySyllables is not { Count: > 0 } syllables)
+        {
+            return [];
+        }
 
         var startIndex = 0;
         var text = new StringBuilder(dto.Text.Length);

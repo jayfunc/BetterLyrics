@@ -18,11 +18,20 @@ public partial class LyricsMetadataParser
             {
                 safetyCounter++;
                 line = line.Trim();
-                if (string.IsNullOrWhiteSpace(line)) continue;
+                if (string.IsNullOrWhiteSpace(line))
+                {
+                    continue;
+                }
 
-                if (IsTimeTag(line)) break;
+                if (IsTimeTag(line))
+                {
+                    break;
+                }
 
-                if (line.StartsWith("[") && line.EndsWith("]")) ParseTagLine(line, metadata);
+                if (line.StartsWith("[") && line.EndsWith("]"))
+                {
+                    ParseTagLine(line, metadata);
+                }
             }
         }
 
@@ -35,7 +44,10 @@ public partial class LyricsMetadataParser
 
         var colonIndex = content.IndexOf(':');
 
-        if (colonIndex < 0) return;
+        if (colonIndex < 0)
+        {
+            return;
+        }
 
         var key = content.Substring(0, colonIndex).ToLower().Trim();
         var value = content.Substring(colonIndex + 1).Trim();
@@ -74,7 +86,11 @@ public partial class LyricsMetadataParser
                 data.Comments.Add(value);
                 break;
             case "offset":
-                if (int.TryParse(value, out var offsetVal)) data.Offset = offsetVal;
+                if (int.TryParse(value, out var offsetVal))
+                {
+                    data.Offset = offsetVal;
+                }
+
                 break;
         }
     }

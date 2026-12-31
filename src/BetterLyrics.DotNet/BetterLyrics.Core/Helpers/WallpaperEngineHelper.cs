@@ -29,16 +29,26 @@ public static class WallpaperEngineHelper
     /// </summary>
     public static string? NormalizeProjectPath(string? filePath, string? installDirectory = null)
     {
-        if (string.IsNullOrWhiteSpace(filePath)) return null;
+        if (string.IsNullOrWhiteSpace(filePath))
+        {
+            return null;
+        }
 
         try
         {
             var path = filePath.Trim().Replace('/', '\\');
-            if (path.StartsWith(@"\\?\", StringComparison.Ordinal)) path = path[4..];
+            if (path.StartsWith(@"\\?\", StringComparison.Ordinal))
+            {
+                path = path[4..];
+            }
 
             if (!Path.IsPathRooted(path))
             {
-                if (string.IsNullOrWhiteSpace(installDirectory)) return null;
+                if (string.IsNullOrWhiteSpace(installDirectory))
+                {
+                    return null;
+                }
+
                 path = Path.Combine(installDirectory, path);
             }
 
@@ -48,7 +58,11 @@ public static class WallpaperEngineHelper
             for (var i = 0; i < 5 && !string.IsNullOrEmpty(directory); i++)
             {
                 var projectJson = Path.Combine(directory, "project.json");
-                if (File.Exists(projectJson)) return Path.GetFullPath(projectJson);
+                if (File.Exists(projectJson))
+                {
+                    return Path.GetFullPath(projectJson);
+                }
+
                 directory = Path.GetDirectoryName(directory);
             }
 
@@ -73,7 +87,10 @@ public static class WallpaperEngineHelper
         {
             using var document = JsonDocument.Parse(configJson, JsonOptions);
             var root = document.RootElement;
-            if (root.ValueKind != JsonValueKind.Object) return null;
+            if (root.ValueKind != JsonValueKind.Object)
+            {
+                return null;
+            }
 
             JsonElement? profile = null;
             JsonElement? fallbackProfile = null;
@@ -87,10 +104,21 @@ public static class WallpaperEngineHelper
 
             foreach (var property in root.EnumerateObject())
             {
-                if (property.Name.StartsWith('?')) continue;
-                if (property.Value.ValueKind != JsonValueKind.Object) continue;
+                if (property.Name.StartsWith('?'))
+                {
+                    continue;
+                }
+
+                if (property.Value.ValueKind != JsonValueKind.Object)
+                {
+                    continue;
+                }
+
                 if (!property.Value.TryGetProperty("general", out var general) ||
-                    general.ValueKind != JsonValueKind.Object) continue;
+                    general.ValueKind != JsonValueKind.Object)
+                {
+                    continue;
+                }
 
                 fallbackProfile ??= property.Value;
 
@@ -103,12 +131,30 @@ public static class WallpaperEngineHelper
             }
 
             profile ??= fallbackProfile;
-            if (profile == null) return null;
+            if (profile == null)
+            {
+                return null;
+            }
 
-            if (!profile.Value.TryGetProperty("general", out var profileGeneral)) return null;
-            if (!profileGeneral.TryGetProperty("wallpaperconfig", out var wallpaperConfig)) return null;
-            if (!wallpaperConfig.TryGetProperty("selectedwallpapers", out var selectedWallpapers)) return null;
-            if (selectedWallpapers.ValueKind != JsonValueKind.Object) return null;
+            if (!profile.Value.TryGetProperty("general", out var profileGeneral))
+            {
+                return null;
+            }
+
+            if (!profileGeneral.TryGetProperty("wallpaperconfig", out var wallpaperConfig))
+            {
+                return null;
+            }
+
+            if (!wallpaperConfig.TryGetProperty("selectedwallpapers", out var selectedWallpapers))
+            {
+                return null;
+            }
+
+            if (selectedWallpapers.ValueKind != JsonValueKind.Object)
+            {
+                return null;
+            }
 
             var result = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
@@ -131,7 +177,10 @@ public static class WallpaperEngineHelper
                 }
 
                 var normalized = NormalizeProjectPath(filePath, installDirectory);
-                if (!string.IsNullOrWhiteSpace(normalized)) result.Add(normalized);
+                if (!string.IsNullOrWhiteSpace(normalized))
+                {
+                    result.Add(normalized);
+                }
             }
 
             return result.Count == 0 ? null : result;
@@ -167,22 +216,35 @@ public static class WallpaperEngineHelper
 
         foreach (var libraryDirectory in steamLibraryDirectories ?? [])
         {
-            if (string.IsNullOrWhiteSpace(libraryDirectory)) continue;
+            if (string.IsNullOrWhiteSpace(libraryDirectory))
+            {
+                continue;
+            }
 
             var contentDirectory = Path.Combine(libraryDirectory, "steamapps", "workshop", "content",
                 WallpaperEngineAppId);
-            if (!Directory.Exists(contentDirectory)) continue;
+            if (!Directory.Exists(contentDirectory))
+            {
+                continue;
+            }
 
             foreach (var wallpaperDirectory in SafeGetDirectories(contentDirectory))
             {
                 var projectJson = Path.Combine(wallpaperDirectory, "project.json");
-                if (File.Exists(projectJson)) projectJsonPaths.Add(Path.GetFullPath(projectJson));
+                if (File.Exists(projectJson))
+                {
+                    projectJsonPaths.Add(Path.GetFullPath(projectJson));
+                }
             }
         }
 
         foreach (var extraFolder in extraWallpaperFolders ?? [])
         {
-            if (string.IsNullOrWhiteSpace(extraFolder)) continue;
+            if (string.IsNullOrWhiteSpace(extraFolder))
+            {
+                continue;
+            }
+
             AddProjectsFromRoot(extraFolder, projectJsonPaths);
         }
 
@@ -230,23 +292,38 @@ public static class WallpaperEngineHelper
     public static IReadOnlyList<string> GetSteamLibraryPaths(string? steamPath)
     {
         var paths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        if (string.IsNullOrWhiteSpace(steamPath)) return [];
+        if (string.IsNullOrWhiteSpace(steamPath))
+        {
+            return [];
+        }
 
         var normalizedSteamPath = steamPath.Replace('/', '\\').TrimEnd('\\');
-        if (Directory.Exists(normalizedSteamPath)) paths.Add(normalizedSteamPath);
+        if (Directory.Exists(normalizedSteamPath))
+        {
+            paths.Add(normalizedSteamPath);
+        }
 
         var libraryFoldersPath = Path.Combine(normalizedSteamPath, "steamapps", "libraryfolders.vdf");
-        if (!File.Exists(libraryFoldersPath)) return paths.ToList();
+        if (!File.Exists(libraryFoldersPath))
+        {
+            return paths.ToList();
+        }
 
         try
         {
             foreach (var line in File.ReadLines(libraryFoldersPath))
             {
                 var match = Regex.Match(line, "\"path\"\\s*\"(?<path>[^\"]+)\"");
-                if (!match.Success) continue;
+                if (!match.Success)
+                {
+                    continue;
+                }
 
                 var path = match.Groups["path"].Value.Replace("\\\\", "\\").Replace('/', '\\');
-                if (Directory.Exists(path)) paths.Add(Path.GetFullPath(path));
+                if (Directory.Exists(path))
+                {
+                    paths.Add(Path.GetFullPath(path));
+                }
             }
         }
         catch
@@ -284,7 +361,10 @@ public static class WallpaperEngineHelper
 
     private static void AddProjectsFromRoot(string root, HashSet<string> projectJsonPaths)
     {
-        if (!Directory.Exists(root)) return;
+        if (!Directory.Exists(root))
+        {
+            return;
+        }
 
         AddProjectIfExists(root, projectJsonPaths);
 
@@ -302,7 +382,10 @@ public static class WallpaperEngineHelper
     private static void AddProjectIfExists(string directory, HashSet<string> projectJsonPaths)
     {
         var projectJson = Path.Combine(directory, "project.json");
-        if (File.Exists(projectJson)) projectJsonPaths.Add(Path.GetFullPath(projectJson));
+        if (File.Exists(projectJson))
+        {
+            projectJsonPaths.Add(Path.GetFullPath(projectJson));
+        }
     }
 
     /// <summary>
@@ -314,12 +397,18 @@ public static class WallpaperEngineHelper
         try
         {
             var directory = Path.GetDirectoryName(projectJsonPath);
-            if (string.IsNullOrEmpty(directory)) return null;
+            if (string.IsNullOrEmpty(directory))
+            {
+                return null;
+            }
 
             foreach (var fileName in PreviewFileNames)
             {
                 var candidate = Path.Combine(directory, fileName);
-                if (File.Exists(candidate)) return candidate;
+                if (File.Exists(candidate))
+                {
+                    return candidate;
+                }
             }
         }
         catch
@@ -338,7 +427,10 @@ public static class WallpaperEngineHelper
         try
         {
             var json = ReadAllTextWithRetry(projectJsonPath);
-            if (json == null) return (fallbackTitle, string.Empty, workshopId);
+            if (json == null)
+            {
+                return (fallbackTitle, string.Empty, workshopId);
+            }
 
             using var document = JsonDocument.Parse(json, JsonOptions);
             var root = document.RootElement;
@@ -349,7 +441,10 @@ public static class WallpaperEngineHelper
                 ? GetStringValue(workshopIdElement)
                 : null;
 
-            if (!string.IsNullOrWhiteSpace(projectWorkshopId)) workshopId = projectWorkshopId;
+            if (!string.IsNullOrWhiteSpace(projectWorkshopId))
+            {
+                workshopId = projectWorkshopId;
+            }
 
             return (string.IsNullOrWhiteSpace(title) ? fallbackTitle : title.Trim(), type ?? string.Empty, workshopId);
         }

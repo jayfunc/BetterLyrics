@@ -44,7 +44,10 @@ public class LyricsOffsetService : ILyricsOffsetService
 
                 foreach (var item in GetCollection().FindAll())
                 {
-                    if (item.OffsetMs == 0) continue;
+                    if (item.OffsetMs == 0)
+                    {
+                        continue;
+                    }
 
                     _offsets[new LyricsOffsetKey(item.SongKey, item.Provider)] = item;
                 }
@@ -58,7 +61,10 @@ public class LyricsOffsetService : ILyricsOffsetService
 
     public int GetOffset(SongInfo songInfo, LyricsProvider? provider)
     {
-        if (ReferenceEquals(songInfo, SongInfoExtensions.Placeholder)) return 0;
+        if (ReferenceEquals(songInfo, SongInfoExtensions.Placeholder))
+        {
+            return 0;
+        }
 
         var key = new LyricsOffsetKey(songInfo.GetLyricsOffsetKey(), provider);
 
@@ -70,7 +76,10 @@ public class LyricsOffsetService : ILyricsOffsetService
 
     public int SetOffset(SongInfo songInfo, LyricsProvider? provider, int offsetMs)
     {
-        if (ReferenceEquals(songInfo, SongInfoExtensions.Placeholder)) return 0;
+        if (ReferenceEquals(songInfo, SongInfoExtensions.Placeholder))
+        {
+            return 0;
+        }
 
         offsetMs = Math.Clamp(offsetMs, LyricsOffset.MinMs, LyricsOffset.MaxMs);
 
@@ -129,7 +138,10 @@ public class LyricsOffsetService : ILyricsOffsetService
 
     public void ResetOffset(SongInfo songInfo, LyricsProvider? provider)
     {
-        if (ReferenceEquals(songInfo, SongInfoExtensions.Placeholder)) return;
+        if (ReferenceEquals(songInfo, SongInfoExtensions.Placeholder))
+        {
+            return;
+        }
 
         var songKey = songInfo.GetLyricsOffsetKey();
         var key = new LyricsOffsetKey(songKey, provider);

@@ -9,7 +9,11 @@ public partial class RectToMarginConverter : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, string language)
     {
-        if (value is Rect rect) return new Thickness(rect.X, rect.Y, 0, 0);
+        if (value is Rect rect)
+        {
+            return new Thickness(rect.X, rect.Y, 0, 0);
+        }
+
         return new Thickness(0);
     }
 

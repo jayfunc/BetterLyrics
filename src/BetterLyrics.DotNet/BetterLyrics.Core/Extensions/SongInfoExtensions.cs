@@ -44,7 +44,10 @@ public static class SongInfoExtensions
 
         public PlayHistoryItem? ToPlayHistoryItem(double actualPlayedMs)
         {
-            if (songInfo == null) return null;
+            if (songInfo == null)
+            {
+                return null;
+            }
 
             return new PlayHistoryItem
             {
@@ -83,7 +86,10 @@ public static class SongInfoExtensions
 
     private static string NormalizeKeyPart(string? value)
     {
-        if (string.IsNullOrWhiteSpace(value)) return string.Empty;
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            return string.Empty;
+        }
 
         return string.Join(' ', value.Trim().Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries))
             .ToLowerInvariant();

@@ -31,7 +31,11 @@ public sealed partial class FontPickerDialog : ContentDialog
     private async Task InitializeFontsAsync(List<string> currentFontIds)
     {
         _allFontsReference = await FontHelper.GetSystemFontFamiliesAsync();
-        foreach (var font in _allFontsReference) _filteredFonts.Add(font);
+        foreach (var font in _allFontsReference)
+        {
+            _filteredFonts.Add(font);
+        }
+
         FontListView.ItemsSource = _filteredFonts;
 
         if (currentFontIds != null && currentFontIds.Count != 0)

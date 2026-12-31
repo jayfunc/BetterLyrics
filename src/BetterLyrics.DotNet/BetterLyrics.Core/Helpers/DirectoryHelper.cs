@@ -11,12 +11,17 @@ public class DirectoryHelper
     {
         var files = new List<string>();
         if (!Directory.Exists(folderPath))
+        {
             return files;
+        }
 
         try
         {
             files.AddRange(Directory.GetFiles(folderPath, searchPattern));
-            foreach (var dir in Directory.GetDirectories(folderPath)) files.AddRange(GetAllFiles(dir, searchPattern));
+            foreach (var dir in Directory.GetDirectories(folderPath))
+            {
+                files.AddRange(GetAllFiles(dir, searchPattern));
+            }
         }
         catch (Exception)
         {
@@ -28,13 +33,17 @@ public class DirectoryHelper
 
     public static void DeleteAllFiles(string folderPath)
     {
-        if (!Directory.Exists(folderPath)) return;
+        if (!Directory.Exists(folderPath))
+        {
+            return;
+        }
 
         var di = new DirectoryInfo(folderPath);
 
         try
         {
             foreach (var file in di.GetFiles())
+            {
                 try
                 {
                     file.Delete();
@@ -42,6 +51,7 @@ public class DirectoryHelper
                 catch (Exception ex)
                 {
                 }
+            }
         }
         catch (Exception)
         {
@@ -62,7 +72,9 @@ public class DirectoryHelper
 
         // Check if the source directory exists
         if (!dir.Exists)
+        {
             throw new DirectoryNotFoundException($"Source directory not found: {dir.FullName}");
+        }
 
         // Cache directories before we start copying
         var dirs = dir.GetDirectories();
@@ -80,11 +92,13 @@ public class DirectoryHelper
 
         // If recursive and copying subdirectories, recursively call this method
         if (recursive)
+        {
             foreach (var subDir in dirs)
             {
                 var newDestinationDir = Path.Combine(destinationDir, subDir.Name);
                 CopyDirectory(subDir.FullName, newDestinationDir, true);
             }
+        }
     }
 
     private static void CopyLockedFile(string sourcePath, string targetPath)

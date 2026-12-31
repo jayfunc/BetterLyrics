@@ -20,7 +20,10 @@ internal readonly partial struct ScRgbOutputEffect(float sdrWhiteScale) : ID2D1P
     {
         var pixel = D2D.GetInput(0);
         var alpha = pixel.W;
-        if (alpha <= 0) return Float4.Zero;
+        if (alpha <= 0)
+        {
+            return Float4.Zero;
+        }
 
         // Decode the unassociated sRGB color, then premultiply in linear light for composition.
         var scale = sdrWhiteScale * alpha;

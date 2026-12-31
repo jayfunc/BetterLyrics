@@ -2,7 +2,6 @@ using BetterLyrics.Core.Constants;
 using BetterLyrics.Core.Models;
 using BetterLyrics.Core.Models.Domain;
 using BetterLyrics.Core.Models.Lyrics;
-using System;
 
 namespace BetterLyrics.Core.Tests.Models;
 

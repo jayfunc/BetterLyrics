@@ -35,14 +35,21 @@ public class FileHelper
         cdet.Feed(bytes, 0, bytes.Length);
         cdet.DataEnd();
         var encoding = cdet.Charset;
-        if (encoding == null) return Encoding.UTF8;
+        if (encoding == null)
+        {
+            return Encoding.UTF8;
+        }
+
         return Encoding.GetEncoding(encoding);
     }
 
     public static async Task CopyFileAsync(string sourcePath, string destinationPath)
     {
         var dir = Path.GetDirectoryName(destinationPath);
-        if (!Directory.Exists(dir)) Directory.CreateDirectory(dir);
+        if (!Directory.Exists(dir))
+        {
+            Directory.CreateDirectory(dir);
+        }
 
         using (var sourceStream = new FileStream(sourcePath, FileMode.Open, FileAccess.Read, FileShare.Read))
         using (var destinationStream =
@@ -56,7 +63,11 @@ public class FileHelper
     {
         var invalidChars = Path.GetInvalidFileNameChars();
         var sb = new StringBuilder(fileName.Length);
-        foreach (var c in fileName) sb.Append(Array.IndexOf(invalidChars, c) >= 0 ? replacement : c);
+        foreach (var c in fileName)
+        {
+            sb.Append(Array.IndexOf(invalidChars, c) >= 0 ? replacement : c);
+        }
+
         return sb.ToString();
     }
 
@@ -64,17 +75,31 @@ public class FileHelper
     public static string GetImageFileExtension(ReadOnlySpan<byte> bytes)
     {
         if (bytes.Length >= 3 && bytes[0] == 0xFF && bytes[1] == 0xD8 && bytes[2] == 0xFF)
+        {
             return ".jpg";
+        }
+
         if (bytes.Length >= 8 && bytes[0] == 0x89 && bytes[1] == 0x50 && bytes[2] == 0x4E && bytes[3] == 0x47)
+        {
             return ".png";
+        }
+
         if (bytes.Length >= 6 && bytes[0] == (byte)'G' && bytes[1] == (byte)'I' && bytes[2] == (byte)'F')
+        {
             return ".gif";
+        }
+
         if (bytes.Length >= 2 && bytes[0] == (byte)'B' && bytes[1] == (byte)'M')
+        {
             return ".bmp";
+        }
+
         if (bytes.Length >= 12 &&
             bytes[0] == (byte)'R' && bytes[1] == (byte)'I' && bytes[2] == (byte)'F' && bytes[3] == (byte)'F' &&
             bytes[8] == (byte)'W' && bytes[9] == (byte)'E' && bytes[10] == (byte)'B' && bytes[11] == (byte)'P')
+        {
             return ".webp";
+        }
 
         return ".img";
     }
@@ -82,7 +107,11 @@ public class FileHelper
     public static byte[]? ReadAlbumArtCache(SongInfo songInfo, string format, string cacheFolderPath)
     {
         var cacheFilePath = Path.Combine(cacheFolderPath, SanitizeFileName($"{songInfo.ToSearchString()}{format}"));
-        if (File.Exists(cacheFilePath)) return File.ReadAllBytes(cacheFilePath);
+        if (File.Exists(cacheFilePath))
+        {
+            return File.ReadAllBytes(cacheFilePath);
+        }
+
         return null;
     }
 

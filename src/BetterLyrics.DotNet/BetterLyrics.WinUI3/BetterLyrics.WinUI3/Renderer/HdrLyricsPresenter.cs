@@ -64,7 +64,11 @@ internal sealed partial class HdrLyricsPresenter : IDisposable
     {
         lock (_gate)
         {
-            if (_disposed) return false;
+            if (_disposed)
+            {
+                return false;
+            }
+
             if (!enabled || _levels.HighlightGain <= 1)
             {
                 ReleaseSurface();
@@ -73,7 +77,10 @@ internal sealed partial class HdrLyricsPresenter : IDisposable
             }
 
             var size = control.Size;
-            if (_failed || size.Width <= 0 || size.Height <= 0) return false;
+            if (_failed || size.Width <= 0 || size.Height <= 0)
+            {
+                return false;
+            }
 
             try
             {
@@ -95,7 +102,9 @@ internal sealed partial class HdrLyricsPresenter : IDisposable
 
                 _swapChain.Present(0);
                 if (!_attached && !_attachPending)
+                {
                     _attachPending = _dispatcher.TryEnqueue(AttachSurface);
+                }
 
                 return _attached;
             }
@@ -115,12 +124,18 @@ internal sealed partial class HdrLyricsPresenter : IDisposable
         if (_scene != null && _scene.Dpi == dpi &&
             _scene.SizeInPixels.Width == control.ConvertDipsToPixels(width, CanvasDpiRounding.Round) &&
             _scene.SizeInPixels.Height == control.ConvertDipsToPixels(height, CanvasDpiRounding.Round))
+        {
             return;
+        }
 
         if (_swapChain == null)
+        {
             _swapChain = new CanvasSwapChain(control, width, height, dpi, HdrFormat, 2, CanvasAlphaMode.Premultiplied);
+        }
         else
+        {
             _swapChain.ResizeBuffers(width, height, dpi);
+        }
 
         _outputEffect?.Dispose();
         _outputEffect = null;
@@ -135,7 +150,10 @@ internal sealed partial class HdrLyricsPresenter : IDisposable
         lock (_gate)
         {
             _attachPending = false;
-            if (_disposed || _swapChain == null || _levels.HighlightGain <= 1) return;
+            if (_disposed || _swapChain == null || _levels.HighlightGain <= 1)
+            {
+                return;
+            }
 
             try
             {
@@ -159,10 +177,17 @@ internal sealed partial class HdrLyricsPresenter : IDisposable
         {
             lock (_gate)
             {
-                if (_disposed) return;
+                if (_disposed)
+                {
+                    return;
+                }
+
                 ReadDisplayLevels();
                 _failed = false;
-                if (_levels.HighlightGain <= 1) ReleaseSurface();
+                if (_levels.HighlightGain <= 1)
+                {
+                    ReleaseSurface();
+                }
             }
         });
     }
@@ -173,11 +198,17 @@ internal sealed partial class HdrLyricsPresenter : IDisposable
         try
         {
             var color = _display.GetAdvancedColorInfo();
-            if (color.CurrentAdvancedColorKind != DisplayAdvancedColorKind.HighDynamicRange) return;
+            if (color.CurrentAdvancedColorKind != DisplayAdvancedColorKind.HighDynamicRange)
+            {
+                return;
+            }
 
             var white = color.SdrWhiteLevelInNits;
             var peak = color.MaxLuminanceInNits;
-            if (!double.IsFinite(white) || !double.IsFinite(peak) || white <= 0 || peak <= white) return;
+            if (!double.IsFinite(white) || !double.IsFinite(peak) || white <= 0 || peak <= white)
+            {
+                return;
+            }
 
             _levels = ((float)(white / ScRgbWhiteNits), (float)(peak / white));
         }
@@ -206,7 +237,10 @@ internal sealed partial class HdrLyricsPresenter : IDisposable
         var retired = _swapChain;
         _swapChain = null;
         _attached = false;
-        if (retired == null) return;
+        if (retired == null)
+        {
+            return;
+        }
 
         if (!_dispatcher.TryEnqueue(() =>
             {
@@ -227,7 +261,9 @@ internal sealed partial class HdrLyricsPresenter : IDisposable
                     }
                 }
             }))
+        {
             retired.Dispose();
+        }
     }
 
     public void Dispose()

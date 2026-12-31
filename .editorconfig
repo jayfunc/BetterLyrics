@@ -1,0 +1,10 @@
+root = true
+
+[*.cs]
+# 单行控制语句必须带花括号：避免 continue/break 等语句落到 if 作用域之外，
+# 导致后续代码变成不可达并被编译器静默丢弃。
+csharp_prefer_braces = true:error
+dotnet_diagnostic.IDE0011.severity = error
+
+# 不可达代码视为编译错误，防止逻辑被编译器静默裁剪。
+dotnet_diagnostic.CS0162.severity = error

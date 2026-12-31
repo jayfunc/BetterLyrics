@@ -8,7 +8,11 @@ public partial class FPSToTimeSpanConverter : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, string language)
     {
-        if (value is FPS fps) return TimeSpan.FromSeconds(1.0 / (int)fps);
+        if (value is FPS fps)
+        {
+            return TimeSpan.FromSeconds(1.0 / (int)fps);
+        }
+
         return TimeSpan.FromSeconds(1.0 / 60);
     }
 

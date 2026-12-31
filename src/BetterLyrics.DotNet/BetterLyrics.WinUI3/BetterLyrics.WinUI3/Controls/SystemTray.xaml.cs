@@ -1,9 +1,9 @@
-using System;
 using BetterLyrics.Core.Interfaces.Providers;
 using BetterLyrics.Core.ViewModels;
 using CommunityToolkit.Mvvm.DependencyInjection;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using System;
 using Windows.Foundation;
 using Windows.UI.ViewManagement;
 

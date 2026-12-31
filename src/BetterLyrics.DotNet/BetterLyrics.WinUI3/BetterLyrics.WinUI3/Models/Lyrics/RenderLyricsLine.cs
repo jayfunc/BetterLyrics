@@ -8,7 +8,6 @@ using Microsoft.Graphics.Canvas.Effects;
 using Microsoft.Graphics.Canvas.Geometry;
 using Microsoft.Graphics.Canvas.Text;
 using Microsoft.Graphics.Canvas.UI.Xaml;
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
@@ -65,7 +64,10 @@ public class RenderLyricsLine : BaseRenderLyricsLine
 
     internal void EnsureGradientBrushes(ICanvasResourceCreator resourceCreator, CanvasDevice device)
     {
-        if (ReferenceEquals(_gradientBrushDevice, device) && _playedFillBrush != null) return;
+        if (ReferenceEquals(_gradientBrushDevice, device) && _playedFillBrush != null)
+        {
+            return;
+        }
 
         DisposeGradientBrushes();
         _gradientBrushDevice = device;
@@ -97,9 +99,15 @@ public class RenderLyricsLine : BaseRenderLyricsLine
     {
         DisposeGradientBrushes();
 
-        if (RenderLyricsRegions == null) return;
+        if (RenderLyricsRegions == null)
+        {
+            return;
+        }
+
         foreach (var region in RenderLyricsRegions)
+        {
             region?.ReleaseFadeBrushes();
+        }
     }
 
     private void DisposeGradientBrushes()
@@ -250,19 +258,34 @@ public class RenderLyricsLine : BaseRenderLyricsLine
     {
         DisposeTextGeometry();
 
-        if (TertiaryTextLayout != null) TertiaryCanvasGeometry = CanvasGeometry.CreateText(TertiaryTextLayout);
+        if (TertiaryTextLayout != null)
+        {
+            TertiaryCanvasGeometry = CanvasGeometry.CreateText(TertiaryTextLayout);
+        }
 
-        if (PrimaryTextLayout != null) PrimaryCanvasGeometry = CanvasGeometry.CreateText(PrimaryTextLayout);
+        if (PrimaryTextLayout != null)
+        {
+            PrimaryCanvasGeometry = CanvasGeometry.CreateText(PrimaryTextLayout);
+        }
 
-        if (SecondaryTextLayout != null) SecondaryCanvasGeometry = CanvasGeometry.CreateText(SecondaryTextLayout);
+        if (SecondaryTextLayout != null)
+        {
+            SecondaryCanvasGeometry = CanvasGeometry.CreateText(SecondaryTextLayout);
+        }
     }
 
     public void RecreateRenderChars(int strokeWidth)
     {
         PrimaryRenderChars.Clear();
-        if (PrimaryTextLayout == null) return;
+        if (PrimaryTextLayout == null)
+        {
+            return;
+        }
 
-        foreach (var syllable in PrimaryRenderSyllables) syllable.ChildrenRenderLyricsChars.Clear();
+        foreach (var syllable in PrimaryRenderSyllables)
+        {
+            syllable.ChildrenRenderLyricsChars.Clear();
+        }
 
         var textLength = PrimaryText.Length;
 
@@ -277,7 +300,10 @@ public class RenderLyricsLine : BaseRenderLyricsLine
 
             var syllable = PrimaryRenderSyllables.FirstOrDefault(x =>
                 x.StartIndex <= startCharIndex && startCharIndex <= x.EndIndex);
-            if (syllable == null) continue;
+            if (syllable == null)
+            {
+                continue;
+            }
 
             var avgCharDuration = syllable.DurationMs / syllable.Length;
             var charStartMs = syllable.StartMs + (startCharIndex - syllable.StartIndex) * avgCharDuration;
@@ -299,19 +325,30 @@ public class RenderLyricsLine : BaseRenderLyricsLine
 
     public void EnsureCaches(ICanvasResourceCreator resourceCreator, double strokeWidth)
     {
-        if (CachedStroke != null && CachedFill != null) return;
+        if (CachedStroke != null && CachedFill != null)
+        {
+            return;
+        }
 
         // 缓存纯白色的填充（作为 Fill Mask）
         CachedFill = new CanvasCommandList(resourceCreator);
         using (var ds = CachedFill.CreateDrawingSession())
         {
             if (TertiaryTextLayout != null)
+            {
                 ds.DrawTextLayout(TertiaryTextLayout, TertiaryPosition, ColorExtensions.FromAppColor(Colors.White));
+            }
+
             if (PrimaryTextLayout != null)
+            {
                 ds.DrawTextLayout(PrimaryTextLayout, PrimaryPosition, ColorExtensions.FromAppColor(Colors.White));
+            }
+
             if (SecondaryTextLayout != null)
+            {
                 ds.DrawTextLayout(SecondaryTextLayout, SecondaryPosition,
                     ColorExtensions.FromAppColor(Colors.White));
+            }
         }
 
         CachedStroke = new CanvasCommandList(resourceCreator);
@@ -327,14 +364,22 @@ public class RenderLyricsLine : BaseRenderLyricsLine
             };
             using var ds = CachedStroke.CreateDrawingSession();
             if (TertiaryCanvasGeometry != null)
+            {
                 ds.DrawGeometry(TertiaryCanvasGeometry, TertiaryPosition,
                     ColorExtensions.FromAppColor(Colors.White), (float)strokeWidth, roundStrokeStyle);
+            }
+
             if (PrimaryCanvasGeometry != null)
+            {
                 ds.DrawGeometry(PrimaryCanvasGeometry, PrimaryPosition, ColorExtensions.FromAppColor(Colors.White),
                     (float)strokeWidth, roundStrokeStyle);
+            }
+
             if (SecondaryCanvasGeometry != null)
+            {
                 ds.DrawGeometry(SecondaryCanvasGeometry, SecondaryPosition,
                     ColorExtensions.FromAppColor(Colors.White), (float)strokeWidth, roundStrokeStyle);
+            }
         }
 
         UnplayedFillTint = new TintEffect
@@ -357,20 +402,28 @@ public class RenderLyricsLine : BaseRenderLyricsLine
             DisposeRenderLyricsRegions();
             RenderLyricsRegions = new RenderLyricsRegion[PrimaryTextRegions.Length];
             for (var i = 0; i < PrimaryTextRegions.Length; i++)
+            {
                 RenderLyricsRegions[i] = new RenderLyricsRegion(CachedFill, CachedStroke);
+            }
         }
     }
 
     private void DisposePrimaryRenderCharsEffects()
     {
-        foreach (var cache in PrimaryRenderChars) cache?.DisposeEffetcts();
+        foreach (var cache in PrimaryRenderChars)
+        {
+            cache?.DisposeEffetcts();
+        }
     }
 
     private void DisposeRenderLyricsRegions()
     {
         if (RenderLyricsRegions != null)
         {
-            foreach (var region in RenderLyricsRegions) region?.Dispose();
+            foreach (var region in RenderLyricsRegions)
+            {
+                region?.Dispose();
+            }
 
             RenderLyricsRegions = null;
         }

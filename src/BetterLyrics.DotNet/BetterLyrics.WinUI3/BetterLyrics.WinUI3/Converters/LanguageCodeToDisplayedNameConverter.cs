@@ -10,7 +10,10 @@ public partial class LanguageCodeToDisplayedNameConverter : IValueConverter
     {
         if (value is string langCode)
         {
-            if (langCode == "N/A") return langCode;
+            if (langCode == "N/A")
+            {
+                return langCode;
+            }
 
             return new ExtendedLanguage(langCode).DisplayName ?? langCode;
         }

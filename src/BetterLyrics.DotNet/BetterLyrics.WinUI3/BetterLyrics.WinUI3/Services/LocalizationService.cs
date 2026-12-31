@@ -19,7 +19,10 @@ public class LocalizationService : ILocalizationService
 
     public string GetLocalizedString(string id)
     {
-        if (string.IsNullOrEmpty(id)) return string.Empty;
+        if (string.IsNullOrEmpty(id))
+        {
+            return string.Empty;
+        }
 
         try
         {

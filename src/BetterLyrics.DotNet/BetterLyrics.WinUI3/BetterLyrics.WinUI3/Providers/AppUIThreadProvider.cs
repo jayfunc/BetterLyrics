@@ -19,7 +19,11 @@ public class AppUIThreadProvider : IAppUIThreadProvider
 
     public void Execute(Action action)
     {
-        if (_dispatcherQueue == null) throw new InvalidOperationException("DispatcherQueue is not initialized.");
+        if (_dispatcherQueue == null)
+        {
+            throw new InvalidOperationException("DispatcherQueue is not initialized.");
+        }
+
         if (_dispatcherQueue.HasThreadAccess)
         {
             action();
@@ -30,7 +34,11 @@ public class AppUIThreadProvider : IAppUIThreadProvider
 
     public Task RunAsync(Action action)
     {
-        if (_dispatcherQueue == null) throw new InvalidOperationException("DispatcherQueue is not initialized.");
+        if (_dispatcherQueue == null)
+        {
+            throw new InvalidOperationException("DispatcherQueue is not initialized.");
+        }
+
         var tcs = new TaskCompletionSource();
         _dispatcherQueue.TryEnqueue(() =>
         {

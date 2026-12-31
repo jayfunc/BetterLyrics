@@ -9,9 +9,18 @@ public partial class MillisecondsToFormattedTimeConverter : IValueConverter
     {
         double? milliseconds = null;
 
-        if (value is int iVal) milliseconds = iVal;
-        else if (value is double dVal) milliseconds = dVal;
-        else if (value is long lVal) milliseconds = lVal;
+        if (value is int iVal)
+        {
+            milliseconds = iVal;
+        }
+        else if (value is double dVal)
+        {
+            milliseconds = dVal;
+        }
+        else if (value is long lVal)
+        {
+            milliseconds = lVal;
+        }
 
         if (milliseconds.HasValue)
         {
@@ -19,7 +28,10 @@ public partial class MillisecondsToFormattedTimeConverter : IValueConverter
 
             var format = parameter?.ToString();
 
-            if (string.IsNullOrEmpty(format)) format = @"mm\:ss\.fff";
+            if (string.IsNullOrEmpty(format))
+            {
+                format = @"mm\:ss\.fff";
+            }
 
             try
             {

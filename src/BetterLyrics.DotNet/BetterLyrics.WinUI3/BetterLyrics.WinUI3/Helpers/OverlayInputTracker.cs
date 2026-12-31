@@ -29,12 +29,18 @@ public class OverlayInputTracker
 
     public void Register(FrameworkElement element)
     {
-        if (!_interactiveControls.Contains(element)) _interactiveControls.Add(element);
+        if (!_interactiveControls.Contains(element))
+        {
+            _interactiveControls.Add(element);
+        }
     }
 
     public void Unregister(FrameworkElement element)
     {
-        if (_interactiveControls.Contains(element)) _interactiveControls.Remove(element);
+        if (_interactiveControls.Contains(element))
+        {
+            _interactiveControls.Remove(element);
+        }
     }
 
     public void Begin()
@@ -59,7 +65,10 @@ public class OverlayInputTracker
 
         foreach (var control in _interactiveControls)
         {
-            if (control.XamlRoot == null || !control.XamlRoot.IsHostVisible) continue;
+            if (control.XamlRoot == null || !control.XamlRoot.IsHostVisible)
+            {
+                continue;
+            }
 
             var bounds = GetElementScreenBounds(control);
 
@@ -73,14 +82,21 @@ public class OverlayInputTracker
             }
         }
 
-        if (isOverAnyControl) OnInteractiveAreaMoved?.Invoke(new InteractiveAreaEventArgs(overlappedElements));
+        if (isOverAnyControl)
+        {
+            OnInteractiveAreaMoved?.Invoke(new InteractiveAreaEventArgs(overlappedElements));
+        }
 
         if (isOverAnyControl != _wasOverControl)
         {
             if (isOverAnyControl)
+            {
                 OnInteractiveAreaEntered?.Invoke(new InteractiveAreaEventArgs(overlappedElements));
+            }
             else
+            {
                 OnInteractiveAreaExited?.Invoke();
+            }
 
             _wasOverControl = isOverAnyControl;
         }

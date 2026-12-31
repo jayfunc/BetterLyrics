@@ -120,7 +120,10 @@ public partial class AppUpdateService : ObservableObject, IAppUpdateService, IDi
 
         try
         {
-            while (await timer.WaitForNextTickAsync(token)) await UpdateAvailabilityAsync();
+            while (await timer.WaitForNextTickAsync(token))
+            {
+                await UpdateAvailabilityAsync();
+            }
         }
         catch (OperationCanceledException)
         {

@@ -19,7 +19,10 @@ public class FilePickerProvider : IFilePickerProvider
     public async Task<(string? name, string? path)> PickSingleFolderAsync(WindowType targetWindowType, object? targetWindowParameter = null)
     {
         var window = _windowManagerProvider.GetWindow(targetWindowType, targetWindowParameter);
-        if (window == null) return (null, null);
+        if (window == null)
+        {
+            return (null, null);
+        }
 
         var picker = new FolderPicker();
         picker.FileTypeFilter.Add("*");
@@ -38,10 +41,16 @@ public class FilePickerProvider : IFilePickerProvider
     )
     {
         var window = _windowManagerProvider.GetWindow(targetWindowType, targetWindowParameter);
-        if (window == null) return (null, null);
+        if (window == null)
+        {
+            return (null, null);
+        }
 
         var picker = new FileOpenPicker();
-        foreach (var item in fileTypeFilter) picker.FileTypeFilter.Add(item);
+        foreach (var item in fileTypeFilter)
+        {
+            picker.FileTypeFilter.Add(item);
+        }
 
         var hwnd = WindowNative.GetWindowHandle(window);
         InitializeWithWindow.Initialize(picker, hwnd);
@@ -58,12 +67,21 @@ public class FilePickerProvider : IFilePickerProvider
     )
     {
         var window = _windowManagerProvider.GetWindow(targetWindowType, targetWindowParameter);
-        if (window == null) return (null, null);
+        if (window == null)
+        {
+            return (null, null);
+        }
 
         var picker = new FileSavePicker();
-        foreach (var item in fileTypeChoices) picker.FileTypeChoices.Add(item);
+        foreach (var item in fileTypeChoices)
+        {
+            picker.FileTypeChoices.Add(item);
+        }
 
-        if (suggestedFileName != null) picker.SuggestedFileName = suggestedFileName;
+        if (suggestedFileName != null)
+        {
+            picker.SuggestedFileName = suggestedFileName;
+        }
 
         var hwnd = WindowNative.GetWindowHandle(window);
         InitializeWithWindow.Initialize(picker, hwnd);

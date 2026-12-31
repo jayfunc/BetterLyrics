@@ -26,18 +26,32 @@ public class LyricsParseRule
         IsFilterEnabled = settings.IsFilterEnabled;
 
         if (settings.IsMandarinRomanizationEnabled)
+        {
             AllowedRomanizationTags.Add(LanguageHelper.MandarinChineseLatnTag);
+        }
+
         if (settings.IsCantoneseRomanizationEnabled)
+        {
             AllowedRomanizationTags.Add(LanguageHelper.YueChineseLatnTag);
+        }
+
         if (settings.IsJapaneseRomanizationEnabled)
+        {
             AllowedRomanizationTags.Add(LanguageHelper.JapaneseLatnTag);
+        }
+
         if (settings.IsKoreanRomanizationEnabled)
+        {
             AllowedRomanizationTags.Add(LanguageHelper.KoreanLatnTag);
+        }
     }
 
     public bool IsRomanizationAllowed(LanguageTag? tag, LanguageTag? originalTag)
     {
-        if (tag == null) return false;
+        if (tag == null)
+        {
+            return false;
+        }
 
         bool isAllowedBySettings = false;
         foreach (var allowed in AllowedRomanizationTags)
@@ -49,19 +63,33 @@ public class LyricsParseRule
             }
         }
 
-        if (!isAllowedBySettings) return false;
+        if (!isAllowedBySettings)
+        {
+            return false;
+        }
 
         // 验证是否跟原文呈对应关系
         if (originalTag != null)
         {
             if (LanguageHelper.IsLanguageMatch(tag, LanguageHelper.MandarinChineseLatnTag))
+            {
                 return LanguageHelper.IsLanguageMatch(originalTag, LanguageHelper.MandarinChineseCode);
+            }
+
             if (LanguageHelper.IsLanguageMatch(tag, LanguageHelper.YueChineseLatnTag))
+            {
                 return LanguageHelper.IsLanguageMatch(originalTag, LanguageHelper.YueChineseCode);
+            }
+
             if (LanguageHelper.IsLanguageMatch(tag, LanguageHelper.JapaneseLatnTag))
+            {
                 return LanguageHelper.IsLanguageMatch(originalTag, LanguageHelper.JapaneseCode);
+            }
+
             if (LanguageHelper.IsLanguageMatch(tag, LanguageHelper.KoreanLatnTag))
+            {
                 return LanguageHelper.IsLanguageMatch(originalTag, LanguageHelper.KoreanCode);
+            }
         }
 
         return true;
@@ -69,8 +97,16 @@ public class LyricsParseRule
 
     public bool IsTranslationAllowed(LanguageTag? tag)
     {
-        if (!IsTranslationEnabled) return false;
-        if (tag == null) return true; // Accept translations without explicit tags as fallback
+        if (!IsTranslationEnabled)
+        {
+            return false;
+        }
+
+        if (tag == null)
+        {
+            return true; // Accept translations without explicit tags as fallback
+        }
+
         return TargetTranslationTag == null || LanguageHelper.IsLanguageMatch(TargetTranslationTag, tag, true);
     }
 }

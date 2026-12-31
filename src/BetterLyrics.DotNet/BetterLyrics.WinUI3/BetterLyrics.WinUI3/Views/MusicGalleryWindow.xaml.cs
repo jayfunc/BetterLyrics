@@ -182,6 +182,8 @@ public sealed partial class MusicGalleryWindow : BaseWindow,
     public void Receive(LyricsWindowPaletteConfigChangedMessage message)
     {
         if (message.Sender == ViewModel.AppSettings.MusicGallerySettings.LyricsWindowStatus)
+        {
             _ = UpdateAlbumArtThemeColorsAsync();
+        }
     }
 }

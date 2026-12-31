@@ -10,6 +10,7 @@ namespace BetterLyrics.WinUI3.Extensions
         public static BitmapImage FromByteArray(byte[] bytes)
         {
             if (bytes != null)
+            {
                 try
                 {
                     using (var ms = new MemoryStream(bytes))
@@ -24,6 +25,7 @@ namespace BetterLyrics.WinUI3.Extensions
                 catch
                 {
                 }
+            }
 
             return new BitmapImage(new Uri(PathHelper.AlbumArtPlaceholderPath));
         }

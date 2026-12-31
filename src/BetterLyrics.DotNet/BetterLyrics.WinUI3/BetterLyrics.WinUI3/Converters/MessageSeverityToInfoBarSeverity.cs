@@ -10,6 +10,7 @@ public partial class MessageSeverityToInfoBarSeverity : IValueConverter
     public object Convert(object value, Type targetType, object parameter, string language)
     {
         if (value is MessageSeverity severity)
+        {
             return severity switch
             {
                 MessageSeverity.Informational => InfoBarSeverity.Informational,
@@ -18,6 +19,8 @@ public partial class MessageSeverityToInfoBarSeverity : IValueConverter
                 MessageSeverity.Error => InfoBarSeverity.Error,
                 _ => new ArgumentOutOfRangeException(nameof(severity))
             };
+        }
+
         return InfoBarSeverity.Informational;
     }
 

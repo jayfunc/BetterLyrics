@@ -15,8 +15,16 @@ public partial class SettingSearchItemTemplateSelector : DataTemplateSelector
     {
         if (item is SettingSearchItem searchItem)
         {
-            if (searchItem == SettingSearchItemExtensions.LoadingPlaceholder) return LoadingTemplate;
-            if (searchItem == SettingSearchItemExtensions.NoResultsPlaceholder) return NotFoundTemplate;
+            if (searchItem == SettingSearchItemExtensions.LoadingPlaceholder)
+            {
+                return LoadingTemplate;
+            }
+
+            if (searchItem == SettingSearchItemExtensions.NoResultsPlaceholder)
+            {
+                return NotFoundTemplate;
+            }
+
             return NormalTemplate;
         }
         return base.SelectTemplateCore(item);

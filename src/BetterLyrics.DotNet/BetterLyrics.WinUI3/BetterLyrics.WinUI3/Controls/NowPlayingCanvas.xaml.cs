@@ -473,13 +473,19 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
         {
             DispatcherQueue.TryEnqueue(() =>
             {
-                if (Canvas == null) return;
+                if (Canvas == null)
+                {
+                    return;
+                }
 
                 Canvas.Paused = !isDisplayOn;
 
                 // 息屏期间画布被暂停，期间收到的封面变更消息可能没有成功加载（或被跳过），
                 // 亮屏后主动重新加载一次封面，避免背景一直停留在旧封面。
-                if (isDisplayOn) _ = ReloadCoverResourcesAsync(force: true);
+                if (isDisplayOn)
+                {
+                    _ = ReloadCoverResourcesAsync(force: true);
+                }
             });
         }
     }
@@ -598,7 +604,11 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
         catch (Exception ex)
         {
             // Win2D 事件是 WinRT 委托回调，异常逸出会被映射成失败 HRESULT 并触发原生 fail-fast（0xc000027b）
-            if (_isDrawErrorLogged) return;
+            if (_isDrawErrorLogged)
+            {
+                return;
+            }
+
             _isDrawErrorLogged = true;
             _logger.LogError(ex, "Canvas draw failed; further canvas draw errors are suppressed.");
         }
@@ -606,12 +616,17 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
 
     private void DrawCanvas(ICanvasAnimatedControl sender, CanvasAnimatedDrawEventArgs args)
     {
-        if (_lyricsWindowStatus == null) return;
+        if (_lyricsWindowStatus == null)
+        {
+            return;
+        }
 
         var enableHdr = _lyricsWindowStatus.LyricsEffectSettings.IsLyricsHdrGlowEnabled;
         var hdrVisible = _hdrPresenter?.TryDraw(sender, args.Timing, enableHdr) == true;
         if (!hdrVisible || HasExternalOutput())
+        {
             DrawFrame(sender, args.DrawingSession, args.Timing, 1, showOnCanvas: !hdrVisible);
+        }
 
         ProcessPendingScreenshot(sender);
         ProcessRecording(sender);
@@ -620,7 +635,10 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
     private void DrawFrame(ICanvasAnimatedControl sender, CanvasDrawingSession ds, CanvasTimingInformation timing,
         float hdrHighlightGain, bool showOnCanvas = true)
     {
-        if (_lyricsWindowStatus == null) return;
+        if (_lyricsWindowStatus == null)
+        {
+            return;
+        }
 
         if (hdrHighlightGain == 1 && HasExternalOutput())
         {
@@ -632,7 +650,9 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
                 sceneDs => DrawScene(sender, sceneDs, hdrHighlightGain));
 
             if (_lyricsWindowStatus.IsSpoutOutputEnabled)
+            {
                 _spoutHook.SendTexture(finalTexture);
+            }
 
             if (_lyricsWindowStatus.IsNdiOutputEnabled)
             {
@@ -640,7 +660,11 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
                 _ndiHook.SendTexture(finalTexture);
             }
 
-            if (!showOnCanvas) return;
+            if (!showOnCanvas)
+            {
+                return;
+            }
+
             ds.DrawImage(finalTexture);
         }
         else
@@ -712,7 +736,10 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
 
     private void DrawScene(ICanvasAnimatedControl sender, CanvasDrawingSession ds, float hdrHighlightGain)
     {
-        if (_lyricsWindowStatus == null) return;
+        if (_lyricsWindowStatus == null)
+        {
+            return;
+        }
 
         var lyricsBg = _lyricsWindowStatus.LyricsBackgroundSettings;
         var albumStyle = _lyricsWindowStatus.AlbumArtLayoutSettings;
@@ -746,9 +773,13 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
 
         var visualStyle = _lyricsWindowStatus.VisualStyleSettings;
         if (visualStyle.HasAnyEffect)
+        {
             _visualStyleRenderer.Draw(sender, ds, bounds, visualStyle, DrawLayers);
+        }
         else
+        {
             DrawLayers(ds);
+        }
     }
 
     public Task<InMemoryRandomAccessStream> CaptureScreenshotAsync()
@@ -765,7 +796,11 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
 
     private void ProcessPendingScreenshot(ICanvasAnimatedControl sender)
     {
-        if (_pendingScreenshot is not { } completion) return;
+        if (_pendingScreenshot is not { } completion)
+        {
+            return;
+        }
+
         _pendingScreenshot = null;
         _ = CaptureScreenshotCoreAsync(sender, completion);
     }
@@ -779,7 +814,9 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
         {
             var size = sender.Size;
             if (size.Width <= 0 || size.Height <= 0)
+            {
                 throw new InvalidOperationException("The lyrics canvas has no drawable area.");
+            }
 
             // 与 Spout 输出同源：整帧场景重绘到离屏目标，因此截图包含全部 Win2D 视觉效果
             target = new CanvasRenderTarget(sender, (float)size.Width, (float)size.Height, sender.Dpi,
@@ -795,7 +832,10 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
             await target.SaveAsync(stream, CanvasBitmapFileFormat.Png);
             stream.Seek(0);
 
-            if (completion.TrySetResult(stream)) stream = null;
+            if (completion.TrySetResult(stream))
+            {
+                stream = null;
+            }
         }
         catch (Exception ex)
         {
@@ -852,13 +892,20 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
             target?.Dispose();
         }
 
-        if (recorder == null) return null;
+        if (recorder == null)
+        {
+            return null;
+        }
 
         try
         {
             var path = await recorder.StopAsync();
             RecordingError = recorder.Error;
-            if (path != null) LastRecordingPath = path;
+            if (path != null)
+            {
+                LastRecordingPath = path;
+            }
+
             return path;
         }
         finally
@@ -936,14 +983,19 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
             }
         }
 
-        if (abort) _ = AbortRecordingAsync(abortReason);
+        if (abort)
+        {
+            _ = AbortRecordingAsync(abortReason);
+        }
     }
 
     private void InitializeRecording(ICanvasAnimatedControl sender, string outputPath, bool includeAudio)
     {
         var size = sender.Size;
         if (size.Width <= 0 || size.Height <= 0 || sender.Dpi <= 0)
+        {
             throw new InvalidOperationException("The lyrics canvas has no drawable area.");
+        }
 
         var ratio = sender.Dpi / 96.0;
         var pixelWidth = Math.Max(2, (int)Math.Round(size.Width * ratio));
@@ -1005,7 +1057,10 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
 
         lock (_recordingGate)
         {
-            if (_videoRecorder == null && _pendingRecording == null) return;
+            if (_videoRecorder == null && _pendingRecording == null)
+            {
+                return;
+            }
 
             signal = !_recordingAbortSignaled;
             _recordingAbortSignaled = true;
@@ -1022,7 +1077,10 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
 
         RecordingError ??= reason;
 
-        if (signal) RecordingAborted?.Invoke();
+        if (signal)
+        {
+            RecordingAborted?.Invoke();
+        }
     }
 
     private void ReleaseRecordingResources()
@@ -1048,7 +1106,11 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
             _isLayoutChanged = false;
             _isPresentationAnimating = false;
 
-            if (_isUpdateErrorLogged) return;
+            if (_isUpdateErrorLogged)
+            {
+                return;
+            }
+
             _isUpdateErrorLogged = true;
             _logger.LogError(ex, "Canvas update failed; further canvas update errors are suppressed.");
         }
@@ -1056,7 +1118,10 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
 
     private void UpdateCanvas(ICanvasAnimatedControl sender, CanvasAnimatedUpdateEventArgs args)
     {
-        if (_lyricsWindowStatus == null) return;
+        if (_lyricsWindowStatus == null)
+        {
+            return;
+        }
 
         var lyricsBg = _lyricsWindowStatus.LyricsBackgroundSettings;
         var lyricsStyle = _lyricsWindowStatus.LyricsStyleSettings;
@@ -1175,7 +1240,9 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
 
         // 空行占位不参与交互，避免点击时跳转到错误的时间
         if (GetSourceLineIndex(CurrentHoveringLineIndex) < 0)
+        {
             CurrentHoveringLineIndex = -1;
+        }
 
         _visibleRange = _layoutStrategy.CalculateVisibleRange(
             _renderLyricsLines,
@@ -1196,7 +1263,9 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
         var isPresentationSlideActive = _presentationSlideUntil != default &&
                                         DateTime.UtcNow < _presentationSlideUntil;
         if (_presentationSlideUntil != default && !isPresentationSlideActive)
+        {
             _presentationSlideUntil = default;
+        }
 
         if ((_isPresentationAnimating || isPresentationSlideActive) &&
             !shouldUpdateAllLines && _renderLyricsLines != null)
@@ -1224,7 +1293,9 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
                 for (var i = 0; i < _renderLyricsLines.Count; i++)
                 {
                     if (i < animatorStartIndex || i > animatorEndIndex)
+                    {
                         _renderLyricsLines[i].OffsetTransition.JumpTo(_canvasTargetScrollOffset);
+                    }
                 }
             }
         }
@@ -1266,9 +1337,13 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
                                  || lyricsEffect.IsLyricsBrethingEffectEnabled;
 
         _spectrumAnalyzer.UpdateActivity(needsSpectrumAudio, _gsmtcService.CurrentIsPlaying);
-        if (_spectrumAnalyzer.IsCapturing) _spectrumAnalyzer.UpdateSmoothSpectrum();
+        if (_spectrumAnalyzer.IsCapturing)
+        {
+            _spectrumAnalyzer.UpdateSmoothSpectrum();
+        }
 
         if (_lyricsWindowStatus.IsEdgeFeatheringEnabled)
+        {
             _edgeFadeMaskRenderer.Update(
                 sender,
                 (float)sender.Size.Width,
@@ -1278,6 +1353,7 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
                 _lyricsWindowStatus.EdgeFeatheringRight,
                 _lyricsWindowStatus.EdgeFeatheringBottom
             );
+        }
 
         _parallaxContext?.Update();
 
@@ -1377,7 +1453,9 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
     {
         // 设备资源重建会让录制用的离屏目标失效，停止并落盘已录内容
         if (_videoRecorder != null || _pendingRecording != null)
+        {
             _ = AbortRecordingAsync("The canvas device resources were reset.");
+        }
 
         _hdrPresenter?.Reset();
         _compositionRenderer?.Dispose();
@@ -1551,7 +1629,10 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
 
         // 鼠标只有左键参与歌词交互
         if (e.Pointer.PointerDeviceType == PointerDeviceType.Mouse &&
-            !pointerPoint.Properties.IsLeftButtonPressed) return;
+            !pointerPoint.Properties.IsLeftButtonPressed)
+        {
+            return;
+        }
 
         // 触摸 / 笔可能没有先触发 PointerMoved，这里同步位置，保证按下动画立即出现
         var isInsideLyricsArea = IsPointerInsideLyricsContainer(pointerPoint.Position);
@@ -1571,7 +1652,10 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
 
         // 鼠标只响应左键抬起，避免右键 / 中键误触发 seek
         if (e.Pointer.PointerDeviceType == PointerDeviceType.Mouse &&
-            pointerPoint.Properties.PointerUpdateKind != PointerUpdateKind.LeftButtonReleased) return;
+            pointerPoint.Properties.PointerUpdateKind != PointerUpdateKind.LeftButtonReleased)
+        {
+            return;
+        }
 
         if (IsPointerInsideLyricsContainer(pointerPoint.Position))
         {
@@ -1592,7 +1676,10 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
     {
         var pointerPoint = e.GetCurrentPoint(this);
 
-        if (!IsPointerInsideLyricsContainer(pointerPoint.Position)) return;
+        if (!IsPointerInsideLyricsContainer(pointerPoint.Position))
+        {
+            return;
+        }
 
         IsMouseScrolling = true;
 
@@ -1640,8 +1727,14 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
                 IsMouseScrolling = false;
             }
 
-            if (dispatcherQueue == null || dispatcherQueue.HasThreadAccess) Reset();
-            else dispatcherQueue.TryEnqueue(Reset);
+            if (dispatcherQueue == null || dispatcherQueue.HasThreadAccess)
+            {
+                Reset();
+            }
+            else
+            {
+                dispatcherQueue.TryEnqueue(Reset);
+            }
         }, 3000);
     }
 
@@ -1667,10 +1760,19 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
     private void RequestResetMouseScrollOffset()
     {
         var dispatcherQueue = _uiDispatcherQueue;
-        if (dispatcherQueue == null) return;
+        if (dispatcherQueue == null)
+        {
+            return;
+        }
 
-        if (dispatcherQueue.HasThreadAccess) ResetMouseScrollOffset();
-        else dispatcherQueue.TryEnqueue(ResetMouseScrollOffset);
+        if (dispatcherQueue.HasThreadAccess)
+        {
+            ResetMouseScrollOffset();
+        }
+        else
+        {
+            dispatcherQueue.TryEnqueue(ResetMouseScrollOffset);
+        }
     }
 
     /// <summary>
@@ -1682,7 +1784,10 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
     private bool FoldMouseScrollOffset()
     {
         var userScrollOffset = _mouseYScrollTransition.Value;
-        if (Math.Abs(userScrollOffset) < 0.01) return false;
+        if (Math.Abs(userScrollOffset) < 0.01)
+        {
+            return false;
+        }
 
         _canvasScrollTransition.JumpTo(_canvasScrollTransition.Value + userScrollOffset);
 
@@ -1725,10 +1830,16 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
     /// </summary>
     private void ClampMouseScrollOffset(double canvasScrollOffset)
     {
-        if (_mouseScrollOffset == 0 && _mouseYScrollTransition.Value == 0) return;
+        if (_mouseScrollOffset == 0 && _mouseYScrollTransition.Value == 0)
+        {
+            return;
+        }
 
         var actualSize = ActualLyricsSize;
-        if (actualSize <= 0) return;
+        if (actualSize <= 0)
+        {
+            return;
+        }
 
         var isVertical = _lyricsWindowStatus?.LyricsStyleSettings.LyricsLayoutOrientation ==
                          LyricsLayoutOrientation.Vertical;
@@ -1739,7 +1850,10 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
         var userScrollOffset = _mouseYScrollTransition.Value;
         var totalOffset = canvasScrollOffset + userScrollOffset;
         var clampedTotalOffset = Math.Clamp(totalOffset, minTotalOffset, maxTotalOffset);
-        if (Math.Abs(clampedTotalOffset - totalOffset) < 0.01) return;
+        if (Math.Abs(clampedTotalOffset - totalOffset) < 0.01)
+        {
+            return;
+        }
 
         var clampedUserScrollOffset = clampedTotalOffset - canvasScrollOffset;
 
@@ -1753,7 +1867,9 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
 
             // 过期偏移可能还在过渡中，直接跳到修正后的位置，避免画面继续空白
             if (Math.Abs(_mouseYScrollTransition.Value - clampedUserScrollOffset) > 0.01)
+            {
                 _mouseYScrollTransition.JumpTo(clampedUserScrollOffset);
+            }
         });
     }
 
@@ -1773,11 +1889,16 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
         Rect bounds, Color overlayColor, double finalOpacity,
         AlbumArtAreaStyleSettings albumStyle, LyricsBackgroundSettings lyricsBg, float hdrHighlightGain)
     {
-        if (_lyricsWindowStatus == null) return;
+        if (_lyricsWindowStatus == null)
+        {
+            return;
+        }
 
         IReadOnlyList<LyricsOverlayLayerConfig> order = lyricsBg.OverlayLayerOrder;
         if (order == null || order.Count == 0)
+        {
             order = LyricsBackgroundSettings.CreateDefaultOverlayLayerOrder();
+        }
 
         var useEdgeFeathering = _lyricsWindowStatus.IsEdgeFeatheringEnabled &&
                                 _edgeFadeMaskRenderer.Brush != null;
@@ -1788,7 +1909,9 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
         void OpenMask()
         {
             if (useEdgeFeathering && maskLayer == null)
+            {
                 maskLayer = ds.CreateLayer(_edgeFadeMaskRenderer.Brush);
+            }
         }
 
         void CloseMask()
@@ -1826,7 +1949,10 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
         LyricsOverlayLayerType layerType, Rect bounds, Color overlayColor, double finalOpacity,
         AlbumArtAreaStyleSettings albumStyle, LyricsBackgroundSettings lyricsBg, float hdrHighlightGain)
     {
-        if (_lyricsWindowStatus == null) return;
+        if (_lyricsWindowStatus == null)
+        {
+            return;
+        }
 
         switch (layerType)
         {
@@ -1854,6 +1980,7 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
 
             case LyricsOverlayLayerType.Spectrum:
                 if (_spectrumAnalyzer.IsCapturing)
+                {
                     _spectrumRenderer.Draw(
                         sender,
                         ds,
@@ -1872,6 +1999,8 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
                             _albumArtVerticalAlignment),
                         albumStyle.CoverImageRadius
                     );
+                }
+
                 break;
 
             case LyricsOverlayLayerType.SnowFlake:
@@ -1891,7 +2020,11 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
                 break;
 
             case LyricsOverlayLayerType.Lyrics:
-                if (_renderLyricsOpacity == 1) _lyricsRenderer.Draw(sender, ds, hdrHighlightGain);
+                if (_renderLyricsOpacity == 1)
+                {
+                    _lyricsRenderer.Draw(sender, ds, hdrHighlightGain);
+                }
+
                 break;
         }
     }
@@ -1918,12 +2051,18 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
     {
         if (e.PropertyName == nameof(LyricsWindowStatus.IsNdiOutputEnabled) &&
             _lyricsWindowStatus?.IsNdiOutputEnabled != true)
+        {
             _ndiHook.Close();
+        }
     }
 
     private void InitSpectrumAnalyzer()
     {
-        if (_lyricsWindowStatus == null) return;
+        if (_lyricsWindowStatus == null)
+        {
+            return;
+        }
+
         var lyricsBg = _lyricsWindowStatus.LyricsBackgroundSettings;
 
         _spectrumAnalyzer.BarCount = lyricsBg.SpectrumCount;
@@ -1941,7 +2080,10 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
     private static (bool HasTranslation, bool HasPhonetic) ComputeAuxiliaryLyrics(
         IList<RenderLyricsLine>? lines, TranslationSettings translationSettings)
     {
-        if (lines == null || lines.Count == 0) return default;
+        if (lines == null || lines.Count == 0)
+        {
+            return default;
+        }
 
         var translationEnabled = translationSettings.IsTranslationEnabled;
         var phoneticEnabled =
@@ -1950,7 +2092,10 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
             translationSettings.IsJapaneseRomanizationEnabled ||
             translationSettings.IsKoreanRomanizationEnabled;
 
-        if (!translationEnabled && !phoneticEnabled) return default;
+        if (!translationEnabled && !phoneticEnabled)
+        {
+            return default;
+        }
 
         var hasTranslation = false;
         var hasPhonetic = false;
@@ -1958,11 +2103,19 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
         foreach (var line in lines)
         {
             if (translationEnabled && !hasTranslation && !string.IsNullOrWhiteSpace(line.SecondaryText))
+            {
                 hasTranslation = true;
-            if (phoneticEnabled && !hasPhonetic && !string.IsNullOrWhiteSpace(line.TertiaryText))
-                hasPhonetic = true;
+            }
 
-            if ((!translationEnabled || hasTranslation) && (!phoneticEnabled || hasPhonetic)) break;
+            if (phoneticEnabled && !hasPhonetic && !string.IsNullOrWhiteSpace(line.TertiaryText))
+            {
+                hasPhonetic = true;
+            }
+
+            if ((!translationEnabled || hasTranslation) && (!phoneticEnabled || hasPhonetic))
+            {
+                break;
+            }
         }
 
         return (hasTranslation, hasPhonetic);
@@ -1970,7 +2123,10 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
 
     private void TriggerRelayout()
     {
-        if (_lyricsWindowStatus == null) return;
+        if (_lyricsWindowStatus == null)
+        {
+            return;
+        }
 
         // 翻译 / 音译开关：行结构与原文不变时原地更新，避免整页歌词重建
         if (_isPresentationChanged && !_isLyricsChanged)
@@ -1978,7 +2134,10 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
             var result = TryApplyPresentationChange();
             _isPresentationChanged = false;
 
-            if (result == PresentationApplyResult.Failed) _isLyricsChanged = true;
+            if (result == PresentationApplyResult.Failed)
+            {
+                _isLyricsChanged = true;
+            }
         }
 
         if (_isLyricsChanged)
@@ -2028,7 +2187,10 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
                 for (var i = 0; i < sourceLines.Count; i++)
                 {
                     var line = sourceLines[i];
-                    if (line.IsGapLine) continue;
+                    if (line.IsGapLine)
+                    {
+                        continue;
+                    }
 
                     renderLines.Add(line);
                     sourceIndices.Add(i);
@@ -2037,7 +2199,10 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
                 EnsureRenderLyricsLinesPreservedAnimation(renderLines);
 
                 var palette = _lyricsWindowStatus.WindowPalette;
-                foreach (var line in renderLines) line.InitializeColorTransitions(palette);
+                foreach (var line in renderLines)
+                {
+                    line.InitializeColorTransitions(palette);
+                }
 
                 // 间隙始终按完整歌词（含空行标记）计算，且不预先过滤时长
                 _gapInputs = sourceLines
@@ -2076,8 +2241,15 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
             _lyricsWindowStatus.HasPhoneticLyrics = hasPhonetic;
         }
 
-        if (_renderLyricsLines == null) return;
-        if (!_isLayoutChanged && !_isGapLayoutChanged && !_isSoftLayoutChanged) return;
+        if (_renderLyricsLines == null)
+        {
+            return;
+        }
+
+        if (!_isLayoutChanged && !_isGapLayoutChanged && !_isSoftLayoutChanged)
+        {
+            return;
+        }
 
         _layoutStrategy = _lyricsWindowStatus.LyricsStyleSettings.LyricsLayoutOrientation ==
             LyricsLayoutOrientation.Horizontal ? new HorizontalLyricsLayoutStrategy() : new VerticalLyricsLayoutStrategy();
@@ -2097,8 +2269,14 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
         if (_isGapLayoutChanged)
         {
             // 普通的整页重排会直接跳变，间隙占位行只在保持视觉位置的前提下平滑滚动
-            if (!_isLayoutChanged) ApplyGapLayoutCompensation();
-            else _gapLayoutBefore = null;
+            if (!_isLayoutChanged)
+            {
+                ApplyGapLayoutCompensation();
+            }
+            else
+            {
+                _gapLayoutBefore = null;
+            }
 
             _isGapLayoutChanged = false;
         }
@@ -2147,7 +2325,11 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
         {
             var line = _renderLyricsLines[i];
             var sourceIndex = _renderLineSourceIndices[i];
-            if (line.IsGapLine || sourceIndex < 0) continue;
+            if (line.IsGapLine || sourceIndex < 0)
+            {
+                continue;
+            }
+
             if (sourceIndex >= sourceLines.Count)
             {
                 return PresentationApplyResult.Failed;
@@ -2206,7 +2388,10 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
         {
             var line = _renderLyricsLines[i];
             var sourceIndex = _renderLineSourceIndices![i];
-            if (line.IsGapLine || sourceIndex < 0 || sourceIndex >= sourceLines.Count) continue;
+            if (line.IsGapLine || sourceIndex < 0 || sourceIndex >= sourceLines.Count)
+            {
+                continue;
+            }
 
             var source = sourceLines[sourceIndex];
 
@@ -2249,7 +2434,10 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
         {
             var line = _renderLyricsLines[i];
             var sourceIndex = _renderLineSourceIndices![i];
-            if (line.IsGapLine || sourceIndex < 0 || sourceIndex >= sourceLines.Count) continue;
+            if (line.IsGapLine || sourceIndex < 0 || sourceIndex >= sourceLines.Count)
+            {
+                continue;
+            }
 
             var source = sourceLines[sourceIndex];
 
@@ -2298,7 +2486,10 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
 
     private void RestoreHiddenPresentationLayers(IReadOnlyList<LyricsLine> sourceLines)
     {
-        if (_lyricsWindowStatus == null || _renderLyricsLines == null || _renderLineSourceIndices == null) return;
+        if (_lyricsWindowStatus == null || _renderLyricsLines == null || _renderLineSourceIndices == null)
+        {
+            return;
+        }
 
         var style = _lyricsWindowStatus.LyricsStyleSettings;
         var translatedOpacity = style.TranslatedLyricsOpacity / 100.0;
@@ -2308,7 +2499,10 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
         {
             var line = _renderLyricsLines[i];
             var sourceIndex = _renderLineSourceIndices[i];
-            if (line.IsGapLine || sourceIndex < 0 || sourceIndex >= sourceLines.Count) continue;
+            if (line.IsGapLine || sourceIndex < 0 || sourceIndex >= sourceLines.Count)
+            {
+                continue;
+            }
 
             var source = sourceLines[sourceIndex];
 
@@ -2338,7 +2532,10 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
     {
         var before = _presentationAnchorsBefore;
         _presentationAnchorsBefore = null;
-        if (before == null) return;
+        if (before == null)
+        {
+            return;
+        }
 
         var isVertical = _lyricsWindowStatus?.LyricsStyleSettings.LyricsLayoutOrientation ==
                          LyricsLayoutOrientation.Vertical;
@@ -2349,7 +2546,10 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
             // 按中心补偿会让原文跳半个行高。
             var newAnchor = isVertical ? line.PrimaryPosition.X : line.PrimaryPosition.Y;
             var delta = newAnchor - oldAnchor;
-            if (Math.Abs(delta) < 0.01) continue;
+            if (Math.Abs(delta) < 0.01)
+            {
+                continue;
+            }
 
             line.OffsetTransition.JumpTo(line.OffsetTransition.Value - delta);
         }
@@ -2357,7 +2557,10 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
 
     private List<(RenderLyricsLine Line, double Anchor)>? CapturePresentationAnchors()
     {
-        if (_renderLyricsLines == null) return null;
+        if (_renderLyricsLines == null)
+        {
+            return null;
+        }
 
         var isVertical = _lyricsWindowStatus?.LyricsStyleSettings.LyricsLayoutOrientation ==
                          LyricsLayoutOrientation.Vertical;
@@ -2403,7 +2606,10 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
     /// </summary>
     private bool UpdateGapLineInsertion()
     {
-        if (_lyricsWindowStatus == null || _renderLyricsLines == null) return false;
+        if (_lyricsWindowStatus == null || _renderLyricsLines == null)
+        {
+            return false;
+        }
 
         var effectSettings = _lyricsWindowStatus.LyricsEffectSettings;
         var timeMs = _songPositionWithOffset.TotalMilliseconds;
@@ -2413,8 +2619,15 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
         {
             foreach (var candidate in _lyricsGaps)
             {
-                if (timeMs < candidate.StartMs || timeMs >= candidate.EndMs) continue;
-                if (candidate.DurationMs < effectSettings.LyricsGapDotsMinimumDuration) continue;
+                if (timeMs < candidate.StartMs || timeMs >= candidate.EndMs)
+                {
+                    continue;
+                }
+
+                if (candidate.DurationMs < effectSettings.LyricsGapDotsMinimumDuration)
+                {
+                    continue;
+                }
 
                 activeGap = candidate;
                 break;
@@ -2424,15 +2637,25 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
         var isSameGap = activeGap is { } next && _insertedGap is { } current &&
                         next.StartMs == current.StartMs && next.EndMs == current.EndMs;
 
-        if (isSameGap) return false;
-        if (activeGap is null && _insertedGap is null) return false;
+        if (isSameGap)
+        {
+            return false;
+        }
+
+        if (activeGap is null && _insertedGap is null)
+        {
+            return false;
+        }
 
         // 记录排版前各行的位置：插入 / 移除后抵消位移，歌词就不会整块硬跳
         _gapLayoutBefore = CaptureFlowCenters();
 
         RemoveGapLine();
 
-        if (activeGap is { } gapToInsert) InsertGapLine(gapToInsert);
+        if (activeGap is { } gapToInsert)
+        {
+            InsertGapLine(gapToInsert);
+        }
 
         _isGapLayoutChanged = true;
         return true;
@@ -2440,7 +2663,10 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
 
     private List<(RenderLyricsLine Line, double Center)>? CaptureFlowCenters()
     {
-        if (_renderLyricsLines == null) return null;
+        if (_renderLyricsLines == null)
+        {
+            return null;
+        }
 
         var isVertical = _lyricsWindowStatus?.LyricsStyleSettings.LyricsLayoutOrientation ==
                          LyricsLayoutOrientation.Vertical;
@@ -2461,7 +2687,10 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
     {
         var before = _gapLayoutBefore;
         _gapLayoutBefore = null;
-        if (before == null) return;
+        if (before == null)
+        {
+            return;
+        }
 
         var isVertical = _lyricsWindowStatus?.LyricsStyleSettings.LyricsLayoutOrientation ==
                          LyricsLayoutOrientation.Vertical;
@@ -2470,7 +2699,10 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
         {
             var newCenter = isVertical ? line.CenterPosition.X : line.CenterPosition.Y;
             var delta = newCenter - oldCenter;
-            if (Math.Abs(delta) < 0.01) continue;
+            if (Math.Abs(delta) < 0.01)
+            {
+                continue;
+            }
 
             line.OffsetTransition.JumpTo(line.OffsetTransition.Value - delta);
         }
@@ -2481,7 +2713,10 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
     /// </summary>
     private void InsertGapLine(LyricsGapSegment gap)
     {
-        if (_renderLyricsLines == null || Canvas == null) return;
+        if (_renderLyricsLines == null || Canvas == null)
+        {
+            return;
+        }
 
         var index = _renderLyricsLines.Count;
         for (var i = 0; i < _renderLyricsLines.Count; i++)
@@ -2497,7 +2732,10 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
         var nextLine = index < _renderLyricsLines.Count ? _renderLyricsLines[index] : null;
 
         // 没有任何歌词行可参考时无法定位
-        if (previousLine == null && nextLine == null) return;
+        if (previousLine == null && nextLine == null)
+        {
+            return;
+        }
 
         var isVertical = _lyricsWindowStatus?.LyricsStyleSettings.LyricsLayoutOrientation ==
                          LyricsLayoutOrientation.Vertical;
@@ -2568,7 +2806,10 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
     /// </summary>
     private List<LyricsGapSegment>? BuildLyricsGaps()
     {
-        if (_gapInputs == null || _gapInputs.Count == 0) return null;
+        if (_gapInputs == null || _gapInputs.Count == 0)
+        {
+            return null;
+        }
 
         return LyricsGapHelper.FindGaps(_gapInputs);
     }
@@ -2580,12 +2821,26 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
     {
         _lyricsRenderer.GapIndicator = null;
 
-        if (_insertedGap is not { } gap) return;
-        if (_lyricsWindowStatus == null || _renderLyricsLines == null) return;
-        if (_insertedGapLineIndex < 0 || _insertedGapLineIndex >= _renderLyricsLines.Count) return;
+        if (_insertedGap is not { } gap)
+        {
+            return;
+        }
+
+        if (_lyricsWindowStatus == null || _renderLyricsLines == null)
+        {
+            return;
+        }
+
+        if (_insertedGapLineIndex < 0 || _insertedGapLineIndex >= _renderLyricsLines.Count)
+        {
+            return;
+        }
 
         var markerLine = _renderLyricsLines[_insertedGapLineIndex];
-        if (markerLine == null) return;
+        if (markerLine == null)
+        {
+            return;
+        }
 
         // 占位行自身没有动画状态，因此用相邻的真实歌词行作为滚动位移的参考
         var referenceLineIndex = _insertedGapLineIndex - 1 >= 0
@@ -2593,11 +2848,16 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
             : _insertedGapLineIndex + 1;
 
         var referenceLine = GetRenderLyricsLine(referenceLineIndex);
-        if (referenceLine == null) return;
+        if (referenceLine == null)
+        {
+            return;
+        }
 
         var lineHeight = referenceLine.PrimaryLineHeight ?? 0;
         if (lineHeight <= 0)
+        {
             lineHeight = _lyricsWindowStatus.LyricsStyleSettings.OriginalLyricsFontSize * 1.3;
+        }
 
         var isVertical = _lyricsWindowStatus.LyricsStyleSettings.LyricsLayoutOrientation ==
                          LyricsLayoutOrientation.Vertical;
@@ -2614,8 +2874,15 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
 
     private RenderLyricsLine? GetRenderLyricsLine(int index)
     {
-        if (_renderLyricsLines == null) return null;
-        if (index < 0 || index >= _renderLyricsLines.Count) return null;
+        if (_renderLyricsLines == null)
+        {
+            return null;
+        }
+
+        if (index < 0 || index >= _renderLyricsLines.Count)
+        {
+            return null;
+        }
 
         return _renderLyricsLines[index];
     }
@@ -2625,8 +2892,15 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
     /// </summary>
     private int GetSourceLineIndex(int renderLineIndex)
     {
-        if (_renderLineSourceIndices == null) return -1;
-        if (renderLineIndex < 0 || renderLineIndex >= _renderLineSourceIndices.Count) return -1;
+        if (_renderLineSourceIndices == null)
+        {
+            return -1;
+        }
+
+        if (renderLineIndex < 0 || renderLineIndex >= _renderLineSourceIndices.Count)
+        {
+            return -1;
+        }
 
         return _renderLineSourceIndices[renderLineIndex];
     }
@@ -2665,7 +2939,10 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
         }
 
         _desktopWallpaperPathCheckTimer += elapsedTime;
-        if (_desktopWallpaperPathCheckTimer < TimeSpan.FromSeconds(1)) return;
+        if (_desktopWallpaperPathCheckTimer < TimeSpan.FromSeconds(1))
+        {
+            return;
+        }
 
         _desktopWallpaperPathCheckTimer = TimeSpan.Zero;
         RefreshDesktopWallpaperSource();
@@ -2673,10 +2950,16 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
 
     private void RefreshDesktopWallpaperSource()
     {
-        if (_lyricsWindowStatus == null || Canvas == null) return;
+        if (_lyricsWindowStatus == null || Canvas == null)
+        {
+            return;
+        }
 
         var path = _systemUIProvider.GetWallpaperPath(_lyricsWindowStatus.MonitorBounds);
-        if (path == _loadedWallpaperPath && _desktopWallpaperRenderer.HasWallpaper) return;
+        if (path == _loadedWallpaperPath && _desktopWallpaperRenderer.HasWallpaper)
+        {
+            return;
+        }
 
         _loadedWallpaperPath = path;
         _desktopWallpaperRenderer.SetWallpaperPath(Canvas, path);
@@ -2684,8 +2967,14 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
 
     private void SetAlbumArtNaturalSize(Size size)
     {
-        if (DispatcherQueue.HasThreadAccess) AlbumArtNaturalSize = size;
-        else DispatcherQueue.TryEnqueue(() => AlbumArtNaturalSize = size);
+        if (DispatcherQueue.HasThreadAccess)
+        {
+            AlbumArtNaturalSize = size;
+        }
+        else
+        {
+            DispatcherQueue.TryEnqueue(() => AlbumArtNaturalSize = size);
+        }
     }
 
     private async Task ReloadCoverResourcesAsync(bool force = false)
@@ -2700,7 +2989,10 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
         }
 
         var canvas = Canvas;
-        if (canvas == null) return;
+        if (canvas == null)
+        {
+            return;
+        }
 
         if (!force && !_isInViewport)
         {
@@ -2714,11 +3006,17 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
 
         try
         {
-            if (canvas.Device == null) return;
+            if (canvas.Device == null)
+            {
+                return;
+            }
 
             var imageBytes = _gsmtcService.AlbumArtBytes;
             var signature = ComputeCoverSignature(imageBytes);
-            if (!force && signature == _lastAppliedCoverSignature) return;
+            if (!force && signature == _lastAppliedCoverSignature)
+            {
+                return;
+            }
 
             if (imageBytes == null || imageBytes.Length == 0)
             {
@@ -2748,7 +3046,10 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
                     await writer.StoreAsync();
                 }
 
-                if (canvas.Device == null) return;
+                if (canvas.Device == null)
+                {
+                    return;
+                }
 
                 // 背景模糊只在启用封面叠层时才需要第二份位图
                 var loadBackground = _lyricsWindowStatus?.LyricsBackgroundSettings.IsCoverOverlayEnabled == true;
@@ -2756,7 +3057,9 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
                 localMemoryStream.Seek(0);
                 CanvasBitmap? backgroundBitmap = null;
                 if (loadBackground)
+                {
                     backgroundBitmap = await CanvasBitmap.LoadAsync(canvas, localMemoryStream);
+                }
 
                 localMemoryStream.Seek(0);
                 var albumArtBitmap = await CanvasBitmap.LoadAsync(canvas, localMemoryStream);
@@ -2792,7 +3095,10 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
     private async Task<CanvasBitmap?> LoadPlaceholderCoverAsync()
     {
         var canvas = Canvas;
-        if (canvas?.Device == null) return null;
+        if (canvas?.Device == null)
+        {
+            return null;
+        }
 
         try
         {
@@ -2826,16 +3132,25 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
 
     private void UpdatePalette()
     {
-        if (_lyricsWindowStatus == null) return;
+        if (_lyricsWindowStatus == null)
+        {
+            return;
+        }
 
         var palette = _lyricsWindowStatus.WindowPalette;
 
         // 歌词在调色板算出之前创建时颜色仍是透明占位，补一次初始化，
         // 否则颜色过渡会从透明黑插值，淡入帧发暗
         if (_renderLyricsLines != null)
+        {
             foreach (var line in _renderLyricsLines)
+            {
                 if (line.PlayedFillColorTransition.Value.A == 0)
+                {
                     line.InitializeColorTransitions(palette);
+                }
+            }
+        }
 
         _immersiveBgColorTransition.Start(palette.UnderlayColor);
         _accentColor1Transition.Start(palette.AccentColor1);
@@ -2848,7 +3163,10 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
 
     private void EnsureRenderLyricsLinesPreservedAnimation(List<RenderLyricsLine> lines)
     {
-        if (_lyricsWindowStatus == null) return;
+        if (_lyricsWindowStatus == null)
+        {
+            return;
+        }
 
         if (!_lyricsWindowStatus.LyricsEffectSettings.IsLyricsScaleEffectEnabled &&
             !_lyricsWindowStatus.LyricsEffectSettings.IsLyricsGlowEffectEnabled)
@@ -2865,7 +3183,10 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
         for (var i = 0; i < lines.Count; i++)
         {
             var line = lines[i];
-            if (line == null) continue;
+            if (line == null)
+            {
+                continue;
+            }
 
             var isLastLine = i + 1 >= lines.Count;
             var nextLineStartMs = isLastLine ? (int)_gsmtcService.CurrentSongInfo.DurationMs : lines[i + 1].StartMs;

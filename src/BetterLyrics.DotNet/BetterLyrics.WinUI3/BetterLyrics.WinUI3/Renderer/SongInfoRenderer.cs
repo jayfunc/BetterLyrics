@@ -139,7 +139,10 @@ public sealed partial class SongInfoRenderer : IDisposable
 
     public void Update(ICanvasAnimatedControl sender, double elapsedSeconds, LyricsWindowStatus? status)
     {
-        if (status == null) return;
+        if (status == null)
+        {
+            return;
+        }
 
         string title, artist, album;
         double titleFontSize, artistFontSize, albumFontSize;
@@ -186,7 +189,10 @@ public sealed partial class SongInfoRenderer : IDisposable
 
     public void Draw(CanvasDrawingSession ds, LyricsWindowStatus? status)
     {
-        if (status == null || _alpha <= 0.001) return;
+        if (status == null || _alpha <= 0.001)
+        {
+            return;
+        }
 
         var color = ColorExtensions.FromAppColor(status.WindowPalette.NonCurrentLineFillColor);
         var shadowAmount = Math.Max(0, status.AlbumArtLayoutSettings.SongInfoShadowAmount);
@@ -269,9 +275,15 @@ public sealed partial class SongInfoRenderer : IDisposable
         line.BuiltCjk = style.LyricsCJKFontFamily;
         line.BuiltLatin = style.LyricsWesternFontFamily;
         line.BuiltWeight = style.LyricsFontWeight;
-        if (textChanged) line.Offset = 0;
+        if (textChanged)
+        {
+            line.Offset = 0;
+        }
 
-        if (string.IsNullOrEmpty(text) || !double.IsFinite(fontSize) || fontSize <= 0) return;
+        if (string.IsNullOrEmpty(text) || !double.IsFinite(fontSize) || fontSize <= 0)
+        {
+            return;
+        }
 
         using var format = new CanvasTextFormat
         {
@@ -295,13 +307,22 @@ public sealed partial class SongInfoRenderer : IDisposable
         float shadowAmount)
     {
         var layout = line.Layout;
-        if (layout == null) return;
+        if (layout == null)
+        {
+            return;
+        }
 
         var bounds = line.Bounds;
-        if (bounds.Width <= 0 || bounds.Height <= 0) return;
+        if (bounds.Width <= 0 || bounds.Height <= 0)
+        {
+            return;
+        }
 
         var alpha = (byte)Math.Clamp((int)Math.Round(color.A * opacityScale * line.Alpha), 0, 255);
-        if (alpha == 0) return;
+        if (alpha == 0)
+        {
+            return;
+        }
 
         var textColor = color.WithAlpha(alpha);
         var shadowAlpha = (byte)Math.Clamp((int)Math.Round(ShadowAlpha * line.Alpha * opacityScale), 0, 255);
@@ -333,7 +354,10 @@ public sealed partial class SongInfoRenderer : IDisposable
         var fadeLeft = line.Offset > 0.5 ? fadeWidth : 0f;
 
         line.Mask.Update(ds, bounds, fadeLeft, 0f, fadeWidth, 0f);
-        if (line.Mask.Brush == null) return;
+        if (line.Mask.Brush == null)
+        {
+            return;
+        }
 
         using (ds.CreateLayer(line.Mask.Brush, bounds))
         {
@@ -353,7 +377,9 @@ public sealed partial class SongInfoRenderer : IDisposable
             {
                 silhouetteDs.DrawTextLayout(layout, position, Microsoft.UI.Colors.White);
                 if (wrapPosition.HasValue)
+                {
                     silhouetteDs.DrawTextLayout(layout, wrapPosition.Value, Microsoft.UI.Colors.White);
+                }
             }
 
             using var shadow = new ShadowEffect
@@ -369,7 +395,9 @@ public sealed partial class SongInfoRenderer : IDisposable
 
         ds.DrawTextLayout(layout, position, textColor);
         if (wrapPosition.HasValue)
+        {
             ds.DrawTextLayout(layout, wrapPosition.Value, textColor);
+        }
     }
 
     private sealed class Input

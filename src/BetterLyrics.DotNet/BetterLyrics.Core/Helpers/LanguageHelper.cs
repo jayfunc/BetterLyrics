@@ -85,7 +85,10 @@ public static partial class LanguageHelper
     /// </summary>
     public static LanguageTag? DetectLanguageTag(string? text)
     {
-        if (string.IsNullOrWhiteSpace(text)) return null;
+        if (string.IsNullOrWhiteSpace(text))
+        {
+            return null;
+        }
 
         using var cld3Detector = new CLD3Detector(minNumBytes: 0, maxNumBytes: 10000);
         return DetectLanguageTagCore(text, cld3Detector);
@@ -103,8 +106,15 @@ public static partial class LanguageHelper
             .Select(line => line.Trim())
             .ToList();
 
-        if (samples.Count == 0) return null;
-        if (samples.Count == 1) return DetectLanguageTag(samples[0]);
+        if (samples.Count == 0)
+        {
+            return null;
+        }
+
+        if (samples.Count == 1)
+        {
+            return DetectLanguageTag(samples[0]);
+        }
 
         var votes = new Dictionary<string, (LanguageTag Tag, int Weight, int Count)>();
 
@@ -113,10 +123,16 @@ public static partial class LanguageHelper
             foreach (var sample in samples)
             {
                 var tag = DetectLanguageTagCore(sample, cld3Detector);
-                if (tag == null) continue;
+                if (tag == null)
+                {
+                    continue;
+                }
 
                 int weight = GetInformationWeight(sample);
-                if (weight <= 0) continue;
+                if (weight <= 0)
+                {
+                    continue;
+                }
 
                 string key = GetVoteKey(tag.Value);
                 votes[key] = votes.TryGetValue(key, out var vote)
@@ -153,7 +169,9 @@ public static partial class LanguageHelper
             foreach (Match match in numberMatches)
             {
                 if (match.Value.EndsWith("6"))
+                {
                     return YueChineseLatnTag;
+                }
             }
             return MandarinChineseLatnTag;
         }
@@ -163,11 +181,26 @@ public static partial class LanguageHelper
         {
             var code = cld3Result.Language;
 
-            if (code.Equals("zh-Latn", StringComparison.OrdinalIgnoreCase)) return MandarinChineseLatnTag;
-            if (code.Equals("ja-Latn", StringComparison.OrdinalIgnoreCase)) return JapaneseLatnTag;
-            if (code.Equals("ko-Latn", StringComparison.OrdinalIgnoreCase)) return KoreanLatnTag;
+            if (code.Equals("zh-Latn", StringComparison.OrdinalIgnoreCase))
+            {
+                return MandarinChineseLatnTag;
+            }
 
-            if (code == "zh") return MandarinChineseCode;
+            if (code.Equals("ja-Latn", StringComparison.OrdinalIgnoreCase))
+            {
+                return JapaneseLatnTag;
+            }
+
+            if (code.Equals("ko-Latn", StringComparison.OrdinalIgnoreCase))
+            {
+                return KoreanLatnTag;
+            }
+
+            if (code == "zh")
+            {
+                return MandarinChineseCode;
+            }
+
             if (LanguageTag.TryParse(code, out var tag))
             {
                 return tag;
@@ -263,12 +296,17 @@ public static partial class LanguageHelper
 
     public static string GetOrderChar(string? text)
     {
-        if (string.IsNullOrWhiteSpace(text)) return "#";
+        if (string.IsNullOrWhiteSpace(text))
+        {
+            return "#";
+        }
 
         var c = text[0];
 
         if (char.IsLetter(c) && c < 128)
+        {
             return char.ToUpperInvariant(c).ToString();
+        }
 
         if (IsHanzi(c))
         {
@@ -283,7 +321,11 @@ public static partial class LanguageHelper
 
     public static LanguageTag? GetPhoneticTag(LanguageTag? tag)
     {
-        if (tag == null) return null;
+        if (tag == null)
+        {
+            return null;
+        }
+
         if (tag.Value.Language != null)
         {
             return new LanguageTag(tag.Value.Language, Script.Latn);

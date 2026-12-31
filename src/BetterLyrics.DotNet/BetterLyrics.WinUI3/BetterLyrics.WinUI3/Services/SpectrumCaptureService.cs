@@ -87,24 +87,37 @@ public sealed partial class SpectrumCaptureService : ISpectrumCaptureService
         lock (_playbackSourceLock)
         {
             changed = !string.Equals(_playbackSourceId, normalized, StringComparison.Ordinal);
-            if (changed) _playbackSourceId = normalized;
+            if (changed)
+            {
+                _playbackSourceId = normalized;
+            }
         }
 
         if (changed && _playbackSourceChannel.HasSubscribers)
+        {
             _playbackSourceChannel.RequestReconcile("playback-source-changed", 0);
+        }
     }
 
     public void SetPlaybackActive(bool isActive) => _playbackActive = isActive;
 
     private void OnDefaultDeviceChanged(object? sender, DefaultDeviceChangedEventArgs e)
     {
-        if (e.Flow != DataFlow.Render) return;
+        if (e.Flow != DataFlow.Render)
+        {
+            return;
+        }
+
         QueueDeviceRestart(null);
     }
 
     private void OnDeviceStateChanged(object? sender, DeviceStateChangedEventArgs e)
     {
-        if (e.NewState == DeviceState.Active) return;
+        if (e.NewState == DeviceState.Active)
+        {
+            return;
+        }
+
         QueueDeviceRestart(e.DeviceId);
     }
 
@@ -112,10 +125,18 @@ public sealed partial class SpectrumCaptureService : ISpectrumCaptureService
 
     private void OnDeviceAdded(object? sender, DeviceNotificationEventArgs e)
     {
-        if (_disposed) return;
+        if (_disposed)
+        {
+            return;
+        }
+
         ThreadPool.QueueUserWorkItem(_ =>
         {
-            if (_disposed) return;
+            if (_disposed)
+            {
+                return;
+            }
+
             _systemChannel.RequestReconcileIfStopped("device-added", 0);
             _playbackSourceChannel.RequestReconcileIfStopped("device-added", 0);
         });
@@ -123,10 +144,17 @@ public sealed partial class SpectrumCaptureService : ISpectrumCaptureService
 
     private void QueueDeviceRestart(string? deviceId)
     {
-        if (_disposed) return;
+        if (_disposed)
+        {
+            return;
+        }
+
         ThreadPool.QueueUserWorkItem(_ =>
         {
-            if (_disposed) return;
+            if (_disposed)
+            {
+                return;
+            }
 
             if (deviceId == null)
             {
@@ -144,7 +172,10 @@ public sealed partial class SpectrumCaptureService : ISpectrumCaptureService
 
     private void RunWatchdog()
     {
-        if (_disposed) return;
+        if (_disposed)
+        {
+            return;
+        }
 
         try
         {
@@ -159,7 +190,11 @@ public sealed partial class SpectrumCaptureService : ISpectrumCaptureService
 
     public void Dispose()
     {
-        if (_disposed) return;
+        if (_disposed)
+        {
+            return;
+        }
+
         _disposed = true;
 
         try
@@ -275,7 +310,10 @@ public sealed partial class SpectrumCaptureService : ISpectrumCaptureService
         {
             var window = new double[FftLength];
             for (var i = 0; i < FftLength; i++)
+            {
                 window[i] = 0.54 - 0.46 * Math.Cos(2 * Math.PI * i / (FftLength - 1));
+            }
+
             return window;
         }
 
@@ -288,13 +326,19 @@ public sealed partial class SpectrumCaptureService : ISpectrumCaptureService
         internal void AddSubscriber()
         {
             var count = Interlocked.Increment(ref _subscriberCount);
-            if (count == 1) RequestReconcile("subscribed", 0);
+            if (count == 1)
+            {
+                RequestReconcile("subscribed", 0);
+            }
         }
 
         internal void RemoveSubscriber()
         {
             var count = Interlocked.Decrement(ref _subscriberCount);
-            if (count <= 0) RequestReconcile("unsubscribed", 0);
+            if (count <= 0)
+            {
+                RequestReconcile("unsubscribed", 0);
+            }
         }
 
         internal bool IsBoundTo(string deviceId)
@@ -307,12 +351,19 @@ public sealed partial class SpectrumCaptureService : ISpectrumCaptureService
 
         internal void RequestReconcile(string reason, int settleDelayMs)
         {
-            if (_disposed) return;
+            if (_disposed)
+            {
+                return;
+            }
 
             CancellationTokenSource cts;
             lock (_pipelineGate)
             {
-                if (_disposed) return;
+                if (_disposed)
+                {
+                    return;
+                }
+
                 _currentPipeline?.Cancel();
                 cts = new CancellationTokenSource();
                 _currentPipeline = cts;
@@ -325,27 +376,53 @@ public sealed partial class SpectrumCaptureService : ISpectrumCaptureService
 
         internal void RequestReconcileIfStopped(string reason, int settleDelayMs)
         {
-            if (!IsWanted || _isCapturing || _pipelineActive) return;
+            if (!IsWanted || _isCapturing || _pipelineActive)
+            {
+                return;
+            }
+
             RequestReconcile(reason, settleDelayMs);
         }
 
         internal void WatchdogTick()
         {
-            if (_disposed || !IsWanted) return;
+            if (_disposed || !IsWanted)
+            {
+                return;
+            }
 
             var now = Environment.TickCount64;
 
             if (!_isCapturing)
             {
-                if (_pipelineActive) return;
-                if (now - _lastReconcileRequestTick < RetryWindowMs) return;
+                if (_pipelineActive)
+                {
+                    return;
+                }
+
+                if (now - _lastReconcileRequestTick < RetryWindowMs)
+                {
+                    return;
+                }
+
                 RequestReconcile("watchdog-retry", 0);
                 return;
             }
 
-            if (!owner.PlaybackActive) return;
-            if (now - Volatile.Read(ref _lastDataTick) < StallThresholdMs) return;
-            if (now - _lastStallRestartTick < StallThresholdMs) return;
+            if (!owner.PlaybackActive)
+            {
+                return;
+            }
+
+            if (now - Volatile.Read(ref _lastDataTick) < StallThresholdMs)
+            {
+                return;
+            }
+
+            if (now - _lastStallRestartTick < StallThresholdMs)
+            {
+                return;
+            }
 
             _lastStallRestartTick = now;
             logger.LogWarning("Spectrum capture ({Source}) stalled while playback is active, restarting...", source);
@@ -362,9 +439,15 @@ public sealed partial class SpectrumCaptureService : ISpectrumCaptureService
                 {
                     StopCaptureInstance();
 
-                    if (!IsWanted || ct.IsCancellationRequested) return;
+                    if (!IsWanted || ct.IsCancellationRequested)
+                    {
+                        return;
+                    }
 
-                    if (settleDelayMs > 0) await Task.Delay(settleDelayMs, ct).ConfigureAwait(false);
+                    if (settleDelayMs > 0)
+                    {
+                        await Task.Delay(settleDelayMs, ct).ConfigureAwait(false);
+                    }
 
                     var startedAt = Environment.TickCount64;
                     var attempts = 0;
@@ -414,7 +497,10 @@ public sealed partial class SpectrumCaptureService : ISpectrumCaptureService
 
                 cts.Dispose();
 
-                if (_disposed) StopCaptureInstance();
+                if (_disposed)
+                {
+                    StopCaptureInstance();
+                }
             }
         }
 
@@ -487,7 +573,10 @@ public sealed partial class SpectrumCaptureService : ISpectrumCaptureService
             try
             {
                 var capture = new SafeWasapiLoopbackCapture();
-                if (TryInstallCapture(capture, capture.DeviceId)) return true;
+                if (TryInstallCapture(capture, capture.DeviceId))
+                {
+                    return true;
+                }
 
                 capture.Dispose();
             }
@@ -550,7 +639,10 @@ public sealed partial class SpectrumCaptureService : ISpectrumCaptureService
                 _isCapturing = false;
             }
 
-            if (capture == null) return;
+            if (capture == null)
+            {
+                return;
+            }
 
             try
             {
@@ -605,11 +697,21 @@ public sealed partial class SpectrumCaptureService : ISpectrumCaptureService
                 12.0f // 20k 极高频     
             };
 
-            if (freq <= frequencies[0]) return gains[0];
-            if (freq >= frequencies[frequencies.Length - 1]) return gains[gains.Length - 1];
+            if (freq <= frequencies[0])
+            {
+                return gains[0];
+            }
+
+            if (freq >= frequencies[frequencies.Length - 1])
+            {
+                return gains[gains.Length - 1];
+            }
 
             var i = 0;
-            while (freq > frequencies[i + 1]) i++;
+            while (freq > frequencies[i + 1])
+            {
+                i++;
+            }
 
             var x1 = frequencies[i];
             var y1 = gains[i];
@@ -621,7 +723,10 @@ public sealed partial class SpectrumCaptureService : ISpectrumCaptureService
 
         private void OnDataAvailable(object? sender, WaveInEventArgs e)
         {
-            if (e.BytesRecorded == 0) return;
+            if (e.BytesRecorded == 0)
+            {
+                return;
+            }
 
             var bufferSpan = e.Buffer.AsSpan(0, e.BytesRecorded);
             var floatSpan = MemoryMarshal.Cast<byte, float>(bufferSpan);
@@ -631,7 +736,10 @@ public sealed partial class SpectrumCaptureService : ISpectrumCaptureService
             for (var i = 0; i < floatSpan.Length; i++)
             {
                 var abs = Math.Abs(floatSpan[i]);
-                if (abs > currentFramePeak) currentFramePeak = abs;
+                if (abs > currentFramePeak)
+                {
+                    currentFramePeak = abs;
+                }
             }
 
             if (currentFramePeak > _maxDetectedVolume)
@@ -645,11 +753,17 @@ public sealed partial class SpectrumCaptureService : ISpectrumCaptureService
                 float decayRate;
 
                 if (ratio < 0.2f)
+                {
                     decayRate = 0.95f;
+                }
                 else if (ratio < 0.5f)
+                {
                     decayRate = 0.99f;
+                }
                 else
+                {
                     decayRate = 0.9995f;
+                }
 
                 _maxDetectedVolume *= decayRate;
             }
@@ -660,7 +774,11 @@ public sealed partial class SpectrumCaptureService : ISpectrumCaptureService
 
             // 填充 FFT
             var frameCount = floatSpan.Length / 2;
-            if (frameCount < FftLength) return;
+            if (frameCount < FftLength)
+            {
+                return;
+            }
+
             var offset = (frameCount - FftLength) * 2;
 
             for (var i = 0; i < FftLength; i++)
@@ -681,7 +799,10 @@ public sealed partial class SpectrumCaptureService : ISpectrumCaptureService
             FastFourierTransform.FFT(true, _m, _fftRightData);
 
             var compensationMap = _compensationMap;
-            if (compensationMap == null) return;
+            if (compensationMap == null)
+            {
+                return;
+            }
 
             var halfLen = FftLength / 2;
 
@@ -711,11 +832,13 @@ public sealed partial class SpectrumCaptureService : ISpectrumCaptureService
                 const int bassBinCount = 5;
 
                 for (var k = 0; k < bassBinCount; k++)
+                {
                     if (halfLen + k < _fullSpectrumData.Length && halfLen - 1 - k >= 0)
                     {
                         bassSum += _fullSpectrumData[halfLen + k];
                         bassSum += _fullSpectrumData[halfLen - 1 - k];
                     }
+                }
 
                 // 归一化
                 _bassEnergy = Math.Clamp(bassSum / 1.0f, 0f, 1f);
@@ -730,11 +853,18 @@ public sealed partial class SpectrumCaptureService : ISpectrumCaptureService
         {
             lock (_instanceLock)
             {
-                if (!ReferenceEquals(sender, _capture)) return;
+                if (!ReferenceEquals(sender, _capture))
+                {
+                    return;
+                }
+
                 _isCapturing = false;
             }
 
-            if (!IsWanted) return;
+            if (!IsWanted)
+            {
+                return;
+            }
 
             logger.LogWarning(e.Exception, "Spectrum capture ({Source}) stopped unexpectedly, scheduling restart...",
                 source);
@@ -778,7 +908,11 @@ public sealed partial class SpectrumCaptureService : ISpectrumCaptureService
 
         internal void Dispose()
         {
-            if (_disposed) return;
+            if (_disposed)
+            {
+                return;
+            }
+
             _disposed = true;
 
             lock (_pipelineGate)

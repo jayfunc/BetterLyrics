@@ -19,7 +19,10 @@ public static class WidgetSnapshotStore
         {
             var path = FilePath;
             var directory = Path.GetDirectoryName(path);
-            if (!string.IsNullOrEmpty(directory)) Directory.CreateDirectory(directory);
+            if (!string.IsNullOrEmpty(directory))
+            {
+                Directory.CreateDirectory(directory);
+            }
 
             var tempPath = path + ".tmp";
             File.WriteAllText(tempPath, JsonSerializer.Serialize(snapshot, SerializerOptions));
@@ -36,7 +39,10 @@ public static class WidgetSnapshotStore
         try
         {
             var path = FilePath;
-            if (!File.Exists(path)) return null;
+            if (!File.Exists(path))
+            {
+                return null;
+            }
 
             return JsonSerializer.Deserialize<WidgetSnapshot>(File.ReadAllText(path), SerializerOptions);
         }

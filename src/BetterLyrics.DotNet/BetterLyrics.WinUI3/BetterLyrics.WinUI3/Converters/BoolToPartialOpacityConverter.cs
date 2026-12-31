@@ -7,7 +7,11 @@ public partial class BoolToPartialOpacityConverter : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, string language)
     {
-        if (value is bool boolValue) return boolValue ? 1.0 : 0.7;
+        if (value is bool boolValue)
+        {
+            return boolValue ? 1.0 : 0.7;
+        }
+
         return 1.0;
     }
 

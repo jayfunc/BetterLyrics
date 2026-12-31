@@ -47,7 +47,11 @@ public class SystemDiagnosticsProvider : ISystemDiagnosticsProvider
             try
             {
                 using var key = Registry.LocalMachine.OpenSubKey(CrashDumpRegistryPath);
-                if (key == null) return false;
+                if (key == null)
+                {
+                    return false;
+                }
+
                 return key.GetValue("DumpType") != null || key.GetValue("DumpFolder") != null;
             }
             catch (Exception)
@@ -97,7 +101,10 @@ public class SystemDiagnosticsProvider : ISystemDiagnosticsProvider
                 CreateNoWindow = true
             };
             using var process = Process.Start(startInfo);
-            if (process == null) return false;
+            if (process == null)
+            {
+                return false;
+            }
 
             try
             {
@@ -105,7 +112,10 @@ public class SystemDiagnosticsProvider : ISystemDiagnosticsProvider
             }
             catch (InvalidOperationException)
             {
-                for (var i = 0; i < 15 && IsCrashDumpCollectionEnabled != enabled; i++) await Task.Delay(200);
+                for (var i = 0; i < 15 && IsCrashDumpCollectionEnabled != enabled; i++)
+                {
+                    await Task.Delay(200);
+                }
             }
 
             return IsCrashDumpCollectionEnabled == enabled;
@@ -124,7 +134,10 @@ public class SystemDiagnosticsProvider : ISystemDiagnosticsProvider
         {
             try
             {
-                if (regFilePath != null && File.Exists(regFilePath)) File.Delete(regFilePath);
+                if (regFilePath != null && File.Exists(regFilePath))
+                {
+                    File.Delete(regFilePath);
+                }
             }
             catch (Exception)
             {
@@ -152,7 +165,9 @@ public class SystemDiagnosticsProvider : ISystemDiagnosticsProvider
 
         var hasSettings = !string.IsNullOrEmpty(settingsPath) && File.Exists(settingsPath);
         if (hasSettings)
+        {
             attachments.Add(new DiagnosticsFileAttachment("settings.json", settingsPath!));
+        }
 
         summary.Add(("", "== Crash diagnostics =="));
         var dumpEnabled = IsCrashDumpCollectionEnabled;
@@ -171,7 +186,10 @@ public class SystemDiagnosticsProvider : ISystemDiagnosticsProvider
 
         var werReports = FindWerReports();
         foreach (var (entryPath, sourcePath) in werReports)
+        {
             attachments.Add(new DiagnosticsFileAttachment(entryPath, sourcePath));
+        }
+
         summary.Add(("WER crash reports", werReports.Count > 0 ? $"{werReports.Count} report(s)" : "none found"));
 
         var dump = FindLatestCrashDump();
@@ -210,23 +228,40 @@ public class SystemDiagnosticsProvider : ISystemDiagnosticsProvider
                          .OrderBy(x => x, StringComparer.Ordinal))
             {
                 using var subKey = classKey.OpenSubKey(subKeyName);
-                if (subKey == null) continue;
+                if (subKey == null)
+                {
+                    continue;
+                }
 
                 var description = (subKey.GetValue("DriverDesc") as string)?.Trim();
-                if (string.IsNullOrWhiteSpace(description)) continue;
+                if (string.IsNullOrWhiteSpace(description))
+                {
+                    continue;
+                }
 
                 var details = new List<string>();
                 if (subKey.GetValue("DriverVersion") is string driverVersion && !string.IsNullOrWhiteSpace(driverVersion))
+                {
                     details.Add($"driver {driverVersion}");
+                }
+
                 if (subKey.GetValue("DriverDate") is string driverDate && !string.IsNullOrWhiteSpace(driverDate))
+                {
                     details.Add($"date {driverDate}");
+                }
+
                 if (subKey.GetValue("ProviderName") is string provider && !string.IsNullOrWhiteSpace(provider))
+                {
                     details.Add(provider);
+                }
 
                 lines.Add((description, details.Count > 0 ? string.Join(", ", details) : "driver info unavailable"));
             }
 
-            if (lines.Count == 0) lines.Add(("Graphics adapters", "(not found)"));
+            if (lines.Count == 0)
+            {
+                lines.Add(("Graphics adapters", "(not found)"));
+            }
         }
         catch (Exception ex)
         {
@@ -253,7 +288,11 @@ public class SystemDiagnosticsProvider : ISystemDiagnosticsProvider
             while (scanned < 500)
             {
                 using var record = reader.ReadEvent();
-                if (record == null) break;
+                if (record == null)
+                {
+                    break;
+                }
+
                 scanned++;
 
                 string message;
@@ -267,17 +306,27 @@ public class SystemDiagnosticsProvider : ISystemDiagnosticsProvider
                         record.Properties?.Select(p => p.Value?.ToString() ?? string.Empty) ?? []);
                 }
 
-                if (!message.Contains("BetterLyrics", StringComparison.OrdinalIgnoreCase)) continue;
+                if (!message.Contains("BetterLyrics", StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
 
                 var time = record.TimeCreated ?? DateTime.MinValue;
-                if (message.Length > 6000) message = message[..6000] + Environment.NewLine + "...";
+                if (message.Length > 6000)
+                {
+                    message = message[..6000] + Environment.NewLine + "...";
+                }
+
                 entries.Add((time,
                     $"[{time:yyyy-MM-dd HH:mm:ss}] {record.ProviderName} (Event ID {record.Id}){Environment.NewLine}{message.TrimEnd()}"));
             }
 
             entries.Sort((a, b) => b.Time.CompareTo(a.Time));
             var selected = entries.Take(MaxEventLogEntries).ToList();
-            if (selected.Count == 0) return (null, 0, null);
+            if (selected.Count == 0)
+            {
+                return (null, 0, null);
+            }
 
             var builder = new StringBuilder();
             builder.AppendLine($"Application log, last {LookbackDays} days, events matching BetterLyrics, newest first:");
@@ -303,7 +352,10 @@ public class SystemDiagnosticsProvider : ISystemDiagnosticsProvider
     {
         var reports = new List<(DateTime Time, string DirName, string ReportPath)>();
         var commonData = Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData);
-        if (string.IsNullOrEmpty(commonData)) return [];
+        if (string.IsNullOrEmpty(commonData))
+        {
+            return [];
+        }
 
         var cutoff = DateTime.Now.AddDays(-LookbackDays);
         foreach (var folderName in new[] { "ReportArchive", "ReportQueue" })
@@ -311,17 +363,31 @@ public class SystemDiagnosticsProvider : ISystemDiagnosticsProvider
             var root = Path.Combine(commonData, "Microsoft", "Windows", "WER", folderName);
             try
             {
-                if (!Directory.Exists(root)) continue;
+                if (!Directory.Exists(root))
+                {
+                    continue;
+                }
+
                 foreach (var dir in Directory.EnumerateDirectories(root))
                 {
                     var dirName = Path.GetFileName(dir);
-                    if (!dirName.Contains("BetterLyri", StringComparison.OrdinalIgnoreCase)) continue;
+                    if (!dirName.Contains("BetterLyri", StringComparison.OrdinalIgnoreCase))
+                    {
+                        continue;
+                    }
 
                     var reportPath = Path.Combine(dir, "Report.wer");
-                    if (!File.Exists(reportPath)) continue;
+                    if (!File.Exists(reportPath))
+                    {
+                        continue;
+                    }
 
                     var info = new FileInfo(reportPath);
-                    if (info.LastWriteTime < cutoff) continue;
+                    if (info.LastWriteTime < cutoff)
+                    {
+                        continue;
+                    }
+
                     reports.Add((info.LastWriteTime, dirName, reportPath));
                 }
             }
@@ -349,7 +415,10 @@ public class SystemDiagnosticsProvider : ISystemDiagnosticsProvider
             if (key?.GetValue("DumpFolder") is string configured && !string.IsNullOrWhiteSpace(configured))
             {
                 var expanded = Environment.ExpandEnvironmentVariables(configured);
-                if (!string.IsNullOrWhiteSpace(expanded)) folders.Add(expanded);
+                if (!string.IsNullOrWhiteSpace(expanded))
+                {
+                    folders.Add(expanded);
+                }
             }
         }
         catch (Exception)
@@ -360,20 +429,39 @@ public class SystemDiagnosticsProvider : ISystemDiagnosticsProvider
 
         void Consider(FileInfo info)
         {
-            if (info.Length <= 0 || info.Length > MaxDumpBytes) return;
-            if (info.LastWriteTime < cutoff) return;
-            if (latest == null || info.LastWriteTime > latest.LastWriteTime) latest = info;
+            if (info.Length <= 0 || info.Length > MaxDumpBytes)
+            {
+                return;
+            }
+
+            if (info.LastWriteTime < cutoff)
+            {
+                return;
+            }
+
+            if (latest == null || info.LastWriteTime > latest.LastWriteTime)
+            {
+                latest = info;
+            }
         }
 
         foreach (var folder in folders)
         {
             try
             {
-                if (!Directory.Exists(folder)) continue;
+                if (!Directory.Exists(folder))
+                {
+                    continue;
+                }
+
                 foreach (var file in Directory.EnumerateFiles(folder, "*.dmp"))
                 {
                     var name = Path.GetFileName(file);
-                    if (!name.Contains("BetterLyrics", StringComparison.OrdinalIgnoreCase)) continue;
+                    if (!name.Contains("BetterLyrics", StringComparison.OrdinalIgnoreCase))
+                    {
+                        continue;
+                    }
+
                     Consider(new FileInfo(file));
                 }
             }
@@ -393,12 +481,20 @@ public class SystemDiagnosticsProvider : ISystemDiagnosticsProvider
                 {
                     foreach (var dir in Directory.EnumerateDirectories(root))
                     {
-                        if (!Path.GetFileName(dir).Contains("BetterLyri", StringComparison.OrdinalIgnoreCase)) continue;
+                        if (!Path.GetFileName(dir).Contains("BetterLyri", StringComparison.OrdinalIgnoreCase))
+                        {
+                            continue;
+                        }
+
                         foreach (var file in Directory.EnumerateFiles(dir))
                         {
                             var extension = Path.GetExtension(file);
                             if (!extension.Equals(".dmp", StringComparison.OrdinalIgnoreCase) &&
-                                !extension.Equals(".hdmp", StringComparison.OrdinalIgnoreCase)) continue;
+                                !extension.Equals(".hdmp", StringComparison.OrdinalIgnoreCase))
+                            {
+                                continue;
+                            }
+
                             Consider(new FileInfo(file));
                         }
                     }

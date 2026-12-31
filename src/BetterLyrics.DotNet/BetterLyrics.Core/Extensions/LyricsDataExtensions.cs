@@ -45,11 +45,15 @@ public static class LyricsDataExtensions
                     .FirstOrDefault(t => Math.Abs(t.StartMs - line.StartMs) <= toleranceMs);
 
                 if (transLine != null)
+                {
                     // 此处 transLine.PrimaryText 指翻译中的“原文”属性
                     line.SecondaryText = transLine.PrimaryText;
+                }
                 else
+                {
                     // 没有匹配的翻译
                     line.SecondaryText = "";
+                }
             }
         }
 
@@ -62,11 +66,15 @@ public static class LyricsDataExtensions
                     .FirstOrDefault(t => Math.Abs(t.StartMs - line.StartMs) <= toleranceMs);
 
                 if (transLine != null)
+                {
                     // 此处 transLine.PrimaryText 指音译中的“原文”属性
                     line.TertiaryText = transLine.PrimaryText;
+                }
                 else
+                {
                     // 没有匹配的音译
                     line.TertiaryText = "";
+                }
             }
         }
 
@@ -77,9 +85,14 @@ public static class LyricsDataExtensions
             foreach (var line in lyricsData.LyricsLines)
             {
                 if (i >= translationArr.Count)
+                {
                     line.SecondaryText = ""; // No translation available, keep empty
+                }
                 else
+                {
                     line.SecondaryText = translationArr[i];
+                }
+
                 i++;
             }
         }
@@ -91,9 +104,14 @@ public static class LyricsDataExtensions
             foreach (var line in lyricsData.LyricsLines)
             {
                 if (i >= transliterationArr.Count)
+                {
                     line.TertiaryText = ""; // No transliteration available, keep empty
+                }
                 else
+                {
                     line.TertiaryText = transliterationArr[i];
+                }
+
                 i++;
             }
         }
@@ -105,7 +123,11 @@ public static class LyricsDataExtensions
 
             foreach (var line in lyricsData.LyricsLines)
             {
-                if (line.StartMs > timeMs) break;
+                if (line.StartMs > timeMs)
+                {
+                    break;
+                }
+
                 result = line;
             }
 

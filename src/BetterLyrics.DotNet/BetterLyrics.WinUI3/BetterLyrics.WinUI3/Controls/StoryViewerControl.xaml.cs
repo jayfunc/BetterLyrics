@@ -65,7 +65,10 @@ public sealed partial class StoryViewerControl : BaseUserControl
         // We need 8 distinct scenes for the 8 pages
         for (int i = 0; i < 8; i++)
         {
-            if (curatedPresets.Count == 0) break;
+            if (curatedPresets.Count == 0)
+            {
+                break;
+            }
 
             int index = rnd.Next(curatedPresets.Count);
             _pageScenes.Add(curatedPresets[index]);
@@ -158,7 +161,10 @@ public sealed partial class StoryViewerControl : BaseUserControl
     {
         UpdateProgressBars();
 
-        if (ViewModel == null || StoryFlipView.Items.Count == 0 || _pageScenes == null) return;
+        if (ViewModel == null || StoryFlipView.Items.Count == 0 || _pageScenes == null)
+        {
+            return;
+        }
 
         BackgroundControl.SetScene(_pageScenes[StoryFlipView.SelectedIndex]);
 

@@ -151,7 +151,10 @@ public class FileSystemService : IFileSystemService,
             _logger.LogInformation("DeleteCacheForMediaFolderAsync: {}", "cts.Dispose();");
         }
 
-        if (_activeScanTokens.TryGetValue(folder.Id, out var activeScanCts)) activeScanCts.Cancel();
+        if (_activeScanTokens.TryGetValue(folder.Id, out var activeScanCts))
+        {
+            activeScanCts.Cancel();
+        }
 
         try
         {
@@ -193,7 +196,10 @@ public class FileSystemService : IFileSystemService,
     public async Task ScanMediaFolderAsync(MediaFolder folder, bool forceSync = false,
         CancellationToken token = default)
     {
-        if (folder == null || !folder.IsEnabled) return;
+        if (folder == null || !folder.IsEnabled)
+        {
+            return;
+        }
 
         using var scanCts = CancellationTokenSource.CreateLinkedTokenSource(token);
         _activeScanTokens[folder.Id] = scanCts;
@@ -239,12 +245,16 @@ public class FileSystemService : IFileSystemService,
 
             while (foldersToScan.Count > 0)
             {
-                if (scanCts.Token.IsCancellationRequested) return;
+                if (scanCts.Token.IsCancellationRequested)
+                {
+                    return;
+                }
 
                 var currentParent = foldersToScan.Dequeue();
                 var items = await GetFilesAsync(fs, currentParent, folder.Id, forceSync);
 
                 foreach (var item in items)
+                {
                     if (item.IsDirectory)
                     {
                         if (folder.ScanSubDirectories)
@@ -263,8 +273,12 @@ public class FileSystemService : IFileSystemService,
                     else
                     {
                         var ext = Path.GetExtension(item.FileName).ToLower();
-                        if (FileHelper.AllSupportedExtensions.Contains(ext)) filesToProcess.Add(item);
+                        if (FileHelper.AllSupportedExtensions.Contains(ext))
+                        {
+                            filesToProcess.Add(item);
+                        }
                     }
+                }
             }
 
             var total = filesToProcess.Count;
@@ -272,7 +286,10 @@ public class FileSystemService : IFileSystemService,
 
             foreach (var item in filesToProcess)
             {
-                if (scanCts.Token.IsCancellationRequested) return;
+                if (scanCts.Token.IsCancellationRequested)
+                {
+                    return;
+                }
 
                 current++;
 
@@ -308,7 +325,10 @@ public class FileSystemService : IFileSystemService,
                     if (FileHelper.MusicExtensions.Contains(ext))
                     {
                         using var originalStream = await OpenFileAsync(fs, item);
-                        if (originalStream == null) continue;
+                        if (originalStream == null)
+                        {
+                            continue;
+                        }
 
                         ExtendedTrack track;
                         if (originalStream.CanSeek)
@@ -348,9 +368,20 @@ public class FileSystemService : IFileSystemService,
                                 var pattern = folder.LocalMusicFilePattern;
                                 var parsed = MediaFileNamePatternParser.Parse(fileNameWithoutExt, pattern);
 
-                                if (!string.IsNullOrEmpty(parsed.Title)) item.Title = parsed.Title;
-                                if (!string.IsNullOrEmpty(parsed.Artist)) item.Artists = parsed.Artist;
-                                if (!string.IsNullOrEmpty(parsed.Album)) item.Album = parsed.Album;
+                                if (!string.IsNullOrEmpty(parsed.Title))
+                                {
+                                    item.Title = parsed.Title;
+                                }
+
+                                if (!string.IsNullOrEmpty(parsed.Artist))
+                                {
+                                    item.Artists = parsed.Artist;
+                                }
+
+                                if (!string.IsNullOrEmpty(parsed.Album))
+                                {
+                                    item.Album = parsed.Album;
+                                }
                             }
 
                             item.Year = track.Year;
@@ -391,9 +422,20 @@ public class FileSystemService : IFileSystemService,
                                     var pattern = folder.LocalLyricsFilePattern;
                                     var parsed = MediaFileNamePatternParser.Parse(fileNameWithoutExt, pattern);
 
-                                    if (!string.IsNullOrEmpty(parsed.Title)) title = parsed.Title;
-                                    if (!string.IsNullOrEmpty(parsed.Artist)) artists = parsed.Artist;
-                                    if (!string.IsNullOrEmpty(parsed.Album)) album = parsed.Album;
+                                    if (!string.IsNullOrEmpty(parsed.Title))
+                                    {
+                                        title = parsed.Title;
+                                    }
+
+                                    if (!string.IsNullOrEmpty(parsed.Artist))
+                                    {
+                                        artists = parsed.Artist;
+                                    }
+
+                                    if (!string.IsNullOrEmpty(parsed.Album))
+                                    {
+                                        album = parsed.Album;
+                                    }
                                 }
 
                                 item.Title = title;
@@ -407,7 +449,9 @@ public class FileSystemService : IFileSystemService,
                     }
 
                     if (item.IsMetadataParsed)
+                    {
                         await UpdateMetadataAsync(item);
+                    }
                 }
                 catch (Exception ex)
                 {
@@ -467,7 +511,10 @@ public class FileSystemService : IFileSystemService,
     public Task<List<FilesIndexItem>> GetParsedFilesAsync(IEnumerable<string> enabledConfigIds,
         CancellationToken token = default)
     {
-        if (enabledConfigIds == null || !enabledConfigIds.Any()) return Task.FromResult(new List<FilesIndexItem>());
+        if (enabledConfigIds == null || !enabledConfigIds.Any())
+        {
+            return Task.FromResult(new List<FilesIndexItem>());
+        }
 
         var idList = enabledConfigIds.ToList();
         var col = GetCollection();
@@ -480,8 +527,12 @@ public class FileSystemService : IFileSystemService,
     public void StartAllFolderTimers()
     {
         foreach (var folder in _settingsService.AppSettings.LocalMediaFolders)
+        {
             if (folder.IsEnabled)
+            {
                 UpdateFolderTimer(folder);
+            }
+        }
     }
 
     public void Receive(MediaFolderScanIntervalChangedMessage message)
@@ -516,15 +567,24 @@ public class FileSystemService : IFileSystemService,
             return [];
         }
 
-        if (remoteItems == null) return [];
+        if (remoteItems == null)
+        {
+            return [];
+        }
 
         var targetParentUri = "";
         if (remoteItems.Count > 0)
+        {
             targetParentUri = remoteItems[0].ParentUri ?? "";
+        }
         else if (parentFolder != null)
+        {
             targetParentUri = parentFolder.Uri;
+        }
         else
+        {
             return [];
+        }
 
         try
         {
@@ -538,7 +598,10 @@ public class FileSystemService : IFileSystemService,
                 .ToList();
 
             var remoteUris = new HashSet<string>();
-            foreach (var remote in remoteDistinct) remoteUris.Add(remote.Uri);
+            foreach (var remote in remoteDistinct)
+            {
+                remoteUris.Add(remote.Uri);
+            }
 
             var globalDbItems = col.Find(LiteDB.Query.In(nameof(FilesIndexItem.Uri), remoteUris.Select(u => new LiteDB.BsonValue(u)))).ToList();
             var dbMap = globalDbItems.ToDictionary(x => x.Uri, x => x);
@@ -619,7 +682,10 @@ public class FileSystemService : IFileSystemService,
             oldCts.Dispose();
         }
 
-        if (!folder.IsEnabled || folder.ScanInterval == AutoScanInterval.Disabled) return;
+        if (!folder.IsEnabled || folder.ScanInterval == AutoScanInterval.Disabled)
+        {
+            return;
+        }
 
         var newCts = new CancellationTokenSource();
         _folderTimerTokens[folder.Id] = newCts;
@@ -640,7 +706,9 @@ public class FileSystemService : IFileSystemService,
                 using var timer = new PeriodicTimer(period);
 
                 while (await timer.WaitForNextTickAsync(newCts.Token))
+                {
                     await ScanMediaFolderAsync(folder, token: newCts.Token);
+                }
             }
             catch (OperationCanceledException)
             {
@@ -657,7 +725,10 @@ public class FileSystemService : IFileSystemService,
     private async Task<string?> SaveAlbumArtToDiskAsync(ExtendedTrack track)
     {
         var picData = track.AlbumArtByteArray;
-        if (picData == null || picData.Length == 0) return null;
+        if (picData == null || picData.Length == 0)
+        {
+            return null;
+        }
 
         try
         {
@@ -666,7 +737,10 @@ public class FileSystemService : IFileSystemService,
 
             var localPath = Path.Combine(PathHelper.LocalAlbumArtCacheDirectory, safeName);
 
-            if (File.Exists(localPath)) return localPath;
+            if (File.Exists(localPath))
+            {
+                return localPath;
+            }
 
             await File.WriteAllBytesAsync(localPath, picData);
 

@@ -52,13 +52,23 @@ public static class RegionalHolidayHelper
 
     public static RegionalHoliday GetHoliday(string? regionCode, DateTime date)
     {
-        if (string.IsNullOrWhiteSpace(regionCode)) return RegionalHoliday.None;
-        if (!RegionRules.TryGetValue(regionCode.Trim(), out var rules)) return RegionalHoliday.None;
+        if (string.IsNullOrWhiteSpace(regionCode))
+        {
+            return RegionalHoliday.None;
+        }
+
+        if (!RegionRules.TryGetValue(regionCode.Trim(), out var rules))
+        {
+            return RegionalHoliday.None;
+        }
 
         var day = date.Date;
         foreach (var rule in rules)
         {
-            if (rule.Resolve(day.Year).Date == day) return rule.Holiday;
+            if (rule.Resolve(day.Year).Date == day)
+            {
+                return rule.Holiday;
+            }
         }
         return RegionalHoliday.None;
     }

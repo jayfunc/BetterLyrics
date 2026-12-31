@@ -49,7 +49,10 @@ public partial class FluidBackgroundRenderer : EffectRendererBase, IDisposable
     public void Update(ICanvasAnimatedControl control, TimeSpan deltaTime, Color c1, Color c2, Color c3, Color c4,
         float bassEnergy, int breathingIntensity, bool is3DEnabled)
     {
-        if (_fluidEffect == null || !IsEnabled) return;
+        if (_fluidEffect == null || !IsEnabled)
+        {
+            return;
+        }
 
         var v1 = c1.ToVector3RGB();
         var v2 = c2.ToVector3RGB();
@@ -63,7 +66,10 @@ public partial class FluidBackgroundRenderer : EffectRendererBase, IDisposable
 
         UpdateBreathing(bassEnergy, breathingIntensity);
 
-        if (!IsStatic) _timeAccumulator += (float)deltaTime.TotalSeconds * Speed;
+        if (!IsStatic)
+        {
+            _timeAccumulator += (float)deltaTime.TotalSeconds * Speed;
+        }
 
         if (is3DEnabled)
         {
@@ -78,7 +84,10 @@ public partial class FluidBackgroundRenderer : EffectRendererBase, IDisposable
 
     public void Draw(ICanvasAnimatedControl control, CanvasDrawingSession ds, bool isBreathingEffectEnabled)
     {
-        if (_fluidEffect == null || !IsEnabled || Opacity <= 0) return;
+        if (_fluidEffect == null || !IsEnabled || Opacity <= 0)
+        {
+            return;
+        }
 
         float width = control.ConvertDipsToPixels((float)control.Size.Width, CanvasDpiRounding.Round);
         float height = control.ConvertDipsToPixels((float)control.Size.Height, CanvasDpiRounding.Round);

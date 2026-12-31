@@ -317,15 +317,22 @@ public sealed partial class VisualStyleRenderer : IDisposable
             cornerDip / MaxCornerRadiusDip) * 0.18f;
 
         if (!style.IsVignetteEnabled && edgeAmount <= 0.001f)
+        {
             return;
+        }
 
         var maskBrush = EnsureSceneMask(sender, source);
         using (ds.CreateLayer(maskBrush))
         {
             if (style.IsVignetteEnabled)
+            {
                 DrawVignette(sender, ds, bounds, style.VignetteStrength);
+            }
+
             if (edgeAmount > 0.001f)
+            {
                 DrawScreenEdge(sender, ds, bounds, edgeAmount);
+            }
         }
     }
 
@@ -362,7 +369,11 @@ public sealed partial class VisualStyleRenderer : IDisposable
 
     private static float GetScanlinePhase(int driftSpeed)
     {
-        if (driftSpeed <= 0) return 0f;
+        if (driftSpeed <= 0)
+        {
+            return 0f;
+        }
+
         return (float)(Environment.TickCount64 / 1000.0 * driftSpeed % 3.0);
     }
 
@@ -518,7 +529,10 @@ public sealed partial class VisualStyleRenderer : IDisposable
     {
         var width = (float)bounds.Width;
         var height = (float)bounds.Height;
-        if (width <= 0.5f || height <= 0.5f) return;
+        if (width <= 0.5f || height <= 0.5f)
+        {
+            return;
+        }
 
         var minDim = Math.Min(width, height);
         var halfShort = minDim * 0.5f;
@@ -532,7 +546,10 @@ public sealed partial class VisualStyleRenderer : IDisposable
 
         var maxDisp = UpdateWarpMap(sender, width, height, halfShort, cornerRadiusSq, curvature,
             jitterMax, weaveMax, bandCenter);
-        if (maxDisp <= 0.0001f) return;
+        if (maxDisp <= 0.0001f)
+        {
+            return;
+        }
 
         _warpDisplacement ??= new DisplacementMapEffect
         {
@@ -562,7 +579,10 @@ public sealed partial class VisualStyleRenderer : IDisposable
     {
         var maxDim = Math.Max(width, height);
         var maxDisp = curvature * maxDim * 0.5f * cornerRadiusSq + jitterMax + weaveMax;
-        if (maxDisp <= 0.0001f) return maxDisp;
+        if (maxDisp <= 0.0001f)
+        {
+            return maxDisp;
+        }
 
         var pixelWidth = width >= height
             ? WarpMapLongSide
@@ -593,7 +613,10 @@ public sealed partial class VisualStyleRenderer : IDisposable
         }
 
         var animated = jitterMax > 0f || weaveMax > 0f;
-        if (!baseChanged && !animated) return maxDisp;
+        if (!baseChanged && !animated)
+        {
+            return maxDisp;
+        }
 
         BuildWarpFrame(width, height, pixelWidth, pixelHeight, jitterMax, weaveMax, bandCenter);
 
@@ -619,9 +642,14 @@ public sealed partial class VisualStyleRenderer : IDisposable
     {
         var length = pixelWidth * pixelHeight * 4;
         if (_warpBasePixels == null || _warpBasePixels.Length != length)
+        {
             _warpBasePixels = new byte[length];
+        }
+
         if (_warpFramePixels == null || _warpFramePixels.Length != length)
+        {
             _warpFramePixels = new byte[length];
+        }
 
         var denominator = 2f * maxDisp;
         for (var y = 0; y < pixelHeight; y++)
@@ -653,7 +681,10 @@ public sealed partial class VisualStyleRenderer : IDisposable
         var length = pixelWidth * pixelHeight * 4;
         Buffer.BlockCopy(_warpBasePixels!, 0, _warpFramePixels!, 0, length);
 
-        if (jitterMax <= 0f && weaveMax <= 0f) return;
+        if (jitterMax <= 0f && weaveMax <= 0f)
+        {
+            return;
+        }
 
         var seconds = (float)(Environment.TickCount64 % 3600000L) / 1000f;
         var seed = GetGrainSeed();
@@ -720,7 +751,10 @@ public sealed partial class VisualStyleRenderer : IDisposable
     private void DrawVignette(ICanvasAnimatedControl sender, CanvasDrawingSession ds, Rect bounds, int strength)
     {
         var amount = Math.Clamp(strength, 0, 100) / 100f;
-        if (amount <= 0) return;
+        if (amount <= 0)
+        {
+            return;
+        }
 
         var width = (float)bounds.Width;
         var height = (float)bounds.Height;
@@ -753,7 +787,10 @@ public sealed partial class VisualStyleRenderer : IDisposable
     {
         var width = (float)bounds.Width;
         var height = (float)bounds.Height;
-        if (width <= 0.5f || height <= 0.5f) return;
+        if (width <= 0.5f || height <= 0.5f)
+        {
+            return;
+        }
 
         var band = Math.Max(4f, Math.Min(Math.Min(width, height) * 0.12f, 72f));
         if (_edgeTopBrush == null || _edgeWidth != width || _edgeHeight != height ||

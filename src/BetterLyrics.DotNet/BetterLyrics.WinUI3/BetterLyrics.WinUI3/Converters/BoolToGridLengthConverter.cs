@@ -14,7 +14,11 @@ public partial class BoolToGridLengthConverter : IValueConverter
     {
         if (value is bool isTrue)
         {
-            if (IsInverted) isTrue = !isTrue;
+            if (IsInverted)
+            {
+                isTrue = !isTrue;
+            }
+
             return isTrue ? TrueValue : FalseValue;
         }
 

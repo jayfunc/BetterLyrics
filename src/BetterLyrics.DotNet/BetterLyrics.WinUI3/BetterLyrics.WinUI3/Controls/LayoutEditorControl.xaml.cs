@@ -91,7 +91,10 @@ public sealed partial class LayoutEditorControl : UserControl
         _historyDebounceTimer.Tick += (s, e) =>
         {
             _historyDebounceTimer.Stop();
-            if (!_isRestoringHistory) RecordState();
+            if (!_isRestoringHistory)
+            {
+                RecordState();
+            }
         };
     }
 
@@ -220,7 +223,10 @@ public sealed partial class LayoutEditorControl : UserControl
 
     private void OnModelPropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
-        if (_isRestoringHistory || _isUpdatingUI) return;
+        if (_isRestoringHistory || _isUpdatingUI)
+        {
+            return;
+        }
 
         NotifyLimitsChanged();
         RequestRender();
@@ -231,7 +237,10 @@ public sealed partial class LayoutEditorControl : UserControl
 
     public void RequestRender()
     {
-        if (_isStartingDrag) return;
+        if (_isStartingDrag)
+        {
+            return;
+        }
 
         RenderPreviewGrid();
         UpdatePropertiesPanel();
@@ -273,7 +282,10 @@ public sealed partial class LayoutEditorControl : UserControl
 
     public void UpdateScaledLayout()
     {
-        if (LayoutProfile == null) return;
+        if (LayoutProfile == null)
+        {
+            return;
+        }
 
         ScaledRowSpacing = LayoutProfile.RowSpacing * CurrentZoom;
         ScaledColSpacing = LayoutProfile.ColumnSpacing * CurrentZoom;
@@ -332,7 +344,10 @@ public sealed partial class LayoutEditorControl : UserControl
 
     public void UpdateHeaders()
     {
-        if (LayoutProfile == null) return;
+        if (LayoutProfile == null)
+        {
+            return;
+        }
 
         var colDefs = LayoutProfile.ColumnDefinitions;
         ColumnHeaderItems.Clear();
@@ -543,7 +558,10 @@ public sealed partial class LayoutEditorControl : UserControl
 
     public void DeleteRowAt(int index)
     {
-        if (LayoutProfile.RowDefinitions.Count <= 1) return;
+        if (LayoutProfile.RowDefinitions.Count <= 1)
+        {
+            return;
+        }
 
         var toRemove = LayoutProfile.Placements.Where(p => p.Row == index && p.RowSpan == 1).ToList();
         foreach (var p in toRemove)
@@ -572,7 +590,10 @@ public sealed partial class LayoutEditorControl : UserControl
 
     public void DeleteColAt(int index)
     {
-        if (LayoutProfile.ColumnDefinitions.Count <= 1) return;
+        if (LayoutProfile.ColumnDefinitions.Count <= 1)
+        {
+            return;
+        }
 
         var toRemove = LayoutProfile.Placements.Where(p => p.Column == index && p.ColumnSpan == 1).ToList();
         foreach (var p in toRemove)
@@ -617,7 +638,10 @@ public sealed partial class LayoutEditorControl : UserControl
 
     private void RenderPreviewGrid()
     {
-        if (LayoutProfile == null) return;
+        if (LayoutProfile == null)
+        {
+            return;
+        }
 
         ClearDragVisuals();
 
@@ -691,7 +715,11 @@ public sealed partial class LayoutEditorControl : UserControl
 
     private void SyncColumnSize(int colIndex, double width)
     {
-        if (colIndex >= ColumnHeaderItems.Count) return;
+        if (colIndex >= ColumnHeaderItems.Count)
+        {
+            return;
+        }
+
         if (double.IsNormal(width) && Math.Abs(ColumnHeaderItems[colIndex].BaseSize - width) > 0.1)
         {
             ColumnHeaderItems[colIndex].BaseSize = width;
@@ -701,7 +729,11 @@ public sealed partial class LayoutEditorControl : UserControl
 
     private void SyncRowSize(int rowIndex, double height)
     {
-        if (rowIndex >= RowHeaderItems.Count) return;
+        if (rowIndex >= RowHeaderItems.Count)
+        {
+            return;
+        }
+
         if (double.IsNormal(height) && Math.Abs(RowHeaderItems[rowIndex].BaseSize - height) > 0.1)
         {
             RowHeaderItems[rowIndex].BaseSize = height;
@@ -711,7 +743,11 @@ public sealed partial class LayoutEditorControl : UserControl
 
     private void RequestDeferredScaleUpdate()
     {
-        if (_isScaleUpdatePending) return;
+        if (_isScaleUpdatePending)
+        {
+            return;
+        }
+
         _isScaleUpdatePending = true;
 
         DispatcherQueue.TryEnqueue(() =>
@@ -759,7 +795,11 @@ public sealed partial class LayoutEditorControl : UserControl
                 };
                 handle.PointerExited += (s, e) =>
                 {
-                    if (_hoveredHandle == direction) _hoveredHandle = "";
+                    if (_hoveredHandle == direction)
+                    {
+                        _hoveredHandle = "";
+                    }
+
                     UpdateCursor();
                 };
             }
@@ -774,7 +814,10 @@ public sealed partial class LayoutEditorControl : UserControl
 
     private void PropWidthTypeBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        if (SelectedPlacement == null || _isUpdatingUI) return;
+        if (SelectedPlacement == null || _isUpdatingUI)
+        {
+            return;
+        }
 
         if (PropWidthTypeBox.SelectedItem is ComboBoxItem item && item.Tag?.ToString() == "Auto")
         {
@@ -798,7 +841,10 @@ public sealed partial class LayoutEditorControl : UserControl
 
     private void PropHeightTypeBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        if (SelectedPlacement == null || _isUpdatingUI) return;
+        if (SelectedPlacement == null || _isUpdatingUI)
+        {
+            return;
+        }
 
         if (PropHeightTypeBox.SelectedItem is ComboBoxItem item && item.Tag?.ToString() == "Auto")
         {
@@ -874,7 +920,11 @@ public sealed partial class LayoutEditorControl : UserControl
 
     private void Handle_PointerMoved(object sender, PointerRoutedEventArgs e)
     {
-        if (!_isResizing || _resizeTarget == null || _dropPreviewGhost == null) return;
+        if (!_isResizing || _resizeTarget == null || _dropPreviewGhost == null)
+        {
+            return;
+        }
+
         var pointerPos = e.GetCurrentPoint(PreviewGrid).Position;
         var (hoverRow, hoverCol) = GetGridCellFromPoint(pointerPos);
 
@@ -899,7 +949,10 @@ public sealed partial class LayoutEditorControl : UserControl
 
     private void Handle_PointerReleased(object sender, PointerRoutedEventArgs e)
     {
-        if (!_isResizing) return;
+        if (!_isResizing)
+        {
+            return;
+        }
 
         var handle = sender as UIElement;
         handle?.ReleasePointerCapture(e.Pointer);
@@ -1225,7 +1278,11 @@ public sealed partial class LayoutEditorControl : UserControl
 
     private void PreviewScrollViewer_ViewChanged(object sender, ScrollViewerViewChangedEventArgs e)
     {
-        if (PreviewScrollViewer == null) return;
+        if (PreviewScrollViewer == null)
+        {
+            return;
+        }
+
         CurrentZoom = PreviewScrollViewer.ZoomFactor;
         if (ColHeadersItemsControl != null)
         {
@@ -1241,7 +1298,10 @@ public sealed partial class LayoutEditorControl : UserControl
 
     private void UpdateMinimap()
     {
-        if (PreviewGrid.ActualWidth == 0 || PreviewGrid.ActualHeight == 0) return;
+        if (PreviewGrid.ActualWidth == 0 || PreviewGrid.ActualHeight == 0)
+        {
+            return;
+        }
 
         double zoom = PreviewScrollViewer.ZoomFactor;
 
@@ -1254,7 +1314,10 @@ public sealed partial class LayoutEditorControl : UserControl
 
         MinimapContainer.Visibility = needsMinimap ? Visibility.Visible : Visibility.Collapsed;
 
-        if (!needsMinimap) return;
+        if (!needsMinimap)
+        {
+            return;
+        }
 
         MinimapCanvas.Width = PreviewGrid.ActualWidth;
         MinimapCanvas.Height = PreviewGrid.ActualHeight;
@@ -1284,7 +1347,10 @@ public sealed partial class LayoutEditorControl : UserControl
 
         var isInsideBox = pt.X >= boxLeft && pt.X <= boxRight && pt.Y >= boxTop && pt.Y <= boxBottom;
 
-        if (!isInsideBox) return;
+        if (!isInsideBox)
+        {
+            return;
+        }
 
         _isDraggingMinimap = true;
         _lastMinimapDragPos = pt;
@@ -1294,7 +1360,10 @@ public sealed partial class LayoutEditorControl : UserControl
 
     private void MinimapCanvas_PointerMoved(object sender, PointerRoutedEventArgs e)
     {
-        if (!_isDraggingMinimap) return;
+        if (!_isDraggingMinimap)
+        {
+            return;
+        }
 
         var pt = e.GetCurrentPoint(MinimapCanvas).Position;
 
@@ -1334,7 +1403,11 @@ public sealed partial class LayoutEditorControl : UserControl
 
     private void FitToScreen()
     {
-        if (PreviewBounds == null || PreviewGrid.Width <= 0 || PreviewGrid.Height <= 0) return;
+        if (PreviewBounds == null || PreviewGrid.Width <= 0 || PreviewGrid.Height <= 0)
+        {
+            return;
+        }
+
         var zoomX = Math.Max(10, PreviewScrollViewer.ActualWidth - 48) / PreviewGrid.Width;
         var zoomY = Math.Max(10, PreviewScrollViewer.ActualHeight - 48) / PreviewGrid.Height;
         var fitZoom = (float)Math.Min(zoomX, zoomY);
@@ -1344,12 +1417,30 @@ public sealed partial class LayoutEditorControl : UserControl
 
     private void UpdateCursor()
     {
-        if (_isPanning) ProtectedCursor = InputSystemCursor.Create(InputSystemCursorShape.SizeAll);
-        else if (_isHandToolActive) ProtectedCursor = InputSystemCursor.Create(InputSystemCursorShape.Hand);
-        else if (_isResizing) ProtectedCursor = GetResizeCursor(_resizeDirection);
-        else if (!string.IsNullOrEmpty(_hoveredHandle)) ProtectedCursor = GetResizeCursor(_hoveredHandle);
-        else if (_isHoveringAddBtn) ProtectedCursor = InputSystemCursor.Create(InputSystemCursorShape.Hand);
-        else ProtectedCursor = null;
+        if (_isPanning)
+        {
+            ProtectedCursor = InputSystemCursor.Create(InputSystemCursorShape.SizeAll);
+        }
+        else if (_isHandToolActive)
+        {
+            ProtectedCursor = InputSystemCursor.Create(InputSystemCursorShape.Hand);
+        }
+        else if (_isResizing)
+        {
+            ProtectedCursor = GetResizeCursor(_resizeDirection);
+        }
+        else if (!string.IsNullOrEmpty(_hoveredHandle))
+        {
+            ProtectedCursor = GetResizeCursor(_hoveredHandle);
+        }
+        else if (_isHoveringAddBtn)
+        {
+            ProtectedCursor = InputSystemCursor.Create(InputSystemCursorShape.Hand);
+        }
+        else
+        {
+            ProtectedCursor = null;
+        }
     }
 
     private InputSystemCursor GetResizeCursor(string direction)
@@ -1364,7 +1455,11 @@ public sealed partial class LayoutEditorControl : UserControl
 
     private void UpdatePreviewAspectRatio()
     {
-        if (PreviewBounds == null || PreviewBounds.Width <= 0 || PreviewBounds.Height <= 0) return;
+        if (PreviewBounds == null || PreviewBounds.Width <= 0 || PreviewBounds.Height <= 0)
+        {
+            return;
+        }
+
         PreviewGrid.Width = PreviewBounds.Width;
         PreviewGrid.Height = PreviewBounds.Height;
     }
@@ -1414,7 +1509,10 @@ public sealed partial class LayoutEditorControl : UserControl
         {
             var nb = grid.FindName("SizeInputBox") as NumberBox;
             var cb = grid.FindName("SizeTypeBox") as ComboBox;
-            if (nb == null || cb == null) return;
+            if (nb == null || cb == null)
+            {
+                return;
+            }
 
             var def = model.Definition ?? "1*";
 
@@ -1497,7 +1595,10 @@ public sealed partial class LayoutEditorControl : UserControl
 
     private void ApplyRowDefinition(int index, string newDef)
     {
-        if (LayoutProfile == null || index < 0 || index >= LayoutProfile.RowDefinitions.Count) return;
+        if (LayoutProfile == null || index < 0 || index >= LayoutProfile.RowDefinitions.Count)
+        {
+            return;
+        }
 
         if (LayoutProfile.RowDefinitions[index] != newDef)
         {
@@ -1509,7 +1610,10 @@ public sealed partial class LayoutEditorControl : UserControl
 
     private void ApplyColDefinition(int index, string newDef)
     {
-        if (LayoutProfile == null || index < 0 || index >= LayoutProfile.ColumnDefinitions.Count) return;
+        if (LayoutProfile == null || index < 0 || index >= LayoutProfile.ColumnDefinitions.Count)
+        {
+            return;
+        }
 
         if (LayoutProfile.ColumnDefinitions[index] != newDef)
         {
@@ -1521,7 +1625,10 @@ public sealed partial class LayoutEditorControl : UserControl
 
     private void UserControl_PreviewKeyDown(object sender, KeyRoutedEventArgs e)
     {
-        if (IsInputControlFocused()) return;
+        if (IsInputControlFocused())
+        {
+            return;
+        }
 
         var ctrlState = InputKeyboardSource.GetKeyStateForCurrentThread(VirtualKey.Control);
         var isCtrlDown = (ctrlState & CoreVirtualKeyStates.Down) == CoreVirtualKeyStates.Down;
@@ -1637,7 +1744,10 @@ public sealed partial class LayoutEditorControl : UserControl
     private void HandleDirectionalKeys(VirtualKey key, bool isShiftDown)
     {
         var p = SelectedPlacement;
-        if (p == null || LayoutProfile == null) return;
+        if (p == null || LayoutProfile == null)
+        {
+            return;
+        }
 
         var maxRow = LayoutProfile.RowDefinitions.Count - 1;
         var maxCol = LayoutProfile.ColumnDefinitions.Count - 1;
@@ -1649,17 +1759,41 @@ public sealed partial class LayoutEditorControl : UserControl
 
         if (isShiftDown)
         {
-            if (isLeft) p.ColumnSpan = Math.Max(1, p.ColumnSpan - 1);
-            else if (isRight) p.ColumnSpan = Math.Min(maxCol - p.Column + 1, p.ColumnSpan + 1);
-            else if (isUp) p.RowSpan = Math.Max(1, p.RowSpan - 1);
-            else if (isDown) p.RowSpan = Math.Min(maxRow - p.Row + 1, p.RowSpan + 1);
+            if (isLeft)
+            {
+                p.ColumnSpan = Math.Max(1, p.ColumnSpan - 1);
+            }
+            else if (isRight)
+            {
+                p.ColumnSpan = Math.Min(maxCol - p.Column + 1, p.ColumnSpan + 1);
+            }
+            else if (isUp)
+            {
+                p.RowSpan = Math.Max(1, p.RowSpan - 1);
+            }
+            else if (isDown)
+            {
+                p.RowSpan = Math.Min(maxRow - p.Row + 1, p.RowSpan + 1);
+            }
         }
         else
         {
-            if (isLeft) p.Column = Math.Max(0, p.Column - 1);
-            else if (isRight) p.Column = Math.Min(maxCol - p.ColumnSpan + 1, p.Column + 1);
-            else if (isUp) p.Row = Math.Max(0, p.Row - 1);
-            else if (isDown) p.Row = Math.Min(maxRow - p.RowSpan + 1, p.Row + 1);
+            if (isLeft)
+            {
+                p.Column = Math.Max(0, p.Column - 1);
+            }
+            else if (isRight)
+            {
+                p.Column = Math.Min(maxCol - p.ColumnSpan + 1, p.Column + 1);
+            }
+            else if (isUp)
+            {
+                p.Row = Math.Max(0, p.Row - 1);
+            }
+            else if (isDown)
+            {
+                p.Row = Math.Min(maxRow - p.RowSpan + 1, p.Row + 1);
+            }
         }
 
         RequestRender();
@@ -1668,7 +1802,10 @@ public sealed partial class LayoutEditorControl : UserControl
     private void CycleSelection(bool isReverse)
     {
         var placements = LayoutProfile.Placements;
-        if (placements.Count == 0) return;
+        if (placements.Count == 0)
+        {
+            return;
+        }
 
         if (SelectedPlacement == null)
         {
@@ -1701,7 +1838,10 @@ public sealed partial class LayoutEditorControl : UserControl
 
     private void FocusOnSelectedComponent()
     {
-        if (SelectedPlacement == null) return;
+        if (SelectedPlacement == null)
+        {
+            return;
+        }
 
         CanvasItemControl? targetVisual = null;
         foreach (var child in PreviewGrid.Children)
@@ -1713,7 +1853,10 @@ public sealed partial class LayoutEditorControl : UserControl
             }
         }
 
-        if (targetVisual == null) return;
+        if (targetVisual == null)
+        {
+            return;
+        }
 
         targetVisual.UpdateLayout();
 
@@ -1747,7 +1890,10 @@ public sealed partial class LayoutEditorControl : UserControl
 
     private void PerformUndo()
     {
-        if (!_historyManager.CanUndo) return;
+        if (!_historyManager.CanUndo)
+        {
+            return;
+        }
 
         var previousState = _historyManager.Undo();
         RestoreState(previousState);
@@ -1755,7 +1901,10 @@ public sealed partial class LayoutEditorControl : UserControl
 
     private void PerformRedo()
     {
-        if (!_historyManager.CanRedo) return;
+        if (!_historyManager.CanRedo)
+        {
+            return;
+        }
 
         var nextState = _historyManager.Redo();
         RestoreState(nextState);
@@ -1763,7 +1912,10 @@ public sealed partial class LayoutEditorControl : UserControl
 
     private void RestoreState(LayoutProfile? restoredProfile)
     {
-        if (restoredProfile == null) return;
+        if (restoredProfile == null)
+        {
+            return;
+        }
 
         _isRestoringHistory = true;
 

@@ -50,7 +50,10 @@ public sealed partial class LyricsWindowSwitchControl : BaseUserControl
         var lyricsWindowSwitchWindow = _windowManagerProvider.GetWindow<LyricsWindowSwitchWindow>();
         lyricsWindowSwitchWindow?.ViewModel.RootGridOpacity = 0;
         await Task.Delay(300);
-        if (lyricsWindowSwitchWindow != null) _windowManagerProvider.HideWindow(lyricsWindowSwitchWindow);
+        if (lyricsWindowSwitchWindow != null)
+        {
+            _windowManagerProvider.HideWindow(lyricsWindowSwitchWindow);
+        }
     }
 
     private void ShadowRect_Loaded(object sender, RoutedEventArgs e)
@@ -118,7 +121,9 @@ public sealed partial class LyricsWindowSwitchControl : BaseUserControl
             {
                 var openedWindows = _windowManagerProvider.GetWindows<NowPlayingWindow>();
                 foreach (var item in System.Linq.Enumerable.Where(openedWindows, x => x.LyricsWindowStatus != status))
+                {
                     _windowManagerProvider.CloseWindow(item);
+                }
 
                 _windowManagerProvider.OpenOrShowWindow<NowPlayingWindow>(status);
             }

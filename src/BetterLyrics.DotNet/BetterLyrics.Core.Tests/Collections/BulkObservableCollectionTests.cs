@@ -1,5 +1,5 @@
-using System.Collections.Specialized;
 using BetterLyrics.Core.Collections;
+using System.Collections.Specialized;
 
 namespace BetterLyrics.Core.Tests.Collections;
 

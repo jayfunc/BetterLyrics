@@ -23,7 +23,10 @@ public static class ConfirmDialogHelper
 
     public static async Task<bool> ShowConfirmAsync(XamlRoot? xamlRoot, string title, string content)
     {
-        if (xamlRoot == null) return false;
+        if (xamlRoot == null)
+        {
+            return false;
+        }
 
         var localizationService = Ioc.Default.GetRequiredService<ILocalizationService>();
 

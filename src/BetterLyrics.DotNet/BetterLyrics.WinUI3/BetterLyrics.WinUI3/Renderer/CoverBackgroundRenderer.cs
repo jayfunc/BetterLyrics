@@ -80,7 +80,10 @@ public partial class CoverBackgroundRenderer : EffectRendererBase, IDisposable
 
     public void SetCoverBitmap(CanvasBitmap? newBitmap)
     {
-        if (_currentBitmap == newBitmap) return;
+        if (_currentBitmap == newBitmap)
+        {
+            return;
+        }
 
         _previousBitmap?.Dispose();
         _previousTargetCache?.Dispose();
@@ -114,7 +117,10 @@ public partial class CoverBackgroundRenderer : EffectRendererBase, IDisposable
     public void Update(ICanvasAnimatedControl control, TimeSpan deltaTime, float bassEnergy, int breathingIntensity,
         bool is3DEnabled)
     {
-        if (!IsEnabled) return;
+        if (!IsEnabled)
+        {
+            return;
+        }
 
         UpdateBreathing(bassEnergy, breathingIntensity);
 
@@ -149,7 +155,10 @@ public partial class CoverBackgroundRenderer : EffectRendererBase, IDisposable
 
     public void Draw(ICanvasAnimatedControl control, CanvasDrawingSession ds, bool isBreathingEffectEnabled)
     {
-        if (!IsEnabled || Opacity <= 0) return;
+        if (!IsEnabled || Opacity <= 0)
+        {
+            return;
+        }
 
         if (_lastScreenSize != control.Size)
         {
@@ -251,14 +260,20 @@ public partial class CoverBackgroundRenderer : EffectRendererBase, IDisposable
                 }
             }
 
-            if (sourceBitmap == _currentBitmap) _needsCacheUpdate = false;
+            if (sourceBitmap == _currentBitmap)
+            {
+                _needsCacheUpdate = false;
+            }
         }
     }
 
     private static void DrawCachedLayer(CanvasDrawingSession ds, CanvasRenderTarget? cachedTexture,
         Vector2 screenCenter, float rotationRadians, float alpha)
     {
-        if (cachedTexture == null) return;
+        if (cachedTexture == null)
+        {
+            return;
+        }
 
         var textureCenter = new Vector2((float)cachedTexture.Size.Width / 2f, (float)cachedTexture.Size.Height / 2f);
 

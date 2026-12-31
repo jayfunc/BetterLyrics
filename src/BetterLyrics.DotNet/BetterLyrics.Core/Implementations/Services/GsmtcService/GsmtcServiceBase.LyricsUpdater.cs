@@ -7,7 +7,6 @@ using BetterLyrics.Core.Models.Entities;
 using BetterLyrics.Core.Models.Lyrics;
 using BetterLyrics.Sdk.Interfaces.Plugins;
 using CommunityToolkit.Mvvm.ComponentModel;
-using CommunityToolkit.Mvvm.Messaging;
 using Microsoft.Extensions.Logging;
 using LyricsContentParser = BetterLyrics.Core.Helpers.Lyrics.ContentParser.LyricsContentParser;
 
@@ -57,7 +56,10 @@ public abstract partial class GsmtcServiceBase : IGsmtcService
             token.ThrowIfCancellationRequested();
 
             // 解析期间歌曲或歌词源已经变化，本次结果作废
-            if (!ReferenceEquals(CurrentLyricsSearchResult, searchResult)) return;
+            if (!ReferenceEquals(CurrentLyricsSearchResult, searchResult))
+            {
+                return;
+            }
 
             _isPresentationUpdate = true;
             try
@@ -76,7 +78,9 @@ public abstract partial class GsmtcServiceBase : IGsmtcService
     {
         // Only plugins that rewrite the rendered lyrics change the current song's text.
         if (message.PluginInfo.Plugin is not (ILyricsPostProcessor or ILyricsTranslator or ILyricsTransliterator))
+        {
             return;
+        }
 
         UpdateLyricsPresentation();
     }
@@ -110,7 +114,10 @@ public abstract partial class GsmtcServiceBase : IGsmtcService
                         "Lyrics search attempt {Attempt}/{MaxRetries} failed for {Title} - {Artist}.",
                         attempt, maxRetries, CurrentSongInfo.Title, CurrentSongInfo.Artist);
 
-                    if (attempt == maxRetries) break;
+                    if (attempt == maxRetries)
+                    {
+                        break;
+                    }
 
                     await Task.Delay((attempt * 2 - 1) * 1000, token);
                 }

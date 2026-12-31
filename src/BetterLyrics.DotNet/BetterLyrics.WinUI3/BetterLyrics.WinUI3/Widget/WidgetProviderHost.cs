@@ -50,7 +50,10 @@ internal static class WidgetProviderHost
         providerThread.Start();
         providerThread.Join();
 
-        if (loggingInitialized) AppLogging.Shutdown();
+        if (loggingInitialized)
+        {
+            AppLogging.Shutdown();
+        }
 
         return exitCode;
     }

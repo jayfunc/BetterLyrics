@@ -23,19 +23,30 @@ public static class FontHelper
 
     public static async Task<List<ExtendedFontFamily>> GetSystemFontFamiliesAsync()
     {
-        if (_fontCache != null) return _fontCache;
+        if (_fontCache != null)
+        {
+            return _fontCache;
+        }
 
         await _cacheLock.WaitAsync();
         try
         {
-            if (_fontCache != null) return _fontCache;
+            if (_fontCache != null)
+            {
+                return _fontCache;
+            }
 
             var (EnglishNames, LocalNames) = await GetRawDataOnUIThreadAsync();
 
-            if (EnglishNames == null || LocalNames == null || EnglishNames.Length == 0) return [];
+            if (EnglishNames == null || LocalNames == null || EnglishNames.Length == 0)
+            {
+                return [];
+            }
 
             if (EnglishNames.Length != LocalNames.Length)
+            {
                 Debug.WriteLine("Warning: Font list lengths differ between Locales!");
+            }
 
             _fontCache = await Task.Run(() =>
             {

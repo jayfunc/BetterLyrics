@@ -1,6 +1,5 @@
 using BetterLyrics.Core.Enums;
 using BetterLyrics.Core.Extensions;
-using BetterLyrics.Core.Helpers;
 
 namespace BetterLyrics.Core.Tests.Extensions;
 

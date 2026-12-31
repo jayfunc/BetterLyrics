@@ -74,7 +74,10 @@ public sealed partial class WindowSettingsControl : BaseUserControl
 
     private static void OnLyricsWindowStatusChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
-        if (d is not WindowSettingsControl control) return;
+        if (d is not WindowSettingsControl control)
+        {
+            return;
+        }
 
         control.ViewModel.SetLyricsWindowStatus(control.LyricsWindowStatus);
     }
@@ -89,14 +92,32 @@ public sealed partial class WindowSettingsControl : BaseUserControl
         // Only persist an explicit pick. The current binding may be a monitor that is no
         // longer present, in which case SelectedValue clears to null and must not erase it.
         var status = LyricsWindowStatus;
-        if (status is null) return;
-        if (sender is not ComboBox { SelectedValue: string gdiDeviceName }) return;
-        if (string.IsNullOrEmpty(gdiDeviceName)) return;
-        if (string.Equals(gdiDeviceName, status.MonitorDeviceName, StringComparison.OrdinalIgnoreCase)) return;
+        if (status is null)
+        {
+            return;
+        }
+
+        if (sender is not ComboBox { SelectedValue: string gdiDeviceName })
+        {
+            return;
+        }
+
+        if (string.IsNullOrEmpty(gdiDeviceName))
+        {
+            return;
+        }
+
+        if (string.Equals(gdiDeviceName, status.MonitorDeviceName, StringComparison.OrdinalIgnoreCase))
+        {
+            return;
+        }
 
         var option = ViewModel.Monitors.FirstOrDefault(m =>
             string.Equals(m.GdiDeviceName, gdiDeviceName, StringComparison.OrdinalIgnoreCase));
-        if (option is null) return;
+        if (option is null)
+        {
+            return;
+        }
 
         // Reuse the same move logic as the "move to monitor" menu so every mode lands on the
         // chosen monitor with the correct geometry and the binding is persisted.
@@ -114,17 +135,30 @@ public sealed partial class WindowSettingsControl : BaseUserControl
 
     private void NdiOutputToggle_Toggled(object sender, RoutedEventArgs e)
     {
-        if (_isRevertingNdiToggle) return;
-        if (sender is not ToggleSwitch { IsOn: true }) return;
+        if (_isRevertingNdiToggle)
+        {
+            return;
+        }
+
+        if (sender is not ToggleSwitch { IsOn: true })
+        {
+            return;
+        }
 
         var ndiProvider = Ioc.Default.GetRequiredService<INdiOutputProvider>();
-        if (ndiProvider.IsRuntimeAvailable) return;
+        if (ndiProvider.IsRuntimeAvailable)
+        {
+            return;
+        }
 
         _isRevertingNdiToggle = true;
         try
         {
             if (LyricsWindowStatus is not null)
+            {
                 LyricsWindowStatus.IsNdiOutputEnabled = false;
+            }
+
             ((ToggleSwitch)sender).IsOn = false;
         }
         finally
@@ -140,7 +174,10 @@ public sealed partial class WindowSettingsControl : BaseUserControl
 
     private void CopyWallpaperName_Click(object sender, RoutedEventArgs e)
     {
-        if (sender is not FrameworkElement { Tag: string name }) return;
+        if (sender is not FrameworkElement { Tag: string name })
+        {
+            return;
+        }
 
         CopyToClipboard(name);
     }
@@ -150,7 +187,10 @@ public sealed partial class WindowSettingsControl : BaseUserControl
 
     private void CopyToClipboard(string? text)
     {
-        if (string.IsNullOrWhiteSpace(text)) return;
+        if (string.IsNullOrWhiteSpace(text))
+        {
+            return;
+        }
 
         var dataPackage = new DataPackage
         {

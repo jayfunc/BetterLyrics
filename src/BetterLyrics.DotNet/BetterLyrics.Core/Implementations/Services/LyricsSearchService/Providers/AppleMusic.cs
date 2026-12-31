@@ -86,7 +86,10 @@ public class AppleMusic
                 .ToList();
         }
 
-        if (jsUrls.Count == 0) throw new Exception("Failed to find index*.js");
+        if (jsUrls.Count == 0)
+        {
+            throw new Exception("Failed to find index*.js");
+        }
 
         foreach (var jsUrl in jsUrls)
         {
@@ -116,8 +119,16 @@ public class AppleMusic
     private static string NormalizeAppleMusicAssetUrl(string url)
     {
         url = (url ?? string.Empty).Trim();
-        if (url.StartsWith("https://", StringComparison.OrdinalIgnoreCase)) return url;
-        if (url.StartsWith("/", StringComparison.Ordinal)) return "https://music.apple.com" + url;
+        if (url.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
+        {
+            return url;
+        }
+
+        if (url.StartsWith("/", StringComparison.Ordinal))
+        {
+            return "https://music.apple.com" + url;
+        }
+
         return "https://music.apple.com/" + url;
     }
 
@@ -126,7 +137,10 @@ public class AppleMusic
         try
         {
             var parts = token.Split('.');
-            if (parts.Length < 2) return -1;
+            if (parts.Length < 2)
+            {
+                return -1;
+            }
 
             var headerJson = Encoding.UTF8.GetString(Convert.FromBase64String(NormalizeBase64(parts[0])));
             var payloadJson = Encoding.UTF8.GetString(Convert.FromBase64String(NormalizeBase64(parts[1])));
@@ -136,15 +150,28 @@ public class AppleMusic
 
             var exp = payloadDoc.RootElement.TryGetProperty("exp", out var expEl) ? expEl.GetInt64() : (long?)null;
             if (!exp.HasValue || DateTimeOffset.UtcNow >= DateTimeOffset.FromUnixTimeSeconds(exp.Value).AddMinutes(-1))
+            {
                 return -1;
+            }
 
             var score = 0;
             var kid = headerDoc.RootElement.TryGetProperty("kid", out var kidEl) ? kidEl.GetString() : string.Empty;
             var issuer = payloadDoc.RootElement.TryGetProperty("iss", out var issEl) ? issEl.GetString() : string.Empty;
 
-            if (string.Equals(kid, "WebPlayKid", StringComparison.OrdinalIgnoreCase)) score += 100;
-            if (string.Equals(issuer, "AMPWebPlay", StringComparison.OrdinalIgnoreCase)) score += 100;
-            if (payloadDoc.RootElement.TryGetProperty("root_https_origin", out _)) score += 10;
+            if (string.Equals(kid, "WebPlayKid", StringComparison.OrdinalIgnoreCase))
+            {
+                score += 100;
+            }
+
+            if (string.Equals(issuer, "AMPWebPlay", StringComparison.OrdinalIgnoreCase))
+            {
+                score += 100;
+            }
+
+            if (payloadDoc.RootElement.TryGetProperty("root_https_origin", out _))
+            {
+                score += 10;
+            }
 
             return score;
         }
@@ -183,11 +210,17 @@ public class AppleMusic
         var resp = await _client.GetStringAsync(url, token);
         var json = JsonSerializer.Deserialize(resp, SourceGenerationContext.Default.JsonElement);
         var data = json.GetProperty("data");
-        if (data.GetArrayLength() == 0) return string.Empty;
+        if (data.GetArrayLength() == 0)
+        {
+            return string.Empty;
+        }
+
         var song = data[0];
 
         if (!song.TryGetProperty("relationships", out var relationships))
+        {
             return string.Empty;
+        }
 
         if (relationships.TryGetProperty("syllable-lyrics", out var syllableLyrics) &&
             syllableLyrics.GetProperty("data").GetArrayLength() > 0)
@@ -197,7 +230,10 @@ public class AppleMusic
                 attributes.TryGetProperty("ttml", out var ttml))
             {
                 var raw = ttml.GetString();
-                if (raw != null && raw.Contains("begin=") && raw.Contains("end=")) return raw;
+                if (raw != null && raw.Contains("begin=") && raw.Contains("end="))
+                {
+                    return raw;
+                }
             }
         }
 
@@ -244,7 +280,10 @@ public class AppleMusic
             lyricsSearchResult.Reference = $"https://music.apple.com/song/{id}";
             lyricsSearchResult.MatchPercentage = MetadataComparer.CalculateScore(songInfo, lyricsSearchResult);
 
-            if (id != null) lyricsSearchResult.Raw = await GetLyricsAsync(id, token);
+            if (id != null)
+            {
+                lyricsSearchResult.Raw = await GetLyricsAsync(id, token);
+            }
 
             _logger.LogDebug("Apple Music returned lyrics for {Title} - {Artist} (match {MatchPercentage}%).",
                 lyricsSearchResult.Title, lyricsSearchResult.Artist, lyricsSearchResult.MatchPercentage);

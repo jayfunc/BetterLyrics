@@ -12,10 +12,16 @@ public class LyricsLine : BaseLyrics
         {
             var syllable =
                 PrimarySyllables.FirstOrDefault(x => x.StartIndex <= charStartIndex && charStartIndex <= x.EndIndex);
-            if (syllable == null) continue;
+            if (syllable == null)
+            {
+                continue;
+            }
 
             var avgCharDuration = syllable.DurationMs / syllable.Length;
-            if (avgCharDuration == 0) continue;
+            if (avgCharDuration == 0)
+            {
+                continue;
+            }
 
             var charStartMs = syllable.StartMs + (charStartIndex - syllable.StartIndex) * avgCharDuration;
             var charEndMs = charStartMs + avgCharDuration;

@@ -61,7 +61,11 @@ public sealed class LyricsWindowVisibilityService : ILyricsWindowVisibilityServi
 
     public void Initialize()
     {
-        if (_initialized) return;
+        if (_initialized)
+        {
+            return;
+        }
+
         _initialized = true;
 
         _appUIThreadProvider.Execute(() => ReevaluateAll(allowCreate: true));
@@ -69,21 +73,30 @@ public sealed class LyricsWindowVisibilityService : ILyricsWindowVisibilityServi
 
     public void NotifyBindingChanged(LyricsWindowStatus status)
     {
-        if (!_initialized) return;
+        if (!_initialized)
+        {
+            return;
+        }
 
         _appUIThreadProvider.Execute(() => Reevaluate(status, allowCreate: true));
     }
 
     public void NotifyWallpaperChanged()
     {
-        if (!_initialized) return;
+        if (!_initialized)
+        {
+            return;
+        }
 
         _appUIThreadProvider.Execute(() => ReevaluateAll(allowCreate: true));
     }
 
     public void NotifyWindowLoaded(LyricsWindowStatus status)
     {
-        if (!_initialized) return;
+        if (!_initialized)
+        {
+            return;
+        }
 
         _appUIThreadProvider.Execute(() => Reevaluate(status, allowCreate: false));
     }
@@ -100,11 +113,18 @@ public sealed class LyricsWindowVisibilityService : ILyricsWindowVisibilityServi
 
     public void Receive(LyricsWindowAutoHideConfigChangedMessage message)
     {
-        if (!_initialized) return;
+        if (!_initialized)
+        {
+            return;
+        }
 
         _appUIThreadProvider.Execute(() =>
         {
-            if (!IsManaged(message.Sender)) return;
+            if (!IsManaged(message.Sender))
+            {
+                return;
+            }
+
             Schedule(message.Sender, 0, allowCreate: false);
         });
     }
@@ -116,7 +136,10 @@ public sealed class LyricsWindowVisibilityService : ILyricsWindowVisibilityServi
 
     private void OnMonitorsChanged(object? sender, EventArgs e)
     {
-        if (!_initialized) return;
+        if (!_initialized)
+        {
+            return;
+        }
 
         // Give Windows a moment to settle the new display topology before
         // deciding whether a target monitor is available again.
@@ -125,7 +148,10 @@ public sealed class LyricsWindowVisibilityService : ILyricsWindowVisibilityServi
 
     private void ScheduleAll(int delayMilliseconds, bool allowCreate)
     {
-        if (!_initialized) return;
+        if (!_initialized)
+        {
+            return;
+        }
 
         _appUIThreadProvider.Execute(() =>
         {
@@ -138,7 +164,10 @@ public sealed class LyricsWindowVisibilityService : ILyricsWindowVisibilityServi
 
     private void ScheduleAll(Func<LyricsWindowStatus, int> delaySelector, bool allowCreate)
     {
-        if (!_initialized) return;
+        if (!_initialized)
+        {
+            return;
+        }
 
         _appUIThreadProvider.Execute(() =>
         {
@@ -151,7 +180,10 @@ public sealed class LyricsWindowVisibilityService : ILyricsWindowVisibilityServi
 
     private void Schedule(LyricsWindowStatus status, int delayMilliseconds, bool allowCreate)
     {
-        if (!IsManaged(status)) return;
+        if (!IsManaged(status))
+        {
+            return;
+        }
 
         if (!_debouncers.TryGetValue(status, out var debouncer))
         {
@@ -174,7 +206,10 @@ public sealed class LyricsWindowVisibilityService : ILyricsWindowVisibilityServi
 
     private void Reevaluate(LyricsWindowStatus status, bool allowCreate)
     {
-        if (!IsManaged(status)) return;
+        if (!IsManaged(status))
+        {
+            return;
+        }
 
         var window = _windowManagerProvider.GetNowPlayingWindow(status) as NowPlayingWindow;
 
@@ -192,7 +227,10 @@ public sealed class LyricsWindowVisibilityService : ILyricsWindowVisibilityServi
 
             if (window == null)
             {
-                if (!allowCreate || !canCreate) return;
+                if (!allowCreate || !canCreate)
+                {
+                    return;
+                }
 
                 var createdWindow = _windowManagerProvider.OpenOrShowWindow<NowPlayingWindow>(status);
                 if (!LyricsWindowVisibilityPolicy.ShouldShow(reasons))
@@ -210,7 +248,10 @@ public sealed class LyricsWindowVisibilityService : ILyricsWindowVisibilityServi
         }
         else
         {
-            if (window == null) return;
+            if (window == null)
+            {
+                return;
+            }
 
             status.HideReasons = reasons;
             window.HideFromVisibilityPolicy(reasons);

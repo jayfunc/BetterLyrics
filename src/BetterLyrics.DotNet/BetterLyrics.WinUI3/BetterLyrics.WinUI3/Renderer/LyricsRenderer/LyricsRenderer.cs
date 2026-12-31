@@ -62,9 +62,16 @@ public partial class LyricsRenderer : EffectRendererBase, IDisposable
 
     public void Draw(ICanvasAnimatedControl control, CanvasDrawingSession ds, float hdrHighlightGain = 1)
     {
-        if (LyricsOpacity == 0) return;
+        if (LyricsOpacity == 0)
+        {
+            return;
+        }
 
-        if (LyricsWindowStatus == null) return;
+        if (LyricsWindowStatus == null)
+        {
+            return;
+        }
+
         if (LyricsWindowStatus.LyricsEffectSettings.Is3DLyricsEnabled)
         {
             using var layer = new CanvasCommandList(control);
@@ -84,21 +91,32 @@ public partial class LyricsRenderer : EffectRendererBase, IDisposable
     private void DrawLyricsWithEdgeFadeHandled(ICanvasAnimatedControl control, CanvasDrawingSession ds,
         float hdrHighlightGain)
     {
-        if (LyricsWindowStatus == null) return;
+        if (LyricsWindowStatus == null)
+        {
+            return;
+        }
+
         if (_edgeFadeMaskRenderer.Brush != null &&
             (!LyricsWindowStatus.LyricsStyleSettings.AutoWrap ||
              LyricsWindowStatus.LyricsEffectSettings.IsLyricsEdgeFeatheringEffectEnabled))
+        {
             using (ds.CreateLayer(_edgeFadeMaskRenderer.Brush))
             {
                 DrawLyrics(control, ds, hdrHighlightGain);
             }
+        }
         else
+        {
             DrawLyrics(control, ds, hdrHighlightGain);
+        }
     }
 
     private void DrawLyrics(ICanvasAnimatedControl control, CanvasDrawingSession ds, float hdrHighlightGain)
     {
-        if (RenderLyricsLines == null || LyricsWindowStatus == null) return;
+        if (RenderLyricsLines == null || LyricsWindowStatus == null)
+        {
+            return;
+        }
 
         var effectSettings = LyricsWindowStatus.LyricsEffectSettings;
         var styleSettings = LyricsWindowStatus.LyricsStyleSettings;
@@ -147,12 +165,23 @@ public partial class LyricsRenderer : EffectRendererBase, IDisposable
         // 开始渲染循环
         for (var i = StartVisibleLineIndex; i <= EndVisibleLineIndex; i++)
         {
-            if (i < 0 || i >= RenderLyricsLines.Count) continue;
+            if (i < 0 || i >= RenderLyricsLines.Count)
+            {
+                continue;
+            }
+
             var line = RenderLyricsLines[i];
 
             // 空行只用于占位无歌词间隙，由呼吸圆点代替绘制
-            if (line == null || line.IsGapLine) continue;
-            if (line.PrimaryTextLayout == null || line.PrimaryTextLayout.LayoutBounds.Width <= 0) continue;
+            if (line == null || line.IsGapLine)
+            {
+                continue;
+            }
+
+            if (line.PrimaryTextLayout == null || line.PrimaryTextLayout.LayoutBounds.Width <= 0)
+            {
+                continue;
+            }
 
             var isPlaying = line.GetIsPlaying(CurrentProgressMs);
 
@@ -166,9 +195,13 @@ public partial class LyricsRenderer : EffectRendererBase, IDisposable
             var currentYOffset = baseScrollY;
 
             if (isVertical)
+            {
                 currentXOffset += line.OffsetTransition.Value;
+            }
             else
+            {
                 currentYOffset += line.OffsetTransition.Value;
+            }
 
             // 呼吸效果按每行的权重应用：行开始 / 结束播放时权重平滑过渡，避免缩放突然跳变
             ApplyBreathingTransform(ds, line.CenterPosition, isBreathingEnabled, line.BreathingWeightTransition.Value);
@@ -203,10 +236,17 @@ public partial class LyricsRenderer : EffectRendererBase, IDisposable
             ds.Transform *= Matrix3x2.CreateTranslation((float)currentXOffset, (float)currentYOffset);
 
             line.EnsureCaches(control, styleSettings.LyricsFontStrokeWidth);
-            if (line.CachedStroke == null || line.CachedFill == null) continue;
+            if (line.CachedStroke == null || line.CachedFill == null)
+            {
+                continue;
+            }
+
             if (line.UnplayedFillTint == null || line.UnplayedStrokeTint == null ||
                 line.UnplayedComposite == null || line.PlayedFillTint == null ||
-                line.PlayedStrokeTint == null || line.PlayedComposite == null) continue;
+                line.PlayedStrokeTint == null || line.PlayedComposite == null)
+            {
+                continue;
+            }
 
             line.UnplayedFillTint.Color = ColorExtensions.FromAppColor(line.UnplayedFillColorTransition.Value);
             line.UnplayedStrokeTint.Color = ColorExtensions.FromAppColor(line.UnplayedStrokeColorTransition.Value);
@@ -262,12 +302,26 @@ public partial class LyricsRenderer : EffectRendererBase, IDisposable
     private void DrawGapIndicator(CanvasDrawingSession ds, bool isVertical, double baseScrollX, double baseScrollY,
         LyricsStyleSettings styleSettings)
     {
-        if (GapIndicator is not { } indicator) return;
-        if (LyricsWindowStatus == null || RenderLyricsLines == null) return;
-        if (indicator.ReferenceLineIndex < 0 || indicator.ReferenceLineIndex >= RenderLyricsLines.Count) return;
+        if (GapIndicator is not { } indicator)
+        {
+            return;
+        }
+
+        if (LyricsWindowStatus == null || RenderLyricsLines == null)
+        {
+            return;
+        }
+
+        if (indicator.ReferenceLineIndex < 0 || indicator.ReferenceLineIndex >= RenderLyricsLines.Count)
+        {
+            return;
+        }
 
         var referenceLine = RenderLyricsLines[indicator.ReferenceLineIndex];
-        if (referenceLine == null) return;
+        if (referenceLine == null)
+        {
+            return;
+        }
 
         // 行绘制可能因为缓存缺失提前 continue 而残留变换
         ds.Transform = Matrix3x2.Identity;
@@ -280,9 +334,11 @@ public partial class LyricsRenderer : EffectRendererBase, IDisposable
             : styleSettings.LyricsAlignmentType;
 
         if (alignment == TextAlignmentType.LeftRight)
+        {
             alignment = indicator.ReferenceLineIndex % 2 == 0
                 ? TextAlignmentType.Left
                 : TextAlignmentType.Right;
+        }
 
         // 竖排时圆点上下堆叠，因此宽高相同
         var groupSize = GapIndicatorRenderer.MeasureWidth(indicator.LineHeight);
@@ -322,7 +378,11 @@ public partial class LyricsRenderer : EffectRendererBase, IDisposable
 
     private void UpdateLyricsParallaxMatrix()
     {
-        if (LyricsWindowStatus == null) return;
+        if (LyricsWindowStatus == null)
+        {
+            return;
+        }
+
         var lyricsStyle = LyricsWindowStatus.LyricsStyleSettings;
         var lyricsEffect = LyricsWindowStatus.LyricsEffectSettings;
 
@@ -352,7 +412,10 @@ public partial class LyricsRenderer : EffectRendererBase, IDisposable
 
     private void UpdateEdgeFadeMask(ICanvasAnimatedControl sender)
     {
-        if (LyricsWindowStatus == null) return;
+        if (LyricsWindowStatus == null)
+        {
+            return;
+        }
 
         var isVertical = LyricsWindowStatus.LyricsStyleSettings.LyricsLayoutOrientation ==
                          LyricsLayoutOrientation.Vertical;
@@ -362,11 +425,15 @@ public partial class LyricsRenderer : EffectRendererBase, IDisposable
             LyricsWindowStatus.LyricsEffectSettings.IsLyricsEdgeFeatheringEffectEnabled ? 16 : 0;
 
         if (isVertical)
+        {
             _edgeFadeMaskRenderer.Update(sender, new Rect(LyricsX, LyricsY - 16, LyricsWidth, LyricsHeight + 32),
                 lyricsEdgeFadeWidth, autoWrapFadeWidth, lyricsEdgeFadeWidth, autoWrapFadeWidth);
+        }
         else
+        {
             _edgeFadeMaskRenderer.Update(sender, new Rect(LyricsX - 16, LyricsY, LyricsWidth + 32, LyricsHeight),
                 autoWrapFadeWidth, lyricsEdgeFadeWidth, autoWrapFadeWidth, lyricsEdgeFadeWidth);
+        }
     }
 
     private void UpdateLineHighlightAnimations(TimeSpan elapsedTime)
@@ -400,12 +467,20 @@ public partial class LyricsRenderer : EffectRendererBase, IDisposable
 
             // 已淡出的行不再需要保留动画状态
             if (!isHovered && !animation.Hover.IsTransitioning && animation.Hover.Value <= 0.001)
+            {
                 (finishedLineIndices ??= []).Add(lineIndex);
+            }
         }
 
-        if (finishedLineIndices == null) return;
+        if (finishedLineIndices == null)
+        {
+            return;
+        }
 
-        foreach (var lineIndex in finishedLineIndices) _lineHighlightAnimations.Remove(lineIndex);
+        foreach (var lineIndex in finishedLineIndices)
+        {
+            _lineHighlightAnimations.Remove(lineIndex);
+        }
     }
 
     public void Update(ICanvasAnimatedControl sender, TimeSpan elapsedTime, float bassEnergy, int breathingIntensity)

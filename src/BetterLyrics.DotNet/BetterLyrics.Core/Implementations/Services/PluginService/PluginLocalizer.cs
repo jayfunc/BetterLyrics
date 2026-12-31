@@ -22,14 +22,21 @@ public class PluginLocalizer : ILocalizer
 
     public string GetString(string key)
     {
-        if (_translations.TryGetValue(key, out var value)) return value;
+        if (_translations.TryGetValue(key, out var value))
+        {
+            return value;
+        }
+
         return key;
     }
 
     private void LoadTranslations()
     {
         var langFolder = Path.Combine(_pluginDir, "Langs");
-        if (!Directory.Exists(langFolder)) return;
+        if (!Directory.Exists(langFolder))
+        {
+            return;
+        }
 
         // Windows.Globalization.ApplicationLanguages.PrimaryLanguageOverride 
         // 或者 System.Globalization.CultureInfo.CurrentUICulture.Name
@@ -44,6 +51,7 @@ public class PluginLocalizer : ILocalizer
         }
 
         if (File.Exists(targetFile))
+        {
             try
             {
                 var json = File.ReadAllText(targetFile);
@@ -58,5 +66,6 @@ public class PluginLocalizer : ILocalizer
             {
                 /* 记录日志：翻译文件损坏 */
             }
+        }
     }
 }

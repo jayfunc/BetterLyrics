@@ -78,11 +78,15 @@ public sealed partial class MonitorLayoutControl : UserControl
 
         var availableWidth = ActualWidth;
         if (availableWidth <= 0)
+        {
             return;
+        }
 
         var boxes = BuildLayoutBoxes();
         if (boxes.Count == 0)
+        {
             return;
+        }
 
         // Displays that share a source (mirrored/cloned) collapse into one logical box; distinct
         // displays keep their own box even when the API reports identical bounds for them.
@@ -112,14 +116,19 @@ public sealed partial class MonitorLayoutControl : UserControl
         var totalHeight = maxY - minY;
 
         if (totalWidth <= 0 || totalHeight <= 0)
+        {
             return;
+        }
 
         // 根据控件实际可用宽度计算缩放，限制最大高度为 120
         var maxHeight = 120.0;
         var scaleX = (availableWidth - 48) / totalWidth; // 左右留 24 边距
         var scaleY = maxHeight / totalHeight;
         var scale = Math.Min(scaleX, scaleY);
-        if (scale <= 0) scale = scaleX;
+        if (scale <= 0)
+        {
+            scale = scaleX;
+        }
 
         MonitorCanvas.Width = totalWidth * scale;
         MonitorCanvas.Height = totalHeight * scale;
@@ -130,13 +139,17 @@ public sealed partial class MonitorLayoutControl : UserControl
             var rectHeight = group.Height * scale - 2;
 
             if (rectWidth <= 0 || rectHeight <= 0)
+            {
                 continue;
+            }
 
             var isPrimary = group.IsPrimary;
             var isActive = group.IsActive;
             var displayName = group.Name;
             if (!isActive)
+            {
                 displayName = $"{displayName}\n{_localizationService.GetLocalizedString("MonitorInactiveBadge")}";
+            }
 
             var rect = new Rectangle
             {
@@ -181,7 +194,11 @@ public sealed partial class MonitorLayoutControl : UserControl
                 TextTrimming = TextTrimming.CharacterEllipsis,
                 TextWrapping = TextWrapping.Wrap
             };
-            if (!isActive) textBlock.Opacity = 0.5;
+            if (!isActive)
+            {
+                textBlock.Opacity = 0.5;
+            }
+
             ToolTipService.SetToolTip(textBlock, displayName);
 
             var textContainer = new Grid
@@ -212,7 +229,9 @@ public sealed partial class MonitorLayoutControl : UserControl
                      .ThenByDescending(g => g.IsPrimary))
         {
             if (placed.Count > 0 && placed.Any(p => Overlaps(group, p)))
+            {
                 group.X = placed.Max(p => p.X + p.Width) + gap;
+            }
 
             placed.Add(group);
         }
@@ -238,10 +257,14 @@ public sealed partial class MonitorLayoutControl : UserControl
             // far more accurate, so prefer it there instead of the source mode position.
             var bounds = monitor.IsActive ? monitor.Bounds : AppRect.Empty;
             if (bounds.IsEmpty)
+            {
                 bounds = _monitorProvider.GetMonitorRectFromDeviceName(monitor.GdiDeviceName);
+            }
 
             if (bounds.IsEmpty || bounds.Width <= 0 || bounds.Height <= 0)
+            {
                 continue;
+            }
 
             var name = string.IsNullOrEmpty(monitor.GdiDeviceName) ? monitor.FriendlyName : monitor.GdiDeviceName;
             var isPrimary = monitor.IsActive &&
@@ -252,7 +275,10 @@ public sealed partial class MonitorLayoutControl : UserControl
                 monitor.IsActive));
         }
 
-        if (boxes.Count > 0) return boxes;
+        if (boxes.Count > 0)
+        {
+            return boxes;
+        }
 
         // Fallback when the CCD layout is unavailable: draw the active monitors only.
         foreach (var name in _monitorProvider.GetMonitors()
@@ -261,7 +287,10 @@ public sealed partial class MonitorLayoutControl : UserControl
                      .Distinct(StringComparer.OrdinalIgnoreCase))
         {
             var rect = _monitorProvider.GetMonitorRectFromDeviceName(name);
-            if (rect.Width <= 0 || rect.Height <= 0) continue;
+            if (rect.Width <= 0 || rect.Height <= 0)
+            {
+                continue;
+            }
 
             boxes.Add(new LayoutBox(name, rect.X, rect.Y, rect.Width, rect.Height,
                 string.Equals(name, primaryDeviceName, StringComparison.OrdinalIgnoreCase), true));

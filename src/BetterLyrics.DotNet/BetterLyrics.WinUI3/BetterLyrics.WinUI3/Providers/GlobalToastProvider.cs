@@ -28,14 +28,20 @@ public class GlobalToastProvider : IGlobalToastProvider
 
     public void Initialize()
     {
-        if (_isInitialized) return;
+        if (_isInitialized)
+        {
+            return;
+        }
 
         var displayAreas = DisplayArea.FindAll();
 
         for (var i = 0; i < displayAreas.Count; i++)
         {
             var display = displayAreas[i];
-            if (display == null) continue;
+            if (display == null)
+            {
+                continue;
+            }
 
             var window = new ToastOverlayWindow();
             window.Init(display);
@@ -48,10 +54,15 @@ public class GlobalToastProvider : IGlobalToastProvider
     public void Show(string localizedTitleKey, string? message = null,
         MessageSeverity severity = MessageSeverity.Informational, TimeSpan? duration = null)
     {
-        if (!_isInitialized) Initialize();
+        if (!_isInitialized)
+        {
+            Initialize();
+        }
 
         foreach (var window in _overlayWindows)
+        {
             User32.ShowWindow(WindowNative.GetWindowHandle(window), ShowWindowCommand.SW_SHOWNOACTIVATE);
+        }
 
         TimeSpan actualDuration;
         if (duration.HasValue)
@@ -61,17 +72,23 @@ public class GlobalToastProvider : IGlobalToastProvider
         else
         {
             if (severity == MessageSeverity.Error)
+            {
                 actualDuration = TimeSpan.FromSeconds(3);
+            }
             else
+            {
                 actualDuration = TimeSpan.FromSeconds(3);
+            }
         }
 
         foreach (var window in _overlayWindows)
+        {
             _appUIThreadProvider.Execute(() =>
             {
                 window.Stack.Show(_localizationService.GetLocalizedString(localizedTitleKey), message,
                     InfoBarSeverityExtensions.FromMessageSeverity(severity), actualDuration, false);
                 window.StartOverlayInputHelper();
             });
+        }
     }
 }

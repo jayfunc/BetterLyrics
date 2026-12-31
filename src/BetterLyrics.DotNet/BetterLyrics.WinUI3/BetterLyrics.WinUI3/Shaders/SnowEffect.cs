@@ -24,6 +24,7 @@ public readonly partial struct SnowEffect(float time, float2 dispatchSize, float
         var snow = 0.0f;
 
         for (var k = 0; k < 6; k++)
+        {
             for (var i = 1; i < 12; i++)
             {
                 var cellSize = 2.0f + i * 3.0f;
@@ -59,6 +60,7 @@ public readonly partial struct SnowEffect(float time, float2 dispatchSize, float
                     snow += newd;
                 }
             }
+        }
 
         return snow;
     }

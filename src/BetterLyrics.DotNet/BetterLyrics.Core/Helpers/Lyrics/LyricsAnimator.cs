@@ -37,9 +37,16 @@ public class LyricsAnimator
         double currentPositionMs
     )
     {
-        if (lines == null || lines.Count == 0) return;
+        if (lines == null || lines.Count == 0)
+        {
+            return;
+        }
 
-        if (primaryPlayingLineIndex < 0 || primaryPlayingLineIndex >= lines.Count) return;
+        if (primaryPlayingLineIndex < 0 || primaryPlayingLineIndex >= lines.Count)
+        {
+            return;
+        }
+
         var primaryPlayingLine = lines[primaryPlayingLineIndex];
 
         var autoWrap = lyricsStyle.AutoWrap;
@@ -78,10 +85,16 @@ public class LyricsAnimator
         for (var i = safeStart; i <= safeEnd; i++)
         {
             var line = lines[i];
-            if (line == null) continue;
+            if (line == null)
+            {
+                continue;
+            }
 
             var lineHeight = line.PrimaryLineHeight;
-            if (lineHeight == null || lineHeight <= 0) continue;
+            if (lineHeight == null || lineHeight <= 0)
+            {
+                continue;
+            }
 
             var isWordAnimationEnabled = lyricsEffect.WordByWordEffectMode switch
             {
@@ -284,6 +297,7 @@ public class LyricsAnimator
                     if (isGlowEnabled && lyricsEffect.LyricsGlowEffectScope ==
                                       LyricsEffectScope.LineStartToCurrentChar
                                       && isSecondaryLinePlaying)
+                    {
                         foreach (var renderChar in line.PrimaryRenderChars)
                         {
                             var stepInOutDuration =
@@ -297,6 +311,7 @@ public class LyricsAnimator
                                 new Keyframe<double>(0, stepInOutDuration)
                             );
                         }
+                    }
 
                     // 浮动动画（控制整体）
                     if (isFloatEnabled)
@@ -479,7 +494,10 @@ public class LyricsAnimator
         var transition = line.BreathingWeightTransition;
 
         // 目标未变化且动画已结束时无需重启，避免每帧都重置过渡
-        if (transition.TargetValue == target && (transition.IsTransitioning || transition.Value == target)) return;
+        if (transition.TargetValue == target && (transition.IsTransitioning || transition.Value == target))
+        {
+            return;
+        }
 
         transition.SetDuration(isPlaying ? BreathingFadeInDurationSeconds : BreathingFadeOutDurationSeconds);
         transition.SetDelay(0);

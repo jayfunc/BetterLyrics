@@ -8,7 +8,11 @@ public partial class LyricsMetadataParser
 {
     private static LyricsMetadata ParseTtml(string content)
     {
-        if (string.IsNullOrWhiteSpace(content)) return new();
+        if (string.IsNullOrWhiteSpace(content))
+        {
+            return new();
+        }
+
         try
         {
             return TtmlLyricsAdapter.ToMetadata(TtmlParser.ParseMetadata(TtmlParser.Load(content)));

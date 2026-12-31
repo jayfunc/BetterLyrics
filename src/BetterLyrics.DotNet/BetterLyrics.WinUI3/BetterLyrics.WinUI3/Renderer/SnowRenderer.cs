@@ -31,7 +31,10 @@ public partial class SnowRenderer : EffectRendererBase, IDisposable
     public void Update(ICanvasAnimatedControl control, TimeSpan deltaTime, float bassEnergy, int breathingIntensity,
         bool is3DEnabled)
     {
-        if (_snowEffect == null || !IsEnabled) return;
+        if (_snowEffect == null || !IsEnabled)
+        {
+            return;
+        }
 
         UpdateBreathing(bassEnergy, breathingIntensity);
         _timeAccumulator += (float)deltaTime.TotalSeconds;
@@ -49,7 +52,10 @@ public partial class SnowRenderer : EffectRendererBase, IDisposable
 
     public void Draw(ICanvasAnimatedControl control, CanvasDrawingSession ds, bool isBreathingEffectEnabled)
     {
-        if (_snowEffect == null || !IsEnabled) return;
+        if (_snowEffect == null || !IsEnabled)
+        {
+            return;
+        }
 
         float width = control.ConvertDipsToPixels((float)control.Size.Width, CanvasDpiRounding.Round);
         float height = control.ConvertDipsToPixels((float)control.Size.Height, CanvasDpiRounding.Round);

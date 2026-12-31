@@ -103,7 +103,10 @@ public sealed partial class StatsDashboardControl : BaseUserControl
 
     private void UpdateResponsiveLayout(double width)
     {
-        if (width <= 0) return;
+        if (width <= 0)
+        {
+            return;
+        }
 
         var stackedHeader = width < StackedHeaderBreakpoint;
         var wide = width >= WideLayoutBreakpoint;
@@ -208,13 +211,23 @@ public sealed partial class StatsDashboardControl : BaseUserControl
 
     private void UpdateArtistsLayout()
     {
-        if (ArtistsRepeater.Layout is not UniformGridLayout layout) return;
+        if (ArtistsRepeater.Layout is not UniformGridLayout layout)
+        {
+            return;
+        }
 
         var width = ArtistsRepeater.ActualWidth;
-        if (width <= 0) return;
+        if (width <= 0)
+        {
+            return;
+        }
 
         var columns = width >= 820 ? 6 : width >= 430 ? 4 : width >= 340 ? 3 : 2;
-        if (_isCompactPage == true && width < 560) columns = 3;
+        if (_isCompactPage == true && width < 560)
+        {
+            columns = 3;
+        }
+
         var gap = layout.MinColumnSpacing;
         layout.MinItemWidth = Math.Max(48, (width - gap * (columns - 1)) / columns - 0.5);
         ArtistsRepeater.InvalidateMeasure();
@@ -222,13 +235,22 @@ public sealed partial class StatsDashboardControl : BaseUserControl
 
     private void UpdateTracksLayout()
     {
-        if (TracksRepeater.Layout is not UniformGridLayout layout) return;
+        if (TracksRepeater.Layout is not UniformGridLayout layout)
+        {
+            return;
+        }
 
         var width = TracksRepeater.ActualWidth;
-        if (width <= 0) return;
+        if (width <= 0)
+        {
+            return;
+        }
 
         var count = ViewModel.TopSongs?.Count ?? 0;
-        if (count <= 0) return;
+        if (count <= 0)
+        {
+            return;
+        }
 
         const double minItemWidth = 220;
         const double gap = 18;
@@ -244,12 +266,21 @@ public sealed partial class StatsDashboardControl : BaseUserControl
 
     private void UpdateSourcesLayout()
     {
-        if (SourcesRepeater.Layout is not UniformGridLayout layout) return;
+        if (SourcesRepeater.Layout is not UniformGridLayout layout)
+        {
+            return;
+        }
 
         var width = SourcesRepeater.ActualWidth;
-        if (width <= 0) return;
+        if (width <= 0)
+        {
+            return;
+        }
 
-        if (ViewModel.SourceSeries?.Count <= 0) return;
+        if (ViewModel.SourceSeries?.Count <= 0)
+        {
+            return;
+        }
 
         const double minItemWidth = 260;
         var gap = layout.MinColumnSpacing;
@@ -297,9 +328,16 @@ public sealed partial class StatsDashboardControl : BaseUserControl
         for (int i = 0; i < VisualTreeHelper.GetChildrenCount(parent); i++)
         {
             var child = VisualTreeHelper.GetChild(parent, i);
-            if (child is T t) return t;
+            if (child is T t)
+            {
+                return t;
+            }
+
             var result = FindVisualChild<T>(child);
-            if (result != null) return result;
+            if (result != null)
+            {
+                return result;
+            }
         }
         return null;
     }

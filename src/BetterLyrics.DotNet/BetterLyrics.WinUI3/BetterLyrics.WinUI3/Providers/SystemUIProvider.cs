@@ -22,7 +22,10 @@ public class SystemUIProvider : ISystemUIProvider
 {
     public AppColor GetAccentColor(IntPtr myHwnd, WindowPixelSampleMode mode)
     {
-        if (!User32.GetWindowRect(myHwnd, out var myRect)) return Colors.Transparent;
+        if (!User32.GetWindowRect(myHwnd, out var myRect))
+        {
+            return Colors.Transparent;
+        }
 
         switch (mode)
         {
@@ -42,7 +45,10 @@ public class SystemUIProvider : ISystemUIProvider
                 {
                     var width = myRect.Right - myRect.Left;
                     var height = myRect.Bottom - myRect.Top;
-                    if (width <= 0 || height <= 0) return Colors.Transparent;
+                    if (width <= 0 || height <= 0)
+                    {
+                        return Colors.Transparent;
+                    }
 
                     var inset = 10;
 
@@ -65,7 +71,10 @@ public class SystemUIProvider : ISystemUIProvider
                     }
                     finally
                     {
-                        foreach (var bmp in innerBmps) bmp.Dispose();
+                        foreach (var bmp in innerBmps)
+                        {
+                            bmp.Dispose();
+                        }
                     }
                 }
 
@@ -73,7 +82,10 @@ public class SystemUIProvider : ISystemUIProvider
                 {
                     var width = myRect.Right - myRect.Left;
                     var height = myRect.Bottom - myRect.Top;
-                    if (width <= 0 || height <= 0) return Colors.Transparent;
+                    if (width <= 0 || height <= 0)
+                    {
+                        return Colors.Transparent;
+                    }
 
                     var edgeThickness = new AppThickness(36, 36, 36, 36);
                     List<Bitmap> edgeBmps = [];
@@ -81,23 +93,37 @@ public class SystemUIProvider : ISystemUIProvider
                     try
                     {
                         if (edgeThickness.Top > 0)
+                        {
                             edgeBmps.Add(CaptureScreenRegion(myRect.Left, myRect.Top - (int)edgeThickness.Top, width,
                                 (int)edgeThickness.Top));
+                        }
+
                         if (edgeThickness.Bottom > 0)
+                        {
                             edgeBmps.Add(CaptureScreenRegion(myRect.Left, myRect.Bottom, width,
                                 (int)edgeThickness.Bottom));
+                        }
+
                         if (edgeThickness.Left > 0)
+                        {
                             edgeBmps.Add(CaptureScreenRegion(myRect.Left - (int)edgeThickness.Left, myRect.Top,
                                 (int)edgeThickness.Left, height));
+                        }
+
                         if (edgeThickness.Right > 0)
+                        {
                             edgeBmps.Add(
                                 CaptureScreenRegion(myRect.Right, myRect.Top, (int)edgeThickness.Right, height));
+                        }
 
                         return ComputeAverageColor([.. edgeBmps]);
                     }
                     finally
                     {
-                        foreach (var bmp in edgeBmps) bmp.Dispose();
+                        foreach (var bmp in edgeBmps)
+                        {
+                            bmp.Dispose();
+                        }
                     }
                 }
 
@@ -161,20 +187,29 @@ public class SystemUIProvider : ISystemUIProvider
             for (uint index = 0; ; index++)
             {
                 if (desktopWallpaper.GetMonitorDevicePathAt(index, out var monitorId) != HRESULT.S_OK)
+                {
                     break;
+                }
 
                 // 获取该显示器的壁纸路径
                 if (desktopWallpaper.GetWallpaper(monitorId, out var wallpaperPath) != HRESULT.S_OK ||
                     string.IsNullOrWhiteSpace(wallpaperPath))
+                {
                     continue;
+                }
 
                 firstWallpaperPath ??= wallpaperPath;
 
-                if (monitorBounds == null) return wallpaperPath;
+                if (monitorBounds == null)
+                {
+                    return wallpaperPath;
+                }
 
                 if (desktopWallpaper.GetMonitorRECT(monitorId, out var monitorRect) == HRESULT.S_OK &&
                     IsSameMonitor(monitorRect, monitorBounds))
+                {
                     return wallpaperPath;
+                }
             }
         }
         catch (Exception ex)
@@ -182,10 +217,16 @@ public class SystemUIProvider : ISystemUIProvider
             Debug.WriteLine($"获取壁纸失败: {ex.Message}");
         }
 
-        if (firstWallpaperPath != null) return firstWallpaperPath;
+        if (firstWallpaperPath != null)
+        {
+            return firstWallpaperPath;
+        }
 
         var transcodedWallpaperPath = GetTranscodedWallpaperPath();
-        if (!string.IsNullOrEmpty(transcodedWallpaperPath)) return transcodedWallpaperPath;
+        if (!string.IsNullOrEmpty(transcodedWallpaperPath))
+        {
+            return transcodedWallpaperPath;
+        }
 
         return fallbackToWindowsDefault ? GetWindowsDefaultWallpaperPath() : string.Empty;
     }
@@ -193,13 +234,19 @@ public class SystemUIProvider : ISystemUIProvider
     private static string GetWindowsDefaultWallpaperPath()
     {
         var windowsDir = Environment.GetFolderPath(Environment.SpecialFolder.Windows);
-        if (string.IsNullOrEmpty(windowsDir)) return string.Empty;
+        if (string.IsNullOrEmpty(windowsDir))
+        {
+            return string.Empty;
+        }
 
         var folder = Path.Combine(windowsDir, "Web", "Wallpaper", "Windows");
         foreach (var fileName in new[] { "img19.jpg", "img0.jpg" })
         {
             var path = Path.Combine(folder, fileName);
-            if (File.Exists(path)) return path;
+            if (File.Exists(path))
+            {
+                return path;
+            }
         }
 
         return string.Empty;
@@ -251,13 +298,18 @@ public class SystemUIProvider : ISystemUIProvider
 
     private static AppColor ComputeAverageColor(params Bitmap[] bmps)
     {
-        if (bmps == null || bmps.Length == 0) return Colors.Transparent;
+        if (bmps == null || bmps.Length == 0)
+        {
+            return Colors.Transparent;
+        }
 
         long totalR = 0, totalG = 0, totalB = 0;
         long totalPixels = 0;
 
         foreach (var bmp in bmps)
+        {
             for (var y = 0; y < bmp.Height; y++)
+            {
                 for (var x = 0; x < bmp.Width; x++)
                 {
                     var pixel = bmp.GetPixel(x, y);
@@ -268,8 +320,13 @@ public class SystemUIProvider : ISystemUIProvider
                     totalB += pixel.B;
                     totalPixels++;
                 }
+            }
+        }
 
-        if (totalPixels == 0) return Colors.Transparent;
+        if (totalPixels == 0)
+        {
+            return Colors.Transparent;
+        }
 
         // 直接计算并返回平均值
         var avgR = (byte)(totalR / totalPixels);
@@ -282,7 +339,9 @@ public class SystemUIProvider : ISystemUIProvider
     private static AppColor GetDominantColorFromImage(string imagePath)
     {
         if (string.IsNullOrEmpty(imagePath) || !File.Exists(imagePath))
+        {
             return Colors.Transparent;
+        }
 
         try
         {

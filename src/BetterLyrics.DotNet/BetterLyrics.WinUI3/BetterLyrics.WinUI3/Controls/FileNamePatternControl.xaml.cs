@@ -36,7 +36,10 @@ public sealed partial class FileNamePatternControl : UserControl
 
     private void UpdateExamplePreview(string? pattern)
     {
-        if (ExamplePreviewTextBlock == null) return;
+        if (ExamplePreviewTextBlock == null)
+        {
+            return;
+        }
 
         ExamplePreviewTextBlock.Inlines.Clear();
 

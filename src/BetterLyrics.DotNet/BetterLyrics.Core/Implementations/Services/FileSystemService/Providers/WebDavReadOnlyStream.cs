@@ -46,7 +46,11 @@ public class WebDavReadOnlyStream : Stream
 
     public override async ValueTask<int> ReadAsync(Memory<byte> buffer, CancellationToken cancellationToken = default)
     {
-        if (_position >= _length) return 0;
+        if (_position >= _length)
+        {
+            return 0;
+        }
+
         int count = buffer.Length;
 
         // 如果要读的数据完全在缓存里，直接命中缓存返回！光速！
@@ -73,7 +77,10 @@ public class WebDavReadOnlyStream : Stream
         }
 
         var data = await response.Content.ReadAsByteArrayAsync(cancellationToken).ConfigureAwait(false);
-        if (data == null || data.Length == 0) return 0;
+        if (data == null || data.Length == 0)
+        {
+            return 0;
+        }
 
         // 更新缓存
         _bufferStart = _position;
@@ -104,7 +111,11 @@ public class WebDavReadOnlyStream : Stream
             case SeekOrigin.End: newPos = _length + offset; break;
         }
 
-        if (newPos < 0) throw new IOException("Seek before beginning.");
+        if (newPos < 0)
+        {
+            throw new IOException("Seek before beginning.");
+        }
+
         _position = newPos;
 
         return _position;

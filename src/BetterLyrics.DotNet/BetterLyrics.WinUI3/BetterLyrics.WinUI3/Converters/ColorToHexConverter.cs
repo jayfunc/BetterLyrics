@@ -9,7 +9,11 @@ public partial class ColorToHexConverter : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, string language)
     {
-        if (value is Color color) return color.ToHex();
+        if (value is Color color)
+        {
+            return color.ToHex();
+        }
+
         return "";
     }
 

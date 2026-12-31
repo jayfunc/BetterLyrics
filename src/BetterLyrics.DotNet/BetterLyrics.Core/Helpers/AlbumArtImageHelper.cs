@@ -28,21 +28,31 @@ public static class AlbumArtImageHelper
     public static async Task<byte[]?> GetDisplayBytesFromFileAsync(string path, int maxEdge = MaxEdge,
         CancellationToken token = default)
     {
-        if (string.IsNullOrEmpty(path) || !File.Exists(path)) return null;
+        if (string.IsNullOrEmpty(path) || !File.Exists(path))
+        {
+            return null;
+        }
 
         var sidecarPath = GetSidecarPath(path);
         if (TryReadSidecar(path, sidecarPath, out var cached))
+        {
             return cached;
+        }
 
         await SidecarGate.WaitAsync(token);
         try
         {
             if (TryReadSidecar(path, sidecarPath, out cached))
+            {
                 return cached;
+            }
 
             var original = await File.ReadAllBytesAsync(path, token);
             var display = await DownscaleAsync(original, maxEdge, token);
-            if (display == null || ReferenceEquals(display, original)) return original;
+            if (display == null || ReferenceEquals(display, original))
+            {
+                return original;
+            }
 
             try
             {
@@ -81,7 +91,10 @@ public static class AlbumArtImageHelper
         var directory = PathHelper.AlbumArtViewCacheDirectory;
         var path = Path.Combine(directory, hash + FileHelper.GetImageFileExtension(data));
 
-        if (File.Exists(path)) return path;
+        if (File.Exists(path))
+        {
+            return path;
+        }
 
         Directory.CreateDirectory(directory);
         try
@@ -103,12 +116,18 @@ public static class AlbumArtImageHelper
     {
         width = 0;
         height = 0;
-        if (data == null || data.Length == 0) return false;
+        if (data == null || data.Length == 0)
+        {
+            return false;
+        }
 
         try
         {
             var info = Image.Identify(data);
-            if (info == null) return false;
+            if (info == null)
+            {
+                return false;
+            }
 
             width = info.Width;
             height = info.Height;
@@ -126,12 +145,18 @@ public static class AlbumArtImageHelper
     public static async Task<byte[]?> DownscaleAsync(byte[]? data, int maxEdge = MaxEdge,
         CancellationToken token = default)
     {
-        if (data == null || data.Length == 0) return data;
+        if (data == null || data.Length == 0)
+        {
+            return data;
+        }
 
         try
         {
             var info = Image.Identify(data);
-            if (info == null || (info.Width <= maxEdge && info.Height <= maxEdge)) return data;
+            if (info == null || (info.Width <= maxEdge && info.Height <= maxEdge))
+            {
+                return data;
+            }
         }
         catch
         {
@@ -179,10 +204,16 @@ public static class AlbumArtImageHelper
         bytes = null;
         try
         {
-            if (!File.Exists(sidecarPath)) return false;
+            if (!File.Exists(sidecarPath))
+            {
+                return false;
+            }
 
             // 原文件内容按哈希命名，正常情况下不会变化；时间戳判断仅作为兜底
-            if (File.GetLastWriteTimeUtc(sidecarPath) < File.GetLastWriteTimeUtc(originalPath)) return false;
+            if (File.GetLastWriteTimeUtc(sidecarPath) < File.GetLastWriteTimeUtc(originalPath))
+            {
+                return false;
+            }
 
             bytes = File.ReadAllBytes(sidecarPath);
             return bytes.Length > 0;

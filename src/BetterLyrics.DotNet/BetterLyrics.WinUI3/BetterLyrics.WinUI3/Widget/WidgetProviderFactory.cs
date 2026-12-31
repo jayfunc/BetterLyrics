@@ -35,7 +35,10 @@ internal sealed class WidgetProviderFactory<T> : IClassFactory where T : IWidget
     {
         ppvObject = IntPtr.Zero;
 
-        if (pUnkOuter != IntPtr.Zero) return ClassENoAggregation;
+        if (pUnkOuter != IntPtr.Zero)
+        {
+            return ClassENoAggregation;
+        }
 
         IntPtr provider = IntPtr.Zero;
         try
@@ -50,7 +53,10 @@ internal sealed class WidgetProviderFactory<T> : IClassFactory where T : IWidget
         }
         finally
         {
-            if (provider != IntPtr.Zero) Marshal.Release(provider);
+            if (provider != IntPtr.Zero)
+            {
+                Marshal.Release(provider);
+            }
         }
     }
 

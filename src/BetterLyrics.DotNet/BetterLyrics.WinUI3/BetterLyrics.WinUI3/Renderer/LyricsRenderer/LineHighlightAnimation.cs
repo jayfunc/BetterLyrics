@@ -42,7 +42,10 @@ internal sealed class LineHighlightAnimation
 
     public void SetHovered(bool value)
     {
-        if (IsHoverTarget == value) return;
+        if (IsHoverTarget == value)
+        {
+            return;
+        }
 
         IsHoverTarget = value;
 
@@ -62,7 +65,10 @@ internal sealed class LineHighlightAnimation
 
     public void SetPressed(bool value)
     {
-        if (IsPressTarget == value) return;
+        if (IsPressTarget == value)
+        {
+            return;
+        }
 
         IsPressTarget = value;
 

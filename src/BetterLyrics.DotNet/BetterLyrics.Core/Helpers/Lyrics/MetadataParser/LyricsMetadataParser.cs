@@ -8,9 +8,14 @@ public partial class LyricsMetadataParser
     {
         LyricsMetadata metadata = new();
         if (ext == ".ttml")
+        {
             metadata = ParseTtml(content);
+        }
         else
+        {
             metadata = ParseLrc(content);
+        }
+
         return metadata;
     }
 }

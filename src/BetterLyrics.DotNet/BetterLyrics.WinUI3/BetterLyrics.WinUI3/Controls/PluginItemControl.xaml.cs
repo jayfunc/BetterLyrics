@@ -50,7 +50,10 @@ public sealed partial class PluginItemControl : UserControl
 
     private static void OnPluginInfoChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
-        if (d is not PluginItemControl control) return;
+        if (d is not PluginItemControl control)
+        {
+            return;
+        }
 
         control.UnsubscribeFromBoundInfo();
         control._boundInfo = e.NewValue as PluginInfo;
@@ -60,7 +63,10 @@ public sealed partial class PluginItemControl : UserControl
 
     private void SubscribeToBoundInfo()
     {
-        if (_boundInfo == null) return;
+        if (_boundInfo == null)
+        {
+            return;
+        }
 
         _boundInfo.PropertyChanged -= PluginInfo_PropertyChanged;
         _boundInfo.PropertyChanged += PluginInfo_PropertyChanged;
@@ -68,28 +74,44 @@ public sealed partial class PluginItemControl : UserControl
 
     private void UnsubscribeFromBoundInfo()
     {
-        if (_boundInfo == null) return;
+        if (_boundInfo == null)
+        {
+            return;
+        }
+
         _boundInfo.PropertyChanged -= PluginInfo_PropertyChanged;
     }
 
     private void PluginInfo_PropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
-        if (e.PropertyName is nameof(PluginInfo.IsEnabled) or nameof(PluginInfo.IsInitialized)) RebuildItems();
+        if (e.PropertyName is nameof(PluginInfo.IsEnabled) or nameof(PluginInfo.IsInitialized))
+        {
+            RebuildItems();
+        }
     }
 
     private void RebuildItems()
     {
         RootExpander.Items.Clear();
 
-        if (PluginInfo is not { IsEnabled: true, IsInitialized: true }) return;
+        if (PluginInfo is not { IsEnabled: true, IsInitialized: true })
+        {
+            return;
+        }
 
         var configDict = PluginInfo.Plugin?.GetSettingDefDict();
-        if (configDict == null) return;
+        if (configDict == null)
+        {
+            return;
+        }
 
         foreach (var kvp in configDict)
         {
             var dynamicCard = CreateSettingCard(kvp);
-            if (dynamicCard != null) RootExpander.Items.Add(dynamicCard);
+            if (dynamicCard != null)
+            {
+                RootExpander.Items.Add(dynamicCard);
+            }
         }
     }
 
@@ -131,7 +153,10 @@ public sealed partial class PluginItemControl : UserControl
             case ChoiceSettingDef ch:
                 var combo = new ComboBox { ItemsSource = ch.Options, MinWidth = 150 };
                 combo.SelectedItem = currentVal?.ToString();
-                if (combo.SelectedItem == null && ch.Options.Count > 0) combo.SelectedIndex = 0;
+                if (combo.SelectedItem == null && ch.Options.Count > 0)
+                {
+                    combo.SelectedIndex = 0;
+                }
 
                 combo.SelectionChanged += (s, e) => UpdateSetting(def.Key, combo.SelectedItem);
                 inputControl = combo;
@@ -175,7 +200,10 @@ public sealed partial class PluginItemControl : UserControl
                 break;
         }
 
-        if (inputControl == null) return null;
+        if (inputControl == null)
+        {
+            return null;
+        }
 
         return new SettingsCard
         {

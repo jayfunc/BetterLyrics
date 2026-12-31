@@ -1,11 +1,9 @@
 using BetterLyrics.Core.Enums;
-using BetterLyrics.Core.Extensions;
 using BetterLyrics.Core.Helpers;
 using BetterLyrics.Core.Interfaces.Providers;
 using BetterLyrics.Core.Interfaces.Services;
 using BetterLyrics.Core.Messages.LyricsWindow;
 using BetterLyrics.Core.Models;
-using BetterLyrics.Core.Models.Domain;
 using BetterLyrics.Core.Models.Settings;
 using BetterLyrics.Core.Serialization;
 using BetterLyrics.Core.ViewModels;
@@ -64,20 +62,30 @@ public sealed partial class LyricsWindowManagerControl : BaseUserControl
     private async void DeleteMenuFlyoutItem_Click(object sender, RoutedEventArgs e)
     {
         if (sender is MenuFlyoutItem menuFlyoutItem)
+        {
             if (menuFlyoutItem.DataContext is LyricsWindowStatus data)
             {
-                if (!await ConfirmDialogHelper.ShowDeleteConfirmAsync(XamlRoot, data.Name)) return;
+                if (!await ConfirmDialogHelper.ShowDeleteConfirmAsync(XamlRoot, data.Name))
+                {
+                    return;
+                }
 
                 var windows = _windowManagerProvider.GetWindows<NowPlayingWindow>();
                 var window = windows.FirstOrDefault(x => x.LyricsWindowStatus == data);
-                if (window != null) _windowManagerProvider.CloseWindow(window);
+                if (window != null)
+                {
+                    _windowManagerProvider.CloseWindow(window);
+                }
+
                 ViewModel.AppSettings.WindowBoundsRecords.Remove(data);
             }
+        }
     }
 
     private async void ShareMenuFlyoutItem_Click(object sender, RoutedEventArgs e)
     {
         if (sender is MenuFlyoutItem menuFlyoutItem)
+        {
             if (menuFlyoutItem.DataContext is LyricsWindowStatus data)
             {
                 IDictionary<string, IList<string>> fileTypeChoices = new Dictionary<string, IList<string>>
@@ -87,11 +95,15 @@ public sealed partial class LyricsWindowManagerControl : BaseUserControl
                 var suggestedFileName = $"BetterLyrics_LyricsWindow_{data.Name}.json";
                 string? filePath;
                 if (Parent is FlyoutPresenter)
+                {
                     (_, filePath) = await _filePickerProvider.PickSaveFileAsync(fileTypeChoices,
                         suggestedFileName, WindowType.NowPlayingWindow);
+                }
                 else
+                {
                     (_, filePath) = await _filePickerProvider.PickSaveFileAsync(fileTypeChoices,
                         suggestedFileName, WindowType.SettingsWindow);
+                }
 
                 if (filePath != null)
                 {
@@ -103,15 +115,26 @@ public sealed partial class LyricsWindowManagerControl : BaseUserControl
                     _globalToastProvider.Show("ToastWindowConfigExported", null, MessageSeverity.Success);
                 }
             }
+        }
     }
 
     private async void ExportModeWithLayoutMenuFlyoutItem_Click(object sender, RoutedEventArgs e)
     {
-        if (sender is not MenuFlyoutItem menuFlyoutItem) return;
-        if (menuFlyoutItem.DataContext is not LyricsWindowStatus data) return;
+        if (sender is not MenuFlyoutItem menuFlyoutItem)
+        {
+            return;
+        }
+
+        if (menuFlyoutItem.DataContext is not LyricsWindowStatus data)
+        {
+            return;
+        }
 
         var layoutProfile = ViewModel.AppSettings.LayoutProfiles.FirstOrDefault(x => x.Id == data.LayoutProfileId);
-        if (layoutProfile == null) return;
+        if (layoutProfile == null)
+        {
+            return;
+        }
 
         IDictionary<string, IList<string>> fileTypeChoices = new Dictionary<string, IList<string>>
         {
@@ -120,13 +143,20 @@ public sealed partial class LyricsWindowManagerControl : BaseUserControl
         var suggestedFileName = $"BetterLyrics_Mode_{data.Name}";
         string? filePath;
         if (Parent is FlyoutPresenter)
+        {
             (_, filePath) = await _filePickerProvider.PickSaveFileAsync(fileTypeChoices,
                 suggestedFileName, WindowType.NowPlayingWindow);
+        }
         else
+        {
             (_, filePath) = await _filePickerProvider.PickSaveFileAsync(fileTypeChoices,
                 suggestedFileName, WindowType.SettingsWindow);
+        }
 
-        if (filePath == null) return;
+        if (filePath == null)
+        {
+            return;
+        }
 
         var clonedMode = (LyricsWindowStatus)data.Clone();
         clonedMode.IsDefault = false;
@@ -136,16 +166,29 @@ public sealed partial class LyricsWindowManagerControl : BaseUserControl
         clonedLayout.Mode = layoutProfile.Mode;
 
         await using (var stream = File.Create(filePath))
+        {
             ModeBundleHelper.Write(stream, clonedMode, clonedLayout);
+        }
 
         _globalToastProvider.Show("ToastWindowConfigExported", null, MessageSeverity.Success);
     }
 
     private void SaveScreenshotMenuFlyoutItem_Click(object sender, RoutedEventArgs e)
     {
-        if (sender is not MenuFlyoutItem menuFlyoutItem) return;
-        if (menuFlyoutItem.DataContext is not LyricsWindowStatus data) return;
-        if (_windowManagerProvider.GetNowPlayingWindow(data) == null) return;
+        if (sender is not MenuFlyoutItem menuFlyoutItem)
+        {
+            return;
+        }
+
+        if (menuFlyoutItem.DataContext is not LyricsWindowStatus data)
+        {
+            return;
+        }
+
+        if (_windowManagerProvider.GetNowPlayingWindow(data) == null)
+        {
+            return;
+        }
 
         // 截图属于“捕获类”内容：直接存到 图片\BetterLyrics，不再弹保存对话框
         var filePath = PathHelper.CreateSaveFilePath(SaveLocationKind.Screenshot,
@@ -155,9 +198,20 @@ public sealed partial class LyricsWindowManagerControl : BaseUserControl
 
     private async void SaveScreenshotAsMenuFlyoutItem_Click(object sender, RoutedEventArgs e)
     {
-        if (sender is not MenuFlyoutItem menuFlyoutItem) return;
-        if (menuFlyoutItem.DataContext is not LyricsWindowStatus data) return;
-        if (_windowManagerProvider.GetNowPlayingWindow(data) == null) return;
+        if (sender is not MenuFlyoutItem menuFlyoutItem)
+        {
+            return;
+        }
+
+        if (menuFlyoutItem.DataContext is not LyricsWindowStatus data)
+        {
+            return;
+        }
+
+        if (_windowManagerProvider.GetNowPlayingWindow(data) == null)
+        {
+            return;
+        }
 
         IDictionary<string, IList<string>> fileTypeChoices = new Dictionary<string, IList<string>>
         {
@@ -168,22 +222,40 @@ public sealed partial class LyricsWindowManagerControl : BaseUserControl
         var suggestedFileName = $"{windowName} {DateTime.Now:yyyy-MM-dd HH-mm-ss}";
         string? filePath;
         if (Parent is FlyoutPresenter)
+        {
             (_, filePath) = await _filePickerProvider.PickSaveFileAsync(fileTypeChoices,
                 suggestedFileName, WindowType.NowPlayingWindow, data);
+        }
         else
+        {
             (_, filePath) = await _filePickerProvider.PickSaveFileAsync(fileTypeChoices,
                 suggestedFileName, WindowType.SettingsWindow);
+        }
 
-        if (filePath == null) return;
+        if (filePath == null)
+        {
+            return;
+        }
 
         WeakReferenceMessenger.Default.Send(new LyricsWindowScreenshotRequestedMessage(data, filePath));
     }
 
     private void CopyScreenshotMenuFlyoutItem_Click(object sender, RoutedEventArgs e)
     {
-        if (sender is not MenuFlyoutItem menuFlyoutItem) return;
-        if (menuFlyoutItem.DataContext is not LyricsWindowStatus data) return;
-        if (_windowManagerProvider.GetNowPlayingWindow(data) == null) return;
+        if (sender is not MenuFlyoutItem menuFlyoutItem)
+        {
+            return;
+        }
+
+        if (menuFlyoutItem.DataContext is not LyricsWindowStatus data)
+        {
+            return;
+        }
+
+        if (_windowManagerProvider.GetNowPlayingWindow(data) == null)
+        {
+            return;
+        }
 
         WeakReferenceMessenger.Default.Send(new LyricsWindowScreenshotRequestedMessage(data, null));
     }
@@ -208,8 +280,15 @@ public sealed partial class LyricsWindowManagerControl : BaseUserControl
 
     private void RecordToggleMenuFlyoutItem_Click(object sender, RoutedEventArgs e)
     {
-        if (sender is not MenuFlyoutItem menuFlyoutItem) return;
-        if (menuFlyoutItem.DataContext is not LyricsWindowStatus data) return;
+        if (sender is not MenuFlyoutItem menuFlyoutItem)
+        {
+            return;
+        }
+
+        if (menuFlyoutItem.DataContext is not LyricsWindowStatus data)
+        {
+            return;
+        }
 
         if (_recordingService.IsRecordingTarget(data))
         {
@@ -218,8 +297,15 @@ public sealed partial class LyricsWindowManagerControl : BaseUserControl
             return;
         }
 
-        if (_recordingService.ActiveTarget != null) return;
-        if (_windowManagerProvider.GetNowPlayingWindow(data) == null) return;
+        if (_recordingService.ActiveTarget != null)
+        {
+            return;
+        }
+
+        if (_windowManagerProvider.GetNowPlayingWindow(data) == null)
+        {
+            return;
+        }
 
         // 保存路径由窗口页面自动生成（视频\BetterLyrics），点击即开始，不再弹保存对话框
         WeakReferenceMessenger.Default.Send(
@@ -229,18 +315,22 @@ public sealed partial class LyricsWindowManagerControl : BaseUserControl
     private void RecordIncludeAudioMenuFlyoutItem_Click(object sender, RoutedEventArgs e)
     {
         if (sender is ToggleMenuFlyoutItem toggle)
+        {
             _recordingService.IncludeAudio = toggle.IsChecked;
+        }
     }
 
     private void CopyMenuFlyoutItem_Click(object sender, RoutedEventArgs e)
     {
         if (sender is MenuFlyoutItem menuFlyoutItem)
+        {
             if (menuFlyoutItem.DataContext is LyricsWindowStatus data)
             {
                 var clonedData = (LyricsWindowStatus)data.Clone();
                 clonedData.IsDefault = false;
                 ViewModel.AppSettings.WindowBoundsRecords.Add(clonedData);
             }
+        }
     }
 
     private async void ImportButton_Click(object sender, RoutedEventArgs e)
@@ -271,7 +361,11 @@ public sealed partial class LyricsWindowManagerControl : BaseUserControl
 
     private async Task ShowImportDialogAsync(string? initialFilePath = null)
     {
-        if (_isImportDialogOpen) return;
+        if (_isImportDialogOpen)
+        {
+            return;
+        }
+
         _isImportDialogOpen = true;
 
         try
@@ -282,10 +376,19 @@ public sealed partial class LyricsWindowManagerControl : BaseUserControl
             };
 
             if (initialFilePath != null)
+            {
                 await dialog.LoadInitialFileAsync(initialFilePath);
+            }
 
-            if (await dialog.ShowAsync() != ContentDialogResult.Primary) return;
-            if (dialog.ImportedMode is not { } data) return;
+            if (await dialog.ShowAsync() != ContentDialogResult.Primary)
+            {
+                return;
+            }
+
+            if (dialog.ImportedMode is not { } data)
+            {
+                return;
+            }
 
             data.Id = Guid.NewGuid();
 
@@ -327,10 +430,14 @@ public sealed partial class LyricsWindowManagerControl : BaseUserControl
     private void CopyAndTransformMenuFlyoutItem_Click(object sender, RoutedEventArgs e)
     {
         if (sender is MenuFlyoutItem menuFlyoutItem)
+        {
             if (menuFlyoutItem.DataContext is LyricsWindowStatus data)
             {
                 var to = menuFlyoutItem.Tag.ToString();
-                if (to == null) return;
+                if (to == null)
+                {
+                    return;
+                }
 
                 var clonedData = (LyricsWindowStatus)data.Clone();
                 clonedData.IsDefault = false;
@@ -366,6 +473,7 @@ public sealed partial class LyricsWindowManagerControl : BaseUserControl
 
                 ViewModel.AppSettings.WindowBoundsRecords.Add(clonedData);
             }
+        }
     }
 
     private void WindowStatusListView_DragItemsCompleted(ListViewBase sender, DragItemsCompletedEventArgs args)
@@ -393,7 +501,9 @@ public sealed partial class LyricsWindowManagerControl : BaseUserControl
             var withLayoutItem = exportSubItem.Items.OfType<MenuFlyoutItem>()
                 .FirstOrDefault(x => (string?)x.Tag == "ModeWithLayout");
             if (withLayoutItem != null)
+            {
                 withLayoutItem.IsEnabled = ViewModel.AppSettings.LayoutProfiles.Any(p => p.Id == status.LayoutProfileId);
+            }
         }
 
         var screenshotSubItem = menuFlyout.Items.OfType<MenuFlyoutSubItem>()
@@ -403,7 +513,9 @@ public sealed partial class LyricsWindowManagerControl : BaseUserControl
             screenshotSubItem.IsEnabled = true;
             foreach (var item in screenshotSubItem.Items.OfType<MenuFlyoutItem>()
                          .Where(x => (string?)x.Tag == "ScreenshotCapture"))
+            {
                 item.IsEnabled = canCapture;
+            }
         }
 
         var recordSubItem = menuFlyout.Items.OfType<MenuFlyoutSubItem>()
@@ -412,7 +524,9 @@ public sealed partial class LyricsWindowManagerControl : BaseUserControl
         {
             // 窗口已不在（例如异常关闭）却仍登记为录制中时，清掉过期状态
             if (_recordingService.IsRecordingTarget(status) && targetWindow == null)
+            {
                 _recordingService.End(status);
+            }
 
             // 录制依赖画布持续绘制；正在录制的窗口即使最小化也允许停止。
             // “打开录屏文件夹”始终可用，因此菜单本身不禁用，只控制各操作项。
@@ -444,7 +558,9 @@ public sealed partial class LyricsWindowManagerControl : BaseUserControl
         {
             var text = monitor.DisplayName;
             if (monitor.IsInactive)
+            {
                 text = $"{text} ({_localizationService.GetLocalizedString("MonitorInactiveBadge")})";
+            }
 
             var menuFlyoutItem = new MenuFlyoutItem
             {

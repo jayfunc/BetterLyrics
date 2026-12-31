@@ -9,7 +9,6 @@ using Microsoft.Graphics.Canvas.Geometry;
 using Microsoft.Graphics.Canvas.Text;
 using Microsoft.Graphics.Canvas.UI;
 using Microsoft.Graphics.Canvas.UI.Xaml;
-using Microsoft.UI.Xaml.Controls;
 using System;
 using System.Numerics;
 using Windows.UI;
@@ -213,7 +212,11 @@ public sealed partial class AmbientBackgroundControl : BaseUserControl
 
     public void SetScene(AmbientSceneConfiguration newScene)
     {
-        if (_currentScene == newScene) return;
+        if (_currentScene == newScene)
+        {
+            return;
+        }
+
         _previousScene = _currentScene;
         _currentScene = newScene;
         _transitionAlpha = 0f;
@@ -253,7 +256,10 @@ public sealed partial class AmbientBackgroundControl : BaseUserControl
         float w = (float)sender.Size.Width;
         float h = (float)sender.Size.Height;
 
-        if (w == 0 || h == 0) return;
+        if (w == 0 || h == 0)
+        {
+            return;
+        }
 
         if (_transitionAlpha >= 1.0f)
         {
@@ -570,10 +576,25 @@ public sealed partial class AmbientBackgroundControl : BaseUserControl
         {
             _dustParticles[i].Pos.X += _dustParticles[i].SpeedX * dt;
             _dustParticles[i].Pos.Y += _dustParticles[i].SpeedY * dt;
-            if (_dustParticles[i].Pos.Y < -0.1f) _dustParticles[i].Pos.Y = 1.1f;
-            if (_dustParticles[i].Pos.Y > 1.1f) _dustParticles[i].Pos.Y = -0.1f;
-            if (_dustParticles[i].Pos.X < -0.1f) _dustParticles[i].Pos.X = 1.1f;
-            if (_dustParticles[i].Pos.X > 1.1f) _dustParticles[i].Pos.X = -0.1f;
+            if (_dustParticles[i].Pos.Y < -0.1f)
+            {
+                _dustParticles[i].Pos.Y = 1.1f;
+            }
+
+            if (_dustParticles[i].Pos.Y > 1.1f)
+            {
+                _dustParticles[i].Pos.Y = -0.1f;
+            }
+
+            if (_dustParticles[i].Pos.X < -0.1f)
+            {
+                _dustParticles[i].Pos.X = 1.1f;
+            }
+
+            if (_dustParticles[i].Pos.X > 1.1f)
+            {
+                _dustParticles[i].Pos.X = -0.1f;
+            }
         }
     }
 

@@ -113,7 +113,11 @@ public sealed partial class LyricsSearchControl : BaseUserControl
             Text = _localizationService.GetLocalizedString(resourceKey),
             KeyboardAcceleratorTextOverride = accelerator,
         };
-        if (icon is { } symbol) item.Icon = new SymbolIcon(symbol);
+        if (icon is { } symbol)
+        {
+            item.Icon = new SymbolIcon(symbol);
+        }
+
         item.Click += (_, _) => action();
         return item;
     }
@@ -139,13 +143,17 @@ public sealed partial class LyricsSearchControl : BaseUserControl
     private void RetrySearchButton_Click(object sender, RoutedEventArgs e)
     {
         if ((sender as FrameworkElement)?.DataContext is LyricsCacheItem item)
+        {
             ViewModel.RetrySearchForProvider(item.Provider);
+        }
     }
 
     private void StopProviderSearchButton_Click(object sender, RoutedEventArgs e)
     {
         if ((sender as FrameworkElement)?.DataContext is LyricsCacheItem item)
+        {
             ViewModel.StopSearchForProvider(item.Provider);
+        }
     }
 
     public static InfoTagTheme GetInfoTagTheme(bool isIntrinsic)
@@ -157,12 +165,18 @@ public sealed partial class LyricsSearchControl : BaseUserControl
     {
         var selectedResult = ViewModel.SelectedLyricsSearchResult;
         var lyricsSearchResult = selectedResult ?? ViewModel.GsmtcService.CurrentLyricsSearchResult;
-        if (lyricsSearchResult == null) return;
+        if (lyricsSearchResult == null)
+        {
+            return;
+        }
 
         var lyricsData = selectedResult != null
             ? (selectedResult.IsFound ? selectedResult.LyricsDataArr?.FirstOrDefault() : null)
             : ViewModel.GsmtcService.CurrentLyricsData;
-        if (lyricsData == null) return;
+        if (lyricsData == null)
+        {
+            return;
+        }
 
         var sourceName = LyricsProviderToDisplayNameConverter.GetDisplayName(lyricsSearchResult.Provider);
 
@@ -176,11 +190,17 @@ public sealed partial class LyricsSearchControl : BaseUserControl
             lyricsFormat,
             sourceName);
 
-        if (contentToWrite == null) return;
+        if (contentToWrite == null)
+        {
+            return;
+        }
 
         var ext = lyricsFormat.ToFileExtension();
         var pattern = ViewModel.AppSettings.LyricsSaveConfig.FileNamePattern;
-        if (string.IsNullOrWhiteSpace(pattern)) pattern = "{Artist} - {Title}";
+        if (string.IsNullOrWhiteSpace(pattern))
+        {
+            pattern = "{Artist} - {Title}";
+        }
 
         var name = pattern
             .Replace("{Artist}", lyricsSearchResult.Artist ?? string.Empty)

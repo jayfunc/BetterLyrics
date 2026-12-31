@@ -1,4 +1,3 @@
-using System.Net.Http;
 using BetterLyrics.Core.Enums;
 using BetterLyrics.Core.Helpers;
 using BetterLyrics.Core.Implementations.Services;

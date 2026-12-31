@@ -75,7 +75,10 @@ internal sealed partial class LoopbackAudioRecorder : IDisposable
 
     public void Start()
     {
-        if (_writer == null) throw new InvalidOperationException("The audio stream is not attached.");
+        if (_writer == null)
+        {
+            throw new InvalidOperationException("The audio stream is not attached.");
+        }
 
         _running = true;
         _capture.StartRecording();
@@ -83,7 +86,10 @@ internal sealed partial class LoopbackAudioRecorder : IDisposable
 
     private void OnDataAvailable(object? sender, WaveInEventArgs e)
     {
-        if (!_running || _writer == null || e.BytesRecorded <= 0) return;
+        if (!_running || _writer == null || e.BytesRecorded <= 0)
+        {
+            return;
+        }
 
         var duration = (long)((double)e.BytesRecorded / Format.AverageBytesPerSecond
                               * MediaTicksPerSecond);
@@ -125,7 +131,11 @@ internal sealed partial class LoopbackAudioRecorder : IDisposable
 
     public void Stop()
     {
-        if (_disposed) return;
+        if (_disposed)
+        {
+            return;
+        }
+
         _disposed = true;
 
         _running = false;

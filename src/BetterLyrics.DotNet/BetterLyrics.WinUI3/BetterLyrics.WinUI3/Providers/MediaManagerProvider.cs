@@ -58,7 +58,11 @@ public class MediaManagerProvider : IMediaManagerProvider
     public void Init()
     {
         // 多个 GSMTC 服务实例共享同一个提供者，只需启动一次
-        if (_isInitialized) return;
+        if (_isInitialized)
+        {
+            return;
+        }
+
         _isInitialized = true;
 
         _logger.LogDebug("Starting Windows media manager.");
@@ -80,7 +84,10 @@ public class MediaManagerProvider : IMediaManagerProvider
 
     private IMediaSessionProvider? TryGetIMediaSessionProvider(string? sessionId)
     {
-        if (sessionId == null) return null;
+        if (sessionId == null)
+        {
+            return null;
+        }
 
         SyncMediaSessions();
 

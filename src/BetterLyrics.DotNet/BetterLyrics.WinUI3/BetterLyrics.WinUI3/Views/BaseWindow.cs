@@ -8,7 +8,6 @@ using CommunityToolkit.Mvvm.DependencyInjection;
 using CommunityToolkit.Mvvm.Messaging;
 using Microsoft.UI.Xaml;
 using System.Collections.Generic;
-using System.Diagnostics;
 
 namespace BetterLyrics.WinUI3.Views;
 
@@ -66,7 +65,11 @@ public abstract class BaseWindow : Window
 
     public void BaseWindow_Closed(object sender, WindowEventArgs args)
     {
-        if (_isClosed) return;
+        if (_isClosed)
+        {
+            return;
+        }
+
         _isClosed = true;
 
         Activated -= BaseWindow_Activated;

@@ -34,7 +34,9 @@ public static class MediaPropsDiff
         var changes = new List<MediaFieldChange>();
 
         if (previous != null && previous.SessionId != current.SessionId)
+        {
             changes.Add(new(nameof(MediaPropsSnapshot.SessionId), previous.SessionId, current.SessionId));
+        }
 
         AddString(changes, nameof(MediaPropsSnapshot.Title), old.Title, current.Title);
         AddString(changes, nameof(MediaPropsSnapshot.Artist), old.Artist, current.Artist);
@@ -43,12 +45,16 @@ public static class MediaPropsDiff
         AddString(changes, nameof(MediaPropsSnapshot.Subtitle), old.Subtitle, current.Subtitle);
 
         if (old.TrackNumber != current.TrackNumber)
+        {
             changes.Add(new(nameof(MediaPropsSnapshot.TrackNumber), old.TrackNumber?.ToString(), current.TrackNumber?.ToString()));
+        }
 
         AddString(changes, nameof(MediaPropsSnapshot.PlaybackType), old.PlaybackType, current.PlaybackType);
 
         if (!old.Genres.SequenceEqual(current.Genres))
+        {
             changes.Add(new(nameof(MediaPropsSnapshot.Genres), FormatList(old.Genres), FormatList(current.Genres)));
+        }
 
         if (!string.Equals(old.ThumbnailHash, current.ThumbnailHash, StringComparison.Ordinal) ||
             (old.Thumbnail?.Length ?? 0) != (current.Thumbnail?.Length ?? 0))
@@ -68,7 +74,9 @@ public static class MediaPropsDiff
     private static void AddString(List<MediaFieldChange> changes, string field, string? oldValue, string? newValue)
     {
         if (!string.Equals(oldValue, newValue, StringComparison.Ordinal))
+        {
             changes.Add(new(field, FormatString(oldValue), FormatString(newValue)));
+        }
     }
 
     private static string FormatString(string? value) => value == null ? "<null>" : $"\"{value}\"";
@@ -77,7 +85,10 @@ public static class MediaPropsDiff
 
     private static string FormatThumbnail(MediaPropsSnapshot snapshot)
     {
-        if (snapshot.Thumbnail == null) return "<null>";
+        if (snapshot.Thumbnail == null)
+        {
+            return "<null>";
+        }
 
         var hash = snapshot.ThumbnailHash;
         var hashText = string.IsNullOrEmpty(hash) ? "?" : hash[..Math.Min(8, hash.Length)];
@@ -92,10 +103,15 @@ public static class MediaSyncClassifier
         AppliedMediaKey current,
         IReadOnlyList<MediaFieldChange> rawChanges)
     {
-        if (applied == null) return MediaUpdateKind.SongChanged;
+        if (applied == null)
+        {
+            return MediaUpdateKind.SongChanged;
+        }
 
         if (!string.Equals(applied.SessionId, current.SessionId, StringComparison.Ordinal))
+        {
             return MediaUpdateKind.SessionSwitched;
+        }
 
         var rawIdentityChanged = MediaPropsDiff.ContainsIdentityChange(rawChanges);
         var fixedIdentityChanged =
@@ -105,14 +121,18 @@ public static class MediaSyncClassifier
 
         // 原始字段变了但经字段纠正规则处理后的曲目信息没变（例如播放器反复微调格式），不视为换歌
         if (rawIdentityChanged && fixedIdentityChanged)
+        {
             return MediaUpdateKind.SongChanged;
+        }
 
         var otherFixedChanged =
             !string.Equals(applied.SongId, current.SongId, StringComparison.Ordinal) ||
             !string.Equals(applied.LinkedFileName, current.LinkedFileName, StringComparison.Ordinal);
 
         if (rawChanges.Count > 0 || fixedIdentityChanged || otherFixedChanged)
+        {
             return MediaUpdateKind.MetadataPatched;
+        }
 
         return MediaUpdateKind.NoChange;
     }
@@ -159,10 +179,14 @@ public static class MediaUpdatePlanner
         var kind = MediaSyncClassifier.Classify(appliedKey, currentKey, rawChanges);
 
         if (kind == MediaUpdateKind.NoChange)
+        {
             return EmptyPlan(kind, rawChanges);
+        }
 
         if (kind is MediaUpdateKind.SongChanged or MediaUpdateKind.SessionSwitched)
+        {
             return ResetPlan(kind, rawChanges);
+        }
 
         var rawDisplayChanged = MediaPropsDiff.ContainsIdentityChange(rawChanges);
         var fixedIdentityChanged = appliedKey == null ||

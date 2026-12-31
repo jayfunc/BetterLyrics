@@ -59,7 +59,10 @@ public sealed partial class RevealPasswordBox : UserControl
 
     private void OnLoaded(object sender, RoutedEventArgs e)
     {
-        if (_hasReservedButtonSpace) return;
+        if (_hasReservedButtonSpace)
+        {
+            return;
+        }
 
         // Keep the text clear of the overlaid reveal button without overriding the theme's padding.
         var padding = InputBox.Padding;
@@ -82,7 +85,10 @@ public sealed partial class RevealPasswordBox : UserControl
 
     private void InputBox_PasswordChanged(object sender, RoutedEventArgs e)
     {
-        if (_isUpdating) return;
+        if (_isUpdating)
+        {
+            return;
+        }
 
         SetValue(PasswordProperty, InputBox.Password);
         PasswordChanged?.Invoke(this, e);

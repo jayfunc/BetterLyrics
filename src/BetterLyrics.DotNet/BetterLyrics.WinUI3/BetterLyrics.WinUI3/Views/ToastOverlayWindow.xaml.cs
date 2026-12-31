@@ -96,7 +96,10 @@ public sealed partial class ToastOverlayWindow : BaseWindow
 
     private void SetClickThrough(bool enabled)
     {
-        if (_isClickThrough == enabled) return;
+        if (_isClickThrough == enabled)
+        {
+            return;
+        }
 
         _isClickThrough = enabled;
         _windowManagerProvider.SetIsClickThrough(this, enabled);

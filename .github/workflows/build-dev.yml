@@ -8,6 +8,7 @@ on:
       - "tools/packaging/**"
       - ".github/workflows/build-dev.yml"
       - "Directory.Build.props"
+      - ".editorconfig"
       - "Directory.Build.targets"
       - "Directory.Packages.props"
       - "global.json"

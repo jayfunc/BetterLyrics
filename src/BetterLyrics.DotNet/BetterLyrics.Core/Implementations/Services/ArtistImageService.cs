@@ -30,7 +30,10 @@ public class ArtistImageService : IArtistImageService
 
     public async Task<string?> GetArtistImageUrlAsync(string artist, int size, CancellationToken token)
     {
-        if (string.IsNullOrWhiteSpace(artist)) return null;
+        if (string.IsNullOrWhiteSpace(artist))
+        {
+            return null;
+        }
 
         try
         {
@@ -38,7 +41,10 @@ public class ArtistImageService : IArtistImageService
 
             foreach (var providerInfo in providers)
             {
-                if (!providerInfo.IsEnabled) continue;
+                if (!providerInfo.IsEnabled)
+                {
+                    continue;
+                }
 
                 try
                 {
@@ -64,7 +70,10 @@ public class ArtistImageService : IArtistImageService
                         _ => null
                     };
 
-                    if (string.IsNullOrEmpty(imageUrl)) continue;
+                    if (string.IsNullOrEmpty(imageUrl))
+                    {
+                        continue;
+                    }
 
                     var localUrl = await CacheImageAsync(providerInfo.Provider, artist, size, imageUrl, token);
                     return localUrl ?? imageUrl;
@@ -99,7 +108,10 @@ public class ArtistImageService : IArtistImageService
         try
         {
             var path = GetCacheFilePath(provider, artist, size);
-            if (!File.Exists(path)) return null;
+            if (!File.Exists(path))
+            {
+                return null;
+            }
 
             return new Uri(path).AbsoluteUri;
         }
@@ -117,11 +129,18 @@ public class ArtistImageService : IArtistImageService
             using var response = await _client.GetAsync(imageUrl, token);
             response.EnsureSuccessStatusCode();
             var bytes = await response.Content.ReadAsByteArrayAsync(token);
-            if (bytes.Length == 0) return null;
+            if (bytes.Length == 0)
+            {
+                return null;
+            }
 
             var path = GetCacheFilePath(provider, artist, size);
             var directory = Path.GetDirectoryName(path);
-            if (!string.IsNullOrEmpty(directory)) Directory.CreateDirectory(directory);
+            if (!string.IsNullOrEmpty(directory))
+            {
+                Directory.CreateDirectory(directory);
+            }
+
             await File.WriteAllBytesAsync(path, bytes, token);
 
             _logger.LogDebug("Cached artist image from provider {Provider} for {Artist}.", provider, artist);
@@ -166,8 +185,15 @@ public class ArtistImageService : IArtistImageService
                 {
                     var name = node?["name"]?.ToString();
                     var picUrl = node?["picUrl"]?.ToString();
-                    if (string.IsNullOrEmpty(picUrl)) continue;
-                    if (!string.Equals(NormalizeArtistName(name), normalized, StringComparison.Ordinal)) continue;
+                    if (string.IsNullOrEmpty(picUrl))
+                    {
+                        continue;
+                    }
+
+                    if (!string.Equals(NormalizeArtistName(name), normalized, StringComparison.Ordinal))
+                    {
+                        continue;
+                    }
 
                     return $"{picUrl}?param={size}y{size}";
                 }
@@ -219,7 +245,11 @@ public class ArtistImageService : IArtistImageService
 
     private static string NormalizeArtistName(string? value)
     {
-        if (string.IsNullOrWhiteSpace(value)) return string.Empty;
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            return string.Empty;
+        }
+
         return string.Concat(value.Trim().Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries))
             .ToLowerInvariant();
     }

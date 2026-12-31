@@ -88,7 +88,10 @@ public partial class MonitorProvider : IMonitorProvider, IDisposable
     private IReadOnlyList<MonitorInfo> BuildMonitors()
     {
         var monitors = DisplayConfigMonitorHook.GetMonitors(activeOnly: true);
-        if (monitors.Count > 0) return monitors;
+        if (monitors.Count > 0)
+        {
+            return monitors;
+        }
 
         // DisplayConfig is unavailable (for example in a remote session); fall back to the
         // legacy GDI enumeration. The resulting entries have no stable identity, but the
@@ -160,34 +163,50 @@ public partial class MonitorProvider : IMonitorProvider, IDisposable
         }
 
         var monitor = ResolveFrom(GetAllConnectedMonitors(), devicePath, edidId, legacyDeviceName, savedBounds);
-        if (monitor is null) return MonitorAvailability.Disconnected;
+        if (monitor is null)
+        {
+            return MonitorAvailability.Disconnected;
+        }
+
         return monitor.IsActive ? MonitorAvailability.Active : MonitorAvailability.ConnectedInactive;
     }
 
     private MonitorInfo? ResolveFrom(IReadOnlyList<MonitorInfo> monitors, string? devicePath, string? edidId,
         string? legacyDeviceName, AppRect? savedBounds)
     {
-        if (monitors.Count == 0) return null;
+        if (monitors.Count == 0)
+        {
+            return null;
+        }
 
         if (!string.IsNullOrWhiteSpace(devicePath))
         {
             var byPath = monitors.FirstOrDefault(m =>
                 string.Equals(m.DevicePath, devicePath, StringComparison.OrdinalIgnoreCase));
-            if (byPath is not null) return byPath;
+            if (byPath is not null)
+            {
+                return byPath;
+            }
         }
 
         if (!string.IsNullOrWhiteSpace(edidId))
         {
             var byEdid = monitors.FirstOrDefault(m =>
                 string.Equals(m.EdidId, edidId, StringComparison.OrdinalIgnoreCase));
-            if (byEdid is not null) return byEdid;
+            if (byEdid is not null)
+            {
+                return byEdid;
+            }
         }
 
         if (!string.IsNullOrWhiteSpace(legacyDeviceName))
         {
             var byName = monitors.FirstOrDefault(m =>
                 string.Equals(m.GdiDeviceName, legacyDeviceName, StringComparison.OrdinalIgnoreCase));
-            if (byName is not null) return byName;
+            if (byName is not null)
+            {
+                return byName;
+            }
         }
 
         // Last resort for settings written before device paths were persisted: match the
@@ -197,7 +216,10 @@ public partial class MonitorProvider : IMonitorProvider, IDisposable
             var byBounds = monitors.FirstOrDefault(m =>
                 !string.IsNullOrEmpty(m.GdiDeviceName) &&
                 IsNearlyEqual(GetMonitorRectFromDeviceName(m.GdiDeviceName), bounds, 2));
-            if (byBounds is not null) return byBounds;
+            if (byBounds is not null)
+            {
+                return byBounds;
+            }
         }
 
         return null;

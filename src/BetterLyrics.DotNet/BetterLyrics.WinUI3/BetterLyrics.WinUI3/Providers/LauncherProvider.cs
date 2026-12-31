@@ -25,12 +25,18 @@ public class LauncherProvider : ILauncherProvider
 
     public async Task<bool> LaunchFilePathAsync(string filePath)
     {
-        if (string.IsNullOrEmpty(filePath) || !File.Exists(filePath)) return false;
+        if (string.IsNullOrEmpty(filePath) || !File.Exists(filePath))
+        {
+            return false;
+        }
 
         try
         {
             var file = await StorageFile.GetFileFromPathAsync(filePath);
-            if (await Launcher.LaunchFileAsync(file)) return true;
+            if (await Launcher.LaunchFileAsync(file))
+            {
+                return true;
+            }
         }
         catch
         {

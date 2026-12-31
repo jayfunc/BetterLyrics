@@ -18,7 +18,9 @@ public partial class MatchedLocalFilesPathToVisibilityConverter : IValueConverte
         if (value is string path)
         {
             if (path == _localizationService.GetLocalizedString("MainPageNoLocalFilesMatched"))
+            {
                 return Visibility.Collapsed;
+            }
 
             return Visibility.Visible;
         }

@@ -29,13 +29,21 @@ public abstract class LyricsLayoutStrategyBase : ILyricsLayoutStrategy
 
     public static (int Start, int End) CalculateMaxRange(IList<RenderLyricsLine>? lines)
     {
-        if (lines == null || lines.Count == 0) return (-1, -1);
+        if (lines == null || lines.Count == 0)
+        {
+            return (-1, -1);
+        }
+
         return (0, lines.Count - 1);
     }
 
     public static void CalculateLanes(IList<RenderLyricsLine>? lines, int toleranceMs = 50)
     {
-        if (lines == null) return;
+        if (lines == null)
+        {
+            return;
+        }
+
         var lanesEndMs = new List<int> { 0 };
 
         foreach (var line in lines)
@@ -45,11 +53,13 @@ public abstract class LyricsLayoutStrategyBase : ILyricsLayoutStrategy
 
             var assignedLane = -1;
             for (var i = 0; i < lanesEndMs.Count; i++)
+            {
                 if (lanesEndMs[i] <= start + toleranceMs)
                 {
                     assignedLane = i;
                     break;
                 }
+            }
 
             if (assignedLane == -1)
             {
@@ -64,7 +74,10 @@ public abstract class LyricsLayoutStrategyBase : ILyricsLayoutStrategy
 
     public static void CalculateAlignments(IList<RenderLyricsLine>? lines)
     {
-        if (lines == null || lines.Count == 0) return;
+        if (lines == null || lines.Count == 0)
+        {
+            return;
+        }
 
         var uniqueAgents = lines
             .Where(l => !string.IsNullOrEmpty(l.AgentId))
@@ -83,15 +96,30 @@ public abstract class LyricsLayoutStrategyBase : ILyricsLayoutStrategy
                 continue;
             }
 
-            if (i == 0) alignmentMap[agent] = TextAlignmentType.Left;
-            else if (i == 1) alignmentMap[agent] = TextAlignmentType.Right;
-            else alignmentMap[agent] = i % 2 == 0 ? TextAlignmentType.Left : TextAlignmentType.Right;
+            if (i == 0)
+            {
+                alignmentMap[agent] = TextAlignmentType.Left;
+            }
+            else if (i == 1)
+            {
+                alignmentMap[agent] = TextAlignmentType.Right;
+            }
+            else
+            {
+                alignmentMap[agent] = i % 2 == 0 ? TextAlignmentType.Left : TextAlignmentType.Right;
+            }
         }
 
         foreach (var line in lines)
+        {
             if (string.IsNullOrEmpty(line.AgentId))
+            {
                 line.HorizontalAlignmentType = null;
+            }
             else if (alignmentMap.TryGetValue(line.AgentId, out var alignment))
+            {
                 line.HorizontalAlignmentType = alignment;
+            }
+        }
     }
 }

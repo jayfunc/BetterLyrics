@@ -70,7 +70,10 @@ public class LyricsSearchService : ILyricsSearchService
     {
         LyricsCacheItem? finalResult = null;
 
-        if (lyricsSearchType == null) return null;
+        if (lyricsSearchType == null)
+        {
+            return null;
+        }
 
         try
         {
@@ -106,12 +109,14 @@ public class LyricsSearchService : ILyricsSearchService
 
                     var targetProvider = found.LyricsSearchProvider;
                     if (targetProvider != null)
+                    {
                         return await SearchSingleAsync(
                             ((SongInfo)songInfo.Clone())
                             .WithTitle(overridenTitle)
                             .WithArtist(overridenArtist)
                             .WithAlbum(overridenAlbum),
                             targetProvider.Value, true, token);
+                    }
                 }
             }
             catch (OperationCanceledException)
@@ -127,10 +132,16 @@ public class LyricsSearchService : ILyricsSearchService
             var mediaSourceProviderInfo =
                 _settingsService.AppSettings.MediaSourceProvidersInfo.FirstOrDefault(x =>
                     x.Provider == songInfo.PlayerId);
-            if (mediaSourceProviderInfo == null) return null;
+            if (mediaSourceProviderInfo == null)
+            {
+                return null;
+            }
 
             var enabledProviders = mediaSourceProviderInfo.LyricsSearchProvidersInfo.Where(x => x.IsEnabled).ToList();
-            if (enabledProviders.Count == 0) return null;
+            if (enabledProviders.Count == 0)
+            {
+                return null;
+            }
 
             var baseSearchInfo = ((SongInfo)songInfo.Clone())
                 .WithTitle(overridenTitle)
@@ -155,7 +166,10 @@ public class LyricsSearchService : ILyricsSearchService
                             ? provider.MatchingThreshold
                             : mediaSourceProviderInfo.MatchingThreshold;
 
-                        if (result.IsFound && result.MatchPercentage >= threshold) return result;
+                        if (result.IsFound && result.MatchPercentage >= threshold)
+                        {
+                            return result;
+                        }
                     }
                     catch (OperationCanceledException)
                     {
@@ -180,6 +194,7 @@ public class LyricsSearchService : ILyricsSearchService
             else if (lyricsSearchType == LyricsSearchType.Sequential)
             {
                 foreach (var provider in enabledProviders)
+                {
                     try
                     {
                         var result = await SearchSingleAsync(
@@ -207,6 +222,7 @@ public class LyricsSearchService : ILyricsSearchService
                         _logger.LogError(ex, "SearchSmartlyAsync: Provider {Provider} failed during sequential search.",
                             provider.Provider);
                     }
+                }
             }
 
             if (finalResult == null)
@@ -242,14 +258,18 @@ public class LyricsSearchService : ILyricsSearchService
         var searchTasks = new List<Task<LyricsCacheItem>>();
 
         foreach (var provider in Enum.GetValues<LyricsProvider>().Where(p => !p.IsInternal()))
+        {
             searchTasks.Add(SearchSingleAsync(songInfo, provider, checkCache, cancellationToken));
+        }
 
         foreach (var plugin in _settingsService.AppSettings.PluginsInfo)
+        {
             if (plugin.IsEnabled && plugin.IsInitialized && plugin.Plugin is ILyricsSource)
             {
                 var provider = (LyricsProvider)_pluginService.GetPluginHashedId(plugin.Plugin.Id);
                 searchTasks.Add(SearchSingleAsync(songInfo, provider, checkCache, cancellationToken));
             }
+        }
 
         while (searchTasks.Count > 0)
         {
@@ -284,14 +304,19 @@ public class LyricsSearchService : ILyricsSearchService
     {
         List<LyricsProvider> providers = [];
 
-        foreach (var provider in Enum.GetValues<LyricsProvider>().Where(p => !p.IsInternal())) providers.Add(provider);
+        foreach (var provider in Enum.GetValues<LyricsProvider>().Where(p => !p.IsInternal()))
+        {
+            providers.Add(provider);
+        }
 
         foreach (var plugin in _settingsService.AppSettings.PluginsInfo)
+        {
             if (plugin.IsEnabled && plugin.IsInitialized && plugin.Plugin is ILyricsSource)
             {
                 var provider = (LyricsProvider)_pluginService.GetPluginHashedId(plugin.Plugin.Id);
                 providers.Add(provider);
             }
+        }
 
         return providers;
     }
@@ -300,7 +325,10 @@ public class LyricsSearchService : ILyricsSearchService
     {
         var existed = File.Exists(PathHelper.AmllTtmlDbIndexPath);
 
-        if (!existed) return true;
+        if (!existed)
+        {
+            return true;
+        }
 
         var currentTs = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
         var lastUpdatedStr = File.ReadAllText(PathHelper.AmllTtmlDbLastUpdatedPath);
@@ -316,7 +344,10 @@ public class LyricsSearchService : ILyricsSearchService
                 $"{_settingsService.AppSettings.GeneralSettings.AmllTtmlDbBaseUrl}/{AmllTTmlDB.IndexSuffix}",
                 HttpCompletionOption.ResponseHeadersRead, token);
 
-            if (!response.IsSuccessStatusCode) return false;
+            if (!response.IsSuccessStatusCode)
+            {
+                return false;
+            }
 
             await using var stream = await response.Content.ReadAsStreamAsync(token);
 
@@ -374,8 +405,11 @@ public class LyricsSearchService : ILyricsSearchService
         }
 
         if (provider.IsPlugin())
+        {
             lyricsSearchResult = await SearchPluginAsync(songInfo, provider, token);
+        }
         else
+        {
             switch (provider)
             {
                 case LyricsProvider.QQ:
@@ -405,8 +439,12 @@ public class LyricsSearchService : ILyricsSearchService
                     lyricsSearchResult = await SearchAppleMusicAsync(songInfo, token);
                     break;
             }
+        }
 
-        if (provider.IsCacheable()) await _lyricsCacheService.SaveLyricsAsync(songInfo, lyricsSearchResult, token);
+        if (provider.IsCacheable())
+        {
+            await _lyricsCacheService.SaveLyricsAsync(songInfo, lyricsSearchResult, token);
+        }
 
         if (lyricsSearchResult.IsFound)
         {
@@ -433,7 +471,9 @@ public class LyricsSearchService : ILyricsSearchService
 
         var lyricsSearchResult = new LyricsCacheItem();
         if (format.ToLyricsProvider() is LyricsProvider lyricsSearchProvider)
+        {
             lyricsSearchResult.Provider = lyricsSearchProvider;
+        }
 
         var targetExt = format.ToFileExtension();
 
@@ -443,13 +483,17 @@ public class LyricsSearchService : ILyricsSearchService
 
         var enabledIds = enabledFolders.Select(f => f.Id).ToList();
 
-        if (enabledIds.Count == 0) return lyricsSearchResult;
+        if (enabledIds.Count == 0)
+        {
+            return lyricsSearchResult;
+        }
 
         var allFiles = await _fileSystemService.GetParsedFilesAsync(enabledIds, token);
         allFiles = allFiles.Where(x => FileHelper.LyricExtensions.Contains(Path.GetExtension(x.FileName).ToLower()))
             .ToList();
 
         foreach (var item in allFiles)
+        {
             if (item.FileName.EndsWith(targetExt, StringComparison.OrdinalIgnoreCase))
             {
                 var score = MetadataComparer.CalculateScore(songInfo, item);
@@ -462,6 +506,7 @@ public class LyricsSearchService : ILyricsSearchService
                     bestFolderConfig = enabledFolders.FirstOrDefault(f => f.Id == item.MediaFolderId);
                 }
             }
+        }
 
         if (bestFileEntity != null)
         {
@@ -493,7 +538,10 @@ public class LyricsSearchService : ILyricsSearchService
             .Select(f => f.Id)
             .ToList();
 
-        if (enabledIds.Count == 0) return lyricsSearchResult;
+        if (enabledIds.Count == 0)
+        {
+            return lyricsSearchResult;
+        }
 
         var allFiles = await _fileSystemService.GetParsedFilesAsync(enabledIds, token);
         allFiles = allFiles.Where(x => FileHelper.MusicExtensions.Contains(Path.GetExtension(x.FileName).ToLower()))
@@ -504,7 +552,10 @@ public class LyricsSearchService : ILyricsSearchService
 
         foreach (var item in allFiles)
         {
-            if (string.IsNullOrEmpty(item.EmbeddedLyrics)) continue;
+            if (string.IsNullOrEmpty(item.EmbeddedLyrics))
+            {
+                continue;
+            }
 
             var score = MetadataComparer.CalculateScore(songInfo, item);
 
@@ -540,7 +591,10 @@ public class LyricsSearchService : ILyricsSearchService
         if (IsAmllTtmlDbIndexInvalid())
         {
             var downloadOk = await DownloadAmllTtmlDbIndexAsync(token);
-            if (!downloadOk) return lyricsSearchResult;
+            if (!downloadOk)
+            {
+                return lyricsSearchResult;
+            }
         }
 
         string? rawLyricFile = null;
@@ -548,10 +602,17 @@ public class LyricsSearchService : ILyricsSearchService
 
         await foreach (var line in File.ReadLinesAsync(PathHelper.AmllTtmlDbIndexPath, token))
         {
-            if (string.IsNullOrWhiteSpace(line)) continue;
+            if (string.IsNullOrWhiteSpace(line))
+            {
+                continue;
+            }
+
             using var doc = JsonDocument.Parse(line);
             var root = doc.RootElement;
-            if (!root.TryGetProperty("metadata", out var metadataArr)) continue;
+            if (!root.TryGetProperty("metadata", out var metadataArr))
+            {
+                continue;
+            }
 
             string[] titles = [];
             string[] artists = [];
@@ -560,20 +621,50 @@ public class LyricsSearchService : ILyricsSearchService
 
             foreach (var meta in metadataArr.EnumerateArray())
             {
-                if (meta.GetArrayLength() != 2) continue;
+                if (meta.GetArrayLength() != 2)
+                {
+                    continue;
+                }
+
                 var key = meta[0].GetString();
                 var valueArr = meta[1];
-                if (key == "musicName" && valueArr.GetArrayLength() > 0) titles = valueArr.EnumerateArray().Select(x => x.GetString() ?? "").ToArray();
-                if (key == "artists" && valueArr.GetArrayLength() > 0) artists = valueArr.EnumerateArray().Select(x => x.GetString() ?? "").ToArray();
-                if (key == "album" && valueArr.GetArrayLength() > 0) albums = valueArr.EnumerateArray().Select(x => x.GetString() ?? "").ToArray();
-                if (key == "ncmMusicId" && valueArr.GetArrayLength() > 0) ncmMusicId = valueArr[0].GetString();
+                if (key == "musicName" && valueArr.GetArrayLength() > 0)
+                {
+                    titles = valueArr.EnumerateArray().Select(x => x.GetString() ?? "").ToArray();
+                }
+
+                if (key == "artists" && valueArr.GetArrayLength() > 0)
+                {
+                    artists = valueArr.EnumerateArray().Select(x => x.GetString() ?? "").ToArray();
+                }
+
+                if (key == "album" && valueArr.GetArrayLength() > 0)
+                {
+                    albums = valueArr.EnumerateArray().Select(x => x.GetString() ?? "").ToArray();
+                }
+
+                if (key == "ncmMusicId" && valueArr.GetArrayLength() > 0)
+                {
+                    ncmMusicId = valueArr[0].GetString();
+                }
             }
 
             var matchedById = ncmMusicId == songInfo.SongId && PlayerIdHelper.IsNeteaseFamily(songInfo.PlayerId);
 
-            if (titles.Length == 0) titles = [""];
-            if (artists.Length == 0) artists = [""];
-            if (albums.Length == 0) albums = [""];
+            if (titles.Length == 0)
+            {
+                titles = [""];
+            }
+
+            if (artists.Length == 0)
+            {
+                artists = [""];
+            }
+
+            if (albums.Length == 0)
+            {
+                albums = [""];
+            }
 
             int score = MetadataComparer.CalculateScore(songInfo, titles, artists, albums, lyricsSearchResult.Duration);
 
@@ -589,11 +680,17 @@ public class LyricsSearchService : ILyricsSearchService
                     lyricsSearchResult.MatchPercentage = score;
                 }
 
-                if (matchedById) break;
+                if (matchedById)
+                {
+                    break;
+                }
             }
         }
 
-        if (string.IsNullOrWhiteSpace(rawLyricFile)) return lyricsSearchResult;
+        if (string.IsNullOrWhiteSpace(rawLyricFile))
+        {
+            return lyricsSearchResult;
+        }
 
         var url =
             $"{_settingsService.AppSettings.GeneralSettings.AmllTtmlDbBaseUrl}/{AmllTTmlDB.QueryPrefix}/{rawLyricFile}";
@@ -601,7 +698,11 @@ public class LyricsSearchService : ILyricsSearchService
 
         // 下载写入歌词
         using var response = await _client.GetAsync(url, token);
-        if (!response.IsSuccessStatusCode) return lyricsSearchResult;
+        if (!response.IsSuccessStatusCode)
+        {
+            return lyricsSearchResult;
+        }
+
         var lyrics = await response.Content.ReadAsStringAsync(token);
         lyricsSearchResult.Raw = lyrics;
 
@@ -636,7 +737,10 @@ public class LyricsSearchService : ILyricsSearchService
         var requestMessage = new HttpRequestMessage(HttpMethod.Get, url);
         requestMessage.Headers.Add("User-Agent", $"{App.AppName} {MetadataHelper.AppVersion} ({Link.BetterLyricsGitHub})");
         using var response = await _client.SendAsync(requestMessage, token);
-        if (!response.IsSuccessStatusCode) return lyricsSearchResult;
+        if (!response.IsSuccessStatusCode)
+        {
+            return lyricsSearchResult;
+        }
 
         var json = await response.Content.ReadAsStringAsync(token);
 
@@ -805,6 +909,7 @@ public class LyricsSearchService : ILyricsSearchService
                     {
                         translated = "";
                         foreach (var item in parsedList)
+                        {
                             if (item is FullSyllableLineInfo fullSyllableLineInfo)
                             {
                                 var startTimeSpan = TimeSpan.FromMilliseconds(fullSyllableLineInfo.StartTime ?? 0);
@@ -812,6 +917,7 @@ public class LyricsSearchService : ILyricsSearchService
                                 var chTranslation = fullSyllableLineInfo.Translations.GetValueOrDefault("zh") ?? "";
                                 translated += $"[{startTimeStr}]{chTranslation}\n";
                             }
+                        }
                     }
                 }
 
@@ -873,7 +979,9 @@ public class LyricsSearchService : ILyricsSearchService
     {
         var pluginInfo = FindPluginInfo(provider);
         if (pluginInfo is not { IsEnabled: true, IsInitialized: true })
+        {
             return new LyricsCacheItem { Provider = provider };
+        }
 
         return await SearchPluginAsync(songInfo, pluginInfo, token);
     }

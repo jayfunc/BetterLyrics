@@ -10,8 +10,15 @@ public static class WebDavProbeHelper
     /// <returns>返回 "https" 或 "http"，如果都连不上返回 null</returns>
     public static async Task<string?> DetectSchemeAsync(string host, int port, string? path, string? user, string? pwd)
     {
-        if (port == 443) return "https";
-        if (port == 80) return "http";
+        if (port == 443)
+        {
+            return "https";
+        }
+
+        if (port == 80)
+        {
+            return "http";
+        }
 
         // 忽略 SSL 证书错误，因为很多 NAS 是自签名的
         var handler = new HttpClientHandler
@@ -30,9 +37,15 @@ public static class WebDavProbeHelper
         using var client = new HttpClient(handler);
         client.Timeout = TimeSpan.FromSeconds(3);
 
-        if (await ProbeUrlAsync(client, "https", host, port, path)) return "https";
+        if (await ProbeUrlAsync(client, "https", host, port, path))
+        {
+            return "https";
+        }
 
-        if (await ProbeUrlAsync(client, "http", host, port, path)) return "http";
+        if (await ProbeUrlAsync(client, "http", host, port, path))
+        {
+            return "http";
+        }
 
         // 都失败
         return null;

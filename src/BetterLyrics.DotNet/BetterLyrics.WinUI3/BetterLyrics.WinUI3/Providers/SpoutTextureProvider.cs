@@ -26,7 +26,10 @@ public partial class SpoutTextureProvider : ISpoutTextureProvider
 
     public void Close()
     {
-        if (_isDisposed) return;
+        if (_isDisposed)
+        {
+            return;
+        }
 
         _sender?.Dispose();
         _sender = null;
@@ -37,7 +40,10 @@ public partial class SpoutTextureProvider : ISpoutTextureProvider
 
     public void Initialize(object device, string senderName)
     {
-        if (device is not CanvasDevice canvasDevice) return;
+        if (device is not CanvasDevice canvasDevice)
+        {
+            return;
+        }
 
         var deviceObject = canvasDevice.As<IWinRTObject>();
         HRESULT result = deviceObject.NativeObject.TryAs(DxgiInterfaceAccessGuid, out var pointer);
@@ -70,11 +76,17 @@ public partial class SpoutTextureProvider : ISpoutTextureProvider
 
     public void SendTexture(object renderTarget)
     {
-        if (_isDisposed || _sender == null || renderTarget == null) return;
+        if (_isDisposed || _sender == null || renderTarget == null)
+        {
+            return;
+        }
 
         var canvasRenderTarget = (CanvasRenderTarget?)renderTarget;
 
-        if (canvasRenderTarget == null) return;
+        if (canvasRenderTarget == null)
+        {
+            return;
+        }
 
         HRESULT success = canvasRenderTarget.As<IWinRTObject>().NativeObject.TryAs(DxgiInterfaceAccessGuid, out var pointer);
 
@@ -84,7 +96,10 @@ public partial class SpoutTextureProvider : ISpoutTextureProvider
             using var texture = access.GetInterface<ID3D11Texture2D>();
 
             // 跨设备的共享纹理会让部分显卡驱动在内部工作线程上崩溃
-            if (texture.Device.NativePointer != _devicePointer) return;
+            if (texture.Device.NativePointer != _devicePointer)
+            {
+                return;
+            }
 
             // 多个画布可能共用同一 D3D 设备，串行发送避免并发访问驱动共享资源
             lock (SendGate)

@@ -138,9 +138,13 @@ public class BaseRenderLyricsLine : BaseRenderLyrics
             !PlayedStrokeColorTransition.Value.Equals(UnplayedStrokeColorTransition.Value);
 
         if (isPlayingChanged)
+        {
             IsFadingOutPlayedColor = isPlayedColorDistinct;
+        }
         else if (IsFadingOutPlayedColor && !isPlayedColorDistinct)
+        {
             IsFadingOutPlayedColor = false;
+        }
     }
 
     public ValueTransition<double> PrimaryXOffsetTransition { get; set; }

@@ -19,7 +19,9 @@ public readonly partial struct BloomThresholdEffect(float threshold, float knee)
         var color = D2D.GetInput(0);
         var alpha = color.A;
         if (alpha <= 1e-5f)
+        {
             return new float4(0f, 0f, 0f, 0f);
+        }
 
         var rgb = color.RGB / alpha;
         var luma = Hlsl.Dot(rgb, new float3(0.2126f, 0.7152f, 0.0722f));

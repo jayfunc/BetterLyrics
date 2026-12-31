@@ -30,7 +30,10 @@ public sealed class LyricsWindowRecordingService : ILyricsWindowRecordingService
     {
         get
         {
-            lock (_gate) return _activeTarget;
+            lock (_gate)
+            {
+                return _activeTarget;
+            }
         }
     }
 
@@ -38,7 +41,10 @@ public sealed class LyricsWindowRecordingService : ILyricsWindowRecordingService
     {
         get
         {
-            lock (_gate) return _finalPath;
+            lock (_gate)
+            {
+                return _finalPath;
+            }
         }
     }
 
@@ -49,7 +55,10 @@ public sealed class LyricsWindowRecordingService : ILyricsWindowRecordingService
     {
         lock (_gate)
         {
-            if (_activeTarget != null) return false;
+            if (_activeTarget != null)
+            {
+                return false;
+            }
 
             _activeTarget = target;
             _finalPath = finalPath;
@@ -61,7 +70,10 @@ public sealed class LyricsWindowRecordingService : ILyricsWindowRecordingService
     {
         lock (_gate)
         {
-            if (!ReferenceEquals(_activeTarget, target)) return;
+            if (!ReferenceEquals(_activeTarget, target))
+            {
+                return;
+            }
 
             _activeTarget = null;
             _finalPath = null;
@@ -85,7 +97,10 @@ public sealed class LyricsWindowRecordingService : ILyricsWindowRecordingService
             }
         }
 
-        if (FindTargetWindow()?.LyricsWindowStatus is not { } status) return;
+        if (FindTargetWindow()?.LyricsWindowStatus is not { } status)
+        {
+            return;
+        }
 
         WeakReferenceMessenger.Default.Send(
             new LyricsWindowRecordingRequestedMessage(status, true, null, IncludeAudio));

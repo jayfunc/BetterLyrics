@@ -24,7 +24,11 @@ internal static partial class TtmlParser
             XmlResolver = null
         });
         var root = XDocument.Load(reader, LoadOptions.PreserveWhitespace | LoadOptions.SetLineInfo).Root;
-        if (root?.Name.LocalName != "tt") throw new FormatException("Expected a TTML tt root element.");
+        if (root?.Name.LocalName != "tt")
+        {
+            throw new FormatException("Expected a TTML tt root element.");
+        }
+
         return root;
     }
 
@@ -35,32 +39,44 @@ internal static partial class TtmlParser
         var auxiliary = ReadHeadSubLyrics(root);
         uint block = 0;
         foreach (var body in root.Elements().Where(e => e.Name.LocalName == "body"))
-        foreach (var div in body.Descendants().Where(e => e.Name.LocalName == "div" &&
-            !e.Ancestors().TakeWhile(a => a != body).Any(a => a.Name.LocalName == "div")))
         {
-            block++;
-            foreach (var p in div.Descendants().Where(e => e.Name.LocalName == "p" &&
-                !e.Ancestors().TakeWhile(a => a != div).Any(a => a.Name.LocalName == "p")))
+            foreach (var div in body.Descendants().Where(e => e.Name.LocalName == "div" &&
+            !e.Ancestors().TakeWhile(a => a != body).Any(a => a.Name.LocalName == "div")))
             {
-                var line = new TtmlLine
+                block++;
+                foreach (var p in div.Descendants().Where(e => e.Name.LocalName == "p" &&
+                    !e.Ancestors().TakeWhile(a => a != div).Any(a => a.Name.LocalName == "p")))
                 {
-                    StartTime = RequiredTime(p, "begin"), EndTime = RequiredTime(p, "end"),
-                    Id = AppleAttribute(p, "key"), AgentId = (string?)p.Attribute(Ttm + "agent"),
-                    SongPart = AppleAttribute(div, "songPart") ?? AppleAttribute(div, "song-part"),
-                    BlockIndex = block
-                };
-                if (line.Id != null && auxiliary.Remove(line.Id, out var entries))
-                    foreach (var entry in entries)
+                    var line = new TtmlLine
                     {
-                        var target = entry.Background ? line.BackgroundVocal ??= new() : line;
-                        AddSubLyric(target, entry.Content, entry.Roman);
+                        StartTime = RequiredTime(p, "begin"),
+                        EndTime = RequiredTime(p, "end"),
+                        Id = AppleAttribute(p, "key"),
+                        AgentId = (string?)p.Attribute(Ttm + "agent"),
+                        SongPart = AppleAttribute(div, "songPart") ?? AppleAttribute(div, "song-part"),
+                        BlockIndex = block
+                    };
+                    if (line.Id != null && auxiliary.Remove(line.Id, out var entries))
+                    {
+                        foreach (var entry in entries)
+                        {
+                            var target = entry.Background ? line.BackgroundVocal ??= new() : line;
+                            AddSubLyric(target, entry.Content, entry.Roman);
+                        }
                     }
-                ReadVocal(p, line, line, false);
-                NormalizeVocal(line, false);
-                if (line.BackgroundVocal != null) NormalizeVocal(line.BackgroundVocal, true);
-                result.Lines.Add(line);
+
+                    ReadVocal(p, line, line, false);
+                    NormalizeVocal(line, false);
+                    if (line.BackgroundVocal != null)
+                    {
+                        NormalizeVocal(line.BackgroundVocal, true);
+                    }
+
+                    result.Lines.Add(line);
+                }
             }
         }
+
         return result;
     }
 
@@ -80,11 +96,13 @@ internal static partial class TtmlParser
                 if (role is "x-translation" or "x-roman")
                 {
                     if (!string.IsNullOrWhiteSpace(span.Value))
+                    {
                         AddSubLyric(vocal, new TtmlSubLyric
                         {
                             Language = (string?)span.Attribute(XNamespace.Xml + "lang"),
                             Text = span.Value.Trim()
                         }, role == "x-roman");
+                    }
                 }
                 else if (role == "x-bg" && !background)
                 {
@@ -93,7 +111,10 @@ internal static partial class TtmlParser
                     bg.StartTime = OptionalTime(span, "begin") ?? bg.Words?.FirstOrDefault()?.StartTime ?? 0;
                     bg.EndTime = OptionalTime(span, "end") ?? bg.Words?.LastOrDefault()?.EndTime ?? 0;
                 }
-                else (vocal.Words ??= []).Add(ReadWord(span, true));
+                else
+                {
+                    (vocal.Words ??= []).Add(ReadWord(span, true));
+                }
             }
         }
         vocal.Text = raw.ToString();
@@ -111,7 +132,11 @@ internal static partial class TtmlParser
                 continue;
             }
             yield return node;
-            while (node.NextNode == null && node.Parent != element) node = node.Parent!;
+            while (node.NextNode == null && node.Parent != element)
+            {
+                node = node.Parent!;
+            }
+
             node = node.NextNode;
         }
     }
@@ -130,11 +155,18 @@ internal static partial class TtmlParser
             word.Ruby = [];
             var container = span.Elements().LastOrDefault(e => (string?)e.Attribute(Tts + "ruby") == "textContainer");
             if (container != null)
+            {
                 foreach (var ruby in container.Descendants().Where(e => (string?)e.Attribute(Tts + "ruby") == "text"))
+                {
                     word.Ruby.Add(new TtmlRuby
                     {
-                        Text = ruby.Value, StartTime = RequiredTime(ruby, "begin"), EndTime = RequiredTime(ruby, "end")
+                        Text = ruby.Value,
+                        StartTime = RequiredTime(ruby, "begin"),
+                        EndTime = RequiredTime(ruby, "end")
                     });
+                }
+            }
+
             word.StartTime = word.Ruby.FirstOrDefault()?.StartTime ?? 0;
             word.EndTime = word.Ruby.LastOrDefault()?.EndTime ?? 0;
         }
@@ -149,21 +181,41 @@ internal static partial class TtmlParser
 
     private static void AddSubLyric(TtmlVocal target, TtmlSubLyric content, bool roman)
     {
-        if (roman) (target.Romanizations ??= []).Add(content);
-        else (target.Translations ??= []).Add(content);
+        if (roman)
+        {
+            (target.Romanizations ??= []).Add(content);
+        }
+        else
+        {
+            (target.Translations ??= []).Add(content);
+        }
     }
 
     private static void MarkSpace(List<TtmlWord>? words, string text)
     {
-        if (text.Length > 0 && !text.Contains('\n') && words is { Count: > 0 }) words[^1].EndsWithSpace = true;
+        if (text.Length > 0 && !text.Contains('\n') && words is { Count: > 0 })
+        {
+            words[^1].EndsWithSpace = true;
+        }
     }
 
     private static void NormalizeVocal(TtmlVocal vocal, bool background)
     {
-        if (vocal.Words is { Count: > 0 }) vocal.Words[^1].EndsWithSpace = null;
+        if (vocal.Words is { Count: > 0 })
+        {
+            vocal.Words[^1].EndsWithSpace = null;
+        }
+
         Normalize(vocal, background, false);
-        foreach (var t in vocal.Translations ?? []) Normalize(t, background, false);
-        foreach (var r in vocal.Romanizations ?? []) Normalize(r, background, true);
+        foreach (var t in vocal.Translations ?? [])
+        {
+            Normalize(t, background, false);
+        }
+
+        foreach (var r in vocal.Romanizations ?? [])
+        {
+            Normalize(r, background, true);
+        }
     }
 
     private static string StripParens(string text)
@@ -183,7 +235,10 @@ internal static partial class TtmlParser
         }
         if (stripParens && words.Count > 0)
         {
-            if (words.Count == 1) words[0].Text = StripParens(words[0].Text);
+            if (words.Count == 1)
+            {
+                words[0].Text = StripParens(words[0].Text);
+            }
             else if (words[0].Text.TrimStart().StartsWith('(') || words[0].Text.TrimStart().StartsWith('（'))
             {
                 if (words[^1].Text.TrimEnd().EndsWith(')') || words[^1].Text.TrimEnd().EndsWith('）'))
@@ -196,9 +251,21 @@ internal static partial class TtmlParser
         for (var i = 0; i < words.Count; i++)
         {
             var text = words[i].Text;
-            if (text.Length == 0) continue;
-            if (text.TrimStart().Length < text.Length && i > 0) words[i - 1].EndsWithSpace = true;
-            if (text.Trim().Length > 0 && text.TrimEnd().Length < text.Length) words[i].EndsWithSpace = true;
+            if (text.Length == 0)
+            {
+                continue;
+            }
+
+            if (text.TrimStart().Length < text.Length && i > 0)
+            {
+                words[i - 1].EndsWithSpace = true;
+            }
+
+            if (text.Trim().Length > 0 && text.TrimEnd().Length < text.Length)
+            {
+                words[i].EndsWithSpace = true;
+            }
+
             words[i].Text = text.Trim();
         }
         words.RemoveAll(w => w.Text.Length == 0);
@@ -223,22 +290,45 @@ internal static partial class TtmlParser
                 else
                 {
                     current = current * 10 + (uint)(c - '0');
-                    if (current > uint.MaxValue) throw new FormatException($"Invalid TTML timestamp: {value}");
+                    if (current > uint.MaxValue)
+                    {
+                        throw new FormatException($"Invalid TTML timestamp: {value}");
+                    }
                 }
             }
             else if (c == ':' && !fractional && ++colons <= 2)
             {
                 total = (total + current) * 60;
                 current = 0;
-                if (total > uint.MaxValue) throw new FormatException($"Invalid TTML timestamp: {value}");
+                if (total > uint.MaxValue)
+                {
+                    throw new FormatException($"Invalid TTML timestamp: {value}");
+                }
             }
-            else if (c == '.' && !fractional) fractional = true;
-            else throw new FormatException($"Invalid TTML timestamp: {value}");
+            else if (c == '.' && !fractional)
+            {
+                fractional = true;
+            }
+            else
+            {
+                throw new FormatException($"Invalid TTML timestamp: {value}");
+            }
         }
-        if (digits == 1) fraction *= 100;
-        else if (digits == 2) fraction *= 10;
+        if (digits == 1)
+        {
+            fraction *= 100;
+        }
+        else if (digits == 2)
+        {
+            fraction *= 10;
+        }
+
         total = (total + current) * 1000 + fraction;
-        if (total > uint.MaxValue) throw new FormatException($"Invalid TTML timestamp: {value}");
+        if (total > uint.MaxValue)
+        {
+            throw new FormatException($"Invalid TTML timestamp: {value}");
+        }
+
         return (uint)total;
     }
 
@@ -247,7 +337,11 @@ internal static partial class TtmlParser
 
     private static uint? OptionalTime(XElement element, string name)
     {
-        if (element.Attribute(name) is not { } attribute) return null;
+        if (element.Attribute(name) is not { } attribute)
+        {
+            return null;
+        }
+
         try { return ParseTimestamp(attribute.Value); }
         catch (FormatException ex) { throw Error(element, $"Invalid {name}: {attribute.Value}", ex); }
     }
@@ -256,6 +350,6 @@ internal static partial class TtmlParser
     {
         var location = (IXmlLineInfo)element;
         var line = element.AncestorsAndSelf().FirstOrDefault(e => e.Name.LocalName == "p");
-        return new FormatException($"{message} on <{element.Name.LocalName}> at {location.LineNumber}:{location.LinePosition}, lyric { (line == null ? "" : AppleAttribute(line, "key")) }.", inner);
+        return new FormatException($"{message} on <{element.Name.LocalName}> at {location.LineNumber}:{location.LinePosition}, lyric {(line == null ? "" : AppleAttribute(line, "key"))}.", inner);
     }
 }

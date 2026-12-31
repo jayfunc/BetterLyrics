@@ -249,8 +249,14 @@ public partial class LyricsStyleSettings : ObservableObject, ICloneable
     private void ClampFixedRowPlayingPosition()
     {
         if (FixedRowPlayingPosition > MaxFixedRowPlayingPosition)
+        {
             FixedRowPlayingPosition = MaxFixedRowPlayingPosition;
-        if (FixedRowPlayingPosition < 1) FixedRowPlayingPosition = 1;
+        }
+
+        if (FixedRowPlayingPosition < 1)
+        {
+            FixedRowPlayingPosition = 1;
+        }
     }
 
     partial void OnLyricsCJKFontFamilyChanged(string value) =>

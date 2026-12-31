@@ -14,14 +14,19 @@ public static class PluginMetadataHelper
         var dllFiles = Directory.GetFiles(folderPath, "*.dll", SearchOption.AllDirectories);
 
         foreach (var dllPath in dllFiles)
+        {
             try
             {
                 using var stream = File.OpenRead(dllPath);
-                if (ReadAssemblyNameIfPlugin(stream) is { } assemblyName) return assemblyName;
+                if (ReadAssemblyNameIfPlugin(stream) is { } assemblyName)
+                {
+                    return assemblyName;
+                }
             }
             catch
             {
             }
+        }
 
         return null;
     }
@@ -32,7 +37,10 @@ public static class PluginMetadataHelper
 
         foreach (var entry in archive.Entries)
         {
-            if (!entry.Name.EndsWith(".dll", StringComparison.OrdinalIgnoreCase)) continue;
+            if (!entry.Name.EndsWith(".dll", StringComparison.OrdinalIgnoreCase))
+            {
+                continue;
+            }
 
             try
             {
@@ -41,7 +49,10 @@ public static class PluginMetadataHelper
                 entryStream.CopyTo(stream);
                 stream.Position = 0;
 
-                if (ReadAssemblyNameIfPlugin(stream) is { } assemblyName) return assemblyName;
+                if (ReadAssemblyNameIfPlugin(stream) is { } assemblyName)
+                {
+                    return assemblyName;
+                }
             }
             catch
             {
@@ -55,15 +66,24 @@ public static class PluginMetadataHelper
     {
         using var peReader = new PEReader(stream, PEStreamOptions.LeaveOpen);
 
-        if (!peReader.HasMetadata) return null;
+        if (!peReader.HasMetadata)
+        {
+            return null;
+        }
 
         var reader = peReader.GetMetadataReader();
-        if (!reader.IsAssembly) return null;
+        if (!reader.IsAssembly)
+        {
+            return null;
+        }
 
         var assemblyDefinition = reader.GetAssemblyDefinition();
         var assemblyName = reader.GetString(assemblyDefinition.Name);
 
-        if (assemblyName.Contains("BetterLyrics.Plugins") || IsReferencingHost(reader)) return assemblyName;
+        if (assemblyName.Contains("BetterLyrics.Plugins") || IsReferencingHost(reader))
+        {
+            return assemblyName;
+        }
 
         return null;
     }
@@ -74,7 +94,10 @@ public static class PluginMetadataHelper
         {
             var reference = reader.GetAssemblyReference(handle);
             var refName = reader.GetString(reference.Name);
-            if (refName is "BetterLyrics.Core" or "BetterLyrics.Sdk") return true;
+            if (refName is "BetterLyrics.Core" or "BetterLyrics.Sdk")
+            {
+                return true;
+            }
         }
 
         return false;

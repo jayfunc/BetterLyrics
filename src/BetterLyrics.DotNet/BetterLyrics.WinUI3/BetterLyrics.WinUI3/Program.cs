@@ -273,7 +273,9 @@ public class Program
                     var parameterString = string.Join("&", segments.Skip(1));
                     var query = protocolArgs.Uri.Query.TrimStart('?');
                     if (!string.IsNullOrEmpty(query))
+                    {
                         parameterString = string.IsNullOrEmpty(parameterString) ? query : $"{parameterString}&{query}";
+                    }
 
                     var title = "";
                     var artist = "";

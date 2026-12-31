@@ -111,12 +111,18 @@ public class LyricsCacheService : ILyricsCacheService
             {
                 var excess = count - MaxEntries;
                 var expired = col.Find(Query.All("UpdatedAt", Query.Ascending)).Take(excess).ToList();
-                foreach (var item in expired) col.Delete(item.Id);
+                foreach (var item in expired)
+                {
+                    col.Delete(item.Id);
+                }
+
                 removed += expired.Count;
             }
 
             if (removed > 0)
+            {
                 _logger.LogInformation("Pruned {Count} expired lyrics cache entries.", removed);
+            }
         }
         catch (Exception ex)
         {

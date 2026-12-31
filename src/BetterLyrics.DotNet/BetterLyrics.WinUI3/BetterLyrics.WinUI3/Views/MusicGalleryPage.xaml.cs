@@ -43,14 +43,20 @@ public sealed partial class MusicGalleryPage : BasePage
         get => PlayQueue.Visibility == Visibility.Visible;
         set
         {
-            if (IsPlayQueueVisible == value) return;
+            if (IsPlayQueueVisible == value)
+            {
+                return;
+            }
 
             PlayQueue.Visibility = value ? Visibility.Visible : Visibility.Collapsed;
             RightPanelGrid.RowDefinitions[1].Height = value
                 ? new GridLength(1, GridUnitType.Star)
                 : new GridLength(0);
 
-            if (value) DispatcherQueue.TryEnqueue(PlayQueue.ScrollToPlayingItem);
+            if (value)
+            {
+                DispatcherQueue.TryEnqueue(PlayQueue.ScrollToPlayingItem);
+            }
         }
     }
 
@@ -213,7 +219,10 @@ public sealed partial class MusicGalleryPage : BasePage
 
     private async void RemoveFromPlaylistMenuFlyoutItem_Click(object sender, RoutedEventArgs e)
     {
-        if ((sender as FrameworkElement)?.DataContext is not SongsTabInfo playlist) return;
+        if ((sender as FrameworkElement)?.DataContext is not SongsTabInfo playlist)
+        {
+            return;
+        }
 
         var localizationService = Ioc.Default.GetRequiredService<ILocalizationService>();
         var confirmed = await ConfirmDialogHelper.ShowConfirmAsync(
@@ -222,7 +231,10 @@ public sealed partial class MusicGalleryPage : BasePage
                 localizationService.GetLocalizedString("PlaylistRemoveConfirmTitle"),
                 playlist.Name),
             localizationService.GetLocalizedString("PlaylistRemoveConfirmDescription"));
-        if (!confirmed) return;
+        if (!confirmed)
+        {
+            return;
+        }
 
         ViewModel.AppSettings.StarredPlaylists.Remove(playlist);
         ViewModel.SelectedSongsTabInfoIndex = 0;
@@ -275,14 +287,24 @@ public sealed partial class MusicGalleryPage : BasePage
     private void FolderTreeView_ItemInvoked(TreeView sender, TreeViewItemInvokedEventArgs args)
     {
         ViewModel.SelectedSongsTabInfoIndex = -1;
-        if (args.InvokedItem is FolderNode selectedFolder) ViewModel.SelectFolder(selectedFolder);
+        if (args.InvokedItem is FolderNode selectedFolder)
+        {
+            ViewModel.SelectFolder(selectedFolder);
+        }
     }
 
     private void ToBeAddedPlaylistsMenuFlyoutItem_Click(object sender, RoutedEventArgs e)
     {
         var songsTabInfo = (SongsTabInfo)((FrameworkElement)sender).DataContext;
-        if (songsTabInfo.FilterProperty != CommonSongProperty.M3UFilePath) return;
-        if (songsTabInfo.FilterValue is not string path) return;
+        if (songsTabInfo.FilterProperty != CommonSongProperty.M3UFilePath)
+        {
+            return;
+        }
+
+        if (songsTabInfo.FilterValue is not string path)
+        {
+            return;
+        }
 
         if (!File.Exists(path))
         {
@@ -299,7 +321,11 @@ public sealed partial class MusicGalleryPage : BasePage
         foreach (var track in ViewModel.SelectedTracks)
         {
             var trackPath = M3uPlaylistFile.GetTrackPath(track);
-            if (trackPath == null || !existingPaths.Add(trackPath)) continue;
+            if (trackPath == null || !existingPaths.Add(trackPath))
+            {
+                continue;
+            }
+
             entries.Add(M3uPlaylistFile.CreateTrackEntry(trackPath));
         }
 
@@ -321,12 +347,14 @@ public sealed partial class MusicGalleryPage : BasePage
             {
                 targetSubItem.Items.Clear();
                 foreach (var item in ViewModel.AppSettings.StarredPlaylists)
+                {
                     if (item.FilterProperty == CommonSongProperty.M3UFilePath)
                     {
                         var menuFlyoutItem = new MenuFlyoutItem { Text = item.Name, DataContext = item };
                         menuFlyoutItem.Click += ToBeAddedPlaylistsMenuFlyoutItem_Click;
                         targetSubItem.Items.Add(menuFlyoutItem);
                     }
+                }
             }
         }
     }
@@ -337,13 +365,22 @@ public sealed partial class MusicGalleryPage : BasePage
         var managedElement = (FrameworkElement)e.OriginalSource;
         var clickedItem = managedElement.DataContext;
 
-        if (clickedItem == null) return;
+        if (clickedItem == null)
+        {
+            return;
+        }
 
         if (listView.SelectionMode == ListViewSelectionMode.Single)
+        {
             listView.SelectedItem = clickedItem;
+        }
         else if (listView.SelectionMode == ListViewSelectionMode.Multiple)
+        {
             if (!listView.SelectedItems.Contains(clickedItem))
+            {
                 listView.SelectedItems.Add(clickedItem);
+            }
+        }
     }
 
     private void AlbumGridView_ItemClick(object sender, ItemClickEventArgs e)

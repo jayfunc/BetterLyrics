@@ -8,17 +8,27 @@ internal static class TtmlLyricsAdapter
     {
         var line = new LyricsLine
         {
-            PrimaryText = content.Text, StartMs = checked((int)start), EndMs = checked((int)end),
-            AgentId = agent ?? "", IsPrimaryHasRealSyllableInfo = content.Words is { Count: > 0 }
+            PrimaryText = content.Text,
+            StartMs = checked((int)start),
+            EndMs = checked((int)end),
+            AgentId = agent ?? "",
+            IsPrimaryHasRealSyllableInfo = content.Words is { Count: > 0 }
         };
         var index = 0;
         foreach (var word in content.Words ?? [])
         {
             var text = word.Text;
-            if (index + text.Length < content.Text.Length && (spaceJoined || word.EndsWithSpace == true)) text += " ";
+            if (index + text.Length < content.Text.Length && (spaceJoined || word.EndsWithSpace == true))
+            {
+                text += " ";
+            }
+
             line.PrimarySyllables.Add(new BaseLyrics
             {
-                Text = text, StartIndex = index, StartMs = checked((int)word.StartTime), EndMs = checked((int)word.EndTime)
+                Text = text,
+                StartIndex = index,
+                StartMs = checked((int)word.StartTime),
+                EndMs = checked((int)word.EndTime)
             });
             index += text.Length;
         }
@@ -35,7 +45,8 @@ internal static class TtmlLyricsAdapter
             Artist = string.Join("/", (source.Artist ?? source.Agents?.Values.Select(a => a.Name)
                 .Where(n => !string.IsNullOrWhiteSpace(n)).Select(n => n!).ToList() ?? []).Distinct()),
             Album = source.Album?.FirstOrDefault() ?? "",
-            Author = writers, Lyricist = writers,
+            Author = writers,
+            Lyricist = writers,
             Offset = source.Audio?.LyricOffset ?? 0,
             LrcCreator = string.Join("/", (source.AuthorNames ?? []).Concat(source.AuthorIds ?? []).Distinct()),
             Length = duration.HasValue

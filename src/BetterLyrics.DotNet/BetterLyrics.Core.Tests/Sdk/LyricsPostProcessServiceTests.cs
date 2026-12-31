@@ -1,13 +1,11 @@
 using BetterLyrics.Core.Implementations.Services;
 using BetterLyrics.Core.Interfaces.Services;
-using BetterLyrics.Core.Models.Entities;
 using BetterLyrics.Core.Models.Lyrics;
 using BetterLyrics.Core.Models.Settings;
 using BetterLyrics.Sdk.Interfaces.Plugins;
 using BetterLyrics.Sdk.Models.Lyrics;
 using BetterLyrics.Sdk.Models.SettingsSchema;
 using Microsoft.Extensions.Logging.Abstractions;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace BetterLyrics.Core.Tests.Sdk;
 

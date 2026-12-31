@@ -41,7 +41,11 @@ public partial class MediaFieldRuleItemViewModel : ObservableObject
         get => Rule.IsEnabled;
         set
         {
-            if (Rule.IsEnabled == value) return;
+            if (Rule.IsEnabled == value)
+            {
+                return;
+            }
+
             Rule.IsEnabled = value;
             OnPropertyChanged();
         }

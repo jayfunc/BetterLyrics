@@ -23,10 +23,16 @@ public class StringConverterProvider : IStringConverterProvider
         try
         {
             var imeType = Type.GetTypeFromProgID("MSIME.Japan");
-            if (imeType == null) return romaji; // 没装日文输入法，原样返回
+            if (imeType == null)
+            {
+                return romaji; // 没装日文输入法，原样返回
+            }
 
             ife = (ImeHook.IFELanguage?)Activator.CreateInstance(imeType);
-            if (ife?.Open() != 0) return romaji;
+            if (ife?.Open() != 0)
+            {
+                return romaji;
+            }
 
             var hr = ife.GetJMorphResult(
                 (uint)ImeHook.ConversionRequest.Conversion,
@@ -44,7 +50,9 @@ public class StringConverterProvider : IStringConverterProvider
                 string? bestString = null;
 
                 if (result.PtrToOutputString != IntPtr.Zero)
+                {
                     bestString = Marshal.PtrToStringUni(result.PtrToOutputString, result.OutputLength);
+                }
 
                 Marshal.FreeCoTaskMem(resultPtr);
 

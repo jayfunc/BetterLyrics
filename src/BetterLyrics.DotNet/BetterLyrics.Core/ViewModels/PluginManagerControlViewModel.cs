@@ -56,7 +56,10 @@ public partial class PluginManagerControlViewModel : ObservableObject, ITransien
 
     public async Task InstallPluginAsync(string? filePath)
     {
-        if (filePath == null) return;
+        if (filePath == null)
+        {
+            return;
+        }
 
         try
         {
@@ -69,7 +72,10 @@ public partial class PluginManagerControlViewModel : ObservableObject, ITransien
                         _localizationService.GetLocalizedString("PluginNonStandardNameConfirmDescription"),
                         pluginId));
 
-                if (!confirmed) return;
+                if (!confirmed)
+                {
+                    return;
+                }
             }
 
             var isUpdate = pluginId != null && AppSettings.PluginsInfo.Any(p => p.Id == pluginId);
@@ -79,7 +85,10 @@ public partial class PluginManagerControlViewModel : ObservableObject, ITransien
                     pluginId ?? Path.GetFileNameWithoutExtension(filePath)),
                 _localizationService.GetLocalizedString(isUpdate ? "PluginUpdateConfirmDescription" : "PluginInstallConfirmDescription"));
 
-            if (!installConfirmed) return;
+            if (!installConfirmed)
+            {
+                return;
+            }
 
             _pluginService.InstallPlugin(filePath);
 

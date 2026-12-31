@@ -134,8 +134,15 @@ public static class RectExtensions
 
         public Rect ToCenterPart(double nX, double nY)
         {
-            if (nX <= 0 || nY <= 0) return Rect.Empty;
-            if (rect.IsEmpty) return Rect.Empty;
+            if (nX <= 0 || nY <= 0)
+            {
+                return Rect.Empty;
+            }
+
+            if (rect.IsEmpty)
+            {
+                return Rect.Empty;
+            }
 
             var targetWidth = rect.Width / nX;
             var targetHeight = rect.Height / nY;

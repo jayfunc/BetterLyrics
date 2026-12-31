@@ -55,13 +55,19 @@ public partial class AudioMixerService : IAudioMixerService, IDisposable
         RunOnAudioSessions(processId, session =>
         {
             session.SimpleAudioVolume.Volume = targetVol;
-            if (session.SimpleAudioVolume.Mute) session.SimpleAudioVolume.Mute = false;
+            if (session.SimpleAudioVolume.Mute)
+            {
+                session.SimpleAudioVolume.Mute = false;
+            }
         });
     }
 
     public void SetApplicationVolume(string? processNameOrAumid, int volume)
     {
-        if (string.IsNullOrEmpty(processNameOrAumid)) return;
+        if (string.IsNullOrEmpty(processNameOrAumid))
+        {
+            return;
+        }
 
         if (PlayerIdHelper.IsBetterLyrics(processNameOrAumid))
         {
@@ -73,7 +79,9 @@ public partial class AudioMixerService : IAudioMixerService, IDisposable
         {
             var procName = processNameOrAumid;
             if (procName.EndsWith(".exe", StringComparison.OrdinalIgnoreCase))
+            {
                 procName = procName.Substring(0, procName.Length - 4);
+            }
 
             var processes = Process.GetProcessesByName(procName);
             if (processes.Length > 0)
@@ -91,7 +99,10 @@ public partial class AudioMixerService : IAudioMixerService, IDisposable
         try
         {
             using var defaultDevice = GetDefaultDevice();
-            if (defaultDevice == null) return;
+            if (defaultDevice == null)
+            {
+                return;
+            }
 
             var targetVol = Math.Clamp(volume, 0, 100) / 100f;
             var sessionManager = defaultDevice.AudioSessionManager;
@@ -103,7 +114,10 @@ public partial class AudioMixerService : IAudioMixerService, IDisposable
                 try
                 {
                     var pid = session.GetProcessID;
-                    if (pid == 0) continue;
+                    if (pid == 0)
+                    {
+                        continue;
+                    }
 
                     var currentAumid = AudioSourceProcessResolver.GetProcessAumid(pid);
 
@@ -111,7 +125,10 @@ public partial class AudioMixerService : IAudioMixerService, IDisposable
                     {
                         session.SimpleAudioVolume.Volume = targetVol;
 
-                        if (session.SimpleAudioVolume.Mute) session.SimpleAudioVolume.Mute = false;
+                        if (session.SimpleAudioVolume.Mute)
+                        {
+                            session.SimpleAudioVolume.Mute = false;
+                        }
                     }
                 }
                 catch
@@ -136,46 +153,64 @@ public partial class AudioMixerService : IAudioMixerService, IDisposable
 
     public int GetApplicationVolume(string? processNameOrAumid)
     {
-        if (string.IsNullOrEmpty(processNameOrAumid)) return -1;
+        if (string.IsNullOrEmpty(processNameOrAumid))
+        {
+            return -1;
+        }
 
         if (PlayerIdHelper.IsBetterLyrics(processNameOrAumid))
         {
             var vol = GetApplicationVolume(Environment.ProcessId);
-            if (vol != -1) return vol;
+            if (vol != -1)
+            {
+                return vol;
+            }
         }
 
         if (!processNameOrAumid.Contains("!"))
         {
             var procName = processNameOrAumid;
             if (procName.EndsWith(".exe", StringComparison.OrdinalIgnoreCase))
+            {
                 procName = procName.Substring(0, procName.Length - 4);
+            }
 
             var processes = Process.GetProcessesByName(procName);
 
             if (processes.Length > 0)
+            {
                 try
                 {
                     foreach (var p in processes)
+                    {
                         try
                         {
                             var vol = GetApplicationVolume(p.Id);
-                            if (vol != -1) return vol;
+                            if (vol != -1)
+                            {
+                                return vol;
+                            }
                         }
                         finally
                         {
                             p.Dispose();
                         }
+                    }
                 }
                 catch (Exception ex)
                 {
                     _logger.LogError(ex, "GetApplicationVolume");
                 }
+            }
         }
 
         try
         {
             using var defaultDevice = GetDefaultDevice();
-            if (defaultDevice == null) return -1;
+            if (defaultDevice == null)
+            {
+                return -1;
+            }
 
             var sessionManager = defaultDevice.AudioSessionManager;
             sessionManager.RefreshSessions();
@@ -187,12 +222,17 @@ public partial class AudioMixerService : IAudioMixerService, IDisposable
                 try
                 {
                     var pid = session.GetProcessID;
-                    if (pid == 0) continue;
+                    if (pid == 0)
+                    {
+                        continue;
+                    }
 
                     var currentAumid = AudioSourceProcessResolver.GetProcessAumid(pid);
 
                     if (string.Equals(currentAumid, processNameOrAumid, StringComparison.OrdinalIgnoreCase))
+                    {
                         return (int)(session.SimpleAudioVolume.Volume * 100);
+                    }
                 }
                 catch
                 {
@@ -213,7 +253,10 @@ public partial class AudioMixerService : IAudioMixerService, IDisposable
         try
         {
             using var defaultDevice = GetDefaultDevice();
-            if (defaultDevice == null) return;
+            if (defaultDevice == null)
+            {
+                return;
+            }
 
             var sessionManager = defaultDevice.AudioSessionManager;
             sessionManager.RefreshSessions();
@@ -227,7 +270,10 @@ public partial class AudioMixerService : IAudioMixerService, IDisposable
                     if (session.GetProcessID == targetPid)
                     {
                         action(session);
-                        if (stopAfterFirst) return;
+                        if (stopAfterFirst)
+                        {
+                            return;
+                        }
                     }
                 }
                 catch
@@ -246,12 +292,17 @@ public partial class AudioMixerService : IAudioMixerService, IDisposable
         try
         {
             using var defaultDevice = GetDefaultDevice();
-            if (defaultDevice == null) return;
+            if (defaultDevice == null)
+            {
+                return;
+            }
 
             var targetVol = Math.Clamp(volume, 0, 100) / 100f;
             defaultDevice.AudioEndpointVolume.MasterVolumeLevelScalar = targetVol;
             if (defaultDevice.AudioEndpointVolume.Mute)
+            {
                 defaultDevice.AudioEndpointVolume.Mute = false;
+            }
         }
         catch (Exception ex)
         {
@@ -264,7 +315,10 @@ public partial class AudioMixerService : IAudioMixerService, IDisposable
         try
         {
             using var defaultDevice = GetDefaultDevice();
-            if (defaultDevice == null) return -1;
+            if (defaultDevice == null)
+            {
+                return -1;
+            }
 
             return (int)(defaultDevice.AudioEndpointVolume.MasterVolumeLevelScalar * 100);
         }

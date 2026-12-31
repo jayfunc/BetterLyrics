@@ -38,9 +38,19 @@ public readonly partial struct RaindropEffect(
         var cube = Hlsl.Floor(hash / new Float3(1.0f, 2.0f, 4.0f)) % 2.0f * 2.0f - 1.0f;
         var cuboct = cube;
         var index = (int)(hash / 16.0f);
-        if (index == 0) cuboct.X = 0.0f;
-        else if (index == 1) cuboct.Y = 0.0f;
-        else cuboct.Z = 0.0f;
+        if (index == 0)
+        {
+            cuboct.X = 0.0f;
+        }
+        else if (index == 1)
+        {
+            cuboct.Y = 0.0f;
+        }
+        else
+        {
+            cuboct.Z = 0.0f;
+        }
+
         var type = Hlsl.Floor(hash / 8.0f) % 2.0f;
         var rhomb = (1.0f - type) * cube + type * (cuboct + Hlsl.Cross(cube, cuboct));
         var grad = cuboct * 1.22474487139f + rhomb;

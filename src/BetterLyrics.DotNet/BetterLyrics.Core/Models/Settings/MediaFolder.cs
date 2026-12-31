@@ -125,7 +125,10 @@ public partial class MediaFolder : ObservableObject
     {
         get
         {
-            if (IsLocal) return UriPath;
+            if (IsLocal)
+            {
+                return UriPath;
+            }
 
             var path = UriPath?.Replace("\\", "/").TrimStart('/', '\\');
             var summary =
@@ -141,7 +144,10 @@ public partial class MediaFolder : ObservableObject
     {
         try
         {
-            if (IsLocal) return new Uri(UriPath);
+            if (IsLocal)
+            {
+                return new Uri(UriPath);
+            }
 
             var builder = new UriBuilder
             {
@@ -153,7 +159,11 @@ public partial class MediaFolder : ObservableObject
             if (!string.IsNullOrEmpty(UriPath))
             {
                 var cleanPath = UriPath.Replace("\\", "/");
-                if (!cleanPath.StartsWith("/")) cleanPath = "/" + cleanPath;
+                if (!cleanPath.StartsWith("/"))
+                {
+                    cleanPath = "/" + cleanPath;
+                }
+
                 builder.Path = cleanPath;
             }
 

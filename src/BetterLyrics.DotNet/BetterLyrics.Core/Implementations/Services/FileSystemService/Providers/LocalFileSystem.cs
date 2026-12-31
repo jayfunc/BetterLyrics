@@ -20,7 +20,10 @@ public class LocalFileSystem : IUnifiedFileSystem
     public Task<bool> ConnectAsync()
     {
         var isExisted = Directory.Exists(_rootLocalPath);
-        if (isExisted) return Task.FromResult(true);
+        if (isExisted)
+        {
+            return Task.FromResult(true);
+        }
 
         throw new FileNotFoundException(null, _rootLocalPath);
     }
@@ -46,7 +49,10 @@ public class LocalFileSystem : IUnifiedFileSystem
                 parentUriString = parentFolder.Uri;
             }
 
-            if (!Directory.Exists(targetPath)) return result;
+            if (!Directory.Exists(targetPath))
+            {
+                return result;
+            }
 
             var dirInfo = new DirectoryInfo(targetPath);
 
@@ -54,7 +60,10 @@ public class LocalFileSystem : IUnifiedFileSystem
             {
                 // 跳过系统/隐藏文件
                 if ((item.Attributes & FileAttributes.Hidden) != 0 ||
-                    (item.Attributes & FileAttributes.System) != 0) continue;
+                    (item.Attributes & FileAttributes.System) != 0)
+                {
+                    continue;
+                }
 
                 var isDir = (item.Attributes & FileAttributes.Directory) == FileAttributes.Directory;
 
@@ -62,14 +71,20 @@ public class LocalFileSystem : IUnifiedFileSystem
                 {
                     var ext = item.Extension.ToLower();
                     // 过滤后缀名
-                    if (string.IsNullOrEmpty(ext) || !FileHelper.AllSupportedExtensions.Contains(ext)) continue;
+                    if (string.IsNullOrEmpty(ext) || !FileHelper.AllSupportedExtensions.Contains(ext))
+                    {
+                        continue;
+                    }
                 }
 
                 var itemUri = new Uri(item.FullName).AbsoluteUri;
 
                 long size = 0;
 
-                if (!isDir && item is FileInfo fi) size = fi.Length;
+                if (!isDir && item is FileInfo fi)
+                {
+                    size = fi.Length;
+                }
 
                 result.Add(new FilesIndexItem
                 {
@@ -98,7 +113,10 @@ public class LocalFileSystem : IUnifiedFileSystem
 
     public async Task<Stream?> OpenReadAsync(FilesIndexItem entity)
     {
-        if (entity == null) return null;
+        if (entity == null)
+        {
+            return null;
+        }
 
         var localPath = new Uri(entity.Uri).LocalPath;
 

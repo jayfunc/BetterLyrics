@@ -237,7 +237,10 @@ public sealed partial class NowPlayingWindow : BaseWindow,
             }
         }
 
-        if (!Visible) Activate();
+        if (!Visible)
+        {
+            Activate();
+        }
 
         _lyricsWindowVisibilityService.NotifyWindowLoaded(LyricsWindowStatus);
         UpdateNowPlayingBarStatus();
@@ -308,9 +311,14 @@ public sealed partial class NowPlayingWindow : BaseWindow,
         if (currentMonitor is not null)
         {
             if (!string.IsNullOrEmpty(currentMonitor.DevicePath))
+            {
                 LyricsWindowStatus.MonitorDevicePath = currentMonitor.DevicePath;
+            }
+
             if (!string.IsNullOrEmpty(currentMonitor.EdidId))
+            {
                 LyricsWindowStatus.MonitorEdid = currentMonitor.EdidId;
+            }
         }
     }
 
@@ -449,7 +457,10 @@ public sealed partial class NowPlayingWindow : BaseWindow,
     public void EnsureAppBarRegistered()
     {
         var status = LyricsWindowStatus;
-        if (!status.IsWorkArea) return;
+        if (!status.IsWorkArea)
+        {
+            return;
+        }
 
         _logger.LogDebug("Restoring the AppBar reservation of docked lyrics window \"{Name}\".", status.Name);
         _windowManagerProvider.SetIsAppBar(this, true);
@@ -462,7 +473,10 @@ public sealed partial class NowPlayingWindow : BaseWindow,
 
         MoveToTargetMonitorIfNeeded();
 
-        if (Visible && status.WindowState == LyricsWindowState.Opened) return;
+        if (Visible && status.WindowState == LyricsWindowState.Opened)
+        {
+            return;
+        }
 
         // OpenOrShowWindow also re-registers the AppBar of a docked window.
         _windowManagerProvider.OpenOrShowWindow<NowPlayingWindow>(status);
@@ -492,18 +506,27 @@ public sealed partial class NowPlayingWindow : BaseWindow,
             status.MonitorEdid,
             status.MonitorDeviceName);
 
-        if (target is null || string.IsNullOrEmpty(target.GdiDeviceName)) return;
+        if (target is null || string.IsNullOrEmpty(target.GdiDeviceName))
+        {
+            return;
+        }
 
         var targetMonitor = target.GdiDeviceName;
 
         var targetRect = _monitorProvider.GetMonitorRectFromDeviceName(targetMonitor);
-        if (targetRect == AppRect.Empty) return;
+        if (targetRect == AppRect.Empty)
+        {
+            return;
+        }
 
         // MonitorFromWindow reports the nearest monitor even for a fully off-screen window, so
         // the monitor identity alone cannot prove the window is actually visible on the target.
         // Check the real window rect and reposition when it does not intersect the target.
         var windowRect = GetWindowBounds();
-        if (windowRect.IntersectsWith(targetRect)) return;
+        if (windowRect.IntersectsWith(targetRect))
+        {
+            return;
+        }
 
         var currentMonitorInfo = _monitorProvider.GetMonitorInfoFromWindow(this);
         var newBounds = CalculatePlacement(windowRect, currentMonitorInfo.Item2, targetRect, true);
@@ -513,7 +536,10 @@ public sealed partial class NowPlayingWindow : BaseWindow,
 
     private AppRect GetWindowBounds()
     {
-        if (AppWindow is not { } appWindow) return LyricsWindowStatus.WindowBounds;
+        if (AppWindow is not { } appWindow)
+        {
+            return LyricsWindowStatus.WindowBounds;
+        }
 
         var position = appWindow.Position;
         var size = appWindow.Size;
@@ -575,7 +601,10 @@ public sealed partial class NowPlayingWindow : BaseWindow,
 
     public void SetTitleBarArea(TitleBarArea titleBarArea)
     {
-        if (AppWindow == null) return;
+        if (AppWindow == null)
+        {
+            return;
+        }
 
         var scale = RootGrid.XamlRoot?.RasterizationScale ?? 1.0;
 
@@ -684,7 +713,10 @@ public sealed partial class NowPlayingWindow : BaseWindow,
         {
             SyncMinimizedState();
 
-            if (AppWindow == null) return;
+            if (AppWindow == null)
+            {
+                return;
+            }
 
             var presenter = AppWindow.Presenter;
 
@@ -836,7 +868,10 @@ public sealed partial class NowPlayingWindow : BaseWindow,
     private void UpdateMouseEnterOpacityTracking()
     {
         var isEnabled = LyricsWindowStatus.IsMouseEnterOpacityEnabled;
-        if (!isEnabled) _isMouseInsideWindow = false;
+        if (!isEnabled)
+        {
+            _isMouseInsideWindow = false;
+        }
 
         NowPlayingPage.SetWindowHoverTracking(isEnabled);
         ApplyWindowOpacity();
@@ -860,7 +895,9 @@ public sealed partial class NowPlayingWindow : BaseWindow,
             : 1.0;
 
         if (Math.Abs(RootGrid.Opacity - targetOpacity) > 0.001)
+        {
             RootGrid.Opacity = targetOpacity;
+        }
     }
 
     private void UpdateTopCommandGridStatus()
@@ -869,38 +906,57 @@ public sealed partial class NowPlayingWindow : BaseWindow,
         {
             TopCenterCommandGrid.Visibility = Visibility.Visible;
             if (TopCommandGrid.Children.Contains(TopLeftCommandGrid))
+            {
                 TopCommandGrid.Children.Remove(TopLeftCommandGrid);
+            }
 
             if (TopCommandGrid.Children.Contains(TopRightCommandGrid))
+            {
                 TopCommandGrid.Children.Remove(TopRightCommandGrid);
+            }
 
             if (!TopCommandFlyoutContainer.Children.Contains(TopLeftCommandGrid))
+            {
                 TopCommandFlyoutContainer.Children.Add(TopLeftCommandGrid);
+            }
 
             if (!TopCommandFlyoutContainer.Children.Contains(TopRightCommandGrid))
+            {
                 TopCommandFlyoutContainer.Children.Add(TopRightCommandGrid);
+            }
         }
         else
         {
             TopCenterCommandGrid.Visibility = Visibility.Collapsed;
             TopCommandFlyoutContainer.Children.Clear();
-            if (!TopCommandGrid.Children.Contains(TopLeftCommandGrid)) TopCommandGrid.Children.Add(TopLeftCommandGrid);
+            if (!TopCommandGrid.Children.Contains(TopLeftCommandGrid))
+            {
+                TopCommandGrid.Children.Add(TopLeftCommandGrid);
+            }
 
             if (!TopCommandGrid.Children.Contains(TopRightCommandGrid))
+            {
                 TopCommandGrid.Children.Add(TopRightCommandGrid);
+            }
         }
     }
 
 
     private void StartOverlayInputHelper()
     {
-        if (_overlayInputTracker != null) return;
+        if (_overlayInputTracker != null)
+        {
+            return;
+        }
 
         _overlayInputTracker = new OverlayInputTracker(this);
         _overlayInputTracker.Register(RootGrid);
         _overlayInputTracker.Register(LockToggleButtonContainer);
         var bar = NowPlayingPage.PlaybackControlBar;
-        if (LyricsWindowStatus.KeepNowPlayingBarInteractiveWhenLocked && bar != null) _overlayInputTracker.Register(bar);
+        if (LyricsWindowStatus.KeepNowPlayingBarInteractiveWhenLocked && bar != null)
+        {
+            _overlayInputTracker.Register(bar);
+        }
 
         _overlayInputTracker.OnInteractiveAreaMoved = args =>
         {
@@ -936,12 +992,18 @@ public sealed partial class NowPlayingWindow : BaseWindow,
 
     private void UnlockButton_PointerEntered(object sender, PointerRoutedEventArgs e)
     {
-        if (LyricsWindowStatus.IsLocked) UnlockButton.Opacity = 1;
+        if (LyricsWindowStatus.IsLocked)
+        {
+            UnlockButton.Opacity = 1;
+        }
     }
 
     private void UnlockButton_PointerExited(object sender, PointerRoutedEventArgs e)
     {
-        if (LyricsWindowStatus.IsLocked) UnlockButton.Opacity = 0;
+        if (LyricsWindowStatus.IsLocked)
+        {
+            UnlockButton.Opacity = 0;
+        }
     }
 
     private void UnlockButton_Click(object sender, RoutedEventArgs e)
@@ -962,15 +1024,25 @@ public sealed partial class NowPlayingWindow : BaseWindow,
     private void FullscreenButton_Click(object sender, RoutedEventArgs e)
     {
         if (EnterFullscreenFontIcon.Opacity == 1)
+        {
             this.SetWindowPresenter(AppWindowPresenterKind.FullScreen);
-        else if (ExitFullscreenFontIcon.Opacity == 1) this.SetWindowPresenter(AppWindowPresenterKind.Overlapped);
+        }
+        else if (ExitFullscreenFontIcon.Opacity == 1)
+        {
+            this.SetWindowPresenter(AppWindowPresenterKind.Overlapped);
+        }
     }
 
     private void MaximizeButton_Click(object sender, RoutedEventArgs e)
     {
         if (EnterMaximizeFontIcon.Opacity == 1)
+        {
             this.Maximize();
-        else if (ExitMaximizeFontIcon.Opacity == 1) this.Restore();
+        }
+        else if (ExitMaximizeFontIcon.Opacity == 1)
+        {
+            this.Restore();
+        }
     }
 
     private void RootGrid_Loaded(object sender, RoutedEventArgs e)
@@ -988,19 +1060,25 @@ public sealed partial class NowPlayingWindow : BaseWindow,
     public void Receive(LyricsStyleColorConfigChangedMessage message)
     {
         if (message.Sender == LyricsWindowStatus.LyricsStyleSettings)
+        {
             RequestUpdateAlbumArtThemeColors();
+        }
     }
 
     public void Receive(LyricsBackgroundColorConfigChangedMessage message)
     {
         if (message.Sender == LyricsWindowStatus.LyricsBackgroundSettings)
+        {
             RequestUpdateAlbumArtThemeColors();
+        }
     }
 
     public void Receive(LyricsWindowPaletteConfigChangedMessage message)
     {
         if (message.Sender == LyricsWindowStatus)
+        {
             RequestUpdateAlbumArtThemeColors();
+        }
     }
 
     public void Receive(LyricsWindowAdaptToEnvironmentChangedMessage message)
@@ -1020,31 +1098,41 @@ public sealed partial class NowPlayingWindow : BaseWindow,
     public void Receive(LyricsWindowShownInSwitchersChangedMessage message)
     {
         if (message.Sender == LyricsWindowStatus)
+        {
             OnIsShownInSwitchersChanged();
+        }
     }
 
     public void Receive(LyricsWindowAlwaysOnTopChangedMessage message)
     {
         if (message.Sender == LyricsWindowStatus)
+        {
             OnIsAlwaysOnTopChanged();
+        }
     }
 
     public void Receive(LyricsWindowAlwaysOnTopPollingChangedMessage message)
     {
         if (message.Sender == LyricsWindowStatus)
+        {
             OnIsAlwaysOnTopPollingChanged();
+        }
     }
 
     public void Receive(LyricsWindowLockConfigChangedMessage message)
     {
         if (message.Sender == LyricsWindowStatus)
+        {
             OnIsLockedChanged();
+        }
     }
 
     public void Receive(LyricsWindowPlayingBarConfigChangedMessage message)
     {
         if (message.Sender == LyricsWindowStatus)
+        {
             UpdateNowPlayingBarStatus();
+        }
     }
 
     public void Receive(AlbumArtBytesChangedMessage message)
@@ -1055,30 +1143,40 @@ public sealed partial class NowPlayingWindow : BaseWindow,
     public void Receive(LyricsWindowWorkAreaConfigChangedMessage message)
     {
         if (message.Sender == LyricsWindowStatus)
+        {
             OnWorkAreaChanged();
+        }
     }
 
     public void Receive(LyricsWindowNameChangedMessage message)
     {
         if (message.Sender == LyricsWindowStatus)
+        {
             Title = $"{LyricsWindowStatus.Name} - {Core.Constants.App.AppName}";
+        }
     }
 
     public void Receive(LyricsWindowTaskbarPlacementChangedMessage message)
     {
         if (message.Sender == LyricsWindowStatus)
+        {
             _taskbarHook?.UpdatePlacement(LyricsWindowStatus.TaskbarPlacement);
+        }
     }
 
     public void Receive(LyricsWindowTitleBarAreaChangedMessage message)
     {
         if (message.Sender == LyricsWindowStatus)
+        {
             OnTitleBarAreaChanged();
+        }
     }
 
     public void Receive(LyricsWindowMouseEnterOpacityChangedMessage message)
     {
         if (message.Sender == LyricsWindowStatus)
+        {
             UpdateMouseEnterOpacityTracking();
+        }
     }
 }

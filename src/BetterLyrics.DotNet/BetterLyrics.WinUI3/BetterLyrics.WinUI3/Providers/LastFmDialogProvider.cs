@@ -48,7 +48,10 @@ public class LastFmDialogProvider : ILastFmDialogProvider
     {
         var dialogXamlRoot = _windowManagerProvider.GetWindow<SettingsWindow>()?.Content.XamlRoot ??
                              _windowManagerProvider.GetWindows<NowPlayingWindow>().FirstOrDefault()?.Content.XamlRoot;
-        if (dialogXamlRoot == null) return;
+        if (dialogXamlRoot == null)
+        {
+            return;
+        }
 
         var dialog = new ContentDialog
         {

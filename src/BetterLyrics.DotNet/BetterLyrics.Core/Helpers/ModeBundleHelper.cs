@@ -1,10 +1,7 @@
 using BetterLyrics.Core.Models;
 using BetterLyrics.Core.Models.Settings;
 using BetterLyrics.Core.Serialization;
-using System;
-using System.IO;
 using System.IO.Compression;
-using System.Linq;
 using System.Text;
 using System.Text.Json;
 
@@ -41,8 +38,10 @@ public static class ModeBundleHelper
             JsonSerializer.Serialize(mode, SourceGenerationContext.Default.LyricsWindowStatus));
 
         if (layout != null)
+        {
             WriteEntry(archive, "layout.json",
                 JsonSerializer.Serialize(layout, SourceGenerationContext.Default.LayoutProfile));
+        }
     }
 
     public static ModeBundleReadResult Read(Stream stream)
@@ -51,7 +50,9 @@ public static class ModeBundleHelper
         {
             using var archive = new ZipArchive(stream, ZipArchiveMode.Read, leaveOpen: true);
             if (archive.Entries.Count == 0 || archive.Entries.Count > MaxEntryCount)
+            {
                 return Invalid;
+            }
 
             var manifestEntry = archive.Entries.FirstOrDefault(x =>
                 x.Name.Equals(ManifestEntryName, StringComparison.OrdinalIgnoreCase));
@@ -61,7 +62,9 @@ public static class ModeBundleHelper
                 var manifestJson = TryReadEntry(manifestEntry);
                 var manifestStatus = ModeBundleReadStatus.InvalidPackage;
                 if (manifestJson == null || !TryValidateManifest(manifestJson, out manifestStatus))
+                {
                     return new ModeBundleReadResult(manifestStatus, null, null);
+                }
             }
 
             LyricsWindowStatus? mode = null;
@@ -69,21 +72,43 @@ public static class ModeBundleHelper
 
             foreach (var entry in archive.Entries)
             {
-                if (string.IsNullOrEmpty(entry.Name)) continue;
-                if (manifestEntry != null && entry.FullName == manifestEntry.FullName) continue;
-                if (!entry.Name.EndsWith(".json", StringComparison.OrdinalIgnoreCase)) continue;
+                if (string.IsNullOrEmpty(entry.Name))
+                {
+                    continue;
+                }
+
+                if (manifestEntry != null && entry.FullName == manifestEntry.FullName)
+                {
+                    continue;
+                }
+
+                if (!entry.Name.EndsWith(".json", StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
 
                 var json = TryReadEntry(entry);
-                if (json == null) continue;
+                if (json == null)
+                {
+                    continue;
+                }
 
                 if (TryDeserializeMode(json, out var parsedMode))
                 {
-                    if (mode != null) return Invalid;
+                    if (mode != null)
+                    {
+                        return Invalid;
+                    }
+
                     mode = parsedMode;
                 }
                 else if (TryDeserializeLayout(json, out var parsedLayout))
                 {
-                    if (layout != null) return Invalid;
+                    if (layout != null)
+                    {
+                        return Invalid;
+                    }
+
                     layout = parsedLayout;
                 }
             }
@@ -107,7 +132,9 @@ public static class ModeBundleHelper
             using var document = JsonDocument.Parse(json);
             if (document.RootElement.ValueKind != JsonValueKind.Object ||
                 !document.RootElement.TryGetProperty(nameof(LyricsWindowStatus.WindowBounds), out _))
+            {
                 return false;
+            }
 
             status = JsonSerializer.Deserialize(json, SourceGenerationContext.Default.LyricsWindowStatus);
             return status != null;
@@ -129,7 +156,9 @@ public static class ModeBundleHelper
                 !document.RootElement.TryGetProperty(nameof(LayoutProfile.RowDefinitions), out _) ||
                 !document.RootElement.TryGetProperty(nameof(LayoutProfile.ColumnDefinitions), out _) ||
                 !document.RootElement.TryGetProperty(nameof(LayoutProfile.Placements), out _))
+            {
                 return false;
+            }
 
             layout = JsonSerializer.Deserialize(json, SourceGenerationContext.Default.LayoutProfile);
             return layout != null;
@@ -172,18 +201,25 @@ public static class ModeBundleHelper
         {
             using var document = JsonDocument.Parse(json);
             var root = document.RootElement;
-            if (root.ValueKind != JsonValueKind.Object) return false;
+            if (root.ValueKind != JsonValueKind.Object)
+            {
+                return false;
+            }
 
             if (!root.TryGetProperty("format", out var format) ||
                 format.ValueKind != JsonValueKind.String ||
                 format.GetString() != Format)
+            {
                 return false;
+            }
 
             if (!root.TryGetProperty("version", out var version) ||
                 version.ValueKind != JsonValueKind.Number ||
                 !version.TryGetInt32(out var versionValue) ||
                 versionValue < 1)
+            {
                 return false;
+            }
 
             if (versionValue > Version)
             {
@@ -211,7 +247,11 @@ public static class ModeBundleHelper
             int read;
             while ((read = stream.Read(buffer, 0, buffer.Length)) > 0)
             {
-                if (memory.Length + read > MaxEntryBytes) return null;
+                if (memory.Length + read > MaxEntryBytes)
+                {
+                    return null;
+                }
+
                 memory.Write(buffer, 0, read);
             }
 

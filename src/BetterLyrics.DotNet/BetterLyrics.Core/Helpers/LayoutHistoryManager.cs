@@ -23,7 +23,10 @@ public class LayoutHistoryManager
 
     public void SaveSnapshot(LayoutProfile profile)
     {
-        if (profile == null) return;
+        if (profile == null)
+        {
+            return;
+        }
 
         var newJson = JsonSerializer.Serialize(profile, _jsonOptions);
 
@@ -39,7 +42,10 @@ public class LayoutHistoryManager
 
     public LayoutProfile? Undo()
     {
-        if (!CanUndo) return null;
+        if (!CanUndo)
+        {
+            return null;
+        }
 
         _redoStack.Push(_currentStateJson);
         _currentStateJson = _undoStack.Pop();
@@ -51,7 +57,10 @@ public class LayoutHistoryManager
 
     public LayoutProfile? Redo()
     {
-        if (!CanRedo) return null;
+        if (!CanRedo)
+        {
+            return null;
+        }
 
         _undoStack.Push(_currentStateJson);
         _currentStateJson = _redoStack.Pop();

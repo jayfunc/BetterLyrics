@@ -20,7 +20,11 @@ public partial class DisplayLanguageCodeToIndexConverter : IValueConverter
 
     public object ConvertBack(object value, Type targetType, object parameter, string language)
     {
-        if (value is int index) return LanguageHelper.SupportedDisplayLanguages.ElementAt(index).LanguageCode;
+        if (value is int index)
+        {
+            return LanguageHelper.SupportedDisplayLanguages.ElementAt(index).LanguageCode;
+        }
+
         return "";
     }
 }

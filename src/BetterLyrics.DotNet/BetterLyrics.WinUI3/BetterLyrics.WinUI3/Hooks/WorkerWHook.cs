@@ -36,14 +36,20 @@ public class WorkerWHook
 
     public static void PinToDesktop(NowPlayingWindow window)
     {
-        if (window == null) throw new ArgumentNullException(nameof(window));
+        if (window == null)
+        {
+            throw new ArgumentNullException(nameof(window));
+        }
 
         var windowHandle = (HWND)WindowNative.GetWindowHandle(window);
 
         lock (_lock)
         {
             // 如果已经固定，则忽略
-            if (_pinnedWindows.ContainsKey(windowHandle)) return;
+            if (_pinnedWindows.ContainsKey(windowHandle))
+            {
+                return;
+            }
 
             // 如果这是第一个被固定的窗口，触发 WorkerW 生成并启动监听
             if (_pinnedWindows.Count == 0)
@@ -56,7 +62,10 @@ public class WorkerWHook
 
                 _hWorkerW = FindWindowEx(hProgman, HWND.NULL, "WorkerW");
 
-                if (_hWorkerW != HWND.NULL) StartListening();
+                if (_hWorkerW != HWND.NULL)
+                {
+                    StartListening();
+                }
             }
 
             // 绑定当前窗口到 WorkerW
@@ -64,7 +73,10 @@ public class WorkerWHook
             {
                 _pinnedWindows[windowHandle] = window;
 
-                if (_subclassDelegate == null) _subclassDelegate = WindowSubclassProc;
+                if (_subclassDelegate == null)
+                {
+                    _subclassDelegate = WindowSubclassProc;
+                }
 
                 // 为当前窗口挂载子类化
                 SetWindowSubclass(windowHandle, _subclassDelegate, _subclassId, IntPtr.Zero);
@@ -79,15 +91,24 @@ public class WorkerWHook
 
     public static void UnpinFromDesktop(NowPlayingWindow window)
     {
-        if (window == null) throw new ArgumentNullException(nameof(window));
+        if (window == null)
+        {
+            throw new ArgumentNullException(nameof(window));
+        }
 
         var windowHandle = (HWND)WindowNative.GetWindowHandle(window);
 
         lock (_lock)
         {
-            if (!_pinnedWindows.ContainsKey(windowHandle)) return;
+            if (!_pinnedWindows.ContainsKey(windowHandle))
+            {
+                return;
+            }
 
-            if (_subclassDelegate != null) RemoveWindowSubclass(windowHandle, _subclassDelegate, _subclassId);
+            if (_subclassDelegate != null)
+            {
+                RemoveWindowSubclass(windowHandle, _subclassDelegate, _subclassId);
+            }
 
             var windowBounds = window.LyricsWindowStatus.WindowBounds;
 
@@ -119,7 +140,9 @@ public class WorkerWHook
         }
 
         if (uMsg == (uint)WindowMessage.WM_SETTINGCHANGE)
+        {
             if (wParam.ToInt32() == (int)SPI.SPI_SETDESKWALLPAPER)
+            {
                 // 防止多个窗口同时接收到壁纸更改消息导致多次重新固定
                 if (!_isRepinning)
                 {
@@ -132,6 +155,7 @@ public class WorkerWHook
                     }
 
                     if (triggerWindow != null)
+                    {
                         triggerWindow.DispatcherQueue.TryEnqueue(async () =>
                         {
                             List<NowPlayingWindow> windowsToSave;
@@ -141,28 +165,41 @@ public class WorkerWHook
                             }
 
                             // 卸载所有窗口
-                            foreach (var w in windowsToSave) UnpinFromDesktop(w);
+                            foreach (var w in windowsToSave)
+                            {
+                                UnpinFromDesktop(w);
+                            }
 
                             await Task.Delay(800);
 
                             // 重新固定所有窗口
-                            foreach (var w in windowsToSave) PinToDesktop(w);
+                            foreach (var w in windowsToSave)
+                            {
+                                PinToDesktop(w);
+                            }
 
                             _isRepinning = false;
                         });
+                    }
                 }
+            }
+        }
 
         return DefSubclassProc(hWnd, uMsg, wParam, lParam);
     }
 
     private static void StartListening()
     {
-        if (_hWorkerW == HWND.NULL) return;
+        if (_hWorkerW == HWND.NULL)
+        {
+            return;
+        }
 
         var workerThreadId = GetWindowThreadProcessId(_hWorkerW, out var workerProcessId);
         _winEventDelegate = WinEventCallback;
 
         if (_hLocationWinEventHook == null || _hLocationWinEventHook.IsInvalid)
+        {
             _hLocationWinEventHook = SetWinEventHook(
                 EventConstant.EVENT_OBJECT_LOCATIONCHANGE,
                 EventConstant.EVENT_OBJECT_LOCATIONCHANGE,
@@ -171,6 +208,7 @@ public class WorkerWHook
                 workerProcessId,
                 workerThreadId,
                 WINEVENT.WINEVENT_OUTOFCONTEXT);
+        }
 
         _debounceTimer = new Timer(200);
         _debounceTimer.AutoReset = false;
@@ -223,7 +261,10 @@ public class WorkerWHook
 
     private static void RepositionWindow(HWND windowHandle, NowPlayingWindow window)
     {
-        if (_hWorkerW == HWND.NULL) return;
+        if (_hWorkerW == HWND.NULL)
+        {
+            return;
+        }
 
         GetWindowRect(windowHandle, out var windowRect);
         POINT pt = new() { X = windowRect.X, Y = windowRect.Y };

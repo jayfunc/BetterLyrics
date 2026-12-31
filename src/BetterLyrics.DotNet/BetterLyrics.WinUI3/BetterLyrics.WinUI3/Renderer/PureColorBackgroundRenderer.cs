@@ -14,7 +14,10 @@ public class PureColorBackgroundRenderer
         double opacity,
         bool isEnabled)
     {
-        if (!isEnabled || opacity <= 0) return;
+        if (!isEnabled || opacity <= 0)
+        {
+            return;
+        }
 
         ds.FillRectangle(
             bounds,

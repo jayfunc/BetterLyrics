@@ -43,7 +43,10 @@ public class PluginConfigurator : IConfigurator
 
     private void EnsureConfigDir()
     {
-        if (!Directory.Exists(_pluginCfgDir)) Directory.CreateDirectory(_pluginCfgDir);
+        if (!Directory.Exists(_pluginCfgDir))
+        {
+            Directory.CreateDirectory(_pluginCfgDir);
+        }
     }
 
     private void SaveSettings()

@@ -1,8 +1,7 @@
 using BetterLyrics.Core.Enums;
+using FluentIcons.Common;
 using Microsoft.UI.Xaml.Data;
 using System;
-
-using FluentIcons.Common;
 namespace BetterLyrics.WinUI3.Converters;
 
 public partial class ComponentTypeToIconConverter : IValueConverter
@@ -10,6 +9,7 @@ public partial class ComponentTypeToIconConverter : IValueConverter
     public object Convert(object value, Type targetType, object parameter, string language)
     {
         if (value is ComponentType type)
+        {
             return type switch
             {
                 ComponentType.AlbumArt => Symbol.Album,
@@ -21,6 +21,8 @@ public partial class ComponentTypeToIconConverter : IValueConverter
                 ComponentType.PlaybackControl => Symbol.Play,
                 _ => Symbol.Globe
             };
+        }
+
         return Symbol.Globe;
     }
 

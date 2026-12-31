@@ -47,7 +47,10 @@ public static class M3uPlaylistFile
             pendingLines = [];
         }
 
-        if (pendingLines.Count > 0) AddEntry(entries, pendingLines, null);
+        if (pendingLines.Count > 0)
+        {
+            AddEntry(entries, pendingLines, null);
+        }
 
         return entries;
     }
@@ -67,16 +70,30 @@ public static class M3uPlaylistFile
         foreach (var track in allTracks)
         {
             var path = GetTrackPath(track);
-            if (path != null) tracksByPath.TryAdd(path, track);
+            if (path != null)
+            {
+                tracksByPath.TryAdd(path, track);
+            }
         }
 
         var result = new List<ExtendedTrack>();
         var seenPaths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (var entry in entries)
         {
-            if (entry.TrackPath is not { } path) continue;
-            if (!tracksByPath.TryGetValue(path, out var track)) continue;
-            if (seenPaths.Add(path)) result.Add(track);
+            if (entry.TrackPath is not { } path)
+            {
+                continue;
+            }
+
+            if (!tracksByPath.TryGetValue(path, out var track))
+            {
+                continue;
+            }
+
+            if (seenPaths.Add(path))
+            {
+                result.Add(track);
+            }
         }
 
         return result;
@@ -93,7 +110,10 @@ public static class M3uPlaylistFile
         foreach (var track in displayOrder)
         {
             var path = GetTrackPath(track);
-            if (path == null || !displayedPaths.Add(path)) return false;
+            if (path == null || !displayedPaths.Add(path))
+            {
+                return false;
+            }
         }
 
         var entriesByPath = new Dictionary<string, M3uPlaylistEntry>(StringComparer.OrdinalIgnoreCase);
@@ -101,21 +121,39 @@ public static class M3uPlaylistFile
         for (var i = 0; i < entries.Count; i++)
         {
             var path = entries[i].TrackPath;
-            if (path == null || !displayedPaths.Contains(path)) continue;
-            if (entriesByPath.TryAdd(path, entries[i])) slots.Add(i);
+            if (path == null || !displayedPaths.Contains(path))
+            {
+                continue;
+            }
+
+            if (entriesByPath.TryAdd(path, entries[i]))
+            {
+                slots.Add(i);
+            }
         }
 
-        if (slots.Count != displayOrder.Count) return false;
+        if (slots.Count != displayOrder.Count)
+        {
+            return false;
+        }
 
         var orderedEntries = new M3uPlaylistEntry[displayOrder.Count];
         for (var i = 0; i < displayOrder.Count; i++)
         {
             var path = GetTrackPath(displayOrder[i]);
-            if (path == null || !entriesByPath.TryGetValue(path, out var entry)) return false;
+            if (path == null || !entriesByPath.TryGetValue(path, out var entry))
+            {
+                return false;
+            }
+
             orderedEntries[i] = entry;
         }
 
-        for (var i = 0; i < slots.Count; i++) entries[slots[i]] = orderedEntries[i];
+        for (var i = 0; i < slots.Count; i++)
+        {
+            entries[slots[i]] = orderedEntries[i];
+        }
+
         return true;
     }
 
@@ -128,7 +166,11 @@ public static class M3uPlaylistFile
 
     public static string? GetTrackPath(ExtendedTrack track)
     {
-        if (string.IsNullOrEmpty(track.Uri)) return null;
+        if (string.IsNullOrEmpty(track.Uri))
+        {
+            return null;
+        }
+
         try
         {
             var uri = new Uri(track.Uri);

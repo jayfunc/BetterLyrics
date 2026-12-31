@@ -29,7 +29,10 @@ public sealed class TitleBarPassthroughRegion
 
     private void Target_Loaded(object sender, RoutedEventArgs e)
     {
-        if (sender is not FrameworkElement target || _loadedTargets.Contains(target)) return;
+        if (sender is not FrameworkElement target || _loadedTargets.Contains(target))
+        {
+            return;
+        }
 
         _loadedTargets.Add(target);
         target.LayoutUpdated += Target_LayoutUpdated;
@@ -40,7 +43,10 @@ public sealed class TitleBarPassthroughRegion
 
     private void Target_Unloaded(object sender, RoutedEventArgs e)
     {
-        if (sender is not FrameworkElement target) return;
+        if (sender is not FrameworkElement target)
+        {
+            return;
+        }
 
         target.LayoutUpdated -= Target_LayoutUpdated;
         target.SizeChanged -= Target_SizeChanged;
@@ -59,7 +65,10 @@ public sealed class TitleBarPassthroughRegion
 
     private void AttachXamlRoot(XamlRoot? xamlRoot)
     {
-        if (_attachedXamlRoot == xamlRoot) return;
+        if (_attachedXamlRoot == xamlRoot)
+        {
+            return;
+        }
 
         DetachXamlRoot();
         _attachedXamlRoot = xamlRoot;
@@ -90,7 +99,10 @@ public sealed class TitleBarPassthroughRegion
     private void Update()
     {
         var xamlRoot = _attachedXamlRoot;
-        if (xamlRoot == null) return;
+        if (xamlRoot == null)
+        {
+            return;
+        }
 
         try
         {
@@ -122,11 +134,17 @@ public sealed class TitleBarPassthroughRegion
             }
 
             var newRects = rects.ToArray();
-            if (_isRegionSet && RectsEqual(newRects, _rects)) return;
+            if (_isRegionSet && RectsEqual(newRects, _rects))
+            {
+                return;
+            }
 
             _nonClientPointerSource ??=
                 InputNonClientPointerSource.GetForWindowId(xamlRoot.ContentIslandEnvironment.AppWindowId);
-            if (_nonClientPointerSource == null) return;
+            if (_nonClientPointerSource == null)
+            {
+                return;
+            }
 
             _nonClientPointerSource.SetRegionRects(NonClientRegionKind.Passthrough, newRects);
             _rects = newRects;
@@ -140,18 +158,27 @@ public sealed class TitleBarPassthroughRegion
 
     private static bool RectsEqual(RectInt32[] a, RectInt32[] b)
     {
-        if (a.Length != b.Length) return false;
+        if (a.Length != b.Length)
+        {
+            return false;
+        }
 
         for (var i = 0; i < a.Length; i++)
         {
-            if (!a[i].Equals(b[i])) return false;
+            if (!a[i].Equals(b[i]))
+            {
+                return false;
+            }
         }
         return true;
     }
 
     private void Clear()
     {
-        if (!_isRegionSet) return;
+        if (!_isRegionSet)
+        {
+            return;
+        }
 
         try
         {

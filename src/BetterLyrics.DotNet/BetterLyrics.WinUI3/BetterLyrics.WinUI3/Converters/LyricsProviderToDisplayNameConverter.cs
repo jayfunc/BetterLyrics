@@ -32,9 +32,15 @@ public partial class LyricsProviderToDisplayNameConverter : IValueConverter
         {
             var plugin = _settingsService.AppSettings.PluginsInfo
                 .FirstOrDefault(x => _pluginService.GetPluginHashedId(x.Id) == (int)provider)?.Plugin;
-            if (plugin == null) return "N/A";
+            if (plugin == null)
+            {
+                return "N/A";
+            }
 
-            if (string.IsNullOrEmpty(plugin.Title)) return plugin.Id;
+            if (string.IsNullOrEmpty(plugin.Title))
+            {
+                return plugin.Id;
+            }
 
             return plugin.Title;
         }

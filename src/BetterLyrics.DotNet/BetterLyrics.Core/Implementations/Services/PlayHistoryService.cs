@@ -42,7 +42,10 @@ public class PlayHistoryService : IPlayHistoryService
 
     public Task AddLogAsync(PlayHistoryItem item)
     {
-        if (item.StartedAt.Kind != DateTimeKind.Utc) item.StartedAt = item.StartedAt.ToUniversalTime();
+        if (item.StartedAt.Kind != DateTimeKind.Utc)
+        {
+            item.StartedAt = item.StartedAt.ToUniversalTime();
+        }
 
         var col = GetCollection();
         col.Insert(item);
