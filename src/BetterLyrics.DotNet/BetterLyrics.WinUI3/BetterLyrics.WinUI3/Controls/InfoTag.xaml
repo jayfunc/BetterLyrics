@@ -16,59 +16,46 @@
         Style="{StaticResource CardGridStyle}"
         Tapped="OnTapped">
 
-        <Grid>
-            <StackPanel
-                Margin="8,2"
+        <StackPanel
+            Margin="8,2"
+            VerticalAlignment="Center"
+            Orientation="Horizontal"
+            Spacing="4">
+
+            <Ellipse
+                x:Name="IndicatorDot"
+                Width="7"
+                Height="7"
+                Margin="2,0"
                 VerticalAlignment="Center"
-                Orientation="Horizontal"
-                Spacing="4">
+                Fill="{ThemeResource AccentFillColorDefaultBrush}"
+                Visibility="{x:Bind IndicatorVisibility, Mode=OneWay}" />
 
-                <Ellipse
-                    x:Name="IndicatorDot"
-                    Width="7"
-                    Height="7"
-                    Margin="2,0"
-                    VerticalAlignment="Center"
-                    Fill="{ThemeResource AccentFillColorDefaultBrush}"
-                    Visibility="{x:Bind IndicatorVisibility, Mode=OneWay}" />
+            <ic:SymbolIcon
+                x:Name="TagIcon"
+                Margin="0,2"
+                FontSize="12"
+                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                Symbol="{x:Bind DisplayIcon, Mode=OneWay}"
+                Visibility="{x:Bind HasIcon, Mode=OneWay}" />
 
-                <ic:SymbolIcon
-                    x:Name="TagIcon"
-                    Margin="0,2"
-                    FontSize="12"
-                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                    Symbol="{x:Bind DisplayIcon, Mode=OneWay}"
-                    Visibility="{x:Bind HasIcon, Mode=OneWay}" />
+            <TextBlock
+                x:Name="TagText"
+                FontWeight="SemiBold"
+                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                Style="{StaticResource CaptionTextBlockStyle}"
+                Text="{x:Bind Text, Mode=OneWay}"
+                Visibility="{x:Bind HasText, Mode=OneWay}" />
 
-                <TextBlock
-                    x:Name="TagText"
-                    FontWeight="SemiBold"
-                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                    Style="{StaticResource CaptionTextBlockStyle}"
-                    Text="{x:Bind Text, Mode=OneWay}"
-                    Visibility="{x:Bind HasText, Mode=OneWay}" />
-
-                <TextBlock
-                    x:Name="TagValue"
-                    MaxWidth="{x:Bind ValueMaxWidth, Mode=OneWay}"
-                    FontWeight="SemiBold"
-                    Foreground="{ThemeResource TextFillColorPrimaryBrush}"
-                    Style="{StaticResource CaptionTextBlockStyle}"
-                    Text="{x:Bind Value, Mode=OneWay}"
-                    TextTrimming="CharacterEllipsis"
-                    Visibility="{x:Bind HasValue, Mode=OneWay}" />
-            </StackPanel>
-            <Line
-                x:Name="DisabledStrikethrough"
-                Margin="6,2"
-                Stretch="Fill"
-                Stroke="{ThemeResource TextFillColorSecondaryBrush}"
-                StrokeThickness="1.5"
-                Visibility="Collapsed"
-                X1="0"
-                X2="1"
-                Y1="0"
-                Y2="1" />
-        </Grid>
+            <TextBlock
+                x:Name="TagValue"
+                MaxWidth="{x:Bind ValueMaxWidth, Mode=OneWay}"
+                FontWeight="SemiBold"
+                Foreground="{ThemeResource TextFillColorPrimaryBrush}"
+                Style="{StaticResource CaptionTextBlockStyle}"
+                Text="{x:Bind Value, Mode=OneWay}"
+                TextTrimming="CharacterEllipsis"
+                Visibility="{x:Bind HasValue, Mode=OneWay}" />
+        </StackPanel>
     </Grid>
 </UserControl>

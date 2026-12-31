@@ -379,7 +379,7 @@
 
                                             <!--  Transliteration Indicator  -->
                                             <local:InfoTag
-                                                Icon="TextFont"
+                                                Icon="ReadAloud"
                                                 IsInactive="{x:Bind IsTransliterationNotAvailable, Mode=OneWay}"
                                                 Theme="{x:Bind local:LyricsSearchControl.GetInfoTagTheme(IsTransliterationIntrinsic), Mode=OneWay}">
                                                 <ToolTipService.ToolTip>

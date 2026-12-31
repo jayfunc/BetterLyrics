@@ -63,12 +63,7 @@ public sealed partial class InfoTag : UserControl
 
     private void UpdateDisabledVisuals()
     {
-        var isInactive = !IsEnabled || IsInactive;
-        Opacity = isInactive ? 0.6 : 1.0;
-        if (DisabledStrikethrough != null)
-        {
-            DisabledStrikethrough.Visibility = isInactive ? Visibility.Visible : Visibility.Collapsed;
-        }
+        Opacity = !IsEnabled || IsInactive ? 0.6 : 1.0;
     }
 
     public string Text
