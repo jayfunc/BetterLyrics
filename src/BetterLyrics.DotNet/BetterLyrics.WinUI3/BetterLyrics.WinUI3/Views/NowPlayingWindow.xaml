@@ -5,13 +5,13 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:ic="using:FluentIcons.WinUI"
+    xmlns:icx="using:FluentIcons.WinUI.Markup"
     xmlns:local="using:BetterLyrics.WinUI3.Views"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:uc="using:BetterLyrics.WinUI3.Controls"
     xmlns:ui="using:CommunityToolkit.WinUI"
-    mc:Ignorable="d"
-    xmlns:ic="using:FluentIcons.WinUI"
-    xmlns:icx="using:FluentIcons.WinUI.Markup">
+    mc:Ignorable="d">
 
     <Grid
         x:Name="RootGrid"
@@ -52,9 +52,7 @@
                         x:Name="MusicGalleryButton"
                         Click="MusicGalleryButton_Click"
                         Style="{ThemeResource TitleBarButtonStyle}">
-                        <ic:SymbolIcon
-                            FontSize="12"
-                            Symbol="Library" />
+                        <ic:SymbolIcon FontSize="12" Symbol="Library" />
                         <ToolTipService.ToolTip>
                             <ToolTip x:Uid="HostWindowMusicGalleryButtonToolTip" />
                         </ToolTipService.ToolTip>
@@ -64,9 +62,7 @@
                         x:Name="SettingsWindowButton"
                         Click="SettingsWindowButton_Click"
                         Style="{ThemeResource TitleBarButtonStyle}">
-                        <ic:SymbolIcon
-                            FontSize="12"
-                            Symbol="Settings" />
+                        <ic:SymbolIcon FontSize="12" Symbol="Settings" />
                         <ToolTipService.ToolTip>
                             <ToolTip x:Uid="HostWindowSettingsButtonToolTip" />
                         </ToolTipService.ToolTip>
@@ -76,9 +72,7 @@
                         x:Name="LyricsWindowSwitchButton"
                         Click="LyricsWindowSwitchButton_Click"
                         Style="{ThemeResource TitleBarButtonStyle}">
-                        <ic:SymbolIcon
-                            FontSize="12"
-                            Symbol="ArrowSwap" />
+                        <ic:SymbolIcon FontSize="12" Symbol="ArrowSwap" />
                         <ToolTipService.ToolTip>
                             <ToolTip x:Uid="LyricsWindowSwitchButtonToolTip" />
                         </ToolTipService.ToolTip>
@@ -102,7 +96,8 @@
                     <Button
                         x:Name="LockButton"
                         Click="LockButton_Click"
-                        Content="{icx:SymbolIcon Symbol=LockClosed, FontSize=12}"
+                        Content="{icx:SymbolIcon Symbol=LockClosed,
+                                                 FontSize=12}"
                         Style="{ThemeResource TitleBarButtonStyle}">
                         <Button.OpacityTransition>
                             <ScalarTransition />
@@ -114,13 +109,12 @@
                         Click="AOTButton_Click"
                         Style="{ThemeResource TitleBarButtonStyle}">
                         <Grid>
-                            <ic:SymbolIcon
-                                FontSize="12"
-                                Symbol="Pin" />
+                            <ic:SymbolIcon FontSize="12" Symbol="Pin" />
                             <ic:SymbolIcon
                                 x:Name="PinFillFontIcon"
                                 FontSize="12"
-                                Symbol="Pin" IconVariant="Filled">
+                                IconVariant="Filled"
+                                Symbol="Pin">
                                 <ic:SymbolIcon.OpacityTransition>
                                     <ScalarTransition />
                                 </ic:SymbolIcon.OpacityTransition>
@@ -144,8 +138,8 @@
                             <ic:SymbolIcon
                                 x:Name="ExitFullscreenFontIcon"
                                 FontSize="12"
-                                Symbol="ArrowMinimizeTopLeftBottomRight"
-                                Opacity="0">
+                                Opacity="0"
+                                Symbol="ArrowMinimizeTopLeftBottomRight">
                                 <ic:SymbolIcon.OpacityTransition>
                                     <ScalarTransition />
                                 </ic:SymbolIcon.OpacityTransition>
@@ -157,9 +151,7 @@
                         x:Name="MinimizeButton"
                         Click="MinimizeButton_Click"
                         Style="{ThemeResource TitleBarButtonStyle}">
-                        <ic:SymbolIcon
-                            FontSize="12"
-                            Symbol="Subtract" />
+                        <ic:SymbolIcon FontSize="12" Symbol="Subtract" />
                     </Button>
 
                     <Button
@@ -178,8 +170,8 @@
                             <ic:SymbolIcon
                                 x:Name="ExitMaximizeFontIcon"
                                 FontSize="12"
-                                Symbol="PictureInPicture"
-                                Opacity="0">
+                                Opacity="0"
+                                Symbol="PictureInPicture">
                                 <ic:SymbolIcon.OpacityTransition>
                                     <ScalarTransition />
                                 </ic:SymbolIcon.OpacityTransition>
@@ -191,9 +183,7 @@
                         x:Name="CloseButton"
                         Click="CloseButton_Click"
                         Style="{ThemeResource TitleBarButtonStyle}">
-                        <ic:SymbolIcon
-                            FontSize="12"
-                            Symbol="Dismiss" />
+                        <ic:SymbolIcon FontSize="12" Symbol="Dismiss" />
                     </Button>
 
                 </StackPanel>
@@ -241,7 +231,8 @@
             <Button
                 x:Name="UnlockButton"
                 Click="UnlockButton_Click"
-                Content="{icx:SymbolIcon Symbol=LockOpen, FontSize=12}"
+                Content="{icx:SymbolIcon Symbol=LockOpen,
+                                         FontSize=12}"
                 IsHitTestVisible="True"
                 Opacity="0"
                 PointerEntered="UnlockButton_PointerEntered"

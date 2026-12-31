@@ -7,12 +7,12 @@
     xmlns:constants="using:BetterLyrics.Core.Constants"
     xmlns:converters="using:BetterLyrics.WinUI3.Converters"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:ic="using:FluentIcons.WinUI"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:uc="using:BetterLyrics.WinUI3.Controls"
     xmlns:views="using:BetterLyrics.WinUI3.Views"
     NavigationCacheMode="Disabled"
-    mc:Ignorable="d"
-    xmlns:ic="using:FluentIcons.WinUI">
+    mc:Ignorable="d">
 
     <Grid
         x:Name="RootGrid"
@@ -61,17 +61,26 @@
                         <MenuFlyoutItem x:Name="AlbumArtWidthMenuItem" IsEnabled="False" />
                         <MenuFlyoutItem x:Name="AlbumArtHeightMenuItem" IsEnabled="False" />
                         <MenuFlyoutSeparator />
-                        <MenuFlyoutItem x:Name="OpenAlbumArtMenuItem" x:Uid="NowPlayingPageOpenAlbumArt" Click="OpenAlbumArtButton_Click">
+                        <MenuFlyoutItem
+                            x:Name="OpenAlbumArtMenuItem"
+                            x:Uid="NowPlayingPageOpenAlbumArt"
+                            Click="OpenAlbumArtButton_Click">
                             <MenuFlyoutItem.Icon>
                                 <ic:SymbolIcon Symbol="Open" />
                             </MenuFlyoutItem.Icon>
                         </MenuFlyoutItem>
-                        <MenuFlyoutItem x:Name="SaveAlbumArtMenuItem" x:Uid="NowPlayingPageSaveAlbumArt" Click="SaveAlbumArtButton_Click">
+                        <MenuFlyoutItem
+                            x:Name="SaveAlbumArtMenuItem"
+                            x:Uid="NowPlayingPageSaveAlbumArt"
+                            Click="SaveAlbumArtButton_Click">
                             <MenuFlyoutItem.Icon>
                                 <ic:SymbolIcon Symbol="Save" />
                             </MenuFlyoutItem.Icon>
                         </MenuFlyoutItem>
-                        <MenuFlyoutItem x:Name="CopyAlbumArtMenuItem" x:Uid="NowPlayingPageCopyAlbumArt" Click="CopyAlbumArtButton_Click">
+                        <MenuFlyoutItem
+                            x:Name="CopyAlbumArtMenuItem"
+                            x:Uid="NowPlayingPageCopyAlbumArt"
+                            Click="CopyAlbumArtButton_Click">
                             <MenuFlyoutItem.Icon>
                                 <ic:SymbolIcon Symbol="Copy" />
                             </MenuFlyoutItem.Icon>
@@ -166,7 +175,10 @@
                     </DoubleAnimationUsingKeyFrames>
                 </Storyboard>
             </Grid.Resources>
-            <Border x:Name="ScreenshotFlashFill" Background="White" Opacity="0" />
+            <Border
+                x:Name="ScreenshotFlashFill"
+                Background="White"
+                Opacity="0" />
         </Grid>
 
         <Border

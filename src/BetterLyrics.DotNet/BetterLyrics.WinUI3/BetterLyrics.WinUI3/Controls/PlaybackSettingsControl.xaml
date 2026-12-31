@@ -10,6 +10,8 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:enums="using:BetterLyrics.Core.Enums"
     xmlns:helpers="using:BetterLyrics.Core.Helpers"
+    xmlns:ic="using:FluentIcons.WinUI"
+    xmlns:icx="using:FluentIcons.WinUI.Markup"
     xmlns:local="using:BetterLyrics.WinUI3.Controls"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:models="using:BetterLyrics.Core.Models"
@@ -17,9 +19,7 @@
     xmlns:ui="using:CommunityToolkit.WinUI"
     xmlns:viewModels="using:BetterLyrics.Core.ViewModels"
     xmlns:views="using:BetterLyrics.WinUI3.Views"
-    mc:Ignorable="d"
-    xmlns:ic="using:FluentIcons.WinUI"
-    xmlns:icx="using:FluentIcons.WinUI.Markup">
+    mc:Ignorable="d">
 
     <Grid>
         <Grid.RowDefinitions>
@@ -160,11 +160,13 @@
                                                             <Button
                                                                 Padding="6"
                                                                 Click="ConfigButton_Click"
-                                                                Content="{icx:SymbolIcon Symbol=Wrench, FontSize=16}" />
+                                                                Content="{icx:SymbolIcon Symbol=Wrench,
+                                                                                         FontSize=16}" />
                                                             <Button
                                                                 Padding="6"
                                                                 Click="DeleteButton_Click"
-                                                                Content="{icx:SymbolIcon Symbol=Delete, FontSize=16}" />
+                                                                Content="{icx:SymbolIcon Symbol=Delete,
+                                                                                         FontSize=16}" />
                                                         </StackPanel>
                                                     </Grid>
                                                     <local:DragIndicator Width="32" Visibility="{Binding ElementName=MediaSourceProvidersListView, Path=DataContext.CanReorderProviders, Converter={StaticResource BoolToVisibilityConverter}}" />
@@ -213,7 +215,8 @@
                                         Grid.Column="0"
                                         VerticalAlignment="Center"
                                         Command="{x:Bind ViewModel.NavigateBackCommand}"
-                                        Content="{icx:SymbolIcon Symbol=ArrowLeft, FontSize=12}"
+                                        Content="{icx:SymbolIcon Symbol=ArrowLeft,
+                                                                 FontSize=12}"
                                         Style="{ThemeResource GhostButtonStyle}" />
                                     <BreadcrumbBar
                                         Grid.Column="1"
@@ -517,17 +520,13 @@
                                                                                 </controls:SettingsCard.Description>
                                                                                 <StackPanel Orientation="Horizontal" Spacing="4">
                                                                                     <Button Click="EditRule_Click" Style="{ThemeResource GhostButtonStyle}">
-                                                                                        <ic:SymbolIcon
-                                                                                            FontSize="14"
-                                                                                            Symbol="Edit" />
+                                                                                        <ic:SymbolIcon FontSize="14" Symbol="Edit" />
                                                                                         <ToolTipService.ToolTip>
                                                                                             <ToolTip x:Uid="MediaFieldCorrectionEditRule" />
                                                                                         </ToolTipService.ToolTip>
                                                                                     </Button>
                                                                                     <Button Click="DeleteRule_Click" Style="{ThemeResource GhostButtonStyle}">
-                                                                                        <ic:SymbolIcon
-                                                                                            FontSize="14"
-                                                                                            Symbol="Delete" />
+                                                                                        <ic:SymbolIcon FontSize="14" Symbol="Delete" />
                                                                                         <ToolTipService.ToolTip>
                                                                                             <ToolTip x:Uid="MediaFieldCorrectionDeleteRule" />
                                                                                         </ToolTipService.ToolTip>
@@ -907,7 +906,8 @@
                                                 <Button
                                                     Grid.Column="1"
                                                     Command="{x:Bind ViewModel.SaveLastFmCredentialsCommand}"
-                                                    Content="{icx:SymbolIcon Symbol=Checkmark, FontSize=12}"
+                                                    Content="{icx:SymbolIcon Symbol=Checkmark,
+                                                                             FontSize=12}"
                                                     Style="{ThemeResource GhostButtonStyle}" />
                                             </Grid>
                                         </controls:SettingsCard>
@@ -924,7 +924,8 @@
                                                 <Button
                                                     Grid.Column="1"
                                                     Command="{x:Bind ViewModel.SaveLastFmCredentialsCommand}"
-                                                    Content="{icx:SymbolIcon Symbol=Checkmark, FontSize=12}"
+                                                    Content="{icx:SymbolIcon Symbol=Checkmark,
+                                                                             FontSize=12}"
                                                     Style="{ThemeResource GhostButtonStyle}" />
                                             </Grid>
                                         </controls:SettingsCard>
@@ -970,7 +971,8 @@
                                                 <Button
                                                     Grid.Column="1"
                                                     Command="{x:Bind ViewModel.SaveListenBrainzTokenCommand}"
-                                                    Content="{icx:SymbolIcon Symbol=Checkmark, FontSize=12}"
+                                                    Content="{icx:SymbolIcon Symbol=Checkmark,
+                                                                             FontSize=12}"
                                                     IsEnabled="{x:Bind ViewModel.CanSaveListenBrainzToken, Mode=OneWay}"
                                                     Style="{ThemeResource GhostButtonStyle}" />
                                             </Grid>
@@ -1017,7 +1019,8 @@
                                         <Button
                                             Grid.Column="1"
                                             Command="{x:Bind ViewModel.SaveAmllTtmlDbBaseUrlCommand}"
-                                            Content="{icx:SymbolIcon Symbol=Checkmark, FontSize=12}"
+                                            Content="{icx:SymbolIcon Symbol=Checkmark,
+                                                                     FontSize=12}"
                                             Style="{ThemeResource GhostButtonStyle}" />
                                     </Grid>
                                 </controls:SettingsCard>
@@ -1044,7 +1047,8 @@
                                     <Button
                                         Grid.Column="2"
                                         Command="{x:Bind ViewModel.SaveAppleMusicMediaUserTokenCommand}"
-                                        Content="{icx:SymbolIcon Symbol=Checkmark, FontSize=12}"
+                                        Content="{icx:SymbolIcon Symbol=Checkmark,
+                                                                 FontSize=12}"
                                         Style="{ThemeResource GhostButtonStyle}" />
                                 </Grid>
                                 <InfoBar

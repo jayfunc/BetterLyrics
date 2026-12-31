@@ -7,14 +7,14 @@
     xmlns:controls="using:CommunityToolkit.WinUI.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:enums="using:BetterLyrics.Core.Enums"
+    xmlns:ic="using:FluentIcons.WinUI"
+    xmlns:icx="using:FluentIcons.WinUI.Markup"
     xmlns:local="using:BetterLyrics.WinUI3.Controls"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:models="using:BetterLyrics.Core.Models"
     xmlns:ui="using:CommunityToolkit.WinUI"
     xmlns:views="using:BetterLyrics.WinUI3.Views"
-    mc:Ignorable="d"
-    xmlns:ic="using:FluentIcons.WinUI"
-    xmlns:icx="using:FluentIcons.WinUI.Markup">
+    mc:Ignorable="d">
 
     <Grid>
 
@@ -206,7 +206,8 @@
                                             <Button
                                                 Padding="6"
                                                 Click="ConfigButton_Click"
-                                                Content="{icx:SymbolIcon Symbol=Wrench, FontSize=16}">
+                                                Content="{icx:SymbolIcon Symbol=Wrench,
+                                                                         FontSize=16}">
                                                 <ToolTipService.ToolTip>
                                                     <TextBlock x:Uid="LyricsWindowSettingsControlLyricsWindowConfig" />
                                                 </ToolTipService.ToolTip>
@@ -335,7 +336,8 @@
                             Grid.Column="0"
                             Margin="0,12,0,0"
                             Command="{x:Bind ViewModel.CloseConfigPanelCommand}"
-                            Content="{icx:SymbolIcon Symbol=ArrowLeft, FontSize=12}"
+                            Content="{icx:SymbolIcon Symbol=ArrowLeft,
+                                                     FontSize=12}"
                             Style="{ThemeResource GhostButtonStyle}" />
                         <TextBlock
                             Grid.Column="1"

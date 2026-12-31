@@ -3,9 +3,9 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:ic="using:FluentIcons.WinUI"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    mc:Ignorable="d"
-    xmlns:ic="using:FluentIcons.WinUI">
+    mc:Ignorable="d">
 
     <Grid RowSpacing="4">
         <Grid.RowDefinitions>
@@ -38,9 +38,7 @@
                 Style="{ThemeResource GhostButtonStyle}"
                 Visibility="{x:Bind ResetButtonVisibility, Mode=OneWay}">
                 <Button.Content>
-                    <ic:SymbolIcon
-                        FontSize="12"
-                        Symbol="ArrowReset" />
+                    <ic:SymbolIcon FontSize="12" Symbol="ArrowReset" />
                 </Button.Content>
                 <ToolTipService.ToolTip>
                     <ToolTip x:Uid="ExtendedSliderReset" />
@@ -64,9 +62,7 @@
                         VerticalAlignment="Center"
                         Click="SubtractButton_Click"
                         Style="{ThemeResource GhostButtonStyle}">
-                        <ic:SymbolIcon
-                            FontSize="12"
-                            Symbol="Subtract" />
+                        <ic:SymbolIcon FontSize="12" Symbol="Subtract" />
                     </Button>
 
                     <Border MinWidth="40" Padding="8,0">
@@ -92,9 +88,7 @@
                         VerticalAlignment="Center"
                         Click="AddButton_Click"
                         Style="{ThemeResource GhostButtonStyle}">
-                        <ic:SymbolIcon
-                            FontSize="12"
-                            Symbol="Add" />
+                        <ic:SymbolIcon FontSize="12" Symbol="Add" />
                     </Button>
 
                 </StackPanel>

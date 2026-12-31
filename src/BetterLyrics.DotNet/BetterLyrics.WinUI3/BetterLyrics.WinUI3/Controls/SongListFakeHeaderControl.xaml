@@ -7,10 +7,10 @@
     xmlns:converters="using:BetterLyrics.WinUI3.Converters"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:enums="using:BetterLyrics.Core.Enums"
+    xmlns:ic="using:FluentIcons.WinUI"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     x:Name="Root"
-    mc:Ignorable="d"
-    xmlns:ic="using:FluentIcons.WinUI">
+    mc:Ignorable="d">
 
     <UserControl.Resources>
         <converters:EnumToVisibilityConverter x:Key="EnumToVisibilityConverter" />
@@ -473,9 +473,7 @@
         </Grid>
         <Button Grid.Column="14" Style="{ThemeResource GhostButtonStyle}">
             <Button.Content>
-                <ic:SymbolIcon
-                    FontSize="14"
-                    Symbol="MoreHorizontal" />
+                <ic:SymbolIcon FontSize="14" Symbol="MoreHorizontal" />
             </Button.Content>
             <Button.Flyout>
                 <MenuFlyout>

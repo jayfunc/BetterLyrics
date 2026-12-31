@@ -8,15 +8,15 @@
     xmlns:converters="using:BetterLyrics.WinUI3.Converters"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:enums="using:BetterLyrics.Core.Enums"
+    xmlns:ic="using:FluentIcons.WinUI"
+    xmlns:icx="using:FluentIcons.WinUI.Markup"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:models="using:BetterLyrics.Core.Models"
     xmlns:settings="using:BetterLyrics.Core.Models.Settings"
     xmlns:uc="using:BetterLyrics.WinUI3.Controls"
     xmlns:ui="using:CommunityToolkit.WinUI"
     xmlns:views="using:BetterLyrics.WinUI3.Views"
-    mc:Ignorable="d"
-    xmlns:ic="using:FluentIcons.WinUI"
-    xmlns:icx="using:FluentIcons.WinUI.Markup">
+    mc:Ignorable="d">
 
     <views:BasePage.Resources>
         <converters:EnumToBoolConverter x:Key="EnumToBoolConverter" />
@@ -322,7 +322,8 @@
                                         </Grid>
                                         <Button
                                             Grid.Column="1"
-                                            Content="{icx:SymbolIcon Symbol=MoreHorizontal, FontSize=16}"
+                                            Content="{icx:SymbolIcon Symbol=MoreHorizontal,
+                                                                     FontSize=16}"
                                             Style="{ThemeResource GhostButtonStyle}"
                                             Visibility="{x:Bind IsDefault, Converter={StaticResource BoolNegationToVisibilityConverter}}">
                                             <Button.Flyout>
@@ -357,9 +358,7 @@
                                             VerticalAlignment="Center"
                                             Orientation="Horizontal"
                                             Spacing="6">
-                                            <ic:SymbolIcon
-                                                FontSize="16"
-                                                Symbol="Add" />
+                                            <ic:SymbolIcon FontSize="16" Symbol="Add" />
                                             <TextBlock x:Uid="MusicGalleryPageNewPlaylist" />
                                         </StackPanel>
                                     </Button.Content>
@@ -377,9 +376,7 @@
                                             VerticalAlignment="Center"
                                             Orientation="Horizontal"
                                             Spacing="6">
-                                            <ic:SymbolIcon
-                                                FontSize="16"
-                                                Symbol="ArrowImport" />
+                                            <ic:SymbolIcon FontSize="16" Symbol="ArrowImport" />
                                             <TextBlock x:Uid="MusicGalleryPageImportFromFile" />
                                         </StackPanel>
                                     </Button.Content>
@@ -396,7 +393,8 @@
                         <TextBlock x:Uid="MusicGalleryPageFolder" Style="{StaticResource BodyStrongTextBlockStyle}" />
                         <Button
                             Command="{x:Bind ViewModel.OpenMediaSettingsCommand}"
-                            Content="{icx:SymbolIcon Symbol=Settings, FontSize=12}"
+                            Content="{icx:SymbolIcon Symbol=Settings,
+                                                     FontSize=12}"
                             Style="{ThemeResource GhostButtonStyle}" />
                     </StackPanel>
                     <TreeView
@@ -881,7 +879,8 @@
                             x:Name="SongListViewSelectionModeToggleButton"
                             Grid.Column="0"
                             Command="{x:Bind ViewModel.ToggleSongListViewSelectionModeCommand}"
-                            Content="{icx:SymbolIcon Symbol=TaskList, FontSize=16}"
+                            Content="{icx:SymbolIcon Symbol=TaskList,
+                                                     FontSize=16}"
                             Style="{ThemeResource GhostToggleButtonStyle}" />
                         <!--  为多选模式保留  -->
                         <CheckBox

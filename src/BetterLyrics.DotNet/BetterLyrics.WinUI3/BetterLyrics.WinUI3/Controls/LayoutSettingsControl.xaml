@@ -6,14 +6,14 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:constants="using:BetterLyrics.Core.Constants"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:icx="using:FluentIcons.WinUI.Markup"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:models="using:BetterLyrics.Core.Models"
     xmlns:uc="using:BetterLyrics.WinUI3.Controls"
     xmlns:ui="using:CommunityToolkit.WinUI"
     x:Name="RootLayoutSettings"
     Loaded="RootLayoutSettings_Loaded"
-    mc:Ignorable="d"
-    xmlns:icx="using:FluentIcons.WinUI.Markup">
+    mc:Ignorable="d">
 
     <UserControl.Resources>
         <DataTemplate x:Key="LayoutProfileDataTemplate" x:DataType="models:LayoutProfile">
@@ -65,7 +65,8 @@
                         <Button
                             Padding="6"
                             Click="ConfigButton_Click"
-                            Content="{icx:SymbolIcon Symbol=Wrench, FontSize=16}"
+                            Content="{icx:SymbolIcon Symbol=Wrench,
+                                                     FontSize=16}"
                             Visibility="{x:Bind Mode, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=999}">
                             <ToolTipService.ToolTip>
                                 <TextBlock x:Uid="LyricsWindowSettingsControlLyricsWindowConfig" />
@@ -211,7 +212,8 @@
                     HorizontalAlignment="Left"
                     VerticalAlignment="Top"
                     Click="BackButton_Click"
-                    Content="{icx:SymbolIcon Symbol=ArrowLeft, FontSize=14}"
+                    Content="{icx:SymbolIcon Symbol=ArrowLeft,
+                                             FontSize=14}"
                     Style="{ThemeResource GhostButtonStyle}" />
             </Grid>
         </uc:FloatSidePanel>

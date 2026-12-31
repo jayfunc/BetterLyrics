@@ -5,6 +5,7 @@
     xmlns:consts="using:BetterLyrics.Core.Constants"
     xmlns:controls="using:CommunityToolkit.WinUI.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:ic="using:FluentIcons.WinUI"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:models="using:BetterLyrics.WinUI3.Models"
     xmlns:models1="using:BetterLyrics.Core.Models"
@@ -12,8 +13,7 @@
     IsTabStop="True"
     PreviewKeyDown="UserControl_PreviewKeyDown"
     PreviewKeyUp="UserControl_PreviewKeyUp"
-    mc:Ignorable="d"
-    xmlns:ic="using:FluentIcons.WinUI">
+    mc:Ignorable="d">
 
     <UserControl.Resources>
 
@@ -744,9 +744,7 @@
                 Click="HandToolToggle_Click"
                 Style="{ThemeResource GhostToggleButtonStyle}">
                 <ToggleButton.Content>
-                    <ic:SymbolIcon
-                        FontSize="16"
-                        Symbol="ArrowMove" />
+                    <ic:SymbolIcon FontSize="16" Symbol="ArrowMove" />
                 </ToggleButton.Content>
                 <ToolTipService.ToolTip>
                     <ToolTip x:Uid="LayoutEditorControlHandToolToggle" />
@@ -758,9 +756,7 @@
                 Click="ZoomIn_Click"
                 Style="{ThemeResource GhostButtonStyle}">
                 <Button.Content>
-                    <ic:SymbolIcon
-                        FontSize="16"
-                        Symbol="ZoomIn" />
+                    <ic:SymbolIcon FontSize="16" Symbol="ZoomIn" />
                 </Button.Content>
                 <ToolTipService.ToolTip>
                     <ToolTip x:Uid="LayoutEditorControlZoomInButton" />
@@ -771,9 +767,7 @@
                 Click="ZoomOut_Click"
                 Style="{ThemeResource GhostButtonStyle}">
                 <Button.Content>
-                    <ic:SymbolIcon
-                        FontSize="16"
-                        Symbol="ZoomOut" />
+                    <ic:SymbolIcon FontSize="16" Symbol="ZoomOut" />
                 </Button.Content>
                 <ToolTipService.ToolTip>
                     <ToolTip x:Uid="LayoutEditorControlZoomOutButton" />
@@ -784,9 +778,7 @@
                 Click="ZoomReset_Click"
                 Style="{ThemeResource GhostButtonStyle}">
                 <Button.Content>
-                    <ic:SymbolIcon
-                        FontSize="16"
-                        Symbol="ZoomFit" />
+                    <ic:SymbolIcon FontSize="16" Symbol="ZoomFit" />
                 </Button.Content>
                 <ToolTipService.ToolTip>
                     <ToolTip x:Uid="LayoutEditorControlZoomResetButton" />
@@ -806,9 +798,7 @@
                 Grid.Column="8"
                 Style="{ThemeResource GhostButtonStyle}">
                 <Button.Content>
-                    <ic:SymbolIcon
-                        FontSize="16"
-                        Symbol="QuestionCircle" />
+                    <ic:SymbolIcon FontSize="16" Symbol="QuestionCircle" />
                 </Button.Content>
                 <ToolTipService.ToolTip>
                     <ToolTip x:Uid="LayoutEditorControlHelpButton" />

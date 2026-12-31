@@ -160,8 +160,8 @@
                                         <ic:SymbolIcon
                                             FontSize="14"
                                             Foreground="White"
-                                            Symbol="Play"
-                                            Opacity="0.8" />
+                                            Opacity="0.8"
+                                            Symbol="Play" />
                                         <StackPanel Grid.Column="1">
                                             <TextBlock
                                                 FontFamily="{Binding Config.FontFamily, RelativeSource={RelativeSource Mode=TemplatedParent}}"

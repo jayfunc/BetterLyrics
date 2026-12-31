@@ -251,8 +251,8 @@
                             VerticalAlignment="Bottom"
                             FontSize="12"
                             Foreground="White"
-                            Symbol="ChevronUp"
-                            Opacity="0.5" />
+                            Opacity="0.5"
+                            Symbol="ChevronUp" />
                     </Grid>
                 </ControlTemplate>
             </Setter.Value>
