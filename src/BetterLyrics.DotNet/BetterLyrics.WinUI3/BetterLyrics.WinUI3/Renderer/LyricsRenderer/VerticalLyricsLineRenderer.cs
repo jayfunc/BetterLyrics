@@ -15,6 +15,11 @@ public class VerticalLyricsLineRenderer : LyricsLineRendererBase
         return rect.AddY(offset);
     }
 
+    protected override Vector2 GetNonAutoWrapOffsetVector(double offset)
+    {
+        return new Vector2(0, (float)offset);
+    }
+
     protected override float CalculateRegionPlayProgress(int regionIndex)
     {
         if (Line?.PrimaryTextRegions == null || regionIndex >= Line.PrimaryTextRegions.Length)

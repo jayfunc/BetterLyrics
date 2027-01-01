@@ -6,6 +6,7 @@ using BetterLyrics.WinUI3.Models.Lyrics;
 using Microsoft.Graphics.Canvas;
 using Microsoft.Graphics.Canvas.Brushes;
 using System;
+using System.Numerics;
 using Windows.Foundation;
 using Windows.UI;
 
@@ -38,6 +39,8 @@ public abstract class LyricsLineRendererBase
     }
 
     protected abstract Rect ApplyNonAutoWrapOffset(Rect rect, double offset);
+
+    protected abstract Vector2 GetNonAutoWrapOffsetVector(double offset);
 
     protected abstract float CalculateRegionPlayProgress(int regionIndex);
 
@@ -281,7 +284,8 @@ public abstract class LyricsLineRendererBase
             !LyricsWindowStatus.LyricsEffectSettings.IsLyricsScaleEffectEnabled &&
             ShadowAmount <= 0)
         {
-            ds.DrawImage(finalOutputImage);
+            // 整行直绘快路径同样应用非换行滚动偏移，与逐字符路径保持一致
+            DrawWholeRegion(ds, finalOutputImage);
         }
         else
         {
@@ -290,6 +294,34 @@ public abstract class LyricsLineRendererBase
             {
                 DrawSingleCharacter(ds, i, finalOutputImage, hdrFill, normalBoost, playedFill);
             }
+        }
+    }
+
+    private void DrawWholeRegion(CanvasDrawingSession ds, ICanvasImage image)
+    {
+        if (LyricsWindowStatus == null || Line == null || LyricsWindowStatus.LyricsStyleSettings.AutoWrap)
+        {
+            ds.DrawImage(image);
+            return;
+        }
+
+        var offset = Line.PrimaryXOffsetTransition.Value;
+        if (offset == 0)
+        {
+            ds.DrawImage(image);
+            return;
+        }
+
+        var previousTransform = ds.Transform;
+        var translation = GetNonAutoWrapOffsetVector(offset);
+        ds.Transform = Matrix3x2.CreateTranslation(translation.X, translation.Y) * previousTransform;
+        try
+        {
+            ds.DrawImage(image);
+        }
+        finally
+        {
+            ds.Transform = previousTransform;
         }
     }
 

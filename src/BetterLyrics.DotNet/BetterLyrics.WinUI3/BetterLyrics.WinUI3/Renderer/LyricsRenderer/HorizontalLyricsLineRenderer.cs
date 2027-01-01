@@ -15,6 +15,11 @@ public class HorizontalLyricsLineRenderer : LyricsLineRendererBase
         return rect.AddX(offset); // 横排是不换行时沿 X 轴滚动
     }
 
+    protected override Vector2 GetNonAutoWrapOffsetVector(double offset)
+    {
+        return new Vector2((float)offset, 0);
+    }
+
     protected override float CalculateRegionPlayProgress(int regionIndex)
     {
         if (Line?.PrimaryTextRegions == null || regionIndex >= Line.PrimaryTextRegions.Length)
