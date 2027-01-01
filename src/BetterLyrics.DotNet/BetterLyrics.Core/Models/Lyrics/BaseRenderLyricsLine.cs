@@ -213,6 +213,53 @@ public class BaseRenderLyricsLine : BaseRenderLyrics
 
     public double? PrimaryLineHeight => PrimaryRenderChars.FirstOrDefault()?.LayoutRect.Height;
 
+    /// <summary>
+    /// 文本播放进度：按字符宽度加权累加已播放字符宽度，与逐字特效开关无关
+    /// </summary>
+    public double GetPlayedFraction(double currentMs)
+    {
+        var chars = PrimaryRenderChars;
+        if (chars.Count == 0)
+        {
+            return GetPlayProgress(currentMs);
+        }
+
+        double totalWidth = 0;
+        double playedWidth = 0;
+
+        foreach (var renderChar in chars)
+        {
+            var width = renderChar.LayoutRect.Width;
+            if (width <= 0)
+            {
+                continue;
+            }
+
+            totalWidth += width;
+
+            if (currentMs <= renderChar.StartMs)
+            {
+                continue;
+            }
+
+            if (renderChar.EndMs is not { } endMs || endMs <= renderChar.StartMs || currentMs >= endMs)
+            {
+                playedWidth += width;
+            }
+            else
+            {
+                playedWidth += width * (currentMs - renderChar.StartMs) / (endMs - renderChar.StartMs);
+            }
+        }
+
+        if (totalWidth <= 0)
+        {
+            return GetPlayProgress(currentMs);
+        }
+
+        return Math.Clamp(playedWidth / totalWidth, 0, 1);
+    }
+
     public void InitializeColorTransitions(NowPlayingPalette palette)
     {
         PlayedFillColorTransition.JumpTo(Opaque(palette.PlayedCurrentLineFillColor));

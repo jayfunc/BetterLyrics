@@ -53,9 +53,8 @@ public sealed class LyricsContentParserTests
 
         var second = result.LyricsLines[1];
         Assert.AreEqual(3_500, second.StartMs);
-        // Syllable durations are distributed with integer division, so the last
-        // line can end a few milliseconds before the reported track duration.
-        Assert.AreEqual(9_990, second.EndMs);
+        // 纯 LRC 行的 EndMs 保留整句时间窗（最后一句取曲尾），伪音节会收敛到估算内容窗口
+        Assert.AreEqual(10_000, second.EndMs);
     }
 
     [TestMethod]
@@ -179,8 +178,7 @@ public sealed class LyricsContentParserTests
 
         var second = result.LyricsLines[1];
         Assert.AreEqual(3_500, second.StartMs);
-        // Same integer syllable distribution as ParseLrc_BuildsLinesAndGeneratesSyllables.
-        Assert.AreEqual(9_495, second.EndMs);
+        Assert.AreEqual(9_500, second.EndMs);
     }
 
     [TestMethod]
@@ -315,5 +313,60 @@ public sealed class LyricsContentParserTests
         Assert.AreEqual("LyricsNotFound", result.LyricsLines[0].PrimaryText);
         Assert.AreEqual(originalStart, placeholder.StartMs);
         Assert.AreEqual(originalEnd, placeholder.EndMs);
+    }
+
+    [TestMethod]
+    public async Task ParseLrc_KeepsNormalHeuristicSyllableWindow()
+    {
+        var result = await _parser.ParseAsync(new LyricsCacheItem
+        {
+            Provider = LyricsProvider.Netease,
+            Duration = 10,
+            Raw = "[00:01.00]短句\n[00:04.00]下一句"
+        }, CancellationToken.None);
+
+        var first = result.LyricsLines[0];
+        Assert.AreEqual(1_000, first.StartMs);
+        Assert.AreEqual(4_000, first.EndMs);
+        Assert.AreEqual(4_000, first.PrimarySyllables[^1].EndMs);
+    }
+
+    [TestMethod]
+    public async Task ParseLrc_ClampsInflatedGapHeuristicSyllables()
+    {
+        var result = await _parser.ParseAsync(new LyricsCacheItem
+        {
+            Provider = LyricsProvider.Netease,
+            Duration = 40,
+            Raw = "[00:02.00]这是一句会拖很久的歌词\n[00:20.00]下一句"
+        }, CancellationToken.None);
+
+        var first = result.LyricsLines[0];
+        Assert.AreEqual("这是一句会拖很久的歌词", first.PrimaryText);
+        Assert.AreEqual(11, first.PrimarySyllables.Count);
+        // 行窗口保持到下一句，不被伪音节收敛影响
+        Assert.AreEqual(20_000, first.EndMs);
+        // 11 个汉字 * 260ms = 2860ms
+        Assert.AreEqual(2_000, first.PrimarySyllables[0].StartMs);
+        Assert.AreEqual(4_860, first.PrimarySyllables[^1].EndMs);
+    }
+
+    [TestMethod]
+    public async Task ParseLrc_LastLineHeuristicSyllablesClampedByMaxEstimate()
+    {
+        var longText = new string('歌', 40);
+        var result = await _parser.ParseAsync(new LyricsCacheItem
+        {
+            Provider = LyricsProvider.Netease,
+            Duration = 120,
+            Raw = $"[00:05.00]{longText}"
+        }, CancellationToken.None);
+
+        var line = result.LyricsLines.Single();
+        // 行窗口仍是整首歌，但伪音节只覆盖 9000ms 上限
+        Assert.AreEqual(120_000, line.EndMs);
+        Assert.AreEqual(40, line.PrimarySyllables.Count);
+        Assert.AreEqual(5_000, line.PrimarySyllables[0].StartMs);
+        Assert.AreEqual(14_000, line.PrimarySyllables[^1].EndMs);
     }
 }

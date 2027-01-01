@@ -127,8 +127,6 @@ public class LyricsAnimator
             // 呼吸效果权重仅在行播放期间为 1，进入 / 离开时平滑过渡，避免缩放突然开始或结束
             UpdateBreathingWeight(line, isSecondaryLinePlaying);
 
-            var playProgress = line.GetPlayProgress(currentPositionMs);
-
             // 行动画
             if (isLayoutChanged || isPrimaryPlayingLineChanged || isMouseScrollingChanged ||
                 isSecondaryLinePlayingChanged || isArtThemeColorsChanged)
@@ -452,23 +450,25 @@ public class LyricsAnimator
 
                 if (isCurrentLine)
                 {
+                    // 滚动由文本播放位置驱动（与逐字高亮同源），停顿/拖腔不跟时间空转
+                    var scrollProgress = line.GetPlayedFraction(currentPositionMs);
                     if (pSize > 0)
                     {
                         line.PrimaryXOffsetTransition.JumpTo(
                             CalculateTargetNonWrapOffset(alignmentForNonWrap, pSize, layoutLimit,
-                                playProgress));
+                                scrollProgress));
                     }
                     if (sSize > 0)
                     {
                         line.SecondaryXOffsetTransition.JumpTo(
                             CalculateTargetNonWrapOffset(alignmentForNonWrap, sSize, layoutLimit,
-                                playProgress));
+                                scrollProgress));
                     }
                     if (tSize > 0)
                     {
                         line.TertiaryXOffsetTransition.JumpTo(
                             CalculateTargetNonWrapOffset(alignmentForNonWrap, tSize, layoutLimit,
-                                playProgress));
+                                scrollProgress));
                     }
                 }
                 else if (isCurrentLineChanged)

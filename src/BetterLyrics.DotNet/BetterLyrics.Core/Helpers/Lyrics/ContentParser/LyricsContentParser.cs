@@ -448,10 +448,11 @@ public partial class LyricsContentParser
                 // 如果是最后一句，使用歌曲总长作为参考
                 var nextLineStartMs = isLastLine ? (int)(duration ?? 0) * 1000 : lines[i + 1].StartMs;
 
-                // 确保基础的 EndMs（基于最后的音节）
+                // 确保基础的 EndMs：真实音节行取末音节结束；纯文本行保留整句时间窗（到下一句 / 曲尾），
+                // 伪音节可能收敛到估算内容窗口，但行窗口语义保持不变
                 if (line.EndMs == null)
                 {
-                    if (line.PrimarySyllables.Count > 0)
+                    if (line.IsPrimaryHasRealSyllableInfo && line.PrimarySyllables.Count > 0)
                     {
                         line.EndMs = line.PrimarySyllables.Last().EndMs;
                     }
@@ -462,6 +463,68 @@ public partial class LyricsContentParser
                 }
             }
         }
+    }
+
+    private const int HeuristicMinContentDurationMs = 1200;
+    private const int HeuristicMaxContentDurationMs = 9000;
+    private const double HeuristicClampRatio = 2.5;
+    private const int HeuristicClampMinExcessMs = 2000;
+    private const double HeuristicCjkCharMs = 260;
+    private const double HeuristicLatinCharMs = 110;
+    private const double HeuristicNeutralCharMs = 60;
+
+    private static bool IsCjkChar(char ch)
+    {
+        return (ch >= 0x3040 && ch <= 0x30FF) || // 假名
+               (ch >= 0x3400 && ch <= 0x4DBF) || // CJK 扩展 A
+               (ch >= 0x4E00 && ch <= 0x9FFF) || // CJK 统一表意
+               (ch >= 0xAC00 && ch <= 0xD7AF) || // 谚文
+               (ch >= 0xF900 && ch <= 0xFAFF);   // 兼容表意
+    }
+
+    /// <summary>
+    /// 估算一句话的实际演唱时长（毫秒），用于没有逐字时间戳的歌词
+    /// </summary>
+    private static int EstimateContentDurationMs(string text)
+    {
+        double totalMs = 0;
+        foreach (var ch in text)
+        {
+            if (char.IsWhiteSpace(ch))
+            {
+                totalMs += HeuristicNeutralCharMs;
+            }
+            else if (IsCjkChar(ch))
+            {
+                totalMs += HeuristicCjkCharMs;
+            }
+            else
+            {
+                totalMs += HeuristicLatinCharMs;
+            }
+        }
+
+        return (int)Math.Clamp(totalMs, HeuristicMinContentDurationMs, HeuristicMaxContentDurationMs);
+    }
+
+    /// <summary>
+    /// 无逐字歌词的行时长可能一直拖到下一句甚至整首歌结尾；只有明显膨胀时才收敛到估算内容时长
+    /// </summary>
+    private static int ResolveHeuristicContentDurationMs(string text, int fullDurationMs)
+    {
+        if (fullDurationMs <= 0)
+        {
+            return fullDurationMs;
+        }
+
+        var estimateMs = EstimateContentDurationMs(text);
+        if (fullDurationMs > estimateMs * HeuristicClampRatio &&
+            fullDurationMs - estimateMs > HeuristicClampMinExcessMs)
+        {
+            return estimateMs;
+        }
+
+        return fullDurationMs;
     }
 
     /// <summary>
@@ -532,12 +595,16 @@ public partial class LyricsContentParser
                     // 预估整句话的 EndMs（此时 EnsureEndMs 还没跑，需要临时计算用于平分时间）
                     var tempLineEndMs = line.EndMs ??
                                         (line.StartMs >= nextLineStartMs ? line.StartMs + 1000 : nextLineStartMs);
-                    var durationMs = tempLineEndMs - line.StartMs;
+                    var fullDurationMs = tempLineEndMs - line.StartMs;
 
-                    if (durationMs <= 0)
+                    if (fullDurationMs <= 0)
                     {
                         continue;
                     }
+
+                    // 行时长包含尾音停顿甚至整首歌尾奏时，伪音节只覆盖估算的内容窗口，
+                    // 让高亮和滚动在演唱段内完成，而不是被间隙拖慢
+                    var durationMs = ResolveHeuristicContentDurationMs(content, fullDurationMs);
 
                     var avgSyllableDuration = durationMs / length;
                     if (avgSyllableDuration == 0)
