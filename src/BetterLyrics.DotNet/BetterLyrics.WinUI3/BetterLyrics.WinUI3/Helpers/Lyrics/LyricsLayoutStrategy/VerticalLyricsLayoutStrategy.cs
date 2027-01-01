@@ -89,7 +89,7 @@ public class VerticalLyricsLayoutStrategy : LyricsLayoutStrategyBase
             );
 
             line.RecreateTextGeometry();
-            line.DisposeCaches();
+            line.DisposeLineCaches();
 
             var startX = currentX;
 

@@ -276,50 +276,88 @@ public class RenderLyricsLine : BaseRenderLyricsLine
 
     public void RecreateRenderChars(int strokeWidth)
     {
-        PrimaryRenderChars.Clear();
-        if (PrimaryTextLayout == null)
-        {
-            return;
-        }
-
+        // 重排时若字符文本与时间轴未变，复用旧实例并只更新布局矩形，
+        // 保留浮动 / 缩放 / 辉光过渡与播放状态，避免重排把所有字符动画瞬间拉到终态
+        var oldChars = PrimaryRenderChars.ToList();
+        var oldCharSyllables = new Dictionary<RenderLyricsChar, RenderLyricsSyllable>();
         foreach (var syllable in PrimaryRenderSyllables)
         {
+            foreach (var child in syllable.ChildrenRenderLyricsChars)
+            {
+                oldCharSyllables[child] = syllable;
+            }
+
             syllable.ChildrenRenderLyricsChars.Clear();
         }
 
-        var textLength = PrimaryText.Length;
-
-        for (var startCharIndex = 0; startCharIndex < textLength; startCharIndex++)
+        var oldCharByStartIndex = new Dictionary<int, RenderLyricsChar>(oldChars.Count);
+        foreach (var oldChar in oldChars)
         {
-            var region = PrimaryTextLayout.GetCharacterRegions(startCharIndex, 1).FirstOrDefault();
-            var bounds = region.LayoutBounds.Extend(
-                startCharIndex == 0 ? strokeWidth : strokeWidth / 4f,
-                strokeWidth / 2f,
-                startCharIndex == textLength - 1 ? strokeWidth : strokeWidth / 4f,
-                strokeWidth / 2f).ToAppRect();
+            oldCharByStartIndex[oldChar.StartIndex] = oldChar;
+        }
 
-            var syllable = PrimaryRenderSyllables.FirstOrDefault(x =>
-                x.StartIndex <= startCharIndex && startCharIndex <= x.EndIndex);
-            if (syllable == null)
+        PrimaryRenderChars.Clear();
+        var reusedChars = new HashSet<RenderLyricsChar>();
+
+        if (PrimaryTextLayout != null)
+        {
+            var textLength = PrimaryText.Length;
+
+            for (var startCharIndex = 0; startCharIndex < textLength; startCharIndex++)
             {
-                continue;
+                var region = PrimaryTextLayout.GetCharacterRegions(startCharIndex, 1).FirstOrDefault();
+                var bounds = region.LayoutBounds.Extend(
+                    startCharIndex == 0 ? strokeWidth : strokeWidth / 4f,
+                    strokeWidth / 2f,
+                    startCharIndex == textLength - 1 ? strokeWidth : strokeWidth / 4f,
+                    strokeWidth / 2f).ToAppRect();
+
+                var syllable = PrimaryRenderSyllables.FirstOrDefault(x =>
+                    x.StartIndex <= startCharIndex && startCharIndex <= x.EndIndex);
+                if (syllable == null)
+                {
+                    continue;
+                }
+
+                var avgCharDuration = syllable.DurationMs / syllable.Length;
+                var charStartMs = syllable.StartMs + (startCharIndex - syllable.StartIndex) * avgCharDuration;
+                var charEndMs = charStartMs + avgCharDuration;
+                var charText = PrimaryText[startCharIndex].ToString();
+
+                if (oldCharByStartIndex.TryGetValue(startCharIndex, out var existingChar) &&
+                    existingChar.Text == charText &&
+                    existingChar.StartMs == charStartMs &&
+                    existingChar.EndMs == charEndMs &&
+                    oldCharSyllables.TryGetValue(existingChar, out var oldSyllable) &&
+                    ReferenceEquals(oldSyllable, syllable))
+                {
+                    existingChar.UpdateLayoutRect(bounds);
+                    reusedChars.Add(existingChar);
+                    syllable.ChildrenRenderLyricsChars.Add(existingChar);
+                    PrimaryRenderChars.Add(existingChar);
+                    continue;
+                }
+
+                var renderLyricsChar = new RenderLyricsChar(new BaseLyrics
+                {
+                    StartIndex = startCharIndex,
+                    Text = charText,
+                    StartMs = charStartMs,
+                    EndMs = charEndMs
+                }, bounds);
+
+                syllable.ChildrenRenderLyricsChars.Add(renderLyricsChar);
+
+                PrimaryRenderChars.Add(renderLyricsChar);
             }
+        }
 
-            var avgCharDuration = syllable.DurationMs / syllable.Length;
-            var charStartMs = syllable.StartMs + (startCharIndex - syllable.StartIndex) * avgCharDuration;
-            var charEndMs = charStartMs + avgCharDuration;
-
-            var renderLyricsChar = new RenderLyricsChar(new BaseLyrics
+        foreach (var oldChar in oldChars)
+        {
+            if (!reusedChars.Contains(oldChar))
             {
-                StartIndex = startCharIndex,
-                Text = PrimaryText[startCharIndex].ToString(),
-                StartMs = charStartMs,
-                EndMs = charEndMs
-            }, bounds);
-
-            syllable.ChildrenRenderLyricsChars.Add(renderLyricsChar);
-
-            PrimaryRenderChars.Add(renderLyricsChar);
+                oldChar.DisposeEffetcts();
+            }
         }
     }
 
@@ -429,7 +467,10 @@ public class RenderLyricsLine : BaseRenderLyricsLine
         }
     }
 
-    public void DisposeCaches()
+    /// <summary>
+    /// 重排路径只释放行级缓存；字符效果由仍存活的字符实例继续持有
+    /// </summary>
+    public void DisposeLineCaches()
     {
         PlayedComposite?.Dispose();
         PlayedStrokeTint?.Dispose();
@@ -450,8 +491,13 @@ public class RenderLyricsLine : BaseRenderLyricsLine
         CachedFill = null;
 
         DisposeRenderLyricsRegions();
-        DisposePrimaryRenderCharsEffects();
         DisposeGradientBrushes();
         DisposeTextEffects();
+    }
+
+    public void DisposeCaches()
+    {
+        DisposeLineCaches();
+        DisposePrimaryRenderCharsEffects();
     }
 }

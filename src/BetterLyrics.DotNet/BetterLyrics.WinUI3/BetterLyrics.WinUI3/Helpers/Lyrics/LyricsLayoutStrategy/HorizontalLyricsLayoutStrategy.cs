@@ -108,7 +108,7 @@ public class HorizontalLyricsLayoutStrategy : LyricsLayoutStrategyBase
             );
 
             line.RecreateTextGeometry();
-            line.DisposeCaches();
+            line.DisposeLineCaches();
 
             var startY = currentY; // 记录本行的初始顶部位置
 
@@ -439,7 +439,7 @@ public class HorizontalLyricsLayoutStrategy : LyricsLayoutStrategyBase
                 style.LyricsLayoutOrientation);
 
             line.RecreateTextGeometry();
-            line.DisposeCaches();
+            line.DisposeLineCaches();
 
             return alignment;
         }

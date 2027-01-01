@@ -29,6 +29,8 @@ public class BaseRenderLyricsChar : BaseRenderLyrics
 
     public AppRect LayoutRect { get; private set; }
 
+    public void UpdateLayoutRect(AppRect rect) => LayoutRect = rect;
+
     public ValueTransition<double> ScaleTransition { get; set; }
     public ValueTransition<double> GlowTransition { get; set; }
     public ValueTransition<double> FloatTransition { get; set; }
