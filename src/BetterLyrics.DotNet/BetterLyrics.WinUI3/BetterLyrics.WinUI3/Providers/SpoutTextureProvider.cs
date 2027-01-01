@@ -34,6 +34,7 @@ public partial class SpoutTextureProvider : ISpoutTextureProvider
         _sender?.Dispose();
         _sender = null;
         _devicePointer = IntPtr.Zero;
+        SenderName = "BetterLyrics (Disabled)";
 
         _isDisposed = true;
     }
