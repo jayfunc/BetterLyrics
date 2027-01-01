@@ -286,6 +286,19 @@ public sealed partial class NowPlayingWindow : BaseWindow,
 
     private void UpdateMonitorNameAndBounds()
     {
+        if (LyricsWindowStatus.WindowState == LyricsWindowState.Closed)
+        {
+            return;
+        }
+
+        // MonitorFromWindow on a destroyed handle falls back to the primary display, which would
+        // overwrite the saved binding with DISPLAY1.
+        var hwnd = WindowNative.GetWindowHandle(this);
+        if (hwnd == IntPtr.Zero || !IsWindow(hwnd))
+        {
+            return;
+        }
+
         var (name, rect) = _monitorProvider.GetMonitorInfoFromWindow(this);
 
         var currentMonitor = _monitorProvider.GetMonitors()
@@ -675,6 +688,7 @@ public sealed partial class NowPlayingWindow : BaseWindow,
         LyricsWindowStatus.IsUnderlayColorTimerRunning = false;
 
         _albumArtThemeColorsDebounder.Dispose();
+        _windowBoundsChangeDebouncer.Dispose();
 
         _taskbarHook?.Dispose();
         _taskbarHook = null;
@@ -793,6 +807,11 @@ public sealed partial class NowPlayingWindow : BaseWindow,
                 {
                     _ = _windowBoundsChangeDebouncer.RunAsync(() =>
                     {
+                        if (LyricsWindowStatus.WindowState == LyricsWindowState.Closed)
+                        {
+                            return;
+                        }
+
                         LyricsWindowStatus.WindowBounds = new AppRect(rect.X, rect.Y, size.Width, size.Height);
                         UpdateMonitorNameAndBounds();
                     });
