@@ -4015,4 +4015,12 @@
   <data name="Paste" xml:space="preserve"><value>Paste</value></data>
   <data name="SelectAll" xml:space="preserve"><value>Select all</value></data>
   <data name="Undo" xml:space="preserve"><value>Undo</value></data>
+  <data name="NowPlayingPageCopyTitle" xml:space="preserve"><value>Copy title</value></data>
+  <data name="NowPlayingPageCopyArtist" xml:space="preserve"><value>Copy artist</value></data>
+  <data name="NowPlayingPageCopyAlbum" xml:space="preserve"><value>Copy album</value></data>
+  <data name="NowPlayingPageCopySongInfo" xml:space="preserve"><value>Copy all song info</value></data>
+  <data name="NowPlayingPageCopyLyricsLine" xml:space="preserve"><value>Copy this line: {0}</value></data>
+  <data name="NowPlayingPageCopyAllLyrics" xml:space="preserve"><value>Copy all lyrics</value></data>
+  <data name="SongInfoCopied" xml:space="preserve"><value>Song info copied</value></data>
+  <data name="LyricsCopied" xml:space="preserve"><value>Lyrics copied</value></data>
 </root>

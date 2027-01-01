@@ -1513,4 +1513,12 @@
   <data name="Paste" xml:space="preserve"><value>붙여넣기</value></data>
   <data name="SelectAll" xml:space="preserve"><value>모두 선택</value></data>
   <data name="Undo" xml:space="preserve"><value>실행 취소</value></data>
+  <data name="NowPlayingPageCopyTitle" xml:space="preserve"><value>제목 복사</value></data>
+  <data name="NowPlayingPageCopyArtist" xml:space="preserve"><value>아티스트 복사</value></data>
+  <data name="NowPlayingPageCopyAlbum" xml:space="preserve"><value>앨범 복사</value></data>
+  <data name="NowPlayingPageCopySongInfo" xml:space="preserve"><value>곡 정보 모두 복사</value></data>
+  <data name="NowPlayingPageCopyLyricsLine" xml:space="preserve"><value>이 줄 가사 복사: {0}</value></data>
+  <data name="NowPlayingPageCopyAllLyrics" xml:space="preserve"><value>가사 모두 복사</value></data>
+  <data name="SongInfoCopied" xml:space="preserve"><value>곡 정보가 복사되었습니다</value></data>
+  <data name="LyricsCopied" xml:space="preserve"><value>가사가 복사되었습니다</value></data>
 </root>

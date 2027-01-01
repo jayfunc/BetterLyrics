@@ -9,7 +9,6 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using System;
 using System.Linq;
-using Windows.ApplicationModel.DataTransfer;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -185,20 +184,21 @@ public sealed partial class WindowSettingsControl : BaseUserControl
     private void CopyCurrentWallpaperName_Click(object sender, RoutedEventArgs e) =>
         CopyToClipboard(ViewModel.CurrentWallpaperNames);
 
-    private void CopyToClipboard(string? text)
+    private async void CopyToClipboard(string? text)
     {
         if (string.IsNullOrWhiteSpace(text))
         {
             return;
         }
 
-        var dataPackage = new DataPackage
+        try
         {
-            RequestedOperation = DataPackageOperation.Copy
-        };
-        dataPackage.SetText(text);
-        Clipboard.SetContent(dataPackage);
-
-        _globalToastProvider.Show("WallpaperNameCopied", null, MessageSeverity.Success);
+            await ClipboardHelper.SetTextAsync(text);
+            _globalToastProvider.Show("WallpaperNameCopied", null, MessageSeverity.Success);
+        }
+        catch (Exception ex)
+        {
+            _globalToastProvider.Show("CopyToClipboardFailed", ex.Message, MessageSeverity.Error);
+        }
     }
 }

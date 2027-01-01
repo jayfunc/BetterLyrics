@@ -1514,4 +1514,12 @@
   <data name="Paste" xml:space="preserve"><value>Dán</value></data>
   <data name="SelectAll" xml:space="preserve"><value>Chọn tất cả</value></data>
   <data name="Undo" xml:space="preserve"><value>Hoàn tác</value></data>
+  <data name="NowPlayingPageCopyTitle" xml:space="preserve"><value>Sao chép tiêu đề</value></data>
+  <data name="NowPlayingPageCopyArtist" xml:space="preserve"><value>Sao chép nghệ sĩ</value></data>
+  <data name="NowPlayingPageCopyAlbum" xml:space="preserve"><value>Sao chép album</value></data>
+  <data name="NowPlayingPageCopySongInfo" xml:space="preserve"><value>Sao chép toàn bộ thông tin bài hát</value></data>
+  <data name="NowPlayingPageCopyLyricsLine" xml:space="preserve"><value>Sao chép dòng này: {0}</value></data>
+  <data name="NowPlayingPageCopyAllLyrics" xml:space="preserve"><value>Sao chép toàn bộ lời bài hát</value></data>
+  <data name="SongInfoCopied" xml:space="preserve"><value>Đã sao chép thông tin bài hát</value></data>
+  <data name="LyricsCopied" xml:space="preserve"><value>Đã sao chép lời bài hát</value></data>
 </root>

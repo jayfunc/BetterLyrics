@@ -1513,4 +1513,12 @@
   <data name="Paste" xml:space="preserve"><value>วาง</value></data>
   <data name="SelectAll" xml:space="preserve"><value>เลือกทั้งหมด</value></data>
   <data name="Undo" xml:space="preserve"><value>เลิกทำ</value></data>
+  <data name="NowPlayingPageCopyTitle" xml:space="preserve"><value>คัดลอกชื่อเพลง</value></data>
+  <data name="NowPlayingPageCopyArtist" xml:space="preserve"><value>คัดลอกศิลปิน</value></data>
+  <data name="NowPlayingPageCopyAlbum" xml:space="preserve"><value>คัดลอกอัลบั้ม</value></data>
+  <data name="NowPlayingPageCopySongInfo" xml:space="preserve"><value>คัดลอกข้อมูลเพลงทั้งหมด</value></data>
+  <data name="NowPlayingPageCopyLyricsLine" xml:space="preserve"><value>คัดลอกบรรทัดนี้: {0}</value></data>
+  <data name="NowPlayingPageCopyAllLyrics" xml:space="preserve"><value>คัดลอกเนื้อเพลงทั้งหมด</value></data>
+  <data name="SongInfoCopied" xml:space="preserve"><value>คัดลอกข้อมูลเพลงแล้ว</value></data>
+  <data name="LyricsCopied" xml:space="preserve"><value>คัดลอกเนื้อเพลงแล้ว</value></data>
 </root>

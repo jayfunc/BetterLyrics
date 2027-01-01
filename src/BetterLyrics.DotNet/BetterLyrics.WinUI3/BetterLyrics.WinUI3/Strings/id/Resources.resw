@@ -1514,4 +1514,12 @@
   <data name="Paste" xml:space="preserve"><value>Tempel</value></data>
   <data name="SelectAll" xml:space="preserve"><value>Pilih semua</value></data>
   <data name="Undo" xml:space="preserve"><value>Batalkan</value></data>
+  <data name="NowPlayingPageCopyTitle" xml:space="preserve"><value>Salin judul</value></data>
+  <data name="NowPlayingPageCopyArtist" xml:space="preserve"><value>Salin artis</value></data>
+  <data name="NowPlayingPageCopyAlbum" xml:space="preserve"><value>Salin album</value></data>
+  <data name="NowPlayingPageCopySongInfo" xml:space="preserve"><value>Salin semua info lagu</value></data>
+  <data name="NowPlayingPageCopyLyricsLine" xml:space="preserve"><value>Salin baris ini: {0}</value></data>
+  <data name="NowPlayingPageCopyAllLyrics" xml:space="preserve"><value>Salin semua lirik</value></data>
+  <data name="SongInfoCopied" xml:space="preserve"><value>Info lagu disalin</value></data>
+  <data name="LyricsCopied" xml:space="preserve"><value>Lirik disalin</value></data>
 </root>

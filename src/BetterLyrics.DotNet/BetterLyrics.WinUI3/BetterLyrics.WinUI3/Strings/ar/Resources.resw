@@ -1513,4 +1513,12 @@
   <data name="Paste" xml:space="preserve"><value>لصق</value></data>
   <data name="SelectAll" xml:space="preserve"><value>تحديد الكل</value></data>
   <data name="Undo" xml:space="preserve"><value>تراجع</value></data>
+  <data name="NowPlayingPageCopyTitle" xml:space="preserve"><value>نسخ العنوان</value></data>
+  <data name="NowPlayingPageCopyArtist" xml:space="preserve"><value>نسخ الفنان</value></data>
+  <data name="NowPlayingPageCopyAlbum" xml:space="preserve"><value>نسخ الألبوم</value></data>
+  <data name="NowPlayingPageCopySongInfo" xml:space="preserve"><value>نسخ جميع معلومات الأغنية</value></data>
+  <data name="NowPlayingPageCopyLyricsLine" xml:space="preserve"><value>نسخ هذا السطر: {0}</value></data>
+  <data name="NowPlayingPageCopyAllLyrics" xml:space="preserve"><value>نسخ جميع الكلمات</value></data>
+  <data name="SongInfoCopied" xml:space="preserve"><value>تم نسخ معلومات الأغنية</value></data>
+  <data name="LyricsCopied" xml:space="preserve"><value>تم نسخ الكلمات</value></data>
 </root>

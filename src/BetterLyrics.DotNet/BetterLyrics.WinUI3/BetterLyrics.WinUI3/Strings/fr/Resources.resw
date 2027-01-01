@@ -1513,4 +1513,12 @@
   <data name="Paste" xml:space="preserve"><value>Coller</value></data>
   <data name="SelectAll" xml:space="preserve"><value>Tout sélectionner</value></data>
   <data name="Undo" xml:space="preserve"><value>Annuler</value></data>
+  <data name="NowPlayingPageCopyTitle" xml:space="preserve"><value>Copier le titre</value></data>
+  <data name="NowPlayingPageCopyArtist" xml:space="preserve"><value>Copier l’artiste</value></data>
+  <data name="NowPlayingPageCopyAlbum" xml:space="preserve"><value>Copier l’album</value></data>
+  <data name="NowPlayingPageCopySongInfo" xml:space="preserve"><value>Copier toutes les infos du morceau</value></data>
+  <data name="NowPlayingPageCopyLyricsLine" xml:space="preserve"><value>Copier cette ligne : {0}</value></data>
+  <data name="NowPlayingPageCopyAllLyrics" xml:space="preserve"><value>Copier toutes les paroles</value></data>
+  <data name="SongInfoCopied" xml:space="preserve"><value>Infos du morceau copiées</value></data>
+  <data name="LyricsCopied" xml:space="preserve"><value>Paroles copiées</value></data>
 </root>

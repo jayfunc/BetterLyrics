@@ -1513,4 +1513,12 @@
   <data name="Paste" xml:space="preserve"><value>粘贴</value></data>
   <data name="SelectAll" xml:space="preserve"><value>全选</value></data>
   <data name="Undo" xml:space="preserve"><value>取消操作</value></data>
+  <data name="NowPlayingPageCopyTitle" xml:space="preserve"><value>复制标题</value></data>
+  <data name="NowPlayingPageCopyArtist" xml:space="preserve"><value>复制艺术家</value></data>
+  <data name="NowPlayingPageCopyAlbum" xml:space="preserve"><value>复制专辑</value></data>
+  <data name="NowPlayingPageCopySongInfo" xml:space="preserve"><value>复制全部歌曲信息</value></data>
+  <data name="NowPlayingPageCopyLyricsLine" xml:space="preserve"><value>复制此行歌词：{0}</value></data>
+  <data name="NowPlayingPageCopyAllLyrics" xml:space="preserve"><value>复制全部歌词</value></data>
+  <data name="SongInfoCopied" xml:space="preserve"><value>歌曲信息已复制</value></data>
+  <data name="LyricsCopied" xml:space="preserve"><value>歌词已复制</value></data>
 </root>

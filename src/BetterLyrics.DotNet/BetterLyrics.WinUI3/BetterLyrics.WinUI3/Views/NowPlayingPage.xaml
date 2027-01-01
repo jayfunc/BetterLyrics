@@ -33,10 +33,16 @@
 
             <Grid
                 x:Name="LyricsContainer"
+                Background="Transparent"
+                RightTapped="LyricsContainer_RightTapped"
                 SizeChanged="LyricsContainer_SizeChanged"
                 Visibility="Collapsed" />
 
-            <Border x:Name="LyricsCardContainer" Visibility="Collapsed">
+            <Border
+                x:Name="LyricsCardContainer"
+                Background="Transparent"
+                RightTapped="LyricsCardContainer_RightTapped"
+                Visibility="Collapsed">
                 <Viewbox>
                     <uc:LyricsCard
                         x:Name="LyricsCard"
@@ -101,6 +107,8 @@
 
             <Grid
                 x:Name="SongTitleContainer"
+                Background="Transparent"
+                RightTapped="SongInfoContainer_RightTapped"
                 SizeChanged="SongInfoContainer_SizeChanged"
                 Visibility="Collapsed">
                 <!--  由 NowPlayingCanvas 以 Win2D 绘制；此 TextBlock 仅用于占位测量与无障碍  -->
@@ -115,6 +123,8 @@
 
             <Grid
                 x:Name="SongArtistContainer"
+                Background="Transparent"
+                RightTapped="SongInfoContainer_RightTapped"
                 SizeChanged="SongInfoContainer_SizeChanged"
                 Visibility="Collapsed">
                 <TextBlock
@@ -128,6 +138,8 @@
 
             <Grid
                 x:Name="SongAlbumContainer"
+                Background="Transparent"
+                RightTapped="SongInfoContainer_RightTapped"
                 SizeChanged="SongInfoContainer_SizeChanged"
                 Visibility="Collapsed">
                 <TextBlock

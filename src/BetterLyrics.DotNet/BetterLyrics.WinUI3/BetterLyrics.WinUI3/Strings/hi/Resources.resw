@@ -1513,4 +1513,12 @@
   <data name="Paste" xml:space="preserve"><value>पेस्ट करें</value></data>
   <data name="SelectAll" xml:space="preserve"><value>सभी चुनें</value></data>
   <data name="Undo" xml:space="preserve"><value>पूर्ववत करें</value></data>
+  <data name="NowPlayingPageCopyTitle" xml:space="preserve"><value>शीर्षक कॉपी करें</value></data>
+  <data name="NowPlayingPageCopyArtist" xml:space="preserve"><value>कलाकार कॉपी करें</value></data>
+  <data name="NowPlayingPageCopyAlbum" xml:space="preserve"><value>एल्बम कॉपी करें</value></data>
+  <data name="NowPlayingPageCopySongInfo" xml:space="preserve"><value>सभी गाने की जानकारी कॉपी करें</value></data>
+  <data name="NowPlayingPageCopyLyricsLine" xml:space="preserve"><value>यह पंक्ति कॉपी करें: {0}</value></data>
+  <data name="NowPlayingPageCopyAllLyrics" xml:space="preserve"><value>सभी बोल कॉपी करें</value></data>
+  <data name="SongInfoCopied" xml:space="preserve"><value>गाने की जानकारी कॉपी हो गई</value></data>
+  <data name="LyricsCopied" xml:space="preserve"><value>बोल कॉपी हो गए</value></data>
 </root>

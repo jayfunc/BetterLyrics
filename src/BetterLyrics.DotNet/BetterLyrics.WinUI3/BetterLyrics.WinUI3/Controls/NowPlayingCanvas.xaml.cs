@@ -3089,6 +3089,44 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
         return _renderLineSourceIndices[renderLineIndex];
     }
 
+    /// <summary>
+    /// 获取当前鼠标悬停的歌词行文本快照，无有效悬停行时返回 false。
+    /// 由 UI 线程读取渲染线程维护的布局状态，先取局部引用再做边界检查。
+    /// </summary>
+    public bool TryGetHoveringLyricsLineText(out string text)
+    {
+        text = "";
+        try
+        {
+            var renderLineIndex = CurrentHoveringLineIndex;
+            var sourceIndices = _renderLineSourceIndices;
+            if (renderLineIndex < 0 || sourceIndices == null || renderLineIndex >= sourceIndices.Count)
+            {
+                return false;
+            }
+
+            var sourceLineIndex = sourceIndices[renderLineIndex];
+            var lines = _gsmtcService.CurrentLyricsData?.LyricsLines;
+            if (sourceLineIndex < 0 || lines == null || sourceLineIndex >= lines.Count)
+            {
+                return false;
+            }
+
+            var lineText = lines[sourceLineIndex].PrimaryText;
+            if (string.IsNullOrWhiteSpace(lineText))
+            {
+                return false;
+            }
+
+            text = lineText;
+            return true;
+        }
+        catch
+        {
+            return false;
+        }
+    }
+
     private void UpdatePlaybackState(TimeSpan elapsedTime)
     {
         if (_gsmtcService.CurrentIsPlaying)

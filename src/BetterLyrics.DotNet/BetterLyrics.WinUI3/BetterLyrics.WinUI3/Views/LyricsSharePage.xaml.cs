@@ -4,6 +4,7 @@ using BetterLyrics.Core.Helpers;
 using BetterLyrics.Core.Interfaces.Providers;
 using BetterLyrics.Core.Models.Lyrics;
 using BetterLyrics.Core.ViewModels;
+using BetterLyrics.WinUI3.Helpers;
 using CommunityToolkit.Mvvm.DependencyInjection;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -14,7 +15,6 @@ using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices.WindowsRuntime;
 using System.Threading.Tasks;
-using Windows.ApplicationModel.DataTransfer;
 using Windows.Graphics.Imaging;
 using Windows.Storage.Streams;
 using File = System.IO.File;
@@ -123,15 +123,7 @@ public sealed partial class LyricsSharePage : BasePage
         {
             var memoryStream = await RenderToStreamAsync(PreviewCard, ImageQualitySlider.Value / 100.0 * 4.0);
 
-            var dataPackage = new DataPackage
-            {
-                RequestedOperation = DataPackageOperation.Copy
-            };
-
-            var streamRef = RandomAccessStreamReference.CreateFromStream(memoryStream);
-            dataPackage.SetBitmap(streamRef);
-
-            Clipboard.SetContent(dataPackage);
+            await ClipboardHelper.SetBitmapAsync(memoryStream);
 
             _globalToastProvider.Show("ShareImageCopied", null, MessageSeverity.Success);
         }

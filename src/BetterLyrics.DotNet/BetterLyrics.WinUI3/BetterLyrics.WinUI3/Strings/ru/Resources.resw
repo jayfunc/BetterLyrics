@@ -1513,4 +1513,12 @@
   <data name="Paste" xml:space="preserve"><value>Вставить</value></data>
   <data name="SelectAll" xml:space="preserve"><value>Выделить всё</value></data>
   <data name="Undo" xml:space="preserve"><value>Отменить</value></data>
+  <data name="NowPlayingPageCopyTitle" xml:space="preserve"><value>Копировать название</value></data>
+  <data name="NowPlayingPageCopyArtist" xml:space="preserve"><value>Копировать исполнителя</value></data>
+  <data name="NowPlayingPageCopyAlbum" xml:space="preserve"><value>Копировать альбом</value></data>
+  <data name="NowPlayingPageCopySongInfo" xml:space="preserve"><value>Копировать всю информацию о треке</value></data>
+  <data name="NowPlayingPageCopyLyricsLine" xml:space="preserve"><value>Копировать эту строку: {0}</value></data>
+  <data name="NowPlayingPageCopyAllLyrics" xml:space="preserve"><value>Копировать весь текст</value></data>
+  <data name="SongInfoCopied" xml:space="preserve"><value>Информация о треке скопирована</value></data>
+  <data name="LyricsCopied" xml:space="preserve"><value>Текст скопирован</value></data>
 </root>

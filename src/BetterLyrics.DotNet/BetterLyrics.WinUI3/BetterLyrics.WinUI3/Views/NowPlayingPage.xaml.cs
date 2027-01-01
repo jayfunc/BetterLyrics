@@ -3,6 +3,7 @@
 using BetterLyrics.Core.Constants;
 using BetterLyrics.Core.Effects;
 using BetterLyrics.Core.Enums;
+using BetterLyrics.Core.Extensions;
 using BetterLyrics.Core.Helpers;
 using BetterLyrics.Core.Interfaces.Providers;
 using BetterLyrics.Core.Interfaces.Services;
@@ -11,10 +12,12 @@ using BetterLyrics.Core.Messages.LyricsWindow;
 using BetterLyrics.Core.Messages.Playback;
 using BetterLyrics.Core.Models;
 using BetterLyrics.Core.Models.Domain;
+using BetterLyrics.Core.Models.Lyrics;
 using BetterLyrics.Core.Models.Settings;
 using BetterLyrics.Core.ViewModels;
 using BetterLyrics.WinUI3.Controls;
 using BetterLyrics.WinUI3.Extensions;
+using BetterLyrics.WinUI3.Helpers;
 using BetterLyrics.WinUI3.Renderer;
 using CommunityToolkit.Mvvm.DependencyInjection;
 using CommunityToolkit.Mvvm.Messaging;
@@ -24,14 +27,16 @@ using Microsoft.UI.Xaml.Documents;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
-using Windows.ApplicationModel.DataTransfer;
 using Windows.Foundation;
 using Windows.Storage.Streams;
 using WinUIEx;
 using ColorExtensions = BetterLyrics.WinUI3.Extensions.ColorExtensions;
+using FluentSymbolIcon = FluentIcons.WinUI.SymbolIcon;
+using Symbol = FluentIcons.Common.Symbol;
 using Win32Interop = Microsoft.UI.Win32Interop;
 
 namespace BetterLyrics.WinUI3.Views;
@@ -90,6 +95,13 @@ public sealed partial class NowPlayingPage : BasePage,
 
     private readonly ILocalizationService _localizationService =
         Ioc.Default.GetRequiredService<ILocalizationService>();
+
+    private readonly IWindowManagerProvider _windowManagerProvider =
+        Ioc.Default.GetRequiredService<IWindowManagerProvider>();
+
+    private string _displayedTitle = "";
+    private string _displayedArtist = "";
+    private string _displayedAlbum = "";
 
     private bool _isStoppingRecording;
 
@@ -364,7 +376,7 @@ public sealed partial class NowPlayingPage : BasePage,
             }
             else
             {
-                await CopyScreenshotToClipboardAsync(stream);
+                await ClipboardHelper.SetBitmapAsync(stream);
                 _globalToastProvider.Show("ScreenshotCopied", null, MessageSeverity.Success);
             }
 
@@ -378,30 +390,6 @@ public sealed partial class NowPlayingPage : BasePage,
         catch (Exception ex)
         {
             _globalToastProvider.Show("ScreenshotFailed", ex.Message, MessageSeverity.Error);
-        }
-    }
-
-    private static async Task CopyScreenshotToClipboardAsync(InMemoryRandomAccessStream stream)
-    {
-        const int clipboardOpenFailed = unchecked((int)0x800401D0);
-        const int maxAttempts = 5;
-
-        for (var attempt = 1; ; attempt++)
-        {
-            try
-            {
-                stream.Seek(0);
-                var dataPackage = new DataPackage();
-                dataPackage.SetBitmap(RandomAccessStreamReference.CreateFromStream(stream));
-                Clipboard.SetContent(dataPackage);
-                Clipboard.Flush();
-                return;
-            }
-            catch (Exception ex) when (attempt < maxAttempts && ex.HResult == clipboardOpenFailed)
-            {
-                // 其他进程可能短暂占用剪贴板，稍候重试
-                await Task.Delay(50 * attempt);
-            }
         }
     }
 
@@ -462,6 +450,10 @@ public sealed partial class NowPlayingPage : BasePage,
 
             var (mappedTitle, mappedArtist, mappedAlbum) =
                 await _songSearchMapService.GetMappingAsync(_gsmtcService.CurrentSongInfo);
+
+            _displayedTitle = mappedTitle ?? "";
+            _displayedArtist = mappedArtist ?? "";
+            _displayedAlbum = mappedAlbum ?? "";
 
             LyricsCard.Title = mappedTitle;
             LyricsCard.Artist = mappedArtist;
@@ -1239,6 +1231,255 @@ public sealed partial class NowPlayingPage : BasePage,
         NowPlayingCanvas.HandlePointerPressed(e);
     }
 
+    private void SongInfoContainer_RightTapped(object sender, RightTappedRoutedEventArgs e)
+    {
+        if (sender is not FrameworkElement container)
+        {
+            return;
+        }
+
+        var flyout = BuildSongInfoMenuFlyout(_displayedTitle, _displayedArtist, _displayedAlbum);
+        flyout.ShowAt(container, e.GetPosition(container));
+        e.Handled = true;
+    }
+
+    private void LyricsContainer_RightTapped(object sender, RightTappedRoutedEventArgs e)
+    {
+        if (sender is not FrameworkElement container)
+        {
+            return;
+        }
+
+        var lineText = NowPlayingCanvas.TryGetHoveringLyricsLineText(out var hoveredLineText)
+            ? hoveredLineText
+            : null;
+        ShowLyricsMenuFlyout(container, e.GetPosition(container), lineText);
+        e.Handled = true;
+    }
+
+    private void LyricsCardContainer_RightTapped(object sender, RightTappedRoutedEventArgs e)
+    {
+        if (sender is not FrameworkElement container)
+        {
+            return;
+        }
+
+        ShowLyricsMenuFlyout(container, e.GetPosition(container), TryGetLyricsCardLineText(e.OriginalSource));
+        e.Handled = true;
+    }
+
+    private string? TryGetLyricsCardLineText(object? originalSource)
+    {
+        if (originalSource is not DependencyObject current)
+        {
+            return null;
+        }
+
+        while (current != null && !ReferenceEquals(current, LyricsCardContainer))
+        {
+            if (current is FrameworkElement { DataContext: LyricsLine line })
+            {
+                return string.IsNullOrWhiteSpace(line.PrimaryText) ? null : line.PrimaryText;
+            }
+
+            current = VisualTreeHelper.GetParent(current);
+        }
+
+        return null;
+    }
+
+    private MenuFlyout BuildSongInfoMenuFlyout(string title, string artist, string album)
+    {
+        var flyout = new MenuFlyout();
+
+        var copyTitleItem = CreateMenuFlyoutItem("NowPlayingPageCopyTitle", Symbol.Copy,
+            () => CopyTextToClipboard(title, "SongInfoCopied"));
+        copyTitleItem.IsEnabled = !string.IsNullOrWhiteSpace(title);
+        flyout.Items.Add(copyTitleItem);
+
+        var copyArtistItem = CreateMenuFlyoutItem("NowPlayingPageCopyArtist", Symbol.Copy,
+            () => CopyTextToClipboard(artist, "SongInfoCopied"));
+        copyArtistItem.IsEnabled = !string.IsNullOrWhiteSpace(artist);
+        flyout.Items.Add(copyArtistItem);
+
+        var copyAlbumItem = CreateMenuFlyoutItem("NowPlayingPageCopyAlbum", Symbol.Copy,
+            () => CopyTextToClipboard(album, "SongInfoCopied"));
+        copyAlbumItem.IsEnabled = !string.IsNullOrWhiteSpace(album);
+        flyout.Items.Add(copyAlbumItem);
+
+        var fullSongInfo = FormatSongInfoText(title, artist, album);
+        var copyAllItem = CreateMenuFlyoutItem("NowPlayingPageCopySongInfo", Symbol.Copy,
+            () => CopyTextToClipboard(fullSongInfo, "SongInfoCopied"));
+        copyAllItem.IsEnabled = !string.IsNullOrWhiteSpace(fullSongInfo);
+        flyout.Items.Add(copyAllItem);
+
+        flyout.Items.Add(new MenuFlyoutSeparator());
+
+        flyout.Items.Add(CreateMenuFlyoutItem("LyricsPageLyricsSearch/Text", Symbol.Subtitles,
+            () => _windowManagerProvider.OpenOrShowWindow<LyricsSearchWindow>()));
+
+        var localFilePath = GetLocalSongFilePath();
+        if (localFilePath != null)
+        {
+            flyout.Items.Add(CreateMenuFlyoutItem("MusicGalleryPageOpenInFileExplorer/Text", Symbol.FolderOpen,
+                () => _ = OpenLocalSongFolderAsync(localFilePath)));
+        }
+
+        return flyout;
+    }
+
+    private void ShowLyricsMenuFlyout(FrameworkElement container, Point position, string? lineText)
+    {
+        var flyout = new MenuFlyout();
+
+        if (lineText != null)
+        {
+            flyout.Items.Add(CreateMenuFlyoutItemCore(FormatCopyLyricsLineMenuText(lineText), Symbol.Copy,
+                () => CopyTextToClipboard(lineText, "LyricsCopied")));
+        }
+
+        var allLyrics = GetPlainLyricsText();
+        var copyAllItem = CreateMenuFlyoutItem("NowPlayingPageCopyAllLyrics", Symbol.Copy,
+            () => CopyTextToClipboard(allLyrics, "LyricsCopied"));
+        copyAllItem.IsEnabled = !string.IsNullOrWhiteSpace(allLyrics);
+        flyout.Items.Add(copyAllItem);
+
+        flyout.Items.Add(new MenuFlyoutSeparator());
+
+        flyout.Items.Add(CreateMenuFlyoutItem("LyricsPageLyricsSearch/Text", Symbol.Subtitles,
+            () => _windowManagerProvider.OpenOrShowWindow<LyricsSearchWindow>()));
+
+        flyout.ShowAt(container, position);
+    }
+
+    private MenuFlyoutItem CreateMenuFlyoutItem(string resourceKey, Symbol? icon, Action action)
+    {
+        return CreateMenuFlyoutItemCore(_localizationService.GetLocalizedString(resourceKey), icon, action);
+    }
+
+    private static MenuFlyoutItem CreateMenuFlyoutItemCore(string text, Symbol? icon, Action action)
+    {
+        var item = new MenuFlyoutItem { Text = text };
+        if (icon is { } symbol)
+        {
+            item.Icon = new FluentSymbolIcon { Symbol = symbol };
+        }
+
+        item.Click += (_, _) => action();
+        return item;
+    }
+
+    private string FormatCopyLyricsLineMenuText(string lineText)
+    {
+        var template = _localizationService.GetLocalizedString("NowPlayingPageCopyLyricsLine");
+        var singleLine = lineText.Replace("\r", " ").Replace("\n", " ").Trim();
+        const int maxLength = 24;
+        if (singleLine.Length > maxLength)
+        {
+            singleLine = singleLine[..maxLength] + "…";
+        }
+
+        return string.Format(template, singleLine);
+    }
+
+    private static string FormatSongInfoText(string title, string artist, string album)
+    {
+        var lines = new List<string>();
+        var mainParts = new List<string>();
+        if (!string.IsNullOrWhiteSpace(title))
+        {
+            mainParts.Add(title.Trim());
+        }
+
+        if (!string.IsNullOrWhiteSpace(artist))
+        {
+            mainParts.Add(artist.Trim());
+        }
+
+        if (mainParts.Count > 0)
+        {
+            lines.Add(string.Join(" - ", mainParts));
+        }
+
+        if (!string.IsNullOrWhiteSpace(album))
+        {
+            lines.Add(album.Trim());
+        }
+
+        return string.Join(Environment.NewLine, lines);
+    }
+
+    private string GetPlainLyricsText()
+    {
+        var lines = ViewModel.MediaSessionsService?.CurrentLyricsData?.LyricsLines;
+        if (lines == null || lines.Count == 0)
+        {
+            return "";
+        }
+
+        return string.Join(Environment.NewLine,
+            lines.Select(x => x.PrimaryText).Where(x => !string.IsNullOrWhiteSpace(x)));
+    }
+
+    private string? GetLocalSongFilePath()
+    {
+        if (_gsmtcService is not IBuiltInGsmtcService)
+        {
+            return null;
+        }
+
+        var uri = _smtcService.PlayingTrack?.Uri;
+        if (string.IsNullOrEmpty(uri))
+        {
+            return null;
+        }
+
+        try
+        {
+            var filePath = uri.ToDecodedAbsoluteUri();
+            return File.Exists(filePath) ? filePath : null;
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
+    private async Task OpenLocalSongFolderAsync(string filePath)
+    {
+        try
+        {
+            await _launcherProvider.SelectAndShowFileAsync(filePath);
+        }
+        catch (Exception ex)
+        {
+            _globalToastProvider.Show("OpenFolderFailed", ex.Message, MessageSeverity.Error);
+        }
+    }
+
+    private void CopyTextToClipboard(string text, string successToastKey)
+    {
+        if (string.IsNullOrWhiteSpace(text))
+        {
+            return;
+        }
+
+        _ = CopyTextToClipboardAsync(text, successToastKey);
+    }
+
+    private async Task CopyTextToClipboardAsync(string text, string successToastKey)
+    {
+        try
+        {
+            await ClipboardHelper.SetTextAsync(text);
+            _globalToastProvider.Show(successToastKey, null, MessageSeverity.Success);
+        }
+        catch (Exception ex)
+        {
+            _globalToastProvider.Show("CopyToClipboardFailed", ex.Message, MessageSeverity.Error);
+        }
+    }
+
     private void AlbumArtMenuFlyout_Opening(object sender, object e)
     {
         var bytes = ViewModel.MediaSessionsService.OriginalAlbumArtBytes;
@@ -1371,10 +1612,7 @@ public sealed partial class NowPlayingPage : BasePage,
 
             stream.Seek(0);
 
-            var dataPackage = new DataPackage();
-            dataPackage.SetBitmap(RandomAccessStreamReference.CreateFromStream(stream));
-            Clipboard.SetContent(dataPackage);
-            Clipboard.Flush();
+            await ClipboardHelper.SetBitmapAsync(stream);
 
             _globalToastProvider.Show("AlbumArtCopied", null, MessageSeverity.Success);
         }

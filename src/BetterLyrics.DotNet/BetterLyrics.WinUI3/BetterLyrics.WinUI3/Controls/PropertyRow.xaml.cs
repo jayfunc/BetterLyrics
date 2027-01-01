@@ -1,12 +1,12 @@
 using BetterLyrics.Core.Enums;
 using BetterLyrics.Core.Interfaces.Providers;
+using BetterLyrics.WinUI3.Helpers;
 using CommunityToolkit.Mvvm.DependencyInjection;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 using System;
 using System.Threading.Tasks;
-using Windows.ApplicationModel.DataTransfer;
 using Windows.System;
 
 // To learn more about WinUI, the WinUI project structure,
@@ -83,7 +83,7 @@ public sealed partial class PropertyRow : UserControl
         CopyButton.Opacity = 0;
     }
 
-    private void OnCopyClicked(object sender, RoutedEventArgs e)
+    private async void OnCopyClicked(object sender, RoutedEventArgs e)
     {
         var targetValue = string.IsNullOrEmpty(Link) ? Value : Link;
 
@@ -94,9 +94,7 @@ public sealed partial class PropertyRow : UserControl
 
         try
         {
-            var dataPackage = new DataPackage();
-            dataPackage.SetText(targetValue);
-            Clipboard.SetContent(dataPackage);
+            await ClipboardHelper.SetTextAsync(targetValue);
         }
         catch (Exception ex)
         {

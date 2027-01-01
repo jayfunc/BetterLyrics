@@ -1513,4 +1513,12 @@
   <data name="Paste" xml:space="preserve"><value>貼り付け</value></data>
   <data name="SelectAll" xml:space="preserve"><value>すべて選択</value></data>
   <data name="Undo" xml:space="preserve"><value>元に戻す</value></data>
+  <data name="NowPlayingPageCopyTitle" xml:space="preserve"><value>タイトルをコピー</value></data>
+  <data name="NowPlayingPageCopyArtist" xml:space="preserve"><value>アーティストをコピー</value></data>
+  <data name="NowPlayingPageCopyAlbum" xml:space="preserve"><value>アルバムをコピー</value></data>
+  <data name="NowPlayingPageCopySongInfo" xml:space="preserve"><value>曲情報をすべてコピー</value></data>
+  <data name="NowPlayingPageCopyLyricsLine" xml:space="preserve"><value>この行の歌詞をコピー：{0}</value></data>
+  <data name="NowPlayingPageCopyAllLyrics" xml:space="preserve"><value>歌詞をすべてコピー</value></data>
+  <data name="SongInfoCopied" xml:space="preserve"><value>曲情報をコピーしました</value></data>
+  <data name="LyricsCopied" xml:space="preserve"><value>歌詞をコピーしました</value></data>
 </root>

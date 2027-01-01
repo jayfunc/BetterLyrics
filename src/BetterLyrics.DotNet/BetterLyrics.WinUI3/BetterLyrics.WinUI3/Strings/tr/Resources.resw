@@ -1513,4 +1513,12 @@
   <data name="Paste" xml:space="preserve"><value>Yapıştır</value></data>
   <data name="SelectAll" xml:space="preserve"><value>Tümünü seç</value></data>
   <data name="Undo" xml:space="preserve"><value>Geri al</value></data>
+  <data name="NowPlayingPageCopyTitle" xml:space="preserve"><value>Başlığı kopyala</value></data>
+  <data name="NowPlayingPageCopyArtist" xml:space="preserve"><value>Sanatçıyı kopyala</value></data>
+  <data name="NowPlayingPageCopyAlbum" xml:space="preserve"><value>Albümü kopyala</value></data>
+  <data name="NowPlayingPageCopySongInfo" xml:space="preserve"><value>Tüm şarkı bilgilerini kopyala</value></data>
+  <data name="NowPlayingPageCopyLyricsLine" xml:space="preserve"><value>Bu satırı kopyala: {0}</value></data>
+  <data name="NowPlayingPageCopyAllLyrics" xml:space="preserve"><value>Tüm şarkı sözlerini kopyala</value></data>
+  <data name="SongInfoCopied" xml:space="preserve"><value>Şarkı bilgileri kopyalandı</value></data>
+  <data name="LyricsCopied" xml:space="preserve"><value>Şarkı sözleri kopyalandı</value></data>
 </root>
