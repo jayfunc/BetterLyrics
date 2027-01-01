@@ -442,7 +442,15 @@ public class LyricsAnimator
                     alignmentForNonWrap = i % 2 == 0 ? TextAlignmentType.Left : TextAlignmentType.Right;
                 }
 
-                if (isSecondaryLinePlaying)
+                // 滚动保持在当前行窗口内：播放结束后到下一句开始前仍停在终点，
+                // 只有下一句歌词开始（本句不再是当前行）才回位
+                var nextLyricStartMs = GetNextLyricStartMs(lines, i);
+                var isCurrentLine = isSecondaryLinePlaying ||
+                                    (currentPositionMs >= line.StartMs && currentPositionMs < nextLyricStartMs);
+                var isCurrentLineChanged = line.IsNonWrapCurrentLastFrame != isCurrentLine;
+                line.IsNonWrapCurrentLastFrame = isCurrentLine;
+
+                if (isCurrentLine)
                 {
                     if (pSize > 0)
                     {
@@ -463,8 +471,7 @@ public class LyricsAnimator
                                 playProgress));
                     }
                 }
-
-                if (isSecondaryLinePlayingChanged && !isSecondaryLinePlaying)
+                else if (isCurrentLineChanged)
                 {
                     if (pSize > 0)
                     {
@@ -532,6 +539,23 @@ public class LyricsAnimator
         }
 
         return targetOpacity;
+    }
+
+    private static double GetNextLyricStartMs(IList<BaseRenderLyricsLine> lines, int index)
+    {
+        for (var i = index + 1; i < lines.Count; i++)
+        {
+            var next = lines[i];
+            // 跳过占位行 / 空行，间隙呼吸圆点不应让本句提前回位
+            if (next == null || string.IsNullOrWhiteSpace(next.PrimaryText))
+            {
+                continue;
+            }
+
+            return next.StartMs;
+        }
+
+        return double.PositiveInfinity;
     }
 
     private static double CalculateTargetNonWrapOffset(TextAlignmentType textAlignmentType, double actualSize,

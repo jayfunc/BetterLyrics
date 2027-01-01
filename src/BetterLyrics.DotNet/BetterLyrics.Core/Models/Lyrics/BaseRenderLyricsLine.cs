@@ -120,6 +120,9 @@ public class BaseRenderLyricsLine : BaseRenderLyrics
     public bool IsSecondaryVisible { get; set; } = true;
     public bool IsTertiaryVisible { get; set; } = true;
 
+    // 不换行滚动：记录上一帧是否处于当前行窗口，用于在离开当前行时回位
+    public bool IsNonWrapCurrentLastFrame { get; set; }
+
     // 行刚结束播放、播放色仍在淡向背景色：渲染器继续用播放色绘制，避免瞬间跳到未播放色
     public bool IsFadingOutPlayedColor { get; set; }
 
