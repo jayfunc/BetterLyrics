@@ -4,6 +4,7 @@ using BetterLyrics.Core.Interfaces.Providers;
 using BetterLyrics.Core.Interfaces.Services;
 using BetterLyrics.Core.Models.Settings;
 using BetterLyrics.Sdk.Interfaces.Plugins;
+using BetterLyrics.WinUI3.Helpers;
 using BetterLyrics.WinUI3.UITest;
 using BetterLyrics.WinUI3.Views;
 using CommunityToolkit.Mvvm.DependencyInjection;
@@ -299,6 +300,19 @@ public partial class App : Application
             "Application services initialized. Media folders: {FolderCount}; plugins: {PluginCount}.",
             settingsService.AppSettings.LocalMediaFolders.Count,
             settingsService.AppSettings.PluginsInfo.Count);
+
+        LogInjectedModules();
+    }
+
+    private static void LogInjectedModules()
+    {
+        var modules = InjectedModuleDetector.Detect();
+        if (modules is { Count: > 0 })
+        {
+            Ioc.Default.GetRequiredService<ILogger<App>>().LogWarning(
+                "Third-party hook modules loaded in process: {Modules}",
+                string.Join("; ", modules.Select(x => $"{x.Name} ({x.Path})")));
+        }
     }
 
     private static void EnsureLyricsSearchProvidersInfo()

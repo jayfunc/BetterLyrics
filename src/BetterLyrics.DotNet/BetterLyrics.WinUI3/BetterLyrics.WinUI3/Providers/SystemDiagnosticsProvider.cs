@@ -1,6 +1,7 @@
 using BetterLyrics.Core.Helpers;
 using BetterLyrics.Core.Interfaces.Providers;
 using BetterLyrics.Core.Models;
+using BetterLyrics.WinUI3.Helpers;
 using Microsoft.Extensions.Logging;
 using Microsoft.Win32;
 using System;
@@ -154,6 +155,9 @@ public class SystemDiagnosticsProvider : ISystemDiagnosticsProvider
         summary.Add(("", "== Graphics =="));
         summary.AddRange(GetGraphicsSummaryLines());
 
+        summary.Add(("", "== Injected modules =="));
+        summary.AddRange(GetInjectedModuleSummaryLines());
+
         string? settingsPath = null;
         try
         {
@@ -209,6 +213,31 @@ public class SystemDiagnosticsProvider : ISystemDiagnosticsProvider
         summary.Add(("App settings", hasSettings ? "settings.json included" : "settings.json not found"));
 
         return new SystemDiagnosticsSnapshot(summary, textEntries, attachments);
+    }
+
+    private IReadOnlyList<(string Key, string Value)> GetInjectedModuleSummaryLines()
+    {
+        var lines = new List<(string Key, string Value)>();
+        var modules = InjectedModuleDetector.Detect();
+        if (modules == null)
+        {
+            lines.Add(("Injected modules", "unavailable"));
+            return lines;
+        }
+
+        if (modules.Count == 0)
+        {
+            lines.Add(("Injected modules", "none detected"));
+            return lines;
+        }
+
+        _logger.LogWarning(
+            "Third-party hook modules loaded in process: {Modules}",
+            string.Join("; ", modules.Select(x => $"{x.Name} ({x.Path})")));
+
+        lines.Add(("Injected modules", $"{modules.Count} detected (third-party modules loaded from outside OS/app/.NET/framework directories; overlay hooks can crash DXGI/D3D)"));
+        lines.AddRange(modules.Select(x => (x.Name, x.Path)));
+        return lines;
     }
 
     private static IReadOnlyList<(string Key, string Value)> GetGraphicsSummaryLines()
