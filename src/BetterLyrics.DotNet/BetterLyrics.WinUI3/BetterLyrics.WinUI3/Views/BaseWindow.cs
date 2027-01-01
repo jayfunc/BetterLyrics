@@ -24,6 +24,18 @@ public abstract class BaseWindow : Window
     {
         Activated += BaseWindow_Activated;
         Closed += BaseWindow_Closed;
+
+        // 在构造时注册消息：任务栏模式等窗口会被重挂到父窗口，永远不会被激活，
+        // 若等到首次 Activated 才注册，这类窗口的所有 Receive 都不会被调用。
+        WeakReferenceMessenger.Default.RegisterAll(this);
+        WeakReferenceMessenger.Default.Register<AppThemeChangedMessage>(this, static (r, m) =>
+        {
+            var window = (BaseWindow)r;
+            if (window.EnableAppThemeChangeSync)
+            {
+                window.OnAppThemeChanged(m);
+            }
+        });
     }
 
     private void BaseWindow_Activated(object sender, WindowActivatedEventArgs args)
@@ -38,22 +50,12 @@ public abstract class BaseWindow : Window
                 OnAppThemeChanged();
             }
 
-            WeakReferenceMessenger.Default.RegisterAll(this);
-
             foreach (var item in GetAdditionalTrackedViewModels())
             {
                 if (item is ITransientViewModel && item is ObservableRecipient observableRecipient)
                 {
                     observableRecipient.IsActive = true;
                 }
-            }
-
-            if (EnableAppThemeChangeSync)
-            {
-                WeakReferenceMessenger.Default.Register<AppThemeChangedMessage>(this, (r, m) =>
-                {
-                    ((BaseWindow)r).OnAppThemeChanged(m);
-                });
             }
         }
     }

@@ -26,6 +26,7 @@ public partial class TaskbarHook : IDisposable
     private const string PrimaryTaskbarClass = "Shell_TrayWnd";
     private const string SecondaryTaskbarClass = "Shell_SecondaryTrayWnd";
     private const int PositionDebounceMs = 100;
+    private const int MinUsableVoidWidth = 120;
 
     private static readonly TimeSpan UiaTimeout = TimeSpan.FromMilliseconds(2000);
 
@@ -776,8 +777,11 @@ public partial class TaskbarHook : IDisposable
             bestRight = bestLeft;
         }
 
-        // 全局最宽的空白（用于 Center / Auto 偏好）
-        var widestOverall = voids.OrderByDescending(v => v.Width).First();
+        // 全局最宽的空白（用于 Auto 偏好；平手取更靠近中线的）
+        var widestOverall = voids
+            .OrderByDescending(v => v.Width)
+            .ThenBy(v => DistanceToTaskbarCenter(v, taskbarCenter))
+            .First();
 
         switch (placement)
         {
@@ -788,10 +792,38 @@ public partial class TaskbarHook : IDisposable
                 return bestRight != Rectangle.Empty ? bestRight : widestOverall;
 
             case TaskbarPlacement.Center:
+                return SelectCenteredVoid(voids, taskbarCenter, widestOverall);
+
             case TaskbarPlacement.Auto:
             default:
                 return widestOverall;
         }
+    }
+
+    private static int DistanceToTaskbarCenter(Rectangle voidRect, int taskbarCenter) =>
+        Math.Abs(voidRect.Left + voidRect.Width / 2 - taskbarCenter);
+
+    private static Rectangle SelectCenteredVoid(List<Rectangle> voids, int taskbarCenter, Rectangle widestOverall)
+    {
+        // 中线附近可能存在按钮间隙之类的细缝，必须达到可用宽度才参与居中候选，
+        // 否则窗口会被压成一条几乎不可用的窄条。
+        var minWidth = Math.Max(MinUsableVoidWidth, widestOverall.Width / 2);
+
+        // 空白块自身跨过任务栏中线时天然居中
+        var straddling = voids.FirstOrDefault(v =>
+            v.Left <= taskbarCenter && taskbarCenter <= v.Right && v.Width >= minWidth);
+        if (straddling != Rectangle.Empty)
+        {
+            return straddling;
+        }
+
+        var best = voids
+            .Where(v => v.Width >= minWidth)
+            .OrderBy(v => DistanceToTaskbarCenter(v, taskbarCenter))
+            .ThenByDescending(v => v.Width)
+            .FirstOrDefault();
+
+        return best != Rectangle.Empty ? best : widestOverall;
     }
 
     private void AttachToTaskbar(IntPtr taskbarHwnd)
