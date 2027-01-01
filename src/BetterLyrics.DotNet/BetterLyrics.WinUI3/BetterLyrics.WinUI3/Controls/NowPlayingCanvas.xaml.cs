@@ -323,6 +323,7 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
     private int _songLyricsOffsetMs;
     private readonly ISpoutTextureProvider _spoutHook = Ioc.Default.GetRequiredService<ISpoutTextureProvider>();
     private readonly INdiOutputProvider _ndiHook = Ioc.Default.GetRequiredService<INdiOutputProvider>();
+    private bool _spoutNeedsInit;
     private (int Start, int End) _visibleRange;
 
     public TimeSpan SongPosition => _songPosition;
@@ -506,6 +507,7 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
                 newValue?.PropertyChanged += canvas.LyricsWindowStatus_PropertyChanged;
 
                 canvas._lyricsWindowStatus = newValue;
+                canvas._spoutNeedsInit = newValue?.IsSpoutOutputEnabled == true;
                 canvas.RequestRelayout();
                 canvas.UpdatePalette();
             }
@@ -651,6 +653,11 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
 
             if (_lyricsWindowStatus.IsSpoutOutputEnabled)
             {
+                if (_spoutNeedsInit)
+                {
+                    InitSpoutHook(sender);
+                }
+
                 _spoutHook.SendTexture(finalTexture);
             }
 
@@ -1480,7 +1487,15 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
 
         InitSpectrumAnalyzer();
         _ndiHook.Close();
-        InitSpoutHook(sender);
+        if (_lyricsWindowStatus?.IsSpoutOutputEnabled == true)
+        {
+            InitSpoutHook(sender);
+        }
+        else
+        {
+            _spoutHook.Close();
+            _spoutNeedsInit = false;
+        }
 
         RequestRelayout();
         TriggerRelayout();
@@ -1560,6 +1575,7 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
         _compositionRenderer?.Dispose();
         _visualStyleRenderer.Dispose();
         _spoutHook.Close();
+        _spoutNeedsInit = false;
         _ndiHook.Close();
 
         _lyricsWindowStatus?.PropertyChanged -= LyricsWindowStatus_PropertyChanged;
@@ -2029,10 +2045,11 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
         }
     }
 
-    private void InitSpoutHook(CanvasAnimatedControl sender)
+    private void InitSpoutHook(ICanvasAnimatedControl sender)
     {
         _spoutHook.Close();
         _spoutHook.Initialize(sender.Device, $"BetterLyrics ({_lyricsWindowStatus?.GetHashCode()})");
+        _spoutNeedsInit = false;
     }
 
     private bool HasExternalOutput() =>
@@ -2053,6 +2070,19 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
             _lyricsWindowStatus?.IsNdiOutputEnabled != true)
         {
             _ndiHook.Close();
+        }
+
+        if (e.PropertyName == nameof(LyricsWindowStatus.IsSpoutOutputEnabled))
+        {
+            if (_lyricsWindowStatus?.IsSpoutOutputEnabled == true)
+            {
+                _spoutNeedsInit = true;
+            }
+            else
+            {
+                _spoutNeedsInit = false;
+                _spoutHook.Close();
+            }
         }
     }
 
