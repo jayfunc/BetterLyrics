@@ -278,18 +278,6 @@ public partial class LyricsRenderer : EffectRendererBase, IDisposable
                 }
             }
 
-#if DEBUG && false
-                ds.DrawRectangle(new Rect(line.TopLeftPosition.ToPoint(), line.BottomRightPosition.ToPoint()), Colors.Cyan);
-
-                // Debug 线也需要区分横竖排，如果是竖排，辅助线应该是垂直的
-                if (isVertical)
-                    ds.DrawLine(new Vector2(line.CenterPosition.X, line.TopLeftPosition.Y), new Vector2(line.CenterPosition.X, line.BottomRightPosition.Y), Colors.Cyan);
-                else
-                    ds.DrawLine(new Vector2(line.TopLeftPosition.X, line.CenterPosition.Y), new Vector2(line.BottomRightPosition.X, line.CenterPosition.Y), Colors.Cyan);
-
-                ds.DrawText($"({line.CenterPosition.X}, {line.CenterPosition.Y})", line.CenterPosition, Colors.Cyan);
-#endif
-
             ds.Transform = Matrix3x2.Identity;
         }
 

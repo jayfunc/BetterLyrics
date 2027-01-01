@@ -316,7 +316,7 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
 
     private double _renderLyricsStartX;
     private double _renderLyricsStartY;
-    private double _renderLyricsWidth = 9999;
+    private double _renderLyricsWidth;
     private TimeSpan _songPosition;
 
     private TimeSpan _songPositionWithOffset;
@@ -325,6 +325,13 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
     private readonly INdiOutputProvider _ndiHook = Ioc.Default.GetRequiredService<INdiOutputProvider>();
     private bool _spoutNeedsInit;
     private (int Start, int End) _visibleRange;
+
+    private string _debugBackendLabel = "Direct";
+    private CanvasTextFormat? _debugTextFormat;
+    private CanvasTextFormat? _debugLineTextFormat;
+
+    private static readonly Color DebugAccentColor = Color.FromArgb(255, 0, 210, 220);
+    private static readonly Color DebugPanelTextColor = Color.FromArgb(255, 210, 240, 140);
 
     public TimeSpan SongPosition => _songPosition;
     public double CurrentCanvasScroll => _canvasScrollTransition.Value;
@@ -624,10 +631,23 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
         }
 
         var enableHdr = _lyricsWindowStatus.LyricsEffectSettings.IsLyricsHdrGlowEnabled;
+        var hasExternalOutput = HasExternalOutput();
         var hdrVisible = _hdrPresenter?.TryDraw(sender, args.Timing, enableHdr) == true;
-        if (!hdrVisible || HasExternalOutput())
+
+        if (hdrVisible)
         {
-            DrawFrame(sender, args.DrawingSession, args.Timing, 1, showOnCanvas: !hdrVisible);
+            _debugBackendLabel = hasExternalOutput ? "HDR (+External)" : "HDR";
+            if (hasExternalOutput)
+            {
+                // 调试浮层只画在屏幕画面，外发纹理 / 截图 / 录制均不包含它
+                DrawFrame(sender, args.DrawingSession, args.Timing, 1, showOnCanvas: false);
+            }
+        }
+        else
+        {
+            _debugBackendLabel = hasExternalOutput ? "Composite (External)" : "Direct";
+            DrawFrame(sender, args.DrawingSession, args.Timing, 1, showOnCanvas: true);
+            DrawDebugOverlay(sender, args.DrawingSession, args.Timing);
         }
 
         ProcessPendingScreenshot(sender);
@@ -678,67 +698,191 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
         {
             DrawScene(sender, ds, hdrHighlightGain);
         }
+    }
 
-        if (_lyricsWindowStatus.ShowDebugOverlay)
+    private void DrawDebugOverlay(ICanvasAnimatedControl sender, CanvasDrawingSession ds, CanvasTimingInformation timing)
+    {
+        if (_lyricsWindowStatus?.ShowDebugOverlay != true)
+        {
+            return;
+        }
+
+        var canvasWidth = (float)sender.Size.Width;
+        var canvasHeight = (float)sender.Size.Height;
+        var accent = DebugAccentColor;
+
+        if (_renderLyricsWidth > 0 && _renderLyricsHeight > 0)
         {
             ds.DrawRectangle(
                 new Rect(_renderLyricsStartX, _renderLyricsStartY, _renderLyricsWidth, _renderLyricsHeight),
-                ColorExtensions.FromAppColor(Colors.Cyan), 1f);
-            ds.DrawLine(new Vector2(0, (float)sender.Size.Height / 2),
-                new Vector2((float)sender.Size.Width, (float)sender.Size.Height / 2),
-                ColorExtensions.FromAppColor(Colors.Cyan));
+                accent, 1f);
+        }
 
-            var debugText =
-                $"Spout Sender : {_spoutHook.SenderName ?? "Disabled"}\n" +
-                $"NDI Source   : {(_ndiHook.IsActive ? _ndiHook.SourceName : "Disabled")}\n" +
-                $"FPS          : {1.0 / timing.ElapsedTime.TotalSeconds:00.0} (Avg: {timing.UpdateCount / timing.TotalTime.TotalSeconds:00.0})\n" +
-                $"----------------------------------------\n" +
-                $"Render Pos   : [{(int)_renderLyricsStartX}, {(int)_renderLyricsStartY}]\n" +
-                $"Render Size  : [{(int)_renderLyricsWidth} x {(int)_renderLyricsHeight}]\n" +
-                $"Actual Size: {_layoutStrategy.CalculateActualSize(_renderLyricsLines)} px\n" +
-                $"----------------------------------------\n" +
-                $"Playing Line : #{_primaryPlayingLineIndex}\n" +
-                $"Hover Line   : #{CurrentHoveringLineIndex}\n" +
-                $"Visible Range: [{_visibleRange.Start} -> {_visibleRange.End}]\n" +
-                $"Total Lines  : {LyricsLayoutStrategyBase.CalculateMaxRange(_renderLyricsLines).End + 1}\n" +
-                $"----------------------------------------\n" +
-                $"Time         : {_songPosition:mm\\:ss} / {TimeSpan.FromMilliseconds(_gsmtcService.CurrentSongInfo.DurationMs):mm\\:ss}\n" +
-                $"Y Offset     : {_canvasScrollTransition.Value:0.00}\n" +
-                $"User Scroll  : {_mouseYScrollTransition.Value:0.00}\n" +
-                $"Total Offset : {_canvasScrollTransition.Value + _mouseYScrollTransition.Value:0.00}";
+        if (canvasWidth > 0 && canvasHeight > 0)
+        {
+            ds.DrawLine(new Vector2(0, canvasHeight / 2),
+                new Vector2(canvasWidth, canvasHeight / 2), accent);
+        }
 
-            using (var format = new CanvasTextFormat
+        DrawDebugOverlayLines(ds);
+        DrawDebugOverlayPanel(sender, ds, timing, accent);
+
+        ds.DrawCircle(_mousePosition.ToVector2(), 1f, accent);
+    }
+
+    private void DrawDebugOverlayLines(CanvasDrawingSession ds)
+    {
+        if (_lyricsWindowStatus == null || _renderLyricsLines == null)
+        {
+            return;
+        }
+
+        var start = _visibleRange.Start;
+        var end = _visibleRange.End;
+        if (start < 0 || end < start)
+        {
+            return;
+        }
+
+        start = Math.Max(0, start);
+        end = Math.Min(_renderLyricsLines.Count - 1, end);
+        if (start > end)
+        {
+            return;
+        }
+
+        var isVertical = _lyricsWindowStatus.LyricsStyleSettings.LyricsLayoutOrientation ==
+                         LyricsLayoutOrientation.Vertical;
+
+        // 与 LyricsRenderer 相同的基准位移；略去缩放 / 扇形旋转，仅反映排版位置
+        var baseScrollX = isVertical
+            ? _mouseYScrollTransition.Value + _renderLyricsStartX +
+              _renderLyricsWidth * (1 - _lyricsWindowStatus.EffectivePlayingLineTopOffsetFactor)
+            : _renderLyricsStartX;
+        var baseScrollY = isVertical
+            ? _renderLyricsStartY
+            : _mouseYScrollTransition.Value + _renderLyricsStartY +
+              _renderLyricsHeight * _lyricsWindowStatus.EffectivePlayingLineTopOffsetFactor;
+
+        _debugLineTextFormat ??= new CanvasTextFormat
+        {
+            FontFamily = "Consolas",
+            FontSize = 10,
+            VerticalAlignment = CanvasVerticalAlignment.Top,
+            HorizontalAlignment = CanvasHorizontalAlignment.Left
+        };
+
+        for (var i = start; i <= end; i++)
+        {
+            var line = _renderLyricsLines[i];
+            if (line == null || line.IsGapLine)
             {
-                FontFamily = "Consolas",
-                FontSize = 13,
-                VerticalAlignment = CanvasVerticalAlignment.Top,
-                HorizontalAlignment = CanvasHorizontalAlignment.Left
-            })
-            using (var layout =
-                   new CanvasTextLayout(ds, debugText, format,
-                       2000f, 2000f))
-            {
-                var textBounds = layout.LayoutBounds;
-                var padding = 12f;
-                var margin = 12f;
-
-                var boxWidth = (float)textBounds.Width + padding * 2;
-                var boxHeight = (float)textBounds.Height + padding * 2;
-                var canvasWidth = (float)sender.Size.Width;
-
-                var xPos = canvasWidth - boxWidth - margin;
-                var yPos = margin;
-
-                var bgRect = new Rect(xPos, yPos, boxWidth, boxHeight);
-
-                ds.FillRectangle(bgRect, Color.FromArgb(128, 10, 10, 10));
-                ds.DrawRectangle(bgRect, ColorExtensions.FromAppColor(Colors.Cyan), 1.0f);
-                ds.DrawTextLayout(layout, new Vector2(xPos + padding, yPos + padding),
-                    ColorExtensions.FromAppColor(Colors.GreenYellow));
+                continue;
             }
 
-            ds.DrawCircle(_mousePosition.ToVector2(), 1f, ColorExtensions.FromAppColor(Colors.Cyan));
+            var offsetX = isVertical ? line.OffsetTransition.Value : 0;
+            var offsetY = isVertical ? 0 : line.OffsetTransition.Value;
+            var x = line.TopLeftPosition.X + baseScrollX + offsetX;
+            var y = line.TopLeftPosition.Y + baseScrollY + offsetY;
+            var width = Math.Max(0, line.BottomRightPosition.X - line.TopLeftPosition.X);
+            var height = Math.Max(0, line.BottomRightPosition.Y - line.TopLeftPosition.Y);
+            var centerX = line.CenterPosition.X + baseScrollX + offsetX;
+            var centerY = line.CenterPosition.Y + baseScrollY + offsetY;
+
+            var isPlayingLine = i == _primaryPlayingLineIndex;
+            var isHoverLine = i == CurrentHoveringLineIndex;
+            var color = isPlayingLine
+                ? Color.FromArgb(255, 255, 80, 80)
+                : isHoverLine
+                    ? Color.FromArgb(255, 255, 220, 80)
+                    : Color.FromArgb(140, 255, 165, 0);
+
+            ds.DrawRectangle(new Rect(x, y, width, height), color, 1f);
+
+            if (isVertical)
+            {
+                ds.DrawLine(new Vector2((float)centerX, (float)y),
+                    new Vector2((float)centerX, (float)(y + height)), color);
+            }
+            else
+            {
+                ds.DrawLine(new Vector2((float)x, (float)centerY),
+                    new Vector2((float)(x + width), (float)centerY), color);
+            }
+
+            if (isPlayingLine || isHoverLine)
+            {
+                ds.DrawText($"#{i} ({centerX:0}, {centerY:0})", (float)x, (float)y - 12f, color,
+                    _debugLineTextFormat);
+            }
         }
+    }
+
+    private void DrawDebugOverlayPanel(ICanvasAnimatedControl sender, CanvasDrawingSession ds,
+        CanvasTimingInformation timing, Color accent)
+    {
+        if (_lyricsWindowStatus == null)
+        {
+            return;
+        }
+
+        var styleSettings = _lyricsWindowStatus.LyricsStyleSettings;
+        var effectSettings = _lyricsWindowStatus.LyricsEffectSettings;
+        var bgSettings = _lyricsWindowStatus.LyricsBackgroundSettings;
+        var visualStyle = _lyricsWindowStatus.VisualStyleSettings;
+        var isVertical = styleSettings.LyricsLayoutOrientation == LyricsLayoutOrientation.Vertical;
+
+        var instantFps = timing.ElapsedTime.TotalSeconds > 0 ? 1.0 / timing.ElapsedTime.TotalSeconds : 0;
+        var averageFps = timing.TotalTime.TotalSeconds > 0 ? timing.UpdateCount / timing.TotalTime.TotalSeconds : 0;
+        var duration = TimeSpan.FromMilliseconds(_gsmtcService.CurrentSongInfo.DurationMs);
+        var scale = sender.Dpi / 96.0;
+        var visibleCount = _visibleRange.Start >= 0 && _visibleRange.End >= _visibleRange.Start
+            ? _visibleRange.End - _visibleRange.Start + 1
+            : 0;
+
+        var debugText =
+            $"Spout: {_spoutHook.SenderName ?? "-"}  NDI: {(_ndiHook.IsActive ? _ndiHook.SourceName : "-")}\n" +
+            $"Backend: {_debugBackendLabel} | Layout: {(isVertical ? "V" : "H")} | Target: {(int)_lyricsWindowStatus.FPS} Hz\n" +
+            $"FX: Style={(visualStyle.HasAnyEffect ? "On" : "Off")} " +
+            $"EdgeFade={(_lyricsWindowStatus.IsEdgeFeatheringEnabled ? "On" : "Off")} " +
+            $"3D={(effectSettings.Is3DLyricsEnabled ? "On" : "Off")} " +
+            $"Fan={(effectSettings.IsFanLyricsEnabled ? "On" : "Off")} " +
+            $"Semantic={(bgSettings.IsSemanticEffectEnabled ? "On" : "Off")}\n" +
+            $"FPS: {instantFps:00.0} avg {averageFps:00.0} | Canvas: {(int)sender.Size.Width}x{(int)sender.Size.Height} @ {scale * 100:0}% ({sender.Dpi:0} dpi)\n" +
+            $"Render: [{(int)_renderLyricsStartX}, {(int)_renderLyricsStartY}] {(int)_renderLyricsWidth}x{(int)_renderLyricsHeight} actual {_layoutStrategy.CalculateActualSize(_renderLyricsLines):0}px\n" +
+            $"Lines: play #{_primaryPlayingLineIndex} hover #{CurrentHoveringLineIndex} visible[{_visibleRange.Start}..{_visibleRange.End}] " +
+            $"({visibleCount}/{LyricsLayoutStrategyBase.CalculateMaxRange(_renderLyricsLines).End + 1}) opacity {_renderLyricsOpacity:0.00}\n" +
+            $"Time: {_songPosition:mm\\:ss}/{duration:mm\\:ss} offset {_songLyricsOffsetMs:+#;-#;0}ms eff {_songPositionWithOffset:mm\\:ss}\n" +
+            $"Scroll: y {_canvasScrollTransition.Value:0.00} + user {_mouseYScrollTransition.Value:0.00} = {_canvasScrollTransition.Value + _mouseYScrollTransition.Value:0.00}";
+
+        _debugTextFormat ??= new CanvasTextFormat
+        {
+            FontFamily = "Consolas",
+            FontSize = 11,
+            VerticalAlignment = CanvasVerticalAlignment.Top,
+            HorizontalAlignment = CanvasHorizontalAlignment.Left,
+            WordWrapping = CanvasWordWrapping.Wrap
+        };
+
+        const float padding = 8f;
+        const float margin = 8f;
+        var canvasWidth = (float)sender.Size.Width;
+        var wrapWidth = Math.Max(40f, canvasWidth - (padding + margin) * 2);
+
+        using var layout = new CanvasTextLayout(ds, debugText, _debugTextFormat, wrapWidth, 2000f);
+        var textBounds = layout.LayoutBounds;
+        var boxWidth = Math.Min((float)textBounds.Width + padding * 2,
+            Math.Max(0f, canvasWidth - margin * 2));
+        var boxHeight = (float)textBounds.Height + padding * 2;
+        var xPos = Math.Max(margin, canvasWidth - boxWidth - margin);
+        var yPos = margin;
+
+        var bgRect = new Rect(xPos, yPos, boxWidth, boxHeight);
+
+        ds.FillRectangle(bgRect, Color.FromArgb(110, 12, 14, 16));
+        ds.DrawRectangle(bgRect, accent, 1f);
+        ds.DrawTextLayout(layout, new Vector2((float)(xPos + padding), (float)(yPos + padding)),
+            DebugPanelTextColor);
     }
 
     private void DrawScene(ICanvasAnimatedControl sender, CanvasDrawingSession ds, float hdrHighlightGain)
@@ -1514,7 +1658,12 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
         _lyricsWindowStatus?.PropertyChanged += LyricsWindowStatus_PropertyChanged;
 
         _hdrPresenter = HdrLyricsPresenter.TryCreate(HdrPanel, XamlRoot.ContentIslandEnvironment.AppWindowId,
-            (sender, ds, timing, gain) => DrawFrame(sender, ds, timing, gain));
+            (sender, ds, timing, gain) =>
+            {
+                _debugBackendLabel = HasExternalOutput() ? "HDR (+External)" : "HDR";
+                DrawFrame(sender, ds, timing, gain);
+                DrawDebugOverlay(sender, ds, timing);
+            });
         _monitorProvider.DisplayStatusChanged -= PowerManager_DisplayStatusChanged;
         _monitorProvider.DisplayStatusChanged += PowerManager_DisplayStatusChanged;
 
@@ -1584,6 +1733,11 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
 
         _layoutDebouncer.Dispose();
         _scrollChangedDebouncer.Dispose();
+
+        _debugTextFormat?.Dispose();
+        _debugTextFormat = null;
+        _debugLineTextFormat?.Dispose();
+        _debugLineTextFormat = null;
     }
 
     private void OnEffectiveViewportChanged(FrameworkElement sender, EffectiveViewportChangedEventArgs args)
