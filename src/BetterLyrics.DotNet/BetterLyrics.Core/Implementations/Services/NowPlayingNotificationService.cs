@@ -66,7 +66,7 @@ public class NowPlayingNotificationService : INowPlayingNotificationService
                     }
 
                     // 同一首歌：封面迟到时原位刷新正在显示的 Toast，不重新弹出
-                    if (_lastNotifiedSong.Title == currentSong.Title && _lastNotifiedSong.Artist == currentSong.Artist)
+                    if (IsSameSong(_lastNotifiedSong, currentSong))
                     {
                         var lateAlbumArt = _gsmtcService.AlbumArtBytes;
                         if (lateAlbumArt != null && lateAlbumArt.Length > 0)
@@ -90,7 +90,7 @@ public class NowPlayingNotificationService : INowPlayingNotificationService
                         return;
                     }
 
-                    if (_lastNotifiedSong.Title == currentSong.Title && _lastNotifiedSong.Artist == currentSong.Artist)
+                    if (IsSameSong(_lastNotifiedSong, currentSong))
                     {
                         return;
                     }
@@ -117,4 +117,7 @@ public class NowPlayingNotificationService : INowPlayingNotificationService
             }
         }
     }
+
+    private static bool IsSameSong(SongInfo left, SongInfo right) =>
+        left.Title == right.Title && left.Artist == right.Artist;
 }

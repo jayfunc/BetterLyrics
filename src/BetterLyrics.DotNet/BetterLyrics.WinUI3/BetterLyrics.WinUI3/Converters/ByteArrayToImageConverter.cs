@@ -1,7 +1,5 @@
-﻿using BetterLyrics.Core.Helpers;
-using BetterLyrics.WinUI3.Extensions;
+﻿using BetterLyrics.WinUI3.Extensions;
 using Microsoft.UI.Xaml.Data;
-using Microsoft.UI.Xaml.Media.Imaging;
 using System;
 
 namespace BetterLyrics.WinUI3.Converters;
@@ -15,7 +13,7 @@ public partial class ByteArrayToImageConverter : IValueConverter
             return BitmapImageExtensions.FromByteArray(byteArray);
         }
 
-        return new BitmapImage(new Uri(PathHelper.AlbumArtPlaceholderPath));
+        return BitmapImageExtensions.CreatePlaceholder();
     }
 
     public object ConvertBack(object value, Type targetType, object parameter, string language)

@@ -1,8 +1,6 @@
 ﻿using ATL;
-using BetterLyrics.Core.Helpers;
 using BetterLyrics.WinUI3.Extensions;
 using Microsoft.UI.Xaml.Data;
-using Microsoft.UI.Xaml.Media.Imaging;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -18,7 +16,7 @@ public partial class PictureInfosToImageSourceConverter : IValueConverter
             return BitmapImageExtensions.FromByteArray(pictureData);
         }
 
-        return new BitmapImage(new Uri(PathHelper.AlbumArtPlaceholderPath));
+        return BitmapImageExtensions.CreatePlaceholder();
     }
 
     public object ConvertBack(object value, Type targetType, object parameter, string language)

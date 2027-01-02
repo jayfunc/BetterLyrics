@@ -29,7 +29,7 @@ public class SettingsService : ISettingsService
     private readonly ISystemUIProvider _systemUiProvider;
     private readonly ILogger<SettingsService> _logger;
     private readonly DebouncedPersistenceQueue _writeQueue;
-    private int _saveIndicatorVersion;
+    private readonly SaveStatusTracker _saveStatusTracker;
     private bool _isSavingSettings;
     private bool _showSavedSettingsIndicator;
 
@@ -58,6 +58,7 @@ public class SettingsService : ISettingsService
         _systemUiProvider = systemUiProvider;
         _logger = logger;
         _writeQueue = new DebouncedPersistenceQueue(SaveAppSettingsAsync, 250);
+        _saveStatusTracker = new SaveStatusTracker(SetSaveIndicator, ExecuteOnUIThread);
 
         AppSettings = ReadAppSettings();
 
@@ -389,48 +390,9 @@ public class SettingsService : ISettingsService
 
     private void WriteAppSettings()
     {
-        var version = Interlocked.Increment(ref _saveIndicatorVersion);
-
-        ExecuteOnUIThread(() =>
-        {
-            if (version != Volatile.Read(ref _saveIndicatorVersion))
-            {
-                return;
-            }
-
-            SetSaveIndicator(true, false);
-        });
-
+        var version = _saveStatusTracker.BeginSaving();
         var pendingWrite = _writeQueue.Schedule();
-        _ = CompleteSavingWhenPersistedAsync(version, pendingWrite);
-    }
-
-    private async Task CompleteSavingWhenPersistedAsync(int version, Task pendingWrite)
-    {
-        try
-        {
-            await pendingWrite;
-        }
-        catch
-        {
-        }
-
-        if (version != Volatile.Read(ref _saveIndicatorVersion))
-        {
-            return;
-        }
-
-        ExecuteOnUIThread(() =>
-        {
-            if (version != Volatile.Read(ref _saveIndicatorVersion))
-            {
-                return;
-            }
-
-            SetSaveIndicator(false, true);
-        });
-
-        _ = HideSavedSettingsIndicatorAsync(version);
+        _ = _saveStatusTracker.CompleteSavingWhenPersistedAsync(pendingWrite, version);
     }
 
     private Task SaveAppSettingsAsync()
@@ -441,11 +403,7 @@ public class SettingsService : ISettingsService
         {
             try
             {
-                SaveAppSettings();
-            }
-            catch (Exception ex)
-            {
-                _logger.LogWarning(ex, "Failed to save settings to {SettingsPath}.", PathHelper.SettingsFilePath);
+                TrySaveAppSettings();
             }
             finally
             {
@@ -456,19 +414,6 @@ public class SettingsService : ISettingsService
         return tcs.Task;
     }
 
-    private async Task HideSavedSettingsIndicatorAsync(int version)
-    {
-        await Task.Delay(2000);
-
-        ExecuteOnUIThread(() =>
-        {
-            if (version == Volatile.Read(ref _saveIndicatorVersion))
-            {
-                SetSaveIndicator(false, false);
-            }
-        });
-    }
-
     public Task WaitForPendingWritesAsync()
     {
         return _writeQueue.WaitForPendingAsync();
@@ -476,24 +421,7 @@ public class SettingsService : ISettingsService
 
     public void Flush()
     {
-        var version = Interlocked.Increment(ref _saveIndicatorVersion);
-
-        ExecuteOnUIThread(() =>
-        {
-            try
-            {
-                SaveAppSettings();
-            }
-            catch (Exception ex)
-            {
-                _logger.LogWarning(ex, "Failed to save settings to {SettingsPath}.", PathHelper.SettingsFilePath);
-            }
-
-            if (version == Volatile.Read(ref _saveIndicatorVersion))
-            {
-                SetSaveIndicator(false, false);
-            }
-        });
+        _saveStatusTracker.InvalidateAndRun(TrySaveAppSettings);
     }
 
     private void ExecuteOnUIThread(Action action)
@@ -505,6 +433,18 @@ public class SettingsService : ISettingsService
         catch (InvalidOperationException)
         {
             action();
+        }
+    }
+
+    private void TrySaveAppSettings()
+    {
+        try
+        {
+            SaveAppSettings();
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "Failed to save settings to {SettingsPath}.", PathHelper.SettingsFilePath);
         }
     }
 

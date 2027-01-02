@@ -141,12 +141,7 @@ public sealed partial class NowPlayingToastWindow : BaseWindow,
             SourceNameTextBlock.Text = "";
         }
 
-        var artVersion = Interlocked.Increment(ref _artRequestVersion);
-        var bitmapImage = await BitmapImageExtensions.TryCreateFromByteArrayAsync(albumArtBytes);
-        if (artVersion == Volatile.Read(ref _artRequestVersion))
-        {
-            ApplyAlbumArt(bitmapImage);
-        }
+        await ApplyAlbumArtIfCurrentAsync(albumArtBytes);
 
         User32.ShowWindow(WindowNative.GetWindowHandle(this), ShowWindowCommand.SW_SHOWNOACTIVATE);
 
@@ -200,9 +195,14 @@ public sealed partial class NowPlayingToastWindow : BaseWindow,
             return;
         }
 
+        await ApplyAlbumArtIfCurrentAsync(albumArtBytes, requireShowing: true);
+    }
+
+    private async Task ApplyAlbumArtIfCurrentAsync(byte[]? albumArtBytes, bool requireShowing = false)
+    {
         var artVersion = Interlocked.Increment(ref _artRequestVersion);
         var bitmapImage = await BitmapImageExtensions.TryCreateFromByteArrayAsync(albumArtBytes);
-        if (artVersion != Volatile.Read(ref _artRequestVersion) || !_isShowing)
+        if (artVersion != Volatile.Read(ref _artRequestVersion) || (requireShowing && !_isShowing))
         {
             return;
         }
