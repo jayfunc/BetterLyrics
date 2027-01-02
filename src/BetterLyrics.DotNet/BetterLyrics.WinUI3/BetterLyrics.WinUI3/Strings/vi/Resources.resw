@@ -594,6 +594,9 @@
   <data name="SettingsPageAlbumArt.Text" xml:space="preserve"><value>Ảnh bìa album</value></data>
   <data name="SettingsPageAlbumArtLayer.Header" xml:space="preserve"><value>Lớp ảnh bìa album</value></data>
   <data name="SettingsPageAlbumArtSearchProvidersConfig.Text" xml:space="preserve"><value>Cấu hình nguồn ảnh bìa album</value></data>
+  <data name="SettingsPageSnowAccumulation.Header" xml:space="preserve"><value>Hiệu ứng tích tuyết</value></data>
+  <data name="SettingsPageProgressBarSnowAccumulation.Header" xml:space="preserve"><value>Tích tuyết trên thanh tiến độ</value></data>
+  <data name="SettingsPageSnowAccumulationLimit.Header" xml:space="preserve"><value>Giới hạn hạt tuyết tích tụ tối đa</value></data>
   <data name="SettingsPageAlbumEffect.Text" xml:space="preserve"><value>Hiệu ứng ảnh bìa album</value></data>
   <data name="SettingsPageAlbumRadius.Header" xml:space="preserve"><value>Bán kính góc</value></data>
   <data name="SettingsPageAlbumShadowAmount.Header" xml:space="preserve"><value>Độ lan tỏa bóng đổ</value></data>

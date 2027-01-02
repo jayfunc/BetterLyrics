@@ -594,6 +594,9 @@
   <data name="SettingsPageAlbumArt.Text" xml:space="preserve"><value>앨범 아트</value></data>
   <data name="SettingsPageAlbumArtLayer.Header" xml:space="preserve"><value>앨범 아트 레이어</value></data>
   <data name="SettingsPageAlbumArtSearchProvidersConfig.Text" xml:space="preserve"><value>앨범 아트 원본 구성</value></data>
+  <data name="SettingsPageSnowAccumulation.Header" xml:space="preserve"><value>눈 쌓임 효과</value></data>
+  <data name="SettingsPageProgressBarSnowAccumulation.Header" xml:space="preserve"><value>진행 표시줄 눈 쌓임</value></data>
+  <data name="SettingsPageSnowAccumulationLimit.Header" xml:space="preserve"><value>쌓인 눈송이 최대 수</value></data>
   <data name="SettingsPageAlbumEffect.Text" xml:space="preserve"><value>앨범 아트 효과</value></data>
   <data name="SettingsPageAlbumRadius.Header" xml:space="preserve"><value>모서리 반경</value></data>
   <data name="SettingsPageAlbumShadowAmount.Header" xml:space="preserve"><value>그림자 확산</value></data>

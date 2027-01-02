@@ -5,6 +5,7 @@ using BetterLyrics.Core.Messages.LyricsWindow;
 using BetterLyrics.Core.Models.Domain;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Messaging;
+using System.Text.Json.Serialization;
 
 namespace BetterLyrics.Core.Models.Settings;
 
@@ -143,6 +144,7 @@ public partial class LyricsBackgroundSettings : ObservableObject, ICloneable
     public partial int SpectrumDelayMs { get; set; } = 0;
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsSnowAccumulationOptionsEnabled))]
     public partial bool IsSnowFlakeOverlayEnabled { get; set; } = false;
 
     [ObservableProperty]
@@ -150,6 +152,20 @@ public partial class LyricsBackgroundSettings : ObservableObject, ICloneable
 
     [ObservableProperty]
     public partial int SnowFlakeOverlaySpeed { get; set; } = 1;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsSnowAccumulationOptionsEnabled))]
+    public partial bool IsSnowAccumulationEnabled { get; set; } = false;
+
+    [ObservableProperty]
+    public partial bool IsProgressBarSnowAccumulationEnabled { get; set; } = true;
+
+    [ObservableProperty]
+    public partial int SnowAccumulationMaxParticleCount { get; set; } = 600;
+
+    [JsonIgnore]
+    public bool IsSnowAccumulationOptionsEnabled =>
+        IsSnowFlakeOverlayEnabled && IsSnowAccumulationEnabled;
 
     [ObservableProperty]
     public partial bool IsSnowFlakeOverlayBrethingEffectEnabled { get; set; } = false;
@@ -272,6 +288,9 @@ public partial class LyricsBackgroundSettings : ObservableObject, ICloneable
             IsSnowFlakeOverlayEnabled = IsSnowFlakeOverlayEnabled,
             SnowFlakeOverlayAmount = SnowFlakeOverlayAmount,
             SnowFlakeOverlaySpeed = SnowFlakeOverlaySpeed,
+            IsSnowAccumulationEnabled = IsSnowAccumulationEnabled,
+            IsProgressBarSnowAccumulationEnabled = IsProgressBarSnowAccumulationEnabled,
+            SnowAccumulationMaxParticleCount = SnowAccumulationMaxParticleCount,
             SnowFlakeOverlayBreathingIntensity = SnowFlakeOverlayBreathingIntensity,
             IsSnowFlakeOverlayBrethingEffectEnabled = IsSnowFlakeOverlayBrethingEffectEnabled,
             IsSnowFlakeOverlayParallaxEnabled = IsSnowFlakeOverlayParallaxEnabled,

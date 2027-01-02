@@ -96,6 +96,7 @@ public sealed partial class AlbumArtRenderer : EffectRendererBase, IDisposable
         {
             DisposeLayer(ref _currentLayer);
             DisposeLayer(ref _previousLayer);
+            ResetParallaxMatrix();
             return;
         }
 
@@ -103,12 +104,35 @@ public sealed partial class AlbumArtRenderer : EffectRendererBase, IDisposable
             (_previousBitmap != null && !ReferenceEquals(_previousBitmap.Device, control.Device)))
         {
             ResetDeviceResources();
+            ResetParallaxMatrix();
             return;
         }
 
         var style = status.AlbumArtLayoutSettings;
         EnsureLayer(control, ref _currentLayer, _currentBitmap, rect, style, horizontal, vertical);
         EnsureLayer(control, ref _previousLayer, _previousBitmap, rect, style, horizontal, vertical);
+
+        // Compute the cover's parallax transform during Update so the snow renderer can reuse
+        // the exact same matrix when it draws flakes resting on the cover, regardless of the
+        // overlay draw order.
+        var artBounds = GetAlbumArtBounds(rect, horizontal, vertical);
+        if (artBounds.Width >= 1 && artBounds.Height >= 1)
+        {
+            var center = new Vector3((float)(artBounds.X + artBounds.Width / 2),
+                (float)(artBounds.Y + artBounds.Height / 2), 0);
+            if (status.AlbumArtAreaEffectSettings.IsParallaxEnabled)
+            {
+                UpdateParallaxMatrix(center, true);
+            }
+            else
+            {
+                ResetParallaxMatrix();
+            }
+        }
+        else
+        {
+            ResetParallaxMatrix();
+        }
     }
 
     /// <summary>
@@ -191,17 +215,6 @@ public sealed partial class AlbumArtRenderer : EffectRendererBase, IDisposable
 
         var effect = status.AlbumArtAreaEffectSettings;
 
-        var center = new Vector3((float)(artBounds.X + artBounds.Width / 2),
-            (float)(artBounds.Y + artBounds.Height / 2), 0);
-        if (effect.IsParallaxEnabled)
-        {
-            UpdateParallaxMatrix(center, true);
-        }
-        else
-        {
-            ResetParallaxMatrix();
-        }
-
         if (_threeDimMatrix.IsIdentity)
         {
             DrawScene(control, ds, artBounds, effect);
@@ -216,6 +229,12 @@ public sealed partial class AlbumArtRenderer : EffectRendererBase, IDisposable
 
         DrawWithParallax(ds, scene);
     }
+
+    /// <summary>
+    /// The parallax transform currently applied to the cover. Identity when the cover is not
+    /// being tilted. Used by the snow renderer to anchor snow resting on the cover.
+    /// </summary>
+    public Matrix4x4 CurrentParallaxMatrix => _threeDimMatrix;
 
     public void Dispose()
     {

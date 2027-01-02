@@ -594,6 +594,9 @@
   <data name="SettingsPageAlbumArt.Text" xml:space="preserve"><value>Albumcover</value></data>
   <data name="SettingsPageAlbumArtLayer.Header" xml:space="preserve"><value>Albumcover-Ebene</value></data>
   <data name="SettingsPageAlbumArtSearchProvidersConfig.Text" xml:space="preserve"><value>Quellen für Albumcover konfigurieren</value></data>
+  <data name="SettingsPageSnowAccumulation.Header" xml:space="preserve"><value>Schneeansammlung</value></data>
+  <data name="SettingsPageProgressBarSnowAccumulation.Header" xml:space="preserve"><value>Schneeansammlung auf der Fortschrittsleiste</value></data>
+  <data name="SettingsPageSnowAccumulationLimit.Header" xml:space="preserve"><value>Maximal angesammelte Schneepartikel</value></data>
   <data name="SettingsPageAlbumEffect.Text" xml:space="preserve"><value>Albumcover-Effekt</value></data>
   <data name="SettingsPageAlbumRadius.Header" xml:space="preserve"><value>Eckenradius</value></data>
   <data name="SettingsPageAlbumShadowAmount.Header" xml:space="preserve"><value>Schattenausbreitung</value></data>

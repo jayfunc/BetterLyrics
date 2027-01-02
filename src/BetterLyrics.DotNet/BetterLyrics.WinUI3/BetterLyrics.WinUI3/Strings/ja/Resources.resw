@@ -594,6 +594,9 @@
   <data name="SettingsPageAlbumArt.Text" xml:space="preserve"><value>アルバム アート</value></data>
   <data name="SettingsPageAlbumArtLayer.Header" xml:space="preserve"><value>アルバム アート レイヤー</value></data>
   <data name="SettingsPageAlbumArtSearchProvidersConfig.Text" xml:space="preserve"><value>アルバム アートのソースを構成</value></data>
+  <data name="SettingsPageSnowAccumulation.Header" xml:space="preserve"><value>積雪エフェクト</value></data>
+  <data name="SettingsPageProgressBarSnowAccumulation.Header" xml:space="preserve"><value>進行状況バーの積雪</value></data>
+  <data name="SettingsPageSnowAccumulationLimit.Header" xml:space="preserve"><value>積雪粒子の上限</value></data>
   <data name="SettingsPageAlbumEffect.Text" xml:space="preserve"><value>アルバム アート効果</value></data>
   <data name="SettingsPageAlbumRadius.Header" xml:space="preserve"><value>角の丸み</value></data>
   <data name="SettingsPageAlbumShadowAmount.Header" xml:space="preserve"><value>影の拡散</value></data>

@@ -594,6 +594,9 @@
   <data name="SettingsPageAlbumArt.Text" xml:space="preserve"><value>Albüm kapağı</value></data>
   <data name="SettingsPageAlbumArtLayer.Header" xml:space="preserve"><value>Albüm kapağı katmanı</value></data>
   <data name="SettingsPageAlbumArtSearchProvidersConfig.Text" xml:space="preserve"><value>Albüm kapağı kaynaklarını yapılandır</value></data>
+  <data name="SettingsPageSnowAccumulation.Header" xml:space="preserve"><value>Kar birikimi efekti</value></data>
+  <data name="SettingsPageProgressBarSnowAccumulation.Header" xml:space="preserve"><value>İlerleme çubuğunda kar birikimi</value></data>
+  <data name="SettingsPageSnowAccumulationLimit.Header" xml:space="preserve"><value>Biriken kar tanesi sayısı üst sınırı</value></data>
   <data name="SettingsPageAlbumEffect.Text" xml:space="preserve"><value>Albüm kapağı efekti</value></data>
   <data name="SettingsPageAlbumRadius.Header" xml:space="preserve"><value>Köşe yarıçapı</value></data>
   <data name="SettingsPageAlbumShadowAmount.Header" xml:space="preserve"><value>Gölge yayılımı</value></data>
