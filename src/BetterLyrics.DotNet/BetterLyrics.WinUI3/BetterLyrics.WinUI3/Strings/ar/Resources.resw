@@ -594,6 +594,9 @@
   <data name="SettingsPageAlbumArt.Text" xml:space="preserve"><value>غلاف الألبوم</value></data>
   <data name="SettingsPageAlbumArtLayer.Header" xml:space="preserve"><value>طبقة غلاف الألبوم</value></data>
   <data name="SettingsPageAlbumArtSearchProvidersConfig.Text" xml:space="preserve"><value>تكوين مصادر أغلفة الألبومات</value></data>
+  <data name="SettingsPageSnowAccumulation.Header" xml:space="preserve"><value>تراكم الثلوج</value></data>
+  <data name="SettingsPageProgressBarSnowAccumulation.Header" xml:space="preserve"><value>تراكم الثلوج على شريط التقدم</value></data>
+  <data name="SettingsPageSnowAccumulationLimit.Header" xml:space="preserve"><value>الحد الأقصى لجزيئات الثلج المتراكمة</value></data>
   <data name="SettingsPageAlbumEffect.Text" xml:space="preserve"><value>تأثير غلاف الألبوم</value></data>
   <data name="SettingsPageAlbumRadius.Header" xml:space="preserve"><value>نصف قطر الزوايا</value></data>
   <data name="SettingsPageAlbumShadowAmount.Header" xml:space="preserve"><value>انتشار الظل</value></data>

@@ -594,6 +594,9 @@
   <data name="SettingsPageAlbumArt.Text" xml:space="preserve"><value>Portada del álbum</value></data>
   <data name="SettingsPageAlbumArtLayer.Header" xml:space="preserve"><value>Capa de la portada</value></data>
   <data name="SettingsPageAlbumArtSearchProvidersConfig.Text" xml:space="preserve"><value>Configurar los orígenes de portadas</value></data>
+  <data name="SettingsPageSnowAccumulation.Header" xml:space="preserve"><value>Acumulación de nieve</value></data>
+  <data name="SettingsPageProgressBarSnowAccumulation.Header" xml:space="preserve"><value>Acumulación de nieve en la barra de progreso</value></data>
+  <data name="SettingsPageSnowAccumulationLimit.Header" xml:space="preserve"><value>Máximo de partículas de nieve acumuladas</value></data>
   <data name="SettingsPageAlbumEffect.Text" xml:space="preserve"><value>Efecto de la portada</value></data>
   <data name="SettingsPageAlbumRadius.Header" xml:space="preserve"><value>Radio de las esquinas</value></data>
   <data name="SettingsPageAlbumShadowAmount.Header" xml:space="preserve"><value>Difusión de la sombra</value></data>

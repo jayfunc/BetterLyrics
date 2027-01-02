@@ -594,6 +594,9 @@
   <data name="SettingsPageAlbumArt.Text" xml:space="preserve"><value>ปกอัลบั้ม</value></data>
   <data name="SettingsPageAlbumArtLayer.Header" xml:space="preserve"><value>เลเยอร์ปกอัลบั้ม</value></data>
   <data name="SettingsPageAlbumArtSearchProvidersConfig.Text" xml:space="preserve"><value>กำหนดค่าแหล่งปกอัลบั้ม</value></data>
+  <data name="SettingsPageSnowAccumulation.Header" xml:space="preserve"><value>เอฟเฟกต์หิมะสะสม</value></data>
+  <data name="SettingsPageProgressBarSnowAccumulation.Header" xml:space="preserve"><value>หิมะสะสมบนแถบความคืบหน้า</value></data>
+  <data name="SettingsPageSnowAccumulationLimit.Header" xml:space="preserve"><value>จำนวนอนุภาคหิมะสะสมสูงสุด</value></data>
   <data name="SettingsPageAlbumEffect.Text" xml:space="preserve"><value>เอฟเฟกต์ปกอัลบั้ม</value></data>
   <data name="SettingsPageAlbumRadius.Header" xml:space="preserve"><value>รัศมีมุม</value></data>
   <data name="SettingsPageAlbumShadowAmount.Header" xml:space="preserve"><value>การกระจายของเงา</value></data>

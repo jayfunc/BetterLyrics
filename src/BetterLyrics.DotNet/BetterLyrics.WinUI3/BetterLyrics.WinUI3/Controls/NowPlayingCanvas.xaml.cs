@@ -94,6 +94,10 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
         DependencyProperty.Register(nameof(NowPlayingBarRect), typeof(Rect), typeof(NowPlayingCanvas),
             new PropertyMetadata(new Rect(), OnDependencyPropertyChanged));
 
+    public static readonly DependencyProperty SnowProgressBarRectProperty =
+        DependencyProperty.Register(nameof(SnowProgressBarRect), typeof(Rect), typeof(NowPlayingCanvas),
+            new PropertyMetadata(new Rect(), OnDependencyPropertyChanged));
+
     public static readonly DependencyProperty LyricsStartXProperty =
         DependencyProperty.Register(nameof(LyricsStartX), typeof(double), typeof(NowPlayingCanvas),
             new PropertyMetadata(0.0, OnDependencyPropertyChanged));
@@ -253,6 +257,8 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
 
     private readonly LyricsSynchronizer _synchronizer = new();
     private Rect _albumArtRect;
+    private Rect _snowProgressBarRect;
+    private readonly List<AlbumArtSnowSurface> _snowSurfaces = [];
     private AppHorizontalAlignment _albumArtHorizontalAlignment = AppHorizontalAlignment.Center;
     private AppVerticalAlignment _albumArtVerticalAlignment = AppVerticalAlignment.Center;
     private double _canvasTargetScrollOffset;
@@ -400,6 +406,15 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
         set => SetValue(NowPlayingBarRectProperty, value);
     }
 
+    /// <summary>
+    /// Bounds of the progress slider in canvas coordinates, used as a snow support surface.
+    /// </summary>
+    public Rect SnowProgressBarRect
+    {
+        get => (Rect)GetValue(SnowProgressBarRectProperty);
+        set => SetValue(SnowProgressBarRectProperty, value);
+    }
+
     public double LyricsStartX
     {
         get => (double)GetValue(LyricsStartXProperty);
@@ -541,6 +556,10 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
             else if (e.Property == AlbumArtVerticalAlignmentProperty)
             {
                 canvas._albumArtVerticalAlignment = (AppVerticalAlignment)e.NewValue;
+            }
+            else if (e.Property == SnowProgressBarRectProperty)
+            {
+                canvas._snowProgressBarRect = (Rect)e.NewValue;
             }
             else if (e.Property == LyricsStartXProperty)
             {
@@ -1545,13 +1564,57 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
             _spectrumAnalyzer.CurrentBassEnergy, lyricsBg.CoverOverlayBreathingIntensity,
             lyricsBg.IsCoverOverlayParallaxEnabled);
 
+        var albumArtBounds = _albumArtRenderer.GetAlbumArtBounds(_albumArtRect,
+            _albumArtHorizontalAlignment, _albumArtVerticalAlignment);
+        _snowSurfaces.Clear();
+        if (albumArtBounds.Width >= 1 && albumArtBounds.Height >= 1)
+        {
+            var albumStyle = _lyricsWindowStatus.AlbumArtLayoutSettings;
+            var cornerRadius = (float)(albumStyle.CoverImageRadius / 100.0 *
+                                       Math.Min(albumArtBounds.Width, albumArtBounds.Height) / 2.0);
+            _snowSurfaces.Add(new AlbumArtSnowSurface(
+                (float)albumArtBounds.X,
+                (float)albumArtBounds.Y,
+                (float)albumArtBounds.Width,
+                cornerRadius,
+                AlbumArtSnowSurfaceKind.AlbumArt,
+                0.90f));
+        }
+
+        if (lyricsBg.IsProgressBarSnowAccumulationEnabled &&
+            _snowProgressBarRect.Width >= 2 &&
+            double.IsFinite(_snowProgressBarRect.X) && double.IsFinite(_snowProgressBarRect.Y))
+        {
+            var durationMs = _gsmtcService.CurrentSongInfo.DurationMs;
+            var progress = durationMs > 0
+                ? Math.Clamp(_songPosition.TotalMilliseconds / durationMs, 0.0, 1.0)
+                : 0.0;
+            if (progress > 0.0005)
+            {
+                // Only the played prefix of the progress bar supports snow. As playback
+                // advances the revealed range grows; seeking backwards shrinks it and
+                // releases snow on the no-longer-supported part.
+                _snowSurfaces.Add(new AlbumArtSnowSurface(
+                    (float)_snowProgressBarRect.X,
+                    (float)_snowProgressBarRect.Y,
+                    (float)_snowProgressBarRect.Width,
+                    0f,
+                    AlbumArtSnowSurfaceKind.ProgressBar,
+                    0.045f,
+                    (float)progress));
+            }
+        }
+
         _snowRenderer.IsEnabled = lyricsBg.IsSnowFlakeOverlayEnabled;
         _snowRenderer.Amount = lyricsBg.SnowFlakeOverlayAmount / 100f;
         _snowRenderer.Speed = lyricsBg.SnowFlakeOverlaySpeed;
         _snowRenderer.Update(
             sender, elapsedTime,
             _spectrumAnalyzer.CurrentBassEnergy, lyricsBg.SnowFlakeOverlayBreathingIntensity,
-            lyricsBg.IsSnowFlakeOverlayParallaxEnabled);
+            lyricsBg.IsSnowFlakeOverlayParallaxEnabled,
+            lyricsBg.IsSnowAccumulationEnabled,
+            _snowSurfaces,
+            lyricsBg.SnowAccumulationMaxParticleCount);
 
         _fogRenderer.IsEnabled = lyricsBg.IsFogOverlayEnabled;
         _fogRenderer.Update(
@@ -1569,9 +1632,6 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
             sender, elapsedTime,
             _spectrumAnalyzer.CurrentBassEnergy, lyricsBg.RaindropOverlayBreathingIntensity,
             lyricsBg.IsRaindropOverlayParallaxEnabled);
-
-        var albumArtBounds = _albumArtRenderer.GetAlbumArtBounds(_albumArtRect,
-            _albumArtHorizontalAlignment, _albumArtVerticalAlignment);
 
         _spectrumRenderer.Update(
             sender,
@@ -2174,7 +2234,8 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
                 break;
 
             case LyricsOverlayLayerType.SnowFlake:
-                _snowRenderer.Draw(sender, ds, lyricsBg.IsSnowFlakeOverlayBrethingEffectEnabled);
+                _snowRenderer.Draw(sender, ds, lyricsBg.IsSnowFlakeOverlayBrethingEffectEnabled,
+                    _albumArtRenderer.CurrentParallaxMatrix);
                 break;
 
             case LyricsOverlayLayerType.Fog:
@@ -3250,6 +3311,7 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
                 {
                     SetAlbumArtNaturalSize(placeholder.Size);
                     _albumArtRenderer.SetCoverBitmap(placeholder);
+                    _snowRenderer.ReleaseAlbumArtSnow();
                     _lastAppliedCoverSignature = signature;
                 }
                 else
@@ -3299,6 +3361,7 @@ public sealed partial class NowPlayingCanvas : BaseUserControl,
 
                 _coverRenderer.SetCoverBitmap(backgroundBitmap);
                 _albumArtRenderer.SetCoverBitmap(albumArtBitmap);
+                _snowRenderer.ReleaseAlbumArtSnow();
                 SetAlbumArtNaturalSize(albumArtBitmap.Size);
                 _lastAppliedCoverSignature = signature;
             }

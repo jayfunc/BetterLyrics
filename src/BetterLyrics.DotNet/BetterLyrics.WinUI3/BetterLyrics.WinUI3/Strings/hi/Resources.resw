@@ -594,6 +594,9 @@
   <data name="SettingsPageAlbumArt.Text" xml:space="preserve"><value>एल्बम कवर</value></data>
   <data name="SettingsPageAlbumArtLayer.Header" xml:space="preserve"><value>एल्बम कवर लेयर</value></data>
   <data name="SettingsPageAlbumArtSearchProvidersConfig.Text" xml:space="preserve"><value>एल्बम कवर स्रोत कॉन्फ़िगर करें</value></data>
+  <data name="SettingsPageSnowAccumulation.Header" xml:space="preserve"><value>बर्फ़ संचय</value></data>
+  <data name="SettingsPageProgressBarSnowAccumulation.Header" xml:space="preserve"><value>प्रगति पट्टी पर बर्फ़ संचय</value></data>
+  <data name="SettingsPageSnowAccumulationLimit.Header" xml:space="preserve"><value>संचित बर्फ़ कणों की अधिकतम संख्या</value></data>
   <data name="SettingsPageAlbumEffect.Text" xml:space="preserve"><value>एल्बम कवर प्रभाव</value></data>
   <data name="SettingsPageAlbumRadius.Header" xml:space="preserve"><value>कोने की त्रिज्या</value></data>
   <data name="SettingsPageAlbumShadowAmount.Header" xml:space="preserve"><value>छाया का फैलाव</value></data>

@@ -346,6 +346,22 @@
                                     Value="{x:Bind LyricsBackgroundSettings.SnowFlakeOverlaySpeed, Mode=TwoWay}" />
                             </controls:SettingsCard>
 
+                            <controls:SettingsCard x:Uid="SettingsPageSnowAccumulation" IsEnabled="{x:Bind LyricsBackgroundSettings.IsSnowFlakeOverlayEnabled, Mode=OneWay}">
+                                <ToggleSwitch IsOn="{x:Bind LyricsBackgroundSettings.IsSnowAccumulationEnabled, Mode=TwoWay}" />
+                            </controls:SettingsCard>
+
+                            <controls:SettingsCard x:Uid="SettingsPageProgressBarSnowAccumulation" IsEnabled="{x:Bind LyricsBackgroundSettings.IsSnowAccumulationOptionsEnabled, Mode=OneWay}">
+                                <ToggleSwitch IsOn="{x:Bind LyricsBackgroundSettings.IsProgressBarSnowAccumulationEnabled, Mode=TwoWay}" />
+                            </controls:SettingsCard>
+
+                            <controls:SettingsCard x:Uid="SettingsPageSnowAccumulationLimit" IsEnabled="{x:Bind LyricsBackgroundSettings.IsSnowAccumulationOptionsEnabled, Mode=OneWay}">
+                                <uc:ExtendedSlider
+                                    Default="600"
+                                    Maximum="1500"
+                                    Minimum="10"
+                                    Value="{x:Bind LyricsBackgroundSettings.SnowAccumulationMaxParticleCount, Mode=TwoWay}" />
+                            </controls:SettingsCard>
+
                             <controls:SettingsCard x:Uid="SettingsPageSpectrumBrethingEffect" IsEnabled="{x:Bind LyricsBackgroundSettings.IsSnowFlakeOverlayEnabled, Mode=OneWay}">
                                 <ToggleSwitch IsOn="{x:Bind LyricsBackgroundSettings.IsSnowFlakeOverlayBrethingEffectEnabled, Mode=TwoWay}" />
                             </controls:SettingsCard>

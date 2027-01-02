@@ -594,6 +594,9 @@
   <data name="SettingsPageAlbumArt.Text" xml:space="preserve"><value>Pochette d’album</value></data>
   <data name="SettingsPageAlbumArtLayer.Header" xml:space="preserve"><value>Calque de la pochette</value></data>
   <data name="SettingsPageAlbumArtSearchProvidersConfig.Text" xml:space="preserve"><value>Configurer les sources de pochettes</value></data>
+  <data name="SettingsPageSnowAccumulation.Header" xml:space="preserve"><value>Accumulation de neige</value></data>
+  <data name="SettingsPageProgressBarSnowAccumulation.Header" xml:space="preserve"><value>Accumulation de neige sur la barre de progression</value></data>
+  <data name="SettingsPageSnowAccumulationLimit.Header" xml:space="preserve"><value>Nombre maximal de particules de neige accumulées</value></data>
   <data name="SettingsPageAlbumEffect.Text" xml:space="preserve"><value>Effet de pochette</value></data>
   <data name="SettingsPageAlbumRadius.Header" xml:space="preserve"><value>Rayon des angles</value></data>
   <data name="SettingsPageAlbumShadowAmount.Header" xml:space="preserve"><value>Diffusion de l’ombre</value></data>

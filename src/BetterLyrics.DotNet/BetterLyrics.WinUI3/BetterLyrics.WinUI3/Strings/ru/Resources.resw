@@ -594,6 +594,9 @@
   <data name="SettingsPageAlbumArt.Text" xml:space="preserve"><value>Обложка альбома</value></data>
   <data name="SettingsPageAlbumArtLayer.Header" xml:space="preserve"><value>Слой обложки</value></data>
   <data name="SettingsPageAlbumArtSearchProvidersConfig.Text" xml:space="preserve"><value>Настроить источники обложек</value></data>
+  <data name="SettingsPageSnowAccumulation.Header" xml:space="preserve"><value>Накопление снега</value></data>
+  <data name="SettingsPageProgressBarSnowAccumulation.Header" xml:space="preserve"><value>Накопление снега на полосе прогресса</value></data>
+  <data name="SettingsPageSnowAccumulationLimit.Header" xml:space="preserve"><value>Максимум накопленных снежинок</value></data>
   <data name="SettingsPageAlbumEffect.Text" xml:space="preserve"><value>Эффект обложки</value></data>
   <data name="SettingsPageAlbumRadius.Header" xml:space="preserve"><value>Радиус углов</value></data>
   <data name="SettingsPageAlbumShadowAmount.Header" xml:space="preserve"><value>Рассеивание тени</value></data>

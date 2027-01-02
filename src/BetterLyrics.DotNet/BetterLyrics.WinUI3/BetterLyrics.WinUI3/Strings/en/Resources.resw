@@ -1532,6 +1532,15 @@
   <data name="SettingsPageAlbumArtSearchProvidersConfig.Text" xml:space="preserve">
     <value>Configure Album Art Sources</value>
   </data>
+  <data name="SettingsPageSnowAccumulation.Header" xml:space="preserve">
+    <value>Snow Accumulation</value>
+  </data>
+  <data name="SettingsPageProgressBarSnowAccumulation.Header" xml:space="preserve">
+    <value>Progress Bar Snow Accumulation</value>
+  </data>
+  <data name="SettingsPageSnowAccumulationLimit.Header" xml:space="preserve">
+    <value>Max Snow Particles</value>
+  </data>
   <data name="SettingsPageAlbumEffect.Text" xml:space="preserve">
     <value>Album Art Effect</value>
   </data>

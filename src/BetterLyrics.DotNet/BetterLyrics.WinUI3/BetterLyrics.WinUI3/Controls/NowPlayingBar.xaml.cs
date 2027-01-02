@@ -13,6 +13,7 @@ using Microsoft.UI.Xaml.Input;
 using System;
 using System.Diagnostics;
 using System.Numerics;
+using Windows.Foundation;
 using Windows.System;
 
 // To learn more about WinUI, the WinUI project structure,
@@ -542,5 +543,22 @@ public sealed partial class NowPlayingBar : BaseUserControl
     private void UserControl_SizeChanged(object sender, SizeChangedEventArgs e)
     {
         UpdateStatus();
+    }
+
+    /// <summary>
+    /// Returns the current bounds (in <paramref name="relativeTo"/> coordinates) of the progress
+    /// bar so the Win2D snow layer can accumulate snow on it.
+    /// </summary>
+    public Rect GetProgressBarSnowRect(UIElement relativeTo)
+    {
+        if (ShowProgressBar &&
+            TimelineSlider is { IsLoaded: true, ActualWidth: > 1 } &&
+            TimelineSlider.Visibility == Visibility.Visible)
+        {
+            var transform = TimelineSlider.TransformToVisual(relativeTo);
+            return transform.TransformBounds(new Rect(0, 0, TimelineSlider.ActualWidth, TimelineSlider.ActualHeight));
+        }
+
+        return default;
     }
 }

@@ -910,6 +910,7 @@ public sealed partial class NowPlayingPage : BasePage,
         if (PlaybackControlContainer.Visibility == Visibility.Collapsed)
         {
             NowPlayingCanvas.NowPlayingBarRect = new Rect(0, 0, 0, 0);
+            NowPlayingCanvas.SnowProgressBarRect = new Rect(0, 0, 0, 0);
             return;
         }
 
@@ -917,6 +918,7 @@ public sealed partial class NowPlayingPage : BasePage,
         var localRect =
             new Rect(0, 0, PlaybackControlContainer.ActualWidth, PlaybackControlContainer.ActualHeight);
         NowPlayingCanvas.NowPlayingBarRect = transform.TransformBounds(localRect);
+        NowPlayingCanvas.SnowProgressBarRect = NowPlayingBar.GetProgressBarSnowRect(RootGrid);
     }
 
     private void OnLayoutChanged()
