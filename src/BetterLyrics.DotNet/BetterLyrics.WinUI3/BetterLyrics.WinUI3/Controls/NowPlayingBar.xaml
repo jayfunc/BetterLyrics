@@ -381,8 +381,8 @@
                                                     Height="16"
                                                     Margin="0,9,0,0"
                                                     VerticalAlignment="Top"
-                                                    behaviors:AppProperties.Aumid="{x:Bind GSMTCService.CurrentMediaSourceProviderInfo.Provider, Mode=OneWay}"
-                                                    Visibility="{x:Bind ViewModel.IsExternalSourceInfoVisible, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                                    behaviors:AppProperties.Aumid="{x:Bind ViewModel.AppVolumeAumid, Mode=OneWay}"
+                                                    Visibility="{x:Bind ViewModel.IsAppVolumeAumidVisible, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
                                                 <local:ExtendedSlider
                                                     Grid.Column="1"
                                                     Frequency="1"

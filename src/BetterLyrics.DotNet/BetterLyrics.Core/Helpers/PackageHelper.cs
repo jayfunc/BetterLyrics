@@ -21,4 +21,23 @@ public static class PackageHelper
 #endif
         }
     }
+
+    public static string? AppAumid
+    {
+        get
+        {
+#if WINDOWS
+            try
+            {
+                return $"{Windows.ApplicationModel.Package.Current.Id.FamilyName}!App";
+            }
+            catch
+            {
+                return null;
+            }
+#else
+            return null;
+#endif
+        }
+    }
 }

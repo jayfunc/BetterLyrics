@@ -85,6 +85,20 @@ public partial class NowPlayingBarViewModel : ObservableRecipient, ITransientVie
 
     public bool IsExternalSourceInfoVisible => !IsBuiltInOnly;
 
+    private bool IsBetterLyricsVolumeTarget =>
+        IsBuiltInOnly ||
+        _gsmtcService.CurrentMediaSourceProviderInfo?.IsBetterLyrics == true ||
+        (_gsmtcService.CurrentMediaSourceProviderInfo == null && _smtcService.PlayingTrack != null);
+
+    /// <summary>
+    /// 应用音量滑块对应的来源 AUMID，用于在音量浮出控件中显示正确的应用图标。
+    /// </summary>
+    public string? AppVolumeAumid => IsBetterLyricsVolumeTarget
+        ? PackageHelper.AppAumid
+        : _gsmtcService.CurrentMediaSourceProviderInfo?.Provider;
+
+    public bool IsAppVolumeAumidVisible => !string.IsNullOrWhiteSpace(AppVolumeAumid);
+
     public NowPlayingBarViewModel(IGsmtcService mediaSessionsService, ISettingsService settingsService,
     INavigationService navigationService, IAudioMixerService audioMixerService,
     ISmtcService smtcService, ILyricsOffsetService lyricsOffsetService, IAppUIThreadProvider appUIThreadProvider)
@@ -105,8 +119,7 @@ public partial class NowPlayingBarViewModel : ObservableRecipient, ITransientVie
     public void UpdateVolume()
     {
         var provider = IsBuiltInOnly ? null : _gsmtcService.CurrentMediaSourceProviderInfo?.Provider;
-        var isBetterLyrics = IsBuiltInOnly || _gsmtcService.CurrentMediaSourceProviderInfo?.IsBetterLyrics == true ||
-            (_gsmtcService.CurrentMediaSourceProviderInfo == null && _smtcService.PlayingTrack != null);
+        var isBetterLyrics = IsBetterLyricsVolumeTarget;
 
         var appVolume = IsBuiltInOnly
             ? _audioMixerService.GetApplicationVolume(Environment.ProcessId)
@@ -134,8 +147,7 @@ public partial class NowPlayingBarViewModel : ObservableRecipient, ITransientVie
     public void ApplyVolume()
     {
         var provider = IsBuiltInOnly ? null : _gsmtcService.CurrentMediaSourceProviderInfo?.Provider;
-        var isBetterLyrics = IsBuiltInOnly || _gsmtcService.CurrentMediaSourceProviderInfo?.IsBetterLyrics == true ||
-            (_gsmtcService.CurrentMediaSourceProviderInfo == null && _smtcService.PlayingTrack != null);
+        var isBetterLyrics = IsBetterLyricsVolumeTarget;
 
         if (isBetterLyrics)
         {
@@ -240,6 +252,8 @@ public partial class NowPlayingBarViewModel : ObservableRecipient, ITransientVie
         OnPropertyChanged(nameof(IsPlaying));
         OnPropertyChanged(nameof(DurationSeconds));
         OnPropertyChanged(nameof(IsExternalSourceInfoVisible));
+        OnPropertyChanged(nameof(AppVolumeAumid));
+        OnPropertyChanged(nameof(IsAppVolumeAumidVisible));
     }
 
     private void HookSongInfo()
@@ -302,6 +316,10 @@ public partial class NowPlayingBarViewModel : ObservableRecipient, ITransientVie
                     }
 
                     break;
+                case nameof(IGsmtcService.CurrentMediaSourceProviderInfo):
+                    OnPropertyChanged(nameof(AppVolumeAumid));
+                    OnPropertyChanged(nameof(IsAppVolumeAumidVisible));
+                    break;
             }
         });
     }
@@ -320,6 +338,8 @@ public partial class NowPlayingBarViewModel : ObservableRecipient, ITransientVie
                         OnPropertyChanged(nameof(Artist));
                         OnPropertyChanged(nameof(DurationSeconds));
                     }
+                    OnPropertyChanged(nameof(AppVolumeAumid));
+                    OnPropertyChanged(nameof(IsAppVolumeAumidVisible));
                     break;
                 case nameof(ISmtcService.IsPlaying):
                     if (IsBuiltInOnly)
@@ -488,6 +508,8 @@ public partial class NowPlayingBarViewModel : ObservableRecipient, ITransientVie
         _appUIThreadProvider.Execute(() =>
         {
             UpdateVolume();
+            OnPropertyChanged(nameof(AppVolumeAumid));
+            OnPropertyChanged(nameof(IsAppVolumeAumidVisible));
         });
     }
 }

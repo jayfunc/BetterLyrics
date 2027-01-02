@@ -34,6 +34,10 @@ public static class AppProperties
 
         if (string.IsNullOrWhiteSpace(aumid))
         {
+            if (d is Image emptyImage)
+            {
+                emptyImage.Source = null;
+            }
             return;
         }
 
