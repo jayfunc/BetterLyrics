@@ -375,14 +375,16 @@
   <data name="LyricsSearchControlConvertToKanji.Text" xml:space="preserve"><value>Convertir le romaji sélectionné en kanji</value></data>
   <data name="LyricsSearchControlCopySearchLink.Content" xml:space="preserve"><value>Copier le lien de recherche</value></data>
   <data name="LyricsSearchControlDuration.Header" xml:space="preserve"><value>Durée</value></data>
-  <data name="LyricsSearchControlHelp.Text" xml:space="preserve"><value>* L’enregistrement applique au titre actuel les informations mappées, la source de paroles sélectionnée et le marquage instrumental, puis recharge les paroles ; les modifications de décalage des paroles sont enregistrées automatiquement. La réinitialisation supprime le mappage enregistré et rétablit la recherche automatique des paroles.</value></data>
+  <data name="LyricsSearchControlHelp.Text" xml:space="preserve"><value>* Les modifications sont enregistrées et appliquées automatiquement à la chanson actuelle. « Rétablir l’automatique » supprime les réglages enregistrés et revient à la correspondance automatique des paroles.</value></data>
+  <data name="SaveStatusSaving.Text" xml:space="preserve"><value>Enregistrement…</value></data>
+  <data name="SaveStatusSaved.Text" xml:space="preserve"><value>Enregistré</value></data>
+    <data name="LyricsSearchControlIgnoreCacheMenuItem.Text" xml:space="preserve"><value>Ignorer le cache lors de la recherche</value></data>
   <data name="LyricsSearchControlIgnoreCache.Header" xml:space="preserve"><value>Ignorer le cache lors de la recherche</value></data>
   <data name="LyricsSearchControlMappedAs.Text" xml:space="preserve"><value>Mappé comme</value></data>
-  <data name="LyricsSearchControlMarkAsPureMusic.Header" xml:space="preserve"><value>Marquer comme instrumental</value></data>
+  <data name="LyricsSearchControlMarkAsPureMusic.Content" xml:space="preserve"><value>Marquer comme instrumental</value></data>
   <data name="LyricsSearchControlNotFound.Text" xml:space="preserve"><value>Introuvable</value></data>
-  <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>Réinitialiser le mappage</value></data>
+  <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>Rétablir l’automatique</value></data>
   <data name="LyricsSearchControlResetField.Text" xml:space="preserve"><value>Rétablir la valeur d'origine</value></data>
-  <data name="LyricsSearchControlSaveChanges.Content" xml:space="preserve"><value>Enregistrer et appliquer</value></data>
   <data name="LyricsSearchControlSearch.Content" xml:space="preserve"><value>Rechercher des paroles</value></data>
   <data name="LyricsSearchControlSongInfoMapping.Text" xml:space="preserve"><value>Mappage des infos du titre</value></data>
   <data name="LyricsSearchControlTitle.Header" xml:space="preserve"><value>Titre</value></data>
@@ -1372,20 +1374,25 @@
   <data name="LyricsOffsetToastDelay" xml:space="preserve"><value>Paroles retardées : {0} ms</value></data>
   <data name="LyricsOffsetToastReset" xml:space="preserve"><value>Décalage des paroles réinitialisé à 0</value></data>
   <data name="LyricsOffsetToastUnavailable" xml:space="preserve"><value>Lisez d’abord une chanson avec des paroles synchronisées.</value></data>
+  <data name="LyricsOffsetToastSourceLocked" xml:space="preserve"><value>La source de paroles actuelle a été fixée pour ce titre ; le décalage restera appliqué</value></data>
   <data name="LyricsSearchControlSourcesHeader.Text" xml:space="preserve"><value>Sources de paroles</value></data>
   <data name="LyricsSearchControlPreviewHeader.Text" xml:space="preserve"><value>Aperçu des paroles</value></data>
   <data name="LyricsSearchControlPreviewEmpty.Text" xml:space="preserve"><value>Aucune parole à afficher. Sélectionnez un résultat de recherche pour l’afficher ici.</value></data>
   <data name="LyricsSearchControlResultsEmpty.Text" xml:space="preserve"><value>Aucune recherche de paroles effectuée. Cliquez sur « Rechercher des paroles » pour commencer.</value></data>
-  <data name="LyricsSearchControlOffset.Header" xml:space="preserve"><value>Décalage des paroles par chanson</value></data>
-  <data name="LyricsSearchControlOffset.Description" xml:space="preserve"><value>Suit la source de paroles actuelle. Les valeurs positives affichent les paroles plus tôt, les valeurs négatives plus tard ; les modifications sont enregistrées automatiquement. Disponible uniquement lorsque la source des paroles est fixée.</value></data>
-  <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>Manuelle</value></data>
-  <data name="LyricsSearchControlSourceAuto.Text" xml:space="preserve"><value>Automatique</value></data>
+  <data name="LyricsSearchControlOffsetTitle.Text" xml:space="preserve"><value>Décalage des paroles par chanson</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionManual.Text" xml:space="preserve"><value>Suit la source de paroles actuelle ({0}). Les valeurs positives affichent les paroles plus tôt, les valeurs négatives plus tard.</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionAuto.Text" xml:space="preserve"><value>Les valeurs positives affichent les paroles plus tôt, les valeurs négatives plus tard. Le premier ajustement mémorise les paroles de {0} pour ce titre afin que le décalage reste appliqué si la source change ensuite.</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionPureMusic.Text" xml:space="preserve"><value>Ce titre est marqué comme instrumental. Retirez la marque pour ajuster le décalage des paroles.</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionNoLyrics.Text" xml:space="preserve"><value>Aucune parole à ajuster pour le moment. Recherchez et appliquez des paroles avant d’ajuster le décalage.</value></data>
+  <data name="LyricsSearchControlCurrentSourcesPrefix.Text" xml:space="preserve"><value>Source de paroles actuelle</value></data>
+  <data name="LyricsSearchControlOffsetSavedOther.Text" xml:space="preserve"><value>Un décalage a été enregistré pour ce titre avec une autre source de paroles</value></data>
+  <data name="LyricsSearchControlOffsetSwitchSavedSource.Content" xml:space="preserve"><value>Changer et fixer</value></data>
+  <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>Uniquement cette source</value></data>
+  <data name="LyricsSearchControlSourceAuto.Text" xml:space="preserve"><value>Sélection automatique</value></data>
   <data name="LyricsSearchControlSourcePureMusic.Text" xml:space="preserve"><value>Instrumental</value></data>
-  <data name="LyricsSearchControlSortByMatch.Header" xml:space="preserve"><value>Trier par correspondance</value></data>
+  <data name="LyricsSearchControlSortByMatch.Content" xml:space="preserve"><value>Trier par correspondance</value></data>
   <data name="SettingsPageLyricsSaveConfig.Header" xml:space="preserve"><value>Enregistrement des paroles</value></data>
   <data name="LyricsSearchControlSaveLyrics.Text" xml:space="preserve"><value>Enregistrer les paroles</value></data>
-  <data name="LyricsSearchControlRedirectTo.Text" xml:space="preserve"><value>Rediriger vers</value></data>
-  <data name="LyricsSearchControlRedirectPending.Text" xml:space="preserve"><value>Non sélectionné</value></data>
   <data name="LyricsSearchControlActiveLyricsSummary.Text" xml:space="preserve"><value>Paroles actives</value></data>
   <data name="LyricsSaveToastTitle" xml:space="preserve"><value>Paroles enregistrées</value></data>
   <data name="LyricsSaveToastMessage" xml:space="preserve"><value>Source : {0}&#10;Chemin : {1}</value></data>
@@ -1421,7 +1428,6 @@
   <data name="LyricsSearchControlSearchStopped.Text" xml:space="preserve"><value>Recherche arrêtée</value></data>
   <data name="LyricsSearchControlMappingHint.Text" xml:space="preserve"><value>Les mappages sont mis en correspondance uniquement selon les métadonnées de titre, d’artiste et d’album de la chanson, indépendamment de la source de lecture.</value></data>
   <data name="LyricsSearchControlPlaybackInfoHeader.Text" xml:space="preserve"><value>Lecture en cours</value></data>
-  <data name="LyricsOffsetToastSourceNotPinned" xml:space="preserve"><value>Fixez d’abord une source de paroles dans la fenêtre « Chanson et paroles »</value></data>
   <data name="SettingsPageLyricsOffsetAdvanceHotKey.Description" xml:space="preserve"><value>Ajuste le décalage des paroles de la chanson en cours selon sa source de paroles fixée. Ne s’applique qu’au morceau actuel et est indépendant du décalage de chronologie de la source de lecture.</value></data>
   <data name="SettingsPageLyricsOffsetDelayHotKey.Description" xml:space="preserve"><value>Ajuste le décalage des paroles de la chanson en cours selon sa source de paroles fixée. Ne s’applique qu’au morceau actuel et est indépendant du décalage de chronologie de la source de lecture.</value></data>
   <data name="MainPagePositionOffsetSlider.Description" xml:space="preserve"><value>S’applique uniquement à la source de lecture actuelle ; indépendant du décalage des paroles par chanson et s’y ajoute.</value></data>

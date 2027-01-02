@@ -375,14 +375,16 @@
   <data name="LyricsSearchControlConvertToKanji.Text" xml:space="preserve"><value>Seçili romaji'yi kanjiye dönüştür</value></data>
   <data name="LyricsSearchControlCopySearchLink.Content" xml:space="preserve"><value>Arama bağlantısını kopyala</value></data>
   <data name="LyricsSearchControlDuration.Header" xml:space="preserve"><value>Süre</value></data>
-  <data name="LyricsSearchControlHelp.Text" xml:space="preserve"><value>* Kaydetme, eşlenen şarkı bilgilerini, seçilen şarkı sözü kaynağını ve enstrümantal işaretini geçerli şarkıya uygular ve sözleri yeniden yükler; şarkı sözü kayması değişiklikleri otomatik olarak kaydedilir. Sıfırlama, kayıtlı eşlemeyi kaldırır ve otomatik şarkı sözü aramasını geri yükler.</value></data>
+  <data name="LyricsSearchControlHelp.Text" xml:space="preserve"><value>* Değişiklikler geçerli şarkıya otomatik olarak kaydedilir ve uygulanır. «Otomatiğe döndür» kayıtlı ayarları siler ve otomatik şarkı sözü eşleşmesine döner.</value></data>
+  <data name="SaveStatusSaving.Text" xml:space="preserve"><value>Kaydediliyor…</value></data>
+  <data name="SaveStatusSaved.Text" xml:space="preserve"><value>Kaydedildi</value></data>
+    <data name="LyricsSearchControlIgnoreCacheMenuItem.Text" xml:space="preserve"><value>Arama sırasında önbelleği yoksay</value></data>
   <data name="LyricsSearchControlIgnoreCache.Header" xml:space="preserve"><value>Arama sırasında önbelleği yoksay</value></data>
   <data name="LyricsSearchControlMappedAs.Text" xml:space="preserve"><value>Şu şekilde eşlendi</value></data>
-  <data name="LyricsSearchControlMarkAsPureMusic.Header" xml:space="preserve"><value>Enstrümantal olarak işaretle</value></data>
+  <data name="LyricsSearchControlMarkAsPureMusic.Content" xml:space="preserve"><value>Enstrümantal olarak işaretle</value></data>
   <data name="LyricsSearchControlNotFound.Text" xml:space="preserve"><value>Bulunamadı</value></data>
-  <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>Eşlemeyi sıfırla</value></data>
+  <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>Otomatiğe döndür</value></data>
   <data name="LyricsSearchControlResetField.Text" xml:space="preserve"><value>Orijinal değere sıfırla</value></data>
-  <data name="LyricsSearchControlSaveChanges.Content" xml:space="preserve"><value>Kaydet ve uygula</value></data>
   <data name="LyricsSearchControlSearch.Content" xml:space="preserve"><value>Şarkı sözü ara</value></data>
   <data name="LyricsSearchControlSongInfoMapping.Text" xml:space="preserve"><value>Şarkı bilgisi eşleme</value></data>
   <data name="LyricsSearchControlTitle.Header" xml:space="preserve"><value>Başlık</value></data>
@@ -1372,20 +1374,25 @@
   <data name="LyricsOffsetToastDelay" xml:space="preserve"><value>Şarkı sözleri geride: {0} ms</value></data>
   <data name="LyricsOffsetToastReset" xml:space="preserve"><value>Şarkı sözü kayması 0 olarak sıfırlandı</value></data>
   <data name="LyricsOffsetToastUnavailable" xml:space="preserve"><value>Önce eşzamanlı şarkı sözleri olan bir şarkı çalın.</value></data>
+  <data name="LyricsOffsetToastSourceLocked" xml:space="preserve"><value>Bu şarkı için geçerli şarkı sözü kaynağı sabitlendi; kayma uygulanmaya devam edecek</value></data>
   <data name="LyricsSearchControlSourcesHeader.Text" xml:space="preserve"><value>Şarkı sözü kaynakları</value></data>
   <data name="LyricsSearchControlPreviewHeader.Text" xml:space="preserve"><value>Şarkı sözü önizlemesi</value></data>
   <data name="LyricsSearchControlPreviewEmpty.Text" xml:space="preserve"><value>Önizlenecek şarkı sözü yok. Burada görmek için bir arama sonucu seçin.</value></data>
   <data name="LyricsSearchControlResultsEmpty.Text" xml:space="preserve"><value>Henüz şarkı sözü aranmadı. Aramaya başlamak için "Şarkı sözü ara" düğmesine tıklayın.</value></data>
-  <data name="LyricsSearchControlOffset.Header" xml:space="preserve"><value>Şarkıya özel şarkı sözü kayması</value></data>
-  <data name="LyricsSearchControlOffset.Description" xml:space="preserve"><value>Geçerli şarkı sözü kaynağını takip eder. Pozitif değerler sözleri daha erken, negatif değerler daha geç gösterir; değişiklikler otomatik kaydedilir. Yalnızca şarkı sözü kaynağı sabitlendiğinde kullanılabilir.</value></data>
-  <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>Elle</value></data>
-  <data name="LyricsSearchControlSourceAuto.Text" xml:space="preserve"><value>Otomatik</value></data>
+  <data name="LyricsSearchControlOffsetTitle.Text" xml:space="preserve"><value>Şarkıya özel şarkı sözü kayması</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionManual.Text" xml:space="preserve"><value>Geçerli şarkı sözü kaynağını ({0}) takip eder. Pozitif değerler sözleri daha erken, negatif değerler daha geç gösterir.</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionAuto.Text" xml:space="preserve"><value>Pozitif değerler sözleri daha erken, negatif değerler daha geç gösterir. İlk ayar bu şarkı için {0} sözlerini hatırlar; böylece kaynak sonradan değişse bile kayma çalışmaya devam eder.</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionPureMusic.Text" xml:space="preserve"><value>Bu şarkı enstrümantal olarak işaretlendi. Şarkı sözü kaymasını ayarlamak için işareti kaldırın.</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionNoLyrics.Text" xml:space="preserve"><value>Şu anda ayarlanacak şarkı sözü yok. Kaymayı ayarlamadan önce şarkı sözü bulup uygulayın.</value></data>
+  <data name="LyricsSearchControlCurrentSourcesPrefix.Text" xml:space="preserve"><value>Geçerli şarkı sözü kaynağı</value></data>
+  <data name="LyricsSearchControlOffsetSavedOther.Text" xml:space="preserve"><value>Bu şarkının başka bir şarkı sözü kaynağında kayıtlı kayması var</value></data>
+  <data name="LyricsSearchControlOffsetSwitchSavedSource.Content" xml:space="preserve"><value>Değiştir ve sabitle</value></data>
+  <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>Yalnızca bu kaynak</value></data>
+  <data name="LyricsSearchControlSourceAuto.Text" xml:space="preserve"><value>Otomatik eşleşme</value></data>
   <data name="LyricsSearchControlSourcePureMusic.Text" xml:space="preserve"><value>Enstrümantal</value></data>
-  <data name="LyricsSearchControlSortByMatch.Header" xml:space="preserve"><value>Eşleşmeye göre sırala</value></data>
+  <data name="LyricsSearchControlSortByMatch.Content" xml:space="preserve"><value>Eşleşmeye göre sırala</value></data>
   <data name="SettingsPageLyricsSaveConfig.Header" xml:space="preserve"><value>Şarkı sözü kaydetme</value></data>
   <data name="LyricsSearchControlSaveLyrics.Text" xml:space="preserve"><value>Şarkı sözünü kaydet</value></data>
-  <data name="LyricsSearchControlRedirectTo.Text" xml:space="preserve"><value>Yönlendirilecek kaynak</value></data>
-  <data name="LyricsSearchControlRedirectPending.Text" xml:space="preserve"><value>Seçilmedi</value></data>
   <data name="LyricsSearchControlActiveLyricsSummary.Text" xml:space="preserve"><value>Etkin şarkı sözleri</value></data>
   <data name="LyricsSaveToastTitle" xml:space="preserve"><value>Şarkı sözleri kaydedildi</value></data>
   <data name="LyricsSaveToastMessage" xml:space="preserve"><value>Kaynak: {0}&#10;Yol: {1}</value></data>
@@ -1421,7 +1428,6 @@
   <data name="LyricsSearchControlSearchStopped.Text" xml:space="preserve"><value>Arama durduruldu</value></data>
   <data name="LyricsSearchControlMappingHint.Text" xml:space="preserve"><value>Eşlemeler yalnızca şarkının başlık, sanatçı ve albüm meta verileriyle eşleştirilir; oynatma kaynağından bağımsızdır.</value></data>
   <data name="LyricsSearchControlPlaybackInfoHeader.Text" xml:space="preserve"><value>Geçerli oynatma</value></data>
-  <data name="LyricsOffsetToastSourceNotPinned" xml:space="preserve"><value>Önce Şarkı ve Şarkı Sözleri penceresinde bir şarkı sözü kaynağı sabitleyin</value></data>
   <data name="SettingsPageLyricsOffsetAdvanceHotKey.Description" xml:space="preserve"><value>Geçerli şarkının şarkı sözü kaymasını sabitlenmiş kaynağına göre ayarlar. Yalnızca geçerli parçaya uygulanır ve oynatma kaynağının zaman çizelgesi kaymasından bağımsızdır.</value></data>
   <data name="SettingsPageLyricsOffsetDelayHotKey.Description" xml:space="preserve"><value>Geçerli şarkının şarkı sözü kaymasını sabitlenmiş kaynağına göre ayarlar. Yalnızca geçerli parçaya uygulanır ve oynatma kaynağının zaman çizelgesi kaymasından bağımsızdır.</value></data>
   <data name="MainPagePositionOffsetSlider.Description" xml:space="preserve"><value>Yalnızca geçerli oynatma kaynağına uygulanır; şarkıya özel şarkı sözü kaymasından bağımsızdır ve onunla toplanır.</value></data>

@@ -375,14 +375,16 @@
   <data name="LyricsSearchControlConvertToKanji.Text" xml:space="preserve"><value>將選取的羅馬拼音轉換為漢字</value></data>
   <data name="LyricsSearchControlCopySearchLink.Content" xml:space="preserve"><value>複製搜尋連結</value></data>
   <data name="LyricsSearchControlDuration.Header" xml:space="preserve"><value>持續時間</value></data>
-  <data name="LyricsSearchControlHelp.Text" xml:space="preserve"><value>* 儲存後會將對應後的歌曲資訊、所選歌詞來源與純音樂標記套用到目前歌曲並重新載入歌詞；歌詞偏移會自動儲存。重設將刪除已儲存的對應並恢復自動取得歌詞。</value></data>
+  <data name="LyricsSearchControlHelp.Text" xml:space="preserve"><value>* 修改會自動儲存並套用到目前歌曲。「恢復自動取得」將刪除已儲存的設定並恢復自動取得歌詞。</value></data>
+  <data name="SaveStatusSaving.Text" xml:space="preserve"><value>儲存中…</value></data>
+  <data name="SaveStatusSaved.Text" xml:space="preserve"><value>已儲存</value></data>
+    <data name="LyricsSearchControlIgnoreCacheMenuItem.Text" xml:space="preserve"><value>搜尋時忽略快取</value></data>
   <data name="LyricsSearchControlIgnoreCache.Header" xml:space="preserve"><value>搜尋時忽略快取</value></data>
   <data name="LyricsSearchControlMappedAs.Text" xml:space="preserve"><value>對應為</value></data>
-  <data name="LyricsSearchControlMarkAsPureMusic.Header" xml:space="preserve"><value>標記為純音樂</value></data>
+  <data name="LyricsSearchControlMarkAsPureMusic.Content" xml:space="preserve"><value>標記為純音樂</value></data>
   <data name="LyricsSearchControlNotFound.Text" xml:space="preserve"><value>找不到</value></data>
-  <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>重設對應</value></data>
+  <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>恢復自動取得</value></data>
   <data name="LyricsSearchControlResetField.Text" xml:space="preserve"><value>還原為原始值</value></data>
-  <data name="LyricsSearchControlSaveChanges.Content" xml:space="preserve"><value>儲存並套用</value></data>
   <data name="LyricsSearchControlSearch.Content" xml:space="preserve"><value>搜尋歌詞</value></data>
   <data name="LyricsSearchControlSongInfoMapping.Text" xml:space="preserve"><value>歌曲資訊對應</value></data>
   <data name="LyricsSearchControlTitle.Header" xml:space="preserve"><value>標題</value></data>
@@ -1372,20 +1374,25 @@
   <data name="LyricsOffsetToastDelay" xml:space="preserve"><value>歌詞延後：{0} 毫秒</value></data>
   <data name="LyricsOffsetToastReset" xml:space="preserve"><value>歌詞偏移已重設為 0</value></data>
   <data name="LyricsOffsetToastUnavailable" xml:space="preserve"><value>請先播放帶有同步歌詞的歌曲。</value></data>
+  <data name="LyricsOffsetToastSourceLocked" xml:space="preserve"><value>已為這首歌鎖定目前歌詞來源，偏移將持續生效</value></data>
   <data name="LyricsSearchControlSourcesHeader.Text" xml:space="preserve"><value>歌詞來源</value></data>
   <data name="LyricsSearchControlPreviewHeader.Text" xml:space="preserve"><value>歌詞預覽</value></data>
   <data name="LyricsSearchControlPreviewEmpty.Text" xml:space="preserve"><value>暫無可預覽的歌詞。選擇一筆搜尋結果即可在此檢視。</value></data>
   <data name="LyricsSearchControlResultsEmpty.Text" xml:space="preserve"><value>尚未搜尋歌詞。點擊「搜尋歌詞」開始尋找。</value></data>
-  <data name="LyricsSearchControlOffset.Header" xml:space="preserve"><value>單曲歌詞偏移</value></data>
-  <data name="LyricsSearchControlOffset.Description" xml:space="preserve"><value>跟隨目前歌詞來源。正值讓歌詞提前顯示，負值讓歌詞延後顯示；修改會自動儲存。 僅在歌詞來源已固定時可調整。</value></data>
-  <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>手動指定</value></data>
-  <data name="LyricsSearchControlSourceAuto.Text" xml:space="preserve"><value>自動取得</value></data>
+  <data name="LyricsSearchControlOffsetTitle.Text" xml:space="preserve"><value>單曲歌詞偏移</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionManual.Text" xml:space="preserve"><value>跟隨目前歌詞來源（{0}）。正值讓歌詞提前顯示，負值讓歌詞延後顯示。</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionAuto.Text" xml:space="preserve"><value>正值讓歌詞提前顯示，負值讓歌詞延後顯示。首次調整會記住使用 {0} 的歌詞，避免之後切換來源導致偏移失效。</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionPureMusic.Text" xml:space="preserve"><value>目前已標記為純音樂，取消標記後才能調整歌詞偏移。</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionNoLyrics.Text" xml:space="preserve"><value>目前沒有可調整的歌詞。找到並套用歌詞後才能調整偏移。</value></data>
+  <data name="LyricsSearchControlCurrentSourcesPrefix.Text" xml:space="preserve"><value>目前歌詞來源</value></data>
+  <data name="LyricsSearchControlOffsetSavedOther.Text" xml:space="preserve"><value>此歌曲在其他歌詞來源下儲存過偏移</value></data>
+  <data name="LyricsSearchControlOffsetSwitchSavedSource.Content" xml:space="preserve"><value>切換並固定</value></data>
+  <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>僅用此來源</value></data>
+  <data name="LyricsSearchControlSourceAuto.Text" xml:space="preserve"><value>自動匹配</value></data>
   <data name="LyricsSearchControlSourcePureMusic.Text" xml:space="preserve"><value>純音樂</value></data>
-  <data name="LyricsSearchControlSortByMatch.Header" xml:space="preserve"><value>依匹配度排序</value></data>
+  <data name="LyricsSearchControlSortByMatch.Content" xml:space="preserve"><value>依匹配度排序</value></data>
   <data name="SettingsPageLyricsSaveConfig.Header" xml:space="preserve"><value>歌詞儲存</value></data>
   <data name="LyricsSearchControlSaveLyrics.Text" xml:space="preserve"><value>儲存歌詞</value></data>
-  <data name="LyricsSearchControlRedirectTo.Text" xml:space="preserve"><value>重新導向為</value></data>
-  <data name="LyricsSearchControlRedirectPending.Text" xml:space="preserve"><value>待選擇</value></data>
   <data name="LyricsSearchControlActiveLyricsSummary.Text" xml:space="preserve"><value>當前生效歌詞</value></data>
   <data name="LyricsSaveToastTitle" xml:space="preserve"><value>歌詞已儲存</value></data>
   <data name="LyricsSaveToastMessage" xml:space="preserve"><value>來源：{0}&#10;路徑：{1}</value></data>
@@ -1421,7 +1428,6 @@
   <data name="LyricsSearchControlSearchStopped.Text" xml:space="preserve"><value>已停止搜尋</value></data>
   <data name="LyricsSearchControlMappingHint.Text" xml:space="preserve"><value>對應只依據歌曲的標題、藝術家與專輯資訊比對，與播放來源無關。</value></data>
   <data name="LyricsSearchControlPlaybackInfoHeader.Text" xml:space="preserve"><value>目前播放</value></data>
-  <data name="LyricsOffsetToastSourceNotPinned" xml:space="preserve"><value>請先在歌曲與歌詞視窗中固定歌詞來源</value></data>
   <data name="SettingsPageLyricsOffsetAdvanceHotKey.Description" xml:space="preserve"><value>調整目前歌曲在其固定歌詞來源下的偏移，僅影響目前曲目；與播放來源的時間軸偏移相互獨立。</value></data>
   <data name="SettingsPageLyricsOffsetDelayHotKey.Description" xml:space="preserve"><value>調整目前歌曲在其固定歌詞來源下的偏移，僅影響目前曲目；與播放來源的時間軸偏移相互獨立。</value></data>
   <data name="MainPagePositionOffsetSlider.Description" xml:space="preserve"><value>僅對目前播放來源生效，與單曲歌詞偏移相互獨立並疊加。</value></data>

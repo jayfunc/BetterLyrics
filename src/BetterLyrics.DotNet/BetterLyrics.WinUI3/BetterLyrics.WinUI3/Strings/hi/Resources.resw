@@ -375,14 +375,16 @@
   <data name="LyricsSearchControlConvertToKanji.Text" xml:space="preserve"><value>चयनित रोमाजी को कांजी में बदलें</value></data>
   <data name="LyricsSearchControlCopySearchLink.Content" xml:space="preserve"><value>खोज लिंक कॉपी करें</value></data>
   <data name="LyricsSearchControlDuration.Header" xml:space="preserve"><value>अवधि</value></data>
-  <data name="LyricsSearchControlHelp.Text" xml:space="preserve"><value>* सहेजने पर मैप की गई गाने की जानकारी, चयनित बोल स्रोत और वाद्य चिह्न वर्तमान गाने पर लागू होते हैं और बोल फिर से लोड होते हैं; बोल ऑफ़सेट के बदलाव अपने-आप सहेजे जाते हैं। रीसेट करने पर सहेजी गई मैपिंग हट जाती है और स्वचालित बोल खोज बहाल हो जाती है।</value></data>
+  <data name="LyricsSearchControlHelp.Text" xml:space="preserve"><value>* बदलाव अपने-आप सहेजे और मौजूदा गाने पर लागू किए जाते हैं। «स्वचालित पर लौटें» सहेजी गई सेटिंग्स हटाकर स्वचालित बोल मिलान पर लौटाता है।</value></data>
+  <data name="SaveStatusSaving.Text" xml:space="preserve"><value>सहेजा जा रहा है…</value></data>
+  <data name="SaveStatusSaved.Text" xml:space="preserve"><value>सहेजा गया</value></data>
+    <data name="LyricsSearchControlIgnoreCacheMenuItem.Text" xml:space="preserve"><value>खोजते समय कैश अनदेखा करें</value></data>
   <data name="LyricsSearchControlIgnoreCache.Header" xml:space="preserve"><value>खोजते समय कैश अनदेखा करें</value></data>
   <data name="LyricsSearchControlMappedAs.Text" xml:space="preserve"><value>इस रूप में मैप किया गया</value></data>
-  <data name="LyricsSearchControlMarkAsPureMusic.Header" xml:space="preserve"><value>वाद्य के रूप में चिह्नित करें</value></data>
+  <data name="LyricsSearchControlMarkAsPureMusic.Content" xml:space="preserve"><value>वाद्य के रूप में चिह्नित करें</value></data>
   <data name="LyricsSearchControlNotFound.Text" xml:space="preserve"><value>नहीं मिला</value></data>
-  <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>मैपिंग रीसेट करें</value></data>
+  <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>स्वचालित पर लौटें</value></data>
   <data name="LyricsSearchControlResetField.Text" xml:space="preserve"><value>मूल मान पर रीसेट करें</value></data>
-  <data name="LyricsSearchControlSaveChanges.Content" xml:space="preserve"><value>सहेजें और लागू करें</value></data>
   <data name="LyricsSearchControlSearch.Content" xml:space="preserve"><value>बोल खोजें</value></data>
   <data name="LyricsSearchControlSongInfoMapping.Text" xml:space="preserve"><value>गाने की जानकारी मैपिंग</value></data>
   <data name="LyricsSearchControlTitle.Header" xml:space="preserve"><value>शीर्षक</value></data>
@@ -1372,20 +1374,25 @@
   <data name="LyricsOffsetToastDelay" xml:space="preserve"><value>बोल देर से: {0} ms</value></data>
   <data name="LyricsOffsetToastReset" xml:space="preserve"><value>बोल ऑफ़सेट 0 पर रीसेट हो गया</value></data>
   <data name="LyricsOffsetToastUnavailable" xml:space="preserve"><value>पहले सिंक किए गए बोल वाला गाना चलाएँ।</value></data>
+  <data name="LyricsOffsetToastSourceLocked" xml:space="preserve"><value>इस गाने के लिए वर्तमान बोल स्रोत स्थिर कर दिया गया; ऑफ़सेट लागू रहेगा</value></data>
   <data name="LyricsSearchControlSourcesHeader.Text" xml:space="preserve"><value>बोल स्रोत</value></data>
   <data name="LyricsSearchControlPreviewHeader.Text" xml:space="preserve"><value>बोल पूर्वावलोकन</value></data>
   <data name="LyricsSearchControlPreviewEmpty.Text" xml:space="preserve"><value>अभी पूर्वावलोकन के लिए कोई बोल नहीं हैं। यहाँ देखने के लिए कोई खोज परिणाम चुनें।</value></data>
   <data name="LyricsSearchControlResultsEmpty.Text" xml:space="preserve"><value>अभी तक कोई बोल खोजे नहीं गए। शुरू करने के लिए “बोल खोजें” पर क्लिक करें।</value></data>
-  <data name="LyricsSearchControlOffset.Header" xml:space="preserve"><value>प्रति-गीत बोल ऑफ़सेट</value></data>
-  <data name="LyricsSearchControlOffset.Description" xml:space="preserve"><value>वर्तमान बोल स्रोत का अनुसरण करता है। धनात्मक मान बोल को पहले और ऋणात्मक मान बोल को बाद में दिखाते हैं; बदलाव अपने-आप सहेजे जाते हैं। केवल तब उपलब्ध जब गीत स्रोत स्थिर हो।</value></data>
-  <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>मैन्युअल</value></data>
-  <data name="LyricsSearchControlSourceAuto.Text" xml:space="preserve"><value>स्वचालित</value></data>
+  <data name="LyricsSearchControlOffsetTitle.Text" xml:space="preserve"><value>प्रति-गीत बोल ऑफ़सेट</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionManual.Text" xml:space="preserve"><value>वर्तमान बोल स्रोत ({0}) का अनुसरण करता है। धनात्मक मान बोल को पहले और ऋणात्मक मान बोल को बाद में दिखाते हैं।</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionAuto.Text" xml:space="preserve"><value>धनात्मक मान बोल को पहले और ऋणात्मक मान बोल को बाद में दिखाते हैं। पहला समायोजन इस गाने के लिए {0} के बोल याद रखेगा, ताकि स्रोत बाद में बदलने पर भी ऑफ़सेट लागू रहे।</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionPureMusic.Text" xml:space="preserve"><value>यह गाना वाद्य संगीत के रूप में चिह्नित है। ऑफ़सेट समायोजित करने के लिए चिह्न हटाएँ।</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionNoLyrics.Text" xml:space="preserve"><value>अभी समायोजित करने के लिए कोई बोल नहीं हैं। पहले बोल खोजें और लागू करें, फिर ऑफ़सेट समायोजित करें।</value></data>
+  <data name="LyricsSearchControlCurrentSourcesPrefix.Text" xml:space="preserve"><value>वर्तमान बोल स्रोत</value></data>
+  <data name="LyricsSearchControlOffsetSavedOther.Text" xml:space="preserve"><value>इस गाने का ऑफ़सेट किसी अन्य बोल स्रोत में सहेजा गया है</value></data>
+  <data name="LyricsSearchControlOffsetSwitchSavedSource.Content" xml:space="preserve"><value>बदलें और स्थिर करें</value></data>
+  <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>केवल यह स्रोत</value></data>
+  <data name="LyricsSearchControlSourceAuto.Text" xml:space="preserve"><value>स्वचालित मिलान</value></data>
   <data name="LyricsSearchControlSourcePureMusic.Text" xml:space="preserve"><value>वाद्य</value></data>
-  <data name="LyricsSearchControlSortByMatch.Header" xml:space="preserve"><value>मिलान के अनुसार क्रमबद्ध करें</value></data>
+  <data name="LyricsSearchControlSortByMatch.Content" xml:space="preserve"><value>मिलान के अनुसार क्रमबद्ध करें</value></data>
   <data name="SettingsPageLyricsSaveConfig.Header" xml:space="preserve"><value>बोल सहेजना</value></data>
   <data name="LyricsSearchControlSaveLyrics.Text" xml:space="preserve"><value>बोल सहेजें</value></data>
-  <data name="LyricsSearchControlRedirectTo.Text" xml:space="preserve"><value>रीडायरेक्ट करें</value></data>
-  <data name="LyricsSearchControlRedirectPending.Text" xml:space="preserve"><value>चयनित नहीं</value></data>
   <data name="LyricsSearchControlActiveLyricsSummary.Text" xml:space="preserve"><value>सक्रिय बोल</value></data>
   <data name="LyricsSaveToastTitle" xml:space="preserve"><value>बोल सहेजे गए</value></data>
   <data name="LyricsSaveToastMessage" xml:space="preserve"><value>स्रोत: {0}&#10;पथ: {1}</value></data>
@@ -1421,7 +1428,6 @@
   <data name="LyricsSearchControlSearchStopped.Text" xml:space="preserve"><value>खोज रोक दी गई</value></data>
   <data name="LyricsSearchControlMappingHint.Text" xml:space="preserve"><value>मैपिंग केवल गाने के शीर्षक, कलाकार और एल्बम मेटाडेटा के आधार पर मिलान करती है, प्लेबैक स्रोत से स्वतंत्र।</value></data>
   <data name="LyricsSearchControlPlaybackInfoHeader.Text" xml:space="preserve"><value>वर्तमान प्लेबैक</value></data>
-  <data name="LyricsOffsetToastSourceNotPinned" xml:space="preserve"><value>पहले गाना और बोल विंडो में गीत स्रोत स्थिर करें</value></data>
   <data name="SettingsPageLyricsOffsetAdvanceHotKey.Description" xml:space="preserve"><value>वर्तमान गाने के लिए उसके स्थिर गीत स्रोत के अनुसार बोल ऑफ़सेट समायोजित करता है। केवल वर्तमान ट्रैक पर लागू होता है और प्लेबैक स्रोत के टाइमलाइन ऑफ़सेट से स्वतंत्र है।</value></data>
   <data name="SettingsPageLyricsOffsetDelayHotKey.Description" xml:space="preserve"><value>वर्तमान गाने के लिए उसके स्थिर गीत स्रोत के अनुसार बोल ऑफ़सेट समायोजित करता है। केवल वर्तमान ट्रैक पर लागू होता है और प्लेबैक स्रोत के टाइमलाइन ऑफ़सेट से स्वतंत्र है।</value></data>
   <data name="MainPagePositionOffsetSlider.Description" xml:space="preserve"><value>केवल वर्तमान प्लेबैक स्रोत पर लागू होता है; प्रति-गीत बोल ऑफ़सेट से स्वतंत्र है और उसमें जुड़ता है।</value></data>

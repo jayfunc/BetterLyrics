@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using BetterLyrics.Core.Implementations.Services;
 using BetterLyrics.Core.Interfaces.Services;
 using BetterLyrics.Core.Models.Entities;
@@ -120,7 +121,15 @@ public sealed class PlaybackStateServiceTests
     {
         public AppSettings AppSettings { get; set; } = new();
 
+        public bool IsSavingSettings => false;
+
+        public bool ShowSavedSettingsIndicator => false;
+
+        public event PropertyChangedEventHandler? PropertyChanged;
+
         public int ImmediateWrites { get; private set; }
+
+        public Task WaitForPendingWritesAsync() => Task.CompletedTask;
 
         public bool ImportSettings(string importPath) => false;
 
@@ -128,6 +137,6 @@ public sealed class PlaybackStateServiceTests
         {
         }
 
-        public void TryWriteImmediately() => ImmediateWrites++;
+        public void Flush() => ImmediateWrites++;
     }
 }

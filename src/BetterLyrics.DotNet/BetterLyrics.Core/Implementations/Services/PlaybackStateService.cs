@@ -69,7 +69,7 @@ public partial class PlaybackStateService : IPlaybackStateService, IDisposable
                 oldSettings.PlayQueueIndex = -1;
                 oldSettings.PlaybackPosition = TimeSpan.Zero;
 
-                _settingsService.TryWriteImmediately();
+                _settingsService.Flush();
             }
 
             return state;

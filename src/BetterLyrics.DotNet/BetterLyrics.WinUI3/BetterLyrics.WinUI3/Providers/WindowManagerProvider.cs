@@ -467,7 +467,7 @@ public class WindowManagerProvider : IWindowManagerProvider
             playbackStateService?.TryWriteImmediately();
 
             var settingsService = Ioc.Default.GetService<ISettingsService>();
-            settingsService?.TryWriteImmediately();
+            settingsService?.Flush();
         }
         catch (Exception ex)
         {

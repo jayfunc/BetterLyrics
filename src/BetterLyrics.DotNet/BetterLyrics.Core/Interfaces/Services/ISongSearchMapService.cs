@@ -3,7 +3,7 @@ using BetterLyrics.Core.Models.Entities;
 
 namespace BetterLyrics.Core.Interfaces.Services;
 
-public interface ISongSearchMapService
+public interface ISongSearchMapService : IDeferredPersistenceService
 {
     Task SaveMappingAsync(MappedSongSearchQuery mapping);
     MappedSongSearchQuery? TryGetMapping(SongInfo songInfo);

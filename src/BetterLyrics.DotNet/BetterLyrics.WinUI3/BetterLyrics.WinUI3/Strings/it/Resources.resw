@@ -375,14 +375,16 @@
   <data name="LyricsSearchControlConvertToKanji.Text" xml:space="preserve"><value>Converti il romaji selezionato in kanji</value></data>
   <data name="LyricsSearchControlCopySearchLink.Content" xml:space="preserve"><value>Copia il collegamento di ricerca</value></data>
   <data name="LyricsSearchControlDuration.Header" xml:space="preserve"><value>Durata</value></data>
-  <data name="LyricsSearchControlHelp.Text" xml:space="preserve"><value>* Il salvataggio applica al brano attuale le informazioni mappate, la fonte dei testi selezionata e il contrassegno strumentale, quindi ricarica i testi; le modifiche all’offset dei testi vengono salvate automaticamente. La reimpostazione elimina il mapping salvato e ripristina la ricerca automatica dei testi.</value></data>
+  <data name="LyricsSearchControlHelp.Text" xml:space="preserve"><value>* Le modifiche vengono salvate e applicate automaticamente al brano attuale. «Ripristina automatico» elimina le impostazioni salvate e torna alla corrispondenza automatica dei testi.</value></data>
+  <data name="SaveStatusSaving.Text" xml:space="preserve"><value>Salvataggio…</value></data>
+  <data name="SaveStatusSaved.Text" xml:space="preserve"><value>Salvato</value></data>
+    <data name="LyricsSearchControlIgnoreCacheMenuItem.Text" xml:space="preserve"><value>Ignora la cache durante la ricerca</value></data>
   <data name="LyricsSearchControlIgnoreCache.Header" xml:space="preserve"><value>Ignora la cache durante la ricerca</value></data>
   <data name="LyricsSearchControlMappedAs.Text" xml:space="preserve"><value>Mappato come</value></data>
-  <data name="LyricsSearchControlMarkAsPureMusic.Header" xml:space="preserve"><value>Contrassegna come strumentale</value></data>
+  <data name="LyricsSearchControlMarkAsPureMusic.Content" xml:space="preserve"><value>Contrassegna come strumentale</value></data>
   <data name="LyricsSearchControlNotFound.Text" xml:space="preserve"><value>Non trovato</value></data>
-  <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>Reimposta mapping</value></data>
+  <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>Ripristina automatico</value></data>
   <data name="LyricsSearchControlResetField.Text" xml:space="preserve"><value>Ripristina all'originale</value></data>
-  <data name="LyricsSearchControlSaveChanges.Content" xml:space="preserve"><value>Salva e applica</value></data>
   <data name="LyricsSearchControlSearch.Content" xml:space="preserve"><value>Cerca testi</value></data>
   <data name="LyricsSearchControlSongInfoMapping.Text" xml:space="preserve"><value>Mappatura info brano</value></data>
   <data name="LyricsSearchControlTitle.Header" xml:space="preserve"><value>Titolo</value></data>
@@ -1372,20 +1374,25 @@
   <data name="LyricsOffsetToastDelay" xml:space="preserve"><value>Testi ritardati: {0} ms</value></data>
   <data name="LyricsOffsetToastReset" xml:space="preserve"><value>Offset dei testi reimpostato a 0</value></data>
   <data name="LyricsOffsetToastUnavailable" xml:space="preserve"><value>Riproduci prima un brano con testi sincronizzati.</value></data>
+  <data name="LyricsOffsetToastSourceLocked" xml:space="preserve"><value>La fonte dei testi attuale è stata fissata per questo brano; l’offset continuerà ad applicarsi</value></data>
   <data name="LyricsSearchControlSourcesHeader.Text" xml:space="preserve"><value>Fonti dei testi</value></data>
   <data name="LyricsSearchControlPreviewHeader.Text" xml:space="preserve"><value>Anteprima dei testi</value></data>
   <data name="LyricsSearchControlPreviewEmpty.Text" xml:space="preserve"><value>Nessun testo da visualizzare in anteprima. Selezionare un risultato di ricerca per vederlo qui.</value></data>
   <data name="LyricsSearchControlResultsEmpty.Text" xml:space="preserve"><value>Nessuna ricerca dei testi ancora eseguita. Fare clic su "Cerca testi" per iniziare.</value></data>
-  <data name="LyricsSearchControlOffset.Header" xml:space="preserve"><value>Offset dei testi per brano</value></data>
-  <data name="LyricsSearchControlOffset.Description" xml:space="preserve"><value>Segue la fonte dei testi attuale. I valori positivi mostrano i testi prima, quelli negativi dopo; le modifiche vengono salvate automaticamente. Disponibile solo quando l’origine dei testi è fissata.</value></data>
-  <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>Manuale</value></data>
-  <data name="LyricsSearchControlSourceAuto.Text" xml:space="preserve"><value>Automatica</value></data>
+  <data name="LyricsSearchControlOffsetTitle.Text" xml:space="preserve"><value>Offset dei testi per brano</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionManual.Text" xml:space="preserve"><value>Segue la fonte dei testi attuale ({0}). I valori positivi mostrano i testi prima, quelli negativi dopo.</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionAuto.Text" xml:space="preserve"><value>I valori positivi mostrano i testi prima, quelli negativi dopo. La prima regolazione memorizza i testi di {0} per questo brano, così l’offset continua a funzionare se la fonte cambia in seguito.</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionPureMusic.Text" xml:space="preserve"><value>Questo brano è contrassegnato come strumentale. Rimuovi il contrassegno per regolare l’offset dei testi.</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionNoLyrics.Text" xml:space="preserve"><value>Al momento non ci sono testi da regolare. Cerca e applica i testi prima di regolare l’offset.</value></data>
+  <data name="LyricsSearchControlCurrentSourcesPrefix.Text" xml:space="preserve"><value>Fonte dei testi attuale</value></data>
+  <data name="LyricsSearchControlOffsetSavedOther.Text" xml:space="preserve"><value>Per questo brano è stato salvato un offset con un’altra fonte dei testi</value></data>
+  <data name="LyricsSearchControlOffsetSwitchSavedSource.Content" xml:space="preserve"><value>Cambia e fissa</value></data>
+  <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>Solo questa fonte</value></data>
+  <data name="LyricsSearchControlSourceAuto.Text" xml:space="preserve"><value>Selezione automatica</value></data>
   <data name="LyricsSearchControlSourcePureMusic.Text" xml:space="preserve"><value>Strumentale</value></data>
-  <data name="LyricsSearchControlSortByMatch.Header" xml:space="preserve"><value>Ordina per corrispondenza</value></data>
+  <data name="LyricsSearchControlSortByMatch.Content" xml:space="preserve"><value>Ordina per corrispondenza</value></data>
   <data name="SettingsPageLyricsSaveConfig.Header" xml:space="preserve"><value>Salvataggio testi</value></data>
   <data name="LyricsSearchControlSaveLyrics.Text" xml:space="preserve"><value>Salva testi</value></data>
-  <data name="LyricsSearchControlRedirectTo.Text" xml:space="preserve"><value>Reindirizza a</value></data>
-  <data name="LyricsSearchControlRedirectPending.Text" xml:space="preserve"><value>Non selezionato</value></data>
   <data name="LyricsSearchControlActiveLyricsSummary.Text" xml:space="preserve"><value>Testi attivi</value></data>
   <data name="LyricsSaveToastTitle" xml:space="preserve"><value>Testi salvati</value></data>
   <data name="LyricsSaveToastMessage" xml:space="preserve"><value>Origine: {0}&#10;Percorso: {1}</value></data>
@@ -1421,7 +1428,6 @@
   <data name="LyricsSearchControlSearchStopped.Text" xml:space="preserve"><value>Ricerca interrotta</value></data>
   <data name="LyricsSearchControlMappingHint.Text" xml:space="preserve"><value>Le mappature corrispondono solo in base ai metadati di titolo, artista e album del brano, indipendentemente dall’origine di riproduzione.</value></data>
   <data name="LyricsSearchControlPlaybackInfoHeader.Text" xml:space="preserve"><value>Riproduzione attuale</value></data>
-  <data name="LyricsOffsetToastSourceNotPinned" xml:space="preserve"><value>Fissa prima un’origine dei testi nella finestra «Brano e testi»</value></data>
   <data name="SettingsPageLyricsOffsetAdvanceHotKey.Description" xml:space="preserve"><value>Regola l’offset dei testi per il brano attuale in base all’origine dei testi fissata. Si applica solo al brano attuale ed è indipendente dall’offset della sequenza temporale dell’origine di riproduzione.</value></data>
   <data name="SettingsPageLyricsOffsetDelayHotKey.Description" xml:space="preserve"><value>Regola l’offset dei testi per il brano attuale in base all’origine dei testi fissata. Si applica solo al brano attuale ed è indipendente dall’offset della sequenza temporale dell’origine di riproduzione.</value></data>
   <data name="MainPagePositionOffsetSlider.Description" xml:space="preserve"><value>Si applica solo all’origine di riproduzione attuale; è indipendente dall’offset dei testi per brano e si somma a esso.</value></data>

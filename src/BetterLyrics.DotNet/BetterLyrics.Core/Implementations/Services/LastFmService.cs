@@ -81,7 +81,7 @@ public class LastFmService : ILastFmService
         {
             _credentialMode = LastFMCredentialMode.Custom;
             _settingsService.AppSettings.LastFMSettings.CredentialMode = _credentialMode;
-            _settingsService.TryWriteImmediately();
+            _settingsService.Flush();
         }
 
         if (modeChanged || newApiKey != _apiKey || newSharedSecret != _sharedSecret)
@@ -112,7 +112,7 @@ public class LastFmService : ILastFmService
 
         _credentialMode = mode;
         _settingsService.AppSettings.LastFMSettings.CredentialMode = mode;
-        _settingsService.TryWriteImmediately();
+        _settingsService.Flush();
 
         LoadCredentials();
 

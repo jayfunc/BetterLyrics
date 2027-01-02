@@ -4,6 +4,7 @@ using BetterLyrics.Core.Extensions;
 using BetterLyrics.Core.Interfaces.Providers;
 using BetterLyrics.Core.Interfaces.Services;
 using BetterLyrics.Core.Messages.AppSettings;
+using BetterLyrics.Core.Models.Entities;
 using CommunityToolkit.Mvvm.Messaging;
 using Microsoft.Extensions.Logging;
 
@@ -218,12 +219,27 @@ public class GlobalShortcutService : IGlobalShortcutService,
         var mapping = _songSearchMapService.TryGetMapping(songInfo);
         if (mapping?.LyricsSearchProvider != provider)
         {
-            _globalToastProvider.Show(
-                "LyricsOffsetToastTitle",
-                _localizationService.GetLocalizedString("LyricsOffsetToastSourceNotPinned"),
-                MessageSeverity.Informational,
-                TimeSpan.FromSeconds(2));
-            return;
+            if (mapping != null)
+            {
+                mapping.LyricsSearchProvider = provider;
+                mapping.IsMarkedAsPureMusic = false;
+                _ = _songSearchMapService.SaveMappingAsync(mapping);
+            }
+            else
+            {
+                var newMapping = new MappedSongSearchQuery
+                {
+                    OriginalTitle = songInfo.Title,
+                    OriginalArtist = songInfo.Artist,
+                    OriginalAlbum = songInfo.Album,
+                    MappedTitle = songInfo.Title,
+                    MappedArtist = songInfo.Artist,
+                    MappedAlbum = songInfo.Album,
+                    IsMarkedAsPureMusic = false,
+                    LyricsSearchProvider = provider
+                };
+                _ = _songSearchMapService.SaveMappingAsync(newMapping);
+            }
         }
 
         var currentOffset = _lyricsOffsetService.GetOffset(songInfo, provider);

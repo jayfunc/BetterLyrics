@@ -375,14 +375,16 @@
   <data name="LyricsSearchControlConvertToKanji.Text" xml:space="preserve"><value>Converter o romaji selecionado em kanji</value></data>
   <data name="LyricsSearchControlCopySearchLink.Content" xml:space="preserve"><value>Copiar o link de pesquisa</value></data>
   <data name="LyricsSearchControlDuration.Header" xml:space="preserve"><value>Duração</value></data>
-  <data name="LyricsSearchControlHelp.Text" xml:space="preserve"><value>* Ao salvar, as informações mapeadas da música, a fonte de letras selecionada e a marcação de instrumental são aplicadas à música atual e as letras são recarregadas; alterações no deslocamento das letras são salvas automaticamente. Redefinir remove o mapeamento salvo e restaura a busca automática de letras.</value></data>
+  <data name="LyricsSearchControlHelp.Text" xml:space="preserve"><value>* As alterações são salvas e aplicadas automaticamente à música atual. «Restaurar automático» exclui as configurações salvas e volta à correspondência automática de letras.</value></data>
+  <data name="SaveStatusSaving.Text" xml:space="preserve"><value>Salvando…</value></data>
+  <data name="SaveStatusSaved.Text" xml:space="preserve"><value>Salvo</value></data>
+    <data name="LyricsSearchControlIgnoreCacheMenuItem.Text" xml:space="preserve"><value>Ignorar o cache ao pesquisar</value></data>
   <data name="LyricsSearchControlIgnoreCache.Header" xml:space="preserve"><value>Ignorar o cache ao pesquisar</value></data>
   <data name="LyricsSearchControlMappedAs.Text" xml:space="preserve"><value>Mapeado como</value></data>
-  <data name="LyricsSearchControlMarkAsPureMusic.Header" xml:space="preserve"><value>Marcar como instrumental</value></data>
+  <data name="LyricsSearchControlMarkAsPureMusic.Content" xml:space="preserve"><value>Marcar como instrumental</value></data>
   <data name="LyricsSearchControlNotFound.Text" xml:space="preserve"><value>Não encontrado</value></data>
-  <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>Redefinir mapeamento</value></data>
+  <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>Restaurar automático</value></data>
   <data name="LyricsSearchControlResetField.Text" xml:space="preserve"><value>Restaurar para o valor original</value></data>
-  <data name="LyricsSearchControlSaveChanges.Content" xml:space="preserve"><value>Salvar e aplicar</value></data>
   <data name="LyricsSearchControlSearch.Content" xml:space="preserve"><value>Pesquisar letras</value></data>
   <data name="LyricsSearchControlSongInfoMapping.Text" xml:space="preserve"><value>Mapeamento de informações da música</value></data>
   <data name="LyricsSearchControlTitle.Header" xml:space="preserve"><value>Título</value></data>
@@ -1372,20 +1374,25 @@
   <data name="LyricsOffsetToastDelay" xml:space="preserve"><value>Letras atrasadas: {0} ms</value></data>
   <data name="LyricsOffsetToastReset" xml:space="preserve"><value>Deslocamento das letras reposto para 0</value></data>
   <data name="LyricsOffsetToastUnavailable" xml:space="preserve"><value>Reproduza primeiro uma música com letras sincronizadas.</value></data>
+  <data name="LyricsOffsetToastSourceLocked" xml:space="preserve"><value>A fonte de letras atual foi fixada para esta música; o deslocamento continuará sendo aplicado</value></data>
   <data name="LyricsSearchControlSourcesHeader.Text" xml:space="preserve"><value>Fontes de letras</value></data>
   <data name="LyricsSearchControlPreviewHeader.Text" xml:space="preserve"><value>Pré-visualização das letras</value></data>
   <data name="LyricsSearchControlPreviewEmpty.Text" xml:space="preserve"><value>Ainda não há letras para pré-visualizar. Selecione um resultado da pesquisa para vê-lo aqui.</value></data>
   <data name="LyricsSearchControlResultsEmpty.Text" xml:space="preserve"><value>Ainda não foram pesquisadas letras. Clique em "Pesquisar letras" para começar.</value></data>
-  <data name="LyricsSearchControlOffset.Header" xml:space="preserve"><value>Deslocamento de letras por música</value></data>
-  <data name="LyricsSearchControlOffset.Description" xml:space="preserve"><value>Acompanha a fonte de letras atual. Valores positivos mostram as letras mais cedo e valores negativos, mais tarde; as alterações são salvas automaticamente. Disponível apenas quando a origem das letras está fixada.</value></data>
-  <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>Manual</value></data>
-  <data name="LyricsSearchControlSourceAuto.Text" xml:space="preserve"><value>Automática</value></data>
+  <data name="LyricsSearchControlOffsetTitle.Text" xml:space="preserve"><value>Deslocamento de letras por música</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionManual.Text" xml:space="preserve"><value>Acompanha a fonte de letras atual ({0}). Valores positivos mostram as letras mais cedo e valores negativos, mais tarde.</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionAuto.Text" xml:space="preserve"><value>Valores positivos mostram as letras mais cedo e valores negativos, mais tarde. O primeiro ajuste memoriza as letras de {0} para esta música, para que o deslocamento continue funcionando se a fonte mudar depois.</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionPureMusic.Text" xml:space="preserve"><value>Esta música está marcada como instrumental. Desmarque para ajustar o deslocamento das letras.</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionNoLyrics.Text" xml:space="preserve"><value>No momento não há letras para ajustar. Pesquise e aplique letras antes de ajustar o deslocamento.</value></data>
+  <data name="LyricsSearchControlCurrentSourcesPrefix.Text" xml:space="preserve"><value>Fonte de letras atual</value></data>
+  <data name="LyricsSearchControlOffsetSavedOther.Text" xml:space="preserve"><value>Esta música tem um deslocamento salvo em outra fonte de letras</value></data>
+  <data name="LyricsSearchControlOffsetSwitchSavedSource.Content" xml:space="preserve"><value>Alternar e fixar</value></data>
+  <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>Apenas esta fonte</value></data>
+  <data name="LyricsSearchControlSourceAuto.Text" xml:space="preserve"><value>Correspondência automática</value></data>
   <data name="LyricsSearchControlSourcePureMusic.Text" xml:space="preserve"><value>Instrumental</value></data>
-  <data name="LyricsSearchControlSortByMatch.Header" xml:space="preserve"><value>Ordenar por correspondência</value></data>
+  <data name="LyricsSearchControlSortByMatch.Content" xml:space="preserve"><value>Ordenar por correspondência</value></data>
   <data name="SettingsPageLyricsSaveConfig.Header" xml:space="preserve"><value>Salvamento de letras</value></data>
   <data name="LyricsSearchControlSaveLyrics.Text" xml:space="preserve"><value>Salvar letras</value></data>
-  <data name="LyricsSearchControlRedirectTo.Text" xml:space="preserve"><value>Redirecionar para</value></data>
-  <data name="LyricsSearchControlRedirectPending.Text" xml:space="preserve"><value>Não selecionado</value></data>
   <data name="LyricsSearchControlActiveLyricsSummary.Text" xml:space="preserve"><value>Letras ativas</value></data>
   <data name="LyricsSaveToastTitle" xml:space="preserve"><value>Letras salvas</value></data>
   <data name="LyricsSaveToastMessage" xml:space="preserve"><value>Origem: {0}&#10;Caminho: {1}</value></data>
@@ -1421,7 +1428,6 @@
   <data name="LyricsSearchControlSearchStopped.Text" xml:space="preserve"><value>Busca interrompida</value></data>
   <data name="LyricsSearchControlMappingHint.Text" xml:space="preserve"><value>Os mapeamentos são correspondidos apenas pelos metadados de título, artista e álbum da música, independentemente da origem de reprodução.</value></data>
   <data name="LyricsSearchControlPlaybackInfoHeader.Text" xml:space="preserve"><value>Reprodução atual</value></data>
-  <data name="LyricsOffsetToastSourceNotPinned" xml:space="preserve"><value>Fixe primeiro uma origem de letras na janela «Música e letras»</value></data>
   <data name="SettingsPageLyricsOffsetAdvanceHotKey.Description" xml:space="preserve"><value>Ajusta o deslocamento das letras da música atual conforme sua origem de letras fixada. Aplica-se apenas à faixa atual e é independente do deslocamento da linha do tempo da origem de reprodução.</value></data>
   <data name="SettingsPageLyricsOffsetDelayHotKey.Description" xml:space="preserve"><value>Ajusta o deslocamento das letras da música atual conforme sua origem de letras fixada. Aplica-se apenas à faixa atual e é independente do deslocamento da linha do tempo da origem de reprodução.</value></data>
   <data name="MainPagePositionOffsetSlider.Description" xml:space="preserve"><value>Aplica-se apenas à origem de reprodução atual; é independente do deslocamento de letras por música e soma-se a ele.</value></data>

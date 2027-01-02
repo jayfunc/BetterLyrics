@@ -136,7 +136,7 @@ public sealed partial class LyricsSearchControl : BaseUserControl
 
     private void PlayLyricsLineButton_Click(object sender, RoutedEventArgs e)
     {
-        var lyricsLine = (LyricsLine)((Button)sender).DataContext;
+        var lyricsLine = (LyricsPreviewLine)((Button)sender).DataContext;
         ViewModel.PlayLyricsLine(lyricsLine);
     }
 
@@ -159,6 +159,16 @@ public sealed partial class LyricsSearchControl : BaseUserControl
     public static InfoTagTheme GetInfoTagTheme(bool isIntrinsic)
     {
         return isIntrinsic ? InfoTagTheme.Accent : InfoTagTheme.Default;
+    }
+
+    public static string FormatOffsetDescription(string template, LyricsProvider? provider)
+    {
+        if (provider == null || string.IsNullOrEmpty(template))
+        {
+            return template;
+        }
+
+        return string.Format(template, LyricsProviderToDisplayNameConverter.GetDisplayName(provider.Value));
     }
 
     private async Task SaveLyricsAsync(LyricsFormat lyricsFormat)

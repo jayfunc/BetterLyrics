@@ -375,14 +375,16 @@
   <data name="LyricsSearchControlConvertToKanji.Text" xml:space="preserve"><value>선택한 로마자를 한자로 변환</value></data>
   <data name="LyricsSearchControlCopySearchLink.Content" xml:space="preserve"><value>검색 링크 복사</value></data>
   <data name="LyricsSearchControlDuration.Header" xml:space="preserve"><value>재생 시간</value></data>
-  <data name="LyricsSearchControlHelp.Text" xml:space="preserve"><value>* 저장하면 매핑된 곡 정보, 선택한 가사 소스, 연주곡 표시가 현재 곡에 적용되고 가사를 다시 불러옵니다. 가사 오프셋 변경은 자동으로 저장됩니다. 초기화하면 저장된 매핑이 삭제되고 자동 가사 검색으로 복원됩니다.</value></data>
+  <data name="LyricsSearchControlHelp.Text" xml:space="preserve"><value>* 변경 사항은 현재 곡에 자동으로 저장 및 적용됩니다. 「자동으로 되돌리기」는 저장된 설정을 삭제하고 자동 가사 매칭으로 되돌립니다.</value></data>
+  <data name="SaveStatusSaving.Text" xml:space="preserve"><value>저장 중…</value></data>
+  <data name="SaveStatusSaved.Text" xml:space="preserve"><value>저장됨</value></data>
+    <data name="LyricsSearchControlIgnoreCacheMenuItem.Text" xml:space="preserve"><value>검색할 때 캐시 무시</value></data>
   <data name="LyricsSearchControlIgnoreCache.Header" xml:space="preserve"><value>검색할 때 캐시 무시</value></data>
   <data name="LyricsSearchControlMappedAs.Text" xml:space="preserve"><value>매핑 대상</value></data>
-  <data name="LyricsSearchControlMarkAsPureMusic.Header" xml:space="preserve"><value>연주곡으로 표시</value></data>
+  <data name="LyricsSearchControlMarkAsPureMusic.Content" xml:space="preserve"><value>연주곡으로 표시</value></data>
   <data name="LyricsSearchControlNotFound.Text" xml:space="preserve"><value>찾을 수 없음</value></data>
-  <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>매핑 초기화</value></data>
+  <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>자동으로 되돌리기</value></data>
   <data name="LyricsSearchControlResetField.Text" xml:space="preserve"><value>원래 값으로 되돌리기</value></data>
-  <data name="LyricsSearchControlSaveChanges.Content" xml:space="preserve"><value>저장 및 적용</value></data>
   <data name="LyricsSearchControlSearch.Content" xml:space="preserve"><value>가사 검색</value></data>
   <data name="LyricsSearchControlSongInfoMapping.Text" xml:space="preserve"><value>곡 정보 매핑</value></data>
   <data name="LyricsSearchControlTitle.Header" xml:space="preserve"><value>제목</value></data>
@@ -1372,20 +1374,25 @@
   <data name="LyricsOffsetToastDelay" xml:space="preserve"><value>가사 늦추기: {0} ms</value></data>
   <data name="LyricsOffsetToastReset" xml:space="preserve"><value>가사 오프셋이 0으로 초기화되었습니다</value></data>
   <data name="LyricsOffsetToastUnavailable" xml:space="preserve"><value>동기화된 가사가 있는 곡을 먼저 재생하세요.</value></data>
+  <data name="LyricsOffsetToastSourceLocked" xml:space="preserve"><value>이 곡의 현재 가사 소스를 고정했습니다. 오프셋이 계속 적용됩니다</value></data>
   <data name="LyricsSearchControlSourcesHeader.Text" xml:space="preserve"><value>가사 소스</value></data>
   <data name="LyricsSearchControlPreviewHeader.Text" xml:space="preserve"><value>가사 미리보기</value></data>
   <data name="LyricsSearchControlPreviewEmpty.Text" xml:space="preserve"><value>미리 볼 가사가 없습니다. 검색 결과를 선택하면 여기에 표시됩니다.</value></data>
   <data name="LyricsSearchControlResultsEmpty.Text" xml:space="preserve"><value>아직 가사를 검색하지 않았습니다. "가사 검색"을 클릭하여 시작하세요.</value></data>
-  <data name="LyricsSearchControlOffset.Header" xml:space="preserve"><value>곡별 가사 오프셋</value></data>
-  <data name="LyricsSearchControlOffset.Description" xml:space="preserve"><value>현재 가사 소스를 따릅니다. 양수 값은 가사를 더 일찍, 음수 값은 더 늦게 표시합니다. 변경 사항은 자동으로 저장됩니다. 가사 원본이 고정된 경우에만 조정할 수 있습니다.</value></data>
-  <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>수동 지정</value></data>
-  <data name="LyricsSearchControlSourceAuto.Text" xml:space="preserve"><value>자동 가져오기</value></data>
+  <data name="LyricsSearchControlOffsetTitle.Text" xml:space="preserve"><value>곡별 가사 오프셋</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionManual.Text" xml:space="preserve"><value>현재 가사 소스({0})를 따릅니다. 양수 값은 가사를 더 일찍, 음수 값은 더 늦게 표시합니다.</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionAuto.Text" xml:space="preserve"><value>양수 값은 가사를 더 일찍, 음수 값은 더 늦게 표시합니다. 처음 조정할 때 이 곡의 가사를 {0}으로 기억하여, 나중에 소스가 바뀌어도 오프셋이 계속 적용됩니다.</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionPureMusic.Text" xml:space="preserve"><value>이 곡은 연주곡으로 표시되어 있습니다. 표시를 해제하면 가사 오프셋을 조정할 수 있습니다.</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionNoLyrics.Text" xml:space="preserve"><value>지금은 조정할 가사가 없습니다. 가사를 찾아 적용한 후 오프셋을 조정하세요.</value></data>
+  <data name="LyricsSearchControlCurrentSourcesPrefix.Text" xml:space="preserve"><value>현재 가사 소스</value></data>
+  <data name="LyricsSearchControlOffsetSavedOther.Text" xml:space="preserve"><value>이 곡에는 다른 가사 소스에 저장된 오프셋이 있습니다</value></data>
+  <data name="LyricsSearchControlOffsetSwitchSavedSource.Content" xml:space="preserve"><value>전환 및 고정</value></data>
+  <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>이 소스만</value></data>
+  <data name="LyricsSearchControlSourceAuto.Text" xml:space="preserve"><value>자동 매칭</value></data>
   <data name="LyricsSearchControlSourcePureMusic.Text" xml:space="preserve"><value>연주곡</value></data>
-  <data name="LyricsSearchControlSortByMatch.Header" xml:space="preserve"><value>일치도순 정렬</value></data>
+  <data name="LyricsSearchControlSortByMatch.Content" xml:space="preserve"><value>일치도순 정렬</value></data>
   <data name="SettingsPageLyricsSaveConfig.Header" xml:space="preserve"><value>가사 저장</value></data>
   <data name="LyricsSearchControlSaveLyrics.Text" xml:space="preserve"><value>가사 저장</value></data>
-  <data name="LyricsSearchControlRedirectTo.Text" xml:space="preserve"><value>리디렉션 대상</value></data>
-  <data name="LyricsSearchControlRedirectPending.Text" xml:space="preserve"><value>미선택</value></data>
   <data name="LyricsSearchControlActiveLyricsSummary.Text" xml:space="preserve"><value>현재 적용된 가사</value></data>
   <data name="LyricsSaveToastTitle" xml:space="preserve"><value>가사가 저장되었습니다</value></data>
   <data name="LyricsSaveToastMessage" xml:space="preserve"><value>출처: {0}&#10;경로: {1}</value></data>
@@ -1421,7 +1428,6 @@
   <data name="LyricsSearchControlSearchStopped.Text" xml:space="preserve"><value>검색이 중지되었습니다</value></data>
   <data name="LyricsSearchControlMappingHint.Text" xml:space="preserve"><value>매핑은 곡의 제목, 아티스트, 앨범 메타데이터만으로 일치하며 재생 원본과는 무관합니다.</value></data>
   <data name="LyricsSearchControlPlaybackInfoHeader.Text" xml:space="preserve"><value>현재 재생</value></data>
-  <data name="LyricsOffsetToastSourceNotPinned" xml:space="preserve"><value>먼저 곡 및 가사 창에서 가사 원본을 고정하세요</value></data>
   <data name="SettingsPageLyricsOffsetAdvanceHotKey.Description" xml:space="preserve"><value>고정된 가사 원본을 기준으로 현재 곡의 가사 오프셋을 조정합니다. 현재 곡에만 적용되며 재생 원본의 타임라인 오프셋과는 독립적입니다.</value></data>
   <data name="SettingsPageLyricsOffsetDelayHotKey.Description" xml:space="preserve"><value>고정된 가사 원본을 기준으로 현재 곡의 가사 오프셋을 조정합니다. 현재 곡에만 적용되며 재생 원본의 타임라인 오프셋과는 독립적입니다.</value></data>
   <data name="MainPagePositionOffsetSlider.Description" xml:space="preserve"><value>현재 재생 원본에만 적용되며 곡별 가사 오프셋과 독립적으로 합산됩니다.</value></data>

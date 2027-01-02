@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using BetterLyrics.Core.Enums;
 using BetterLyrics.Core.Helpers.Lyrics.ContentParser;
 using BetterLyrics.Core.Interfaces.Providers;
@@ -73,13 +74,21 @@ public sealed class TestBootstrap
     {
         public AppSettings AppSettings { get; set; } = null!;
 
+        public bool IsSavingSettings => false;
+
+        public bool ShowSavedSettingsIndicator => false;
+
+        public event PropertyChangedEventHandler? PropertyChanged;
+
+        public Task WaitForPendingWritesAsync() => Task.CompletedTask;
+
         public bool ImportSettings(string importPath) => false;
 
         public void ExportSettings(string exportPath)
         {
         }
 
-        public void TryWriteImmediately()
+        public void Flush()
         {
         }
     }

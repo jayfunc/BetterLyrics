@@ -45,6 +45,10 @@ public partial class LyricsSearchControlViewModel : ObservableRecipient, ISingle
     private CancellationTokenSource? _sessionSearchCts;
     private readonly Dictionary<LyricsProvider, CancellationTokenSource> _providerSearchCts = [];
     private readonly List<LyricsProvider> _providerOrder = [];
+    private MappedSongSearchQuery? _observedMappedQuery;
+    private bool _suppressAutoSave;
+    private int _mappingCommitVersion;
+    private int _saveIndicatorVersion;
     private int _searchVersion;
 
     public IGsmtcService GsmtcService { get; set; }
@@ -59,6 +63,8 @@ public partial class LyricsSearchControlViewModel : ObservableRecipient, ISingle
 
     [ObservableProperty] public partial int SelectedTrackIndex { get; set; } = 0;
 
+    [ObservableProperty] public partial ObservableCollection<LyricsPreviewLine>? PreviewLines { get; set; }
+
     [ObservableProperty]
     public partial MappedSongSearchQuery? MappedSongSearchQuery { get; set; }
 
@@ -69,6 +75,18 @@ public partial class LyricsSearchControlViewModel : ObservableRecipient, ISingle
     [ObservableProperty] public partial int CurrentSongOffsetMs { get; set; }
 
     [ObservableProperty] public partial bool CanAdjustCurrentSongOffset { get; set; }
+
+    [ObservableProperty] public partial bool ShowSavedOffsetForOtherProvider { get; set; }
+
+    [ObservableProperty] public partial bool IsSavingLyrics { get; set; }
+
+    [ObservableProperty] public partial bool ShowSavedIndicator { get; set; }
+
+    [ObservableProperty] public partial LyricsProvider? SavedOffsetProvider { get; set; }
+
+    [ObservableProperty] public partial string SavedOffsetText { get; set; } = string.Empty;
+
+    [ObservableProperty] public partial string OffsetDescription { get; set; } = string.Empty;
 
     [ObservableProperty] public partial bool HasCurrentLyricsProvider { get; set; }
 
@@ -83,8 +101,6 @@ public partial class LyricsSearchControlViewModel : ObservableRecipient, ISingle
     [ObservableProperty] public partial LyricsProvider? BoundLyricsProvider { get; set; }
 
     [ObservableProperty] public partial string LyricsSourceAutoStrategyText { get; set; } = string.Empty;
-
-    [ObservableProperty] public partial bool IsRedirectLyricsProviderSelected { get; set; }
 
     [ObservableProperty] public partial bool IsShowingActiveLyricsPreview { get; set; }
 
@@ -123,6 +139,8 @@ public partial class LyricsSearchControlViewModel : ObservableRecipient, ISingle
 
     partial void OnCurrentSongOffsetMsChanged(int value)
     {
+        UpdatePreviewLineTimestamps();
+
         if (_isSyncingCurrentSongOffset || !CanAdjustCurrentSongOffset) return;
 
         var songInfo = GsmtcService.CurrentSongInfo;
@@ -130,18 +148,29 @@ public partial class LyricsSearchControlViewModel : ObservableRecipient, ISingle
         if (ReferenceEquals(songInfo, SongInfoExtensions.Placeholder) || provider == null) return;
 
         _lyricsOffsetService.SetOffset(songInfo, provider, value);
+
+        var indicatorVersion = BeginSavingLyrics();
+        _ = CompleteSavingWhenPersistedAsync(_lyricsOffsetService.WaitForPendingWritesAsync(), indicatorVersion);
+
+        if (!_hasSavedMapping || _savedLyricsProvider != provider)
+        {
+            _ = PinLyricsSourceAsync(provider.Value, notifyLocked: true);
+        }
     }
 
     private void RefreshCurrentSongOffset()
     {
         var songInfo = GsmtcService.CurrentSongInfo;
         var provider = GsmtcService.GetCurrentLyricsProvider();
-        var hasProvider = !ReferenceEquals(songInfo, SongInfoExtensions.Placeholder) && provider != null;
-        var canAdjust = hasProvider && _hasSavedMapping && _savedLyricsProvider == provider;
+        var hasSong = !ReferenceEquals(songInfo, SongInfoExtensions.Placeholder);
+        var hasProvider = hasSong && provider != null;
+        var isSourcePinned = hasProvider && _hasSavedMapping && _savedLyricsProvider == provider;
 
         CurrentLyricsProvider = provider;
         HasCurrentLyricsProvider = hasProvider;
-        CanAdjustCurrentSongOffset = canAdjust;
+        CanAdjustCurrentSongOffset = hasProvider && !IsLyricsSourcePureMusic;
+        RefreshSavedOffsetHint(songInfo, provider, IsLyricsSourceAuto);
+        OffsetDescription = GetOffsetDescription(hasProvider, isSourcePinned);
 
         _isSyncingCurrentSongOffset = true;
         try
@@ -152,6 +181,48 @@ public partial class LyricsSearchControlViewModel : ObservableRecipient, ISingle
         {
             _isSyncingCurrentSongOffset = false;
         }
+
+        UpdatePreviewLineTimestamps();
+    }
+
+    private string GetOffsetDescription(bool hasProvider, bool isSourcePinned)
+    {
+        if (IsLyricsSourcePureMusic)
+        {
+            return _localizationService.GetLocalizedString("LyricsSearchControlOffsetDescriptionPureMusic/Text");
+        }
+
+        if (!hasProvider)
+        {
+            return _localizationService.GetLocalizedString("LyricsSearchControlOffsetDescriptionNoLyrics/Text");
+        }
+
+        if (isSourcePinned)
+        {
+            return _localizationService.GetLocalizedString("LyricsSearchControlOffsetDescriptionManual/Text");
+        }
+
+        return _localizationService.GetLocalizedString("LyricsSearchControlOffsetDescriptionAuto/Text");
+    }
+
+    private void RefreshSavedOffsetHint(SongInfo songInfo, LyricsProvider? provider, bool canShow)
+    {
+        var other = canShow
+            ? _lyricsOffsetService.GetOffsets(songInfo)
+                .FirstOrDefault(x => x.Provider != null && x.Provider != provider)
+            : null;
+
+        if (other == null)
+        {
+            ShowSavedOffsetForOtherProvider = false;
+            SavedOffsetProvider = null;
+            SavedOffsetText = string.Empty;
+            return;
+        }
+
+        ShowSavedOffsetForOtherProvider = true;
+        SavedOffsetProvider = other.Provider;
+        SavedOffsetText = $"{(other.OffsetMs > 0 ? "+" : string.Empty)}{other.OffsetMs} ms";
     }
 
     private void GsmtcService_PropertyChanged(object? sender, PropertyChangedEventArgs e)
@@ -226,6 +297,8 @@ public partial class LyricsSearchControlViewModel : ObservableRecipient, ISingle
 
     private async Task InitMappedSongSearchQueryAsync()
     {
+        Interlocked.Increment(ref _mappingCommitVersion);
+        CancelSavingIndicator();
         CancelActiveSearches();
         LyricsSearchResults.Clear();
         SelectedLyricsSearchResult = null;
@@ -291,11 +364,13 @@ public partial class LyricsSearchControlViewModel : ObservableRecipient, ISingle
             LyricsDataArr = null;
             IsShowingActiveLyricsPreview = false;
         }
+
+        RefreshPreviewLines();
     }
 
-    public void PlayLyricsLine(LyricsLine? value)
+    public void PlayLyricsLine(LyricsPreviewLine? value)
     {
-        if (value?.StartMs == null)
+        if (value == null)
         {
             return;
         }
@@ -303,15 +378,119 @@ public partial class LyricsSearchControlViewModel : ObservableRecipient, ISingle
         _ = GsmtcService.ChangePositionAsync(value.StartMs / 1000.0);
     }
 
+    partial void OnSelectedTrackIndexChanged(int value)
+    {
+        RefreshPreviewLines();
+    }
+
     partial void OnMappedSongSearchQueryChanged(MappedSongSearchQuery? value)
     {
+        if (_observedMappedQuery != null)
+        {
+            _observedMappedQuery.PropertyChanged -= MappedSongSearchQuery_PropertyChanged;
+        }
+
+        _observedMappedQuery = value;
+
+        if (value != null)
+        {
+            value.PropertyChanged += MappedSongSearchQuery_PropertyChanged;
+        }
+
         WeakReferenceMessenger.Default.Send(new MappedSongSearchQueryChangedMessage(value));
+    }
+
+    private void MappedSongSearchQuery_PropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (_suppressAutoSave)
+        {
+            return;
+        }
+
+        _ = SaveAsync();
+    }
+
+    private int BeginSavingLyrics()
+    {
+        var version = Interlocked.Increment(ref _saveIndicatorVersion);
+        _appUIThreadProvider.Execute(() =>
+        {
+            IsSavingLyrics = true;
+            ShowSavedIndicator = false;
+        });
+        return version;
+    }
+
+    private void CompleteSavingLyrics(int version)
+    {
+        if (version != Volatile.Read(ref _saveIndicatorVersion))
+        {
+            return;
+        }
+
+        _appUIThreadProvider.Execute(() =>
+        {
+            if (version != Volatile.Read(ref _saveIndicatorVersion))
+            {
+                return;
+            }
+
+            IsSavingLyrics = false;
+            ShowSavedIndicator = true;
+        });
+        _ = HideSavedIndicatorAsync(version);
+    }
+
+    private async Task CompleteSavingWhenPersistedAsync(Task pendingWrite, int indicatorVersion)
+    {
+        try
+        {
+            await pendingWrite;
+        }
+        catch
+        {
+        }
+
+        CompleteSavingLyrics(indicatorVersion);
+    }
+
+    private async Task HideSavedIndicatorAsync(int version)
+    {
+        await Task.Delay(2000);
+        _appUIThreadProvider.Execute(() =>
+        {
+            if (version == Volatile.Read(ref _saveIndicatorVersion))
+            {
+                ShowSavedIndicator = false;
+            }
+        });
+    }
+
+    private void CancelSavingIndicator()
+    {
+        Interlocked.Increment(ref _saveIndicatorVersion);
+        _appUIThreadProvider.Execute(() =>
+        {
+            IsSavingLyrics = false;
+            ShowSavedIndicator = false;
+        });
     }
 
     partial void OnSelectedLyricsSearchResultChanged(LyricsCacheItem? value)
     {
-        MappedSongSearchQuery?.LyricsSearchProvider = value?.Provider;
-        IsRedirectLyricsProviderSelected = value != null;
+        if (value is { IsFound: true } && MappedSongSearchQuery != null)
+        {
+            _suppressAutoSave = true;
+            try
+            {
+                MappedSongSearchQuery.LyricsSearchProvider = value.Provider;
+            }
+            finally
+            {
+                _suppressAutoSave = false;
+            }
+        }
+
         if (value?.Raw != null)
         {
             LyricsDataArr = [.. value.LyricsDataArr ?? []];
@@ -326,7 +505,60 @@ public partial class LyricsSearchControlViewModel : ObservableRecipient, ISingle
         else
         {
             RefreshActiveLyricsPreview();
+            return;
         }
+
+        RefreshPreviewLines();
+
+        if (value?.IsFound == true)
+        {
+            _ = SaveAsync();
+        }
+    }
+
+    private void RefreshPreviewLines()
+    {
+        var tracks = LyricsDataArr;
+        if (tracks == null || tracks.Count == 0 || SelectedTrackIndex < 0 || SelectedTrackIndex >= tracks.Count)
+        {
+            PreviewLines = null;
+            return;
+        }
+
+        var offset = GetPreviewOffsetMs();
+        var lines = tracks[SelectedTrackIndex].LyricsLines
+            .Select(line =>
+            {
+                var previewLine = new LyricsPreviewLine(line);
+                previewLine.ApplyOffset(offset);
+                return previewLine;
+            })
+            .ToList();
+        PreviewLines = new ObservableCollection<LyricsPreviewLine>(lines);
+    }
+
+    private void UpdatePreviewLineTimestamps()
+    {
+        if (PreviewLines == null || PreviewLines.Count == 0)
+        {
+            return;
+        }
+
+        var offset = GetPreviewOffsetMs();
+        foreach (var line in PreviewLines)
+        {
+            line.ApplyOffset(offset);
+        }
+    }
+
+    private int GetPreviewOffsetMs()
+    {
+        if (ReferenceEquals(GsmtcService.CurrentSongInfo, SongInfoExtensions.Placeholder))
+        {
+            return 0;
+        }
+
+        return GsmtcService.GetEffectiveLyricsOffsetMs(CurrentSongOffsetMs);
     }
 
     [RelayCommand]
@@ -340,7 +572,6 @@ public partial class LyricsSearchControlViewModel : ObservableRecipient, ISingle
         CancelActiveSearches();
         LyricsSearchResults.Clear();
         SelectedLyricsSearchResult = null;
-        MappedSongSearchQuery.LyricsSearchProvider = null;
 
         var activeProviders = _lyricsSearchService.GetActiveProviders();
         _providerOrder.Clear();
@@ -536,7 +767,6 @@ public partial class LyricsSearchControlViewModel : ObservableRecipient, ISingle
         IsSearching = false;
     }
 
-    [RelayCommand]
     private async Task SaveAsync()
     {
         if (MappedSongSearchQuery == null)
@@ -544,14 +774,66 @@ public partial class LyricsSearchControlViewModel : ObservableRecipient, ISingle
             return;
         }
 
-        await _songSearchMapService.SaveMappingAsync(MappedSongSearchQuery);
+        var commitVersion = Interlocked.Increment(ref _mappingCommitVersion);
+        var indicatorVersion = BeginSavingLyrics();
 
+        _ = _songSearchMapService.SaveMappingAsync(MappedSongSearchQuery);
         _hasSavedMapping = true;
         _savedPureMusic = MappedSongSearchQuery.IsMarkedAsPureMusic;
         _savedLyricsProvider = MappedSongSearchQuery.LyricsSearchProvider;
-        MappedSongSearchQuery = (MappedSongSearchQuery)MappedSongSearchQuery.Clone();
         RefreshLyricsSourceMode();
         GsmtcService.UpdateLyrics();
+
+        await _songSearchMapService.WaitForPendingWritesAsync();
+
+        if (commitVersion != Volatile.Read(ref _mappingCommitVersion))
+        {
+            return;
+        }
+
+        WeakReferenceMessenger.Default.Send(new MappedSongSearchQueryChangedMessage(MappedSongSearchQuery));
+        CompleteSavingLyrics(indicatorVersion);
+    }
+
+    [RelayCommand]
+    private async Task SwitchToSavedOffsetSourceAsync()
+    {
+        if (SavedOffsetProvider == null)
+        {
+            return;
+        }
+
+        await PinLyricsSourceAsync(SavedOffsetProvider.Value);
+    }
+
+    private async Task PinLyricsSourceAsync(LyricsProvider provider, bool notifyLocked = false)
+    {
+        if (MappedSongSearchQuery == null)
+        {
+            return;
+        }
+
+        _suppressAutoSave = true;
+        try
+        {
+            MappedSongSearchQuery.LyricsSearchProvider = provider;
+            MappedSongSearchQuery.IsMarkedAsPureMusic = false;
+        }
+        finally
+        {
+            _suppressAutoSave = false;
+        }
+
+        await SaveAsync();
+
+        if (notifyLocked)
+        {
+            _globalToastProvider.Show(
+                "LyricsOffsetToastTitle",
+                _localizationService.GetLocalizedString("LyricsOffsetToastSourceLocked"),
+                MessageSeverity.Success,
+                TimeSpan.FromSeconds(2));
+        }
     }
 
     [RelayCommand]
@@ -562,6 +844,8 @@ public partial class LyricsSearchControlViewModel : ObservableRecipient, ISingle
             return;
         }
 
+        Interlocked.Increment(ref _mappingCommitVersion);
+        CancelSavingIndicator();
         await _songSearchMapService.DeleteMappingAsync(MappedSongSearchQuery);
         await InitMappedSongSearchQueryAsync();
         SelectedLyricsSearchResult = null;

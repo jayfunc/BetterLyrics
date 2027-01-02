@@ -325,7 +325,9 @@ public class Program
             .AddSingleton<IPlayHistoryService, PlayHistoryService>()
             .AddSingleton<IFileSystemService, FileSystemService>()
             .AddSingleton<ISongSearchMapService, SongSearchMapService>()
+            .AddSingleton<IDeferredPersistenceService>(sp => sp.GetRequiredService<ISongSearchMapService>())
             .AddSingleton<ILyricsOffsetService, LyricsOffsetService>()
+            .AddSingleton<IDeferredPersistenceService>(sp => sp.GetRequiredService<ILyricsOffsetService>())
             .AddSingleton<IPlaybackStateService, PlaybackStateService>()
 
             // 日志
@@ -337,6 +339,7 @@ public class Program
 
             // Services
             .AddSingleton<ISettingsService, SettingsService>()
+            .AddSingleton<IDeferredPersistenceService>(sp => sp.GetRequiredService<ISettingsService>())
             .AddSingleton<ISmtcService, SmtcService>()
             .AddSingleton<IGsmtcService, GsmtcService>()
             .AddSingleton<IBuiltInGsmtcService, BuiltInGsmtcService>()
@@ -432,6 +435,20 @@ public class Program
     {
         var serviceProvider = _serviceProvider;
         _serviceProvider = null;
+
+        try
+        {
+            if (serviceProvider != null)
+            {
+                foreach (var persistenceService in serviceProvider.GetServices<IDeferredPersistenceService>())
+                {
+                    persistenceService.Flush();
+                }
+            }
+        }
+        catch
+        {
+        }
 
         serviceProvider?.Dispose();
         AppLogging.Shutdown();

@@ -7,6 +7,7 @@ using BetterLyrics.Core.Helpers.Widget;
 using BetterLyrics.Core.Interfaces.Providers;
 using BetterLyrics.Core.Interfaces.Services;
 using BetterLyrics.Core.Interfaces.ViewModels;
+using BetterLyrics.Core.Messages.AppSettings;
 using BetterLyrics.Core.Messages.SettingsNavigation;
 using BetterLyrics.Core.Models;
 using BetterLyrics.Core.Models.Settings;
@@ -23,7 +24,8 @@ namespace BetterLyrics.Core.ViewModels;
 /// Singleton ViewModel
 /// </summary>
 public partial class SettingsPageViewModel : ObservableRecipient, ISingletonViewModel,
-    IRecipient<SettingsSectionChangedMessage>
+    IRecipient<SettingsSectionChangedMessage>,
+    IRecipient<SettingsSaveStatusChangedMessage>
 {
     private readonly ILocalizationService _localizationService;
     private readonly IGlobalToastProvider _globalToastProvider;
@@ -54,6 +56,10 @@ public partial class SettingsPageViewModel : ObservableRecipient, ISingletonView
 
     [ObservableProperty] public partial bool IsSearching { get; set; }
 
+    [ObservableProperty] public partial bool IsSavingSettings { get; set; }
+
+    [ObservableProperty] public partial bool ShowSavedSettingsIndicator { get; set; }
+
     public SettingsPageViewModel(
         ILocalizationService localizationService,
         IGlobalToastProvider globalToastProvider,
@@ -64,6 +70,7 @@ public partial class SettingsPageViewModel : ObservableRecipient, ISingletonView
         _globalToastProvider = globalToastProvider;
         _settingsService = settingsService;
         _logger = logger;
+
 
         NavItems.Add(new SettingsNavMenuItem
         {
@@ -453,6 +460,12 @@ public partial class SettingsPageViewModel : ObservableRecipient, ISingletonView
                 _globalToastProvider.Show("CopyToClipboardFailed", ex.Message, MessageSeverity.Error);
             }
         }
+    }
+
+    public void Receive(SettingsSaveStatusChangedMessage message)
+    {
+        IsSavingSettings = message.IsSaving;
+        ShowSavedSettingsIndicator = message.ShowSaved;
     }
 
     public void Receive(SettingsSectionChangedMessage message)

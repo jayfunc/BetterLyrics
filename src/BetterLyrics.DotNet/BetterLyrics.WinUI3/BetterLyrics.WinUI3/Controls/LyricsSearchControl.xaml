@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+﻿<?xml version="1.0" encoding="utf-8" ?>
 
 <local:BaseUserControl
     x:Class="BetterLyrics.WinUI3.Controls.LyricsSearchControl"
@@ -31,32 +31,103 @@
             </Grid.ColumnDefinitions>
             <!--  映射  -->
             <Grid Grid.Column="0">
-                <ScrollViewer Padding="0,0,10,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <StackPanel
+                    Grid.Row="0"
+                    Margin="0,0,10,6"
+                    Spacing="{StaticResource SettingsCardSpacing}">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <TextBlock
+                            x:Uid="LyricsSearchControlSongInfoMapping"
+                            Margin="0,-2,0,0"
+                            VerticalAlignment="Center"
+                            Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <Button
+                            Command="{x:Bind ViewModel.CopySearchLinkCommand}"
+                            Content="{icx:SymbolIcon Symbol=Link,
+                                                     FontSize=14}"
+                            Style="{ThemeResource GhostButtonStyle}">
+                            <ToolTipService.ToolTip>
+                                <ToolTip x:Uid="LyricsSearchControlCopySearchLink" />
+                            </ToolTipService.ToolTip>
+                        </Button>
+                        <Button Style="{ThemeResource GhostButtonStyle}">
+                            <Button.Content>
+                                <ic:SymbolIcon FontSize="14" Symbol="Info" />
+                            </Button.Content>
+                            <ToolTipService.ToolTip>
+                                <ToolTip>
+                                    <StackPanel Orientation="Horizontal" Spacing="4">
+                                        <TextBlock x:Uid="LyricsSearchControlPlaybackInfoHeader" />
+                                        <TextBlock Text="/" />
+                                        <TextBlock x:Uid="LyricsSearchControlActiveLyricsSummary" />
+                                    </StackPanel>
+                                </ToolTip>
+                            </ToolTipService.ToolTip>
+                            <Button.Flyout>
+                                <Flyout Placement="BottomEdgeAlignedLeft" ShouldConstrainToRootBounds="False">
+                                    <Flyout.FlyoutPresenterStyle>
+                                        <Style TargetType="FlyoutPresenter">
+                                            <Setter Property="Padding" Value="16" />
+                                            <Setter Property="CornerRadius" Value="8" />
+                                        </Style>
+                                    </Flyout.FlyoutPresenterStyle>
+                                    <ScrollViewer
+                                        MaxHeight="560"
+                                        HorizontalScrollBarVisibility="Disabled"
+                                        VerticalScrollBarVisibility="Auto">
+                                        <StackPanel Width="380" Spacing="6">
+                                            <TextBlock x:Uid="LyricsSearchControlPlaybackInfoHeader" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                                            <Grid Padding="12" Style="{StaticResource CardGridStyle}">
+                                                <StackPanel Spacing="6">
+                                                    <local:PropertyRow x:Uid="SettingsPagePlaybackSource" behaviors:AppProperties.Aumid="{x:Bind ViewModel.GsmtcService.CurrentMediaSourceProviderInfo.Provider, FallbackValue=N/A, TargetNullValue=N/A, Mode=OneWay}" />
+                                                    <local:PropertyRow x:Uid="SettingsPagePlaybackSourceID" Value="{x:Bind ViewModel.GsmtcService.CurrentMediaSourceProviderInfo.Provider, FallbackValue=N/A, TargetNullValue=N/A, Mode=OneWay}" />
+                                                </StackPanel>
+                                            </Grid>
+                                            <TextBlock
+                                                x:Uid="LyricsSearchControlActiveLyricsSummary"
+                                                Margin="0,8,0,0"
+                                                Style="{StaticResource BodyStrongTextBlockStyle}" />
+                                            <Grid Padding="12" Style="{StaticResource CardGridStyle}">
+                                                <StackPanel Spacing="6">
+                                                    <local:PropertyRow x:Uid="SettingsPageSongTitle" Value="{x:Bind ViewModel.GsmtcService.CurrentLyricsSearchResult.Title, TargetNullValue=N/A, FallbackValue=N/A, Mode=OneWay}" />
+                                                    <local:PropertyRow x:Uid="SettingsPageArtist" Value="{x:Bind ViewModel.GsmtcService.CurrentLyricsSearchResult.Artist, TargetNullValue=N/A, FallbackValue=N/A, Mode=OneWay}" />
+                                                    <local:PropertyRow x:Uid="SettingsPageAlbum" Value="{x:Bind ViewModel.GsmtcService.CurrentLyricsSearchResult.Album, TargetNullValue=N/A, FallbackValue=N/A, Mode=OneWay}" />
+                                                    <local:PropertyRow x:Uid="LyricsSearchControlDuration" Value="{x:Bind ViewModel.GsmtcService.CurrentLyricsSearchResult.Duration, Converter={StaticResource SecondsToFormattedTimeConverter}, TargetNullValue=N/A, FallbackValue=N/A, Mode=OneWay}" />
+                                                    <local:PropertyRow x:Uid="LyricsPageLanguageCode" Value="{x:Bind ViewModel.GsmtcService.CurrentLyricsData.LanguageTag, TargetNullValue=N/A, FallbackValue=N/A, Mode=OneWay, Converter={StaticResource LanguageTagToDisplayedNameConverter}}" />
+                                                    <local:PropertyRow
+                                                        x:Uid="LyricsPageLyricsProviderPrefix"
+                                                        Link="{x:Bind ViewModel.GsmtcService.CurrentLyricsSearchResult.Reference, Mode=OneWay, Converter={StaticResource UriStringToDecodedAbsoluteUri}}"
+                                                        ToolTipService.ToolTip="{x:Bind ViewModel.GsmtcService.CurrentLyricsSearchResult.Reference, TargetNullValue=N/A, Mode=OneWay, Converter={StaticResource UriStringToDecodedAbsoluteUri}}"
+                                                        Value="{x:Bind ViewModel.GsmtcService.CurrentLyricsSearchResult.ProviderIfFound, TargetNullValue=N/A, FallbackValue=N/A, Mode=OneWay, Converter={StaticResource LyricsProviderToDisplayNameConverter}}" />
+                                                    <local:PropertyRow x:Uid="LyricsPageTransliterationProviderPrefix" Value="{x:Bind ViewModel.GsmtcService.CurrentLyricsSearchResult.TransliterationProvider, TargetNullValue=N/A, FallbackValue=N/A, Mode=OneWay, Converter={StaticResource LyricsProviderToDisplayNameConverter}}" />
+                                                    <local:PropertyRow x:Uid="LyricsPageTranslationProviderPrefix" Value="{x:Bind ViewModel.GsmtcService.CurrentLyricsSearchResult.TranslationProvider, TargetNullValue=N/A, FallbackValue=N/A, Mode=OneWay, Converter={StaticResource LyricsProviderToDisplayNameConverter}}" />
+                                                    <local:PropertyRow
+                                                        x:Uid="LyricsPageMatchPercentage"
+                                                        Unit="%"
+                                                        Value="{x:Bind ViewModel.GsmtcService.CurrentLyricsSearchResult.MatchPercentage, TargetNullValue=-, FallbackValue=-, Mode=OneWay}" />
+                                                </StackPanel>
+                                            </Grid>
+                                        </StackPanel>
+                                    </ScrollViewer>
+                                </Flyout>
+                            </Button.Flyout>
+                        </Button>
+                    </StackPanel>
+
+                    <TextBlock
+                        x:Uid="LyricsSearchControlMappingHint"
+                        Margin="0,-2,0,0"
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                        Style="{StaticResource CaptionTextBlockStyle}"
+                        TextWrapping="Wrap" />
+                </StackPanel>
+                <ScrollViewer Grid.Row="1" Padding="0,0,10,0">
                     <StackPanel Spacing="{StaticResource SettingsCardSpacing}">
 
-                        <StackPanel Orientation="Horizontal" Spacing="6">
-                            <TextBlock
-                                x:Uid="LyricsSearchControlSongInfoMapping"
-                                Margin="0,-2,0,0"
-                                VerticalAlignment="Center"
-                                Style="{StaticResource BodyStrongTextBlockStyle}" />
-                            <Button
-                                Command="{x:Bind ViewModel.CopySearchLinkCommand}"
-                                Content="{icx:SymbolIcon Symbol=Link,
-                                                         FontSize=14}"
-                                Style="{ThemeResource GhostButtonStyle}">
-                                <ToolTipService.ToolTip>
-                                    <ToolTip x:Uid="LyricsSearchControlCopySearchLink" />
-                                </ToolTipService.ToolTip>
-                            </Button>
-                        </StackPanel>
-
-                        <TextBlock
-                            x:Uid="LyricsSearchControlMappingHint"
-                            Margin="0,-2,0,4"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                            Style="{StaticResource CaptionTextBlockStyle}"
-                            TextWrapping="Wrap" />
 
                         <Grid Padding="16" Style="{StaticResource CardGridStyle}">
                             <StackPanel Spacing="6">
@@ -76,7 +147,7 @@
                                     <TextBox
                                         x:Name="MappedTitleTextBox"
                                         Grid.Column="1"
-                                        Text="{x:Bind ViewModel.MappedSongSearchQuery.MappedTitle, Mode=TwoWay}"
+                                        Text="{x:Bind ViewModel.MappedSongSearchQuery.MappedTitle, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                         TextWrapping="Wrap" />
                                     <Button
                                         Grid.Column="2"
@@ -114,7 +185,7 @@
                                     <TextBox
                                         x:Name="MappedArtistTextBox"
                                         Grid.Column="1"
-                                        Text="{x:Bind ViewModel.MappedSongSearchQuery.MappedArtist, Mode=TwoWay}"
+                                        Text="{x:Bind ViewModel.MappedSongSearchQuery.MappedArtist, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                         TextWrapping="Wrap" />
                                     <Button
                                         Grid.Column="2"
@@ -153,7 +224,7 @@
                                     <TextBox
                                         x:Name="MappedAlbumTextBox"
                                         Grid.Column="1"
-                                        Text="{x:Bind ViewModel.MappedSongSearchQuery.MappedAlbum, Mode=TwoWay}"
+                                        Text="{x:Bind ViewModel.MappedSongSearchQuery.MappedAlbum, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                         TextWrapping="Wrap" />
                                     <Button
                                         Grid.Column="2"
@@ -173,20 +244,39 @@
                             </StackPanel>
                         </Grid>
 
-                        <Grid Padding="16" Style="{StaticResource CardGridStyle}">
-                            <local:PropertyRow x:Uid="LyricsSearchControlDuration" Value="{x:Bind ViewModel.GsmtcService.CurrentSongInfo.Duration, Converter={StaticResource SecondsToFormattedTimeConverter}, TargetNullValue=N/A, Mode=OneWay}" />
+                        <Grid Padding="16,10" Style="{StaticResource CardGridStyle}">
+                            <Grid ColumnSpacing="16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <local:PropertyRow
+                                    x:Uid="LyricsSearchControlDuration"
+                                    Grid.Column="0"
+                                    VerticalAlignment="Center"
+                                    Value="{x:Bind ViewModel.GsmtcService.CurrentSongInfo.Duration, Converter={StaticResource SecondsToFormattedTimeConverter}, TargetNullValue=N/A, Mode=OneWay}" />
+                                <CheckBox
+                                    x:Uid="LyricsSearchControlMarkAsPureMusic"
+                                    Grid.Column="1"
+                                    MinWidth="0"
+                                    VerticalAlignment="Center"
+                                    IsChecked="{x:Bind ViewModel.MappedSongSearchQuery.IsMarkedAsPureMusic, Mode=TwoWay}" />
+                            </Grid>
                         </Grid>
 
-                        <controls:SettingsCard x:Uid="LyricsSearchControlMarkAsPureMusic">
-                            <CheckBox MinWidth="20" IsChecked="{x:Bind ViewModel.MappedSongSearchQuery.IsMarkedAsPureMusic, Mode=TwoWay}" />
-                        </controls:SettingsCard>
 
-                        <Button
+                        <SplitButton
                             x:Uid="LyricsSearchControlSearch"
                             HorizontalAlignment="Stretch"
                             Command="{x:Bind ViewModel.SearchCommand}"
-                            Style="{ThemeResource AccentButtonStyle}"
-                            Visibility="{x:Bind ViewModel.IsSearching, Mode=OneWay, Converter={StaticResource BoolNegationToVisibilityConverter}}" />
+                            Style="{ThemeResource AccentSplitButtonStyle}"
+                            Visibility="{x:Bind ViewModel.IsSearching, Mode=OneWay, Converter={StaticResource BoolNegationToVisibilityConverter}}">
+                            <SplitButton.Flyout>
+                                <MenuFlyout>
+                                    <ToggleMenuFlyoutItem x:Uid="LyricsSearchControlIgnoreCacheMenuItem" IsChecked="{x:Bind ViewModel.AppSettings.GeneralSettings.IgnoreCacheWhenSearching, Mode=TwoWay}" />
+                                </MenuFlyout>
+                            </SplitButton.Flyout>
+                        </SplitButton>
 
                         <Button
                             x:Uid="LyricsSearchControlStopSearch"
@@ -194,51 +284,43 @@
                             Command="{x:Bind ViewModel.StopSearchCommand}"
                             Visibility="{x:Bind ViewModel.IsSearching, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
 
-                        <controls:SettingsCard x:Uid="LyricsSearchControlIgnoreCache">
-                            <ToggleSwitch IsOn="{x:Bind ViewModel.AppSettings.GeneralSettings.IgnoreCacheWhenSearching, Mode=TwoWay}" />
-                        </controls:SettingsCard>
-
-                        <TextBlock x:Uid="LyricsSearchControlPlaybackInfoHeader" Style="{StaticResource SettingsSectionHeaderTextBlockStyle}" />
-
                         <Grid Padding="16" Style="{StaticResource CardGridStyle}">
-                            <StackPanel Spacing="6">
-                                <local:PropertyRow x:Uid="SettingsPagePlaybackSource" behaviors:AppProperties.Aumid="{x:Bind ViewModel.GsmtcService.CurrentMediaSourceProviderInfo.Provider, FallbackValue=N/A, TargetNullValue=N/A, Mode=OneWay}" />
-                                <local:PropertyRow x:Uid="SettingsPagePlaybackSourceID" Value="{x:Bind ViewModel.GsmtcService.CurrentMediaSourceProviderInfo.Provider, FallbackValue=N/A, TargetNullValue=N/A, Mode=OneWay}" />
+                            <StackPanel Spacing="8">
+                                <StackPanel Spacing="2">
+                                    <TextBlock x:Uid="LyricsSearchControlOffsetTitle" VerticalAlignment="Center" />
+                                    <TextBlock
+                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                        Style="{StaticResource CaptionTextBlockStyle}"
+                                        Text="{x:Bind local:LyricsSearchControl.FormatOffsetDescription(ViewModel.OffsetDescription, ViewModel.CurrentLyricsProvider), Mode=OneWay}"
+                                        TextWrapping="Wrap" />
+                                </StackPanel>
+
+                                <local:ExtendedSlider
+                                    Default="0"
+                                    Frequency="100"
+                                    Maximum="5000"
+                                    Minimum="-5000"
+                                    Unit="ms"
+                                    Visibility="{x:Bind ViewModel.CanAdjustCurrentSongOffset, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}"
+                                    Value="{x:Bind ViewModel.CurrentSongOffsetMs, Mode=TwoWay}" />
+
+                                <StackPanel Spacing="4" Visibility="{x:Bind ViewModel.ShowSavedOffsetForOtherProvider, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <TextBlock
+                                        x:Uid="LyricsSearchControlOffsetSavedOther"
+                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                        Style="{StaticResource CaptionTextBlockStyle}"
+                                        TextWrapping="Wrap" />
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <local:InfoTag
+                                            VerticalAlignment="Center"
+                                            Text="{x:Bind ViewModel.SavedOffsetProvider, Mode=OneWay, Converter={StaticResource LyricsProviderToDisplayNameConverter}}"
+                                            Theme="Accent" />
+                                        <TextBlock VerticalAlignment="Center" Text="{x:Bind ViewModel.SavedOffsetText, Mode=OneWay}" />
+                                        <Button x:Uid="LyricsSearchControlOffsetSwitchSavedSource" Command="{x:Bind ViewModel.SwitchToSavedOffsetSourceCommand}" />
+                                    </StackPanel>
+                                </StackPanel>
                             </StackPanel>
                         </Grid>
-
-                        <TextBlock x:Uid="LyricsSearchControlActiveLyricsSummary" Style="{StaticResource SettingsSectionHeaderTextBlockStyle}" />
-
-                        <Grid Padding="16" Style="{StaticResource CardGridStyle}">
-                            <StackPanel Spacing="6">
-                                <local:PropertyRow x:Uid="SettingsPageSongTitle" Value="{x:Bind ViewModel.GsmtcService.CurrentLyricsSearchResult.Title, TargetNullValue=N/A, FallbackValue=N/A, Mode=OneWay}" />
-                                <local:PropertyRow x:Uid="SettingsPageArtist" Value="{x:Bind ViewModel.GsmtcService.CurrentLyricsSearchResult.Artist, TargetNullValue=N/A, FallbackValue=N/A, Mode=OneWay}" />
-                                <local:PropertyRow x:Uid="SettingsPageAlbum" Value="{x:Bind ViewModel.GsmtcService.CurrentLyricsSearchResult.Album, TargetNullValue=N/A, FallbackValue=N/A, Mode=OneWay}" />
-                                <local:PropertyRow x:Uid="LyricsSearchControlDuration" Value="{x:Bind ViewModel.GsmtcService.CurrentLyricsSearchResult.Duration, Converter={StaticResource SecondsToFormattedTimeConverter}, TargetNullValue=N/A, FallbackValue=N/A, Mode=OneWay}" />
-                                <local:PropertyRow x:Uid="LyricsPageLanguageCode" Value="{x:Bind ViewModel.GsmtcService.CurrentLyricsData.LanguageTag, TargetNullValue=N/A, FallbackValue=N/A, Mode=OneWay, Converter={StaticResource LanguageTagToDisplayedNameConverter}}" />
-                                <local:PropertyRow
-                                    x:Uid="LyricsPageLyricsProviderPrefix"
-                                    Link="{x:Bind ViewModel.GsmtcService.CurrentLyricsSearchResult.Reference, Mode=OneWay, Converter={StaticResource UriStringToDecodedAbsoluteUri}}"
-                                    ToolTipService.ToolTip="{x:Bind ViewModel.GsmtcService.CurrentLyricsSearchResult.Reference, TargetNullValue=N/A, Mode=OneWay, Converter={StaticResource UriStringToDecodedAbsoluteUri}}"
-                                    Value="{x:Bind ViewModel.GsmtcService.CurrentLyricsSearchResult.ProviderIfFound, TargetNullValue=N/A, FallbackValue=N/A, Mode=OneWay, Converter={StaticResource LyricsProviderToDisplayNameConverter}}" />
-                                <local:PropertyRow x:Uid="LyricsPageTransliterationProviderPrefix" Value="{x:Bind ViewModel.GsmtcService.CurrentLyricsSearchResult.TransliterationProvider, TargetNullValue=N/A, FallbackValue=N/A, Mode=OneWay, Converter={StaticResource LyricsProviderToDisplayNameConverter}}" />
-                                <local:PropertyRow x:Uid="LyricsPageTranslationProviderPrefix" Value="{x:Bind ViewModel.GsmtcService.CurrentLyricsSearchResult.TranslationProvider, TargetNullValue=N/A, FallbackValue=N/A, Mode=OneWay, Converter={StaticResource LyricsProviderToDisplayNameConverter}}" />
-                                <local:PropertyRow
-                                    x:Uid="LyricsPageMatchPercentage"
-                                    Unit="%"
-                                    Value="{x:Bind ViewModel.GsmtcService.CurrentLyricsSearchResult.MatchPercentage, TargetNullValue=-, FallbackValue=-, Mode=OneWay}" />
-                            </StackPanel>
-                        </Grid>
-
-                        <controls:SettingsCard x:Uid="LyricsSearchControlOffset" IsEnabled="{x:Bind ViewModel.CanAdjustCurrentSongOffset, Mode=OneWay}">
-                            <local:ExtendedSlider
-                                Default="0"
-                                Frequency="100"
-                                Maximum="5000"
-                                Minimum="-5000"
-                                Unit="ms"
-                                Value="{x:Bind ViewModel.CurrentSongOffsetMs, Mode=TwoWay}" />
-                        </controls:SettingsCard>
 
                     </StackPanel>
                 </ScrollViewer>
@@ -250,15 +332,8 @@
                     <RowDefinition Height="*" />
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
-                <Grid
-                    Grid.Row="0"
-                    Margin="0,0,10,0"
-                    ColumnSpacing="6">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
-                    <StackPanel Grid.Column="0" Spacing="{StaticResource SettingsCardSpacing}">
+                <Grid Grid.Row="0" Margin="0,0,10,0">
+                    <StackPanel Spacing="{StaticResource SettingsCardSpacing}">
                         <TextBlock x:Uid="LyricsSearchControlSourcesHeader" Style="{StaticResource BodyStrongTextBlockStyle}" />
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <StackPanel
@@ -266,22 +341,22 @@
                                 Spacing="6"
                                 Visibility="{x:Bind ViewModel.IsLyricsSourceManual, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
                                 <TextBlock
-                                    x:Uid="LyricsSearchControlSourceManual"
+                                    x:Uid="LyricsSearchControlCurrentSourcesPrefix"
                                     VerticalAlignment="Center"
                                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                     Style="{StaticResource CaptionTextBlockStyle}" />
                                 <local:InfoTag Text="{x:Bind ViewModel.BoundLyricsProvider, Mode=OneWay, Converter={StaticResource LyricsProviderToDisplayNameConverter}}" Theme="Accent" />
+                                <local:InfoTag x:Uid="LyricsSearchControlSourceManual" />
                             </StackPanel>
                             <StackPanel
                                 Orientation="Horizontal"
                                 Spacing="6"
                                 Visibility="{x:Bind ViewModel.IsLyricsSourceAuto, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
                                 <TextBlock
-                                    x:Uid="LyricsSearchControlSourceAuto"
+                                    x:Uid="LyricsSearchControlCurrentSourcesPrefix"
                                     VerticalAlignment="Center"
                                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                     Style="{StaticResource CaptionTextBlockStyle}" />
-                                <local:InfoTag Text="{x:Bind ViewModel.LyricsSourceAutoStrategyText, Mode=OneWay}" />
                                 <local:InfoTag
                                     Text="{x:Bind ViewModel.CurrentLyricsProvider, Mode=OneWay, Converter={StaticResource LyricsProviderToDisplayNameConverter}}"
                                     Theme="Accent"
@@ -290,28 +365,14 @@
                                         <TextBlock x:Uid="LyricsSearchControlSourcesHeader" />
                                     </ToolTipService.ToolTip>
                                 </local:InfoTag>
+                                <local:InfoTag x:Uid="LyricsSearchControlSourceAuto" />
+                                <local:InfoTag Text="{x:Bind ViewModel.LyricsSourceAutoStrategyText, Mode=OneWay}" />
                             </StackPanel>
                             <local:InfoTag
                                 x:Uid="LyricsSearchControlSourcePureMusic"
                                 Theme="Accent"
                                 Visibility="{x:Bind ViewModel.IsLyricsSourcePureMusic, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
                         </StackPanel>
-                    </StackPanel>
-                    <StackPanel
-                        Grid.Column="1"
-                        VerticalAlignment="Bottom"
-                        Orientation="Horizontal"
-                        Spacing="6">
-                        <TextBlock
-                            x:Uid="LyricsSearchControlRedirectTo"
-                            VerticalAlignment="Center"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                            Style="{StaticResource CaptionTextBlockStyle}" />
-                        <local:InfoTag
-                            Text="{x:Bind ViewModel.SelectedLyricsSearchResult.Provider, Mode=OneWay, Converter={StaticResource LyricsProviderToDisplayNameConverter}}"
-                            Theme="Accent"
-                            Visibility="{x:Bind ViewModel.IsRedirectLyricsProviderSelected, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
-                        <local:InfoTag x:Uid="LyricsSearchControlRedirectPending" Visibility="{x:Bind ViewModel.IsRedirectLyricsProviderSelected, Mode=OneWay, Converter={StaticResource BoolNegationToVisibilityConverter}}" />
                     </StackPanel>
                 </Grid>
                 <ListView
@@ -480,12 +541,16 @@
                         </interactivity:DataTriggerBehavior>
                     </interactivity:Interaction.Behaviors>
                 </local:EmptyStateControl>
-                <controls:SettingsCard
-                    x:Uid="LyricsSearchControlSortByMatch"
+                <Grid
                     Grid.Row="2"
-                    Margin="0,0,10,0">
-                    <CheckBox MinWidth="20" IsChecked="{x:Bind ViewModel.SortByMatchPercentage, Mode=TwoWay}" />
-                </controls:SettingsCard>
+                    Margin="0,0,10,0"
+                    Padding="16,10"
+                    Style="{StaticResource CardGridStyle}">
+                    <CheckBox
+                        x:Uid="LyricsSearchControlSortByMatch"
+                        MinWidth="0"
+                        IsChecked="{x:Bind ViewModel.SortByMatchPercentage, Mode=TwoWay}" />
+                </Grid>
                 <ProgressBar
                     Grid.Row="0"
                     Margin="0,-4,10,0"
@@ -575,10 +640,10 @@
                         Grid.Row="1"
                         Margin="6,6,6,0"
                         ItemContainerStyle="{ThemeResource ListViewStretchedItemContainerStyle}"
-                        ItemsSource="{Binding SelectedItem.LyricsLines, ElementName=TracksComboBox}"
+                        ItemsSource="{x:Bind ViewModel.PreviewLines, Mode=OneWay}"
                         SelectionMode="None">
                         <ListView.ItemTemplate>
-                            <DataTemplate x:DataType="lyrics:LyricsLine">
+                            <DataTemplate x:DataType="lyrics:LyricsPreviewLine">
                                 <Grid Margin="0,6" ColumnSpacing="6">
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="Auto" />
@@ -635,29 +700,30 @@
             </Grid>
         </Grid>
         <!--  操作栏  -->
-        <Grid Grid.Row="1" ColumnSpacing="6">
+        <Grid Grid.Row="1" ColumnSpacing="12">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
+
             <TextBlock
                 x:Uid="LyricsSearchControlHelp"
-                Grid.Column="1"
+                Grid.Column="0"
                 VerticalAlignment="Center"
                 FontSize="12"
                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                 TextWrapping="Wrap" />
+            <local:SaveStatusIndicator
+                Grid.Column="1"
+                VerticalAlignment="Center"
+                IsSaving="{x:Bind ViewModel.IsSavingLyrics, Mode=OneWay}"
+                ShowSaved="{x:Bind ViewModel.ShowSavedIndicator, Mode=OneWay}" />
             <Button
                 x:Uid="LyricsSearchControlReset"
                 Grid.Column="2"
+                VerticalAlignment="Center"
                 Command="{x:Bind ViewModel.ResetCommand}" />
-            <Button
-                x:Uid="LyricsSearchControlSaveChanges"
-                Grid.Column="3"
-                Command="{x:Bind ViewModel.SaveCommand}"
-                Style="{ThemeResource AccentButtonStyle}" />
         </Grid>
     </Grid>
 </local:BaseUserControl>

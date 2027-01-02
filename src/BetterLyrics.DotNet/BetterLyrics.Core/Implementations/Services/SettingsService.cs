@@ -8,8 +8,10 @@ using BetterLyrics.Core.Interfaces.Providers;
 using BetterLyrics.Core.Interfaces.Services;
 using BetterLyrics.Core.Models;
 using BetterLyrics.Core.Models.Domain;
+using BetterLyrics.Core.Messages.AppSettings;
 using BetterLyrics.Core.Models.Settings;
 using BetterLyrics.Core.Serialization;
+using CommunityToolkit.Mvvm.Messaging;
 using Microsoft.Extensions.Logging;
 using System.Collections.Specialized;
 using System.ComponentModel;
@@ -26,9 +28,24 @@ public class SettingsService : ISettingsService
     private readonly ILocalizationService _localizationService;
     private readonly ISystemUIProvider _systemUiProvider;
     private readonly ILogger<SettingsService> _logger;
-    private readonly Debouncer _writeAppSettingsDebouncer = new();
+    private readonly DebouncedPersistenceQueue _writeQueue;
+    private int _saveIndicatorVersion;
+    private bool _isSavingSettings;
+    private bool _showSavedSettingsIndicator;
 
     public AppSettings AppSettings { get; set; }
+
+    private void SetSaveIndicator(bool isSaving, bool showSaved)
+    {
+        if (_isSavingSettings == isSaving && _showSavedSettingsIndicator == showSaved)
+        {
+            return;
+        }
+
+        _isSavingSettings = isSaving;
+        _showSavedSettingsIndicator = showSaved;
+        WeakReferenceMessenger.Default.Send(new SettingsSaveStatusChangedMessage(isSaving, showSaved));
+    }
 
     public SettingsService(
         ILocalizationService localizationService,
@@ -40,6 +57,7 @@ public class SettingsService : ISettingsService
         _appUiThreadProvider = appUiThreadProvider;
         _systemUiProvider = systemUiProvider;
         _logger = logger;
+        _writeQueue = new DebouncedPersistenceQueue(SaveAppSettingsAsync, 250);
 
         AppSettings = ReadAppSettings();
 
@@ -371,21 +389,123 @@ public class SettingsService : ISettingsService
 
     private void WriteAppSettings()
     {
-        _ = _writeAppSettingsDebouncer.RunAsync(() =>
+        var version = Interlocked.Increment(ref _saveIndicatorVersion);
+
+        ExecuteOnUIThread(() =>
         {
-            _appUiThreadProvider.Execute(() =>
+            if (version != Volatile.Read(ref _saveIndicatorVersion))
+            {
+                return;
+            }
+
+            SetSaveIndicator(true, false);
+        });
+
+        var pendingWrite = _writeQueue.Schedule();
+        _ = CompleteSavingWhenPersistedAsync(version, pendingWrite);
+    }
+
+    private async Task CompleteSavingWhenPersistedAsync(int version, Task pendingWrite)
+    {
+        try
+        {
+            await pendingWrite;
+        }
+        catch
+        {
+        }
+
+        if (version != Volatile.Read(ref _saveIndicatorVersion))
+        {
+            return;
+        }
+
+        ExecuteOnUIThread(() =>
+        {
+            if (version != Volatile.Read(ref _saveIndicatorVersion))
+            {
+                return;
+            }
+
+            SetSaveIndicator(false, true);
+        });
+
+        _ = HideSavedSettingsIndicatorAsync(version);
+    }
+
+    private Task SaveAppSettingsAsync()
+    {
+        var tcs = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+
+        ExecuteOnUIThread(() =>
+        {
+            try
             {
                 SaveAppSettings();
-            });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogWarning(ex, "Failed to save settings to {SettingsPath}.", PathHelper.SettingsFilePath);
+            }
+            finally
+            {
+                tcs.TrySetResult();
+            }
+        });
+
+        return tcs.Task;
+    }
+
+    private async Task HideSavedSettingsIndicatorAsync(int version)
+    {
+        await Task.Delay(2000);
+
+        ExecuteOnUIThread(() =>
+        {
+            if (version == Volatile.Read(ref _saveIndicatorVersion))
+            {
+                SetSaveIndicator(false, false);
+            }
         });
     }
 
-    public void TryWriteImmediately()
+    public Task WaitForPendingWritesAsync()
     {
-        _appUiThreadProvider.Execute(() =>
+        return _writeQueue.WaitForPendingAsync();
+    }
+
+    public void Flush()
+    {
+        var version = Interlocked.Increment(ref _saveIndicatorVersion);
+
+        ExecuteOnUIThread(() =>
         {
-            SaveAppSettings();
+            try
+            {
+                SaveAppSettings();
+            }
+            catch (Exception ex)
+            {
+                _logger.LogWarning(ex, "Failed to save settings to {SettingsPath}.", PathHelper.SettingsFilePath);
+            }
+
+            if (version == Volatile.Read(ref _saveIndicatorVersion))
+            {
+                SetSaveIndicator(false, false);
+            }
         });
+    }
+
+    private void ExecuteOnUIThread(Action action)
+    {
+        try
+        {
+            _appUiThreadProvider.Execute(action);
+        }
+        catch (InvalidOperationException)
+        {
+            action();
+        }
     }
 
     private void SaveAppSettings()

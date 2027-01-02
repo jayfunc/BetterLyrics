@@ -375,14 +375,16 @@
   <data name="LyricsSearchControlConvertToKanji.Text" xml:space="preserve"><value>Ausgewählte Romaji in Kanji umwandeln</value></data>
   <data name="LyricsSearchControlCopySearchLink.Content" xml:space="preserve"><value>Suchlink kopieren</value></data>
   <data name="LyricsSearchControlDuration.Header" xml:space="preserve"><value>Dauer</value></data>
-  <data name="LyricsSearchControlHelp.Text" xml:space="preserve"><value>* Nach dem Speichern werden die zugeordneten Titelinformationen, die ausgewählte Songtextquelle und die Instrumental-Markierung auf den aktuellen Titel angewendet und der Songtext neu geladen; Änderungen am Textoffset werden automatisch gespeichert. Zurücksetzen entfernt die gespeicherte Zuordnung und stellt die automatische Songtextsuche wieder her.</value></data>
+  <data name="LyricsSearchControlHelp.Text" xml:space="preserve"><value>* Änderungen werden automatisch gespeichert und auf den aktuellen Titel angewendet. „Automatik wiederherstellen“ löscht die gespeicherten Einstellungen und kehrt zur automatischen Songtext-Zuordnung zurück.</value></data>
+  <data name="SaveStatusSaving.Text" xml:space="preserve"><value>Wird gespeichert…</value></data>
+  <data name="SaveStatusSaved.Text" xml:space="preserve"><value>Gespeichert</value></data>
+    <data name="LyricsSearchControlIgnoreCacheMenuItem.Text" xml:space="preserve"><value>Cache bei der Suche ignorieren</value></data>
   <data name="LyricsSearchControlIgnoreCache.Header" xml:space="preserve"><value>Cache bei der Suche ignorieren</value></data>
   <data name="LyricsSearchControlMappedAs.Text" xml:space="preserve"><value>Zugeordnet als</value></data>
-  <data name="LyricsSearchControlMarkAsPureMusic.Header" xml:space="preserve"><value>Als Instrumental markieren</value></data>
+  <data name="LyricsSearchControlMarkAsPureMusic.Content" xml:space="preserve"><value>Als Instrumental markieren</value></data>
   <data name="LyricsSearchControlNotFound.Text" xml:space="preserve"><value>Nicht gefunden</value></data>
-  <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>Zuordnung zurücksetzen</value></data>
+  <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>Automatik wiederherstellen</value></data>
   <data name="LyricsSearchControlResetField.Text" xml:space="preserve"><value>Auf Original zurücksetzen</value></data>
-  <data name="LyricsSearchControlSaveChanges.Content" xml:space="preserve"><value>Speichern und anwenden</value></data>
   <data name="LyricsSearchControlSearch.Content" xml:space="preserve"><value>Songtext suchen</value></data>
   <data name="LyricsSearchControlSongInfoMapping.Text" xml:space="preserve"><value>Titelinfo-Zuordnung</value></data>
   <data name="LyricsSearchControlTitle.Header" xml:space="preserve"><value>Titel</value></data>
@@ -1372,20 +1374,25 @@
   <data name="LyricsOffsetToastDelay" xml:space="preserve"><value>Liedtext später: {0} ms</value></data>
   <data name="LyricsOffsetToastReset" xml:space="preserve"><value>Textoffset auf 0 zurückgesetzt</value></data>
   <data name="LyricsOffsetToastUnavailable" xml:space="preserve"><value>Spiele zuerst einen Titel mit synchronisiertem Text ab.</value></data>
+  <data name="LyricsOffsetToastSourceLocked" xml:space="preserve"><value>Die aktuelle Songtextquelle wurde für diesen Titel festgelegt; der Versatz bleibt wirksam</value></data>
   <data name="LyricsSearchControlSourcesHeader.Text" xml:space="preserve"><value>Songtextquellen</value></data>
   <data name="LyricsSearchControlPreviewHeader.Text" xml:space="preserve"><value>Songtextvorschau</value></data>
   <data name="LyricsSearchControlPreviewEmpty.Text" xml:space="preserve"><value>Noch kein Songtext zur Vorschau verfügbar. Wählen Sie ein Suchergebnis aus, um ihn hier anzuzeigen.</value></data>
   <data name="LyricsSearchControlResultsEmpty.Text" xml:space="preserve"><value>Noch kein Songtext gesucht. Klicken Sie auf „Songtext suchen“, um zu starten.</value></data>
-  <data name="LyricsSearchControlOffset.Header" xml:space="preserve"><value>Songtext-Versatz pro Titel</value></data>
-  <data name="LyricsSearchControlOffset.Description" xml:space="preserve"><value>Folgt der aktuellen Songtextquelle. Positive Werte zeigen den Text früher an, negative Werte später; Änderungen werden automatisch gespeichert. Nur verfügbar, wenn die Songtextquelle festgelegt ist.</value></data>
-  <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>Manuell</value></data>
-  <data name="LyricsSearchControlSourceAuto.Text" xml:space="preserve"><value>Automatisch</value></data>
+  <data name="LyricsSearchControlOffsetTitle.Text" xml:space="preserve"><value>Songtext-Versatz pro Titel</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionManual.Text" xml:space="preserve"><value>Folgt der aktuellen Songtextquelle ({0}). Positive Werte zeigen den Text früher an, negative Werte später.</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionAuto.Text" xml:space="preserve"><value>Positive Werte zeigen den Text früher an, negative Werte später. Bei der ersten Anpassung wird der Titel an den Songtext von {0} gebunden, damit der Versatz auch nach einem späteren Quellenwechsel gilt.</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionPureMusic.Text" xml:space="preserve"><value>Dieser Titel ist als Instrumentalstück markiert. Hebe die Markierung auf, um den Songtext-Versatz anzupassen.</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionNoLyrics.Text" xml:space="preserve"><value>Derzeit gibt es keinen Songtext zum Anpassen. Suche und wende zuerst Songtext an.</value></data>
+  <data name="LyricsSearchControlCurrentSourcesPrefix.Text" xml:space="preserve"><value>Aktuelle Songtextquelle</value></data>
+  <data name="LyricsSearchControlOffsetSavedOther.Text" xml:space="preserve"><value>Für diesen Titel ist unter einer anderen Songtextquelle ein Versatz gespeichert</value></data>
+  <data name="LyricsSearchControlOffsetSwitchSavedSource.Content" xml:space="preserve"><value>Wechseln und festlegen</value></data>
+  <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>Nur diese Quelle</value></data>
+  <data name="LyricsSearchControlSourceAuto.Text" xml:space="preserve"><value>Automatische Zuordnung</value></data>
   <data name="LyricsSearchControlSourcePureMusic.Text" xml:space="preserve"><value>Instrumental</value></data>
-  <data name="LyricsSearchControlSortByMatch.Header" xml:space="preserve"><value>Nach Übereinstimmung sortieren</value></data>
+  <data name="LyricsSearchControlSortByMatch.Content" xml:space="preserve"><value>Nach Übereinstimmung sortieren</value></data>
   <data name="SettingsPageLyricsSaveConfig.Header" xml:space="preserve"><value>Songtext speichern</value></data>
   <data name="LyricsSearchControlSaveLyrics.Text" xml:space="preserve"><value>Songtext speichern</value></data>
-  <data name="LyricsSearchControlRedirectTo.Text" xml:space="preserve"><value>Weiterleiten an</value></data>
-  <data name="LyricsSearchControlRedirectPending.Text" xml:space="preserve"><value>Nicht ausgewählt</value></data>
   <data name="LyricsSearchControlActiveLyricsSummary.Text" xml:space="preserve"><value>Aktiver Songtext</value></data>
   <data name="LyricsSaveToastTitle" xml:space="preserve"><value>Songtext gespeichert</value></data>
   <data name="LyricsSaveToastMessage" xml:space="preserve"><value>Quelle: {0}&#10;Pfad: {1}</value></data>
@@ -1421,8 +1428,6 @@
   <data name="LyricsSearchControlSearchStopped.Text" xml:space="preserve"><value>Suche gestoppt</value></data>
   <data name="LyricsSearchControlMappingHint.Text" xml:space="preserve"><value>Zuordnungen werden nur anhand der Metadaten Titel, Künstler und Album der Musikstücke abgeglichen und sind unabhängig von der Wiedergabequelle.</value></data>
   <data name="LyricsSearchControlPlaybackInfoHeader.Text" xml:space="preserve"><value>Aktuelle Wiedergabe</value></data>
-  <data name="LyricsOffsetToastSourceNotPinned" xml:space="preserve">
-    <value>Lege zuerst eine Songtextquelle im Fenster „Song &amp; Text“ fest</value></data>
   <data name="SettingsPageLyricsOffsetAdvanceHotKey.Description" xml:space="preserve"><value>Passt den Songtext-Versatz für den aktuellen Titel unter seiner festgelegten Songtextquelle an. Gilt nur für den aktuellen Titel und ist unabhängig vom Timeline-Versatz der Wiedergabequelle.</value></data>
   <data name="SettingsPageLyricsOffsetDelayHotKey.Description" xml:space="preserve"><value>Passt den Songtext-Versatz für den aktuellen Titel unter seiner festgelegten Songtextquelle an. Gilt nur für den aktuellen Titel und ist unabhängig vom Timeline-Versatz der Wiedergabequelle.</value></data>
   <data name="MainPagePositionOffsetSlider.Description" xml:space="preserve"><value>Gilt nur für die aktuelle Wiedergabequelle; unabhängig vom Songtext-Versatz pro Titel und dazu addiert.</value></data>

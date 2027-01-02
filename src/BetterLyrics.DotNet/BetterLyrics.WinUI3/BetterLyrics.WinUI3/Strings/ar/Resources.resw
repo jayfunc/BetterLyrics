@@ -375,14 +375,16 @@
   <data name="LyricsSearchControlConvertToKanji.Text" xml:space="preserve"><value>تحويل الروماجي المحدّد إلى كانجي</value></data>
   <data name="LyricsSearchControlCopySearchLink.Content" xml:space="preserve"><value>نسخ رابط البحث</value></data>
   <data name="LyricsSearchControlDuration.Header" xml:space="preserve"><value>المدة</value></data>
-  <data name="LyricsSearchControlHelp.Text" xml:space="preserve"><value>* يؤدي الحفظ إلى تطبيق معلومات الأغنية المربوطة ومصدر الكلمات المحدد وعلامة المقطوعة الموسيقية على الأغنية الحالية وإعادة تحميل الكلمات؛ وتُحفظ تغييرات إزاحة الكلمات تلقائيًا. تؤدي إعادة التعيين إلى حذف الربط المحفوظ واستعادة البحث التلقائي عن الكلمات.</value></data>
+  <data name="LyricsSearchControlHelp.Text" xml:space="preserve"><value>* تُحفظ التغييرات وتُطبّق على الأغنية الحالية تلقائيًا. يؤدي «العودة إلى التحديد التلقائي» إلى حذف الإعدادات المحفوظة والعودة إلى مطابقة الكلمات تلقائيًا.</value></data>
+  <data name="SaveStatusSaving.Text" xml:space="preserve"><value>جارٍ الحفظ…</value></data>
+  <data name="SaveStatusSaved.Text" xml:space="preserve"><value>تم الحفظ</value></data>
+    <data name="LyricsSearchControlIgnoreCacheMenuItem.Text" xml:space="preserve"><value>تجاهل ذاكرة التخزين المؤقت عند البحث</value></data>
   <data name="LyricsSearchControlIgnoreCache.Header" xml:space="preserve"><value>تجاهل ذاكرة التخزين المؤقت عند البحث</value></data>
   <data name="LyricsSearchControlMappedAs.Text" xml:space="preserve"><value>مربوط بوصفه</value></data>
-  <data name="LyricsSearchControlMarkAsPureMusic.Header" xml:space="preserve"><value>الوسم كمقطوعة موسيقية</value></data>
+  <data name="LyricsSearchControlMarkAsPureMusic.Content" xml:space="preserve"><value>الوسم كمقطوعة موسيقية</value></data>
   <data name="LyricsSearchControlNotFound.Text" xml:space="preserve"><value>لم يُعثر عليه</value></data>
-  <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>إعادة تعيين الربط</value></data>
+  <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>العودة إلى التحديد التلقائي</value></data>
   <data name="LyricsSearchControlResetField.Text" xml:space="preserve"><value>إعادة التعيين إلى القيمة الأصلية</value></data>
-  <data name="LyricsSearchControlSaveChanges.Content" xml:space="preserve"><value>حفظ وتطبيق</value></data>
   <data name="LyricsSearchControlSearch.Content" xml:space="preserve"><value>البحث عن الكلمات</value></data>
   <data name="LyricsSearchControlSongInfoMapping.Text" xml:space="preserve"><value>ربط معلومات الأغنية</value></data>
   <data name="LyricsSearchControlTitle.Header" xml:space="preserve"><value>العنوان</value></data>
@@ -1372,20 +1374,25 @@
   <data name="LyricsOffsetToastDelay" xml:space="preserve"><value>تأخير الكلمات: {0} مللي ثانية</value></data>
   <data name="LyricsOffsetToastReset" xml:space="preserve"><value>تمت إعادة إزاحة الكلمات إلى 0</value></data>
   <data name="LyricsOffsetToastUnavailable" xml:space="preserve"><value>شغّل أغنية تحتوي على كلمات متزامنة أولًا.</value></data>
+  <data name="LyricsOffsetToastSourceLocked" xml:space="preserve"><value>تم تثبيت مصدر الكلمات الحالي لهذه الأغنية، وستظل الإزاحة فعالة</value></data>
   <data name="LyricsSearchControlSourcesHeader.Text" xml:space="preserve"><value>مصادر الكلمات</value></data>
   <data name="LyricsSearchControlPreviewHeader.Text" xml:space="preserve"><value>معاينة الكلمات</value></data>
   <data name="LyricsSearchControlPreviewEmpty.Text" xml:space="preserve"><value>لا توجد كلمات للمعاينة بعد. اختر نتيجة بحث لعرضها هنا.</value></data>
   <data name="LyricsSearchControlResultsEmpty.Text" xml:space="preserve"><value>لم يتم البحث عن الكلمات بعد. انقر على «البحث عن الكلمات» للبدء.</value></data>
-  <data name="LyricsSearchControlOffset.Header" xml:space="preserve"><value>إزاحة كلمات الأغنية الخاصة بالأغنية</value></data>
-  <data name="LyricsSearchControlOffset.Description" xml:space="preserve"><value>يتبع مصدر الكلمات الحالي. تُظهر القيم الموجبة الكلمات أبكر، وتؤخرها القيم السالبة؛ وتُحفظ التغييرات تلقائيًا. متاح فقط عند تثبيت مصدر الكلمات.</value></data>
-  <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>يدوي</value></data>
-  <data name="LyricsSearchControlSourceAuto.Text" xml:space="preserve"><value>تلقائي</value></data>
+  <data name="LyricsSearchControlOffsetTitle.Text" xml:space="preserve"><value>إزاحة كلمات الأغنية الخاصة بالأغنية</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionManual.Text" xml:space="preserve"><value>يتبع مصدر الكلمات الحالي ({0}). تُظهر القيم الموجبة الكلمات أبكر، وتؤخرها القيم السالبة.</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionAuto.Text" xml:space="preserve"><value>تُظهر القيم الموجبة الكلمات أبكر، وتؤخرها القيم السالبة. سيحتفظ أول تعديل بكلمات {0} لهذه الأغنية حتى تظل الإزاحة فعالة إذا تبدّل المصدر لاحقًا.</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionPureMusic.Text" xml:space="preserve"><value>هذه الأغنية محددة كمقطوعة موسيقية. ألغِ التحديد لضبط إزاحة الكلمات.</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionNoLyrics.Text" xml:space="preserve"><value>لا توجد كلمات لضبطها حاليًا. ابحث عن كلمات وطبّقها قبل ضبط الإزاحة.</value></data>
+  <data name="LyricsSearchControlCurrentSourcesPrefix.Text" xml:space="preserve"><value>مصدر الكلمات الحالي</value></data>
+  <data name="LyricsSearchControlOffsetSavedOther.Text" xml:space="preserve"><value>توجد إزاحة محفوظة لهذه الأغنية لدى مصدر كلمات آخر</value></data>
+  <data name="LyricsSearchControlOffsetSwitchSavedSource.Content" xml:space="preserve"><value>التبديل والتثبيت</value></data>
+  <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>هذا المصدر فقط</value></data>
+  <data name="LyricsSearchControlSourceAuto.Text" xml:space="preserve"><value>مطابقة تلقائية</value></data>
   <data name="LyricsSearchControlSourcePureMusic.Text" xml:space="preserve"><value>مقطوعة موسيقية</value></data>
-  <data name="LyricsSearchControlSortByMatch.Header" xml:space="preserve"><value>الترتيب حسب المطابقة</value></data>
+  <data name="LyricsSearchControlSortByMatch.Content" xml:space="preserve"><value>الترتيب حسب المطابقة</value></data>
   <data name="SettingsPageLyricsSaveConfig.Header" xml:space="preserve"><value>حفظ الكلمات</value></data>
   <data name="LyricsSearchControlSaveLyrics.Text" xml:space="preserve"><value>حفظ الكلمات</value></data>
-  <data name="LyricsSearchControlRedirectTo.Text" xml:space="preserve"><value>إعادة التوجيه إلى</value></data>
-  <data name="LyricsSearchControlRedirectPending.Text" xml:space="preserve"><value>لم يتم الاختيار</value></data>
   <data name="LyricsSearchControlActiveLyricsSummary.Text" xml:space="preserve"><value>الكلمات النشطة</value></data>
   <data name="LyricsSaveToastTitle" xml:space="preserve"><value>تم حفظ الكلمات</value></data>
   <data name="LyricsSaveToastMessage" xml:space="preserve"><value>المصدر: {0}&#10;المسار: {1}</value></data>
@@ -1421,7 +1428,6 @@
   <data name="LyricsSearchControlSearchStopped.Text" xml:space="preserve"><value>تم إيقاف البحث</value></data>
   <data name="LyricsSearchControlMappingHint.Text" xml:space="preserve"><value>تتم مطابقة الروابط فقط وفق بيانات العنوان والفنان والألبوم الوصفية للأغنية، بغض النظر عن مصدر التشغيل.</value></data>
   <data name="LyricsSearchControlPlaybackInfoHeader.Text" xml:space="preserve"><value>التشغيل الحالي</value></data>
-  <data name="LyricsOffsetToastSourceNotPinned" xml:space="preserve"><value>ثبّت مصدر الكلمات أولًا في نافذة الأغنية والكلمات</value></data>
   <data name="SettingsPageLyricsOffsetAdvanceHotKey.Description" xml:space="preserve"><value>يضبط إزاحة الكلمات للأغنية الحالية وفق مصدر الكلمات المثبت. ينطبق على المقطع الحالي فقط ومستقل عن إزاحة الجدول الزمني لمصدر التشغيل.</value></data>
   <data name="SettingsPageLyricsOffsetDelayHotKey.Description" xml:space="preserve"><value>يضبط إزاحة الكلمات للأغنية الحالية وفق مصدر الكلمات المثبت. ينطبق على المقطع الحالي فقط ومستقل عن إزاحة الجدول الزمني لمصدر التشغيل.</value></data>
   <data name="MainPagePositionOffsetSlider.Description" xml:space="preserve"><value>ينطبق فقط على مصدر التشغيل الحالي؛ مستقل عن إزاحة الكلمات لكل أغنية ويُضاف إليها.</value></data>

@@ -375,14 +375,16 @@
   <data name="LyricsSearchControlConvertToKanji.Text" xml:space="preserve"><value>選択したローマ字を漢字に変換</value></data>
   <data name="LyricsSearchControlCopySearchLink.Content" xml:space="preserve"><value>検索リンクをコピー</value></data>
   <data name="LyricsSearchControlDuration.Header" xml:space="preserve"><value>再生時間</value></data>
-  <data name="LyricsSearchControlHelp.Text" xml:space="preserve"><value>* 保存すると、マッピングした曲情報、選択した歌詞ソース、インストゥルメンタル設定が現在の曲に適用され、歌詞が再読み込みされます。歌詞オフセットの変更は自動的に保存されます。リセットすると保存済みのマッピングが削除され、自動の歌詞取得に戻ります。</value></data>
+  <data name="LyricsSearchControlHelp.Text" xml:space="preserve"><value>* 変更は自動的に保存され、現在の曲に適用されます。「自動取得に戻す」は保存された設定を削除し、自動の歌詞マッチングに戻します。</value></data>
+  <data name="SaveStatusSaving.Text" xml:space="preserve"><value>保存中…</value></data>
+  <data name="SaveStatusSaved.Text" xml:space="preserve"><value>保存しました</value></data>
+    <data name="LyricsSearchControlIgnoreCacheMenuItem.Text" xml:space="preserve"><value>検索時にキャッシュを無視する</value></data>
   <data name="LyricsSearchControlIgnoreCache.Header" xml:space="preserve"><value>検索時にキャッシュを無視する</value></data>
   <data name="LyricsSearchControlMappedAs.Text" xml:space="preserve"><value>マッピング先</value></data>
-  <data name="LyricsSearchControlMarkAsPureMusic.Header" xml:space="preserve"><value>インストゥルメンタルとしてマーク</value></data>
+  <data name="LyricsSearchControlMarkAsPureMusic.Content" xml:space="preserve"><value>インストゥルメンタルとしてマーク</value></data>
   <data name="LyricsSearchControlNotFound.Text" xml:space="preserve"><value>見つかりません</value></data>
-  <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>マッピングをリセット</value></data>
+  <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>自動取得に戻す</value></data>
   <data name="LyricsSearchControlResetField.Text" xml:space="preserve"><value>元の値に戻す</value></data>
-  <data name="LyricsSearchControlSaveChanges.Content" xml:space="preserve"><value>保存して適用</value></data>
   <data name="LyricsSearchControlSearch.Content" xml:space="preserve"><value>歌詞を検索</value></data>
   <data name="LyricsSearchControlSongInfoMapping.Text" xml:space="preserve"><value>曲情報の対応付け</value></data>
   <data name="LyricsSearchControlTitle.Header" xml:space="preserve"><value>タイトル</value></data>
@@ -1372,20 +1374,25 @@
   <data name="LyricsOffsetToastDelay" xml:space="preserve"><value>歌詞を遅らせる：{0} ms</value></data>
   <data name="LyricsOffsetToastReset" xml:space="preserve"><value>歌詞オフセットを 0 にリセットしました</value></data>
   <data name="LyricsOffsetToastUnavailable" xml:space="preserve"><value>同期歌詞のある曲を先に再生してください。</value></data>
+  <data name="LyricsOffsetToastSourceLocked" xml:space="preserve"><value>この曲の歌詞ソースを現在のソースに固定しました。オフセットは引き続き有効です</value></data>
   <data name="LyricsSearchControlSourcesHeader.Text" xml:space="preserve"><value>歌詞ソース</value></data>
   <data name="LyricsSearchControlPreviewHeader.Text" xml:space="preserve"><value>歌詞プレビュー</value></data>
   <data name="LyricsSearchControlPreviewEmpty.Text" xml:space="preserve"><value>プレビューできる歌詞がありません。検索結果を選択すると、ここに表示されます。</value></data>
   <data name="LyricsSearchControlResultsEmpty.Text" xml:space="preserve"><value>まだ歌詞を検索していません。「歌詞を検索」をクリックして開始してください。</value></data>
-  <data name="LyricsSearchControlOffset.Header" xml:space="preserve"><value>曲ごとの歌詞オフセット</value></data>
-  <data name="LyricsSearchControlOffset.Description" xml:space="preserve"><value>現在の歌詞ソースに追従します。正の値は歌詞を早く、負の値は歌詞を遅く表示します。変更は自動的に保存されます。 歌詞ソースを固定している場合のみ調整できます。</value></data>
-  <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>手動指定</value></data>
-  <data name="LyricsSearchControlSourceAuto.Text" xml:space="preserve"><value>自動取得</value></data>
+  <data name="LyricsSearchControlOffsetTitle.Text" xml:space="preserve"><value>曲ごとの歌詞オフセット</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionManual.Text" xml:space="preserve"><value>現在の歌詞ソース（{0}）に追従します。正の値は歌詞を早く、負の値は歌詞を遅く表示します。</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionAuto.Text" xml:space="preserve"><value>正の値は歌詞を早く、負の値は歌詞を遅く表示します。最初の調整時にこの曲の歌詞を {0} に記憶し、後からソースが切り替わってもオフセットが有効なままになります。</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionPureMusic.Text" xml:space="preserve"><value>この曲はインストゥルメンタルとしてマークされています。マークを解除すると歌詞オフセットを調整できます。</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionNoLyrics.Text" xml:space="preserve"><value>調整できる歌詞がありません。歌詞を検索して適用してからオフセットを調整してください。</value></data>
+  <data name="LyricsSearchControlCurrentSourcesPrefix.Text" xml:space="preserve"><value>現在の歌詞ソース</value></data>
+  <data name="LyricsSearchControlOffsetSavedOther.Text" xml:space="preserve"><value>この曲には別の歌詞ソースで保存されたオフセットがあります</value></data>
+  <data name="LyricsSearchControlOffsetSwitchSavedSource.Content" xml:space="preserve"><value>切り替えて固定</value></data>
+  <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>このソースのみ</value></data>
+  <data name="LyricsSearchControlSourceAuto.Text" xml:space="preserve"><value>自動マッチング</value></data>
   <data name="LyricsSearchControlSourcePureMusic.Text" xml:space="preserve"><value>インストゥルメンタル</value></data>
-  <data name="LyricsSearchControlSortByMatch.Header" xml:space="preserve"><value>一致度で並べ替え</value></data>
+  <data name="LyricsSearchControlSortByMatch.Content" xml:space="preserve"><value>一致度で並べ替え</value></data>
   <data name="SettingsPageLyricsSaveConfig.Header" xml:space="preserve"><value>歌詞の保存</value></data>
   <data name="LyricsSearchControlSaveLyrics.Text" xml:space="preserve"><value>歌詞を保存</value></data>
-  <data name="LyricsSearchControlRedirectTo.Text" xml:space="preserve"><value>リダイレクト先</value></data>
-  <data name="LyricsSearchControlRedirectPending.Text" xml:space="preserve"><value>未選択</value></data>
   <data name="LyricsSearchControlActiveLyricsSummary.Text" xml:space="preserve"><value>現在適用中の歌詞</value></data>
   <data name="LyricsSaveToastTitle" xml:space="preserve"><value>歌詞を保存しました</value></data>
   <data name="LyricsSaveToastMessage" xml:space="preserve"><value>ソース：{0}&#10;パス：{1}</value></data>
@@ -1421,7 +1428,6 @@
   <data name="LyricsSearchControlSearchStopped.Text" xml:space="preserve"><value>検索を停止しました</value></data>
   <data name="LyricsSearchControlMappingHint.Text" xml:space="preserve"><value>対応付けは曲のタイトル・アーティスト・アルバムのメタデータだけで照合され、再生ソースとは無関係です。</value></data>
   <data name="LyricsSearchControlPlaybackInfoHeader.Text" xml:space="preserve"><value>現在の再生</value></data>
-  <data name="LyricsOffsetToastSourceNotPinned" xml:space="preserve"><value>先に「曲と歌詞」ウィンドウで歌詞ソースを固定してください</value></data>
   <data name="SettingsPageLyricsOffsetAdvanceHotKey.Description" xml:space="preserve"><value>現在の曲の歌詞オフセットを、固定した歌詞ソースに従って調整します。現在の曲にのみ適用され、再生ソースのタイムラインオフセットとは独立しています。</value></data>
   <data name="SettingsPageLyricsOffsetDelayHotKey.Description" xml:space="preserve"><value>現在の曲の歌詞オフセットを、固定した歌詞ソースに従って調整します。現在の曲にのみ適用され、再生ソースのタイムラインオフセットとは独立しています。</value></data>
   <data name="MainPagePositionOffsetSlider.Description" xml:space="preserve"><value>現在の再生ソースにのみ適用されます。曲ごとの歌詞オフセットとは独立しており、合算されます。</value></data>

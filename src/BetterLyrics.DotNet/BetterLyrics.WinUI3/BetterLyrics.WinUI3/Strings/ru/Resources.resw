@@ -375,14 +375,16 @@
   <data name="LyricsSearchControlConvertToKanji.Text" xml:space="preserve"><value>Преобразовать выбранное ромадзи в кандзи</value></data>
   <data name="LyricsSearchControlCopySearchLink.Content" xml:space="preserve"><value>Копировать ссылку поиска</value></data>
   <data name="LyricsSearchControlDuration.Header" xml:space="preserve"><value>Длительность</value></data>
-  <data name="LyricsSearchControlHelp.Text" xml:space="preserve"><value>* При сохранении к текущей песне применяются сопоставленные сведения, выбранный источник текста и отметка об инструментальной композиции, после чего текст загружается заново; изменения смещения текста сохраняются автоматически. Сброс удаляет сохранённое сопоставление и восстанавливает автоматический поиск текста.</value></data>
+  <data name="LyricsSearchControlHelp.Text" xml:space="preserve"><value>* Изменения автоматически сохраняются и применяются к текущей песне. «Вернуть автоподбор» удаляет сохранённые настройки и возвращает автоматическое сопоставление текста.</value></data>
+  <data name="SaveStatusSaving.Text" xml:space="preserve"><value>Сохранение…</value></data>
+  <data name="SaveStatusSaved.Text" xml:space="preserve"><value>Сохранено</value></data>
+    <data name="LyricsSearchControlIgnoreCacheMenuItem.Text" xml:space="preserve"><value>Игнорировать кэш при поиске</value></data>
   <data name="LyricsSearchControlIgnoreCache.Header" xml:space="preserve"><value>Игнорировать кэш при поиске</value></data>
   <data name="LyricsSearchControlMappedAs.Text" xml:space="preserve"><value>Сопоставлено как</value></data>
-  <data name="LyricsSearchControlMarkAsPureMusic.Header" xml:space="preserve"><value>Отметить как инструментальную композицию</value></data>
+  <data name="LyricsSearchControlMarkAsPureMusic.Content" xml:space="preserve"><value>Отметить как инструментальную композицию</value></data>
   <data name="LyricsSearchControlNotFound.Text" xml:space="preserve"><value>Не найдено</value></data>
-  <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>Сбросить сопоставление</value></data>
+  <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>Вернуть автоподбор</value></data>
   <data name="LyricsSearchControlResetField.Text" xml:space="preserve"><value>Сбросить до исходного значения</value></data>
-  <data name="LyricsSearchControlSaveChanges.Content" xml:space="preserve"><value>Сохранить и применить</value></data>
   <data name="LyricsSearchControlSearch.Content" xml:space="preserve"><value>Найти текст</value></data>
   <data name="LyricsSearchControlSongInfoMapping.Text" xml:space="preserve"><value>Сопоставление сведений о песне</value></data>
   <data name="LyricsSearchControlTitle.Header" xml:space="preserve"><value>Название</value></data>
@@ -1372,20 +1374,25 @@
   <data name="LyricsOffsetToastDelay" xml:space="preserve"><value>Текст позже: {0} мс</value></data>
   <data name="LyricsOffsetToastReset" xml:space="preserve"><value>Смещение текста сброшено на 0</value></data>
   <data name="LyricsOffsetToastUnavailable" xml:space="preserve"><value>Сначала включите трек с синхронизированным текстом.</value></data>
+  <data name="LyricsOffsetToastSourceLocked" xml:space="preserve"><value>Текущий источник текста закреплён для этой песни; смещение продолжит действовать</value></data>
   <data name="LyricsSearchControlSourcesHeader.Text" xml:space="preserve"><value>Источники текста</value></data>
   <data name="LyricsSearchControlPreviewHeader.Text" xml:space="preserve"><value>Предпросмотр текста</value></data>
   <data name="LyricsSearchControlPreviewEmpty.Text" xml:space="preserve"><value>Нет текста для предпросмотра. Выберите результат поиска, чтобы увидеть его здесь.</value></data>
   <data name="LyricsSearchControlResultsEmpty.Text" xml:space="preserve"><value>Текст ещё не искали. Нажмите «Найти текст», чтобы начать поиск.</value></data>
-  <data name="LyricsSearchControlOffset.Header" xml:space="preserve"><value>Смещение текста отдельной песни</value></data>
-  <data name="LyricsSearchControlOffset.Description" xml:space="preserve"><value>Соответствует текущему источнику текста. Положительные значения показывают текст раньше, отрицательные — позже; изменения сохраняются автоматически. Доступно только при закреплённом источнике текста.</value></data>
-  <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>Вручную</value></data>
-  <data name="LyricsSearchControlSourceAuto.Text" xml:space="preserve"><value>Автоматически</value></data>
+  <data name="LyricsSearchControlOffsetTitle.Text" xml:space="preserve"><value>Смещение текста отдельной песни</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionManual.Text" xml:space="preserve"><value>Соответствует текущему источнику текста ({0}). Положительные значения показывают текст раньше, отрицательные — позже.</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionAuto.Text" xml:space="preserve"><value>Положительные значения показывают текст раньше, отрицательные — позже. При первой настройке для этой песни запоминается текст из {0}, чтобы смещение продолжало работать при последующей смене источника.</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionPureMusic.Text" xml:space="preserve"><value>Эта песня помечена как инструментальная. Снимите пометку, чтобы настроить смещение текста.</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionNoLyrics.Text" xml:space="preserve"><value>Сейчас нет текста для настройки. Найдите и примените текст, затем настройте смещение.</value></data>
+  <data name="LyricsSearchControlCurrentSourcesPrefix.Text" xml:space="preserve"><value>Текущий источник текста</value></data>
+  <data name="LyricsSearchControlOffsetSavedOther.Text" xml:space="preserve"><value>Для этой песни сохранено смещение в другом источнике текста</value></data>
+  <data name="LyricsSearchControlOffsetSwitchSavedSource.Content" xml:space="preserve"><value>Переключить и закрепить</value></data>
+  <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>Только этот источник</value></data>
+  <data name="LyricsSearchControlSourceAuto.Text" xml:space="preserve"><value>Автоподбор</value></data>
   <data name="LyricsSearchControlSourcePureMusic.Text" xml:space="preserve"><value>Инструментальная композиция</value></data>
-  <data name="LyricsSearchControlSortByMatch.Header" xml:space="preserve"><value>Сортировать по совпадению</value></data>
+  <data name="LyricsSearchControlSortByMatch.Content" xml:space="preserve"><value>Сортировать по совпадению</value></data>
   <data name="SettingsPageLyricsSaveConfig.Header" xml:space="preserve"><value>Сохранение текста</value></data>
   <data name="LyricsSearchControlSaveLyrics.Text" xml:space="preserve"><value>Сохранить текст</value></data>
-  <data name="LyricsSearchControlRedirectTo.Text" xml:space="preserve"><value>Перенаправить в</value></data>
-  <data name="LyricsSearchControlRedirectPending.Text" xml:space="preserve"><value>Не выбрано</value></data>
   <data name="LyricsSearchControlActiveLyricsSummary.Text" xml:space="preserve"><value>Активный текст</value></data>
   <data name="LyricsSaveToastTitle" xml:space="preserve"><value>Текст сохранён</value></data>
   <data name="LyricsSaveToastMessage" xml:space="preserve"><value>Источник: {0}&#10;Путь: {1}</value></data>
@@ -1421,7 +1428,6 @@
   <data name="LyricsSearchControlSearchStopped.Text" xml:space="preserve"><value>Поиск остановлен</value></data>
   <data name="LyricsSearchControlMappingHint.Text" xml:space="preserve"><value>Сопоставление выполняется только по метаданным названия, исполнителя и альбома песни, независимо от источника воспроизведения.</value></data>
   <data name="LyricsSearchControlPlaybackInfoHeader.Text" xml:space="preserve"><value>Текущее воспроизведение</value></data>
-  <data name="LyricsOffsetToastSourceNotPinned" xml:space="preserve"><value>Сначала закрепите источник текста в окне «Песня и текст»</value></data>
   <data name="SettingsPageLyricsOffsetAdvanceHotKey.Description" xml:space="preserve"><value>Настраивает смещение текста текущей песни для закреплённого источника. Применяется только к текущему треку и не зависит от смещения шкалы времени источника воспроизведения.</value></data>
   <data name="SettingsPageLyricsOffsetDelayHotKey.Description" xml:space="preserve"><value>Настраивает смещение текста текущей песни для закреплённого источника. Применяется только к текущему треку и не зависит от смещения шкалы времени источника воспроизведения.</value></data>
   <data name="MainPagePositionOffsetSlider.Description" xml:space="preserve"><value>Применяется только к текущему источнику воспроизведения; независимо от смещения текста отдельной песни и суммируется с ним.</value></data>

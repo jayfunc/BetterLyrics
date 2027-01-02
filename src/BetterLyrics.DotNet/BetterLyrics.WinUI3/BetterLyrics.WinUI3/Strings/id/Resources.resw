@@ -375,14 +375,16 @@
   <data name="LyricsSearchControlConvertToKanji.Text" xml:space="preserve"><value>Ubah romaji yang dipilih menjadi kanji</value></data>
   <data name="LyricsSearchControlCopySearchLink.Content" xml:space="preserve"><value>Salin tautan pencarian</value></data>
   <data name="LyricsSearchControlDuration.Header" xml:space="preserve"><value>Durasi</value></data>
-  <data name="LyricsSearchControlHelp.Text" xml:space="preserve"><value>* Menyimpan akan menerapkan informasi lagu yang dipetakan, sumber lirik yang dipilih, dan tanda instrumental ke lagu saat ini lalu memuat ulang lirik; perubahan offset lirik disimpan otomatis. Atur ulang menghapus pemetaan tersimpan dan memulihkan pencarian lirik otomatis.</value></data>
+  <data name="LyricsSearchControlHelp.Text" xml:space="preserve"><value>* Perubahan disimpan dan diterapkan otomatis ke lagu saat ini. "Pulihkan otomatis" menghapus pengaturan tersimpan dan kembali ke pencocokan lirik otomatis.</value></data>
+  <data name="SaveStatusSaving.Text" xml:space="preserve"><value>Menyimpan…</value></data>
+  <data name="SaveStatusSaved.Text" xml:space="preserve"><value>Tersimpan</value></data>
+    <data name="LyricsSearchControlIgnoreCacheMenuItem.Text" xml:space="preserve"><value>Abaikan cache saat mencari</value></data>
   <data name="LyricsSearchControlIgnoreCache.Header" xml:space="preserve"><value>Abaikan cache saat mencari</value></data>
   <data name="LyricsSearchControlMappedAs.Text" xml:space="preserve"><value>Dipetakan sebagai</value></data>
-  <data name="LyricsSearchControlMarkAsPureMusic.Header" xml:space="preserve"><value>Tandai sebagai instrumental</value></data>
+  <data name="LyricsSearchControlMarkAsPureMusic.Content" xml:space="preserve"><value>Tandai sebagai instrumental</value></data>
   <data name="LyricsSearchControlNotFound.Text" xml:space="preserve"><value>Tidak ditemukan</value></data>
-  <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>Atur ulang pemetaan</value></data>
+  <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>Pulihkan otomatis</value></data>
   <data name="LyricsSearchControlResetField.Text" xml:space="preserve"><value>Kembalikan ke nilai asli</value></data>
-  <data name="LyricsSearchControlSaveChanges.Content" xml:space="preserve"><value>Simpan &amp; terapkan</value></data>
   <data name="LyricsSearchControlSearch.Content" xml:space="preserve"><value>Cari lirik</value></data>
   <data name="LyricsSearchControlSongInfoMapping.Text" xml:space="preserve"><value>Pemetaan info lagu</value></data>
   <data name="LyricsSearchControlTitle.Header" xml:space="preserve"><value>Judul</value></data>
@@ -1372,20 +1374,25 @@
   <data name="LyricsOffsetToastDelay" xml:space="preserve"><value>Lirik lebih lambat: {0} ms</value></data>
   <data name="LyricsOffsetToastReset" xml:space="preserve"><value>Offset lirik diatur ulang ke 0</value></data>
   <data name="LyricsOffsetToastUnavailable" xml:space="preserve"><value>Putar lagu dengan lirik tersinkron terlebih dahulu.</value></data>
+  <data name="LyricsOffsetToastSourceLocked" xml:space="preserve"><value>Sumber lirik saat ini telah ditetapkan untuk lagu ini; offset akan terus berlaku</value></data>
   <data name="LyricsSearchControlSourcesHeader.Text" xml:space="preserve"><value>Sumber lirik</value></data>
   <data name="LyricsSearchControlPreviewHeader.Text" xml:space="preserve"><value>Pratinjau lirik</value></data>
   <data name="LyricsSearchControlPreviewEmpty.Text" xml:space="preserve"><value>Belum ada lirik untuk dipratinjau. Pilih hasil pencarian untuk melihatnya di sini.</value></data>
   <data name="LyricsSearchControlResultsEmpty.Text" xml:space="preserve"><value>Belum ada pencarian lirik. Klik "Cari lirik" untuk mulai mencari.</value></data>
-  <data name="LyricsSearchControlOffset.Header" xml:space="preserve"><value>Offset lirik per lagu</value></data>
-  <data name="LyricsSearchControlOffset.Description" xml:space="preserve"><value>Mengikuti sumber lirik saat ini. Nilai positif menampilkan lirik lebih awal dan nilai negatif lebih lambat; perubahan disimpan otomatis. Hanya tersedia saat sumber lirik ditetapkan.</value></data>
-  <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>Manual</value></data>
-  <data name="LyricsSearchControlSourceAuto.Text" xml:space="preserve"><value>Otomatis</value></data>
+  <data name="LyricsSearchControlOffsetTitle.Text" xml:space="preserve"><value>Offset lirik per lagu</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionManual.Text" xml:space="preserve"><value>Mengikuti sumber lirik saat ini ({0}). Nilai positif menampilkan lirik lebih awal dan nilai negatif lebih lambat.</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionAuto.Text" xml:space="preserve"><value>Nilai positif menampilkan lirik lebih awal dan nilai negatif lebih lambat. Penyesuaian pertama akan mengingat lirik {0} untuk lagu ini agar offset tetap berlaku jika sumber berganti nanti.</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionPureMusic.Text" xml:space="preserve"><value>Lagu ini ditandai sebagai instrumental. Hapus tanda untuk menyesuaikan offset lirik.</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionNoLyrics.Text" xml:space="preserve"><value>Saat ini tidak ada lirik untuk disesuaikan. Cari dan terapkan lirik sebelum menyesuaikan offset.</value></data>
+  <data name="LyricsSearchControlCurrentSourcesPrefix.Text" xml:space="preserve"><value>Sumber lirik saat ini</value></data>
+  <data name="LyricsSearchControlOffsetSavedOther.Text" xml:space="preserve"><value>Lagu ini memiliki offset tersimpan di sumber lirik lain</value></data>
+  <data name="LyricsSearchControlOffsetSwitchSavedSource.Content" xml:space="preserve"><value>Ganti dan tetapkan</value></data>
+  <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>Hanya sumber ini</value></data>
+  <data name="LyricsSearchControlSourceAuto.Text" xml:space="preserve"><value>Cocok otomatis</value></data>
   <data name="LyricsSearchControlSourcePureMusic.Text" xml:space="preserve"><value>Instrumental</value></data>
-  <data name="LyricsSearchControlSortByMatch.Header" xml:space="preserve"><value>Urutkan berdasarkan kecocokan</value></data>
+  <data name="LyricsSearchControlSortByMatch.Content" xml:space="preserve"><value>Urutkan berdasarkan kecocokan</value></data>
   <data name="SettingsPageLyricsSaveConfig.Header" xml:space="preserve"><value>Penyimpanan lirik</value></data>
   <data name="LyricsSearchControlSaveLyrics.Text" xml:space="preserve"><value>Simpan lirik</value></data>
-  <data name="LyricsSearchControlRedirectTo.Text" xml:space="preserve"><value>Alihkan ke</value></data>
-  <data name="LyricsSearchControlRedirectPending.Text" xml:space="preserve"><value>Belum dipilih</value></data>
   <data name="LyricsSearchControlActiveLyricsSummary.Text" xml:space="preserve"><value>Lirik aktif</value></data>
   <data name="LyricsSaveToastTitle" xml:space="preserve"><value>Lirik disimpan</value></data>
   <data name="LyricsSaveToastMessage" xml:space="preserve"><value>Sumber: {0}&#10;Jalur: {1}</value></data>
@@ -1421,8 +1428,6 @@
   <data name="LyricsSearchControlSearchStopped.Text" xml:space="preserve"><value>Pencarian dihentikan</value></data>
   <data name="LyricsSearchControlMappingHint.Text" xml:space="preserve"><value>Pemetaan hanya mencocokkan metadata judul, artis, dan album lagu, tidak bergantung pada sumber pemutaran.</value></data>
   <data name="LyricsSearchControlPlaybackInfoHeader.Text" xml:space="preserve"><value>Pemutaran saat ini</value></data>
-  <data name="LyricsOffsetToastSourceNotPinned" xml:space="preserve">
-    <value>Tetapkan sumber lirik terlebih dahulu di jendela Lagu &amp; Lirik</value></data>
   <data name="SettingsPageLyricsOffsetAdvanceHotKey.Description" xml:space="preserve"><value>Menyesuaikan offset lirik untuk lagu saat ini berdasarkan sumber lirik tetapkan. Hanya berlaku untuk lagu saat ini dan tidak bergantung pada offset garis waktu sumber pemutaran.</value></data>
   <data name="SettingsPageLyricsOffsetDelayHotKey.Description" xml:space="preserve"><value>Menyesuaikan offset lirik untuk lagu saat ini berdasarkan sumber lirik tetapkan. Hanya berlaku untuk lagu saat ini dan tidak bergantung pada offset garis waktu sumber pemutaran.</value></data>
   <data name="MainPagePositionOffsetSlider.Description" xml:space="preserve"><value>Hanya berlaku untuk sumber pemutaran saat ini; tidak bergantung pada dan ditambahkan ke offset lirik per lagu.</value></data>

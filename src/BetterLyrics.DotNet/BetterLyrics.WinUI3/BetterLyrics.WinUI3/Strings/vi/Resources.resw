@@ -375,14 +375,16 @@
   <data name="LyricsSearchControlConvertToKanji.Text" xml:space="preserve"><value>Chuyển romaji đã chọn sang kanji</value></data>
   <data name="LyricsSearchControlCopySearchLink.Content" xml:space="preserve"><value>Sao chép liên kết tìm kiếm</value></data>
   <data name="LyricsSearchControlDuration.Header" xml:space="preserve"><value>Thời lượng</value></data>
-  <data name="LyricsSearchControlHelp.Text" xml:space="preserve"><value>* Khi lưu, thông tin bài hát đã ánh xạ, nguồn lời đã chọn và dấu nhạc không lời sẽ được áp dụng cho bài hát hiện tại và lời bài hát được tải lại; thay đổi độ lệch lời được tự động lưu. Đặt lại sẽ xóa ánh xạ đã lưu và khôi phục tìm kiếm lời tự động.</value></data>
+  <data name="LyricsSearchControlHelp.Text" xml:space="preserve"><value>* Thay đổi được tự động lưu và áp dụng cho bài hát hiện tại. «Khôi phục tự động» xóa các thiết lập đã lưu và quay lại khớp lời bài hát tự động.</value></data>
+  <data name="SaveStatusSaving.Text" xml:space="preserve"><value>Đang lưu…</value></data>
+  <data name="SaveStatusSaved.Text" xml:space="preserve"><value>Đã lưu</value></data>
+    <data name="LyricsSearchControlIgnoreCacheMenuItem.Text" xml:space="preserve"><value>Bỏ qua bộ nhớ đệm khi tìm kiếm</value></data>
   <data name="LyricsSearchControlIgnoreCache.Header" xml:space="preserve"><value>Bỏ qua bộ nhớ đệm khi tìm kiếm</value></data>
   <data name="LyricsSearchControlMappedAs.Text" xml:space="preserve"><value>Được ánh xạ thành</value></data>
-  <data name="LyricsSearchControlMarkAsPureMusic.Header" xml:space="preserve"><value>Đánh dấu là nhạc không lời</value></data>
+  <data name="LyricsSearchControlMarkAsPureMusic.Content" xml:space="preserve"><value>Đánh dấu là nhạc không lời</value></data>
   <data name="LyricsSearchControlNotFound.Text" xml:space="preserve"><value>Không tìm thấy</value></data>
-  <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>Đặt lại ánh xạ</value></data>
+  <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>Khôi phục tự động</value></data>
   <data name="LyricsSearchControlResetField.Text" xml:space="preserve"><value>Đặt lại về giá trị gốc</value></data>
-  <data name="LyricsSearchControlSaveChanges.Content" xml:space="preserve"><value>Lưu &amp; áp dụng</value></data>
   <data name="LyricsSearchControlSearch.Content" xml:space="preserve"><value>Tìm lời bài hát</value></data>
   <data name="LyricsSearchControlSongInfoMapping.Text" xml:space="preserve"><value>Ánh xạ thông tin bài hát</value></data>
   <data name="LyricsSearchControlTitle.Header" xml:space="preserve"><value>Tiêu đề</value></data>
@@ -1372,20 +1374,25 @@
   <data name="LyricsOffsetToastDelay" xml:space="preserve"><value>Lời muộn hơn: {0} ms</value></data>
   <data name="LyricsOffsetToastReset" xml:space="preserve"><value>Đã đặt lại độ lệch lời về 0</value></data>
   <data name="LyricsOffsetToastUnavailable" xml:space="preserve"><value>Hãy phát một bài hát có lời đồng bộ trước.</value></data>
+  <data name="LyricsOffsetToastSourceLocked" xml:space="preserve"><value>Đã cố định nguồn lời bài hát hiện tại cho bài hát này; độ lệch sẽ tiếp tục có hiệu lực</value></data>
   <data name="LyricsSearchControlSourcesHeader.Text" xml:space="preserve"><value>Nguồn lời bài hát</value></data>
   <data name="LyricsSearchControlPreviewHeader.Text" xml:space="preserve"><value>Xem trước lời bài hát</value></data>
   <data name="LyricsSearchControlPreviewEmpty.Text" xml:space="preserve"><value>Chưa có lời bài hát để xem trước. Chọn một kết quả tìm kiếm để xem tại đây.</value></data>
   <data name="LyricsSearchControlResultsEmpty.Text" xml:space="preserve"><value>Chưa tìm kiếm lời bài hát nào. Nhấp vào "Tìm lời bài hát" để bắt đầu.</value></data>
-  <data name="LyricsSearchControlOffset.Header" xml:space="preserve"><value>Độ lệch lời bài hát từng bài</value></data>
-  <data name="LyricsSearchControlOffset.Description" xml:space="preserve"><value>Theo nguồn lời bài hát hiện tại. Giá trị dương hiển thị lời sớm hơn, giá trị âm hiển thị muộn hơn; thay đổi được tự động lưu. Chỉ điều chỉnh được khi nguồn lời bài hát đã được cố định.</value></data>
-  <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>Thủ công</value></data>
-  <data name="LyricsSearchControlSourceAuto.Text" xml:space="preserve"><value>Tự động</value></data>
+  <data name="LyricsSearchControlOffsetTitle.Text" xml:space="preserve"><value>Độ lệch lời bài hát từng bài</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionManual.Text" xml:space="preserve"><value>Theo nguồn lời bài hát hiện tại ({0}). Giá trị dương hiển thị lời sớm hơn, giá trị âm hiển thị muộn hơn.</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionAuto.Text" xml:space="preserve"><value>Giá trị dương hiển thị lời sớm hơn, giá trị âm hiển thị muộn hơn. Lần điều chỉnh đầu tiên sẽ ghi nhớ lời của {0} cho bài hát này để độ lệch vẫn hoạt động nếu nguồn thay đổi sau đó.</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionPureMusic.Text" xml:space="preserve"><value>Bài hát này được đánh dấu là nhạc không lời. Bỏ đánh dấu để điều chỉnh độ lệch lời bài hát.</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionNoLyrics.Text" xml:space="preserve"><value>Hiện không có lời bài hát để điều chỉnh. Hãy tìm và áp dụng lời bài hát trước khi điều chỉnh độ lệch.</value></data>
+  <data name="LyricsSearchControlCurrentSourcesPrefix.Text" xml:space="preserve"><value>Nguồn lời bài hát hiện tại</value></data>
+  <data name="LyricsSearchControlOffsetSavedOther.Text" xml:space="preserve"><value>Bài hát này có độ lệch được lưu ở nguồn lời bài hát khác</value></data>
+  <data name="LyricsSearchControlOffsetSwitchSavedSource.Content" xml:space="preserve"><value>Chuyển và cố định</value></data>
+  <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>Chỉ nguồn này</value></data>
+  <data name="LyricsSearchControlSourceAuto.Text" xml:space="preserve"><value>Tự động khớp</value></data>
   <data name="LyricsSearchControlSourcePureMusic.Text" xml:space="preserve"><value>Nhạc không lời</value></data>
-  <data name="LyricsSearchControlSortByMatch.Header" xml:space="preserve"><value>Sắp xếp theo độ khớp</value></data>
+  <data name="LyricsSearchControlSortByMatch.Content" xml:space="preserve"><value>Sắp xếp theo độ khớp</value></data>
   <data name="SettingsPageLyricsSaveConfig.Header" xml:space="preserve"><value>Lưu lời bài hát</value></data>
   <data name="LyricsSearchControlSaveLyrics.Text" xml:space="preserve"><value>Lưu lời bài hát</value></data>
-  <data name="LyricsSearchControlRedirectTo.Text" xml:space="preserve"><value>Chuyển hướng đến</value></data>
-  <data name="LyricsSearchControlRedirectPending.Text" xml:space="preserve"><value>Chưa chọn</value></data>
   <data name="LyricsSearchControlActiveLyricsSummary.Text" xml:space="preserve"><value>Lời bài hát đang áp dụng</value></data>
   <data name="LyricsSaveToastTitle" xml:space="preserve"><value>Đã lưu lời bài hát</value></data>
   <data name="LyricsSaveToastMessage" xml:space="preserve"><value>Nguồn: {0}&#10;Đường dẫn: {1}</value></data>
@@ -1421,8 +1428,6 @@
   <data name="LyricsSearchControlSearchStopped.Text" xml:space="preserve"><value>Đã dừng tìm kiếm</value></data>
   <data name="LyricsSearchControlMappingHint.Text" xml:space="preserve"><value>Ánh xạ chỉ khớp theo siêu dữ liệu tiêu đề, nghệ sĩ và album của bài hát, không phụ thuộc vào nguồn phát.</value></data>
   <data name="LyricsSearchControlPlaybackInfoHeader.Text" xml:space="preserve"><value>Đang phát</value></data>
-  <data name="LyricsOffsetToastSourceNotPinned" xml:space="preserve">
-    <value>Hãy cố định nguồn lời bài hát trong cửa sổ Bài hát &amp; Lời bài hát trước</value></data>
   <data name="SettingsPageLyricsOffsetAdvanceHotKey.Description" xml:space="preserve"><value>Điều chỉnh độ lệch lời của bài hát hiện tại theo nguồn lời đã cố định. Chỉ áp dụng cho bài hát hiện tại và độc lập với độ lệch dòng thời gian của nguồn phát.</value></data>
   <data name="SettingsPageLyricsOffsetDelayHotKey.Description" xml:space="preserve"><value>Điều chỉnh độ lệch lời của bài hát hiện tại theo nguồn lời đã cố định. Chỉ áp dụng cho bài hát hiện tại và độc lập với độ lệch dòng thời gian của nguồn phát.</value></data>
   <data name="MainPagePositionOffsetSlider.Description" xml:space="preserve"><value>Chỉ áp dụng cho nguồn phát hiện tại; độc lập và được cộng cùng với độ lệch lời bài hát từng bài.</value></data>

@@ -1,6 +1,7 @@
 using BetterLyrics.Core.Constants;
 using BetterLyrics.Core.Enums;
 using BetterLyrics.Core.Extensions;
+using BetterLyrics.Core.Helpers;
 using BetterLyrics.Core.Interfaces.Services;
 using BetterLyrics.Core.Messages.Playback;
 using BetterLyrics.Core.Models;
@@ -20,12 +21,15 @@ public class LyricsOffsetService : ILyricsOffsetService
     private readonly ILogger<LyricsOffsetService> _logger;
     private readonly object _gate = new();
     private readonly Dictionary<LyricsOffsetKey, LyricsOffsetItem> _offsets = [];
+    private readonly HashSet<LyricsOffsetKey> _dirtyKeys = [];
+    private readonly DebouncedPersistenceQueue _writeQueue;
 
     public LyricsOffsetService(IDatabaseService databaseService, ILogger<LyricsOffsetService> logger)
     {
         _databaseService = databaseService;
         _logger = logger;
 
+        _writeQueue = new DebouncedPersistenceQueue(PersistPending);
         LoadOffsets();
     }
 
@@ -74,6 +78,24 @@ public class LyricsOffsetService : ILyricsOffsetService
         }
     }
 
+    public IReadOnlyList<LyricsOffsetItem> GetOffsets(SongInfo songInfo)
+    {
+        if (ReferenceEquals(songInfo, SongInfoExtensions.Placeholder))
+        {
+            return [];
+        }
+
+        var songKey = songInfo.GetLyricsOffsetKey();
+
+        lock (_gate)
+        {
+            return _offsets.Values
+                .Where(x => x.SongKey == songKey && x.OffsetMs != 0)
+                .OrderByDescending(x => x.UpdatedAt)
+                .ToList();
+        }
+    }
+
     public int SetOffset(SongInfo songInfo, LyricsProvider? provider, int offsetMs)
     {
         if (ReferenceEquals(songInfo, SongInfoExtensions.Placeholder))
@@ -105,8 +127,7 @@ public class LyricsOffsetService : ILyricsOffsetService
                 existing.DurationMs = (int)Math.Round(songInfo.DurationMs);
                 existing.OffsetMs = offsetMs;
                 existing.UpdatedAt = DateTime.UtcNow;
-
-                TrySave(existing, false);
+                _dirtyKeys.Add(key);
             }
             else
             {
@@ -122,11 +143,12 @@ public class LyricsOffsetService : ILyricsOffsetService
                     UpdatedAt = DateTime.UtcNow
                 };
 
-                // 数据库写入失败时仍保留本次会话内的偏移，避免界面显示与生效结果不一致
-                TrySave(item, true);
                 _offsets[key] = item;
+                _dirtyKeys.Add(key);
             }
         }
+
+        _ = _writeQueue.Schedule();
 
         if (previousOffset != offsetMs)
         {
@@ -149,57 +171,125 @@ public class LyricsOffsetService : ILyricsOffsetService
 
         lock (_gate)
         {
-            if (_offsets.Remove(key, out var existing))
+            if (_offsets.Remove(key, out _))
             {
-                TryDelete(existing);
+                _dirtyKeys.Add(key);
                 removed = true;
             }
         }
 
         if (removed)
         {
+            _ = _writeQueue.Schedule();
             WeakReferenceMessenger.Default.Send(new LyricsOffsetChangedMessage(songKey, provider, 0));
         }
     }
 
-    private bool TrySave(LyricsOffsetItem item, bool isNew)
+    public Task WaitForPendingWritesAsync()
+    {
+        return _writeQueue.WaitForPendingAsync();
+    }
+
+    public void Flush()
+    {
+        _writeQueue.Flush();
+    }
+
+    private void PersistPending()
+    {
+        List<LyricsOffsetKey> keys;
+
+        lock (_gate)
+        {
+            if (_dirtyKeys.Count == 0)
+            {
+                return;
+            }
+
+            keys = [.. _dirtyKeys];
+            _dirtyKeys.Clear();
+        }
+
+        foreach (var key in keys)
+        {
+            LyricsOffsetItem? snapshot;
+
+            lock (_gate)
+            {
+                snapshot = _offsets.TryGetValue(key, out var item)
+                    ? new LyricsOffsetItem
+                    {
+                        Id = item.Id,
+                        SongKey = item.SongKey,
+                        Title = item.Title,
+                        Artist = item.Artist,
+                        Album = item.Album,
+                        DurationMs = item.DurationMs,
+                        Provider = item.Provider,
+                        OffsetMs = item.OffsetMs,
+                        UpdatedAt = item.UpdatedAt
+                    }
+                    : null;
+            }
+
+            if (snapshot == null)
+            {
+                DeleteFromDatabase(key);
+            }
+            else
+            {
+                SaveToDatabase(key, snapshot);
+            }
+        }
+    }
+
+    private void SaveToDatabase(LyricsOffsetKey key, LyricsOffsetItem snapshot)
     {
         try
         {
             var col = GetCollection();
 
-            if (isNew)
+            if (snapshot.Id != 0)
             {
-                col.Insert(item);
+                col.Update(snapshot);
             }
             else
             {
-                col.Update(item);
-            }
+                col.Insert(snapshot);
 
-            return true;
+                lock (_gate)
+                {
+                    if (_offsets.TryGetValue(key, out var live))
+                    {
+                        live.Id = snapshot.Id;
+                    }
+                }
+            }
         }
         catch (Exception ex)
         {
             _logger.LogWarning(ex, "Failed to save lyrics offset for {Title} - {Artist}.",
-                item.Title, item.Artist);
-            return false;
+                snapshot.Title, snapshot.Artist);
         }
     }
 
-    private void TryDelete(LyricsOffsetItem item)
+    private void DeleteFromDatabase(LyricsOffsetKey key)
     {
         try
         {
-            if (item.Id != 0)
+            var col = GetCollection();
+            var existing = col.Find(x => x.SongKey == key.SongKey)
+                .FirstOrDefault(x => x.Provider == key.Provider);
+
+            if (existing != null)
             {
-                GetCollection().Delete(item.Id);
+                col.Delete(existing.Id);
             }
         }
         catch (Exception ex)
         {
-            _logger.LogWarning(ex, "Failed to delete lyrics offset for {Title} - {Artist}.",
-                item.Title, item.Artist);
+            _logger.LogWarning(ex, "Failed to delete lyrics offset for {SongKey} - {Provider}.",
+                key.SongKey, key.Provider);
         }
     }
 

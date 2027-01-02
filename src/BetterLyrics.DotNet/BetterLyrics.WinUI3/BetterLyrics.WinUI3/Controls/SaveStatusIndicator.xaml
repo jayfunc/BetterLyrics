@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<UserControl
+    x:Class="BetterLyrics.WinUI3.Controls.SaveStatusIndicator"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:ic="using:FluentIcons.WinUI"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Grid VerticalAlignment="Center">
+        <StackPanel
+            x:Name="SavingPanel"
+            HorizontalAlignment="Right"
+            Orientation="Horizontal"
+            Spacing="6"
+            Opacity="0"
+            Visibility="Collapsed">
+            <ProgressBar
+                Width="64"
+                VerticalAlignment="Center"
+                IsIndeterminate="True" />
+            <TextBlock
+                x:Uid="SaveStatusSaving"
+                VerticalAlignment="Center"
+                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                Style="{StaticResource CaptionTextBlockStyle}" />
+        </StackPanel>
+        <StackPanel
+            x:Name="SavedPanel"
+            HorizontalAlignment="Right"
+            Orientation="Horizontal"
+            Spacing="4"
+            Opacity="0"
+            Visibility="Collapsed">
+            <ic:SymbolIcon
+                VerticalAlignment="Center"
+                FontSize="12"
+                Foreground="{ThemeResource SystemFillColorSuccessBrush}"
+                Symbol="Checkmark" />
+            <TextBlock
+                x:Uid="SaveStatusSaved"
+                VerticalAlignment="Center"
+                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                Style="{StaticResource CaptionTextBlockStyle}" />
+        </StackPanel>
+    </Grid>
+</UserControl>

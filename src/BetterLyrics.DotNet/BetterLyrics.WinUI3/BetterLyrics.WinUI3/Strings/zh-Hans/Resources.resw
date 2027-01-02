@@ -128,7 +128,8 @@
   <data name="AboutControlOpenSourceView.Content" xml:space="preserve"><value>查看</value></data>
   <data name="AboutControlLicensesPackages" xml:space="preserve"><value>组件</value></data>
   <data name="AboutControlOpenSourceMissing" xml:space="preserve"><value>未在应用目录中找到许可文件。</value></data>
-  <data name="Close" xml:space="preserve"><value>关闭</value></data>
+  <data name="Close" xml:space="preserve"><value>关闭</value></data>
+
   <data name="Add" xml:space="preserve"><value>添加</value></data>
   <data name="AlbumArtAreaEffectSettingsControlSongInfoAutoScroll.Description" xml:space="preserve"><value>歌曲信息过长时自动滚动显示，不受鼠标悬停影响</value></data>
   <data name="AlbumArtAreaEffectSettingsControlSongInfoAutoScroll.Header" xml:space="preserve"><value>自动滚动歌曲信息</value></data>
@@ -174,45 +175,83 @@
   <data name="DeleteConfirmDescription" xml:space="preserve"><value>确定要删除“{0}”吗？此操作无法撤销。</value></data>
   <data name="DesktopMode" xml:space="preserve"><value>桌面模式（透明）</value></data>
   <data name="DockedMode" xml:space="preserve"><value>停靠模式</value></data>
-  <data name="Error" xml:space="preserve"><value>错误</value></data>
-  <data name="SearchLinkCopied" xml:space="preserve"><value>搜索链接已复制</value></data>
-  <data name="SettingsLinkCopied" xml:space="preserve"><value>设置链接已复制</value></data>
-  <data name="WallpaperNameCopied" xml:space="preserve"><value>壁纸名称已复制</value></data>
-  <data name="ShareImageCopied" xml:space="preserve"><value>分享图已复制</value></data>
-  <data name="ScreenshotCopied" xml:space="preserve"><value>截图已复制</value></data>
-  <data name="AlbumArtCopied" xml:space="preserve"><value>专辑封面已复制</value></data>
-  <data name="LibreTranslateTestSuccess" xml:space="preserve"><value>LibreTranslate 服务器测试成功</value></data>
-  <data name="LibreTranslateTestFailed" xml:space="preserve"><value>LibreTranslate 服务器测试失败</value></data>
-  <data name="LxMusicServerTestSuccess" xml:space="preserve"><value>LX Music 服务器测试成功</value></data>
-  <data name="LxMusicServerTestFailed" xml:space="preserve"><value>LX Music 服务器测试失败</value></data>
-  <data name="MediaManagerInitFailed" xml:space="preserve"><value>媒体会话监听初始化失败</value></data>
-  <data name="MediaFileOpenFailed" xml:space="preserve"><value>打开媒体文件失败</value></data>
-  <data name="LastFmScrobbleFailed" xml:space="preserve"><value>Last.fm 记录播放失败</value></data>
-  <data name="LastFmScrobbleIgnored" xml:space="preserve"><value>Last.fm 忽略了本次播放记录</value></data>
-  <data name="LastFmNowPlayingFailed" xml:space="preserve"><value>更新 Last.fm 正在播放失败</value></data>
-  <data name="LastFmUserInfoFailed" xml:space="preserve"><value>加载 Last.fm 用户信息失败</value></data>
-  <data name="ListenBrainzValidationFailed" xml:space="preserve"><value>ListenBrainz 令牌验证失败</value></data>
-  <data name="ListenBrainzSubmissionFailed" xml:space="preserve"><value>ListenBrainz 播放记录提交失败</value></data>
-  <data name="ListenBrainzRateLimited" xml:space="preserve"><value>ListenBrainz 请求过于频繁，请稍后再试</value></data>
-  <data name="RestoreSettingsFailed" xml:space="preserve"><value>恢复应用数据失败</value></data>
-  <data name="ExportSettingsFailed" xml:space="preserve"><value>导出应用数据失败</value></data>
-  <data name="ExportDiagnosticsFailed" xml:space="preserve"><value>导出诊断包失败</value></data>
-  <data name="ExportFieldRulesFailed" xml:space="preserve"><value>导出字段纠正规则失败</value></data>
-  <data name="ImportFieldRulesFailed" xml:space="preserve"><value>导入字段纠正规则失败</value></data>
-  <data name="PluginInstallFailed" xml:space="preserve"><value>安装插件失败</value></data>
-  <data name="PluginUninstallFailed" xml:space="preserve"><value>卸载插件失败</value></data>
-  <data name="PluginActionFailed" xml:space="preserve"><value>插件操作失败</value></data>
-  <data name="PluginSettingSaveFailed" xml:space="preserve"><value>保存插件设置失败</value></data>
-  <data name="CopyToClipboardFailed" xml:space="preserve"><value>复制到剪贴板失败</value></data>
-  <data name="LyricsSaveFailed" xml:space="preserve"><value>保存歌词失败</value></data>
-  <data name="OpenFolderFailed" xml:space="preserve"><value>打开文件夹失败</value></data>
+  <data name="Error" xml:space="preserve"><value>错误</value></data>
+
+  <data name="SearchLinkCopied" xml:space="preserve"><value>搜索链接已复制</value></data>
+
+  <data name="SettingsLinkCopied" xml:space="preserve"><value>设置链接已复制</value></data>
+
+  <data name="WallpaperNameCopied" xml:space="preserve"><value>壁纸名称已复制</value></data>
+
+  <data name="ShareImageCopied" xml:space="preserve"><value>分享图已复制</value></data>
+
+  <data name="ScreenshotCopied" xml:space="preserve"><value>截图已复制</value></data>
+
+  <data name="AlbumArtCopied" xml:space="preserve"><value>专辑封面已复制</value></data>
+
+  <data name="LibreTranslateTestSuccess" xml:space="preserve"><value>LibreTranslate 服务器测试成功</value></data>
+
+  <data name="LibreTranslateTestFailed" xml:space="preserve"><value>LibreTranslate 服务器测试失败</value></data>
+
+  <data name="LxMusicServerTestSuccess" xml:space="preserve"><value>LX Music 服务器测试成功</value></data>
+
+  <data name="LxMusicServerTestFailed" xml:space="preserve"><value>LX Music 服务器测试失败</value></data>
+
+  <data name="MediaManagerInitFailed" xml:space="preserve"><value>媒体会话监听初始化失败</value></data>
+
+  <data name="MediaFileOpenFailed" xml:space="preserve"><value>打开媒体文件失败</value></data>
+
+  <data name="LastFmScrobbleFailed" xml:space="preserve"><value>Last.fm 记录播放失败</value></data>
+
+  <data name="LastFmScrobbleIgnored" xml:space="preserve"><value>Last.fm 忽略了本次播放记录</value></data>
+
+  <data name="LastFmNowPlayingFailed" xml:space="preserve"><value>更新 Last.fm 正在播放失败</value></data>
+
+  <data name="LastFmUserInfoFailed" xml:space="preserve"><value>加载 Last.fm 用户信息失败</value></data>
+
+  <data name="ListenBrainzValidationFailed" xml:space="preserve"><value>ListenBrainz 令牌验证失败</value></data>
+
+  <data name="ListenBrainzSubmissionFailed" xml:space="preserve"><value>ListenBrainz 播放记录提交失败</value></data>
+
+  <data name="ListenBrainzRateLimited" xml:space="preserve"><value>ListenBrainz 请求过于频繁，请稍后再试</value></data>
+
+  <data name="RestoreSettingsFailed" xml:space="preserve"><value>恢复应用数据失败</value></data>
+
+  <data name="ExportSettingsFailed" xml:space="preserve"><value>导出应用数据失败</value></data>
+
+  <data name="ExportDiagnosticsFailed" xml:space="preserve"><value>导出诊断包失败</value></data>
+
+  <data name="ExportFieldRulesFailed" xml:space="preserve"><value>导出字段纠正规则失败</value></data>
+
+  <data name="ImportFieldRulesFailed" xml:space="preserve"><value>导入字段纠正规则失败</value></data>
+
+  <data name="PluginInstallFailed" xml:space="preserve"><value>安装插件失败</value></data>
+
+  <data name="PluginUninstallFailed" xml:space="preserve"><value>卸载插件失败</value></data>
+
+  <data name="PluginActionFailed" xml:space="preserve"><value>插件操作失败</value></data>
+
+  <data name="PluginSettingSaveFailed" xml:space="preserve"><value>保存插件设置失败</value></data>
+
+  <data name="CopyToClipboardFailed" xml:space="preserve"><value>复制到剪贴板失败</value></data>
+
+  <data name="LyricsSaveFailed" xml:space="preserve"><value>保存歌词失败</value></data>
+
+  <data name="OpenFolderFailed" xml:space="preserve"><value>打开文件夹失败</value></data>
+
   <data name="OpenAlbumArtFailed" xml:space="preserve"><value>打开专辑封面失败</value></data>
-  <data name="OpenPlaybackSourceFailed" xml:space="preserve"><value>打开播放源失败</value></data>
-  <data name="PlaybackSourceNotFound" xml:space="preserve"><value>未找到播放源应用</value></data>
-  <data name="ScreenshotFailed" xml:space="preserve"><value>截图失败</value></data>
-  <data name="ShareImageSaveFailed" xml:space="preserve"><value>保存分享图失败</value></data>
-  <data name="RecordingFailed" xml:space="preserve"><value>录制失败</value></data>
-  <data name="AlbumArtSaveFailed" xml:space="preserve"><value>保存专辑封面失败</value></data>
+  <data name="OpenPlaybackSourceFailed" xml:space="preserve"><value>打开播放源失败</value></data>
+
+  <data name="PlaybackSourceNotFound" xml:space="preserve"><value>未找到播放源应用</value></data>
+
+  <data name="ScreenshotFailed" xml:space="preserve"><value>截图失败</value></data>
+
+  <data name="ShareImageSaveFailed" xml:space="preserve"><value>保存分享图失败</value></data>
+
+  <data name="RecordingFailed" xml:space="preserve"><value>录制失败</value></data>
+
+  <data name="AlbumArtSaveFailed" xml:space="preserve"><value>保存专辑封面失败</value></data>
+
   <data name="FailToStartLXMusicServer" xml:space="preserve"><value>无法连接至 LX Music 服务器。请前往“设置 - 播放源 - LX Music - LX Music 服务器”检查链接是否填写正确。</value></data>
   <data name="PlaybackSourceConfigProvidersSummary" xml:space="preserve"><value>已启用 {0}/{1} 个来源</value></data>
   <data name="FileSystemServiceCleaningCache" xml:space="preserve"><value>正在清理缓存……</value></data>
@@ -232,8 +271,10 @@
   <data name="HostWindowMusicGalleryButtonToolTip.Content" xml:space="preserve"><value>音乐库</value></data>
   <data name="HostWindowSettingsButtonToolTip.Content" xml:space="preserve"><value>设置</value></data>
   <data name="ImportPlaylistSuccessfully" xml:space="preserve"><value>播放列表导入成功</value></data>
-  <data name="ImportSettingsFailed" xml:space="preserve"><value>应用数据导入失败，当前数据保持不变。</value></data>
-  <data name="ImportSettingsInvalidBackup" xml:space="preserve"><value>所选文件不是有效的 BetterLyrics 应用数据备份。</value></data>
+  <data name="ImportSettingsFailed" xml:space="preserve"><value>应用数据导入失败，当前数据保持不变。</value></data>
+
+  <data name="ImportSettingsInvalidBackup" xml:space="preserve"><value>所选文件不是有效的 BetterLyrics 应用数据备份。</value></data>
+
   <data name="LastFMAuthFailed" xml:space="preserve"><value>授权失败，请重试。</value></data>
   <data name="LastFMCredentialsRequired" xml:space="preserve"><value>需要填写 Last.fm API Key 与 Shared Secret</value></data>
   <data name="LastFMRequestAuthConfirm" xml:space="preserve"><value>我已完成授权</value></data>
@@ -375,14 +416,16 @@
   <data name="LyricsSearchControlConvertToKanji.Text" xml:space="preserve"><value>将所选罗马字转换为汉字</value></data>
   <data name="LyricsSearchControlCopySearchLink.Content" xml:space="preserve"><value>复制搜索链接</value></data>
   <data name="LyricsSearchControlDuration.Header" xml:space="preserve"><value>时长</value></data>
-  <data name="LyricsSearchControlHelp.Text" xml:space="preserve"><value>* 保存后会将映射后的歌曲信息、所选歌词来源与纯音乐标记应用到当前歌曲并重新加载歌词；歌词偏移会自动保存。重置将删除已保存的映射并恢复自动获取歌词。</value></data>
+  <data name="LyricsSearchControlHelp.Text" xml:space="preserve"><value>* 修改会自动保存并应用到当前歌曲。“恢复自动获取”将删除已保存的设置并恢复自动获取歌词。</value></data>
+  <data name="SaveStatusSaving.Text" xml:space="preserve"><value>正在保存…</value></data>
+  <data name="SaveStatusSaved.Text" xml:space="preserve"><value>已保存</value></data>
+    <data name="LyricsSearchControlIgnoreCacheMenuItem.Text" xml:space="preserve"><value>搜索时忽略缓存</value></data>
   <data name="LyricsSearchControlIgnoreCache.Header" xml:space="preserve"><value>搜索时忽略缓存</value></data>
   <data name="LyricsSearchControlMappedAs.Text" xml:space="preserve"><value>映射为</value></data>
-  <data name="LyricsSearchControlMarkAsPureMusic.Header" xml:space="preserve"><value>标记为纯音乐</value></data>
+  <data name="LyricsSearchControlMarkAsPureMusic.Content" xml:space="preserve"><value>标记为纯音乐</value></data>
   <data name="LyricsSearchControlNotFound.Text" xml:space="preserve"><value>未找到</value></data>
-  <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>重置映射</value></data>
+  <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>恢复自动获取</value></data>
   <data name="LyricsSearchControlResetField.Text" xml:space="preserve"><value>恢复为原始值</value></data>
-  <data name="LyricsSearchControlSaveChanges.Content" xml:space="preserve"><value>保存并应用</value></data>
   <data name="LyricsSearchControlSearch.Content" xml:space="preserve"><value>搜索歌词</value></data>
   <data name="LyricsSearchControlSongInfoMapping.Text" xml:space="preserve"><value>歌曲信息映射</value></data>
   <data name="LyricsSearchControlTitle.Header" xml:space="preserve"><value>标题</value></data>
@@ -1372,20 +1415,26 @@
   <data name="LyricsOffsetToastDelay" xml:space="preserve"><value>歌词延后：{0} 毫秒</value></data>
   <data name="LyricsOffsetToastReset" xml:space="preserve"><value>歌词偏移已重置为 0</value></data>
   <data name="LyricsOffsetToastUnavailable" xml:space="preserve"><value>请先播放带有同步歌词的歌曲。</value></data>
+  <data name="LyricsOffsetToastSourceLocked" xml:space="preserve"><value>已为这首歌锁定当前歌词来源，偏移将持续生效</value></data>
   <data name="LyricsSearchControlSourcesHeader.Text" xml:space="preserve"><value>歌词来源</value></data>
   <data name="LyricsSearchControlPreviewHeader.Text" xml:space="preserve"><value>歌词预览</value></data>
   <data name="LyricsSearchControlPreviewEmpty.Text" xml:space="preserve"><value>暂无可预览的歌词。选择一条搜索结果即可在此查看。</value></data>
   <data name="LyricsSearchControlResultsEmpty.Text" xml:space="preserve"><value>尚未搜索歌词。点击“搜索歌词”开始查找。</value></data>
-  <data name="LyricsSearchControlOffset.Header" xml:space="preserve"><value>单曲歌词偏移</value></data>
-  <data name="LyricsSearchControlOffset.Description" xml:space="preserve"><value>跟随当前歌词来源。正值让歌词提前显示，负值让歌词延后显示；修改会自动保存。 仅当歌词源已固定时可调整。</value></data>
-  <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>手动指定</value></data>
-  <data name="LyricsSearchControlSourceAuto.Text" xml:space="preserve"><value>自动获取</value></data>
+  <data name="LyricsSearchControlOffsetTitle.Text" xml:space="preserve"><value>单曲歌词偏移</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionManual.Text" xml:space="preserve"><value>跟随当前歌词来源（{0}）。正值让歌词提前显示，负值让歌词延后显示。</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionAuto.Text" xml:space="preserve"><value>正值让歌词提前显示，负值让歌词延后显示。首次调整会记住使用 {0} 的歌词，避免之后切换来源导致偏移失效。</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionPureMusic.Text" xml:space="preserve"><value>当前已标记为纯音乐，取消标记后才能调整歌词偏移。</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionNoLyrics.Text" xml:space="preserve"><value>当前没有可调整的歌词。找到并应用歌词后才能调整偏移。</value></data>
+  <data name="LyricsSearchControlCurrentSourcesPrefix.Text" xml:space="preserve"><value>当前歌词来源</value></data>
+  <data name="LyricsSearchControlOffsetSavedOther.Text" xml:space="preserve"><value>该歌曲在其他歌词来源下保存过偏移</value></data>
+  <data name="LyricsSearchControlOffsetSwitchSavedSource.Content" xml:space="preserve"><value>切换并固定</value></data>
+  <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>仅用此来源</value></data>
+  <data name="LyricsSearchControlSourceAuto.Text" xml:space="preserve"><value>自动匹配</value></data>
   <data name="LyricsSearchControlSourcePureMusic.Text" xml:space="preserve"><value>纯音乐</value></data>
-  <data name="LyricsSearchControlSortByMatch.Header" xml:space="preserve"><value>按匹配度排序</value></data>
-  <data name="SettingsPageLyricsSaveConfig.Header" xml:space="preserve"><value>歌词保存</value></data>
+  <data name="LyricsSearchControlSortByMatch.Content" xml:space="preserve"><value>按匹配度排序</value></data>
+  <data name="SettingsPageLyricsSaveConfig.Header" xml:space="preserve"><value>歌词保存</value></data>
+
   <data name="LyricsSearchControlSaveLyrics.Text" xml:space="preserve"><value>保存歌词</value></data>
-  <data name="LyricsSearchControlRedirectTo.Text" xml:space="preserve"><value>重定向为</value></data>
-  <data name="LyricsSearchControlRedirectPending.Text" xml:space="preserve"><value>待选择</value></data>
   <data name="LyricsSearchControlActiveLyricsSummary.Text" xml:space="preserve"><value>当前生效歌词</value></data>
   <data name="LyricsSaveToastTitle" xml:space="preserve"><value>歌词已保存</value></data>
   <data name="LyricsSaveToastMessage" xml:space="preserve"><value>来源：{0}&#10;路径：{1}</value></data>
@@ -1421,7 +1470,6 @@
   <data name="LyricsSearchControlSearchStopped.Text" xml:space="preserve"><value>已停止搜索</value></data>
   <data name="LyricsSearchControlMappingHint.Text" xml:space="preserve"><value>映射只依据歌曲的标题、艺术家与专辑元数据匹配，与播放源无关。</value></data>
   <data name="LyricsSearchControlPlaybackInfoHeader.Text" xml:space="preserve"><value>当前播放</value></data>
-  <data name="LyricsOffsetToastSourceNotPinned" xml:space="preserve"><value>请先在歌曲与歌词窗口中固定歌词源</value></data>
   <data name="SettingsPageLyricsOffsetAdvanceHotKey.Description" xml:space="preserve"><value>调整当前歌曲在其固定歌词源下的偏移，仅影响当前曲目；与播放源的时间轴偏移相互独立。</value></data>
   <data name="SettingsPageLyricsOffsetDelayHotKey.Description" xml:space="preserve"><value>调整当前歌曲在其固定歌词源下的偏移，仅影响当前曲目；与播放源的时间轴偏移相互独立。</value></data>
   <data name="MainPagePositionOffsetSlider.Description" xml:space="preserve"><value>仅对当前播放源生效，与单曲歌词偏移相互独立并叠加。</value></data>

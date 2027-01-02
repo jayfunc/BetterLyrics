@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using BetterLyrics.Core.Enums;
 using BetterLyrics.Core.Helpers;
 using BetterLyrics.Core.Implementations.Services;
@@ -152,11 +153,19 @@ public sealed class TranslationServiceTests
     {
         public AppSettings AppSettings { get; set; } = new();
 
+        public bool IsSavingSettings => false;
+
+        public bool ShowSavedSettingsIndicator => false;
+
+        public event PropertyChangedEventHandler? PropertyChanged;
+
+        public Task WaitForPendingWritesAsync() => Task.CompletedTask;
+
         public bool ImportSettings(string importPath) => false;
         public void ExportSettings(string exportPath)
         {
         }
-        public void TryWriteImmediately()
+        public void Flush()
         {
         }
     }

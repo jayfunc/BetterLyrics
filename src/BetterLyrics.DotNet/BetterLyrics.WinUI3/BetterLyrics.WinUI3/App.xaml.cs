@@ -257,6 +257,7 @@ public partial class App : Application
                 await songSearchMapService.SaveMappingAsync(item);
             }
 
+            songSearchMapService.Flush();
             obsoleteSongSearchMap.Clear();
         }
 

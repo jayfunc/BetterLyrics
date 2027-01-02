@@ -189,6 +189,7 @@
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
                             <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
                         <Button
                             Grid.Column="0"
@@ -215,6 +216,12 @@
                                 </DataTemplate>
                             </BreadcrumbBar.ItemTemplate>
                         </BreadcrumbBar>
+                        <uc:SaveStatusIndicator
+                            Grid.Column="2"
+                            Margin="8,0,6,0"
+                            VerticalAlignment="Center"
+                            IsSaving="{x:Bind ViewModel.IsSavingSettings, Mode=OneWay}"
+                            ShowSaved="{x:Bind ViewModel.ShowSavedSettingsIndicator, Mode=OneWay}" />
                     </Grid>
                 </Grid>
 

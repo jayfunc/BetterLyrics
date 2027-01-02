@@ -891,8 +891,11 @@
   <data name="LyricsSearchControlDuration.Header" xml:space="preserve">
     <value>Duration</value>
   </data>
-  <data name="LyricsSearchControlHelp.Text" xml:space="preserve">
-    <value>* Saving applies the mapped song info, selected lyrics source and Instrumental flag to the current song and reloads lyrics; lyrics offset changes are saved automatically. Reset removes the saved mapping and restores automatic lyrics lookup.</value>
+  <data name="LyricsSearchControlHelp.Text" xml:space="preserve"><value>* Changes are saved and applied to the current song automatically. "Restore auto" removes the saved settings and returns to automatic lyrics matching.</value></data>
+  <data name="SaveStatusSaving.Text" xml:space="preserve"><value>Saving…</value></data>
+  <data name="SaveStatusSaved.Text" xml:space="preserve"><value>Saved</value></data>
+    <data name="LyricsSearchControlIgnoreCacheMenuItem.Text" xml:space="preserve">
+    <value>Ignore cache when searching</value>
   </data>
   <data name="LyricsSearchControlIgnoreCache.Header" xml:space="preserve">
     <value>Ignore cache when searching</value>
@@ -900,20 +903,15 @@
   <data name="LyricsSearchControlMappedAs.Text" xml:space="preserve">
     <value>Mapped as</value>
   </data>
-  <data name="LyricsSearchControlMarkAsPureMusic.Header" xml:space="preserve">
+  <data name="LyricsSearchControlMarkAsPureMusic.Content" xml:space="preserve">
     <value>Mark as Instrumental</value>
   </data>
   <data name="LyricsSearchControlNotFound.Text" xml:space="preserve">
     <value>Not found</value>
   </data>
-  <data name="LyricsSearchControlReset.Content" xml:space="preserve">
-    <value>Reset Mapping</value>
-  </data>
+  <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>Restore auto</value></data>
   <data name="LyricsSearchControlResetField.Text" xml:space="preserve">
     <value>Reset to original</value>
-  </data>
-  <data name="LyricsSearchControlSaveChanges.Content" xml:space="preserve">
-    <value>Save &amp; Apply</value>
   </data>
   <data name="LyricsSearchControlSearch.Content" xml:space="preserve">
     <value>Search Lyrics</value>
@@ -3656,6 +3654,7 @@
   <data name="LyricsOffsetToastUnavailable" xml:space="preserve">
     <value>Play a song with synchronized lyrics first.</value>
   </data>
+  <data name="LyricsOffsetToastSourceLocked" xml:space="preserve"><value>Pinned the current lyrics source for this song; the offset will keep applying</value></data>
   <data name="LyricsSearchControlSourcesHeader.Text" xml:space="preserve">
     <value>Lyrics Sources</value>
   </data>
@@ -3668,22 +3667,20 @@
   <data name="LyricsSearchControlResultsEmpty.Text" xml:space="preserve">
     <value>No lyrics searched yet. Click "Search Lyrics" to start searching.</value>
   </data>
-  <data name="LyricsSearchControlOffset.Header" xml:space="preserve">
-    <value>Per-song lyrics offset</value>
-  </data>
-  <data name="LyricsSearchControlOffset.Description" xml:space="preserve">
-    <value>Follows the current lyrics source. Positive values show lyrics earlier, negative values show them later; changes are saved automatically. Only available when the lyrics source is pinned.</value>
-  </data>
-  <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve">
-    <value>Manual</value>
-  </data>
-  <data name="LyricsSearchControlSourceAuto.Text" xml:space="preserve">
-    <value>Auto</value>
-  </data>
+  <data name="LyricsSearchControlOffsetTitle.Text" xml:space="preserve"><value>Per-song lyrics offset</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionManual.Text" xml:space="preserve"><value>Follows the current lyrics source ({0}). Positive values show lyrics earlier, negative values show them later.</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionAuto.Text" xml:space="preserve"><value>Positive values show lyrics earlier, negative values show them later. The first adjustment remembers the {0} lyrics for this song so the offset keeps working if the source switches later.</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionPureMusic.Text" xml:space="preserve"><value>This song is marked as instrumental. Clear the mark to adjust the lyrics offset.</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionNoLyrics.Text" xml:space="preserve"><value>There are no lyrics to adjust right now. Find and apply lyrics before adjusting the offset.</value></data>
+  <data name="LyricsSearchControlCurrentSourcesPrefix.Text" xml:space="preserve"><value>Current lyrics source</value></data>
+  <data name="LyricsSearchControlOffsetSavedOther.Text" xml:space="preserve"><value>This song has a saved offset under another lyrics source</value></data>
+  <data name="LyricsSearchControlOffsetSwitchSavedSource.Content" xml:space="preserve"><value>Switch and pin</value></data>
+  <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>Only this source</value></data>
+  <data name="LyricsSearchControlSourceAuto.Text" xml:space="preserve"><value>Auto match</value></data>
   <data name="LyricsSearchControlSourcePureMusic.Text" xml:space="preserve">
     <value>Instrumental</value>
   </data>
-  <data name="LyricsSearchControlSortByMatch.Header" xml:space="preserve">
+  <data name="LyricsSearchControlSortByMatch.Content" xml:space="preserve">
     <value>Sort by match</value>
   </data>
   <data name="SettingsPageLyricsSaveConfig.Header" xml:space="preserve">
@@ -3691,12 +3688,6 @@
   </data>
   <data name="LyricsSearchControlSaveLyrics.Text" xml:space="preserve">
     <value>Save lyrics</value>
-  </data>
-  <data name="LyricsSearchControlRedirectTo.Text" xml:space="preserve">
-    <value>Redirect to</value>
-  </data>
-  <data name="LyricsSearchControlRedirectPending.Text" xml:space="preserve">
-    <value>Not selected</value>
   </data>
   <data name="LyricsSearchControlActiveLyricsSummary.Text" xml:space="preserve">
     <value>Active lyrics</value>
@@ -3802,9 +3793,6 @@
   </data>
   <data name="LyricsSearchControlPlaybackInfoHeader.Text" xml:space="preserve">
     <value>Current playback</value>
-  </data>
-  <data name="LyricsOffsetToastSourceNotPinned" xml:space="preserve">
-    <value>Pin a lyrics source in the Song &amp; Lyrics window first</value>
   </data>
   <data name="SettingsPageLyricsOffsetAdvanceHotKey.Description" xml:space="preserve">
     <value>Adjusts the lyrics offset for the current song under its pinned lyrics source. Applies only to the current track and is independent of the playback source's timeline offset.</value>

@@ -375,14 +375,16 @@
   <data name="LyricsSearchControlConvertToKanji.Text" xml:space="preserve"><value>แปลงโรมาจิที่เลือกเป็นคันจิ</value></data>
   <data name="LyricsSearchControlCopySearchLink.Content" xml:space="preserve"><value>คัดลอกลิงก์ค้นหา</value></data>
   <data name="LyricsSearchControlDuration.Header" xml:space="preserve"><value>ระยะเวลา</value></data>
-  <data name="LyricsSearchControlHelp.Text" xml:space="preserve"><value>* การบันทึกจะใช้ข้อมูลเพลงที่แมป แหล่งเนื้อเพลงที่เลือก และเครื่องหมายเพลงบรรเลงกับเพลงปัจจุบัน แล้วโหลดเนื้อเพลงใหม่ การเปลี่ยนแปลงออฟเซตเนื้อเพลงจะบันทึกอัตโนมัติ การรีเซ็ตจะลบการแมปที่บันทึกไว้และคืนค่าการค้นหาเนื้อเพลงอัตโนมัติ</value></data>
+  <data name="LyricsSearchControlHelp.Text" xml:space="preserve"><value>* การเปลี่ยนแปลงจะบันทึกและนำไปใช้กับเพลงปัจจุบันโดยอัตโนมัติ «คืนค่าเป็นอัตโนมัติ» จะลบการตั้งค่าที่บันทึกไว้และกลับไปจับคู่เนื้อเพลงอัตโนมัติ</value></data>
+  <data name="SaveStatusSaving.Text" xml:space="preserve"><value>กำลังบันทึก…</value></data>
+  <data name="SaveStatusSaved.Text" xml:space="preserve"><value>บันทึกแล้ว</value></data>
+    <data name="LyricsSearchControlIgnoreCacheMenuItem.Text" xml:space="preserve"><value>ละเว้นแคชเมื่อค้นหา</value></data>
   <data name="LyricsSearchControlIgnoreCache.Header" xml:space="preserve"><value>ละเว้นแคชเมื่อค้นหา</value></data>
   <data name="LyricsSearchControlMappedAs.Text" xml:space="preserve"><value>แมปเป็น</value></data>
-  <data name="LyricsSearchControlMarkAsPureMusic.Header" xml:space="preserve"><value>ทำเครื่องหมายเป็นเพลงบรรเลง</value></data>
+  <data name="LyricsSearchControlMarkAsPureMusic.Content" xml:space="preserve"><value>ทำเครื่องหมายเป็นเพลงบรรเลง</value></data>
   <data name="LyricsSearchControlNotFound.Text" xml:space="preserve"><value>ไม่พบ</value></data>
-  <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>รีเซ็ตการแมป</value></data>
+  <data name="LyricsSearchControlReset.Content" xml:space="preserve"><value>คืนค่าเป็นอัตโนมัติ</value></data>
   <data name="LyricsSearchControlResetField.Text" xml:space="preserve"><value>รีเซ็ตกลับเป็นค่าเดิม</value></data>
-  <data name="LyricsSearchControlSaveChanges.Content" xml:space="preserve"><value>บันทึกและใช้</value></data>
   <data name="LyricsSearchControlSearch.Content" xml:space="preserve"><value>ค้นหาเนื้อเพลง</value></data>
   <data name="LyricsSearchControlSongInfoMapping.Text" xml:space="preserve"><value>การแมปข้อมูลเพลง</value></data>
   <data name="LyricsSearchControlTitle.Header" xml:space="preserve"><value>ชื่อเพลง</value></data>
@@ -1372,20 +1374,25 @@
   <data name="LyricsOffsetToastDelay" xml:space="preserve"><value>เนื้อเพลงช้าลง: {0} ms</value></data>
   <data name="LyricsOffsetToastReset" xml:space="preserve"><value>รีเซ็ตออฟเซตเนื้อเพลงเป็น 0 แล้ว</value></data>
   <data name="LyricsOffsetToastUnavailable" xml:space="preserve"><value>โปรดเล่นเพลงที่มีเนื้อเพลงซิงก์ก่อน</value></data>
+  <data name="LyricsOffsetToastSourceLocked" xml:space="preserve"><value>ตรึงแหล่งเนื้อเพลงปัจจุบันให้เพลงนี้แล้ว ออฟเซตจะยังคงมีผล</value></data>
   <data name="LyricsSearchControlSourcesHeader.Text" xml:space="preserve"><value>แหล่งเนื้อเพลง</value></data>
   <data name="LyricsSearchControlPreviewHeader.Text" xml:space="preserve"><value>ตัวอย่างเนื้อเพลง</value></data>
   <data name="LyricsSearchControlPreviewEmpty.Text" xml:space="preserve"><value>ยังไม่มีเนื้อเพลงให้แสดงตัวอย่าง เลือกผลการค้นหาเพื่อดูที่นี่</value></data>
   <data name="LyricsSearchControlResultsEmpty.Text" xml:space="preserve"><value>ยังไม่ได้ค้นหาเนื้อเพลง คลิก "ค้นหาเนื้อเพลง" เพื่อเริ่มค้นหา</value></data>
-  <data name="LyricsSearchControlOffset.Header" xml:space="preserve"><value>ออฟเซตเนื้อเพลงรายเพลง</value></data>
-  <data name="LyricsSearchControlOffset.Description" xml:space="preserve"><value>เป็นไปตามแหล่งเนื้อเพลงปัจจุบัน ค่าบวกแสดงเนื้อเพลงเร็วขึ้น และค่าลบแสดงเนื้อเพลงช้าลง การเปลี่ยนแปลงจะบันทึกอัตโนมัติ ปรับได้เฉพาะเมื่อตรึงแหล่งเนื้อเพลงไว้แล้วเท่านั้น</value></data>
-  <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>เลือกเอง</value></data>
-  <data name="LyricsSearchControlSourceAuto.Text" xml:space="preserve"><value>อัตโนมัติ</value></data>
+  <data name="LyricsSearchControlOffsetTitle.Text" xml:space="preserve"><value>ออฟเซตเนื้อเพลงรายเพลง</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionManual.Text" xml:space="preserve"><value>เป็นไปตามแหล่งเนื้อเพลงปัจจุบัน ({0}) ค่าบวกแสดงเนื้อเพลงเร็วขึ้น และค่าลบแสดงเนื้อเพลงช้าลง</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionAuto.Text" xml:space="preserve"><value>ค่าบวกแสดงเนื้อเพลงเร็วขึ้น และค่าลบแสดงเนื้อเพลงช้าลง การปรับครั้งแรกจะจำเนื้อเพลงจาก {0} ไว้สำหรับเพลงนี้ เพื่อให้ออฟเซตยังมีผลหากแหล่งเปลี่ยนภายหลัง</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionPureMusic.Text" xml:space="preserve"><value>เพลงนี้ถูกทำเครื่องหมายเป็นเพลงบรรเลง ยกเลิกเครื่องหมายเพื่อปรับออฟเซตเนื้อเพลง</value></data>
+  <data name="LyricsSearchControlOffsetDescriptionNoLyrics.Text" xml:space="preserve"><value>ขณะนี้ไม่มีเนื้อเพลงให้ปรับ ค้นหาและใช้เนื้อเพลงก่อนจึงจะปรับออฟเซตได้</value></data>
+  <data name="LyricsSearchControlCurrentSourcesPrefix.Text" xml:space="preserve"><value>แหล่งเนื้อเพลงปัจจุบัน</value></data>
+  <data name="LyricsSearchControlOffsetSavedOther.Text" xml:space="preserve"><value>เพลงนี้มีออฟเซตที่บันทึกไว้ในแหล่งเนื้อเพลงอื่น</value></data>
+  <data name="LyricsSearchControlOffsetSwitchSavedSource.Content" xml:space="preserve"><value>เปลี่ยนและตรึง</value></data>
+  <data name="LyricsSearchControlSourceManual.Text" xml:space="preserve"><value>เฉพาะแหล่งนี้</value></data>
+  <data name="LyricsSearchControlSourceAuto.Text" xml:space="preserve"><value>จับคู่อัตโนมัติ</value></data>
   <data name="LyricsSearchControlSourcePureMusic.Text" xml:space="preserve"><value>เพลงบรรเลง</value></data>
-  <data name="LyricsSearchControlSortByMatch.Header" xml:space="preserve"><value>เรียงตามความตรงกัน</value></data>
+  <data name="LyricsSearchControlSortByMatch.Content" xml:space="preserve"><value>เรียงตามความตรงกัน</value></data>
   <data name="SettingsPageLyricsSaveConfig.Header" xml:space="preserve"><value>การบันทึกเนื้อเพลง</value></data>
   <data name="LyricsSearchControlSaveLyrics.Text" xml:space="preserve"><value>บันทึกเนื้อเพลง</value></data>
-  <data name="LyricsSearchControlRedirectTo.Text" xml:space="preserve"><value>เปลี่ยนเส้นทางไปยัง</value></data>
-  <data name="LyricsSearchControlRedirectPending.Text" xml:space="preserve"><value>ยังไม่ได้เลือก</value></data>
   <data name="LyricsSearchControlActiveLyricsSummary.Text" xml:space="preserve"><value>เนื้อเพลงที่ใช้งานอยู่</value></data>
   <data name="LyricsSaveToastTitle" xml:space="preserve"><value>บันทึกเนื้อเพลงแล้ว</value></data>
   <data name="LyricsSaveToastMessage" xml:space="preserve"><value>แหล่งที่มา: {0}&#10;พาธ: {1}</value></data>
@@ -1421,7 +1428,6 @@
   <data name="LyricsSearchControlSearchStopped.Text" xml:space="preserve"><value>หยุดการค้นหาแล้ว</value></data>
   <data name="LyricsSearchControlMappingHint.Text" xml:space="preserve"><value>การแมปจับคู่ตามข้อมูลเมตาของชื่อเพลง ศิลปิน และอัลบั้มเท่านั้น โดยไม่ขึ้นกับแหล่งเล่น</value></data>
   <data name="LyricsSearchControlPlaybackInfoHeader.Text" xml:space="preserve"><value>การเล่นปัจจุบัน</value></data>
-  <data name="LyricsOffsetToastSourceNotPinned" xml:space="preserve"><value>โปรดตรึงแหล่งเนื้อเพลงในหน้าต่างเพลงและเนื้อเพลงก่อน</value></data>
   <data name="SettingsPageLyricsOffsetAdvanceHotKey.Description" xml:space="preserve"><value>ปรับออฟเซตเนื้อเพลงของเพลงปัจจุบันตามแหล่งเนื้อเพลงที่ตรึงไว้ มีผลกับแทร็กปัจจุบันเท่านั้นและแยกจากออฟเซตไทม์ไลน์ของแหล่งเล่น</value></data>
   <data name="SettingsPageLyricsOffsetDelayHotKey.Description" xml:space="preserve"><value>ปรับออฟเซตเนื้อเพลงของเพลงปัจจุบันตามแหล่งเนื้อเพลงที่ตรึงไว้ มีผลกับแทร็กปัจจุบันเท่านั้นและแยกจากออฟเซตไทม์ไลน์ของแหล่งเล่น</value></data>
   <data name="MainPagePositionOffsetSlider.Description" xml:space="preserve"><value>มีผลกับแหล่งเล่นปัจจุบันเท่านั้น แยกจากออฟเซตเนื้อเพลงรายเพลงและบวกเพิ่มกัน</value></data>

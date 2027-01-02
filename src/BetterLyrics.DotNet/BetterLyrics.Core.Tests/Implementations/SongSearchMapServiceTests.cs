@@ -25,6 +25,7 @@ public sealed class SongSearchMapServiceTests
     [TestCleanup]
     public void Cleanup()
     {
+        _service.Flush();
         _database.Dispose();
         if (Directory.Exists(_directory))
         {
@@ -108,6 +109,23 @@ public sealed class SongSearchMapServiceTests
         Assert.IsNotNull(found);
         Assert.IsTrue(found.IsMarkedAsPureMusic);
         Assert.AreEqual(LyricsProvider.QQ, found.LyricsSearchProvider);
+    }
+
+    [TestMethod]
+    public async Task SaveMapping_IsImmediateInMemory_AndPersistsAfterDebounce()
+    {
+        await _service.SaveMappingAsync(Mapping("Title", "Artist", "Album", "Mapped", "Artist"));
+
+        Assert.IsNotNull(_service.TryGetMapping(Song("Title", "Artist", "Album")));
+        Assert.IsNull(new SongSearchMapService(_database, NullLogger<SongSearchMapService>.Instance)
+            .TryGetMapping(Song("Title", "Artist", "Album")));
+
+        await _service.WaitForPendingWritesAsync();
+
+        var persisted = new SongSearchMapService(_database, NullLogger<SongSearchMapService>.Instance)
+            .TryGetMapping(Song("Title", "Artist", "Album"));
+        Assert.IsNotNull(persisted);
+        Assert.AreEqual("Mapped", persisted.MappedTitle);
     }
 
     private static SongInfo Song(string title, string artist, string album)
