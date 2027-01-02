@@ -18,6 +18,8 @@ public abstract partial class GsmtcServiceBase : IGsmtcService
     private readonly Debouncer _albumArtDebouncer = new();
     private readonly ISystemUIProvider _systemUIProvider = Ioc.Default.GetService<ISystemUIProvider>();
 
+    private Task _albumArtSettledTask = Task.CompletedTask;
+
     [ObservableProperty]
     public partial byte[]? AlbumArtBytes { get; set; }
 
@@ -182,7 +184,26 @@ public abstract partial class GsmtcServiceBase : IGsmtcService
 
     private void UpdateAlbumArt(bool ignoreCache = false, bool notifyEvenIfUnchanged = false)
     {
-        _ = _albumArtDebouncer.RunAsync(async token => await RefreshArtAlbumAsync(ignoreCache, notifyEvenIfUnchanged, token));
+        // Debouncer 只执行最新一次调用，其返回的 Task 在该次刷新结束时完成，直接作为就绪信号
+        _albumArtSettledTask = _albumArtDebouncer.RunAsync(
+            async token => await RefreshArtAlbumAsync(ignoreCache, notifyEvenIfUnchanged, token));
+    }
+
+    public async Task WaitForAlbumArtAsync(TimeSpan timeout, CancellationToken token = default)
+    {
+        var settledTask = _albumArtSettledTask;
+        if (settledTask.IsCompleted || timeout <= TimeSpan.Zero)
+        {
+            return;
+        }
+
+        await Task.WhenAny(settledTask, Task.Delay(timeout, token));
+    }
+
+    private void ResetAlbumArt()
+    {
+        OriginalAlbumArtBytes = null;
+        AlbumArtBytes = null;
     }
 
     /// <summary>
@@ -204,6 +225,7 @@ public abstract partial class GsmtcServiceBase : IGsmtcService
             var result = await Task.Run(
                 async () => await _albumArtSearchService.SearchAsync(CurrentSongInfo, _smtcAlbumArtBuffer,
                     ignoreCache, token), token);
+            token.ThrowIfCancellationRequested();
 
             OriginalAlbumArtBytes = result?.OriginalBytes;
             // 外部播放器/网络来源的封面尺寸不可控，统一降到屏幕级别后再交给 UI 与调色板

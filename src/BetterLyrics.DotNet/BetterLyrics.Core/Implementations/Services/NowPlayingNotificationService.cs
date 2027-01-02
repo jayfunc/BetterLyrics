@@ -19,6 +19,7 @@ public class NowPlayingNotificationService : INowPlayingNotificationService
     private readonly ISongSearchMapService _songSearchMapService;
     private readonly ILogger<NowPlayingNotificationService> _logger;
     private readonly Debouncer _debouncer = new();
+    private const int AlbumArtWaitTimeoutMs = 1200;
 
     private SongInfo _lastNotifiedSong = SongInfoExtensions.Placeholder;
 
@@ -64,16 +65,35 @@ public class NowPlayingNotificationService : INowPlayingNotificationService
                         return;
                     }
 
-                    // Do not show again if it's the same song
+                    // 同一首歌：封面迟到时原位刷新正在显示的 Toast，不重新弹出
                     if (_lastNotifiedSong.Title == currentSong.Title && _lastNotifiedSong.Artist == currentSong.Artist)
+                    {
+                        var lateAlbumArt = _gsmtcService.AlbumArtBytes;
+                        if (lateAlbumArt != null && lateAlbumArt.Length > 0)
+                        {
+                            await _nowPlayingToastProvider.UpdateAlbumArtAsync(lateAlbumArt);
+                        }
+
+                        return;
+                    }
+
+                    // 等待当前歌曲的封面解析结束（成功或无封面），避免弹出时封面区域空白
+                    await _gsmtcService.WaitForAlbumArtAsync(TimeSpan.FromMilliseconds(AlbumArtWaitTimeoutMs), token);
+                    if (token.IsCancellationRequested)
                     {
                         return;
                     }
 
-                    _lastNotifiedSong = currentSong;
-                    _logger.LogDebug("Showing now playing notification for {Title} - {Artist}.", currentSong.Title,
-                        currentSong.Artist);
-                    var albumArt = _gsmtcService.AlbumArtBytes;
+                    currentSong = _gsmtcService.CurrentSongInfo;
+                    if (currentSong == SongInfoExtensions.Placeholder)
+                    {
+                        return;
+                    }
+
+                    if (_lastNotifiedSong.Title == currentSong.Title && _lastNotifiedSong.Artist == currentSong.Artist)
+                    {
+                        return;
+                    }
 
                     var mappedInfo = await _songSearchMapService.GetMappingAsync(currentSong, token);
                     var displaySong = (SongInfo)currentSong.Clone();
@@ -81,7 +101,18 @@ public class NowPlayingNotificationService : INowPlayingNotificationService
                     displaySong.Artist = mappedInfo.Artist;
                     displaySong.Album = mappedInfo.Album;
 
+                    _lastNotifiedSong = currentSong;
+                    var albumArt = _gsmtcService.AlbumArtBytes;
+                    _logger.LogDebug("Showing now playing notification for {Title} - {Artist}.", currentSong.Title,
+                        currentSong.Artist);
                     await _nowPlayingToastProvider.ShowAsync(displaySong, albumArt);
+
+                    // 弹出过程中封面若刚好到达，补一次原位刷新
+                    var latestAlbumArt = _gsmtcService.AlbumArtBytes;
+                    if (!ReferenceEquals(latestAlbumArt, albumArt))
+                    {
+                        await _nowPlayingToastProvider.UpdateAlbumArtAsync(latestAlbumArt);
+                    }
                 });
             }
         }

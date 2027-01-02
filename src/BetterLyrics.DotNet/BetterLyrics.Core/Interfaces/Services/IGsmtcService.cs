@@ -46,6 +46,11 @@ public interface IGsmtcService : INotifyPropertyChanged
     /// </summary>
     byte[]? OriginalAlbumArtBytes { get; }
 
+    /// <summary>
+    /// 等待当前歌曲的专辑封面管线结束（成功写入封面或确认无可用封面），超时后直接返回。
+    /// </summary>
+    Task WaitForAlbumArtAsync(TimeSpan timeout, CancellationToken token = default);
+
     LyricsCacheItem? CurrentLyricsSearchResult { get; }
     Task PlayAsync();
     Task PauseAsync();

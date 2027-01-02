@@ -870,6 +870,9 @@ public abstract partial class GsmtcServiceBase : ObservableObject, IGsmtcService
                 {
                     var startedAt = DateTime.Now.ToBinary();
 
+                    // 换歌/换会话时上一首的封面已失效，先清空，避免通知或界面在搜索完成前拿到陈旧封面
+                    ResetAlbumArt();
+
                     CurrentRawSongInfo =
                         string.IsNullOrEmpty(resolved.RawTitle) && string.IsNullOrEmpty(resolved.RawArtist) && string.IsNullOrEmpty(resolved.RawAlbum)
                             ? null

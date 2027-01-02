@@ -84,4 +84,14 @@ public class NowPlayingToastProvider : INowPlayingToastProvider
             });
         }
     }
+
+    public Task UpdateAlbumArtAsync(byte[]? albumArtBytes)
+    {
+        foreach (var window in _overlayWindows)
+        {
+            _appUIThreadProvider.Execute(() => _ = window.UpdateAlbumArtAsync(albumArtBytes));
+        }
+
+        return Task.CompletedTask;
+    }
 }

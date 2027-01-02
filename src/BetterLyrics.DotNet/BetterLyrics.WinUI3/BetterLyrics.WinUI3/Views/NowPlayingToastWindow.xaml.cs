@@ -1,4 +1,5 @@
 using BetterLyrics.Core.Enums;
+using BetterLyrics.Core.Helpers;
 using BetterLyrics.Core.Interfaces.Services;
 using BetterLyrics.Core.Messages.AppSettings;
 using BetterLyrics.Core.Models;
@@ -12,6 +13,7 @@ using Microsoft.UI.Xaml.Media.Animation;
 using Microsoft.UI.Xaml.Media.Imaging;
 using System;
 using System.IO;
+using System.Threading;
 using System.Threading.Tasks;
 using Vanara.PInvoke;
 using WinRT.Interop;
@@ -26,6 +28,7 @@ public sealed partial class NowPlayingToastWindow : BaseWindow,
 
     private readonly DispatcherTimer _hideTimer;
     private bool _isShowing;
+    private int _artRequestVersion;
 
     private NowPlayingNotificationCorner _currentCorner = NowPlayingNotificationCorner.BottomLeft;
 
@@ -140,26 +143,11 @@ public sealed partial class NowPlayingToastWindow : BaseWindow,
             SourceNameTextBlock.Text = "";
         }
 
-        if (albumArtBytes != null && albumArtBytes.Length > 0)
+        var artVersion = Interlocked.Increment(ref _artRequestVersion);
+        var bitmapImage = await CreateBitmapAsync(albumArtBytes);
+        if (artVersion == Volatile.Read(ref _artRequestVersion))
         {
-            try
-            {
-                var bitmapImage = new BitmapImage();
-                using var stream = new MemoryStream(albumArtBytes);
-                await bitmapImage.SetSourceAsync(stream.AsRandomAccessStream());
-                AlbumArtImage.Source = bitmapImage;
-                BackgroundArtImage.Source = bitmapImage;
-            }
-            catch
-            {
-                AlbumArtImage.Source = null;
-                BackgroundArtImage.Source = null;
-            }
-        }
-        else
-        {
-            AlbumArtImage.Source = null;
-            BackgroundArtImage.Source = null;
+            ApplyAlbumArt(bitmapImage);
         }
 
         User32.ShowWindow(WindowNative.GetWindowHandle(this), ShowWindowCommand.SW_SHOWNOACTIVATE);
@@ -205,6 +193,56 @@ public sealed partial class NowPlayingToastWindow : BaseWindow,
         }
 
         _hideTimer.Start();
+    }
+
+    public async Task UpdateAlbumArtAsync(byte[]? albumArtBytes)
+    {
+        if (!_isShowing)
+        {
+            return;
+        }
+
+        var artVersion = Interlocked.Increment(ref _artRequestVersion);
+        var bitmapImage = await CreateBitmapAsync(albumArtBytes);
+        if (artVersion != Volatile.Read(ref _artRequestVersion) || !_isShowing)
+        {
+            return;
+        }
+
+        ApplyAlbumArt(bitmapImage);
+    }
+
+    private static async Task<BitmapImage?> CreateBitmapAsync(byte[]? albumArtBytes)
+    {
+        if (albumArtBytes == null || albumArtBytes.Length == 0)
+        {
+            return null;
+        }
+
+        try
+        {
+            var bitmapImage = new BitmapImage();
+            using var stream = new MemoryStream(albumArtBytes);
+            await bitmapImage.SetSourceAsync(stream.AsRandomAccessStream());
+            return bitmapImage;
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
+    private void ApplyAlbumArt(BitmapImage? bitmapImage)
+    {
+        if (bitmapImage == null)
+        {
+            AlbumArtImage.Source = new BitmapImage(new Uri(PathHelper.AlbumArtPlaceholderPath));
+            BackgroundArtImage.Source = null;
+            return;
+        }
+
+        AlbumArtImage.Source = bitmapImage;
+        BackgroundArtImage.Source = bitmapImage;
     }
 
     private void HideTimer_Tick(object? sender, object e)
