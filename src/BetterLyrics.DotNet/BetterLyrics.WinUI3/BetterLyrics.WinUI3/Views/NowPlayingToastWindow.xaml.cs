@@ -1,5 +1,4 @@
 using BetterLyrics.Core.Enums;
-using BetterLyrics.Core.Helpers;
 using BetterLyrics.Core.Interfaces.Services;
 using BetterLyrics.Core.Messages.AppSettings;
 using BetterLyrics.Core.Models;
@@ -12,7 +11,6 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Media.Animation;
 using Microsoft.UI.Xaml.Media.Imaging;
 using System;
-using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 using Vanara.PInvoke;
@@ -144,7 +142,7 @@ public sealed partial class NowPlayingToastWindow : BaseWindow,
         }
 
         var artVersion = Interlocked.Increment(ref _artRequestVersion);
-        var bitmapImage = await CreateBitmapAsync(albumArtBytes);
+        var bitmapImage = await BitmapImageExtensions.TryCreateFromByteArrayAsync(albumArtBytes);
         if (artVersion == Volatile.Read(ref _artRequestVersion))
         {
             ApplyAlbumArt(bitmapImage);
@@ -203,7 +201,7 @@ public sealed partial class NowPlayingToastWindow : BaseWindow,
         }
 
         var artVersion = Interlocked.Increment(ref _artRequestVersion);
-        var bitmapImage = await CreateBitmapAsync(albumArtBytes);
+        var bitmapImage = await BitmapImageExtensions.TryCreateFromByteArrayAsync(albumArtBytes);
         if (artVersion != Volatile.Read(ref _artRequestVersion) || !_isShowing)
         {
             return;
@@ -212,31 +210,11 @@ public sealed partial class NowPlayingToastWindow : BaseWindow,
         ApplyAlbumArt(bitmapImage);
     }
 
-    private static async Task<BitmapImage?> CreateBitmapAsync(byte[]? albumArtBytes)
-    {
-        if (albumArtBytes == null || albumArtBytes.Length == 0)
-        {
-            return null;
-        }
-
-        try
-        {
-            var bitmapImage = new BitmapImage();
-            using var stream = new MemoryStream(albumArtBytes);
-            await bitmapImage.SetSourceAsync(stream.AsRandomAccessStream());
-            return bitmapImage;
-        }
-        catch
-        {
-            return null;
-        }
-    }
-
     private void ApplyAlbumArt(BitmapImage? bitmapImage)
     {
         if (bitmapImage == null)
         {
-            AlbumArtImage.Source = new BitmapImage(new Uri(PathHelper.AlbumArtPlaceholderPath));
+            AlbumArtImage.Source = BitmapImageExtensions.CreatePlaceholder();
             BackgroundArtImage.Source = null;
             return;
         }

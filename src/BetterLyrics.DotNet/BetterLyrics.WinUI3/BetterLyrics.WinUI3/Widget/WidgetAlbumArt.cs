@@ -60,21 +60,13 @@ internal static class WidgetAlbumArt
 
     private static string GetMimeType(byte[] bytes)
     {
-        if (bytes.Length >= 3 && bytes[0] == 0xFF && bytes[1] == 0xD8 && bytes[2] == 0xFF)
+        return FileHelper.GetImageFileExtension(bytes) switch
         {
-            return "image/jpeg";
-        }
-
-        if (bytes.Length >= 8 && bytes[0] == 0x89 && bytes[1] == 0x50 && bytes[2] == 0x4E && bytes[3] == 0x47)
-        {
-            return "image/png";
-        }
-
-        if (bytes.Length >= 6 && bytes[0] == (byte)'G' && bytes[1] == (byte)'I' && bytes[2] == (byte)'F')
-        {
-            return "image/gif";
-        }
-
-        return "image/jpeg";
+            ".png" => "image/png",
+            ".gif" => "image/gif",
+            ".bmp" => "image/bmp",
+            ".webp" => "image/webp",
+            _ => "image/jpeg"
+        };
     }
 }

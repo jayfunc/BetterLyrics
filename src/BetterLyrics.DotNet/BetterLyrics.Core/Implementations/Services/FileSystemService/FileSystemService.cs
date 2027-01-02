@@ -31,7 +31,7 @@ public class FileSystemService : IFileSystemService,
 
     private readonly IDatabaseService _databaseService;
 
-    private readonly ConcurrentDictionary<string, CancellationTokenSource> _folderTimerTokens = new();
+    private readonly ConcurrentDictionary<string, AsyncPoller> _folderTimers = new();
     private readonly ILocalizationService _localizationService;
     private readonly ILogger<FileSystemService> _logger;
     private readonly ISettingsService _settingsService;
@@ -144,11 +144,9 @@ public class FileSystemService : IFileSystemService,
             folder.IsProcessing = true;
         });
 
-        if (_folderTimerTokens.TryRemove(folder.Id, out var timerCts))
+        if (_folderTimers.TryRemove(folder.Id, out var folderTimer))
         {
-            timerCts.Cancel();
-            timerCts.Dispose();
-            _logger.LogInformation("DeleteCacheForMediaFolderAsync: {}", "cts.Dispose();");
+            folderTimer.Dispose();
         }
 
         if (_activeScanTokens.TryGetValue(folder.Id, out var activeScanCts))
@@ -676,19 +674,15 @@ public class FileSystemService : IFileSystemService,
 
     private void UpdateFolderTimer(MediaFolder folder)
     {
-        if (_folderTimerTokens.TryRemove(folder.Id, out var oldCts))
+        if (_folderTimers.TryRemove(folder.Id, out var oldTimer))
         {
-            oldCts.Cancel();
-            oldCts.Dispose();
+            oldTimer.Dispose();
         }
 
         if (!folder.IsEnabled || folder.ScanInterval == AutoScanInterval.Disabled)
         {
             return;
         }
-
-        var newCts = new CancellationTokenSource();
-        _folderTimerTokens[folder.Id] = newCts;
 
         var period = folder.ScanInterval switch
         {
@@ -699,25 +693,23 @@ public class FileSystemService : IFileSystemService,
             _ => TimeSpan.FromHours(1)
         };
 
-        _ = Task.Run(async () =>
+        var timer = new AsyncPoller(period);
+        _folderTimers[folder.Id] = timer;
+        timer.Start(async token =>
         {
             try
             {
-                using var timer = new PeriodicTimer(period);
-
-                while (await timer.WaitForNextTickAsync(newCts.Token))
-                {
-                    await ScanMediaFolderAsync(folder, token: newCts.Token);
-                }
+                await ScanMediaFolderAsync(folder, token: token);
             }
             catch (OperationCanceledException)
             {
+                throw;
             }
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Periodic scan timer failed for media folder \"{Folder}\".", folder.Name);
             }
-        }, newCts.Token);
+        });
     }
 
     public event EventHandler<string>? FolderUpdated;

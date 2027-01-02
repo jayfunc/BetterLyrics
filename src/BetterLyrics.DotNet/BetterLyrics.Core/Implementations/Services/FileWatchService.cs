@@ -1,5 +1,6 @@
 using BetterLyrics.Core.Enums;
 using BetterLyrics.Core.Events;
+using BetterLyrics.Core.Helpers;
 using BetterLyrics.Core.Interfaces.Services;
 using BetterLyrics.Core.Messages.MediaLibrary;
 using BetterLyrics.Core.Models.Settings;
@@ -18,7 +19,7 @@ public partial class FileWatchService : IDisposable, IFileWatchService,
     IRecipient<MediaFolderEnabledChangedMessage>
 {
     private const int DebounceDelay = 2000;
-    private readonly ConcurrentDictionary<string, CancellationTokenSource> _debounceTokens = new();
+    private readonly ConcurrentDictionary<string, Debouncer> _debouncers = new();
     private readonly IFileSystemService _fileSystemService;
     private readonly ILogger<FileWatchService> _logger;
 
@@ -49,43 +50,20 @@ public partial class FileWatchService : IDisposable, IFileWatchService,
             e.Name);
 
         var key = folder.Id;
+        var debouncer = _debouncers.GetOrAdd(key, _ => new Debouncer());
 
-        if (_debounceTokens.TryGetValue(key, out var oldCts))
-        {
-            if (!oldCts.IsCancellationRequested)
-            {
-                oldCts.Cancel();
-            }
-        }
-
-        var newCts = new CancellationTokenSource();
-        _debounceTokens.AddOrUpdate(key, newCts, (k, v) => newCts);
-
-        _ = Task.Run(async () =>
+        _ = debouncer.RunAsync(async _ =>
         {
             try
             {
-                await Task.Delay(DebounceDelay, newCts.Token);
-
                 await _fileSystemService.ScanMediaFolderAsync(folder);
-            }
-            catch (TaskCanceledException)
-            {
             }
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Real-time scan failed for folder \"{Folder}\" triggered by {ChangeType}.",
                     folder.Name, e.ChangeType);
             }
-            finally
-            {
-                if (_debounceTokens.TryGetValue(key, out var currentCts) && currentCts == newCts)
-                {
-                    _debounceTokens.TryRemove(key, out _);
-                }
-                newCts.Dispose();
-            }
-        }, newCts.Token);
+        }, DebounceDelay);
     }
 
     public void Dispose()
@@ -98,13 +76,12 @@ public partial class FileWatchService : IDisposable, IFileWatchService,
 
         _watchers.Clear();
 
-        foreach (var cts in _debounceTokens.Values)
+        foreach (var debouncer in _debouncers.Values)
         {
-            cts.Cancel();
-            cts.Dispose();
+            debouncer.Dispose();
         }
 
-        _debounceTokens.Clear();
+        _debouncers.Clear();
     }
 
     private void LocalMediaFolders_CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
@@ -131,10 +108,9 @@ public partial class FileWatchService : IDisposable, IFileWatchService,
                 _watchers[key].Dispose();
                 _watchers.Remove(key);
 
-                if (_debounceTokens.TryRemove(key, out var cts))
+                if (_debouncers.TryRemove(key, out var debouncer))
                 {
-                    cts.Cancel();
-                    cts.Dispose();
+                    debouncer.Dispose();
                 }
             }
         }

@@ -24,9 +24,13 @@ public partial class AsyncPoller : IDisposable
     private CancellationTokenSource? _cts;
     private Task? _pollingTask;
 
-    public AsyncPoller(int intervalMilliseconds = 1000)
+    public AsyncPoller(int intervalMilliseconds = 1000) : this(TimeSpan.FromMilliseconds(intervalMilliseconds))
     {
-        _interval = TimeSpan.FromMilliseconds(intervalMilliseconds);
+    }
+
+    public AsyncPoller(TimeSpan interval)
+    {
+        _interval = interval;
     }
 
     public void Dispose()
